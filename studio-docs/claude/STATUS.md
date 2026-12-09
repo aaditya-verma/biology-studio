@@ -1,9 +1,9 @@
-# Status — updated 9 Dec 2026
+# Status — updated 10 Dec 2026
 
-*(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 9 Dec 2026 · Bio · Build · R1T render tools (R1T done, D-112 proposed, R1F row; lock released). Before: 9 Dec 2026 · Bio · Fix · look-gap rows (D-111: LD1 look-dev before R1, R1 held, T1 superseded). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
+*(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 10 Dec 2026 · Bio · Build · V4 viewer controls (lock taken, run open, scope step 1). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T done, D-112 proposed, R1F row; lock released). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
-- Build lock: free since 9 Dec 2026, 22:27 IST (R1T done; checks run 48343507569 green on cef3186)
+- Build lock: Aaditya · Bio · Build · V4 viewer controls · 10 Dec 2026, 02:48 IST (cloud clone, route A, lock lane)
 
 ## Now
 - **R1T done — render tools** (9 Dec, `Bio · Build · R1T render tools`, route A): nine tools in `tools/episode/` (voice, timing, shots, mix, captions, chapters, renditions + manifest, render check MM1–MM8 + sign-off, F: copy), selftests in CI; **D-112 decided** (render defaults; owner confirmed as proposed, 10 Dec). Leftovers → tentative lock-lane Fix **R1F** (overlay compositor, T4/P1.q2 wording + V-needs, music, torchaudio), after LD1; R1 needs it.
@@ -14,13 +14,13 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 10 Dec; order fixed, dates move):
-- Lock: V4 [Code] ~12 Dec next → R1F [Code] ~12 Dec → SR2 [Code] ~12 Dec → W5b [Code] ~12 Dec
+- Lock: V4 [Code] ~12 Dec now → R1F [Code] ~12 Dec next → SR2 [Code] ~12 Dec → W5b [Code] ~12 Dec → FA [Code] ~13 Dec
 - GPU: LD1 [Code] ~12 Dec next → R1 [Code] ~13 Dec
 - You (no lock): H1·T5 [Cowork] ~10 Dec now → H2·T10 [Cowork] ~10 Dec now → K1·T2 [Cowork] ~10 Dec now → +9 more now → W6·T13d [Cowork] ~11 Dec next → U2·T13b [Cowork] ~11 Dec → SR1·T14 [Cowork] ~11 Dec → U3b·T13c [Cowork] ~11 Dec
 - Critical path: GATE (ends ~17 Dec)
 - Your inputs first: LD1.q1 (blocks a start · unblocks 4) · T2 (unblocks 50) · H1.q4 (unblocks 49)
-- Run in: V4 → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: free
+- Run in: R1F → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Lock: Aaditya · Bio · Build · V4 viewer controls · 10 Dec 2026, 02:48 IST (cloud clone, route A, lock lane)
 <!-- /next:auto -->
 1. **V4** — `Bio · Build · V4 viewer controls` [Code] (cloud clone, route A, prompt in master plan §13), then **R1F** (after LD1; prompt to write), **SR2**, **FA** in the lock lane.
 2. You: **M1V8.q1** (fix the laptop drives), then **LD1.q1** (reference copy) — LD1, M1V8 and R1 wait on them; and T4 part A + P1.q2 for R1F → R1.

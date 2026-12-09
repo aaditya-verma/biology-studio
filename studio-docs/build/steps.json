@@ -1696,7 +1696,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Build · V4 viewer controls", "by": "Aaditya", "start": "2026-12-10 02:48", "outcome": "partial", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 2421a68; checks run 48395192898 green on 2421a68; check.py PASS (8 W-title-token warnings); started by the one-shot scheduled task bio-v4-viewer-when-clear (now off); scope step 1 waits on the owner"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
