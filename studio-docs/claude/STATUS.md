@@ -1,26 +1,26 @@
-# Status — updated 28 Nov 2026
+# Status — updated 9 Dec 2026
 
-*(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
+*(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 9 Dec 2026 · Bio · Fix · look-gap rows (D-111: LD1 look-dev before R1, R1 held, T1 superseded). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
 - Build lock: Aaditya · Bio · Fix · look-gap rows · 9 Dec 2026, 18:58 IST (cloud clone, route A, lock lane)
 
 ## Now
-- **⚠ Laptop drives not safe — M1V8 parked** (28 Nov, `Bio · Build · M1b v8 install`): during the start scans Windows found and repaired NTFS corruption on **D:** 61 times; the Seagate (D:) has 147 bad-block events and **F:** had lost writes on 25 Nov. Get-PhysicalDisk still says Healthy. No GPU step (M1V8, R1) until **M1V8.q1**: back up D:, `chkdsk D: /scan`, plan a new drive, check F:. No tracked repo file is damaged; cloud-clone steps (R1T) can go on.
-- **GPU first — D-110** (28 Nov, `Bio · Fix · GPU first`, route A, docs + steps.json): lock lane after W6 = **M1V8 → R1T → V4 → SR2 → FA → L3**; new **R1T** builds R1's tools (render check, mix, chapters, renditions) in the cloud; **R1** renders on the GPU lane with no lock once T4 part A, T1 and R1T clear. D: drive cleared (wrong — see the line above) — GPU steps start with disk-health, D: ≥ 30 GB, git fsck and GPU-idle checks.
-- **Waiting on you:** P1 + P1F → **T4 part A + P1.q2** (~6 min); M1 → **T1** (pick O/V/E, D-045); W6 → T13d; U3b → T13c; SR1 → T14; and the older checks on Plan › Your inputs.
+- **Look-dev before render — D-111** (9 Dec, `Bio · Fix · look-gap rows`, route A, docs + steps.json): new **LD1** (GPU lane, no lock) proves the D-041 look on one hero shot — "Cut across the disc", day 17 — and times Cycles vs Eevee Next; **R1 held** until LD1 passes G-Art vs QR03 (Short + primer) and QR04/QR05 (Lesson), then splits R1a scene build / R1b render; **T1 superseded** by LD1 (T16); M1V8 runs after LD1.
+- **⚠ Laptop drives not safe** (28 Nov): no GPU step (LD1, M1V8, R1) until **M1V8.q1** — back up D:, `chkdsk D: /scan`, plan a new drive, check F:. Cloud-clone steps (R1T, V4, SR2) go on.
+- **Waiting on you:** **M1V8.q1** (drive fix) → **LD1.q1** (copy QR03–QR05 + Record_2026-11-17 to `_lookgap-tmp\`); P1 + P1F → T4 part A + P1.q2 (~6 min); W6 → T13d; U3b → T13c; SR1 → T14; the rest on Plan › Your inputs.
 
 ## Next (in order)
 <!-- next:auto -->
-Schedule (auto · check.py --next · est. from 28 Nov; order fixed, dates move):
-- Lock: R1T [Code] ~28 Nov next → V4 [Code] ~29 Nov → SR2 [Code] ~29 Nov → L3 [Code] ~29 Nov
-- GPU: R1 [Code] ~29 Nov next
-- You (no lock): M1·T1 [Cowork] ~28 Nov now → H1·T5 [Cowork] ~28 Nov now → H2·T10 [Cowork] ~28 Nov now → +14 more now → FD [Cowork] ~30 Nov next → GATE [Cowork] ~5 Dec
-- Critical path: GATE (ends ~5 Dec)
-- Your inputs first: T2 (unblocks 48) · H1.q4 (unblocks 47) · T5 (unblocks 47)
-- Run in: R1T → Code (takes the build lock: changes app or tools, runs the checks, pushes) · R1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: free
+Schedule (auto · check.py --next · est. from 9 Dec; order fixed, dates move):
+- Lock: LGR [Code] ~9 Dec now → R1T [Code] ~10 Dec next → V4 [Code] ~11 Dec → SR2 [Code] ~12 Dec → FA [Code] ~13 Dec
+- GPU: LD1 [Code] ~11 Dec next → R1 [Code] ~12 Dec
+- You (no lock): H1·T5 [Cowork] ~9 Dec now → H2·T10 [Cowork] ~9 Dec now → K1·T2 [Cowork] ~9 Dec now → +7 more now → L2·T9 [Cowork] ~10 Dec next → V3·T8b [Cowork] ~10 Dec → W6·T13d [Cowork] ~10 Dec → U2·T13b [Cowork] ~10 Dec
+- Critical path: GATE (ends ~16 Dec)
+- Your inputs first: LD1.q1 (blocks a start · unblocks 3) · T2 (unblocks 50) · H1.q4 (unblocks 49)
+- Run in: R1T → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Lock: Aaditya · Bio · Fix · look-gap rows · 9 Dec 2026, 18:58 IST (cloud clone, route A, lock lane)
 <!-- /next:auto -->
-1. **R1T** — `Bio · Build · R1T render tools` [Code] (cloud clone, route A), then **V4**, **SR2** in the lock lane.
-2. You: **M1V8.q1** (fix the laptop drives) — M1V8 (parked) and R1 wait on it; then **T4 part A + P1.q2** and **T1** for R1.
-3. After M1V8.q1: unpark **M1V8** (`Bio · Build · M1b v8 install`, laptop clone, route B, prompt in master plan §13, sync line ends `--lock-ok`); **R1** on the GPU lane after T4 part A, T1 and R1T.
+1. **R1T** — `Bio · Build · R1T render tools` [Code] (cloud clone, route A), then **V4**, **SR2**, **FA** in the lock lane.
+2. You: **M1V8.q1** (fix the laptop drives), then **LD1.q1** (reference copy) — LD1, M1V8 and R1 wait on them; and T4 part A + P1.q2 for R1.
+3. GPU lane: **LD1** `Bio · Build · LD1 look-dev` (laptop clone, route B, prompt in master plan §13) → **M1V8** (unpark) → **R1** (R1a + R1b; LD1 drafts R1a's prompt, a lock-lane `Bio · Fix · LD1 end duties` commits it).
