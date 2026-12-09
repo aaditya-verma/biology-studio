@@ -2774,7 +2774,7 @@
    "title": "Look gap answers, LD1 row and R1 split",
    "type": "Fix",
    "chat": "Bio · Fix · look-gap rows",
-   "status": "in progress",
+   "status": "done",
    "needs": [],
    "unblocks": [],
    "lock": true,
@@ -2782,7 +2782,7 @@
    "check": null,
    "decisions": ["D-105", "D-110", "D-111"],
    "prompt": null,
-   "log": "—",
+   "log": "9 Dec 2026 · Fix · look-gap rows (LGR) — D-111: new LD1 (anatomy look-dev, GPU lane, hero shot S13), R1 held + R1a/R1b split, M1V8 after LD1, T1 superseded (T16), QR06; G-Eng pass with fixes; commit dd09a15 · by Aaditya",
    "todo": [
     "Owner answers to the 28 Nov look-gap review (owner: \"all recommended\", 9 Dec 2026) → LG.q1–q8, new LD1 row, R1 split R1a/R1b, M1V8 after LD1, T1 superseded, D-111; docs + steps.json only",
     "G-Eng (fresh reviewer agent, 9 Dec): PASS WITH FIXES — MUST 1 hero shot = S13 (L16–L17), not S10/S11 (day-16 shots; owner's words noted); MUST 2–3 LD1 doc end duties → lock-lane Bio · Fix · LD1 end duties (P1F pattern), one wording for LD1's folders; MUST 4–5 stale M1V8 order lines fixed; SHOULD 6–11 + NIT 12–17 applied"
@@ -2791,7 +2791,7 @@
     {"id": "LGR.q1", "kind": "decide", "ask": "Look-gap review LG.q1–q8 (28 Nov 2026): take the recommended answers?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "All recommended → LD1.q1 (LG.q1, open action), LD1.q2 (q2), R1.q1 (q3), LD1.q3 (q4), M1V8.q2 (q5), M1.q6 (q6), VS2.q2 (q7), LD1.q4 (q8) · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"}
    ],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · look-gap rows", "by": "Aaditya", "start": "2026-12-09 18:58", "outcome": "partial", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD a86a3e2; CI green on a86a3e2; check.py PASS (8 W-title-token warnings)"}],
+   "runs": [{"chat": "Bio · Fix · look-gap rows", "by": "Aaditya", "start": "2026-12-09 18:58", "outcome": "done", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD a86a3e2; CI green on a86a3e2; check.py PASS (8 W-title-token warnings); G-Eng fresh reviewer agent: pass with fixes (5 MUST, 6 SHOULD, 6 NIT applied; owner confirmed S13); checks run 48314038123 on dd09a15 green; lock released", "end": "2026-12-09 19:55", "commit": "dd09a15"}],
    "run": {"on": "Code", "why": "takes the build lock: changes docs + steps.json, runs the checks, pushes"}
   },
   {

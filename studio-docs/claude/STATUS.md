@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 9 Dec 2026 · Bio · Fix · look-gap rows (D-111: LD1 look-dev before R1, R1 held, T1 superseded). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
-- Build lock: Aaditya · Bio · Fix · look-gap rows · 9 Dec 2026, 18:58 IST (cloud clone, route A, lock lane)
+- Build lock: free since 9 Dec 2026, 19:55 IST (released by `Bio · Fix · look-gap rows` after CI green on dd09a15; cloud clone, route A).
 
 ## Now
 - **Look-dev before render — D-111** (9 Dec, `Bio · Fix · look-gap rows`, route A, docs + steps.json): new **LD1** (GPU lane, no lock) proves the D-041 look on one hero shot — "Cut across the disc", day 17 — and times Cycles vs Eevee Next; **R1 held** until LD1 passes G-Art vs QR03 (Short + primer) and QR04/QR05 (Lesson), then splits R1a scene build / R1b render; **T1 superseded** by LD1 (T16); M1V8 runs after LD1.
@@ -13,13 +13,13 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 9 Dec; order fixed, dates move):
-- Lock: LGR [Code] ~9 Dec now → R1T [Code] ~10 Dec next → V4 [Code] ~11 Dec → SR2 [Code] ~12 Dec → FA [Code] ~13 Dec
+- Lock: R1T [Code] ~10 Dec next → V4 [Code] ~11 Dec → SR2 [Code] ~12 Dec → FA [Code] ~13 Dec
 - GPU: LD1 [Code] ~11 Dec next → R1 [Code] ~12 Dec
-- You (no lock): H1·T5 [Cowork] ~9 Dec now → H2·T10 [Cowork] ~9 Dec now → K1·T2 [Cowork] ~9 Dec now → +7 more now → L2·T9 [Cowork] ~10 Dec next → V3·T8b [Cowork] ~10 Dec → W6·T13d [Cowork] ~10 Dec → U2·T13b [Cowork] ~10 Dec
+- You (no lock): H1·T5 [Cowork] ~9 Dec now → H2·T10 [Cowork] ~9 Dec now → K1·T2 [Cowork] ~9 Dec now → +9 more now → W6·T13d [Cowork] ~10 Dec next → U2·T13b [Cowork] ~10 Dec → SR1·T14 [Cowork] ~10 Dec → U3b·T13c [Cowork] ~10 Dec
 - Critical path: GATE (ends ~16 Dec)
 - Your inputs first: LD1.q1 (blocks a start · unblocks 3) · T2 (unblocks 50) · H1.q4 (unblocks 49)
 - Run in: R1T → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: Aaditya · Bio · Fix · look-gap rows · 9 Dec 2026, 18:58 IST (cloud clone, route A, lock lane)
+- Lock: free
 <!-- /next:auto -->
 1. **R1T** — `Bio · Build · R1T render tools` [Code] (cloud clone, route A), then **V4**, **SR2**, **FA** in the lock lane.
 2. You: **M1V8.q1** (fix the laptop drives), then **LD1.q1** (reference copy) — LD1, M1V8 and R1 wait on them; and T4 part A + P1.q2 for R1.
