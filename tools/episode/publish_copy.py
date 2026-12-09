@@ -31,6 +31,8 @@ def run(mpath, to, only=None, dry=False, preview=False):
     if not rc.get("signed_off"):
         rep["errors"].append("render check not passed and signed off (render_check.py, then --sign) — not published"
                              + (f"; pending: {rc.get('pending')}" if rc.get("pending") else ""))
+    if man.get("errors"):   # renditions' own errors (preview shots, mixed sizes, loudness, MB/min …) block publishing (G-Eng r2)
+        rep["errors"].append(f"manifest has {len(man['errors'])} error(s) from renditions.py — not published: " + "; ".join(man["errors"][:3]))
     items = plan(man, mpath)
     if only:
         items = [i for i in items if i[0] in only or i[0] == "manifest"]
@@ -85,7 +87,10 @@ def selftest():
     mp = src / "manifest-lesson-v01.json"; R.jsave(mp, man)
     rep = run(mp, d / "U")
     T.check("unsigned render check → refused, nothing copied", any("signed off" in e for e in rep["errors"]) and not (d / "U").exists(), rep)
-    man["render_check"] = {"ok": True, "pending": [], "signed_off": True}; R.jsave(mp, man)
+    man["render_check"] = {"ok": True, "pending": [], "signed_off": True}; man["errors"] = ["720p: 13.0 MB/min > 12 (H8)"]; R.jsave(mp, man)
+    rep = run(mp, d / "U")
+    T.check("signed off but renditions recorded errors → refused", any("from renditions.py" in e for e in rep["errors"]) and not (d / "U").exists(), rep)
+    man["errors"] = []; R.jsave(mp, man)
     rep = run(mp, d / "F", dry=True)
     T.check("dry run copies nothing", not (d / "F").exists() and not rep["errors"], rep)
     rep = run(mp, d / "F")

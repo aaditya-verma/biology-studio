@@ -179,7 +179,7 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
     if want("MM3"):
         res["MM3"] = item(fails=f3, note=f"max |Δ| {max(deltas):.2f} s" if deltas else "no labels")
     if want("MM7"):
-        res["MM7"] = item(fails=f7, note="" if cues is not None else "no caption file given: transcript part not checked")
+        res["MM7"] = item(fails=f7 + ([] if cues is not None or not labels else ["no caption file: can't show each term reaches the captions"]))
     # MM4
     if want("MM4"):
         lim = DWELL.get(cut, 1.5)
@@ -212,7 +212,9 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
         f = []
         ideas = (script.get("ideas") or {}).get(cut, [])
         meas = {r["id"]: r for r in mix.get("ideas", [])}
-        x = R.read_audio(mixwav) if mixwav and not preview else None
+        x = R.read_audio(mixwav) if mixwav and not preview and Path(mixwav).exists() else None
+        if x is None and not preview:
+            f.append(f"no final mix audio ({Path(mixwav).name if mixwav else '<cut>-mix.wav'}): quiet ±{QUIET} s not re-measured")
         if x is not None:
             fdb = R.frame_db(x); speech = float(np.percentile(fdb, 95)) if len(fdb) else 0
         mstart = {l["id"]: l["start"] for l in mix.get("lines", [])}
@@ -285,7 +287,8 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
         L = byid.get(lid, {})
         if len(ws) < 2:
             continue
-        wpm = round(len(ws) * 60 / max(0.1, ws[-1][2] - ws[0][1]))
+        nw = sum(max(1, len(R.words_of(w[0]))) for w in ws)   # an aligner token holding two words counts as two
+        wpm = round(nw * 60 / max(0.1, ws[-1][2] - ws[0][1]))
         if (L.get("new") or L.get("kind") == "primer") and wpm > TERM_WPM:
             pf.append(f"{lid}: {wpm:.0f} wpm on a term line > {TERM_WPM}")
         elif not WPM_RANGE[0] <= wpm <= WPM_RANGE[1]:
@@ -317,9 +320,26 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
     else:
         res["frames"] = item(auto="na", note="--preview or no video"); res["loudness"] = item(auto="na", note="--preview or no video")
     ok = all(v["auto"] != "fail" for v in res.values())
-    return {"items": res, "ok": ok, "ran": time.strftime("%Y-%m-%d %H:%M"), "tool": f"tools/episode/render_check.py @ {R.git_sha()}", "cut": cut,
+    why = ([f"--only {','.join(sorted(only))}"] if only else []) + (["--preview"] if preview else []) + ([] if video else ["no video"]) \
+        + [f"{k} not run" for k in ("MM1", "MM2", "MM3", "MM4", "MM5", "MM6", "MM7", "MM8", "pace", "frames", "loudness") if k not in res or res[k]["auto"] == "na" and k in ("frames", "loudness")]
+    return {"items": res, "ok": ok, "complete": not why, "incomplete": why, "ran": time.strftime("%Y-%m-%d %H:%M"), "tool": f"tools/episode/render_check.py @ {R.git_sha()}", "cut": cut,
             "video": Path(video).name if video else None, "video_sha256": R.sha256(video) if video and Path(video).exists() else None,
             "pending": sorted(k for k, v in res.items() if v["human"] == "pending")}
+
+
+def version_match(man, mdir, read, video):
+    """The check must be of the version that ships (G-Eng r2): the video is that version's master or a rendition, and every
+    input read here still has the sha256 the manifest recorded when the version was built."""
+    f = []
+    if video and Path(video).exists():
+        shas = {(man.get("master") or {}).get("sha256")} | {r.get("sha256") for r in man.get("renditions", [])}
+        if R.sha256(video) not in shas:
+            f.append(f"{Path(video).name} is not this version's master or a rendition (sha256 differs)")
+    rec = {Path(k).name: v for k, v in (man.get("inputs") or {}).items()}
+    for p in read:
+        if p and Path(p).exists() and Path(p).name in rec and R.sha256(p) != rec[Path(p).name]:
+            f.append(f"{Path(p).name} changed since {man.get('cut')} v{man.get('version')} was built — check that version's inputs or build a new version")
+    return f
 
 
 def carry_signoff(new, old):
@@ -345,8 +365,14 @@ def sign(rc, who, verdicts):
             errs.append(f"{k}: verdict must be pass or fail"); continue
         it.update(human=v, signed_by=who, signed_at=time.strftime("%Y-%m-%d %H:%M"))
     rc["pending"] = sorted(k for k, v in rc["items"].items() if v["human"] == "pending")
-    rc["signed_off"] = rc["ok"] and not rc["pending"] and all(v["human"] != "fail" for v in rc["items"].values())
+    rc["signed_off"] = signed_off(rc)
     return errs
+
+
+def signed_off(rc):
+    """Publishable only after a full run (every item, real video, frames + loudness measured — no --only/--preview), all auto
+    items green, every human item signed, none failed (G-Learn r2)."""
+    return bool(rc.get("complete")) and rc["ok"] and not rc["pending"] and all(v["human"] != "fail" for v in rc["items"].values())
 
 
 def report(r):
@@ -461,7 +487,8 @@ def selftest():
     for k, v in fx.items():
         R.jsave(d / f"{k}.json", v)
     (d / "lesson.chapters.vtt").write_text(ch, encoding="utf-8"); (d / "lesson.vtt").write_text(cap, encoding="utf-8")
-    R.jsave(d / "lesson-mix.json", fx["mix"]); R.jsave(d / "m.json", {"cut": "lesson", "published": False})
+    R.jsave(d / "lesson-mix.json", fx["mix"]); R.jsave(d / "m.json", {"cut": "lesson", "version": "01", "published": False, "renditions": [],
+                           "master": {"file": "lesson.mp4", "sha256": R.sha256(d / "lesson.mp4")}, "inputs": {}})
     base = [sys.executable, __file__, "--cut", "lesson", "--render", str(d), "--video", str(d / "lesson.mp4"), "--script", str(d / "script.json"),
             "--manifest", str(d / "m.json"), "--captions", str(d / "lesson.vtt")]
     r1 = subprocess.run(base + ["--dry-run"], capture_output=True, text=True)
@@ -476,6 +503,13 @@ def selftest():
     rp = publish_copy.run(d / "m.json", d / "F")
     T.check("end to end: check → --sign → publish_copy accepts and publishes", not rp["errors"] and R.jload(d / "m.json")["published"] is True, rp["errors"])
     T.check("missing overlay.json → inputs fail", not run(dict(fx, overlay={}), preview=True)["ok"])
+    man_v = {"cut": "lesson", "version": "01", "master": {"sha256": R.sha256(d / "lesson.mp4")}, "renditions": [], "inputs": {"x/overlay.json": R.sha256(d / "overlay.json")}}
+    T.check("version match: same video + inputs → ok", version_match(man_v, d, [d / "overlay.json"], d / "lesson.mp4") == [])
+    man_v["inputs"]["x/overlay.json"] = "0" * 64; man_v["master"]["sha256"] = "1" * 64
+    vm = version_match(man_v, d, [d / "overlay.json"], d / "lesson.mp4")
+    T.check("version match: other video or a changed input → named", len(vm) == 2 and "not this version" in vm[0] and "changed since" in vm[1], vm)
+    rp_ = run(fx, preview=True); sign(rp_, "LD", {k: "pass" for k in rp_["pending"]})
+    T.check("--preview / --only result can't be signed off, even with every human item signed", not rp_["complete"] and not rp_["signed_off"], rp_.get("incomplete"))
     r3 = subprocess.run(base, capture_output=True, text=True)
     T.check("a published manifest is never rewritten (H7)", r3.returncode != 0 and "published" in (r3.stdout + r3.stderr), r3.stdout[-300:])
     T.done()
@@ -515,12 +549,20 @@ def main():
     video = a.video or (man and man.get("renditions") and str(Path(a.manifest).parent / man["renditions"][0]["file"]))
     rd_ = lambda opt, name: Path(opt) if opt else rd / name
     rt = lambda p: p.read_text(encoding="utf-8") if p.exists() else None
-    r = check(cut, R.jload(a.script), R.jload(rd_(a.overlay, "overlay.json"), {}), R.jload(rd_(a.timings, "timings.json"), {}),
-              R.jload(rd_(a.mix, f"{cut}-mix.json")), rd / f"{cut}-mix.wav", video, rt(rd_(a.chapters, f"{cut}.chapters.vtt")),
-              rt(rd_(a.captions, f"{cut}.vtt")), R.jload(a.shots, {}), R.only_set(a), a.preview)
+    sf = (man or {}).get("side_files", {}); mdir = Path(a.manifest).parent if a.manifest else rd
+    ver_ = lambda key, opt, name: Path(opt) if opt else (mdir / sf[key]["file"] if key in sf else rd / name)   # the version's own copy ships
+    reads = [rd_(a.overlay, "overlay.json"), rd_(a.timings, "timings.json"), rd_(a.mix, f"{cut}-mix.json"), rd / f"{cut}-mix.wav"]
+    r = check(cut, R.jload(a.script), R.jload(reads[0], {}), R.jload(reads[1], {}), R.jload(reads[2], {}), reads[3], video,
+              rt(ver_("chapters.vtt", a.chapters, f"{cut}.chapters.vtt")), rt(ver_("vtt", a.captions, f"{cut}.vtt")), R.jload(a.shots, {}), R.only_set(a), a.preview)
+    if man is not None:
+        vm = version_match(man, mdir, reads, video)
+        if vm:
+            r["items"]["inputs"]["fails"] += vm; r["items"]["inputs"]["auto"] = "fail"; r["ok"] = False
     report(r)
     if man is not None and not a.dry_run:
-        r = carry_signoff(r, man.get("render_check")); r["signed_off"] = r["ok"] and not r["pending"] and all(v["human"] != "fail" for v in r["items"].values())
+        r = carry_signoff(r, man.get("render_check")); r["signed_off"] = signed_off(r)
+        if not r["complete"]:
+            print("partial check (" + "; ".join(r["incomplete"]) + "): recorded, but it can't be signed off — run the full check")
         man["render_check"] = r; R.jsave(a.manifest, man); print("→", a.manifest, "· pending sign-off:", r["pending"])
     sys.exit(0 if r["ok"] else 1)
 

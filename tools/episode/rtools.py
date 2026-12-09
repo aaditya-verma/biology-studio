@@ -275,3 +275,14 @@ def tone_words(spec, sr=SR, noise_db=-70.0, seed=7):
         env = np.minimum(1, np.minimum(t, (i1 - i0) / sr - t) / 0.01)
         x[i0:i1] += (0.3 * np.sin(2 * np.pi * f * t) * env).astype(np.float32)
     return x
+
+
+if __name__ == "__main__":   # a library; --selftest checks the pure helpers (every script takes it, I5)
+    if "--selftest" not in sys.argv:
+        raise SystemExit("rtools.py is the shared helper library for tools/episode render tools; run --selftest")
+    T = Selftest("rtools")
+    T.check("words_of: a lone dash is not a word, '1.5' is two", words_of("a – b 1.5") == ["a", "b", "1", "5"], words_of("a – b 1.5"))
+    T.check("vtt_ts / yt_ts", vtt_ts(61.25) == "00:01:01.250" and yt_ts(61.25) == "1:01", (vtt_ts(61.25), yt_ts(61.25)))
+    T.check("concat_line escapes a quote", concat_line("it's.mp4").strip().endswith("it'\\''s.mp4'"), concat_line("it's.mp4"))
+    T.check("loud_ok: −14 / −1.5 pass, TP −0.5 fails", loud_ok({"I": -14.1, "TP": -1.5}) and not loud_ok({"I": -14, "TP": -0.5}))
+    T.done()

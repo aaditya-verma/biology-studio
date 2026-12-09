@@ -93,6 +93,13 @@ def run(a):
         sizes = {tuple(s["size"]) for s in log["shots"] if s.get("size")}
         if len(sizes) > 1 or (sizes and log.get("size") and sizes != {tuple(log["size"])}):
             errs.append(f"shot clips at mixed sizes {sorted(sizes)}: re-render them at the plan size")
+        if log.get("errors"):
+            errs.append(f"shots-log has {len(log['errors'])} error(s) from its last run: fix and re-render first")
+        miss = [i for i in log.get("plan_ids", []) if i not in {s["id"] for s in log["shots"]}]
+        if miss:
+            errs.append(f"plan shots missing from the shots-log: {', '.join(miss)} (G-Eng r2: a failed shot must not drop out of the cut)")
+    if not a.preview and mix.get("preview"):
+        errs.append(f"{mixjson.name} is a --preview mix (not loudness-normalised): re-run mix.py without --preview")
     if not a.preview and not (a.voice and a.timings):
         errs.append("a published version needs --voice and --timings (H7: voice version, word timings)")
     adur = len(R.read_audio(mixwav)) / R.SR
@@ -246,6 +253,12 @@ def selftest():
     lg = R.jload(d / "shots-log.json"); lg["shots"][1].update(preview=True, size=[320, 180]); R.jsave(d / "shots-prev.json", lg)
     e = run(args(shots_log=str(d / "shots-prev.json"), dry_run=True))
     T.check("a --preview shot in the log → error", any("--preview shots" in x for x in e), e)
+    lg = R.jload(d / "shots-log.json"); lg.update(plan_ids=[s["id"] for s in lg["shots"]] + ["S99"], errors=["S99: 0 / 12 frames"]); R.jsave(d / "shots-miss.json", lg)
+    e = run(args(shots_log=str(d / "shots-miss.json"), dry_run=True))
+    T.check("a failed plan shot (log errors, shot missing) → error, not a silent drop", any("missing from the shots-log" in x for x in e) and any("error(s) from its last run" in x for x in e), e)
+    mj = R.jload(d / "lesson-mix.json"); R.jsave(d / "lesson-mix.json", dict(mj, preview=True))
+    e = run(args(dry_run=True)); R.jsave(d / "lesson-mix.json", mj)
+    T.check("a --preview mix → error for a published version", any("--preview mix" in x for x in e), e)
     # Short with burned captions, out folder with ':' in its name (Windows drive-letter case)
     (d / "short.ass").write_text("[Script Info]\nScriptType: v4.00+\nPlayResX: 720\nPlayResY: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Cap,Sans,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,1,0,0,0,100,100,0,0,3,2,0,2,60,60,300,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.10,0:00:03.00,Cap,,0,0,0,,GERM LAYERS\n", encoding="utf-8")
     R.jsave(d / "short-mix.json", {"cut": "short", "dur_s": 3.9, "lines": [], "ideas": []}); shutil.copyfile(d / "lesson-mix.wav", d / "short-mix.wav")

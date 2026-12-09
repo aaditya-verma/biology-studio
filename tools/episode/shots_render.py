@@ -92,7 +92,7 @@ def run(plan, outdir, only=None, preview=False, force=False, dry=False):
         print(f"  {s['id']}: {len(frames)} frames, {rec['s_per_frame']} s/frame")
     if not dry:
         order = [s["id"] for s in plan["shots"]]
-        log = {"spec": 1, "cut": plan["cut"], "fps": fps, "size": [W, H], "preview": preview,
+        log = {"spec": 1, "cut": plan["cut"], "fps": fps, "size": [W, H], "preview": preview, "plan_ids": order,
                "shots": [have[i] for i in order if i in have], "errors": errs, "tool": f"tools/episode/shots_render.py @ {R.git_sha()}"}
         R.jsave(logp, log)
     return {"errors": errs, "done": [d["id"] for d in done]}

@@ -133,9 +133,10 @@ def mix_cut(script, voice, cut, base, out, music=None, room=None, layout=None, t
             mus.append({"file": c["file"], "start": c["start"], "end": round(c_end, 3), "gain_db": c.get("gain_db", -18), "resolves": c.get("resolves", [])})
             for r in brk:
                 if "pause_at" in r and not r["segment_end"]:
+                    g0, g1 = r.get("gap", [r["pause_at"], r["pause_at"]])   # the whole held gap, not just pause_at (G-Learn r2)
                     for kind, at in events:
-                        if abs(at - r["pause_at"]) <= MUSIC_GUARD and not (kind == "start" and at < 0.5) and not (kind == "end" and at >= dur - 0.5):
-                            errs.append(f"{r['id']}: music {kind} at {at:.2f} s within {MUSIC_GUARD} s of a mid-segment pause ({r['pause_at']:.2f} s) — never a cadence")
+                        if g0 - MUSIC_GUARD <= at <= g1 + MUSIC_GUARD and not (kind == "start" and at < 0.5) and not (kind == "end" and at >= dur - 0.5):
+                            errs.append(f"{r['id']}: music {kind} at {at:.2f} s within {MUSIC_GUARD} s of a mid-segment pause (gap {g0:.2f}–{g1:.2f} s) — never a cadence")
         M *= G
     mixed = N + Rt + M
     # per-break measures on the mix
@@ -149,8 +150,9 @@ def mix_cut(script, voice, cut, base, out, music=None, room=None, layout=None, t
         if r["room_tone_ms"] < ROOM_MIN_MS:
             errs.append(f"{r['id']}: room tone {r['room_tone_ms']} ms < {ROOM_MIN_MS} ms")
         p = int(r["pause_at"] * 100)
-        r["music_db"] = round(float(mdb[min(p, len(mdb) - 1)]), 1) if music and mus else None
-        if music and mus and r["music_db"] is not None and r["music_db"] < SILENT_DB and any(m_["start"] < r["pause_at"] < m_["end"] for m_ in mus):
+        under = music and mus and any(m_["start"] < r["pause_at"] < m_["end"] for m_ in mus)   # null when no cue plays here
+        r["music_db"] = round(float(mdb[min(p, len(mdb) - 1)]), 1) if under else None
+        if under and r["music_db"] < SILENT_DB:
             errs.append(f"{r['id']}: music drops out at the pause")
     peak = float(np.max(np.abs(mixed))) if n else 0
     res = {"spec": 1, "cut": cut, "sr": sr, "dur_s": round(dur, 3),
@@ -209,6 +211,9 @@ def selftest():
     m_bad = {"_base": str(d), "cues": [{"file": "pad.wav", "start": 0.0, "gain_db": -12, "resolves": [p1]}]}
     r4, _ = mix_cut(script, voice, "lesson", d, d, music=m_bad)
     T.check("music resolve at a mid-segment pause → error", any("never a cadence" in e for e in r4["errors"]), r4["errors"])
+    g0 = res["ideas"][0]["gap"][0]
+    r4b, _ = mix_cut(script, voice, "lesson", d, d, music={"_base": str(d), "cues": [{"file": "pad.wav", "start": 0.0, "gain_db": -12, "resolves": [g0 + 0.2]}]})
+    T.check("music resolve early in the held gap (far from pause_at) → error", any("never a cadence" in e for e in r4b["errors"]), (g0, p1, r4b["errors"]))
     m_ok = {"_base": str(d), "cues": [{"file": "pad.wav", "start": 0.0, "gain_db": -12, "resolves": [p2]}]}
     r5, mx5 = mix_cut(script, voice, "lesson", d, d, music=m_ok)
     T.check("music resolve at a segment end → allowed", not r5["errors"], r5["errors"])
