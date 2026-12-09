@@ -28,7 +28,8 @@ def plan(man, mpath):
 def run(mpath, to, only=None, dry=False, preview=False):
     man = R.jload(mpath); to = Path(to); rep = {"manifest": Path(mpath).name, "to": str(to), "at": time.strftime("%Y-%m-%d %H:%M"), "files": [], "errors": []}
     rc = man.get("render_check") or {}
-    if not rc.get("signed_off"):
+    recheck = rc.get("complete") and rc.get("ok") and not rc.get("pending") and all(v.get("human") != "fail" for v in (rc.get("items") or {}).values())
+    if not (rc.get("signed_off") and recheck):   # the stored flag is recomputed, not trusted (G-Learn r3 NIT)
         rep["errors"].append("render check not passed and signed off (render_check.py, then --sign) — not published"
                              + (f"; pending: {rc.get('pending')}" if rc.get("pending") else ""))
     if man.get("errors"):   # renditions' own errors (preview shots, mixed sizes, loudness, MB/min …) block publishing (G-Eng r2)
@@ -87,7 +88,10 @@ def selftest():
     mp = src / "manifest-lesson-v01.json"; R.jsave(mp, man)
     rep = run(mp, d / "U")
     T.check("unsigned render check → refused, nothing copied", any("signed off" in e for e in rep["errors"]) and not (d / "U").exists(), rep)
-    man["render_check"] = {"ok": True, "pending": [], "signed_off": True}; man["errors"] = ["720p: 13.0 MB/min > 12 (H8)"]; R.jsave(mp, man)
+    man["render_check"] = {"ok": True, "complete": True, "pending": [], "signed_off": True, "items": {}}; man["errors"] = ["720p: 13.0 MB/min > 12 (H8)"]; R.jsave(mp, man)
+    hand = json.loads(json.dumps(man)); hand["errors"] = []; hand["render_check"]["complete"] = False; R.jsave(src / "hand.json", hand)
+    rep = run(src / "hand.json", d / "U")
+    T.check("signed_off flag set by hand on a partial check → refused", any("signed off" in e for e in rep["errors"]) and not (d / "U").exists(), rep)
     rep = run(mp, d / "U")
     T.check("signed off but renditions recorded errors → refused", any("from renditions.py" in e for e in rep["errors"]) and not (d / "U").exists(), rep)
     man["errors"] = []; R.jsave(mp, man)

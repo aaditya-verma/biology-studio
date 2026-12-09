@@ -180,7 +180,8 @@ def run(a):
         if p.exists() and not (suf == "ass" and cut != "short"):
             dst = R.safe_target(vdir / f"{cut}-v{ver}.{suf}"); shutil.copyfile(p, dst)
             side[suf] = {"file": dst.name, "from": p.name, "bytes": dst.stat().st_size, "sha256": R.sha256(dst)}
-    for p in [mixwav, mixjson, a.shots_log, a.video, a.voice, a.timings, a.overlay, a.chapters, a.burn]:
+    rdir_ = Path(a.mix).parent   # overlay/timings in the render folder are recorded even when not passed (render_check's version match, G-Eng r3)
+    for p in [mixwav, mixjson, a.shots_log, a.video, a.voice, a.timings or rdir_ / "timings.json", a.overlay or rdir_ / "overlay.json", a.chapters, a.burn]:
         if p and Path(p).exists():
             inputs[str(p)] = R.sha256(p)
     man = {"spec": 1, "episode": a.episode, "cut": cut, "version": ver, "created": time.strftime("%Y-%m-%d %H:%M"), "scene_hash": sh, "inputs": inputs,
