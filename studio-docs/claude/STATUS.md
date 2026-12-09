@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
-- Build lock: free since 28 Nov 2026, 03:18 IST (released by `Bio · Build · M1b v8 install`, run stopped before install; laptop clone, route B).
+- Build lock: Aaditya · Bio · Fix · look-gap rows · 9 Dec 2026, 18:58 IST (cloud clone, route A, lock lane)
 
 ## Now
 - **⚠ Laptop drives not safe — M1V8 parked** (28 Nov, `Bio · Build · M1b v8 install`): during the start scans Windows found and repaired NTFS corruption on **D:** 61 times; the Seagate (D:) has 147 bad-block events and **F:** had lost writes on 25 Nov. Get-PhysicalDisk still says Healthy. No GPU step (M1V8, R1) until **M1V8.q1**: back up D:, `chkdsk D: /scan`, plan a new drive, check F:. No tracked repo file is damaged; cloud-clone steps (R1T) can go on.
