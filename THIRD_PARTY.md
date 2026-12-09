@@ -14,10 +14,13 @@ Licences marked ✔ were checked against the project's own licence file; the res
 | pypdf | `tools/indexer` | BSD-3-Clause | pip |
 | Poppler (pdftotext) | `tools/indexer` | GPL-2.0+ | Laptop (external program) |
 | Blender 4.2 LTS+ | `A_blender` | GPL-3.0+ (our scripts and renders are ours) | Laptop |
-| ffmpeg | kit encodes | LGPL/GPL (build-dependent) | Laptop |
+| ffmpeg | kit encodes; `tools/episode` render tools (mix, loudness, renditions, render check) + their CI selftests (apt) | LGPL/GPL (build-dependent) | Laptop · CI (apt) |
 | NumPy | kit; `tools/stills` (image compare) | BSD-3-Clause | pip |
 | Pillow | `common/overlay.py`; layout-check contact sheets | MIT-CMU (HPND) | pip |
-| PyTorch | `D_tts` | BSD-3-Clause | pip |
+| PyTorch | `D_tts`; `tools/episode/voice_parler.py`, `timing.py --method ctc` (R1T) | BSD-3-Clause | pip |
+| Indic Parler-TTS (`ai4bharat/indic-parler-tts`, speaker Thoma; fp16 copy) | S1E01 narration — `tools/episode/voice_parler.py` (D-045 V-d) | Apache-2.0 ≈ (gated on Hugging Face; accepted on the owner's account) | Laptop (`models/`, never committed) |
+| parler_tts 0.2.2 · transformers 4.46.1 · sentencepiece | `apps/venv-parler` for `voice_parler.py` | Apache-2.0 ≈ · Apache-2.0 ≈ · Apache-2.0 ≈ | Laptop (venv) |
+| torchaudio + wav2vec2 ASR base 960h (`WAV2VEC2_ASR_BASE_960H`, fairseq weights) | forced aligner — `tools/episode/timing.py --method ctc` (R1T) | BSD-2-Clause ≈ · MIT ≈ (fairseq) | Laptop (venv; weights downloaded on first use) |
 | soundfile | `D_tts` | BSD-3-Clause | pip |
 | Kokoro-82M + `af_heart` | `D_tts` (V-a) | Apache-2.0 | Laptop `models/` |
 | Piper + `en_US-ryan-high` | `D_tts` (V-b) | GPL-3.0 (engine); voice per its MODEL_CARD | Laptop `models/` |

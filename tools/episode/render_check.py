@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""render_check — the auto half of the G-Learn MM checklist (MM1–MM8, playbook §2; D-107 (3)) on a FINAL render + FINAL mix (R1),
+never the scratch. Writes its result into the manifest (H7, docs/episode-spec.md §5); the learning designer signs the human items
+(H2 — never this tool). Engine-agnostic (D-111 a): it reads the picture, the mix and the overlay track, never the renderer.
+Inputs (all from the render folder; spec §5): the video (a rendition or the master), <cut>-mix.wav + <cut>-mix.json, timings.json,
+overlay.json, script.json (ideas, primer, new terms), <cut>.chapters.vtt, the caption VTT (MM7 transcript), shots.json (MM1).
+  MM1 words   labels ≤ 3 · Check chips ≤ 3 · titles ≤ 4 · other strings ≤ 4 (captions, credits, honesty/media tags, day/scale stamps excepted, D8)
+  MM2 place   text's near edge ≤ 12 % of the short side from the dot · Lesson: outside the subject's box (unless `ctx_ok`, §6b.2) ·
+              no box overlap and no leader crossing among labels on screen together · human spot check at 210 px high and at 1080
+  MM3 onset   fade-in −0.3 … +0.5 s from the term's spoken onset (final word timings) · reports max |Δ|
+  MM4 dwell   full opacity ≥ 1.5 s (Lesson) / ≥ 1.0 s (Short)
+  MM5 redund. no burned-in captions in Lessons · no on-screen string ≥ 4 words that the voice says at that time · human
+  MM6 focus   ≤ 1 accent ring and ≤ 1 moving focus at a time (auto from the overlay track) · clutter dimming: human
+  MM7 spoken  every label's term is spoken in the MM3 window and is in the caption text there
+  MM8 breaks  per idea break (mix.json): hold ≥ 1.5 s, no speech ±0.3 s (re-measured on the final mix audio), room tone ≥ 300 ms, music
+              not dropped, chapters.vtt = one cue per idea ending at the measured pause; each primer part labelled + named in the
+              MM3 window · listen: human
+  pace        term lines (new[] or primer) ≤ 165 wpm (fail) · every line 130–150 wpm (H6, warn)
+  frames      video size/fps, duration = mix ±0.1 s, a sampled frame per label shows it (vs just before its fade-in)
+  loudness    the video's audio −14 ±0.5 LUFS, true peak ≤ −1 dBTP (H6)
+Usage: python tools/episode/render_check.py --cut lesson --render <render folder> [--video f.mp4] [--manifest manifest-lesson-v01.json]
+         [--script …] [--shots …] [--captions lesson.vtt] [--only MM2,MM3] [--preview (skip frames + loudness)] [--debug] [--dry-run (no manifest write)]
+       python tools/episode/render_check.py --selftest
+Exit 1 if any auto item fails. EDIT: limits below (copied from D-107; change them only with a D-entry)."""
+import json, re, sys, time
+from pathlib import Path
+import rtools as R
+
+LABEL_WORDS, CHIP_WORDS, TITLE_WORDS, OTHER_WORDS = 3, 3, 4, 4          # EDIT: MM1 (D-107 (2), D8)
+DIST = 0.12                                                            # EDIT: MM2, share of the frame's short side
+ONSET = (-0.3, 0.5)                                                    # EDIT: MM3 (s, fade-in minus word onset)
+DWELL = {"lesson": 1.5, "general": 1.5, "short": 1.0}                  # EDIT: MM4 (s)
+BREAK_HOLD, QUIET, ROOM_MIN_MS = 1.5, 0.3, 300                         # EDIT: MM8
+TERM_WPM, WPM_RANGE = 165, (130, 150)                                  # EDIT: pace (D-108 carried; H6)
+DUR_TOL, FRAME_DIFF = 0.1, 4.0                                         # EDIT: frames: duration tolerance (s), mean |Δ| (0–255) that shows a label
+EXEMPT = {"caption", "credit", "tag", "stamp"}                         # MM1/MM5 exceptions (D8: captions, credits, honesty/media tags, day/scale)
+LESSON_CUTS = {"lesson", "general"}
+DEFAULT_SCRIPT = R.REPO / "content/E/episodes/S1E01/script.json"; DEFAULT_SHOTS = R.REPO / "content/E/episodes/S1E01/shots.json"
+
+nwords = lambda s: len([w for w in re.split(r"\s+", s.strip()) if re.search(r"[A-Za-z0-9]", w)])
+
+
+def item(auto="pass", human="na", fails=None, note=""):
+    fails = fails or []
+    return {"auto": ("fail" if fails else auto), "human": human, "fails": fails, "note": note}
+
+
+def vtt_cues(text):
+    cues = []
+    for m in re.finditer(r"(\d+:\d\d:\d\d\.\d+|\d\d:\d\d\.\d+) --> (\d+:\d\d:\d\d\.\d+|\d\d:\d\d\.\d+)[^\n]*\n(.*?)(?:\n\n|\Z)", text, re.S):
+        def s(t):
+            p = [float(x) for x in t.split(":")]
+            return p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0] * 60 + p[1]
+        cues.append({"start": s(m.group(1)), "end": s(m.group(2)), "text": m.group(3).strip()})
+    return cues
+
+
+def seg_cross(p1, p2, q1, q2):
+    def o(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    return o(p1, p2, q1) * o(p1, p2, q2) < 0 and o(q1, q2, p1) * o(q1, q2, p2) < 0
+
+
+def box_dist(pt, b):
+    dx = max(b[0] - pt[0], 0, pt[0] - b[2]); dy = max(b[1] - pt[1], 0, pt[1] - b[3])
+    return (dx * dx + dy * dy) ** 0.5
+
+
+def overlap(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=None, captions=None, shots=None, only=None, preview=False):
+    import numpy as np
+    res = {}; labels = overlay.get("labels", []) if overlay else []
+    W, H = (overlay or {}).get("size", [1920, 1080]); S = min(W, H)
+    lines = script["scripts"][cut]; byid = {L["id"]: L for L in lines}
+    starts = {l["id"]: l["start"] for l in mix.get("lines", [])}
+    words = []
+    for lid, L in (timings or {}).get("lines", {}).items():
+        if lid in starts:
+            words += [(R.norm(w), starts[lid] + a, starts[lid] + b, lid) for w, a, b in L["w"]]
+    words.sort(key=lambda x: x[1])
+
+    def onset(term, near):
+        t = [R.norm(x) for x in R.words_of(term)]
+        hits = [words[i][1] for i in range(len(words) - len(t) + 1) if [w[0] for w in words[i:i + len(t)]] == t]
+        return min(hits, key=lambda h: abs(h - near)) if hits else None
+    want = lambda k: not only or k in only
+    # MM1
+    if want("MM1"):
+        f = []
+        for lb in labels:
+            if nwords(lb["text"]) > LABEL_WORDS:
+                f.append(f"label {lb['id']} '{lb['text']}' > {LABEL_WORDS} words")
+        for s in (overlay or {}).get("strings", []):
+            k = s.get("kind", "other"); n = nwords(s["text"])
+            lim = CHIP_WORDS if k == "check" else TITLE_WORDS if k == "title" else LABEL_WORDS if k == "label" else None if k in EXEMPT else OTHER_WORDS
+            if lim is not None and n > lim:
+                f.append(f"{k} '{s['text']}' {n} words > {lim}")
+        for I in (script.get("ideas") or {}).get(cut, []):
+            if nwords(I.get("title", "")) > TITLE_WORDS:
+                f.append(f"idea title {I['id']} > {TITLE_WORDS} words")
+        for sh in (shots or {}).get("shots", []):
+            for t in sh.get("labels", []):
+                if nwords(t) > LABEL_WORDS:
+                    f.append(f"shots.json {sh['id']} label '{t}' > {LABEL_WORDS} words")
+        res["MM1"] = item(fails=f)
+    # MM2
+    if want("MM2"):
+        f = []
+        for lb in labels:
+            d = box_dist(lb["dot"], lb["box"])
+            if d > DIST * S:
+                f.append(f"{lb['id']}: text {d:.0f} px from its dot > {DIST:.0%} of {S} px ({DIST * S:.0f} px)")
+            if cut in LESSON_CUTS and lb.get("subject") and overlap(lb["box"], lb["subject"]) and not lb.get("ctx_ok"):
+                f.append(f"{lb['id']}: text on the subject (Lesson: outside its outline)")
+        for i, a in enumerate(labels):
+            for b in labels[i + 1:]:
+                if a["t_in"] < b["t_out"] + 0.3 and b["t_in"] < a["t_out"] + 0.3:
+                    if overlap(a["box"], b["box"]):
+                        f.append(f"{a['id']} and {b['id']}: boxes overlap")
+                    la, lb_ = a.get("leader") or [a["dot"]], b.get("leader") or [b["dot"]]
+                    if any(seg_cross(p, q, u, v) for p, q in zip(la, la[1:]) for u, v in zip(lb_, lb_[1:])):
+                        f.append(f"{a['id']} and {b['id']}: leaders cross")
+        res["MM2"] = item(fails=f, human="pending", note="spot check at 210 px high and at 1080")
+    # MM3 + MM7
+    deltas = []
+    cues = vtt_cues(captions) if captions else None
+    f3, f7 = [], []
+    for lb in labels:
+        tw = onset(lb.get("term") or lb["text"], lb["t_in"])
+        if tw is None:
+            f7.append(f"{lb['id']}: term '{lb.get('term') or lb['text']}' never spoken"); continue
+        dl = lb["t_in"] - tw; deltas.append(abs(dl))
+        if not ONSET[0] - 1e-6 <= dl <= ONSET[1] + 1e-6:
+            f3.append(f"{lb['id']}: fade-in {dl:+.2f} s from the word (window {ONSET[0]}…+{ONSET[1]})")
+            f7.append(f"{lb['id']}: term not spoken inside the MM3 window")
+        if cues is not None:
+            near = [c for c in cues if c["start"] - 0.05 <= tw <= c["end"] + 0.05]
+            if not any(R.norm(lb.get("term") or lb["text"]) in R.norm(c["text"]) for c in near):
+                f7.append(f"{lb['id']}: term not in the captions at {tw:.2f} s")
+    if want("MM3"):
+        res["MM3"] = item(fails=f3, note=f"max |Δ| {max(deltas):.2f} s" if deltas else "no labels")
+    if want("MM7"):
+        res["MM7"] = item(fails=f7, note="" if cues is not None else "no caption file given: transcript part not checked")
+    # MM4
+    if want("MM4"):
+        lim = DWELL.get(cut, 1.5)
+        res["MM4"] = item(fails=[f"{lb['id']}: dwell {lb['t_out'] - lb['t_full']:.2f} s < {lim} s" for lb in labels if lb["t_out"] - lb["t_full"] < lim - 1e-6])
+    # MM5
+    if want("MM5"):
+        f = []
+        if cut in LESSON_CUTS and (overlay or {}).get("burned_captions"):
+            f.append("burned-in captions in a Lesson (VTT toggles only)")
+        for s in (overlay or {}).get("strings", []):
+            if s.get("kind") in EXEMPT or nwords(s["text"]) < 4:
+                continue
+            said = " ".join(w[0] for w in words if s.get("t0", 0) - 2 <= w[1] <= s.get("t1", 1e9) + 2)
+            if R.norm(s["text"]) and R.norm(s["text"]) in R.norm(said).replace(" ", ""):
+                f.append(f"'{s['text']}' repeats the voice")
+        res["MM5"] = item(fails=f, human="pending")
+    # MM6
+    if want("MM6"):
+        f = []
+        for kind in ("rings", "focus"):
+            ev = sorted([(x["t0"], 1) for x in (overlay or {}).get(kind, [])] + [(x["t1"], -1) for x in (overlay or {}).get(kind, [])], key=lambda e: (e[0], e[1]))
+            n = 0
+            for t, s in ev:
+                n += s
+                if n > 1:
+                    f.append(f"{n} {kind} at {t:.2f} s"); break
+        res["MM6"] = item(fails=f, human="pending", note="clutter dimmed (ctx): human")
+    # MM8
+    if want("MM8"):
+        f = []
+        ideas = (script.get("ideas") or {}).get(cut, [])
+        meas = {r["id"]: r for r in mix.get("ideas", [])}
+        x = R.read_audio(mixwav) if mixwav and not preview else None
+        if x is not None:
+            fdb = R.frame_db(x); speech = np.median(fdb[fdb > np.percentile(fdb, 70)]) if len(fdb) else 0
+        for k, I in enumerate(ideas[:-1]):
+            m = meas.get(I["id"])
+            if not m or "pause_at" not in m:
+                f.append(f"{I['id']}: no measured pause in the mix"); continue
+            g0, g1 = m["gap"]; p = m["pause_at"]
+            if g1 - g0 < BREAK_HOLD - 1e-6:
+                f.append(f"{I['id']}: hold {g1 - g0:.2f} s < {BREAK_HOLD} s")
+            if p - g0 < QUIET - 1e-6 or g1 - p < QUIET - 1e-6:
+                f.append(f"{I['id']}: speech within {QUIET} s of the pause")
+            if (m.get("room_tone_ms") or 0) < ROOM_MIN_MS:
+                f.append(f"{I['id']}: room tone {m.get('room_tone_ms')} ms < {ROOM_MIN_MS}")
+            if m.get("music_db") is not None and m["music_db"] < -90:
+                f.append(f"{I['id']}: music drops out at the pause")
+            if x is not None:
+                a, b = int((p - QUIET) * 100), int((p + QUIET) * 100); w = fdb[max(0, a): b]
+                if len(w) and (w.max() > speech - 20 or w.min() < -90):
+                    f.append(f"{I['id']}: final mix not quiet room tone at {p:.2f} ±{QUIET} s (max {w.max():.0f} dBFS vs speech {speech:.0f})")
+        for e in mix.get("errors", []):
+            f.append(f"mix: {e}")
+        if chapters is not None:
+            cu = vtt_cues(chapters)
+            if len(cu) != len(ideas):
+                f.append(f"chapters.vtt has {len(cu)} cues for {len(ideas)} ideas")
+            for c, I in zip(cu, ideas):
+                if c["text"] != I["title"]:
+                    f.append(f"chapter '{c['text']}' ≠ idea title '{I['title']}'")
+                m = meas.get(I["id"], {})
+                if "pause_at" in m and abs(c["end"] - m["pause_at"]) > 0.05:
+                    f.append(f"{I['id']}: chapter ends {c['end']:.2f} s, measured pause {m['pause_at']:.2f} s (D-108 d)")
+        elif ideas:
+            f.append("no chapters.vtt")
+        for part in ((script.get("primer") or {}).get(cut) or {}).get("parts", []):
+            lb = [l for l in labels if R.norm(l.get("term") or l["text"]) == R.norm(part["term"])]
+            ok = False
+            for l in lb:
+                tw = onset(part["term"], l["t_in"])
+                ok = ok or (tw is not None and ONSET[0] - 1e-6 <= l["t_in"] - tw <= ONSET[1] + 1e-6)
+            if not ok:
+                f.append(f"primer part '{part['term']}' not labelled + named inside the MM3 window")
+        res["MM8"] = item(fails=f, human="pending", note="listen: music ducked or sustained, never a cadence")
+    # pace
+    pf, pw = [], []
+    for lid in starts:
+        ws = [w for w in words if w[3] == lid]
+        L = byid.get(lid, {})
+        if len(ws) < 2:
+            continue
+        wpm = len(ws) * 60 / max(0.1, ws[-1][2] - ws[0][1])
+        if (L.get("new") or L.get("kind") == "primer") and wpm > TERM_WPM:
+            pf.append(f"{lid}: {wpm:.0f} wpm on a term line > {TERM_WPM}")
+        elif not WPM_RANGE[0] <= wpm <= WPM_RANGE[1]:
+            pw.append(f"{lid}: {wpm:.0f} wpm outside {WPM_RANGE[0]}–{WPM_RANGE[1]} (H6)")
+    res["pace"] = item(fails=pf, note="; ".join(pw[:8]) + (f" (+{len(pw) - 8} more)" if len(pw) > 8 else ""))
+    # frames + loudness
+    if video and not preview:
+        p = R.probe(video); f = []
+        if abs(p["duration"] - float(mix.get("dur_s", p["duration"]))) > DUR_TOL:
+            f.append(f"video {p['duration']:.2f} s vs mix {mix.get('dur_s')} s")
+        sx, sy = p["width"] / W, p["height"] / H
+        if abs(sx - sy) > 0.01:
+            f.append(f"video {p['width']}×{p['height']} not the overlay's aspect {W}×{H}")
+        for lb in labels:
+            if lb["t_in"] < 0.4:
+                continue
+            b = [int(lb["box"][0] * sx), int(lb["box"][1] * sy), int(lb["box"][2] * sx), int(lb["box"][3] * sy)]
+            on = R.grab_frame(video, (lb["t_full"] + lb["t_out"]) / 2).astype(float)[b[1]:b[3], b[0]:b[2]]
+            off = R.grab_frame(video, lb["t_in"] - 0.35).astype(float)[b[1]:b[3], b[0]:b[2]]
+            dd = float(abs(on - off).mean()) if on.size else 0
+            if dd < FRAME_DIFF:
+                f.append(f"{lb['id']}: no label visible in its box (mean |Δ| {dd:.1f})")
+        res["frames"] = item(fails=f, note=f"{p['width']}×{p['height']} @ {p['fps']} fps, {p['duration']:.2f} s")
+        if p["audio"]:
+            m = R.loud_measure(video); L = {"I": float(m["input_i"]), "TP": float(m["input_tp"])}
+            res["loudness"] = item(fails=[] if R.loud_ok(L) else [f"{L} misses −14 ±0.5 LUFS / TP ≤ −1 dBTP"], note=json.dumps(L))
+        else:
+            res["loudness"] = item(fails=["video has no audio"])
+    else:
+        res["frames"] = item(auto="na", note="--preview or no video"); res["loudness"] = item(auto="na", note="--preview or no video")
+    ok = all(v["auto"] != "fail" for v in res.values())
+    return {"items": res, "ok": ok, "ran": time.strftime("%Y-%m-%d %H:%M"), "tool": f"tools/episode/render_check.py @ {R.git_sha()}", "cut": cut,
+            "video": Path(video).name if video else None, "signed_by": None}
+
+
+def report(r):
+    for k, v in r["items"].items():
+        print(f"{k:9} auto {v['auto']:4}  human {v['human']:7}  {v['note']}")
+        for x in v["fails"]:
+            print("          FAIL", x)
+    print("render_check:", "PASS (auto)" if r["ok"] else "FAIL", "— human items wait for the learning designer's sign-off")
+
+
+def make_fixture_media(d, fx):
+    """Synthetic picture + mix for the fixture (generated, never committed): grey frame, a white box per label while it is on."""
+    import subprocess
+    ov, tim, mix = fx["overlay"], fx["timings"], fx["mix"]; W, H = ov["size"]; dur = mix["dur_s"]
+    starts = {l["id"]: l["start"] for l in mix["lines"]}
+    spec = [[starts[lid] + a, starts[lid] + b, 300] for lid, L in tim["lines"].items() for _, a, b in L["w"]]
+    import numpy as np
+    x = R.tone_words(spec, noise_db=-120)
+    n = int(dur * R.SR); x = np.pad(x, (0, max(0, n - len(x))))[:n]
+    from mix import pink
+    x = x + pink(n, -55)
+    R.write_wav(d / "pre.wav", x); R.loud_norm(d / "pre.wav", d / "lesson-mix.wav")
+    boxes = ",".join(f"drawbox=x={l['box'][0]}:y={l['box'][1]}:w={l['box'][2] - l['box'][0]}:h={l['box'][3] - l['box'][1]}:color=white:t=fill:enable='between(t,{l['t_in']},{l['t_out']})'"
+                     for l in ov["labels"])
+    subprocess.run(R.FF + ["-y", "-f", "lavfi", "-i", f"color=gray:s={W}x{H}:r={ov['fps']}:d={dur}", "-i", str(d / "lesson-mix.wav"), "-vf", boxes,
+                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-t", str(dur), str(d / "lesson.mp4")], check=True)
+    ideas = fx["script"]["ideas"]["lesson"]; me = {r["id"]: r for r in mix["ideas"]}; t0 = 0.0; ch = "WEBVTT\n\n"
+    for I in ideas:
+        t1 = me[I["id"]].get("pause_at", dur); ch += f"{I['id']}\n{R.vtt_ts(t0)} --> {R.vtt_ts(t1)}\n{I['title']}\n\n"; t0 = t1
+    cap = "WEBVTT\n\n" + "".join(f"{R.vtt_ts(starts[lid] + L['w'][0][1])} --> {R.vtt_ts(starts[lid] + L['w'][-1][2])}\n"
+                                 f"{' '.join(w for w, _, _ in L['w'])}\n\n" for lid, L in tim["lines"].items())
+    return ch, cap
+
+
+def selftest():
+    import copy, subprocess
+    T = R.Selftest("render_check"); d = T.tmp; FX = R.FIX / "render_check"
+    fx = {k: R.jload(FX / f"{k}.json") for k in ("script", "timings", "mix", "overlay")}
+    ch, cap = make_fixture_media(d, fx)
+    run = lambda f, **kw: check("lesson", f["script"], f["overlay"], f["timings"], f["mix"], d / "lesson-mix.wav", kw.get("video", d / "lesson.mp4"),
+                                kw.get("chapters", ch), kw.get("captions", cap), None, None, kw.get("preview", False))
+    r = run(fx)
+    T.check("clean fixture: every auto item passes", r["ok"], {k: v["fails"] for k, v in r["items"].items() if v["fails"]})
+    T.check("human items stay pending (signed by the learning designer, not the tool)", all(r["items"][k]["human"] == "pending" for k in ("MM2", "MM5", "MM6", "MM8")))
+
+    def mut(name, fn, key, **kw):
+        f = copy.deepcopy(fx); fn(f); rr = run(f, **kw)
+        T.check(f"{name} → {key} fails", rr["items"][key]["auto"] == "fail", {k: v["fails"] for k, v in rr["items"].items() if v["fails"]})
+    mut("4-word label", lambda f: f["overlay"]["labels"][1].update(text="The node sits here"), "MM1")
+    mut("5-word legend string", lambda f: f["overlay"]["strings"].append({"text": "one two three four five", "kind": "legend", "t0": 0, "t1": 1}), "MM1")
+    mut("label 60 px from its dot", lambda f: f["overlay"]["labels"][0].update(box=[260, 165, 375, 195]), "MM2")
+    mut("label on the subject (Lesson)", lambda f: f["overlay"]["labels"][0].update(box=[150, 165, 265, 195]), "MM2")
+    mut("two labels overlap", lambda f: f["overlay"]["labels"][1].update(t_in=1.0, t_full=1.3, box=[220, 170, 300, 200]), "MM2")
+    mut("fade-in 0.7 s late", lambda f: f["overlay"]["labels"][0].update(t_in=1.4), "MM3")
+    mut("fade-in 0.5 s early", lambda f: f["overlay"]["labels"][1].update(t_in=4.3), "MM3")
+    mut("dwell 1.2 s", lambda f: f["overlay"]["labels"][0].update(t_out=2.3), "MM4")
+    mut("burned captions in a Lesson", lambda f: f["overlay"].update(burned_captions=True), "MM5")
+    mut("two accent rings at once", lambda f: f["overlay"]["rings"].append({"t0": 5.0, "t1": 5.5}), "MM6")
+    mut("label term never spoken", lambda f: f["overlay"]["labels"][1].update(text="Notochord", term="notochord"), "MM7")
+    mut("term missing from the captions", lambda f: None, "MM7", captions=cap.replace("node", "nod"))
+    mut("idea hold 1.2 s", lambda f: f["mix"]["ideas"][0].update(gap=[3.4, 4.6]), "MM8")
+    mut("room tone 200 ms", lambda f: f["mix"]["ideas"][0].update(room_tone_ms=200), "MM8")
+    mut("chapter ends at _break, not the measured pause", lambda f: None, "MM8", chapters=ch.replace("00:00:04.300", "00:00:04.100"))
+    mut("primer part not labelled", lambda f: f["overlay"]["labels"][0].update(primer=False, term="layers", text="Layers"), "MM8")
+    mut("term line at 180 wpm", lambda f: f["timings"]["lines"]["L1"].update(w=[["Meet", 0.2, 0.4], ["the", 0.4, 0.5], ["germ", 0.5, 0.7], ["layers", 0.7, 1.0], ["now", 1.0, 1.85]]), "pace")
+    mut("overlay claims a label the picture lacks", lambda f: f["overlay"]["labels"].append(dict(f["overlay"]["labels"][1], id="lb3", box=[500, 250, 560, 280], leader=[[540, 240], [540, 250]], dot=[540, 240])), "frames")
+    mut("mix 1 s longer than the picture", lambda f: f["mix"].update(dur_s=9.0), "frames")
+    # manifest write + dry run + published guard via the CLI
+    for k, v in fx.items():
+        R.jsave(d / f"{k}.json", v)
+    (d / "lesson.chapters.vtt").write_text(ch, encoding="utf-8"); (d / "lesson.vtt").write_text(cap, encoding="utf-8")
+    R.jsave(d / "lesson-mix.json", fx["mix"]); R.jsave(d / "m.json", {"cut": "lesson", "published": False})
+    base = [sys.executable, __file__, "--cut", "lesson", "--render", str(d), "--video", str(d / "lesson.mp4"), "--script", str(d / "script.json"),
+            "--manifest", str(d / "m.json"), "--captions", str(d / "lesson.vtt")]
+    r1 = subprocess.run(base + ["--dry-run"], capture_output=True, text=True)
+    T.check("cli --dry-run: passes, manifest untouched", r1.returncode == 0 and R.jload(d / "m.json").get("render_check") is None, r1.stdout[-400:] + r1.stderr[-400:])
+    r2 = subprocess.run(base, capture_output=True, text=True)
+    T.check("cli writes render_check into the manifest", r2.returncode == 0 and (R.jload(d / "m.json").get("render_check") or {}).get("ok") is True, r2.stdout[-400:] + r2.stderr[-400:])
+    R.jsave(d / "m.json", {"cut": "lesson", "published": True})
+    r3 = subprocess.run(base, capture_output=True, text=True)
+    T.check("a published manifest is never rewritten (H7)", r3.returncode != 0 and "published" in (r3.stdout + r3.stderr), r3.stdout[-300:])
+    T.done()
+
+
+def main():
+    ap = R.common_args(__doc__, "items: MM1,…,MM8")
+    for f in ("--cut", "--render", "--video", "--manifest", "--mix", "--timings", "--overlay", "--chapters", "--captions"):
+        ap.add_argument(f)
+    ap.add_argument("--script", default=str(DEFAULT_SCRIPT)); ap.add_argument("--shots", default=str(DEFAULT_SHOTS))
+    a = ap.parse_args(); R.set_debug(a)
+    if a.selftest:
+        return selftest()
+    if not a.cut or not a.render:
+        ap.error("--cut and --render are required")
+    rd = Path(a.render); cut = a.cut
+    man = R.jload(a.manifest) if a.manifest else None
+    if man and man.get("published"):
+        raise SystemExit(f"{a.manifest} is published: never rewritten (H7) — check a new version")
+    video = a.video or (man and man.get("renditions") and str(Path(a.manifest).parent / man["renditions"][0]["file"]))
+    rd_ = lambda opt, name: Path(opt) if opt else rd / name
+    rt = lambda p: p.read_text(encoding="utf-8") if p.exists() else None
+    r = check(cut, R.jload(a.script), R.jload(rd_(a.overlay, "overlay.json"), {}), R.jload(rd_(a.timings, "timings.json"), {}),
+              R.jload(rd_(a.mix, f"{cut}-mix.json")), rd / f"{cut}-mix.wav", video, rt(rd_(a.chapters, f"{cut}.chapters.vtt")),
+              rt(rd_(a.captions, f"{cut}.vtt")), R.jload(a.shots, {}), R.only_set(a), a.preview)
+    report(r)
+    if man is not None and not a.dry_run:
+        man["render_check"] = r; R.jsave(a.manifest, man); print("→", a.manifest)
+    sys.exit(0 if r["ok"] else 1)
+
+
+if __name__ == "__main__":
+    main()

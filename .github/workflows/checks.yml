@@ -1,6 +1,7 @@
 # Biology Studio — automatic checks (RULES C3, C8, C13; build/design-plan.md §7). Runs on every push and pull request to main, and by hand.
 # 1. map data checks (tools/map, dry run)  2. scene-check (C3)  3. card-check (C3; + selftest, calibration, Python ↔ app parity — S1)  4. stills (C11, WebGL via SwiftShader)
 # 4b. progress map: build/steps.json — ids, loops, unmet needs, done with open gates (W1, D-040)
+# 4c. episode tools: builder selftest + the R1 render tools' selftests (R1T; ffmpeg from apt)
 # 5. layout-check (+ --selftest, D-087; + the sync.bat lock guard selftest): §2 matrix + real-tablet sizes + 150/200 % text, incl. the 3D viewer, Studio and progress map, in-app tests, rotate, Studio flows, D-031 colour re-check.
 # Reports + contact sheets are uploaded as artifacts (download from the run page). EDIT: Python/Playwright versions here —
 # Playwright is pinned to the version the still baselines were made with (tools/stills; a new Chromium = re-baseline after review).
@@ -49,6 +50,13 @@ jobs:
         run: |
           python tools/lesson-check/check.py
           python tools/lesson-check/check.py --selftest
+      - name: Episode tools selftests (P1F builder + R1T render tools, D-107/D-110 b) — synthetic fixtures, no real audio/video in the repo
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          python tools/episode/selftest.py
+          for t in timing mix chapters captions shots_render renditions render_check voice_parler publish_copy; do
+            echo "== $t"; python tools/episode/$t.py --selftest || exit 1
+          done
       - name: Still regression (C11)
         run: python tools/stills/stills.py
       - name: Lock guard selftest (sync.bat, D-087)

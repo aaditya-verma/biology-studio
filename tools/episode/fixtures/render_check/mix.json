@@ -1,0 +1,5 @@
+{"cut": "lesson", "dur_s": 8.0,
+ "lines": [{"id": "L1", "start": 0.0, "end": 2.4}, {"id": "L2", "start": 4.5, "end": 6.3}],
+ "ideas": [{"id": "X.L.i01", "to": "L1", "gap": [2.4, 4.6], "pause_at": 4.3, "room_tone_ms": 2200, "music_db": null, "segment_end": true},
+           {"id": "X.L.i02", "to": "L2", "last": true}],
+ "errors": []}
