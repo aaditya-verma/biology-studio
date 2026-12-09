@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 9 Dec 2026 · Bio · Build · R1T render tools (R1T done, D-112 proposed, R1F row; lock released). Before: 9 Dec 2026 · Bio · Fix · look-gap rows (D-111: LD1 look-dev before R1, R1 held, T1 superseded). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
-- Build lock: Aaditya · Bio · Build · R1T render tools · 9 Dec 2026, 20:52 IST (cloud clone, route A, lock lane)
+- Build lock: free since 9 Dec 2026, 22:27 IST (R1T done; checks run 48343507569 green on cef3186)
 
 ## Now
 - **R1T done — render tools** (9 Dec, `Bio · Build · R1T render tools`, route A): nine tools in `tools/episode/` (voice, timing, shots, mix, captions, chapters, renditions + manifest, render check MM1–MM8 + sign-off, F: copy), selftests in CI; **D-112 proposed** (defaults — confirm or change at R1b). Leftovers → tentative lock-lane Fix **R1F** (overlay compositor, T4/P1.q2 wording + V-needs, music, torchaudio), after LD1; R1 needs it.
@@ -20,7 +20,7 @@ Schedule (auto · check.py --next · est. from 9 Dec; order fixed, dates move):
 - Critical path: GATE (ends ~16 Dec)
 - Your inputs first: LD1.q1 (blocks a start · unblocks 4) · T2 (unblocks 50) · H1.q4 (unblocks 49)
 - Run in: V4 → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: Aaditya · Bio · Build · R1T render tools · 9 Dec 2026, 20:52 IST (cloud clone, route A, lock lane)
+- Lock: free
 <!-- /next:auto -->
 1. **V4** — `Bio · Build · V4 viewer controls` [Code] (cloud clone, route A, prompt in master plan §13), then **R1F** (after LD1; prompt to write), **SR2**, **FA** in the lock lane.
 2. You: **M1V8.q1** (fix the laptop drives), then **LD1.q1** (reference copy) — LD1, M1V8 and R1 wait on them; and T4 part A + P1.q2 for R1F → R1; D-112 (render defaults) to confirm.
