@@ -1,9 +1,103 @@
-{"cut": "lesson", "size": [640, 360], "fps": 24,
+{
+ "cut": "lesson",
+ "size": [
+  640,
+  360
+ ],
+ "fps": 24,
  "labels": [
-  {"id": "lb1", "shot": "S02b", "text": "Germ layers", "term": "germ layers", "t_in": 0.8, "t_full": 1.1, "t_out": 3.0,
-   "dot": [200, 180], "box": [215, 165, 330, 195], "leader": [[200, 180], [215, 180]], "subject": [60, 120, 190, 240], "primer": true},
-  {"id": "lb2", "shot": "S03", "text": "Node", "term": "node", "t_in": 4.9, "t_full": 5.2, "t_out": 7.0,
-   "dot": [400, 100], "box": [410, 85, 480, 115], "leader": [[400, 100], [410, 100]]}],
- "rings": [{"t0": 4.9, "t1": 7.0}], "focus": [],
- "strings": [{"text": "day 17 · ~1.5 mm", "kind": "stamp", "t0": 0, "t1": 8}, {"text": "Not to scale", "kind": "tag", "t0": 0, "t1": 8}],
- "burned_captions": false}
+  {
+   "id": "lb1",
+   "shot": "S02b",
+   "text": "Germ layers",
+   "term": "germ layers",
+   "t_in": 0.8,
+   "t_full": 1.1,
+   "t_out": 3.0,
+   "dot": [
+    180,
+    180
+   ],
+   "box": [
+    195,
+    165,
+    310,
+    195
+   ],
+   "leader": [
+    [
+     180,
+     180
+    ],
+    [
+     195,
+     180
+    ]
+   ],
+   "subject": [
+    60,
+    120,
+    190,
+    240
+   ],
+   "primer": true
+  },
+  {
+   "id": "lb2",
+   "shot": "S03",
+   "text": "Node",
+   "term": "node",
+   "t_in": 24.4,
+   "t_full": 24.7,
+   "t_out": 26.5,
+   "dot": [
+    400,
+    100
+   ],
+   "box": [
+    410,
+    85,
+    480,
+    115
+   ],
+   "leader": [
+    [
+     400,
+     100
+    ],
+    [
+     410,
+     100
+    ]
+   ],
+   "subject": [
+    340,
+    70,
+    405,
+    130
+   ]
+  }
+ ],
+ "rings": [
+  {
+   "t0": 24.4,
+   "t1": 26.5
+  }
+ ],
+ "focus": [],
+ "strings": [
+  {
+   "text": "day 17 · ~1.5 mm",
+   "kind": "stamp",
+   "t0": 0,
+   "t1": 46
+  },
+  {
+   "text": "Not to scale",
+   "kind": "tag",
+   "t0": 0,
+   "t1": 46
+  }
+ ],
+ "burned_captions": false
+}

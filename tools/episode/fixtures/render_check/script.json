@@ -1,8 +1,52 @@
-{"_about": "R1T render_check selftest fixture (synthetic, not S1E01): 2 lines, 2 ideas, 1 primer part. Media is generated at selftest time (no audio/video in the repo).",
- "scripts": {"lesson": [
-  {"id": "L1", "seg": "Open", "text": "Meet the germ layers now", "new": ["germ layers"], "hold": 2.2, "kind": "primer"},
-  {"id": "L2", "seg": "1 The dive", "text": "The node sits here", "new": [], "hold": 1.7}]},
- "ideas": {"lesson": [
-  {"id": "X.L.i01", "from": "L1", "to": "L1", "title": "Meet the parts", "_break": 4.1},
-  {"id": "X.L.i02", "from": "L2", "to": "L2", "title": "The node"}]},
- "primer": {"lesson": {"parts": [{"term": "germ layers", "line": "L1"}], "hold": 2.0}}}
+{
+ "_about": "R1T render_check selftest fixture (synthetic, not S1E01): 2 lines, 2 ideas of 20-60 s, 1 primer part. Media is generated at selftest time (no audio/video in the repo).",
+ "scripts": {
+  "lesson": [
+   {
+    "id": "L1",
+    "seg": "Open",
+    "text": "Meet the germ layers now",
+    "new": [
+     "germ layers"
+    ],
+    "hold": 2.2,
+    "kind": "primer"
+   },
+   {
+    "id": "L2",
+    "seg": "1 The dive",
+    "text": "The node sits here",
+    "new": [],
+    "hold": 1.7
+   }
+  ]
+ },
+ "ideas": {
+  "lesson": [
+   {
+    "id": "X.L.i01",
+    "from": "L1",
+    "to": "L1",
+    "title": "Meet the parts",
+    "_break": 23.6
+   },
+   {
+    "id": "X.L.i02",
+    "from": "L2",
+    "to": "L2",
+    "title": "The node"
+   }
+  ]
+ },
+ "primer": {
+  "lesson": {
+   "parts": [
+    {
+     "term": "germ layers",
+     "line": "L1"
+    }
+   ],
+   "hold": 2.0
+  }
+ }
+}

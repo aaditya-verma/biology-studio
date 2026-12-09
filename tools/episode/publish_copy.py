@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """F: copy + hash check (R1T inventory; R1 end duty, D-110 d; RULES H7): copies one version's published files — master, renditions,
 manifest, chapters, captions, transcript — from the render folder to the backup drive and verifies each copy's size + sha256
-against the manifest (or the source, for files the manifest does not hash). Never overwrites a different file at the target
+against the manifest (or the source, for files the manifest does not hash). Refuses a version whose render check failed or still
+waits on the learning designer's sign-off (render_check.signed_off, playbook §2, H2). Never overwrites a different file at the target
 (same hash → already there, skipped); writes <manifest>.copy.json with what was copied and verified. Marks the manifest
 `published: true` only when every file verified (render_check.py then refuses to rewrite it).
 Usage: python tools/episode/publish_copy.py --manifest <render>/publish/manifest-lesson-v01.json --to F:\\BiologyStudio\\renders\\E\\S1E01
@@ -32,6 +33,10 @@ def plan(man, mpath):
 
 def run(mpath, to, only=None, dry=False, preview=False):
     man = R.jload(mpath); to = Path(to); rep = {"manifest": Path(mpath).name, "to": str(to), "at": time.strftime("%Y-%m-%d %H:%M"), "files": [], "errors": []}
+    rc = man.get("render_check") or {}
+    if not rc.get("signed_off"):
+        rep["errors"].append("render check not passed and signed off (render_check.py, then --sign) — not published"
+                             + (f"; pending: {rc.get('pending')}" if rc.get("pending") else ""))
     items = plan(man, mpath)
     if only:
         items = [i for i in items if i[0] in only or i[0] == "manifest"]
@@ -80,8 +85,12 @@ def selftest():
         (src / f).write_bytes(b)
     (d / "lesson.chapters.vtt").write_text("WEBVTT\n", encoding="utf-8")
     man = {"cut": "lesson", "version": "01", "master": {"file": "lesson-master-v01.mp4", "sha256": R.sha256(src / "lesson-master-v01.mp4"), "bytes": 1000},
-           "renditions": [{"file": "lesson-v01-720p.mp4", "rung": "720p", "sha256": R.sha256(src / "lesson-v01-720p.mp4"), "bytes": 500}], "published": False}
+           "renditions": [{"file": "lesson-v01-720p.mp4", "rung": "720p", "sha256": R.sha256(src / "lesson-v01-720p.mp4"), "bytes": 500}], "published": False,
+           "render_check": {"ok": True, "pending": ["MM8"], "signed_off": False}}
     mp = src / "manifest-lesson-v01.json"; R.jsave(mp, man)
+    rep = run(mp, d / "U")
+    T.check("unsigned render check → refused, nothing copied", any("signed off" in e for e in rep["errors"]) and not (d / "U").exists(), rep)
+    man["render_check"] = {"ok": True, "pending": [], "signed_off": True}; R.jsave(mp, man)
     rep = run(mp, d / "F", dry=True)
     T.check("dry run copies nothing", not (d / "F").exists() and not rep["errors"], rep)
     rep = run(mp, d / "F")
