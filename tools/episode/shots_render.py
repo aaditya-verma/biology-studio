@@ -6,15 +6,17 @@ Resumable: a shot whose clip exists with the same plan hash is skipped (--force 
 tools/live/live.py (RULES I9).
 Plan (JSON, written by R1a/R1b — the Blender scene and its scripts come from LD1/R1a, not from here):
   {"cut": "lesson", "fps": 24, "size": [1920, 1080], "preview_scale": 0.5,
-   "engines": {"cycles": {"cmd": ["blender", "-b", "{blend}", "-P", "{script}", "--", "--shot", "{shot}", "--engine", "cycles",
+   "engines": {"cycles": {"cmd": ["blender", "-b", "{blend}", "--python-exit-code", "1", "-P", "{script}", "--", "--shot", "{shot}", "--engine", "cycles",
                                   "--frames", "{first}", "{last}", "--res", "{w}", "{h}", "--seed", "{seed}", "--out", "{out}", "{preview}"],
                           "version_cmd": ["blender", "--version"]}, "eevee-next": {…}, "threejs": {…}},
    "shots": [{"id": "S13", "engine": "cycles", "frames": [1, 192], "seed": 17, "settings": {"samples": 64}, "args": {"blend": "…", "script": "…"}}]}
   The command must write PNG frames {out}/00001.png …; {preview} becomes "--preview" or "". {settings} = the settings as JSON.
+  Blender: keep `--python-exit-code 1` before `-P` — without it a script error still exits 0. The frames folder is emptied before
+  each shot and frames older than the shot's start are rejected, so a failed re-render never ships the previous frames.
 Usage: python tools/episode/shots_render.py --plan plan.json --out <render>/shots [--only S13,S14] [--preview] [--force] [--debug] [--dry-run]
        python tools/episode/shots_render.py --selftest
 EDIT: CLIP_CRF (edit-clip quality, x264)."""
-import json, subprocess, sys, time
+import json, shutil, subprocess, sys, time
 from pathlib import Path
 import rtools as R
 
@@ -60,20 +62,29 @@ def run(plan, outdir, only=None, preview=False, force=False, dry=False):
             continue
         if s["engine"] not in vers:
             vers[s["engine"]] = R.tool_version(eng["version_cmd"]) if eng.get("version_cmd") else None
+        if fdir.exists():
+            shutil.rmtree(fdir)
         fdir.mkdir(parents=True, exist_ok=True); t0 = time.time()
         r = subprocess.run(cmd, capture_output=not R.DEBUG, text=True)
         wall = time.time() - t0
         frames = sorted(fdir.glob("*.png")); want = last - first + 1
-        if r.returncode or len(frames) != want:
-            errs.append(f"{s['id']}: exit {r.returncode}, {len(frames)} / {want} frames" + (f" — {(r.stderr or '')[-200:]}" if r.returncode else "")); continue
+        stale = [f for f in frames if f.stat().st_mtime < t0 - 1]
+        bad = (f"{len(stale)} frames older than this render" if stale else
+               f"exit {r.returncode}, {len(frames)} / {want} frames" + (f" — {(r.stderr or '')[-200:]}" if r.returncode else "") if r.returncode or len(frames) != want else None)
+        if bad:
+            errs.append(f"{s['id']}: {bad}"); have.pop(s["id"], None)   # a failed shot leaves no clip and no log entry behind
+            if clip.exists():
+                clip.unlink()
+            continue
         clip.parent.mkdir(parents=True, exist_ok=True)
         R.need("ffmpeg")
         lst = fdir / "frames.txt"   # concat list, not -pattern_type glob (Windows FFmpeg builds lack glob)
-        lst.write_text("".join(f"file '{f.as_posix()}'\nduration {1 / fps:.6f}\n" for f in frames) + f"file '{frames[-1].as_posix()}'\n", encoding="utf-8")
+        lst.write_text("".join(R.concat_line(f) + f"duration {1 / fps:.6f}\n" for f in frames) + R.concat_line(frames[-1]), encoding="utf-8")
         subprocess.run(R.FF + ["-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                                "-vf", f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p",
                                "-c:v", "libx264", "-crf", str(CLIP_CRF), "-preset", "medium", "-r", str(fps), "-frames:v", str(len(frames)), str(clip)], check=True)
         rec = {"id": s["id"], "engine": s["engine"], "engine_version": vers[s["engine"]], "settings": s.get("settings", {}), "seed": s.get("seed", 0),
+               "args": s.get("args", {}), "size": [W, H],
                "frames": [first, last], "frame_count": len(frames), "clip": str(clip.relative_to(outdir)), "wall_s": round(wall, 1),
                "s_per_frame": round(wall / max(1, len(frames)), 3), "gpu": gpu, "plan_hash": ph, "preview": preview,
                "rendered": time.strftime("%Y-%m-%d %H:%M")}
@@ -111,6 +122,11 @@ def selftest():
     T.check("resume: unchanged shots are skipped", r["done"] == ["S01", "S02"] and not r["errors"], r)
     plan2 = json.loads(json.dumps(plan)); plan2["shots"][0]["engine"] = "missing"
     T.check("unknown engine → error", run(plan2, d / "o2", only={"S01"})["errors"])
+    plan5 = json.loads(json.dumps(plan)); plan5["engines"]["cycles"]["cmd"] = [sys.executable, "-c", "pass", "{out}"]   # 'crashes' but exits 0
+    r5 = run(plan5, d / "o", only={"S01"}, force=True)
+    l5 = R.jload(d / "o/shots-log.json")
+    T.check("--force re-render that writes nothing: error, old clip + log entry removed", any("0 / 12 frames" in e for e in r5["errors"])
+            and not (d / "o/clips/S01.mp4").exists() and [s["id"] for s in l5["shots"]] == ["S02"], (r5, l5["shots"]))
     plan3 = json.loads(json.dumps(plan)); plan3["engines"]["cycles"]["cmd"] = [sys.executable, "-c", "pass", "{out}"]
     T.check("missing frames → error", any("0 / 12 frames" in e for e in run(plan3, d / "o3", only={"S01"})["errors"]))
     r = run(plan, d / "o4", only={"S02"}, preview=True)

@@ -123,14 +123,17 @@ def loud_measure(path, I=-14.0, TP=-1.5):
     """ffmpeg loudnorm analysis pass → dict with input_i, input_tp, input_lra, input_thresh, target_offset."""
     need("ffmpeg")
     e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", f"loudnorm=I={I}:TP={TP}:LRA=11:print_format=json",
-                        "-f", "null", "-"], capture_output=True, text=True).stderr
+                        "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
     return json.loads(e[e.rindex("{"): e.rindex("}") + 1])
 
 
 def loud_norm(src, dst, I=-14.0, TP=-1.5, margin=1.0):
     """Two-pass loudness (method of tools/m1b-host/loud.py, Measured 21 Nov 2026: −14.05 LUFS / −1.98 dBTP): gain + a 4×-oversampled
     limiter below TP − margin, re-aimed until within 0.1 LU, then loudnorm linear=true from the measured values. Returns a log dict."""
-    m1 = loud_measure(src, I, TP); gain = I - float(m1["input_i"]); ceil = TP - margin
+    m1 = loud_measure(src, I, TP)
+    if not float(m1["input_i"]) > -70:
+        raise SystemExit(f"{src}: silent or near-silent input ({m1['input_i']} LUFS) — nothing to normalise")
+    gain = I - float(m1["input_i"]); ceil = TP - margin
     lim = str(dst) + ".lim.wav"
     for _ in range(4):
         subprocess.run(FF + ["-y", "-i", str(src), "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit={10 ** (ceil / 20):.5f}:attack=2:release=60:level=false,aresample={SR}",
@@ -157,7 +160,7 @@ def loud_ok(m, I=-14.0, tol=0.5, tp_max=-1.0):
 def probe(path):
     need("ffprobe")
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,r_frame_rate,nb_frames,duration:format=duration",
-                        "-of", "json", str(path)], capture_output=True, text=True, check=True)
+                        "-of", "json", str(path)], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
     j = json.loads(r.stdout); v = next((s for s in j.get("streams", []) if s.get("codec_type") == "video"), {})
     num, den = (v.get("r_frame_rate") or "0/1").split("/")
     return {"width": v.get("width"), "height": v.get("height"), "fps": round(float(num) / float(den or 1), 3) if float(den or 1) else 0,
@@ -176,7 +179,7 @@ def grab_frame(path, t, w=None):
 
 def tool_version(cmd):
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
         return (r.stdout or r.stderr).strip().splitlines()[0][:120]
     except Exception:
         return None
@@ -210,6 +213,11 @@ words_of = lambda text: re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-–]*", text)
 
 
 # ---------------- files ----------------
+def concat_line(p):
+    """One ffmpeg concat-demuxer line for path p (a ' in the path is written as '\\'')."""
+    return "file '" + Path(p).resolve().as_posix().replace("'", "'\\''") + "'\n"
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:

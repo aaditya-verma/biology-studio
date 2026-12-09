@@ -80,7 +80,7 @@ def main():
             print(f"{c['id']}  {R.yt_ts(c['start'])}–{R.yt_ts(c['end'])}  {c['title']}  (Δ vs _break {c['delta']} s)")
     for e in res["errors"]:
         print("ERROR", e)
-    if not (a.dry_run or a.preview):
+    if not (a.dry_run or a.preview or res["errors"]):   # nothing written when the cues are wrong (no empty Short file)
         out = Path(a.out or Path(a.mix).parent)
         (out / f"{mix['cut']}.chapters.vtt").write_text(vtt, encoding="utf-8"); (out / f"{mix['cut']}.chapters.txt").write_text(txt, encoding="utf-8")
         R.jsave(out / f"{mix['cut']}.chapters.json", res)

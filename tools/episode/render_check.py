@@ -93,6 +93,9 @@ def overlap(a, b):
 def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=None, captions=None, shots=None, only=None, preview=False):
     import numpy as np
     res = {}; labels = overlay.get("labels", []) if overlay else []
+    miss = [n for n, x in (("overlay.json", overlay), ("timings.json", timings), ("mix.json", mix)) if not x]
+    res["inputs"] = item(fails=[f"no {n}: nothing to check against" for n in miss])   # an empty input never passes (G-Eng r1)
+    mix = mix or {"lines": [], "ideas": [], "dur_s": 0}
     W, H = (overlay or {}).get("size", [1920, 1080]); S = min(W, H)
     lines = script["scripts"][cut]; byid = {L["id"]: L for L in lines}
     starts = {l["id"]: l["start"] for l in mix.get("lines", [])}
@@ -282,7 +285,7 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
         L = byid.get(lid, {})
         if len(ws) < 2:
             continue
-        wpm = len(ws) * 60 / max(0.1, ws[-1][2] - ws[0][1])
+        wpm = round(len(ws) * 60 / max(0.1, ws[-1][2] - ws[0][1]))
         if (L.get("new") or L.get("kind") == "primer") and wpm > TERM_WPM:
             pf.append(f"{lid}: {wpm:.0f} wpm on a term line > {TERM_WPM}")
         elif not WPM_RANGE[0] <= wpm <= WPM_RANGE[1]:
@@ -468,7 +471,11 @@ def selftest():
     r4 = subprocess.run([sys.executable, __file__, "--manifest", str(d / "m.json"), "--sign", "Learning designer", "--verdict", "MM2=pass,MM5=pass,MM6=pass,MM8=pass"],
                         capture_output=True, text=True)
     T.check("cli --sign records the verdicts", r4.returncode == 0 and R.jload(d / "m.json")["render_check"].get("signed_off") is True, r4.stdout[-300:] + r4.stderr[-300:])
-    R.jsave(d / "m.json", {"cut": "lesson", "published": True})
+    import publish_copy
+    m = R.jload(d / "m.json"); m.update(master={"file": "lesson.mp4", "sha256": R.sha256(d / "lesson.mp4")}, renditions=[]); R.jsave(d / "m.json", m)
+    rp = publish_copy.run(d / "m.json", d / "F")
+    T.check("end to end: check → --sign → publish_copy accepts and publishes", not rp["errors"] and R.jload(d / "m.json")["published"] is True, rp["errors"])
+    T.check("missing overlay.json → inputs fail", not run(dict(fx, overlay={}), preview=True)["ok"])
     r3 = subprocess.run(base, capture_output=True, text=True)
     T.check("a published manifest is never rewritten (H7)", r3.returncode != 0 and "published" in (r3.stdout + r3.stderr), r3.stdout[-300:])
     T.done()

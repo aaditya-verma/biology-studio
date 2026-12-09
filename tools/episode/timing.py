@@ -8,7 +8,7 @@ Methods (R1 picks one and Measures it, C4 — `--compare` gives the drift betwee
 Usage:
   python tools/episode/timing.py --voice <render>/voice.json --method ctc --out <render>/timings.json [--only L01,L02b] [--preview] [--debug] [--dry-run]
   python tools/episode/timing.py --voice … --method tts --tts <kokoro timings.json> --out …
-  python tools/episode/timing.py --compare A.json B.json            # mean / max |Δ onset| (the pipeline-reference §3 'drift' row)
+  python tools/episode/timing.py --compare A.json B.json            # mean / max |Δ onset| → A's `compare` (pipeline-reference §3 'drift' row)
   python tools/episode/timing.py --selftest
 Script words come from voice.json `text` (the script line); the aligner hears `spoken` (after respelling) and maps back (difflib).
 EDIT: CTC_DEVICE below."""
@@ -76,12 +76,17 @@ def energy_tokens(x, spoken, sr=R.SR):
     return out
 
 
+_CTC = {}
+
+
 def ctc_tokens(path, spoken):
-    """torchaudio forced alignment (wav2vec2 ASR base 960h, English letters). Laptop only."""
+    """torchaudio forced alignment (wav2vec2 ASR base 960h, English letters). Laptop only. The model loads once per run."""
     import torch, torchaudio
     b = torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H
     dev = CTC_DEVICE if torch.cuda.is_available() else "cpu"
-    model = b.get_model().to(dev).eval(); labels = b.get_labels(); idx = {c: i for i, c in enumerate(labels)}
+    if "model" not in _CTC:
+        _CTC["model"] = b.get_model().to(dev).eval()
+    model = _CTC["model"]; labels = b.get_labels(); idx = {c: i for i, c in enumerate(labels)}
     x = R.read_audio(path, int(b.sample_rate))
     W = [w for w in R.words_of(spoken)]
     keep = [(w, "".join(c for c in w.upper() if c in idx and c not in "-|")) for w in W]
@@ -196,8 +201,9 @@ def main():
     a = ap.parse_args(); R.set_debug(a)
     if a.selftest:
         return selftest()
-    if a.compare:
-        print(json.dumps(compare(R.jload(a.compare[0]), R.jload(a.compare[1])), indent=1)); return
+    if a.compare:   # printed, and written into the first file's `compare` (spec §5) unless --dry-run
+        A = R.jload(a.compare[0]); c = compare(A, R.jload(a.compare[1])); print(json.dumps(c, indent=1))
+        A["compare"] = c; R.jsave(a.compare[0], A, a.dry_run); return
     if not a.voice or not a.out:
         ap.error("--voice and --out are required")
     voice = R.jload(a.voice)

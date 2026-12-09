@@ -67,7 +67,8 @@ def run(script, out, synth=None, versions=None, model_path=MODEL, table=None, on
     voice.setdefault("lines", {})
     voice["spec"] = 1
     voice["voice"] = {"model": "ai4bharat/indic-parler-tts (fp16 copy)", "model_path": str(model_path), "speaker": SPEAKER, "description": desc,
-                      "seed": seed, "versions": versions or {}, "respell": table, "python": platform.python_version(),
+                      "seed": seed, "dtype": (versions or {}).get("dtype"), "versions": versions or {},
+                      "note": "top level = the last run; each line keeps its own seed + description_sha", "respell": table, "python": platform.python_version(),
                       "tool": f"tools/episode/voice_parler.py @ {R.git_sha()}"}
     warns, n = [], 0
     for cut, lines in script["scripts"].items():
@@ -82,6 +83,7 @@ def run(script, out, synth=None, versions=None, model_path=MODEL, table=None, on
             f = f"voice/{L['id']}.wav"; R.write_wav(out / f, audio, sr)
             dur = len(audio) / sr; wpm = len(R.words_of(L["text"])) * 60 / max(0.1, dur)
             voice["lines"][L["id"]] = {"cut": cut, "file": f, "sr": sr, "dur_s": round(dur, 3), "text": L["text"], "spoken": spoken,
+                                       "seed": seed, "description_sha": R.sha_text(desc)[:12], "model_path": str(model_path),
                                        "synth_s": round(time.time() - t0, 1), "wpm_rough": round(wpm)}
             if not WPM_WARN[0] <= wpm <= WPM_WARN[1]:
                 warns.append(f"{L['id']}: {wpm:.0f} wpm (whole file) — listen for dropped or rushed words")
@@ -111,6 +113,8 @@ def selftest():
     T.check("WAV written at the model's rate", (d / "voice/L1.wav").exists() and abs(len(R.read_audio(d / "voice/L1.wav")) / R.SR - vj["lines"]["L1"]["dur_s"]) < 0.01)
     n, w = run(script, d, lambda t, de, s: (np.zeros(4410, np.float32), 44100), only={"L4"})
     T.check("--only one line; too-short audio → listen warning", n == 1 and w and "dropped" in w[0], w)
+    run(script, d, stub, only={"L5"}, seed=99); vj = R.jload(d / "voice.json")
+    T.check("--only re-run with another seed: each line keeps its own seed", vj["lines"]["L5"]["seed"] == 99 and vj["lines"]["L1"]["seed"] == SEED, vj["lines"]["L1"])
     r = subprocess.run([sys.executable, __file__, "--out", str(d / "dry"), "--dry-run", "--script", str(R.REPO / "content/E/episodes/S1E01/script.json"), "--preview"],
                        capture_output=True, text=True)
     T.check("cli --dry-run prints the spoken text, loads no model, writes nothing", r.returncode == 0 and "L01" in r.stdout and not (d / "dry").exists(), r.stderr[-300:])

@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
 """F: copy + hash check (R1T inventory; R1 end duty, D-110 d; RULES H7): copies one version's published files — master, renditions,
-manifest, chapters, captions, transcript — from the render folder to the backup drive and verifies each copy's size + sha256
-against the manifest (or the source, for files the manifest does not hash). Refuses a version whose render check failed or still
+the version's own side files (<cut>-v<NN>.chapters.vtt, .vtt, .transcript.txt, .ass — renditions.py `side_files`) and the manifest —
+to the backup drive and verifies each copy's size + sha256 against the manifest. Refuses a version whose render check failed or still
 waits on the learning designer's sign-off (render_check.signed_off, playbook §2, H2). Never overwrites a different file at the target
 (same hash → already there, skipped); writes <manifest>.copy.json with what was copied and verified. Marks the manifest
 `published: true` only when every file verified (render_check.py then refuses to rewrite it).
 Usage: python tools/episode/publish_copy.py --manifest <render>/publish/manifest-lesson-v01.json --to F:\\BiologyStudio\\renders\\E\\S1E01
          [--only master,720p] [--preview (list only)] [--debug] [--dry-run]
        python tools/episode/publish_copy.py --selftest"""
-import shutil, sys, time
+import json, shutil, sys, time
 from pathlib import Path
 import rtools as R
-
-EXTRA = ["{cut}.chapters.vtt", "{cut}.chapters.txt", "{cut}.vtt", "{cut}.transcript.txt", "short.ass"]   # EDIT: side files copied when present
-
 
 def plan(man, mpath):
     src = Path(mpath).parent; cut = man["cut"]; items = []
@@ -22,11 +19,8 @@ def plan(man, mpath):
         items.append(("master", src / m["file"], m.get("sha256"), m.get("bytes")))
     for r in man.get("renditions", []):
         items.append((r["rung"], src / r["file"], r.get("sha256"), r.get("bytes")))
-    for pat in EXTRA:
-        for base in (src, src.parent):
-            p = base / pat.format(cut=cut)
-            if p.exists():
-                items.append((p.name, p, None, None)); break
+    for suf, s in (man.get("side_files") or {}).items():
+        items.append((suf, src / s["file"], s.get("sha256"), s.get("bytes")))
     items.append(("manifest", Path(mpath), None, None))
     return items
 
@@ -47,7 +41,7 @@ def run(mpath, to, only=None, dry=False, preview=False):
             rep["errors"].append(f"{key}: source {p.name} does not match the manifest hash"); continue
     if rep["errors"] or dry or preview:
         for key, p, _, _ in items:
-            print(("DRY " if dry or preview else "") + f"{key:10} {p.name} → {to / p.name}")
+            print(("DRY " if dry or preview else "NOT COPIED ") + f"{key:10} {p.name} → {to / p.name}")
         return rep
     to.mkdir(parents=True, exist_ok=True)
     # the manifest is copied last, after it is marked published
@@ -83,9 +77,10 @@ def selftest():
     T = R.Selftest("publish_copy"); d = T.tmp; src = d / "pub"; src.mkdir()
     for f, b in (("lesson-master-v01.mp4", b"M" * 1000), ("lesson-v01-720p.mp4", b"R" * 500)):
         (src / f).write_bytes(b)
-    (d / "lesson.chapters.vtt").write_text("WEBVTT\n", encoding="utf-8")
+    (src / "lesson-v01.chapters.vtt").write_text("WEBVTT\n", encoding="utf-8")
     man = {"cut": "lesson", "version": "01", "master": {"file": "lesson-master-v01.mp4", "sha256": R.sha256(src / "lesson-master-v01.mp4"), "bytes": 1000},
            "renditions": [{"file": "lesson-v01-720p.mp4", "rung": "720p", "sha256": R.sha256(src / "lesson-v01-720p.mp4"), "bytes": 500}], "published": False,
+           "side_files": {"chapters.vtt": {"file": "lesson-v01.chapters.vtt", "sha256": R.sha256(src / "lesson-v01.chapters.vtt")}},
            "render_check": {"ok": True, "pending": ["MM8"], "signed_off": False}}
     mp = src / "manifest-lesson-v01.json"; R.jsave(mp, man)
     rep = run(mp, d / "U")
@@ -96,10 +91,18 @@ def selftest():
     rep = run(mp, d / "F")
     names = sorted(x["file"] for x in rep["files"])
     T.check("master + rendition + chapters + manifest copied and verified", not rep["errors"] and names == sorted(
-        ["lesson-master-v01.mp4", "lesson-v01-720p.mp4", "lesson.chapters.vtt", "manifest-lesson-v01.json"]), rep)
+        ["lesson-master-v01.mp4", "lesson-v01-720p.mp4", "lesson-v01.chapters.vtt", "manifest-lesson-v01.json"]), rep)
     T.check("manifest marked published, copy report written", R.jload(mp)["published"] is True and Path(str(mp) + ".copy.json").exists())
     rep = run(mp, d / "F")
     T.check("re-run: same files are 'already there', no error", not rep["errors"] and all(x["status"] == "already there" for x in rep["files"] if x["file"].endswith(".mp4")), rep)
+    v2 = json.loads(json.dumps(man).replace("v01", "v02")); v2["published"] = False
+    for f, b in (("lesson-master-v02.mp4", b"m" * 900), ("lesson-v02-720p.mp4", b"r" * 400), ("lesson-v02.chapters.vtt", b"WEBVTT\n\nchanged\n")):
+        (src / f).write_bytes(b)
+    v2["master"].update(sha256=R.sha256(src / "lesson-master-v02.mp4")); v2["renditions"][0].update(sha256=R.sha256(src / "lesson-v02-720p.mp4"))
+    v2["side_files"]["chapters.vtt"]["sha256"] = R.sha256(src / "lesson-v02.chapters.vtt"); R.jsave(src / "manifest-lesson-v02.json", v2)
+    rep = run(src / "manifest-lesson-v02.json", d / "F")
+    T.check("v02 publishes beside v01 in the same folder (own chapters)", not rep["errors"] and (d / "F/lesson-v02.chapters.vtt").exists()
+            and (d / "F/lesson-v01.chapters.vtt").read_text(encoding="utf-8") == "WEBVTT\n", rep)
     (d / "G").mkdir(); (d / "G" / "lesson-v01-720p.mp4").write_bytes(b"X" * 500)
     R.jsave(mp, man)
     rep = run(mp, d / "G")

@@ -28,6 +28,7 @@ Shared code: `rtools.py` (audio I/O, voice activity, two-pass loudness — the M
 **Order in R1b:** 1 voice → 2 timing → (3 shots, any time after R1a) → 4 mix → 5 captions → 6 chapters → label overlay (see below) → 7 renditions → 8 render check → G-Learn sign-off → 9 F: copy.
 
 ## What R1 still needs (not built here — lock-lane Fix `R1F`, steps.json)
+- **Frames check on moving shots** — `render_check.py`'s frame grabs (black / frozen / size) are a weak check when the camera moves; G-Art still looks at the shots (it is not a substitute for watching).
 - **Label overlay compositor** — draws labels, leaders, token chips, day/scale stamp, honesty tags, legend and Part chip on the rendered frames (visual-style §10–§15) and writes `overlay.json` (spec §5), which `render_check.py` reads. Its anchors come from the scene's cameras, so its route — Blender-projected anchors + a 2D compositor, or a three.js overlay pass with the same cameras — waits for LD1/R1a.
 - **T4 part A + P1.q2 wording** into `s1e01_data.py` (+ rebuild) and the **V-need code** in `tools/s1e01-animatic/` + `tools/m1b-host` — both still wait on the owner (T4 part A, P1.q2 open on 9 Dec 2026). No N-item was closed in R1T.
 - **Blender shot scripts per engine** — LD1 (`tools/look-dev/`) and R1a own the scene; `shots_render.py` only runs the commands its plan names.

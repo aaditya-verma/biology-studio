@@ -23,8 +23,9 @@ def timed_tokens(text, w):
     """Whitespace tokens of the script line (punctuation kept) with times from the timing words (in order)."""
     out, k = [], 0
     for tok in text.split():
-        if re.search(r"[A-Za-z0-9]", tok) and k < len(w):
-            out.append([tok, w[k][1], w[k][2]]); k += 1
+        n = len(R.words_of(tok))   # '1.5', 'and/or', 'three—how' are one token but several timing words
+        if n and k < len(w):
+            out.append([tok, w[k][1], w[min(k + n, len(w)) - 1][2]]); k += n
         elif out:
             out[-1][0] += " " + tok
     return out
@@ -120,6 +121,8 @@ def selftest():
     cues = [c for c in vtt.split("\n\n")[1:] if c.strip()]
     T.check("phrases ≤ 42 chars, one line (Lesson)", all(len(c.splitlines()[1]) <= 42 and len(c.splitlines()) == 2 for c in cues), cues)
     T.check("punctuation kept, dash rides with its word", "three —" in vtt, vtt)
+    tt = timed_tokens("a 1.5 mm disc", [["a", 0, 1], ["1", 1, 2], ["5", 2, 3], ["mm", 3, 4], ["disc", 4, 5]])
+    T.check("a token holding two timing words keeps later words in sync", tt == [["a", 0, 1], ["1.5", 1, 3], ["mm", 3, 4], ["disc", 4, 5]], tt)
     T.check("first cue starts on the first word", vtt.split("\n")[2].startswith("00:00:00.100 --> "), vtt[:80])
     T.check("transcript has idea heads + stamps", tr.startswith("## Two sheets\n[0:00] Two flat") and "## Meet the parts\n[0:06] Germ layers" in tr, tr)
     T.check("no ASS for a Lesson (never burned in)", ass is None)
