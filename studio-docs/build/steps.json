@@ -1416,7 +1416,7 @@
    "title": "R1 tools — render check, mix, renditions",
    "type": "Build",
    "chat": "Bio · Build · R1T render tools",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["P1F"],
    "unblocks": ["R1"],
    "lock": true,
@@ -1438,7 +1438,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Build · R1T render tools", "by": "Aaditya", "start": "2026-12-09 20:52", "outcome": "partial", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD a65f7c4; checks run 48323515029 green on a65f7c4; check.py PASS (8 W-title-token warnings)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
