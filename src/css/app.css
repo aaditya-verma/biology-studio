@@ -1239,7 +1239,7 @@ html.dev-p .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(220px,50dvh,560px))} 
 .vw-ops+.vw-hint{margin-top:8px}
 .vw-sec[data-sec="layers"] .vw-tg{margin-top:12px}
 .vw-panel{position:relative}   /* V4: the screen-reader label list (#vwLblList, .sr = absolute) stays inside the side panel's scroll box — it made the laptop page ~870 px taller than the screen */
-@media (forced-colors:active){.seg button[aria-pressed="true"],.seg button[aria-current="true"]{outline:2px solid CanvasText;outline-offset:-4px;text-decoration:underline 3px}}   /* V4 (G-A11y): the chosen step / tab stays visible in forced colours (chip + underline are dropped there) */
+@media (forced-colors:active){.seg button[aria-pressed="true"],.seg button[aria-current="true"]{outline:2px solid CanvasText;outline-offset:-4px;text-decoration:underline 3px} .seg button:focus-visible{outline:3px solid Highlight;outline-offset:-3px} .vw-grip span{background:CanvasText}}   /* G-A11y r2: focus still wins over the chosen-step outline; the grip stays visible */   /* V4 (G-A11y): the chosen step / tab stays visible in forced colours (chip + underline are dropped there) */
 /* V4 (G-Art r1): one-line layer rows where the panel allows (tablet + desktop), a full-width even pill on phone portrait, steps stacked when even that can't fit (big text), a Guides sub-heading */
 html:is(.dev-tp,.dev-tl,.dev-d) .vw-lr{gap:4px 8px}
 html.dev-tp .vw-ln{flex:1 0 auto;max-width:100%}   /* tablet portrait: the wide panel fits name + pill on one line (else the pill drops under it — never a mid-word break) */
@@ -1248,4 +1248,7 @@ html:is(.dev-tl,.dev-d) .vw-ops{gap:6px}
 html:is(.dev-p,.dev-pl,.dev-tl,.dev-d) .vw .seg.vw-op{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr)}   /* narrow panels: every row = name over a full-width even pill (consistent rows, G-Art) */
 html .vw .seg.vw-op.stack{display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--r);grid-column:1/-1;flex:1 1 100%}   /* beats the phone 3-column rule */
 .vw-op.stack button{border-radius:var(--r-sm);white-space:normal;text-align:start}
-.vw-sub{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 0;font-weight:700}
+.vw-sub{font-size:var(--fs-sm);color:var(--ink);margin:12px 0 0;font-weight:600}   /* G-Art r2: one level under the section heads (sentence case, ink, no caps) */
+html:is(.dev-p,.dev-pl,.dev-tp) .vw:not(.inl) .vw-h{display:block;position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* G-A11y r2 (1.3.1): with tabs the section heads are hidden on screen but stay in the outline (h1 → h2 → h3 Guides) */
+html.dev-tp .vw-ops.wrap .seg.vw-op{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr)}   /* G-Art r2: if any row wraps (big text), every row = name over a full-width even pill */
+html.dev-tp .vw-ops.wrap .vw-ln{flex-basis:100%}

@@ -122,7 +122,8 @@ const scOp0=(S,id)=>{const L=S.layers.find(l=>l.id===id);return L&&L.opacity!=nu
 const scOpNow=(S,st,id)=>st.opac&&st.opac[id]!=null?st.opac[id]:scOp0(S,id);
 const scOpVal=(S,id,k)=>{const o=scOp0(S,id);return k==='see'?(o<SC_SOLID?o:CONFIG.viewer.seeThrough):(o>=SC_SOLID?o:1);};
 /* a 3-step pill that scrolls sideways (big text, D-087) shows its chosen step: scrolled so that step clears the fade */
-function scOpShow(){$$('.vw-op').forEach(s=>{s.classList.remove('stack');if(!s.clientWidth)return;if(s.scrollWidth>s.clientWidth+1)s.classList.add('stack');   // G-Art: a 3-way choice never hides a step — when the pill can't fit (big text) its steps stack
+function scOpShow(){$$('.vw-ops').forEach(o=>{o.classList.remove('wrap');const w=[...o.querySelectorAll('.vw-lr')].some(r=>{const n=r.querySelector('.vw-ln'),p=r.querySelector('.vw-op');return n&&p&&p.getBoundingClientRect().top>n.getBoundingClientRect().bottom-2;});o.classList.toggle('wrap',w);});   // G-Art r2: rows all one pattern
+  $$('.vw-op').forEach(s=>{s.classList.remove('stack');if(!s.clientWidth)return;if(s.scrollWidth>s.clientWidth+1)s.classList.add('stack');   // G-Art: a 3-way choice never hides a step — when the pill can't fit (big text) its steps stack
   if(s.scrollWidth<=s.clientWidth+1)return;const b=s.querySelector('[aria-pressed="true"]');if(!b)return;const sr=s.getBoundingClientRect(),br=b.getBoundingClientRect();
   if(br.right>sr.right-28)s.scrollLeft+=br.right-sr.right+28;else if(br.left<sr.left+28)s.scrollLeft-=sr.left+28-br.left;});}
 /* V4 (V4.q1): phone + tablet portrait — the panel is a sheet; folded = title + day row, and the stage takes the screen's height */
@@ -137,7 +138,8 @@ function scFoldH(){const vw=$('#vw'),st=$('#vwStage'),pn=vw&&vw.querySelector('.
 function scSheet(open){SC.fold=!open;const vw=$('#vw'),b=$('#vw [data-vw=sheet]');if(!vw)return;vw.classList.toggle('fold',SC.fold);
   if(b){b.setAttribute('aria-expanded',open);b.title=open?STR.vw.sheetHide:STR.vw.sheetShow;}   // one name (Controls); aria-expanded carries the state (G-A11y)
   scFoldH();scSheetFocus();if(!SC.fold)scOpShow();
-  if(SC.fold){const pn=vw.querySelector('.vw-panel');requestAnimationFrame(()=>pn&&pn.scrollIntoView({block:'end',behavior:motionReduced()?'auto':'smooth'}));}}   // folded: the day row ends above the bar + Back dock (scroll-padding-bottom, 2.4.11)
+  if(SC.fold){const pn=vw.querySelector('.vw-panel'),stg=$('#vwStage');requestAnimationFrame(()=>{if(!pn||!stg)return;const b=motionReduced()?'auto':'smooth',top=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0,bar=parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0;
+    if(pn.getBoundingClientRect().bottom-stg.getBoundingClientRect().top>window.innerHeight-top-bar)stg.scrollIntoView({block:'start',behavior:b});else pn.scrollIntoView({block:'end',behavior:b});});}}   // folded: the day row ends above the bar + dock (2.4.11); if stage + day row can't both fit, the stamp stays in view instead (G-Art r2)   // folded: the day row ends above the bar + Back dock (scroll-padding-bottom, 2.4.11)
 /* a hidden sheet never keeps focus: it goes to the sheet button (G-A11y, 2.4.3 — e.g. folded, rotated to landscape, focus in a pill, rotated back) */
 function scSheetFocus(){const sb=$('#vwSheetB'),bt=$('#vw [data-vw=sheet]');if(SC.fold&&scSheetCls()&&sb&&bt&&sb.contains(document.activeElement))bt.focus({preventScroll:true});}
 function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace);return p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;}
