@@ -280,7 +280,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], front: new Set(), trace: null, tracer: null, opac: {} };
 
   function tokenOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId); return L ? L.token : 'guide'; }
-  function opacityOf(layerId) { if (V.opac[layerId] != null) return V.opac[layerId]; const L = V.scene.layers.find(l => l.id === layerId); return L && L.opacity != null ? L.opacity : 1; }   // V4: a learner's See-through / Solid wins over the scene's value (session only; drills + stills pass none)
+  function opacityOf(layerId) { if (V.opac[layerId] != null) return V.opac[layerId]; const L = V.scene.layers.find(l => l.id === layerId); return L && L.opacity != null ? L.opacity : 1; }   // V4: a learner's See-through / Solid wins over the scene's value (session only; drills pass none, snapshot() clears it for stills)
   function mat(layerId) {
     if (V.mats[layerId]) return V.mats[layerId];
     const tok = tokenOf(layerId), op = opacityOf(layerId);
@@ -455,7 +455,8 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     state() { return { day: V.day, layersOn: { ...V.layersOn }, opac: { ...V.opac }, cut: { ...V.cut }, az: V.az, el: V.el, zoom: V.zoom, trace: V.trace }; },
     setTrace(id) { V.trace = id || null; build(); kick(); },   // V3: draw this tracer (a trace drill) or none
     setDay(d) { const K = V.scene.days; V.day = Math.max(K[0].day, Math.min(K[K.length - 1].day, d)); build(); kick(); },
-    setOpacity(id, op) { if (op == null) delete V.opac[id]; else V.opac[id] = Math.max(0.05, Math.min(1, +op)); disposeMats(); build(); kick(); },   // V4: per-layer See-through / Solid (null = the scene's own value)
+    setOpacity(id, op) { const v = op == null ? null : Math.max(0.05, Math.min(1, +op)); if ((V.opac[id] ?? null) === v) return;   // unchanged: no rebuild (G-Eng r2)
+      if (v == null) delete V.opac[id]; else V.opac[id] = v; disposeMats(); build(); kick(); },   // V4: per-layer See-through / Solid (null = the scene's own value)
     setLayer(id, on) { V.layersOn[id] = on; for (const o of V.objs) if (o.userData.layer === id) o.visible = on; kick(); },
     setCut(c) { Object.assign(V.cut, c); build(); kick(); },
     view(az, el, zoom) { if (az != null) V.az = az; if (el != null) V.el = Math.max(-89, Math.min(89, el)); if (zoom != null) V.zoom = Math.max(0.35, Math.min(10, zoom)); build(); kick(); },
@@ -501,14 +502,16 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     /* a still of any state (drills: frames, folded, rotate target — card-spec §2a): render once at w×h, dpr 1, no labels; the live view is put back */
     snapshot(st, w, h, decorate) {
       if (!V.scene || V.lost || !V.T) return null;
-      const keep = api.state(), kw = V.w, kh = V.h, dpr = renderer.getPixelRatio();
+      const keep = api.state(), kw = V.w, kh = V.h, dpr = renderer.getPixelRatio(), had = Object.keys(V.opac).length;
+      if (had) { V.opac = {}; disposeMats(); }   // V4 (G-Eng r2): a still always draws the scene's own opacity, never the learner's See-through / Solid
       V.day = st.day ?? keep.day; V.layersOn = { ...keep.layersOn, ...(st.layersOn || {}) }; V.trace = null;   // a still never draws a marked cell (V3: the path is the answer) V.cut = { ...keep.cut, ...(st.cut || {}) };
       V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1;
       build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); renderer.render(scene3, cam);
       const ppm = pxPerUnit() / V.scene.units.mm_per_unit;
       let url; if (decorate) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0, w, h); decorate(g, { w, h, pxPerMm: ppm }); url = c2.toDataURL('image/png'); }
       else url = canvas.toDataURL('image/png');
-      Object.assign(V, { day: keep.day, layersOn: keep.layersOn, cut: keep.cut, az: keep.az, el: keep.el, zoom: keep.zoom, w: kw, h: kh, trace: keep.trace });
+      Object.assign(V, { day: keep.day, layersOn: keep.layersOn, cut: keep.cut, az: keep.az, el: keep.el, zoom: keep.zoom, w: kw, h: kh, trace: keep.trace, opac: keep.opac });
+      if (had) disposeMats();
       renderer.setPixelRatio(dpr); renderer.setSize(kw, kh, false); build(); kick();
       return { url, pxPerMm: ppm, w, h };
     },

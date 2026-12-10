@@ -133,7 +133,7 @@ function scFoldH(){const vw=$('#vw'),st=$('#vwStage'),pn=vw&&vw.querySelector('.
   vw.classList.remove('fold');const open=st.getBoundingClientRect().height;vw.classList.add('fold');   // the open sheet's stage height: folding never makes the stage smaller (short phones)
   const top=st.getBoundingClientRect().top+window.scrollY;let bot=window.innerHeight;   // the folded sheet ends just above the floating bar / Back dock (fixed, so their tops are screen tops)
   for(const el of $$('.nav,.dock')){const r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(cs.position==='fixed'&&cs.display!=='none'&&r.height&&r.top>window.innerHeight/2)bot=Math.min(bot,r.top);}
-  const h=Math.floor(bot-8-top-pn.offsetHeight),m=Math.ceil(open);vw.style.setProperty('--vw-fold-h',Math.max(m,h)+'px');
+  const h=Math.floor(bot-8-top-pn.offsetHeight),m=Math.ceil(open);{const v=Math.max(m,h)+'px';if(vw.style.getPropertyValue('--vw-fold-h')!==v)vw.style.setProperty('--vw-fold-h',v);}
   const over=document.documentElement.scrollHeight-window.innerHeight;if(h>m&&over>0&&over<120)vw.style.setProperty('--vw-fold-h',Math.max(m,h-over)+'px');}   // folded = one screen: no page scroll left over
 function scSheet(open){SC.fold=!open;const vw=$('#vw'),b=$('#vw [data-vw=sheet]');if(!vw)return;vw.classList.toggle('fold',SC.fold);
   if(b){b.setAttribute('aria-expanded',open);b.title=open?STR.vw.sheetHide:STR.vw.sheetShow;}   // one name (Controls); aria-expanded carries the state (G-A11y)
@@ -397,7 +397,7 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest('#vwGrip');
   const mv=ev=>{const dy=ev.clientY-y0;if(done||Math.abs(dy)<CONFIG.viewer.sheetDrag)return;done=true;scSheet(dy<0);},
     up=ev=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);if(!done&&ev.type==='pointerup'&&Math.abs(ev.clientY-y0)<8)scSheet(!!SC.fold);};
   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);});
-window.addEventListener('resize',()=>{if(SC.fold){scFoldH();scSheetFocus();}clearTimeout(SC.opT);SC.opT=setTimeout(scOpShow,150);});
+window.addEventListener('resize',()=>{clearTimeout(SC.opT);SC.opT=setTimeout(()=>{if(SC.fold){scFoldH();scSheetFocus();}scOpShow();},120);});   // debounced (G-Eng r2): no refit during a phone's URL-bar animation
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-vw]');if(!b||!b.closest('#vw'))return;const S=scCur(),E=SC.eng,a=b.dataset.vw;if(!S)return;const st=SC.st[S.id];
   if(a==='relaunch'){try{SC.eng&&SC.eng.dispose();}catch(_){}SC.eng=null;if(SC.canvas)SC.canvas.remove();SC.canvas=null;SC.cur=null;render();return;}
