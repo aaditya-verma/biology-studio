@@ -1,9 +1,9 @@
 # Status — updated 10 Dec 2026
 
-*(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 10 Dec 2026 · Bio · Build · V4 viewer controls (V4 → owner check T17, v25, D-113; DSC Fix added; lock released after CI). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T done, D-112 proposed, R1F row; lock released). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
+*(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 10 Dec 2026 · Bio · Fix · drill still cut (lock taken, run open). Before: 10 Dec 2026 · Bio · Build · V4 viewer controls (V4 → owner check T17, v25, D-113; DSC Fix added; lock released after CI). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T done, D-112 proposed, R1F row; lock released). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
-- Build lock: free since 10 Dec 2026, 11:41 IST (V4 → owner check T17; checks run 48478420957 green on f502f07)
+- Build lock: Aaditya · Bio · Fix · drill still cut · 10 Dec 2026, 12:42 IST (cloud clone, route A, lock lane)
 
 ## Now
 - **V4 built — viewer controls** (10 Dec, `Bio · Build · V4 viewer controls`, route A, app **v25**, **D-113** proposed): on phone + tablet portrait the 3D controls fold to title + day row (grip + *Controls* chevron); each tissue layer gets **Hidden · See-through · Solid** (labels hide only at Solid), kept for the visit; drills and stills keep the scene's own look. Gates G-Eng, G-A11y, G-Art pass; full layout-check 0 issues. → owner check **T17** (~15 min; T13c can share the sitting). Found: drill stills never draw their cut (older bug) → new lock-lane Fix **DSC**, next.
@@ -15,13 +15,13 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 10 Dec; order fixed, dates move):
-- Lock: DSC [Code] ~12 Dec next → R1F [Code] ~12 Dec → SR2 [Code] ~12 Dec → W5b [Code] ~12 Dec
-- GPU: LD1 [Code] ~12 Dec next → R1 [Code] ~13 Dec
-- You (no lock): H1·T5 [Cowork] ~10 Dec now → H2·T10 [Cowork] ~10 Dec now → K1·T2 [Cowork] ~10 Dec now → +9 more now → V4·T17 [Cowork] ~11 Dec next → W6·T13d [Cowork] ~11 Dec → U2·T13b [Cowork] ~11 Dec → SR1·T14 [Cowork] ~11 Dec
+- Lock: DSC [Code] ~10 Dec now → R1F [Code] ~12 Dec next → SR2 [Code] ~12 Dec → L3 [Code] ~13 Dec → W5b [Code] ~12 Dec
+- GPU: LD1 [Code] ~12 Dec next → R1 [Code] ~12 Dec
+- You (no lock): H1·T5 [Cowork] ~10 Dec now → H2·T10 [Cowork] ~10 Dec now → K1·T2 [Cowork] ~10 Dec now → +7 more now → L2·T9 [Cowork] ~11 Dec next → V3·T8b [Cowork] ~11 Dec → V4·T17 [Cowork] ~11 Dec → W6·T13d [Cowork] ~11 Dec
 - Critical path: GATE (ends ~17 Dec)
 - Your inputs first: LD1.q1 (blocks a start · unblocks 4) · T2 (unblocks 51) · H1.q4 (unblocks 50)
-- Run in: DSC → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: free
+- Run in: R1F → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Lock: Aaditya · Bio · Fix · drill still cut · 10 Dec 2026, 12:42 IST (cloud clone, route A, lock lane)
 <!-- /next:auto -->
 1. **DSC** — `Bio · Fix · drill still cut` [Code] (cloud clone, route A, prompt in master plan §13), then **R1F** (after LD1; prompt to write), **SR2** (prompt written, tentative), **FA** in the lock lane.
 2. You: **M1V8.q1** (fix the laptop drives), then **LD1.q1** (reference copy) — LD1, M1V8 and R1 wait on them; and T4 part A + P1.q2 for R1F → R1.

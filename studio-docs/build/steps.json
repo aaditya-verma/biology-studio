@@ -1717,7 +1717,7 @@
    "title": "Drill stills draw their cut",
    "type": "Fix",
    "chat": "Bio · Fix · drill still cut",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["V4"],
    "unblocks": [],
    "lock": true,
@@ -1732,7 +1732,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Fix · drill still cut", "by": "Aaditya", "start": "2026-12-10 12:42", "outcome": "partial", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 23d1496; checks run 48485793461 green on 23d1496 (waited for it: running at start); check.py PASS (8 W-title-token warnings)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
