@@ -211,8 +211,8 @@ const STR={
     filtStatus:'Status', filtChapter:'Chapter', filtTier:'Tier', filtHas3d:'Has a 3D model', filtNone:'No cards match these filters.',
     dueContT:'Due + continue', dueContNone:'Nothing due — pick a card below to continue.',
     level:'Level', levels:{general:'General',mbbs:'MBBS',school:'School',neet:'NEET',pg:'PG'}, levelHelp:'General: plain words. MBBS: exam terms.',
-    srcV:'Facts from', srcVs:{book:'Book',research:'Research'}, srcVHelp:{book:'Book: the exam answer, book sections only. Research facts stay folded under More.',research:'Research: sources on every fact, research facts open and marked.'},   // SR2 (D-115)
-    beyond:'beyond the book', srcVSetT:'Card facts', srcVSetHint:'Book shows the exam answer with book sections; Research adds the research sources and opens the facts beyond the book. You can switch on any card.',
+    srcV:'Facts from', srcVs:{book:'Book',research:'Research'}, srcVHelp:{book:'Book sections; research facts folded under More',research:'Sources on every fact; research facts open'}, lvHelp:{general:'Plain words',mbbs:'Exam terms'},   // SR2 (D-115)
+    beyond:'beyond the book', srcVSetT:'Card facts', srcVSetHint:'Book shows the exam answer with its book sections; Research adds the research sources and opens the facts beyond the book.',
     objT:'You will be able to', adultT:'This becomes…', clinicalT:'Clinical link', misT:'Don’t confuse', wrongL:'Not this:', rightL:'But this:',
     tryT:'Try it', tryLead:'Turn it and scrub the days. Open full 3D to slice it.', openFull:'Open full 3D', watchT:'Watch it', soon:'Coming soon', watchSoon:'Episodes come in a later build (L3).', trySoon:'No 3D for this card yet — it comes with a later 3D build.',
     checkT:'Check', checkLead:n=>n+' questions on this card’s objective. Get them all right to mark it Understood.', checkStart:'Start the Check', checkAgain:'Try the Check again',

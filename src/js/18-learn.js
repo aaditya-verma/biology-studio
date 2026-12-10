@@ -66,6 +66,7 @@ const lnPlain=t=>stripRefs(t);
    Guide cards (ⓘ, app facts) have no switch and read as Book. No fact is ever removed, and the Check is the same in both. */
 const lnSV=card=>card&&card.kind==='guide'?'book':ROUTE.facts||(CONFIG.learn.srcViews.includes(state.settings.src)?state.settings.src:CONFIG.learn.srcView);
 const lnCite=(card,c,mark)=>appCite(c)!=null?esc(c):citeHtml(c,mark,{book:lnSV(card)==='book'});
+const lnLvHelp=l=>(STR.ln.lvHelp&&STR.ln.lvHelp[l])||STR.ln.levelHelp;
 const lnSVSeg=sv=>`<div class="seg ln-sv" role="group" aria-label="${esc(STR.ln.srcV)}" aria-describedby="lnSvH">${CONFIG.learn.srcViews.map(k=>`<button type="button" data-ln="srcv" data-v="${k}" aria-current="${k===sv}">${esc(STR.ln.srcVs[k])}</button>`).join('')}</div>`;
 /* switch the view in place: the card's text parts redraw; the 3D, the Check, scroll and focus stay (like the Level switch) */
 function lnSVPaint(card){const sv=lnSV(card),set=(s,h)=>{const e=$(s);if(e)e.innerHTML=h;},c=$('#lnCard');
@@ -74,7 +75,7 @@ function lnSVPaint(card){const sv=lnSV(card),set=(s,h)=>{const e=$(s);if(e)e.inn
   set('#lnBody',lnBodyHtml(card,lnLevel(card)));if(card.adult)set('#lnAdultP',lnRich(card,card.adult,'adult'));if(card.clinical)set('#lnClinP',lnRich(card,card.clinical,'clin'));
   if(card.misconceptions.length)set('#lnMis',lnMisHtml(card));const mo=$('#lnMore');if(mo)mo.outerHTML=lnMoreHtml(card);set('#lnSrc',lnSrcHtml(card));
   if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');}
-const lnMark=(card,m)=>`<b class="mark" title="${esc(STR.marks[m]||'')}">${esc(m)}</b>${m==='✚'&&lnSV(card)==='research'?` <span class="xs src-beyond">${esc(STR.ln.beyond)}</span>`:''}`;
+const lnMark=(card,m)=>`<b class="mark" title="${esc(STR.marks[m]||'')}"${m==='✚'&&lnSV(card)==='research'?' aria-hidden="true"':''}>${esc(m)}</b>${m==='✚'&&lnSV(card)==='research'?` <span class="xs src-beyond">${esc(STR.ln.beyond)}</span>`:''}`;
 const lnFactLi=(card,full)=>f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${full&&appCite(f.cite)==null?citeHtml(f.cite,f.mark):lnCite(card,f.cite,f.mark)}]</span> ${lnMark(card,f.mark)}${f.decision?` <span class="xs mut">${esc(f.decision)}</span>`:''}</li>`;
 
 /* ---------- #cards ---------- */
@@ -161,7 +162,7 @@ SCREENS.card=function(v){
   v.innerHTML=`<div class="ln-card${run?' ck-on':''}${sc?'':' no-3d'} src-${sv}" id="lnCard" data-id="${esc(id)}">
   <header class="ln-head"><div class="row"><span class="mono mut">${esc(id)} · ${esc(STR.tierShort(card.tier))}${card.kind==='guide'?' · ⓘ':''}</span><span class="sp"></span><span id="lnStatus">${lnChip(id)}</span>${editBtn('card',id,CONFIG.cards.dir+id+'.json')}</div>
       <h1 id="cpT" tabindex="-1">${esc(card.title)}</h1>
-      ${L.length>1||svOn?`<div class="row ln-segs">${L.length>1?`<div class="seg ln-lv" role="group" aria-label="${esc(STR.ln.level)}" aria-describedby="lnLvH">${L.map(l=>`<button type="button" data-ln="level" data-l="${esc(l)}" aria-current="${l===lv}">${esc(STR.ln.levels[l]||l)}</button>`).join('')}</div>`:''}${svOn?lnSVSeg(sv):''}</div>${L.length>1?`<p class="xs mut" id="lnLvH">${esc(STR.ln.levelHelp)}</p>`:''}${svOn?`<p class="xs mut" id="lnSvH">${esc(STR.ln.srcVHelp[sv])}</p>`:''}`:''}
+      ${L.length>1||svOn?`<div class="row ln-segs">${L.length>1?`<div class="seg ln-lv" role="group" aria-label="${esc(STR.ln.level)}" aria-describedby="lnLvH">${L.map(l=>`<button type="button" data-ln="level" data-l="${esc(l)}" aria-current="${l===lv}">${esc(STR.ln.levels[l]||l)}</button>`).join('')}</div>`:''}${svOn?lnSVSeg(sv):''}</div><p class="xs mut ln-segh">${L.length>1?`<span id="lnLvH">${esc(lnLvHelp(lv))}</span>`:''}${L.length>1&&svOn?' · ':''}${svOn?`<span id="lnSvH" aria-live="polite">${esc(STR.ln.srcVHelp[sv])}</span>`:''}</p>`:''}
     <section class="ln-obj"><h2 class="ln-h">${esc(STR.ln.objT)}</h2><p><b>${esc(card.objective.text)}</b></p></section>${lsBarHost()}</header>
   <div class="ln-media">
     ${sc?`<section class="ln-try" id="lnTry" aria-labelledby="lnTryT"><div class="row"><h2 id="lnTryT" class="ln-h">${esc(STR.ln.tryT)}</h2><span class="xs mut">${esc(STR.ln.tryLead)}</span></div><div id="lnVw"></div></section>`
@@ -427,7 +428,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!
     if(ROUTE.facts){ROUTE.facts=null;ROUTE.raw=ROUTE.raw.replace(/&facts=[a-z]+/,'');history.replaceState(history.state,'','#'+ROUTE.raw);}   // the saved choice wins once you switch
     lnSVPaint(card);dlog('learn','facts view',v,card.id);return;}
   if(a==='level'){const l=b.dataset.l;state.settings.level=l;state.settings.t=Date.now();stSave();$('#lnBody').innerHTML=lnBodyHtml(card,l);
-    $$('.ln-lv [data-l]').forEach(x=>x.setAttribute('aria-current',x===b));if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');return;}
+    $$('.ln-lv [data-l]').forEach(x=>x.setAttribute('aria-current',x===b));{const h=$('#lnLvH');if(h)h.textContent=lnLvHelp(l);}if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');return;}
   if(['start','pick','mv','order','next','rwords','rcheck','rshow','lcheck','fold','fcheck'].includes(a)){lnCheckAct(card,a,b);return;}
   if(a==='reread'){if(!lnRun(card.id))return;dlog('learn','read again — run ended unscored',card.id);delete LN.ck[card.id];lnPaint('check');toast(STR.ln.runEnded);   // D-053: no run counted, answers already given stay logged
     const bd=$('#lnBody');if(bd){bd.scrollIntoView({block:'start',behavior:motionReduced()?'auto':'smooth'});bd.focus({preventScroll:true});}return;}

@@ -1368,7 +1368,7 @@ html.rm .mv-det [data-mvfocus]{scroll-behavior:auto}
    Level + Facts share one wrapping row in the card head; phone portrait: Facts runs full width (two equal halves). Research: a ✚ fact says
    "beyond the book" in words (never colour alone) and gets an accent edge. Add-only: no SR1 / K5 rule changes. */
 .ln-segs{align-items:center;margin-top:2px}
-.ln-segs+p,.ln-segs+p+p{margin:4px 0 0}
-html.dev-p .ln-sv{display:flex;width:100%} html.dev-p .ln-sv button{flex:1 1 0;min-width:0}
+.ln-segs+.ln-segh{margin:4px 0 0}
+html.dev-p .ln-segs>.seg{display:flex;width:100%} html.dev-p .ln-segs>.seg button{flex:1 1 0;min-width:0}   /* G-Art r1: Level + Facts alike on phone portrait */
 .src-beyond{color:var(--accent-text);font-weight:600;white-space:nowrap}
-.ln-card.src-research .ln-facts li:has(.src-beyond){border-left:3px solid var(--accent-text);padding-left:8px}
+.ln-card.src-research .ln-facts li:has(.src-beyond){list-style:none;margin-left:-1.1em;padding-left:calc(1.1em - 3px);border-left:3px solid var(--accent-text)}   /* G-Art r1: the edge takes the bullet's place */
