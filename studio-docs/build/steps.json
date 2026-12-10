@@ -2132,7 +2132,7 @@
    "title": "SR2 Book vs research toggle",
    "type": "Build",
    "chat": "Bio · Build · SR2 book vs research",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["SR1"],
    "unblocks": [],
    "lock": true,
@@ -2141,10 +2141,16 @@
    "decisions": ["D-099"],
    "prompt": "SR2 book vs research",
    "log": "—",
-   "todo": [
-    "Tentative — firm up when its prompt is written"
+   "todo": ["Concept card: Book · Research switch at the top of the facts (SR2.q1–q2) — Book (default): no R chips on fact lines, ✚/⚑ extras folded; Research: chips + marks on every line, ✚ highlighted, ⚑ newer evidence unfolded; Check unchanged, no fact removed",
+    "Card Sources section order follows the switch (book sections first ↔ research sources first); guide cards: no switch (SR2.q1)",
+    "Saved on the device, default Book, also in Settings (SR2.q3); Resources unchanged (SR2.q4)",
+    "Checks: layout-check res-research, card, card-guide, card-clin (+ a card in Research mode) then the full run, 0 issues; app v27 → v28; gates G-Eng, G-A11y, G-Art"],
+   "inputs": [
+    {"id": "SR2.q1", "kind": "decide", "ask": "What the toggle switches: (A) the card's facts + Sources order · (B) group facts by book section / research source · (C) both?", "asked_in": "Bio · Build · SR2 book vs research", "asked": "2026-12-10", "answer": "A — a Book · Research switch on concept cards changes how facts read; no fact removed, Check unchanged. Book (default) = clean exam read: R chips hidden from fact lines, ✚/⚑ extra facts stay folded. Research = chips + marks on every fact line, ✚ facts highlighted, ⚑ newer evidence unfolded; the card's Sources section lists book sections first (Book) or research sources first (Research); guide cards (ⓘ) get no switch (owner, 10 Dec 2026 — \"go ahead with recommended\")", "status": "answered"},
+    {"id": "SR2.q2", "kind": "decide", "ask": "Where it lives: a two-option switch at the top of the card's facts · elsewhere?", "asked_in": "Bio · Build · SR2 book vs research", "asked": "2026-12-10", "answer": "A two-option switch at the top of the card's facts: full width under the title on phone portrait; on the facts heading row on tablet both ways + laptop; same control everywhere, touch-sized, fine at 200 % text; also on cards in a lesson (owner, 10 Dec 2026 — \"go ahead with recommended\")", "status": "answered"},
+    {"id": "SR2.q3", "kind": "decide", "ask": "Saved: on the device (Settings too) · this visit only · not saved?", "asked_in": "Bio · Build · SR2 book vs research", "asked": "2026-12-10", "answer": "Saved on the device, default Book, also in Settings (a reading preference) (owner, 10 Dec 2026 — \"go ahead with recommended\")", "status": "answered"},
+    {"id": "SR2.q4", "kind": "decide", "ask": "Resources: no change · also a switch on How we mark facts?", "asked_in": "Bio · Build · SR2 book vs research", "asked": "2026-12-10", "answer": "No change — Resources and SR1's screens stay as they are (owner, 10 Dec 2026 — \"go ahead with recommended\")", "status": "answered"}
    ],
-   "inputs": [],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Build · SR2 book vs research", "by": "Aaditya", "start": "2026-12-10 20:02", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; started by scheduled task bio-sr2-sources-when-clear after main checks 48556512492 went green on 3bfd59b; start HEAD 3bfd59b; check.py PASS (8 W-title-token warnings); lock free since 17:59 IST (K5); SR1 at owner check T14 accepted as is (owner: no T14 notes)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
