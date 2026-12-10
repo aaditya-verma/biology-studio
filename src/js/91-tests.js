@@ -28,7 +28,7 @@ function appTests(){
     t('K5: state — due › mastered › in progress › not started',mvState('E05.02.03')==='due'&&mvState('E05.02.01')==='mast'&&mvState('E05.02.02')==='prog'&&mvState('E05.01.01')==='none');
     state.deck={'E05.02.01#r1':{due:0}};t('K5: a due mastered concept shows as due',mvState('E05.02.01')==='due');}finally{state.cards=sv;state.deck=sd;} }
   if(MAPD.M){const o=MAPD.byId['E05.02.01'],h=mvConst(o),T0=mvBloomTree(''),T1=mvBloomTree('meso'),T2=mvBloomTree('meso.cv');
-    t('K5: Constellation — one star per need + unlock + the centre',(h.match(/class="mv-star/g)||[]).length===o.prereq.length+o.unlocks.length+1&&h.includes('aria-current="true"'));
+    t('K5: Constellation — one star per need + unlock + the centre',(h.match(/class="mv-star/g)||[]).length===o.prereq.length+o.unlocks.length+1&&(h.match(/class="mv-star ctr/g)||[]).length===1&&!/<button[^>]*mv-star ctr/.test(h));
     t('K5: Bloom rings add up (all → layer → system)',T0.ring.reduce((n,g)=>n+g.L.length,0)===MAPD.C.length&&T1.ring.reduce((n,g)=>n+g.L.length,0)===MAPD.C.filter(x=>x.layer==='meso').length&&T2.ring.every(g=>g.leaf&&g.leaf.layer==='meso'&&g.leaf.system==='cv'));
     const Ls=mvLines();t('K5: Metro — one line per system, every concept on exactly one line, stops in day order',Ls.reduce((n,x)=>n+x.L.length,0)===MAPD.C.length&&Ls.every(x=>x.L.every((o,i)=>!i||!o.day||(x.L[i-1].day&&x.L[i-1].day[0]<=o.day[0]))));}
   t('up concept → chapter',JSON.stringify(upOf(parseHash('#concept=E05.02.01')))===JSON.stringify({name:'map',ch:'E05'}));
