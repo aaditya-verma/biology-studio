@@ -8,8 +8,7 @@ const MAPD={M:null,C:[],byId:{},err:null,loading:null};
 function mapLoad(){if(!MAPD.loading)MAPD.loading=fetch(CONFIG.mapUrl).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
   .then(d=>{MAPD.M=d;MAPD.C=d.concepts;d.concepts.forEach(o=>MAPD.byId[o.id]=o);dlog('map','loaded',d.concepts.length,'concepts');})
   .catch(e=>{MAPD.err=e.message;dlog('map','load failed',e.message);});return MAPD.loading;}
-const BM={F:{},q:'',view:'chapter'};   // view: 'chapter'|'week'|'layer' — U3 (D-087, P4) switch on the narrow landing pane, ephemeral (A1)
-const BM_VIEW_DIM={chapter:'chapter',week:'day',layer:'layer'};
+const BM={F:{},q:''};   // filters + search, ephemeral (A1). The home's views (Mosaic, River, Bloom) live in src/js/22-mapviews.js (K5, D-114)
 const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r;};
 const pad2=n=>String(n).padStart(2,'0');
 const pages=p=>p?(p[0]===p[1]?'p '+p[0]:'pp '+p[0]+'–'+p[1]):'';
@@ -43,13 +42,14 @@ const bmFiltered=()=>Object.values(BM.F).some(Boolean)||!!BM.q.trim();
 SCREENS.map=SCREENS.concept=SCREENS.x=function(v){
   if(!MAPD.M){v.innerHTML=MAPD.err?`<div class="card"><b>${esc(STR.loadFail)}</b><p class="mut">${esc(MAPD.err)}</p></div>`:`<p class="empty">…</p>`;
     ROUTE.crumbs=[{label:STR.mapTitle}];if(!MAPD.err)mapLoad().then(()=>{if(['map','concept','x'].includes(ROUTE.name))render();});return;}
+  if(ROUTE.name==='map'&&!ROUTE.ch)return mvHome(v);   // K5 (D-114): the home is the Mosaic / River / Bloom (src/js/22-mapviews.js)
   const r=ROUTE,M=MAPD.M,o=r.name==='concept'?MAPD.byId[r.id]:null,ch=r.ch&&M.chapters.find(c=>c.id===r.ch);
   const focus=r.name==='concept'?'concept':(r.name==='x'||ch)?'mid':'tree';
   r.crumbs=[{label:STR.mapTitle,hash:'map'}];if(ch)r.crumbs.push({label:ch.id+' '+ch.title,hash:'map='+ch.id});
   if(r.name==='x')r.crumbs.push({label:STR.crosstab,hash:hashOf(r)});if(o)r.crumbs.push({label:o.name,hash:hashOf(r)});
   if(o)stTouch(o.id);
   v.innerHTML=`<div class="bm" data-focus="${focus}"><section class="p-tree" aria-label="${esc(STR.tree)}"><div class="pane">${bmTree(ch)}</div></section>
-    <section class="p-mid" aria-label="${esc(r.name==='x'?STR.crosstab:STR.chapterView)}"><div class="pane">${r.name==='x'?bmXt(r):ch?bmChapter(ch,o):bmOverview()}</div></section>
+    <section class="p-mid" aria-label="${esc(r.name==='x'?STR.crosstab:STR.chapterView)}"><div class="pane">${r.name==='x'?bmXt(r):ch?bmChapter(ch,o):''}</div></section>
     <section class="p-con" aria-label="${esc(STR.conceptPane)}"><div class="pane">${o?bmConcept(o):r.id?`<p class="empty">${esc(STR.noConcept(r.id))}</p>`:`<p class="empty">${esc(STR.pickConcept)}</p>`}</div></section>
     ${bmFiltDialog()}</div>`;
   bmWire(v);
@@ -65,35 +65,9 @@ function bmFiltDialog(){const V=MAPD.M.vocab;
    <div class="row"><button type="button" class="btn" data-act="clearf">${esc(STR.clearFilters)}</button><span class="sp"></span><button type="button" class="btn pri" data-act="filtclose">${esc(STR.close)}</button></div></dialog>`;}
 function bmSearchBar(){return `<label class="sr" for="bmq">${esc(STR.searchLabel)}</label><input id="bmq" class="bm-search" type="search" placeholder="${esc(STR.searchPh)}" value="${esc(BM.q)}" autocomplete="off">`;}
 function bmFiltBtn(nF){return `<button type="button" class="btn${nF?' pri':''}" data-act="filtopen" aria-haspopup="dialog">${esc(STR.filters)}${nF?' ('+nF+')':''}</button>`;}
-/* U3 (D-087, P1/P5): the narrow landing (pp/tp, nothing picked) — progress, a Start-here/unlocks-most snap row, chapters as cards
-   (or, By week/By layer, concepts grouped as compact rows) and crosstabs folded to the bottom. Replaces the old side-by-side
-   tree + near-empty overview pane (draft issue #1: "half the screen wasted"). */
+/* U3 (D-087, P5): the "Unlocks most" snap row + the crosstab rows — now in the Mosaic's detail when nothing is picked (K5, D-114) */
 function bmUnlockSnap(){const top=[...MAPD.C].sort((a,b)=>b.unlock_n-a.unlock_n).slice(0,10);
   return `<section class="card td-nextup"><h2>${esc(STR.unlocks)}</h2><div class="snap">${top.map(o=>`<button type="button" class="nu-card" data-go="concept=${esc(o.id)}">${sw(o.layer)}<span class="nm">${esc(o.name)}</span><span class="id">${esc(o.id)} · ${esc(STR.bmUnlock(o.unlock_n))}</span></button>`).join('')}</div></section>`;}
-function bmLanding(){const M=MAPD.M,C=MAPD.C,nF=Object.values(BM.F).filter(Boolean).length;
-  const done=C.filter(o=>o.x1).length,parts=new Set(M.chapters.map(c=>c.part)).size;
-  return `<h1>${esc(STR.mapTitle)}</h1>${bmSearchBar()}
-   <section class="card" aria-labelledby="bmProgT"><h2 id="bmProgT" class="sr">${esc(STR.bmProgT)}</h2>
-     <div class="bm-bar" role="img" aria-label="${esc(STR.bmResearched(done,C.length))}"><span style="width:${C.length?done/C.length*100:0}%"></span></div>
-     <p class="sm">${esc(STR.bmResearched(done,C.length))} · ${esc(STR.bmShape(M.chapters.length,parts))}</p></section>
-   ${bmUnlockSnap()}
-   <div class="row ln-tools"><div class="seg" role="group" aria-label="${esc(STR.bmViewGroup)}">
-     <button type="button" data-act="bmview" data-v="chapter" aria-current="${BM.view==='chapter'}">${esc(STR.bmViewChapter)}</button>
-     <button type="button" data-act="bmview" data-v="week" aria-current="${BM.view==='week'}">${esc(STR.bmViewWeek)}</button>
-     <button type="button" data-act="bmview" data-v="layer" aria-current="${BM.view==='layer'}">${esc(STR.bmViewLayer)}</button></div>
-     <span class="sp"></span>${bmFiltBtn(nF)}</div>
-   ${BM.view==='chapter'?bmChapterCards():bmGroupRows(BM_VIEW_DIM[BM.view])}
-   ${bmCrosstabRows()}`;}
-function bmChapterCards(){const M=MAPD.M;let part=-1,h='';
-  for(const c of M.chapters){const L=MAPD.C.filter(o=>o.ch===c.id),n=L.length,done=L.filter(o=>o.x1).length,ds=L.filter(o=>o.day).flatMap(o=>o.day),wk=ds.length?dayBin([Math.min(...ds)]):'';
-    if(c.part!==part){part=c.part;h+=`<div class="partlbl">${esc(STR.parts[part]||'')}</div>`;}
-    h+=`<button type="button" class="bm-cc" data-go="map=${esc(c.id)}"><span class="xs mut mono">${esc(c.id)} · ${n} ${esc(STR.concepts)}${wk?' · '+esc(wk):''}</span><span class="t">${esc(c.title)}</span><div class="bm-bar" role="img" aria-label="${esc(STR.bmDone(done,n))}"><span style="width:${n?done/n*100:0}%"></span></div></button>`;}
-  return `<div class="bm-cards">${h}</div>`;}
-/* By week / By layer: the same concepts as plain compact rows, grouped by that dimension (reuses BM_DIMS/bmOrder/bmLab from the crosstab machinery) */
-function bmGroupRows(dim){const L=MAPD.C.filter(bmPass);let h='';
-  for(const val of bmOrder(dim)){const gs=L.filter(o=>BM_DIMS[dim].vals(o).includes(val));if(!gs.length)continue;
-    h+=`<div class="partlbl">${esc(bmLab(dim,val))}</div>${gs.map(o=>crow(o,ROUTE.id===o.id)).join('')}`;}
-  return h||`<p class="empty">—</p>`;}
 function bmCrosstabRows(){const pairs=[['layer','day'],['system','chapter'],['tier','chapter'],['mark','chapter'],['cs','layer']],shown=pairs.slice(0,2),rest=pairs.slice(2);
   const row=([x,y])=>`<button type="button" class="lrow" data-go="x=${x}&y=${y}"><span class="nm">${esc(BM_DIMS[x].label)} × ${esc(BM_DIMS[y].label)}</span>${icon('fwd',18)}</button>`;
   return `<section class="card"><h2 class="sm mut">${esc(STR.crosstab)}</h2>${shown.map(row).join('')}
@@ -101,14 +75,10 @@ function bmCrosstabRows(){const pairs=[['layer','day'],['system','chapter'],['ti
 function bmTree(cur){const L=MAPD.C.filter(bmPass),nF=Object.values(BM.F).filter(Boolean).length;
   if(bmFiltered())return bmSearchBar()+`<div class="row" style="margin:8px 0">${bmFiltBtn(nF)}<span class="sp"></span><p class="sm mut" aria-live="polite">${esc(STR.shown(L.length,MAPD.C.length))}</p></div>`
     +(L.length?L.slice(0,200).map(x=>crow(x,ROUTE.id===x.id)).join(''):`<p class="empty">—</p>`);
-  if(!cur&&['dev-p','dev-pl','dev-tp'].includes(DEV.cls))return bmLanding();   // narrow + nothing picked: the rich landing (P1) replaces the plain rail
   const M=MAPD.M;let part=-1,h=bmSearchBar()+`<div class="row" style="margin:8px 0">${bmFiltBtn(nF)}</div><div class="tree">`;
   for(const c of M.chapters){const n=L.filter(x=>x.ch===c.id).length;if(c.part!==part){part=c.part;h+=`<div class="partlbl">${esc(STR.parts[part]||'')}</div>`;}
     h+=`<div class="row bm-ch"><button type="button" class="lrow" data-go="map=${esc(c.id)}"${cur&&cur.id===c.id?' aria-current="true"':''}><span class="nm">${esc(c.title)}<br><span class="xs mut">${esc(c.id)} · ${n} ${esc(STR.concepts)}</span></span></button>${editBtn('chapter',c.id,'tools/map/concepts.txt (sections of '+c.id+')')}</div>`;}
   return h+'</div>';}
-/* U3 (D-087, P4): the wide "mid" landing (tl/desktop, nothing picked — the tree rail beside it already lists chapters) — same
-   snap row + compact crosstab rows as the narrow bmLanding(), crosstab pills removed */
-function bmOverview(){return `<h1>${esc(STR.mapTitle)}</h1><p class="mut sm">${esc(STR.pickChapter)}</p>${bmUnlockSnap()}${bmCrosstabRows()}`;}
 function bmChapter(ch,cur){const M=MAPD.M,V=M.vocab,secs=M.sections.filter(s=>s.ch===ch.id),L=MAPD.C.filter(o=>o.ch===ch.id);
   const done=L.filter(o=>o.x1).length,mix=Object.keys(V.layer).filter(l=>l!=='none'&&L.some(o=>o.layer===l));   // no swatch for "No layer" concepts — a pattern would carry no information
   let h=`<div class="row"><h1 style="flex:1;margin:0">${esc(ch.id)} ${esc(ch.title)}</h1>${editBtn('chapter',ch.id,'tools/map/concepts.txt (sections of '+ch.id+')')}</div>
@@ -143,6 +113,7 @@ function bmConcept(o){const M=MAPD.M,V=M.vocab,sec=M.sections.find(s=>s.id===o.s
    <div class="meta">${badges(o)}<span class="badge">${sw(o.layer)} ${esc(V.layer[o.layer])}</span><span class="badge">${esc(V.system[o.system])}</span>${o.threads.map(t=>`<span class="badge" title="${esc(V.threads[t]||'')}">${esc(STR.threadShort(t,V.threads[t]))}</span>`).join('')}</div>
    <p class="def">${esc(o.def_ours)} ${mark==='≈'?`<span class="xs mut">(${esc(STR.approx)})</span>`:''}</p>
    ${o.misconception?`<div class="mis"><b>${esc(STR.mixup)}</b> “${esc(o.misconception)}” ${esc(STR.notRight)}</div>`:''}
+   ${mvConst(o)}
    <dl><dt>${esc(STR.markT)}</dt><dd><b>${esc(mark)}</b> ${esc(STR.marks[mark]||'')}</dd>
    <dt>${esc(STR.where)}</dt><dd>${esc(o.ch)} ${esc(ch?.title)} › ${esc(o.sec)} ${esc(sec?.title)}${o.pages?` · ${pages(o.pages)} (${esc(STR.locator)})`:''}</dd>
    <dt>${esc(STR.day)}</dt><dd>${o.day?`day ${o.day[0]}${o.day[1]!==o.day[0]?'–'+o.day[1]:''}`:STR.none}</dd>
@@ -165,9 +136,9 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.bm [data-act=clearf]')){BM.F={};BM.q='';$$('#bmFiltSh select[data-f]').forEach(s=>s.value='');bmRefreshTree();return;}
   if(e.target.closest('.bm [data-act=filtopen]')){$('#bmFiltSh')?.showModal();return;}
   if(e.target.closest('.bm [data-act=filtclose]')){$('#bmFiltSh')?.close();return;}
-  const vb=e.target.closest('.bm [data-act=bmview]');if(vb){BM.view=vb.dataset.v;bmRefreshTree();return;}
   if(e.target.closest('.bm [data-act=closestack]'))closeStack('concept');});   // U2, D-084 (3): ✕ closes the whole concept stack
 document.addEventListener('click',e=>{if(e.target.id!=='bmFiltSh')return;const r=e.target.getBoundingClientRect();   // only a tap on the backdrop (outside the sheet) closes it
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();});
-function bmRefreshTree(){const t=$('.p-tree .pane');if(t){t.innerHTML=bmTree(ROUTE.ch&&MAPD.M.chapters.find(c=>c.id===ROUTE.ch));bmWire(t);}
+function bmRefreshTree(){const mb=$('.bm-v .mv-body');if(mb){mb.innerHTML=mvBody();return;}   // K5: the home repaints its view, never its header (the search box keeps focus)
+  const t=$('.p-tree .pane');if(t){t.innerHTML=bmTree(ROUTE.ch&&MAPD.M.chapters.find(c=>c.id===ROUTE.ch));bmWire(t);}
   if(ROUTE.name==='x'){const m=$('.p-mid .pane');if(m)m.innerHTML=bmXt(ROUTE);}}

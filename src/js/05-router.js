@@ -17,6 +17,9 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
   let p;try{p=new URLSearchParams(h.replace(/^([a-z]+)$/,'$1='));}catch(_){return {name:CONFIG.home,raw:h,unknown:true};}   // URLSearchParams decodes; a bad escape never throws past here
   const name=[...p.keys()][0]||CONFIG.home,r={name,raw:h};
   if(!CONFIG.routes.includes(name))return {name:CONFIG.home,raw:h,unknown:true};
+  if(name==='map'&&!p.get('map')){const v=p.get('v');if(v==='week'||v==='layer')r.v=v;const pk=p.get('pick');if(!r.v&&pk&&/^E\d\d$/.test(pk))r.pick=pk;   // K5 (D-114): Mosaic pick · River week · Bloom node
+    const wk=+p.get('wk');if(r.v==='week'&&wk>=1&&wk<=CONFIG.mapv.lastWeek+1)r.wk=Math.floor(wk);const nd=p.get('node');if(r.v==='layer'&&nd&&/^[a-z]+(\.[a-z]+)?$/.test(nd))r.node=nd;}
+  if(name==='explore'){r.view=p.get('explore')==='metro'?'metro':'bloom';const nd=p.get('node'),ln=p.get('line');if(r.view==='bloom'&&nd&&/^[a-z]+(\.[a-z]+)?$/.test(nd))r.node=nd;if(r.view==='metro'&&ln&&/^[a-z]+$/.test(ln))r.line=ln;}
   if(name==='map'&&p.get('map')){r.ch=p.get('map');const sc=p.get('sec');if(sc&&/^E\d\d\.\d\d$/.test(sc)&&sc.startsWith(r.ch+'.'))r.sec=sc;}   // SR1: #map=E05&sec=E05.02 opens the chapter at that section (book cites)
   if(name==='concept'){r.id=p.get('concept');r.ch=(r.id||'').slice(0,3);}
   if(name==='scene'){r.id=p.get('scene')||null;const d=p.get('day');if(r.id&&d!=null&&d!==''&&isFinite(+d))r.day=+d;}
@@ -36,7 +39,8 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
   if(name==='res'){const v=p.get('res');r.view=RES_TABS.includes(v)?v:'book';const i=p.get('id');if(i&&/^R\d\d[a-z]{0,2}$/.test(i)){r.id=i;if(!v)r.view='research';}}   // SR1 Resources (#res=research&id=R05f)
   if(name==='x'){r.x=p.get('x')||CONFIG.xt.x;r.y=p.get('y')||CONFIG.xt.y;if(p.get('cell'))r.cell=p.get('cell');}
   return r;}
-function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&sec='+r.sec:''):'map';
+function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&sec='+r.sec:''):r.v==='week'?'map&v=week'+(r.wk?'&wk='+r.wk:''):r.v==='layer'?'map&v=layer'+(r.node?'&node='+r.node:''):r.pick?'map&pick='+r.pick:'map';
+  case 'explore':return r.view==='metro'?'explore=metro'+(r.line?'&line='+r.line:''):'explore'+(r.node?'&node='+r.node:'');
   case 'res':return 'res='+(r.view||'book')+(r.id?'&id='+r.id:'');case 'concept':return 'concept='+r.id;
   case 'scene':return r.id?'scene='+r.id+(r.day!=null?'&day='+(Math.abs(r.day-Math.round(r.day))<0.05?Math.round(r.day):(+r.day).toFixed(1)):''):'scene';
   case 'day':return 'day='+r.day;
@@ -48,7 +52,7 @@ function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&se
   case 'progress':return r.view&&r.view!=='map'?'progress='+r.view+(r.fx?'&desk='+r.fx:''):'progress';case 'step':return r.id?'step='+r.id:'progress';
   case 'x':return 'x='+r.x+'&y='+r.y+(r.cell?'&cell='+encodeURIComponent(r.cell):'');default:return r.name;}}
 function upOf(r){switch(r.name){case 'res':return r.view!=='book'||r.id?{name:'res',view:'book'}:{name:'today'};   // SR1 (G-Eng r1)
-  case 'concept':return {name:'map',ch:r.ch};case 'map':return r.ch?{name:'map'}:{name:'today'};
+  case 'concept':return {name:'map',ch:r.ch};case 'map':return r.ch||r.v||r.pick?{name:'map'}:{name:'today'};case 'explore':return r.view==='metro'||r.node?{name:'explore'}:{name:'map'};
   case 'x':return {name:'map'};case 'scene':return r.id?{name:'scene'}:{name:'today'};case 'day':return {name:'scene'};case 'colours':return {name:'settings'};
   case 'studio':return r.id?{name:'studio'}:{name:'today'};case 'calib':return {name:'studio'};case 'step':return {name:'progress'};case 'card':return r.lesson?{name:'lesson',ch:r.lesson}:{name:'cards'};case 'deck':return {name:'today'};
   case 'lesson':return {name:'lessons'};case 'lessons':case 'mix':return {name:'today'};

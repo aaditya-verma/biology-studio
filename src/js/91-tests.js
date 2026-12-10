@@ -15,6 +15,22 @@ function appTests(){
   // router: parse ↔ hash round trip, Up
   ['today','map','map=E05','concept=E05.02.01','x=layer&y=day','settings','colours','scene','scene=sc-E00.01.04','scene=sc-E00.01.04&day=16','scene=sc-E00.01.04&day=15.5','day=16'].forEach(h=>t('route '+h,hashOf(parseHash('#'+h))===h,hashOf(parseHash('#'+h))));
   t('route unknown → home',parseHash('#nope').name===CONFIG.home);
+  // K5 map views (D-114): addresses round-trip, bad values dropped, Up, the views' rules (week bins, lanes, tile sizes, state order)
+  ['map&pick=E05','map&v=week','map&v=week&wk=3','map&v=layer','map&v=layer&node=meso.cv','explore','explore&node=meso','explore=metro','explore=metro&line=cv'].forEach(h=>t('route '+h,hashOf(parseHash('#'+h))===h,hashOf(parseHash('#'+h))));
+  t('K5: bad view / week / node / pick dropped',hashOf(parseHash('#map&v=nope'))==='map'&&hashOf(parseHash('#map&v=week&wk=99'))==='map&v=week'&&hashOf(parseHash('#map&v=layer&node=A<b'))==='map&v=layer'&&hashOf(parseHash('#map&pick=x'))==='map'&&hashOf(parseHash('#map&v=week&pick=E05'))==='map&v=week'&&hashOf(parseHash('#explore=metro&node=meso'))==='explore=metro');
+  t('K5: Up — pick/view → map, explore → map, metro → explore',JSON.stringify(upOf(parseHash('#map&pick=E05')))==='{"name":"map"}'&&JSON.stringify(upOf(parseHash('#map&v=week')))==='{"name":"map"}'&&JSON.stringify(upOf(parseHash('#explore')))==='{"name":"map"}'&&JSON.stringify(upOf(parseHash('#explore=metro&line=cv')))==='{"name":"explore"}');
+  t('K5: explore lights Map on the bar',navOf(parseHash('#explore=metro'))==='map');
+  t('K5: week = day ÷ 7 rounded up, day 0 = week 1, after week 8 = Fetal, no day = none',mvWeek({day:[0,1]})===1&&mvWeek({day:[7,8]})===1&&mvWeek({day:[8,9]})===2&&mvWeek({day:[17,21]})===3&&mvWeek({day:[56,60]})===8&&mvWeek({day:[57,60]})===9&&mvWeek({day:null})===null);
+  t('K5: lanes — crest rides in Ecto; several / none / extra are Other',MV_LANE.crest==='ecto'&&MV_LANE.ecto==='ecto'&&MV_LANE.meso==='meso'&&MV_LANE.endo==='endo'&&!MV_LANE.multi&&!MV_LANE.none&&!MV_LANE.extra);
+  t('K5: tile sizes (≥ 24 → 2×2, ≥ 13 → 2×1)',CONFIG.mapv.tile.big===24&&CONFIG.mapv.tile.wide===13);
+  t('K5: words for every state + view',['due','mast','prog','none'].every(k=>STR.mv.st[k])&&['chapter','week','layer'].every(k=>STR.mv.views[k])&&['mastery','due','layer'].every(k=>STR.mv.col[k])&&['all','prog','none'].every(k=>STR.mv.cf[k]));
+  { const sv=state.cards,sd=state.deck;try{state.cards={'E05.02.01':{read:1,und:2},'E05.02.02':{read:1}};state.deck={'E05.02.03#r1':{due:0}};
+    t('K5: state — due › mastered › in progress › not started',mvState('E05.02.03')==='due'&&mvState('E05.02.01')==='mast'&&mvState('E05.02.02')==='prog'&&mvState('E05.01.01')==='none');
+    state.deck={'E05.02.01#r1':{due:0}};t('K5: a due mastered concept shows as due',mvState('E05.02.01')==='due');}finally{state.cards=sv;state.deck=sd;} }
+  if(MAPD.M){const o=MAPD.byId['E05.02.01'],h=mvConst(o),T0=mvBloomTree(''),T1=mvBloomTree('meso'),T2=mvBloomTree('meso.cv');
+    t('K5: Constellation — one star per need + unlock + the centre',(h.match(/class="mv-star/g)||[]).length===o.prereq.length+o.unlocks.length+1&&h.includes('aria-current="true"'));
+    t('K5: Bloom rings add up (all → layer → system)',T0.ring.reduce((n,g)=>n+g.L.length,0)===MAPD.C.length&&T1.ring.reduce((n,g)=>n+g.L.length,0)===MAPD.C.filter(x=>x.layer==='meso').length&&T2.ring.every(g=>g.leaf&&g.leaf.layer==='meso'&&g.leaf.system==='cv'));
+    const Ls=mvLines();t('K5: Metro — one line per system, every concept on exactly one line, stops in day order',Ls.reduce((n,x)=>n+x.L.length,0)===MAPD.C.length&&Ls.every(x=>x.L.every((o,i)=>!i||!o.day||(x.L[i-1].day&&x.L[i-1].day[0]<=o.day[0]))));}
   t('up concept → chapter',JSON.stringify(upOf(parseHash('#concept=E05.02.01')))===JSON.stringify({name:'map',ch:'E05'}));
   t('up home → none',upOf(parseHash('#today'))===null);
   // 3D viewer addresses (V1)

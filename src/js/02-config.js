@@ -10,8 +10,9 @@ const CONFIG={
   nav:['today','cards','map','scene','res','settings'],   // EDIT: order of the main nav (SR1, D-098: Resources before Settings — in the More sheet on phone portrait)
   navBar:['today','cards','map','scene'],     // EDIT (U2, D-077): the phone-portrait floating bar = these 4 + More; every other item goes in the More sheet
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
-  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','res'],   // first key of the hash; see src/js/05-router.js
+  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','res','explore'],   // first key of the hash; see src/js/05-router.js
   home:'today',
+  mapv:{tile:{big:24,wide:13},lastWeek:8},   // EDIT (K5, D-114): Mosaic tile sizes by concept count (≥ big → 2×2, ≥ wide → 2×1); River weeks 1–lastWeek, then Fetal
   leaveWindowMs:2000,                         // Android Back at home: a second press within this leaves
   // device classes (§2, D-087): touch — the SCREEN's short side < phone ⇒ phone, else tablet (orientation from the window); fine pointer — window ≥ tablet wide ⇒ desktop
   // split screen = the window < splitW of the screen's width or < splitH of its height (compact chrome, never a phone)

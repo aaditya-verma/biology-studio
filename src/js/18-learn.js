@@ -164,6 +164,7 @@ SCREENS.card=function(v){
     <section class="ln-rem" id="lnRem" aria-labelledby="lnRmT">${lnRemHtml(card)}</section>
     ${card.shows_up&&card.shows_up.length?`<section class="ln-shows"><h2 class="ln-h">${esc(STR.ln.showsT)}</h2><div class="ln-chips">${card.shows_up.map(x=>{const c=LN.idx.cards.find(q=>q.id===x&&lnVisible(q)),m=MAPD.byId[x];
       return `<button type="button" class="btn sm" data-go="${c?'card='+esc(x):'concept='+esc(x)}">${esc(c?c.title:m?m.name:x)} <span class="xs mut">${esc(x)}</span></button>`;}).join('')}</div></section>`:''}
+    <div id="mvConstH">${MAPD.M&&MAPD.byId[id]?mvConst(MAPD.byId[id],true):''}</div>
     ${lnMoreHtml(card)}
     <section class="ln-src" id="lnSrc" aria-labelledby="lnSrcT">${lnSrcHtml(card)}</section>
     ${lsBarFoot()}
@@ -181,6 +182,7 @@ SCREENS.card=function(v){
       const st=SC.st[S.id]||(SC.st[S.id]={});if(card.scene.day!=null&&(LN.lastCard!==id||st.day==null))st.day=card.scene.day;LN.lastCard=id;   // a new card opens at its own day; rotate / back from full 3D keep yours
       if(lnLiveQ(card))lnDrillMount(card);else scViewer($('#lnVw'),S,{inline:true});lnSnapsFill(card);})
     .catch(e=>{const h=$('#lnVw');if(h)h.innerHTML=`<p class="mut sm">${esc(e.message)}</p>`;});}
+  if(!MAPD.M)mvConstFill(id);   // K5 (D-114): Needs · Unlocks once map.json is in
   lsBarPaint();
   window.LN_READY='card='+id;
   if(dbgOn('learn'))DBG.learn=`learn ${id} · ${lnStatus(id)} · level ${lv} · deck ${lnDeckAll().length} (${lnDeckDue().length} due)${run?' · run open (text folded)':''}`;

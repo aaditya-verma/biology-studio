@@ -64,6 +64,9 @@ SCREENS = {
     # SR1 Resources + book cites (D-098)
     "res": "res=book", "res-research": "res=research", "res-src": "res=research&id=R05f", "res-curriculum": "res=curriculum",
     "res-tools": "res=tools", "res-marks": "res=marks", "chapter-sec": "map=E06&sec=E06.06",
+    # K5 map views (D-114): Mosaic (+ a picked chapter), River, By layer (Bloom), Explore Bloom + Metro
+    "map-pick": "map&pick=E13", "map-week": "map&v=week", "map-week4": "map&v=week&wk=4", "map-layer": "map&v=layer", "explore": "explore",
+    "explore-node": "explore&node=meso.cv", "metro": "explore=metro", "metro-line": "explore=metro&line=cv",
     # H2 Reviewer mode — opened with the demo issues (?fixture=review, never GitHub); keep these last (the page reloads once with the fixture)
     "review": "review", "review-news": "review=news", "review-mine": "review=mine", "rcard": "rcard=E05.01.02", "rcard-draft": "rcard=E06.02.01",
     "rtour": "rtour", "rtour-3": "rtour=3", "updates": "updates",
@@ -261,7 +264,7 @@ async def run(a):
                             path = out / "shots" / f"real_{w}x{h}_{sname}.png"
                             await page.screenshot(path=str(path))
                             shots.setdefault("real tablets", []).append((f"{w}×{h} on {scr[0]}×{scr[1]} {sname}", path))
-                        elif text in BIG_TEXT and sname in ("today", "card", "viewer", "settings", "lesson", "map", "progress-plan", "res-research"):
+                        elif text in BIG_TEXT and sname in ("today", "card", "viewer", "settings", "lesson", "map", "map-week4", "metro-line", "progress-plan", "res-research"):
                             path = out / "shots" / f"big{text}_{w}x{h}_{sname}.png"
                             await page.screenshot(path=str(path))
                             shots.setdefault(f"text {text}", []).append((f"{w}×{h} {sname} {text}%", path))
@@ -322,6 +325,8 @@ async def run(a):
             await drill_flows(browser, base, report, a.preview)
         if not a.only or a.only.startswith(("review", "rcard", "rtour", "updates")):
             await review_flows(browser, base, report)
+        if not a.only or a.only.startswith(("map", "explore", "metro", "concept")):
+            await k5_flows(browser, base, report)
         # real mode (no ?test): saving survives a reload; Back at home stays in the app (C8)
         report.setdefault("flows", [])
         ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
@@ -847,6 +852,61 @@ async def review_flows(browser, base, report):
         words = {"500": "Could not reach GitHub", "403": "GitHub asks us to wait", "offline": "offline"}[case]
         ok(f"error {case}: ≤ 1 call, no page error, says so", len(calls) <= 1 and not errs and words in txt, [len(calls), errs[:2], txt[:160]])
         await ctx.close()
+
+
+async def k5_flows(browser, base, report):
+    """K5 (D-114): a pick replaces the address (no history step) and moves focus to the detail on one pane; rotating keeps the pick and
+    puts the detail beside the view; Colour by repaints the tiles; River Later steps the week; search keeps its focus; the
+    Constellation filter dims stars; Bloom + Metro rows drill by address."""
+    report.setdefault("flows", [])
+    def ok(name, cond, info=""):
+        report["flows"].append({"flow": "K5 " + name, "ok": bool(cond), "seen": str(info)[:300]})
+        if not cond:
+            report["issues"].append({"kind": "flow", "what": "K5 " + name + " " + str(info)[:200], "at": "k5"})
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    page = await ctx.new_page()
+    await page.goto(f"{base}?test=1&debug=0#map")
+    await page.wait_for_function("window.BOOTED && MAPD && MAPD.M && document.querySelector('.mv-tile')", timeout=20000)
+    n0 = await page.evaluate("history.length")
+    await page.click(".mv-tile[data-mvgo='map&pick=E05']"); await page.wait_for_timeout(400)
+    st = await page.evaluate("({h:location.hash, n:history.length, f:document.activeElement&&document.activeElement.hasAttribute('data-mvfocus'), strip:document.querySelectorAll('.mv-det .mv-sd').length})")
+    ok("pick replaces the address + focuses the strip (phone)", st["h"] == "#map&pick=E05" and st["n"] == n0 and st["f"] and st["strip"] == 20, st)
+    for vw, vh in [(844, 390), (390, 844)]:
+        await page.set_viewport_size({"width": vw, "height": vh}); await page.wait_for_timeout(250)
+        st = await page.evaluate("(()=>{const v=document.querySelector('.mv-view').getBoundingClientRect(),d=document.querySelector('.mv-det').getBoundingClientRect();return {h:location.hash,cls:DEV.cls,beside:d.left>=v.right-1}})()")
+        good = st["h"] == "#map&pick=E05" and st["beside"] == (vw > vh)
+        report["rotate"].append({"size": f"{vw}x{vh} map pick", "ok": good, "h": st["h"], "cls": st["cls"]})
+        if not good:
+            report["issues"].append({"kind": "rotate", "what": "K5 map pick " + json.dumps(st), "at": f"{vw}x{vh}"})
+    await page.click("[data-mvcol=due]"); await page.wait_for_timeout(150)
+    st = await page.evaluate("({due:document.querySelector('[data-mvcol=due]').getAttribute('aria-current'), f:document.activeElement&&document.activeElement.dataset.mvcol, heat:document.querySelectorAll('.mv-tile.h0').length})")
+    await page.click("[data-mvcol=layer]"); await page.wait_for_timeout(150)
+    bands = await page.evaluate("document.querySelectorAll('.mv-tile .mv-band').length")
+    ok("Colour by: Due repaints + keeps focus, Layer draws a band per tile", st["due"] == "true" and st["f"] == "due" and st["heat"] > 0 and bands == 22, dict(st, bands=bands))
+    await page.evaluate("location.hash='#map&v=week&wk=3'"); await page.wait_for_timeout(300)
+    await page.click("[data-mvsel=next]"); await page.wait_for_timeout(300)
+    st = await page.evaluate("({h:location.hash, cur:document.querySelector('.mv-wk[aria-current=true] .mv-wl b').textContent})")
+    ok("River: Later steps the week", st["h"] == "#map&v=week&wk=4" and st["cur"] == "Week 4", st)
+    await page.fill("#bmq", "notochord"); await page.wait_for_timeout(200)
+    st = await page.evaluate("({rows:document.querySelectorAll('.mv-body .mv-row').length, f:document.activeElement&&document.activeElement.id})")
+    ok("search on the home lists rows and keeps focus", st["rows"] >= 1 and st["f"] == "bmq", st)
+    await page.fill("#bmq", "")
+    await page.evaluate("location.hash='#concept=E05.02.01'"); await page.wait_for_timeout(300)
+    await page.click("[data-mvcf=none]"); await page.wait_for_timeout(150)
+    st = await page.evaluate("({stars:document.querySelectorAll('.mv-star').length, dim:document.querySelectorAll('.mv-star.dim').length, f:document.activeElement&&document.activeElement.dataset.mvcf})")
+    ok("Constellation: Not started keeps every star, focus stays", st["stars"] == 5 and st["f"] == "none", st)
+    await page.click("[data-mvcf=prog]"); await page.wait_for_timeout(150)
+    dim = await page.evaluate("document.querySelectorAll('.mv-star.dim').length")
+    ok("Constellation: In progress dims the not-started stars (none started in testing mode)", dim == 4, dim)
+    await page.evaluate("MV.cf='all';location.hash='#explore'"); await page.wait_for_timeout(300)
+    await page.click(".mv-det .mv-row[data-mvgo='explore&node=meso']"); await page.wait_for_timeout(300)
+    st = await page.evaluate("({h:location.hash, rows:document.querySelectorAll('.mv-det .mv-row').length})")
+    ok("Bloom: a list row drills (layer → systems)", st["h"] == "#explore&node=meso" and st["rows"] >= 5, st)
+    await page.evaluate("location.hash='#explore=metro'"); await page.wait_for_timeout(300)
+    await page.click(".mv-line[data-mvgo='explore=metro&line=cv']"); await page.wait_for_timeout(300)
+    st = await page.evaluate("({h:location.hash, stops:document.querySelectorAll('.mv-route .mv-stop').length, nx:document.querySelectorAll('.mv-stop.nx').length})")
+    ok("Metro: a line opens its route with one next stop", st["h"] == "#explore=metro&line=cv" and st["stops"] == 24 and st["nx"] == 1, st)
+    await ctx.close()
 
 
 async def tracker_flows(browser, base, report, vps):
