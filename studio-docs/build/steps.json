@@ -1682,7 +1682,7 @@
    "title": "V4 viewer controls — panel redesign, per-layer opacity",
    "type": "Build",
    "chat": "Bio · Build · V4 viewer controls",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["U3"],
    "unblocks": [],
    "lock": true,
@@ -1692,9 +1692,18 @@
    "prompt": "V4 viewer controls",
    "log": "—",
    "todo": [
-    "Tentative — firm up when its prompt is written"
+    "Phone + tablet portrait: the panel becomes a sheet with a grip — folded = day row only, pulled up = Layers · Cut · View · About; tablet landscape + laptop side panel unchanged (V4.q1)",
+    "Layers rows on every class: swatch + name + a 3-step Hidden · See-through · Solid control per layer (V4.q2); scene-default See-through value or 0.35",
+    "Engine: per-layer opacity at run time; label hiding follows Solid only; drills, stills and video use the scene's own values (V4.q3)",
+    "Kept per scene for the session, like layers + cut (V4.q3); U3b's stage untouched (V4.q4)",
+    "layout-check viewer screens then full run 0 issues; gates G-Eng, G-A11y, G-Art; v24 → v25; T-check written"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "V4.q1", "kind": "decide", "ask": "Panel redesign size: sheet on phone + tablet portrait · Layers tab only · full redesign incl. laptop?", "asked_in": "Bio · Build · V4 viewer controls", "asked": "2026-12-10", "answer": "Sheet on phone + tablet portrait: the panel becomes a sheet with a grip — folded = day row only (stage gets the height), pulled up = tabs; tablet landscape + laptop side panel unchanged; Layers rows rebuilt on every class (owner, 10 Dec 2026)", "status": "answered"},
+    {"id": "V4.q2", "kind": "decide", "ask": "Per-layer opacity control: 3-step Hidden · See-through · Solid · a slider per layer + on/off · 2-step + on/off?", "asked_in": "Bio · Build · V4 viewer controls", "asked": "2026-12-10", "answer": "3-step Hidden · See-through · Solid per layer row (replaces the on/off switch); See-through = the scene's own opacity, or 0.35 for a layer the scene draws solid; labels behind a layer hide only when it is Solid (owner, 10 Dec 2026)", "status": "answered"},
+    {"id": "V4.q3", "kind": "decide", "ask": "Save layer choices: per scene this session · per scene on this device · per layer type on this device?", "asked_in": "Bio · Build · V4 viewer controls", "asked": "2026-12-10", "answer": "Per scene, this session — as layers + cut today (kept across rotate and card ↔ viewer, reset on reload); drills, stills and video always use the scene's own values (owner, 10 Dec 2026)", "status": "answered"},
+    {"id": "V4.q4", "kind": "decide", "ask": "T13c (U3b owner check) is open: go ahead leaving U3b's stage alone · go ahead + fold in U3b's follow-ups · wait for T13c?", "asked_in": "Bio · Build · V4 viewer controls", "asked": "2026-12-10", "answer": "Go ahead, leave U3b's stage alone (labels, framing, bar, notes line); T13c is done on v25; U3b's follow-ups stay U3b's (owner, 10 Dec 2026)", "status": "answered"}
+   ],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Build · V4 viewer controls", "by": "Aaditya", "start": "2026-12-10 02:48", "outcome": "partial", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 2421a68; checks run 48395192898 green on 2421a68; check.py PASS (8 W-title-token warnings); started by the one-shot scheduled task bio-v4-viewer-when-clear (now off); scope step 1 waits on the owner"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}

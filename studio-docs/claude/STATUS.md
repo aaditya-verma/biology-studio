@@ -14,9 +14,9 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 10 Dec; order fixed, dates move):
-- Lock: V4 [Code] ~12 Dec now → R1F [Code] ~12 Dec next → SR2 [Code] ~12 Dec → W5b [Code] ~12 Dec → FA [Code] ~13 Dec
-- GPU: LD1 [Code] ~12 Dec next → R1 [Code] ~13 Dec
-- You (no lock): H1·T5 [Cowork] ~10 Dec now → H2·T10 [Cowork] ~10 Dec now → K1·T2 [Cowork] ~10 Dec now → +9 more now → W6·T13d [Cowork] ~11 Dec next → U2·T13b [Cowork] ~11 Dec → SR1·T14 [Cowork] ~11 Dec → U3b·T13c [Cowork] ~11 Dec
+- Lock: V4 [Code] ~10 Dec now → R1F [Code] ~12 Dec next → SR2 [Code] ~12 Dec → L3 [Code] ~13 Dec → W5b [Code] ~12 Dec
+- GPU: LD1 [Code] ~12 Dec next → R1 [Code] ~12 Dec
+- You (no lock): H1·T5 [Cowork] ~10 Dec now → H2·T10 [Cowork] ~10 Dec now → K1·T2 [Cowork] ~10 Dec now → +7 more now → L2·T9 [Cowork] ~11 Dec next → V3·T8b [Cowork] ~11 Dec → W6·T13d [Cowork] ~11 Dec → U2·T13b [Cowork] ~11 Dec
 - Critical path: GATE (ends ~17 Dec)
 - Your inputs first: LD1.q1 (blocks a start · unblocks 4) · T2 (unblocks 50) · H1.q4 (unblocks 49)
 - Run in: R1F → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
