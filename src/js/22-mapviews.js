@@ -130,7 +130,8 @@ function mvBloom(from){const V=MAPD.M.vocab,T=mvBloomTree(ROUTE.node||''),node=T
   const svg=`<svg class="mv-bloom" viewBox="0 0 480 480" aria-hidden="true" focusable="false">${mvPatDefs()}${arcs}${outer}<circle cx="${cx}" cy="${cy}" r="${R0-4}" class="mv-bc0"${T.lvl?` data-mvgo="${esc(nh(T.lvl===2?l:''))}"`:''}/><text x="${cx}" y="${cy-6}" class="mv-bt c">${esc(hub.length>10?hub.slice(0,9)+'…':hub)}</text><text x="${cx}" y="${cy+16}" class="mv-bt c n">${T.L.length}</text></svg>`;
   const list=T.ring.map(g=>g.leaf?mvRow(g.leaf,due):`<button type="button" class="lrow mv-row" data-mvgo="${esc(nh(T.lvl===0?g.k:l+'.'+g.k))}" data-mvdet="1">${sw(g.layer)}<span class="nm">${esc(g.lab)}<br><span class="xs mut">${esc(STR.mv.tileMast(mvCounts(g.L,due).mast,g.L.length))}</span></span><span class="id">${g.L.length}</span>${icon('fwd',18)}</button>`).join('');
   const lead=T.lvl===0?STR.mv.bloomLead:T.lvl===1?STR.mv.bloomL1:STR.mv.bloomL2;
-  const view=`${bc}<p class="sm mut">${esc(lead)}</p><div class="mv-bloomw">${svg}</div>`;
+  const key=T.lvl===2?`<ul class="mv-key" aria-label="${esc(STR.mv.ringKey)}">${[['s-mast','mast'],['s-prog','prog'],['due','due'],['none','none']].map(([c,s])=>`<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="3" class="mv-s-${s}"/></svg>${esc(STR.mv.st[s])}</li>`).join('')}</ul>`:'';
+  const view=`${bc}<p class="sm mut">${esc(lead)}</p><div class="mv-bloomw">${svg}</div>${key}`;
   const det=`<div class="card"><h2 tabindex="-1" data-mvfocus>${esc(ctr)} <span class="sm mut">· ${T.L.length} ${esc(STR.concepts)}</span></h2>${mvCountLine(mvCounts(T.L,due))}${list||`<p class="empty">—</p>`}</div>`;
   return mvSplit(view,det,STR.mv.bloom);}
 /* EDIT: one SVG pattern per layer token — the same marks as the .L-* classes (B3: fill + pattern + label) */
@@ -165,7 +166,7 @@ function mvRoute(x,due,lines){const V=MAPD.M.vocab,nx=x.L.find(o=>mvState(o.id,d
     return `<li class="mv-stop${tr.length?' ix':''}${nx&&nx.id===o.id?' nx':''}"><span class="mv-node" aria-hidden="true">${mvDot(o.id,due)}</span>
       <div class="mv-sb">${nx&&nx.id===o.id?`<span class="mv-nxl xs">${esc(STR.mv.nextStop)}</span>`:''}<button type="button" class="lk mv-stopb" data-go="concept=${esc(o.id)}" aria-label="${esc(mvName(o,due))}${tr.length?', '+esc(STR.mv.change(tr.length)):''}${nx&&nx.id===o.id?', '+esc(STR.mv.nextStop):''}">${esc(o.name)}</button>
       <span class="xs mut">${esc(o.id)}${o.day?' · '+esc(STR.mv.dayS(o.day)):''} · ${esc(STR.mv.st[mvState(o.id,due)])}</span>
-      ${tr.length?`<div class="mv-tr"><span class="xs mut"><span aria-hidden="true">⇄ </span>${esc(STR.mv.changeTo)}</span>${tr.map(s=>`<button type="button" class="lk mv-chip" data-mvgo="${esc(hashOf({name:'explore',view:'metro',line:s}))}" data-mvdet="1">${esc(V.system[s])}</button>`).join('')}</div>`:''}</div></li>`;}).join('');
+      ${tr.length?`<div class="mv-tr"><span class="xs mut"><span aria-hidden="true">⇄ </span>${esc(STR.mv.changeTo)}</span>${tr.map(s=>`<button type="button" class="lk mv-chip" data-mvgo="${esc(hashOf({name:'explore',view:'metro',line:s}))}" data-mvdet="1" aria-label="${esc(STR.mv.changeTo+' '+V.system[s])}">${esc(V.system[s])}</button>`).join('')}</div>`:''}</div></li>`;}).join('');
   return `<div class="card"><h2 tabindex="-1" data-mvfocus>${esc(x.lab)} <span class="sm mut">· ${esc(STR.mv.stops(x.L.length))}</span></h2>${mvCountLine(k)}<ol class="mv-route" aria-label="${esc(STR.mv.routeL(x.lab))}">${stops}</ol></div>`;}
 
 /* ---------- Constellation = Needs / Unlocks (D-114 (5)); in the concept panel and the card ---------- */
@@ -195,7 +196,8 @@ function mvConstFill(id){const h=$('#mvConstH');if(!h)return;const paint=()=>{co
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-mvgo]');if(g&&g.closest('.bm-v,.mv-const')){const h=g.dataset.mvgo;if(!h)return;e.preventDefault();e.stopPropagation();
     const leave=h.startsWith('explore')!==(ROUTE.name==='explore');   // Map ↔ Explore is a step; everything inside a view replaces the address
-    MV.focus={sel:g.dataset.mvsel?`[data-mvsel="${g.dataset.mvsel}"]`:g.id?'#'+g.id:`[data-mvgo="${CSS.escape(h)}"]`,det:!!g.dataset.mvdet};
+    const scope=g.closest('.mv-head')?'.mv-head ':'.mv-body ';   // G-A11y r2: a crumb and a header switch can share a hash — focus stays in the part you used
+    MV.focus={sel:g.dataset.mvsel?`[data-mvsel="${g.dataset.mvsel}"]`:g.id?'#'+g.id:`${scope}[data-mvgo="${CSS.escape(h)}"]`,det:!!g.dataset.mvdet};
     go(h,{replace:!leave});return;}
   const c=e.target.closest('[data-mvcol]');if(c){MV.col=c.dataset.mvcol;MV.focus={sel:`[data-mvcol="${MV.col}"]`};dlog('map','colour by',MV.col);bmRefreshTree();mvAfter();return;}
   const f=e.target.closest('[data-mvcf]');if(f){MV.cf=f.dataset.mvcf;const s=f.closest('.mv-const'),id=ROUTE.id;

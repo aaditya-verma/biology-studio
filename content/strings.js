@@ -363,7 +363,7 @@ const STR={
     metro:'Metro', metroLead:'One line per body system, stops in the order the embryo builds them. A ⇄ stop links to another line.',
     nextStop:'Next stop', lineDone:'line done', pickLine:'Pick a line to ride it here.', stops:n=>n+' stops', routeL:l=>l+' line, stops in order',
     change:n=>'links to '+n+' other '+(n>1?'lines':'line'), changeTo:'Change to', dayS:d=>'day '+d[0]+(d[1]!==d[0]?'–'+d[1]:''),
-    constT:'Needs · Unlocks', constL:(n,a,b)=>n+': needs '+a+', unlocks '+b, thisOne:'This concept', lanesL:'Lanes', lane:['Ectoderm','Mesoderm','Endoderm'], laneOrder:'left to right in each week', allShort:'All', layerShort:{ecto:'Ecto',meso:'Meso',endo:'Endo',crest:'Crest',extra:'Extra',multi:'Mixed',none:'None',epi:'Epi',hypo:'Hypo'}, offFilter:'not in this filter',
+    constT:'Needs · Unlocks', constL:(n,a,b)=>n+': needs '+a+', unlocks '+b, thisOne:'This concept', ringKey:'Outer ring', lanesL:'Lanes', lane:['Ectoderm','Mesoderm','Endoderm'], laneOrder:'left to right in each week', allShort:'All', layerShort:{ecto:'Ecto',meso:'Meso',endo:'Endo',crest:'Crest',extra:'Extra',multi:'Mixed',none:'None',epi:'Epi',hypo:'Hypo'}, offFilter:'not in this filter',
     cfL:'Show', cf:{all:'All',prog:'In progress',none:'Not started'},
     noNeeds:'Needs nothing first', noUnlocks:'Unlocks nothing yet', constKey:(a,b)=>'Faint dots: '+a+' further back, '+b+' further on.'},
   // edit hook dialog

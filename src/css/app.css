@@ -1315,6 +1315,7 @@ html.dev-pl .mv-bloomw{max-width:min(480px,calc(100dvh - var(--top-h) - 24px))}
 .mv-arc.o2{opacity:.6}
 .mv-p-ecto{fill:url(#mvp-ecto)}.mv-p-meso{fill:url(#mvp-meso)}.mv-p-endo{fill:url(#mvp-endo)}.mv-p-crest{fill:url(#mvp-crest)}.mv-p-extra{fill:url(#mvp-extra)}.mv-p-multi{fill:url(#mvp-multi)}.mv-p-none{fill:url(#mvp-none)}.mv-p-epi{fill:url(#mvp-epi)}.mv-p-hypo{fill:url(#mvp-hypo)}
 .mv-s-mast{fill:url(#mvp-s-mast)}.mv-s-prog{fill:url(#mvp-s-prog)}.mv-s-none{fill:var(--heat0)}.mv-s-due{fill:var(--heat1);stroke:var(--ink);stroke-dasharray:4 3}
+.mv-key rect.mv-s-none,.mv-key rect.mv-s-mast,.mv-key rect.mv-s-prog{stroke:var(--line-strong)}
 .mv-bt{font-size:20px;font-weight:700;text-anchor:middle;dominant-baseline:middle;fill:var(--ink);paint-order:stroke;stroke:var(--L1);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .mv-bt.n{font-size:19px;font-weight:600}
 .mv-bc0{fill:var(--L2);stroke:var(--line-strong);stroke-width:1.5}
@@ -1347,10 +1348,9 @@ html.dev-pl .mv-bloomw{max-width:min(480px,calc(100dvh - var(--top-h) - 24px))}
 .mv-orb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid}
 .mv-orb .mv-dot{background:var(--L1)}
 .mv-star.ctr{transform:translate(-50%,-28px);cursor:default}
-.mv-star.dim .mv-orb .mv-dot{opacity:1}
 .mv-star.ctr .mv-orb{width:56px;height:56px;outline:3px solid var(--accent);outline-offset:3px}
 .mv-star.ctr .mv-sl{font-weight:700;margin-top:4px}
-.mv-sl{font-size:var(--fs-xs);line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto;max-width:100%}
+.mv-sl{font-size:var(--fs-xs);line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto;max-width:100%}
 .mv-star.dim .mv-orb{opacity:.45}.mv-star.dim .mv-sl{color:var(--muted)}
 .mv-star:not(.ctr):hover .mv-orb{border-color:var(--ink)}
 .mv-none{position:absolute;top:50%;transform:translate(-50%,-50%);width:26%;text-align:center}
