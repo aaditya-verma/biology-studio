@@ -1321,6 +1321,7 @@ html.dev-pl .mv-bloomw{max-width:min(480px,calc(100dvh - var(--top-h) - 24px))}
 .mv-key rect.mv-s-none,.mv-key rect.mv-s-mast,.mv-key rect.mv-s-prog{stroke:var(--line-strong)}
 .mv-bt{font-size:20px;font-weight:700;text-anchor:middle;dominant-baseline:middle;fill:var(--ink);paint-order:stroke;stroke:var(--L1);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .mv-bt.n{font-size:19px;font-weight:600}
+.mv-bt.s{font-size:18px}   /* a Bloom label that fits only smaller: 18 units ≥ 12 px on a 360 px phone */
 .mv-bc0{fill:var(--L2);stroke:var(--line-strong);stroke-width:1.5}
 .mv-bc0[data-mvgo]{cursor:pointer}
 /* Metro */

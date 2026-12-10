@@ -30,6 +30,12 @@ function appTests(){
   if(MAPD.M){const o=MAPD.byId['E05.02.01'],h=mvConst(o),T0=mvBloomTree(''),T1=mvBloomTree('meso'),T2=mvBloomTree('meso.cv');
     t('K5: Constellation — one star per need + unlock + the centre',(h.match(/class="mv-star/g)||[]).length===o.prereq.length+o.unlocks.length+1&&(h.match(/class="mv-star ctr/g)||[]).length===1&&!/<button[^>]*mv-star ctr/.test(h));
     t('K5: Bloom rings add up (all → layer → system)',T0.ring.reduce((n,g)=>n+g.L.length,0)===MAPD.C.length&&T1.ring.reduce((n,g)=>n+g.L.length,0)===MAPD.C.filter(x=>x.layer==='meso').length&&T2.ring.every(g=>g.leaf&&g.leaf.layer==='meso'&&g.leaf.system==='cv'));
+    {const R=ROUTE,V=MAPD.M.vocab,ok=new Set([...Object.values(V.system),...Object.values(STR.mv.sysShort),...Object.values(V.layer),...Object.values(STR.mv.layerShort)]);let bad=[];   // owner T19: Bloom labels were cut ("Heart …")
+      try{for(const l of ['',...Object.keys(V.layer)]){ROUTE={name:'explore',node:l||null};const s=mvBloom('explore'),svg=s.slice(s.indexOf('<svg'),s.indexOf('</svg>'));
+        const tx=[...svg.matchAll(/<text[^>]*class="mv-bt(?: s)?"[^>]*>([^<]*)<\/text>/g)].map(m=>m[1].replace(/&amp;/g,'&'));
+        /* join a wrapped label's lines back into a name: the longest run of ≤ 3 lines that makes one */
+        let i=0;while(i<tx.length){let k=Math.min(3,tx.length-i);while(k>1&&!ok.has(tx.slice(i,i+k).join(' ')))k--;const nm=tx.slice(i,i+k).join(' ');if(!ok.has(nm)||/…/.test(nm))bad.push(nm);i+=k;}}}finally{ROUTE=R;}
+      t('K5: Bloom labels are whole names (or the short form), never cut with …',!bad.length,bad.join(' | '));}
     const Ls=mvLines();t('K5: Metro — one line per system, every concept on exactly one line, stops in day order',Ls.reduce((n,x)=>n+x.L.length,0)===MAPD.C.length&&Ls.every(x=>x.L.every((o,i)=>!i||!o.day||(x.L[i-1].day&&x.L[i-1].day[0]<=o.day[0]))));}
   t('up concept → chapter',JSON.stringify(upOf(parseHash('#concept=E05.02.01')))===JSON.stringify({name:'map',ch:'E05'}));
   t('up home → none',upOf(parseHash('#today'))===null);
