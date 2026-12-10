@@ -1220,17 +1220,19 @@ html.dev-tp .res-tools-mk,html.dev-tl .res-tools-mk,html.dev-d .res-tools-mk{gri
 .vw-grip,.vw-sht{display:none}
 html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-panel{padding-top:2px}
 html.dev-p .vw:not(.inl):not(.drill) .vw-panel::before{display:none}   /* the drawn grip becomes the real one below */
-html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-grip{display:grid;place-items:center;height:22px;cursor:grab;touch-action:none}
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-gripr{display:grid;grid-template-columns:var(--tap) 1fr var(--tap);align-items:center;margin:0 -6px}   /* G-Art: grip + toggle = one sheet control row */
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-grip{grid-column:2;display:grid;place-items:center;align-self:stretch;cursor:grab;touch-action:none}
 .vw-grip span{width:42px;height:5px;border-radius:3px;background:var(--line-strong)}
-html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-sht{display:inline-grid;place-items:center}
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-sht{grid-column:3;display:inline-grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}   /* ghost chevron: a container control, not a day button */
+.vw-sht:hover{background:var(--surface-2);color:var(--ink)}
 .vw-sht svg{width:max(20px,1.125rem);height:max(20px,1.125rem)}
-.vw-sht[aria-expanded="true"] svg{transform:rotate(180deg)}   /* open: ↓ folds it; folded: ↑ opens it */
+.vw-sht svg{transform:rotate(90deg)} .vw-sht[aria-expanded="true"] svg{transform:rotate(-90deg)}   /* folded: ⌃ opens it; open: ⌄ folds it */
 @media (prefers-reduced-motion:no-preference){.vw-sht svg{transition:transform .2s}}
 html:is(.dev-p,.dev-tp) .vw.fold .vw-sb{display:none}
 html.dev-p .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(220px,50dvh,560px))} html.dev-tp .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(340px,56dvh,900px))}   /* folded: the stage takes the screen down to the day row (13-viewer.js scFoldH) */
 .vw-ops{display:grid;gap:10px}
 .vw-lr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
-.vw-ln{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-width:0;flex:1 1 8em;overflow-wrap:anywhere}
+.vw-ln{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-width:0;flex:1 1 8em;overflow-wrap:break-word}
 .vw .seg.vw-op{margin-top:0;flex:0 1 auto}
 .vw-op button{padding:0 10px;font-size:var(--fs-sm)}
 .vw-lr.off .vw-ln{color:var(--muted)} .vw-lr.off .vw-ln .sw{opacity:.35}
@@ -1238,3 +1240,12 @@ html.dev-p .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(220px,50dvh,560px))} 
 .vw-sec[data-sec="layers"] .vw-tg{margin-top:12px}
 .vw-panel{position:relative}   /* V4: the screen-reader label list (#vwLblList, .sr = absolute) stays inside the side panel's scroll box — it made the laptop page ~870 px taller than the screen */
 @media (forced-colors:active){.seg button[aria-pressed="true"],.seg button[aria-current="true"]{outline:2px solid CanvasText;outline-offset:-4px;text-decoration:underline 3px}}   /* V4 (G-A11y): the chosen step / tab stays visible in forced colours (chip + underline are dropped there) */
+/* V4 (G-Art r1): one-line layer rows where the panel allows (tablet + desktop), a full-width even pill on phone portrait, steps stacked when even that can't fit (big text), a Guides sub-heading */
+html:is(.dev-tp,.dev-tl,.dev-d) .vw-lr{gap:4px 8px}
+html.dev-tp .vw-ln{flex:1 0 auto;max-width:100%}   /* tablet portrait: the wide panel fits name + pill on one line (else the pill drops under it — never a mid-word break) */
+html:is(.dev-tp,.dev-tl,.dev-d) .vw-op button{padding:0 8px}
+html:is(.dev-tl,.dev-d) .vw-ops{gap:6px}
+html:is(.dev-p,.dev-pl,.dev-tl,.dev-d) .vw .seg.vw-op{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr)}   /* narrow panels: every row = name over a full-width even pill (consistent rows, G-Art) */
+html .vw .seg.vw-op.stack{display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--r);grid-column:1/-1;flex:1 1 100%}   /* beats the phone 3-column rule */
+.vw-op.stack button{border-radius:var(--r-sm);white-space:normal;text-align:start}
+.vw-sub{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 0;font-weight:700}
