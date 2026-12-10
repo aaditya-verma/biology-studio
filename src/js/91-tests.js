@@ -97,7 +97,7 @@ function appTests(){
      &&scOpVal(S,'c','see')===CONFIG.viewer.seeThrough&&scOpVal(S,'c','solid')===1&&scOpVal(S,'a','see')<SC_SOLID&&CONFIG.viewer.seeThrough<SC_SOLID
      &&scTissue(S.layers[0])&&!scTissue(S.layers[3])&&scOpNow(S,{opac:{a:1}},'a')===1&&scOpNow(S,{},'b')===0.9);
    t('V4 keeps opac on remount',(()=>{const fn=String(scMount);return /setScene\(S,\{[^}]*opac:st\.opac/.test(fn);})());
-   t('V4 strings',['hide','see','solid'].every(k=>typeof STR.vw.op[k]==='string')&&typeof STR.vw.opGroup==='function'&&STR.vw.sheetShow&&STR.vw.sheetHide);}
+   t('V4 strings',['hide','see','solid'].every(k=>typeof STR.vw.op[k]==='string')&&typeof STR.vw.opGroup==='function'&&STR.vw.sheet&&STR.vw.sheetShow&&STR.vw.sheetHide);}
   t('L1F viewer strings intact',typeof STR.vw.discT==='string'&&typeof STR.vw.termsT==='string'&&typeof STR.vw.discShort==='function');
   t('L1F backup name = local date',stLocalDate(new Date(2026,10,21,0,30))==='2026-11-21'&&stLocalDate(new Date(2026,0,5,23,59))==='2026-01-05');
   t('L1F due line + fold strings (D-053)',STR.ln.dueOn(STR.ln.tomorrow)==='Due tomorrow'&&!!STR.ln.hidT&&!!STR.ln.readAgain&&typeof STR.ln.srcBook==='function'&&lnRun('none-such')===false);

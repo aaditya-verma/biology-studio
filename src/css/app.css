@@ -1237,3 +1237,4 @@ html.dev-p .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(220px,50dvh,560px))} 
 .vw-ops+.vw-hint{margin-top:8px}
 .vw-sec[data-sec="layers"] .vw-tg{margin-top:12px}
 .vw-panel{position:relative}   /* V4: the screen-reader label list (#vwLblList, .sr = absolute) stays inside the side panel's scroll box — it made the laptop page ~870 px taller than the screen */
+@media (forced-colors:active){.seg button[aria-pressed="true"],.seg button[aria-current="true"]{outline:2px solid CanvasText;outline-offset:-4px;text-decoration:underline 3px}}   /* V4 (G-A11y): the chosen step / tab stays visible in forced colours (chip + underline are dropped there) */

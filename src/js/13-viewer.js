@@ -75,7 +75,7 @@ function scViewer(v,S,o={}){
       <div class="vw-turn row" role="group" aria-label="${esc(STR.vw.turnGroup)}">${tr?`<span class="vw-dl xs" aria-hidden="true">${esc(STR.vw.turnShort)}</span>`:''}${[['l','back'],['r','fwd'],['u','up'],['d','up']].map(([d,ic])=>`<button type="button" class="btn icon${d==='d'?' ln-dn':''}" data-vw="turn" data-d="${d}" aria-label="${esc(STR.vw.turn[d])}" title="${esc(STR.vw.turn[d])}">${icon(ic,20)}</button>`).join('')}
       <button type="button" class="btn sm" data-vw="dreset">${esc(STR.vw.dReset)}</button></div>`
     :o.inline?`<div class="vw-head row"><h3 class="vw-it" title="${esc(S.id)} · v${S.version}">${esc(S.title)}</h3><span class="sp"></span>${editBtn('scene',S.id,CONFIG.viewer.scenesUrl+S.id+'.json')}</div>`
-    :`<div class="vw-grip" id="vwGrip" aria-hidden="true"><span></span></div><div class="vw-head row"><h1 id="cpT" tabindex="-1">${esc(S.title)}</h1><span class="sp"></span><button type="button" class="btn icon vw-sht" data-vw="sheet" aria-expanded="${!SC.fold}" aria-controls="vwSheetB" aria-label="${esc(SC.fold?STR.vw.sheetShow:STR.vw.sheetHide)}" title="${esc(SC.fold?STR.vw.sheetShow:STR.vw.sheetHide)}">${icon('up',20)}</button>${editBtn('scene',S.id,CONFIG.viewer.scenesUrl+S.id+'.json')}</div>`}
+    :`<div class="vw-grip" id="vwGrip" aria-hidden="true"><span></span></div><div class="vw-head row"><h1 id="cpT" tabindex="-1">${esc(S.title)}</h1><span class="sp"></span><button type="button" class="btn icon vw-sht" data-vw="sheet" aria-expanded="${!SC.fold}" aria-controls="vwSheetB" aria-label="${esc(STR.vw.sheet)}" title="${esc(SC.fold?STR.vw.sheetShow:STR.vw.sheetHide)}">${icon('up',20)}</button>${editBtn('scene',S.id,CONFIG.viewer.scenesUrl+S.id+'.json')}</div>`}
     ${o.drill&&!tr?'':`<div class="vw-day" role="group" aria-label="${esc(STR.vw.dayGroup)}">${tr?`<span class="vw-dl xs" aria-hidden="true">${esc(STR.vw.day)}</span>`:''}
       <button type="button" class="btn icon" data-vw="dprev" aria-label="${esc(tr?STR.vw.trPrev:STR.vw.dayPrev)}" title="${esc(tr?STR.vw.trPrev:STR.vw.dayPrev)} ( [ )">${icon('back',20)}</button>
       <div class="vw-range"><label class="vw-rl"><span class="sr">${esc(STR.vw.day)}</span><input type="range" id="vwDay" min="${R0}" max="${R1}" step="0.1" value="${st.day}"></label>
@@ -134,8 +134,11 @@ function scFoldH(){const vw=$('#vw'),st=$('#vwStage'),pn=vw&&vw.querySelector('.
   const h=Math.floor(bot-8-top-pn.offsetHeight),m=Math.ceil(open);vw.style.setProperty('--vw-fold-h',Math.max(m,h)+'px');
   const over=document.documentElement.scrollHeight-window.innerHeight;if(h>m&&over>0&&over<120)vw.style.setProperty('--vw-fold-h',Math.max(m,h-over)+'px');}   // folded = one screen: no page scroll left over
 function scSheet(open){SC.fold=!open;const vw=$('#vw'),b=$('#vw [data-vw=sheet]');if(!vw)return;vw.classList.toggle('fold',SC.fold);
-  if(b){b.setAttribute('aria-expanded',open);const L=open?STR.vw.sheetHide:STR.vw.sheetShow;b.setAttribute('aria-label',L);b.title=L;}
-  scFoldH();if(!SC.fold)scOpShow();if(SC.fold)window.scrollTo({top:0,behavior:motionReduced()?'auto':'smooth'});}
+  if(b){b.setAttribute('aria-expanded',open);b.title=open?STR.vw.sheetHide:STR.vw.sheetShow;}   // one name (Controls); aria-expanded carries the state (G-A11y)
+  scFoldH();scSheetFocus();if(!SC.fold)scOpShow();
+  if(SC.fold){const pn=vw.querySelector('.vw-panel');requestAnimationFrame(()=>pn&&pn.scrollIntoView({block:'end',behavior:motionReduced()?'auto':'smooth'}));}}   // folded: the day row ends above the bar + Back dock (scroll-padding-bottom, 2.4.11)
+/* a hidden sheet never keeps focus: it goes to the sheet button (G-A11y, 2.4.3 — e.g. folded, rotated to landscape, focus in a pill, rotated back) */
+function scSheetFocus(){const sb=$('#vwSheetB'),bt=$('#vw [data-vw=sheet]');if(SC.fold&&scSheetCls()&&sb&&bt&&sb.contains(document.activeElement))bt.focus({preventScroll:true});}
 function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace);return p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;}
 /* one engine + one canvas for the whole session; a re-render moves the canvas into the new stage (rotate keeps everything) */
 function scMount(S,st){
@@ -391,7 +394,7 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest('#vwGrip');
   const mv=ev=>{const dy=ev.clientY-y0;if(done||Math.abs(dy)<CONFIG.viewer.sheetDrag)return;done=true;scSheet(dy<0);},
     up=ev=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);if(!done&&ev.type==='pointerup'&&Math.abs(ev.clientY-y0)<8)scSheet(!!SC.fold);};
   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);});
-window.addEventListener('resize',()=>{if(SC.fold)scFoldH();});
+window.addEventListener('resize',()=>{if(SC.fold){scFoldH();scSheetFocus();}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-vw]');if(!b||!b.closest('#vw'))return;const S=scCur(),E=SC.eng,a=b.dataset.vw;if(!S)return;const st=SC.st[S.id];
   if(a==='relaunch'){try{SC.eng&&SC.eng.dispose();}catch(_){}SC.eng=null;if(SC.canvas)SC.canvas.remove();SC.canvas=null;SC.cur=null;render();return;}
@@ -456,4 +459,4 @@ function vwKeysFit(){$$('.vw-keys').forEach(k=>{const sp=[...k.children];if(!sp.
   const r=x=>x.getBoundingClientRect(),keep=[];const pri=sp.slice().sort((a,b)=>(b.classList.contains('on')-a.classList.contains('on'))||((b===sp[0]||b===sp[sp.length-1])-(a===sp[0]||a===sp[sp.length-1])));
   pri.forEach(x=>{const q=r(x);if(keep.some(o=>q.left<o.right+6&&q.right>o.left-6))x.classList.add('kh');else keep.push(q);});});}
 addEventListener('resize',()=>setTimeout(vwKeysFit,120));try{document.fonts&&document.fonts.ready.then(()=>vwKeysFit());}catch(_){}
-if(typeof onDevice==='function')onDevice(()=>setTimeout(()=>{vwKeysFit();if(SC.fold)scFoldH();scOpShow();},120));   // V4 (G-Eng): a class change (rotation) re-measures the folded stage
+if(typeof onDevice==='function')onDevice(()=>setTimeout(()=>{vwKeysFit();if(SC.fold){scFoldH();scSheetFocus();}scOpShow();},120));   // V4 (G-Eng): a class change (rotation) re-measures the folded stage
