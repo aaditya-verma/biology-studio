@@ -133,12 +133,12 @@ function bmWire(v){   // only the search box needs its own listener (it is re-cr
 document.addEventListener('change',e=>{if(!e.target.closest('.bm'))return;const f=e.target.dataset.f;if(f){BM.F[f]=e.target.value||undefined;bmRefreshTree();return;}
   const x=e.target.dataset.xt;if(x){const r={...ROUTE,cell:null};if(x==='xtx')r.x=e.target.value;else r.y=e.target.value;go(r);}});
 document.addEventListener('click',e=>{
-  if(e.target.closest('.bm [data-act=clearf]')){BM.F={};BM.q='';$$('#bmFiltSh select[data-f]').forEach(s=>s.value='');bmRefreshTree();return;}
+  if(e.target.closest('.bm [data-act=clearf]')){BM.F={};BM.q='';const q=$('#bmq');if(q)q.value='';$$('#bmFiltSh select[data-f]').forEach(s=>s.value='');bmRefreshTree();return;}
   if(e.target.closest('.bm [data-act=filtopen]')){$('#bmFiltSh')?.showModal();return;}
   if(e.target.closest('.bm [data-act=filtclose]')){$('#bmFiltSh')?.close();return;}
   if(e.target.closest('.bm [data-act=closestack]'))closeStack('concept');});   // U2, D-084 (3): ✕ closes the whole concept stack
 document.addEventListener('click',e=>{if(e.target.id!=='bmFiltSh')return;const r=e.target.getBoundingClientRect();   // only a tap on the backdrop (outside the sheet) closes it
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();});
-function bmRefreshTree(){const mb=$('.bm-v .mv-body');if(mb){mb.innerHTML=mvBody();return;}   // K5: the home repaints its view, never its header (the search box keeps focus)
+function bmRefreshTree(){const mb=$('.bm-v .mv-body');if(mb){mb.innerHTML=mvBody();const fb=$('.bm-v [data-act=filtopen]');if(fb)fb.outerHTML=bmFiltBtn(Object.values(BM.F).filter(Boolean).length);return;}   // K5: the home repaints its view, never its header (the search box keeps focus)
   const t=$('.p-tree .pane');if(t){t.innerHTML=bmTree(ROUTE.ch&&MAPD.M.chapters.find(c=>c.id===ROUTE.ch));bmWire(t);}
   if(ROUTE.name==='x'){const m=$('.p-mid .pane');if(m)m.innerHTML=bmXt(ROUTE);}}

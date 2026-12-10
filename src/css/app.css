@@ -344,14 +344,8 @@ html.dev-tl .bm .p-tree .pane{position:sticky;top:calc(var(--top-h) + 12px);max-
 .tree [aria-current="true"]{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent-text)}
 .bm-search{width:100%}
 /* U3 (D-087): chapters-as-cards (pp 1 col, tp 2 cols) on the narrow single-pane landing; a slim single-segment bar (progress card + per-card) */
-.bm-cards{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr)}
-html.dev-tp .bm-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.bm-cc{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:var(--r-in);background:var(--L2);cursor:pointer;color:var(--ink)}
-.bm-cc:hover{background:var(--L3)}
-.bm-cc .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
 .bm-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line);margin:8px 0}
 .bm-bar span{display:block;height:100%;background:var(--accent-text)}
-.bm-cc .bm-bar{height:6px;margin:0}
 .xt-more summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer}
 /* U3 (D-087): chapter-page germ-layer mix strip — the .L-* classes already carry a pattern, not colour alone (B3), so the segments need no new fill */
 .bm-mix{display:flex;height:10px;border-radius:999px;overflow:hidden;border:1px solid var(--line-strong);background:var(--line);margin:8px 0 4px}

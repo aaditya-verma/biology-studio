@@ -75,7 +75,7 @@ function render(prev){
   const fkEl=fk&&document.querySelector(`#view [data-fk="${CSS.escape(fk)}"]`);
   if(keep&&document.getElementById(keep)){const k=document.getElementById(keep);k.focus({preventScroll:true});if(sel&&k.setSelectionRange){try{k.setSelectionRange(sel[0],sel[1]);k.scrollTop=sel[2];}catch(_){}}}
   else if(fkEl)fkEl.focus({preventScroll:true});
-  else if(prev&&prev.raw!==undefined&&prev.raw!==ROUTE.raw&&!$('dialog[open]')){   // route changed: move focus to the new page (screen readers hear it; Tab starts here)
+  else if(prev&&prev.raw!==undefined&&prev.raw!==ROUTE.raw&&!$('dialog[open]')&&!(typeof MV!=='undefined'&&MV.focus)){   // K5: a pick inside a map view places focus itself (mvAfter) — no jump to the top   // route changed: move focus to the new page (screen readers hear it; Tab starts here)
     const t=$('#view [data-focus-first]')||$('#cpT')||$('#view h1');if(t){   // data-focus-first: a page can ask for a different target (W2: Back to the map focuses the node you came from)
       if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:DEV.cls==='dev-d'});}}
   dbgNote('render '+ROUTE.name+' '+(performance.now()-t0).toFixed(1)+' ms');
