@@ -1735,7 +1735,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · drill still cut", "by": "Aaditya", "start": "2026-12-10 12:42", "outcome": "partial", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 23d1496; checks run 48485793461 green on 23d1496 (waited for it: running at start); check.py PASS (8 W-title-token warnings)"}],
+   "runs": [{"chat": "Bio · Fix · drill still cut", "by": "Aaditya", "start": "2026-12-10 12:42", "outcome": "done", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 23d1496; checks run 48485793461 green on 23d1496 (waited for it: running at start); check.py PASS (8 W-title-token warnings); G-Eng r1–r2, G-Learn r1 (fresh reviewer agents) pass; full layout-check 7574 checks 0 issues; checks run 48504852832 green on 859d906; lock released", "end": "2026-12-10 14:55", "commit": "859d906"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
