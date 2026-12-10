@@ -60,6 +60,8 @@ const CONFIG={
     show:['reviewed','shipped'],              // card statuses a learner sees (testing mode also shows drafts)
     levels:['general','mbbs'],                // level toggle order; a card's optional levels (school, neet, pg) join when it has them
     level:'general',                          // default level for a new save
+    srcViews:['book','research'],             // SR2 (D-115): the card's Book · Research switch, in order
+    srcView:'book',                           // EDIT: default for a new save — Book = the book's answer, research sources folded
     deckDays:[1,3,7],                         // Remember deck spacing in days: step 0 → +1 d, 1 → +3 d, 2+ → +7 d (master plan §9 lists 21/60 later)
     deckSession:20,                           // most prompts in one deck session
     readMs:1500,                              // a card counts as Read after it has been open this long

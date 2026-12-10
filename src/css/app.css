@@ -1363,3 +1363,12 @@ html.dev-pl .mv-bloomw{max-width:min(480px,calc(100dvh - var(--top-h) - 24px))}
  .mv-star,.mv-star.ctr{position:static;transform:none;width:100%;flex-direction:row;align-items:center;gap:10px;text-align:left;min-height:var(--tap)}
  .mv-sl{text-align:left;-webkit-line-clamp:unset;display:block}.mv-side{display:block}.mv-star .mv-orb{flex:none}.mv-star.ctr .mv-orb{width:44px;height:44px;outline-offset:2px}}
 html.rm .mv-det [data-mvfocus]{scroll-behavior:auto}
+
+/* ---------- SR2 book vs research (D-115; src/js/18-learn.js lnSV*, design-plan §4.12 + §2 Card row): the card's Book · Research switch ----------
+   Level + Facts share one wrapping row in the card head; phone portrait: Facts runs full width (two equal halves). Research: a ✚ fact says
+   "beyond the book" in words (never colour alone) and gets an accent edge. Add-only: no SR1 / K5 rule changes. */
+.ln-segs{align-items:center;margin-top:2px}
+.ln-segs+p,.ln-segs+p+p{margin:4px 0 0}
+html.dev-p .ln-sv{display:flex;width:100%} html.dev-p .ln-sv button{flex:1 1 0;min-width:0}
+.src-beyond{color:var(--accent-text);font-weight:600;white-space:nowrap}
+.ln-card.src-research .ln-facts li:has(.src-beyond){border-left:3px solid var(--accent-text);padding-left:8px}

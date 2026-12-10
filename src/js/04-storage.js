@@ -10,7 +10,7 @@
 let state=null;
 const STORE={mode:'mem',db:null,rev:0,timer:0,busy:false,again:false,err:null,merged:0};
 /* EDIT: the saved shape. Add a field here AND a default in stFill (never rename or remove — A1). */
-function stNew(){return {schema:1,rev:0,app:APP.v,created:Date.now(),settings:{theme:'system',motion:'system',level:CONFIG.learn.level,t:0},last:{route:'today',card:null},visited:{},answers:{},
+function stNew(){return {schema:1,rev:0,app:APP.v,created:Date.now(),settings:{theme:'system',motion:'system',level:CONFIG.learn.level,src:CONFIG.learn.srcView,t:0},last:{route:'today',card:null},visited:{},answers:{},
   cards:{},   // L1: {<card id>:{read,und,exp: first time (ms) each status was reached · checks: runs · best: best score · t: last change}} (B4)
   deck:{},    // L1: Remember deck {<card id>#<r id>:{step, due (ms, local midnight), n: reviews, lapses, t: last change}}
   lessons:{}, // L2: {<ch>:{done:{<step id>: first time}, skip:{<step id>: time}, last: step id the bar showed, t: last change}} (docs/lesson-spec.md §6)

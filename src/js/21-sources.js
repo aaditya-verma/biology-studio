@@ -1,6 +1,7 @@
 /* Biology Studio — sources + Resources (SR1, D-098). Owner docs: docs/card-spec.md §1a (sources.json fields), build/design-plan.md §4.12.
    (1) citeHtml(cite, mark): a cite as links — book sections open that section in the Book map (#map=E05&sec=E05.02); every Rxx is a small
        inline chip that opens the source sheet (title, our one-line note, tier · species · mark, Open ↗, PubMed ↗, Also used in).
+       SR2 (D-115): citeHtml(cite, mark, {book:true}) = the card's Book view — book sections only; a cite with no book section (✚) keeps its chips.
    (2) #res = Resources (a nav item; in the More sheet on phone portrait): Book · Research · Curriculum · Tools & assets · How we mark facts.
    Links + our own one-line note only — no abstracts or quotes (RULES §G). Data: content/E/sources.json (tools/card-check --write-sources),
    map.json (NMC codes). Nothing here is saved (filters live in memory). EDIT: tab order in RES_TABS, words in STR.src, look in app.css (SR1 block). */
@@ -11,11 +12,11 @@ const srcReg=()=>{const s=CD.src;if(!s)return {};if(!s._by)s._by=Object.fromEntr
 const srcUrlSec=(ch,sec)=>'map='+ch+(sec?'&sec='+sec:'');
 
 /* (1) a cite string as links + chips (falls back to plain text when it does not parse — card-check keeps cards clean) */
-function citeHtml(cite,mark){let p;try{p=parseCite(cite);}catch(_){return esc(cite);}
+function citeHtml(cite,mark,opt){let p;try{p=parseCite(cite);}catch(_){return esc(cite);}
   const reg=srcReg(),secN=(CD.src&&CD.src.sections)||{},chN=(CD.src&&CD.src.chapters)||{};
   const sec=x=>{const k=x.sec||x.ch,nm=secN[k]||chN[x.ch]||'';return `<a class="cite-b" href="#${esc(srcUrlSec(x.ch,x.sec))}" title="${esc(STR.src.bookAt(k,nm))}">${esc(k)}${x.loc?' '+esc(x.loc):''}</a>`;};
   const src=x=>{const r=reg[x.id];return `<a class="src-chip" href="#res=research&amp;id=${esc(x.id)}" role="button" aria-haspopup="dialog" data-src="${esc(x.id)}"${mark?` data-mark="${esc(mark)}"`:''} aria-label="${esc(STR.src.chipL(x.id+(x.loc?' '+x.loc:''),r?r.name:''))}">${esc(x.id)}${x.loc?' '+esc(x.loc):''}</a>`;};
-  const L=p.sections.map(sec).join(', '),R=p.sources.map(src).concat(p.xrefs.map(sec)).join(', ');
+  const L=p.sections.map(sec).join(', '),R=(opt&&opt.book&&L?[]:p.sources.map(src)).concat(p.xrefs.map(sec)).join(', ');   // SR2 (D-115): opt.book drops the Rxx chips when the cite has a book section
   return L&&R?L+' · '+R:L||(' · '+R);}
 
 /* the source sheet (one dialog, made on first use; a bottom sheet on phone portrait like every dialog — D-087) */
@@ -119,8 +120,13 @@ function srcTests(t){
   t('SR1 address: #res=research&id=R05f',a.name==='res'&&a.view==='research'&&a.id==='R05f'&&hashOf(a)==='res=research&id=R05f');
   t('SR1 address: #map=E06&sec=E06.06 round trip; a section of another chapter is dropped',b.sec==='E06.06'&&hashOf(b)==='map=E06&sec=E06.06'&&!c.sec);
   t('SR1 address: #res and an unknown tab → Book',d.view==='book'&&e.view==='book');
+  const f=parseHash('#card=E05.01.01&facts=research'),g=parseHash('#card=E05.01.01&facts=nope'),f2=parseHash('#card=E05.02.01&lesson=E05&step=check&facts=book');
+  t('SR2 address: &facts=research round trip; an unknown view is dropped; works inside a lesson',f.facts==='research'&&hashOf(f)==='card=E05.01.01&facts=research'&&!g.facts&&f2.facts==='book'&&f2.lesson==='E05'&&hashOf(f2)==='card=E05.02.01&lesson=E05&step=check&facts=book');
+  t('SR2 setting: a new save reads Book; an old save without it is back-filled',stNew().settings.src==='book'&&stFill({rev:2,visited:{}}).settings.src==='book');
   if(CD.src){const h=citeHtml('E05.01 · R06 CS6','✔✔');
     t('SR1 cite: book section → Book map link, source → chip with its mark',/href="#map=E05&amp;sec=E05.01"/.test(h)&&/data-src="R06"/.test(h)&&/data-mark="✔✔"/.test(h)&&/R06 CS6/.test(h),h);
     t('SR1 cite: a bad cite stays plain text',citeHtml('nonsense')==='nonsense');
+    const hb=citeHtml('E05.01 · R06 CS6','✔✔',{book:true}),hp=citeHtml('· R06 CS6','✚',{book:true});
+    t('SR2 cite, Book view: the book section stays, the source chip goes; a cite with no book section (✚) keeps its chip',/href="#map=E05&amp;sec=E05.01"/.test(hb)&&!/data-src=/.test(hb)&&/data-src="R06"/.test(hp),[hb,hp]);
     const r=srcReg();t('SR1 data: every source a card cites opens (url), the book has none',(CD.src.registry||[]).filter(x=>x.usedBy&&x.usedBy.cards.length&&x.id!=='R00').every(x=>x.url)&&!(r.R00||{}).url);}
 }

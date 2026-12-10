@@ -28,7 +28,8 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
   if(name==='progress'){const v=p.get('progress');r.view=['board','plan','inputs','desk'].includes(v)?v:'map';const fx=p.get('desk');if(r.view==='desk'&&FLAGS.test&&CONFIG.tracker.deskFxs.includes(fx))r.fx=fx;}   // W6: &desk=<demo snapshot> in testing mode only
   if(name==='step')r.id=p.get('step')||null;
   if(name==='card'){r.id=p.get('card')||null;if(!r.id||!/^E\d\d\.\d\d\.\d\d$/.test(r.id))return {name:'cards',raw:h};
-    const ls=p.get('lesson'),sk=p.get('step');if(ls&&CONFIG.learn.lessons.includes(ls)){r.lesson=ls;if(['read','check','scene','drill','remember'].includes(sk))r.step=sk;}}   // L1 reader; a bad id → the card list · L2: opened from a lesson
+    const ls=p.get('lesson'),sk=p.get('step');if(ls&&CONFIG.learn.lessons.includes(ls)){r.lesson=ls;if(['read','check','scene','drill','remember'].includes(sk))r.step=sk;}
+    const fv=p.get('facts');if(CONFIG.learn.srcViews.includes(fv))r.facts=fv;}   // SR2 (D-115): &facts=research opens the card in that view for this visit (links, layout-check); never saved   // L1 reader; a bad id → the card list · L2: opened from a lesson
   if(name==='lesson'){r.ch=p.get('lesson');if(!r.ch||!/^E\d\d$/.test(r.ch))return {name:'lessons',raw:h};}
   if(name==='mix')r.view=p.get('mix')==='go'?'go':'run';
   if(name==='deck')r.view=p.get('deck')==='go'?'go':'all';
@@ -45,7 +46,7 @@ function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&se
   case 'scene':return r.id?'scene='+r.id+(r.day!=null?'&day='+(Math.abs(r.day-Math.round(r.day))<0.05?Math.round(r.day):(+r.day).toFixed(1)):''):'scene';
   case 'day':return 'day='+r.day;
   case 'studio':return r.id?'studio='+r.id+(r.gate&&r.gate!=='G-Sci'?'&gate='+r.gate:''):'studio';
-  case 'card':return 'card='+r.id+(r.lesson?'&lesson='+r.lesson+(r.step?'&step='+r.step:''):'');
+  case 'card':return 'card='+r.id+(r.lesson?'&lesson='+r.lesson+(r.step?'&step='+r.step:''):'')+(r.facts?'&facts='+r.facts:'');
   case 'lesson':return 'lesson='+r.ch;case 'mix':return r.view==='go'?'mix=go':'mix';case 'deck':return r.view==='go'?'deck=go':'deck';
   case 'review':return r.view&&r.view!=='todo'?'review='+r.view:'review';case 'rcard':return 'rcard='+r.id;
   case 'rtour':return r.step&&r.step>1?'rtour='+r.step:'rtour';case 'updates':return r.page&&r.page>1?'updates='+r.page:'updates';

@@ -59,9 +59,23 @@ const lnFact=(card,id)=>card.facts.find(f=>f.id===id);
    44 px target rule's inline exception applies (WCAG 2.5.8; layout-audit skips inline <a>); Enter and Space both open it. */
 function lnRich(card,text,key){let n=0;
   return esc(text).replace(/\s*\[(f\d+(?:\s*,\s*f\d+)*)\]([.,;:!?]?)/g,(m,ids,pu)=>{const k=key+'-'+(n++),list=ids.split(',').map(s=>s.trim());
-    return `<a href="#" role="button" class="ln-ref" data-ln="ref" data-k="${k}" aria-expanded="false" aria-controls="lnR-${k}" aria-label="${esc(STR.ln.factsFor(list.map(x=>x.slice(1))))}">${list.map(x=>x.slice(1)).join(',')}</a><span class="ln-refbox hidden" id="lnR-${k}" role="note">${list.map(x=>{const f=lnFact(card,x);return f?`<span>${esc(f.text)} <span class="xs mut">[${citeHtml(f.cite,f.mark)}]</span> <b class="mark" title="${esc(STR.marks[f.mark]||'')}">${esc(f.mark)}</b></span>`:'';}).join('')}</span>`.replace(/^/,pu);});}   // punctuation first: the ref and its box follow the sentence (G-A11y)
+    return `<a href="#" role="button" class="ln-ref" data-ln="ref" data-k="${k}" aria-expanded="false" aria-controls="lnR-${k}" aria-label="${esc(STR.ln.factsFor(list.map(x=>x.slice(1))))}">${list.map(x=>x.slice(1)).join(',')}</a><span class="ln-refbox hidden" id="lnR-${k}" role="note">${list.map(x=>{const f=lnFact(card,x);return f?`<span>${esc(f.text)} <span class="xs mut">[${lnCite(card,f.cite,f.mark)}]</span> ${lnMark(card,f.mark)}</span>`:'';}).join('')}</span>`.replace(/^/,pu);});}   // punctuation first: the ref and its box follow the sentence (G-A11y)
 const lnPlain=t=>stripRefs(t);
-const lnFactLi=f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${appCite(f.cite)!=null?esc(f.cite):citeHtml(f.cite,f.mark)}]</span> <b class="mark" title="${esc(STR.marks[f.mark]||'')}">${esc(f.mark)}</b>${f.decision?` <span class="xs mut">${esc(f.decision)}</span>`:''}</li>`;
+/* SR2 (D-115): Book · Research — how a concept card's facts read. Book (default): book sections only, facts beyond the book folded under More.
+   Research: every source chip, ✚ facts named "beyond the book", More open. Saved on the device (state.settings.src); #card=…&facts=… for one visit.
+   Guide cards (ⓘ, app facts) have no switch and read as Book. No fact is ever removed, and the Check is the same in both. */
+const lnSV=card=>card&&card.kind==='guide'?'book':ROUTE.facts||(CONFIG.learn.srcViews.includes(state.settings.src)?state.settings.src:CONFIG.learn.srcView);
+const lnCite=(card,c,mark)=>appCite(c)!=null?esc(c):citeHtml(c,mark,{book:lnSV(card)==='book'});
+const lnSVSeg=sv=>`<div class="seg ln-sv" role="group" aria-label="${esc(STR.ln.srcV)}" aria-describedby="lnSvH">${CONFIG.learn.srcViews.map(k=>`<button type="button" data-ln="srcv" data-v="${k}" aria-current="${k===sv}">${esc(STR.ln.srcVs[k])}</button>`).join('')}</div>`;
+/* switch the view in place: the card's text parts redraw; the 3D, the Check, scroll and focus stay (like the Level switch) */
+function lnSVPaint(card){const sv=lnSV(card),set=(s,h)=>{const e=$(s);if(e)e.innerHTML=h;},c=$('#lnCard');
+  if(c){c.classList.toggle('src-book',sv==='book');c.classList.toggle('src-research',sv==='research');}
+  $$('.ln-sv [data-v]').forEach(x=>x.setAttribute('aria-current',x.dataset.v===sv));set('#lnSvH',esc(STR.ln.srcVHelp[sv]));
+  set('#lnBody',lnBodyHtml(card,lnLevel(card)));if(card.adult)set('#lnAdultP',lnRich(card,card.adult,'adult'));if(card.clinical)set('#lnClinP',lnRich(card,card.clinical,'clin'));
+  if(card.misconceptions.length)set('#lnMis',lnMisHtml(card));const mo=$('#lnMore');if(mo)mo.outerHTML=lnMoreHtml(card);set('#lnSrc',lnSrcHtml(card));
+  if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');}
+const lnMark=(card,m)=>`<b class="mark" title="${esc(STR.marks[m]||'')}">${esc(m)}</b>${m==='✚'&&lnSV(card)==='research'?` <span class="xs src-beyond">${esc(STR.ln.beyond)}</span>`:''}`;
+const lnFactLi=(card,full)=>f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${full&&appCite(f.cite)==null?citeHtml(f.cite,f.mark):lnCite(card,f.cite,f.mark)}]</span> ${lnMark(card,f.mark)}${f.decision?` <span class="xs mut">${esc(f.decision)}</span>`:''}</li>`;
 
 /* ---------- #cards ---------- */
 /* U3 (D-087, P3/P4/P5): compact rows (icon left, title + mono id stacked, chevron) · By chapter/By status switch + a Filters sheet
@@ -143,10 +157,11 @@ SCREENS.card=function(v){
   const lv=lnLevel(card),L=lnLevels(card),sc=card.scene&&card.scene.id,list=lnList(),i=list.findIndex(c=>c.id===id),prev=list[i-1],next=list[i+1];
   const grp=list.filter(c=>c.id.slice(0,3)===id.slice(0,3));
   const run=lnRun(id);SC.runOff=run;   // L1F: Try it labels off while a run is open
-  v.innerHTML=`<div class="ln-card${run?' ck-on':''}${sc?'':' no-3d'}" id="lnCard" data-id="${esc(id)}">
+  const sv=lnSV(card),svOn=card.kind!=='guide';
+  v.innerHTML=`<div class="ln-card${run?' ck-on':''}${sc?'':' no-3d'} src-${sv}" id="lnCard" data-id="${esc(id)}">
   <header class="ln-head"><div class="row"><span class="mono mut">${esc(id)} · ${esc(STR.tierShort(card.tier))}${card.kind==='guide'?' · ⓘ':''}</span><span class="sp"></span><span id="lnStatus">${lnChip(id)}</span>${editBtn('card',id,CONFIG.cards.dir+id+'.json')}</div>
       <h1 id="cpT" tabindex="-1">${esc(card.title)}</h1>
-      ${L.length>1?`<div class="seg ln-lv" role="group" aria-label="${esc(STR.ln.level)}">${L.map(l=>`<button type="button" data-ln="level" data-l="${esc(l)}" aria-current="${l===lv}">${esc(STR.ln.levels[l]||l)}</button>`).join('')}</div><p class="xs mut">${esc(STR.ln.levelHelp)}</p>`:''}
+      ${L.length>1||svOn?`<div class="row ln-segs">${L.length>1?`<div class="seg ln-lv" role="group" aria-label="${esc(STR.ln.level)}" aria-describedby="lnLvH">${L.map(l=>`<button type="button" data-ln="level" data-l="${esc(l)}" aria-current="${l===lv}">${esc(STR.ln.levels[l]||l)}</button>`).join('')}</div>`:''}${svOn?lnSVSeg(sv):''}</div>${L.length>1?`<p class="xs mut" id="lnLvH">${esc(STR.ln.levelHelp)}</p>`:''}${svOn?`<p class="xs mut" id="lnSvH">${esc(STR.ln.srcVHelp[sv])}</p>`:''}`:''}
     <section class="ln-obj"><h2 class="ln-h">${esc(STR.ln.objT)}</h2><p><b>${esc(card.objective.text)}</b></p></section>${lsBarHost()}</header>
   <div class="ln-media">
     ${sc?`<section class="ln-try" id="lnTry" aria-labelledby="lnTryT"><div class="row"><h2 id="lnTryT" class="ln-h">${esc(STR.ln.tryT)}</h2><span class="xs mut">${esc(STR.ln.tryLead)}</span></div><div id="lnVw"></div></section>`
@@ -156,9 +171,9 @@ SCREENS.card=function(v){
   <article class="ln-text" aria-labelledby="cpT">
     <div class="ln-hid" id="lnHid"><p class="sm"><b id="lnHidT">${esc(STR.ln.hidT)}</b> <span class="xs mut">${esc(STR.ln.lblOffRun)}</span></p><div class="row"><button type="button" class="btn sm" data-ln="reread" data-fk="ln-reread" aria-describedby="lnHidH">${esc(STR.ln.readAgain)}</button><span class="xs mut" id="lnHidH">${esc(STR.ln.readAgainHelp)}</span></div></div>
     <section class="ln-body" id="lnBody" tabindex="-1">${lnBodyHtml(card,lv)}</section>
-    ${card.adult?`<section class="ln-adult"><h2 class="ln-h">${esc(STR.ln.adultT)}</h2><p>${lnRich(card,card.adult,'adult')}</p></section>`:''}
-    ${card.clinical?`<section class="ln-clin"><h2 class="ln-h">${esc(STR.ln.clinicalT)}</h2><p>${lnRich(card,card.clinical,'clin')}</p></section>`:''}
-    ${card.misconceptions.length?`<section class="ln-mis"><h2 class="ln-h">${esc(STR.ln.misT)}</h2>${card.misconceptions.map(m=>`<div class="ln-mi"><p><span class="ln-x" aria-hidden="true">✗</span> <span class="sr">${esc(STR.ln.wrongL)}</span><s>${esc(m.wrong)}</s></p><p><span class="ln-ok" aria-hidden="true">✓</span> <span class="sr">${esc(STR.ln.rightL)}</span>${esc(m.right)} <span class="xs mut">[${appCite(m.cite)!=null?esc(m.cite):citeHtml(m.cite,m.mark)}]</span> <b class="mark" title="${esc(STR.marks[m.mark]||'')}">${esc(m.mark)}</b></p></div>`).join('')}</section>`:''}
+    ${card.adult?`<section class="ln-adult"><h2 class="ln-h">${esc(STR.ln.adultT)}</h2><p id="lnAdultP">${lnRich(card,card.adult,'adult')}</p></section>`:''}
+    ${card.clinical?`<section class="ln-clin"><h2 class="ln-h">${esc(STR.ln.clinicalT)}</h2><p id="lnClinP">${lnRich(card,card.clinical,'clin')}</p></section>`:''}
+    ${card.misconceptions.length?`<section class="ln-mis" id="lnMis">${lnMisHtml(card)}</section>`:''}
     <section class="ln-check card" id="lnCheck" aria-labelledby="lnCkT">${lnCheckHtml(card)}</section>
     <section class="ln-expl" id="lnExpl" aria-labelledby="lnExT">${lnExplHtml(card)}</section>
     <section class="ln-rem" id="lnRem" aria-labelledby="lnRmT">${lnRemHtml(card)}</section>
@@ -191,11 +206,12 @@ SCREENS.card=function(v){
 function lnRelatedHtml(grp,id){const rel=grp.filter(c=>c.id!==id);if(!rel.length)return '';
   return `<section class="ln-related" aria-labelledby="lnRelT"><h2 id="lnRelT" class="ln-h">${esc(STR.ln.relatedT)}</h2><div class="snap">${rel.map(c=>{const m=MAPD.byId&&MAPD.byId[c.id];
     return `<button type="button" class="nu-card" data-go="card=${esc(c.id)}"><span class="sw L-${esc(m?m.layer:'none')}" aria-hidden="true"></span><span class="nm">${esc(c.title)}</span><span class="id">${esc(c.id)}</span></button>`;}).join('')}</div></section>`;}
+function lnMisHtml(card){return `<h2 class="ln-h">${esc(STR.ln.misT)}</h2>${card.misconceptions.map(m=>`<div class="ln-mi"><p><span class="ln-x" aria-hidden="true">✗</span> <span class="sr">${esc(STR.ln.wrongL)}</span><s>${esc(m.wrong)}</s></p><p><span class="ln-ok" aria-hidden="true">✓</span> <span class="sr">${esc(STR.ln.rightL)}</span>${esc(m.right)} <span class="xs mut">[${lnCite(card,m.cite,m.mark)}]</span> ${lnMark(card,m.mark)}</p></div>`).join('')}`;}
 function lnBodyHtml(card,lv){return `<h2 class="sr">${esc(STR.ln.levels[lv]||lv)}</h2><p>${lnRich(card,card.body[lv],'b')}</p>`;}
 const lnRun=id=>!!(LN.ck[id]&&!LN.ck[id].done);   // a Check run is open: the card text folds away (D-053)
 /* More: only when the card has `more` facts; folded, with a count (a heading is never empty — T7) */
 function lnMoreHtml(card){const m=card.facts.filter(f=>f.where==='more');if(!m.length)return '';
-  return `<details class="ln-more"><summary><span class="ln-h">${esc(STR.ln.moreT)}</span> <span class="xs mut">${esc(STR.ln.moreN(m.length))}</span></summary><p class="xs mut">${esc(STR.ln.moreLead)}</p><ul class="ln-facts sm">${m.map(lnFactLi).join('')}</ul></details>`;}
+  return `<details class="ln-more" id="lnMore"${lnSV(card)==='research'?' open':''}><summary><span class="ln-h">${esc(STR.ln.moreT)}</span> <span class="xs mut">${esc(STR.ln.moreN(m.length))}</span></summary><p class="xs mut">${esc(STR.ln.moreLead)}</p><ul class="ln-facts sm">${m.map(lnFactLi(card)).join('')}</ul></details>`;}
 /* Sources: the book sections and registry sources the card cites, by name (sources.json; ids alone if it did not load); guide cards: app facts.
    Below, folded, every main fact with its cite + mark (card-spec §7). */
 function lnSrcHtml(card){const src=CD.src||{},secN=src.sections||{},chN=src.chapters||{},reg=Object.fromEntries((src.registry||[]).map(r=>[r.id,r]));
@@ -205,12 +221,13 @@ function lnSrcHtml(card){const src=CD.src||{},secN=src.sections||{},chN=src.chap
     for(const x of p.sources)if(!regs.has(x.id))regs.set(x.id,reg[x.id]||null);}
   const book=(reg.R00&&reg.R00.name)||STR.ln.bookDefault;
   const sk=[...secs.keys()].sort(),rk=[...regs.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),main=card.facts.filter(f=>f.where==='main');
+  const bkH=(sk.length?`<p class="sm"><b>${esc(STR.ln.srcBook(book))}</b></p><ul class="ln-facts sm ln-srcs">${sk.map(k=>`<li><a class="cite-b" href="#${esc(srcUrlSec(k.slice(0,3),k.length>3?k:null))}"><span class="mono">${esc(k)}</span> <span class="res-t">${esc(secs.get(k))}</span></a></li>`).join('')}</ul>`:'');   // SR1: a book section opens in the Book map
+  const rsH=(rk.length?`<p class="sm"><b>${esc(STR.ln.srcOther)}</b></p><ul class="ln-facts sm ln-srcs">${rk.map(k=>{const r=regs.get(k);return `<li><a class="src-hit" href="#res=research&amp;id=${esc(k)}" role="button" aria-haspopup="dialog" data-src="${esc(k)}" aria-label="${esc(STR.src.chipL(k,r?r.name:''))}"><span class="src-chip">${esc(k)}</span></a><span class="src-li-t">${esc(r?(r.title||r.name):'')}${r&&r.tier?` <span class="xs mut">· ${esc(STR.ln.srcTier(r.tier))}</span>`:''}${r&&r.url?` <a class="xs" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.doi?STR.src.open:STR.src.openWeb)} ↗${STR.src.nt(k)}</a>`:''}</span></li>`;}).join('')}</ul>
+      <div class="row"><button type="button" class="btn" data-src-copy="${esc(rk.join(','))}">${esc(STR.src.copyBtn)}</button></div>`:'');   // SR1: every source is a chip → the source sheet; Copy carries the source lines
   return `<h2 id="lnSrcT" class="ln-h">${esc(STR.ln.sourcesT)}</h2>`
-    +(sk.length?`<p class="sm"><b>${esc(STR.ln.srcBook(book))}</b></p><ul class="ln-facts sm ln-srcs">${sk.map(k=>`<li><a class="cite-b" href="#${esc(srcUrlSec(k.slice(0,3),k.length>3?k:null))}"><span class="mono">${esc(k)}</span> <span class="res-t">${esc(secs.get(k))}</span></a></li>`).join('')}</ul>`:'')   // SR1: a book section opens in the Book map
-    +(rk.length?`<p class="sm"><b>${esc(STR.ln.srcOther)}</b></p><ul class="ln-facts sm ln-srcs">${rk.map(k=>{const r=regs.get(k);return `<li><a class="src-hit" href="#res=research&amp;id=${esc(k)}" role="button" aria-haspopup="dialog" data-src="${esc(k)}" aria-label="${esc(STR.src.chipL(k,r?r.name:''))}"><span class="src-chip">${esc(k)}</span></a><span class="src-li-t">${esc(r?(r.title||r.name):'')}${r&&r.tier?` <span class="xs mut">· ${esc(STR.ln.srcTier(r.tier))}</span>`:''}${r&&r.url?` <a class="xs" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.doi?STR.src.open:STR.src.openWeb)} ↗${STR.src.nt(k)}</a>`:''}</span></li>`;}).join('')}</ul>
-      <div class="row"><button type="button" class="btn" data-src-copy="${esc(rk.join(','))}">${esc(STR.src.copyBtn)}</button></div>`:'')   // SR1: every source is a chip → the source sheet; Copy carries the source lines
+    +(lnSV(card)==='research'?rsH+bkH:bkH+rsH)   // SR2 (D-115): Research lists the research sources first
     +(app&&!sk.length&&!rk.length?`<p class="sm">${esc(STR.ln.srcApp)}</p>`:'')
-    +(main.length?`<details class="ln-srcf"><summary><span class="sm">${esc(STR.ln.srcFacts(main.length))}</span></summary><ul class="ln-facts sm">${main.map(lnFactLi).join('')}</ul></details>`:'')
+    +(main.length?`<details class="ln-srcf"><summary><span class="sm">${esc(STR.ln.srcFacts(main.length))}</span></summary><ul class="ln-facts sm">${main.map(lnFactLi(card,true)).join('')}</ul></details>`:'')
     +`<p class="xs mut">${esc(STR.ln.marksKey)}</p>`;}
 
 /* ---------- Check (H1: Checks test the objective; one right answer; explain on a miss) ---------- */
@@ -406,6 +423,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!
     return;}
   const card=LN.open[ROUTE.id];if(ROUTE.name!=='card'||!card)return;
   if(a==='ref'){e.preventDefault();const o=b.getAttribute('aria-expanded')!=='true',box=document.getElementById('lnR-'+b.dataset.k);b.setAttribute('aria-expanded',o);if(box)box.classList.toggle('hidden',!o);return;}
+  if(a==='srcv'){const v=b.dataset.v;if(!CONFIG.learn.srcViews.includes(v)||card.kind==='guide')return;state.settings.src=v;state.settings.t=Date.now();stSave();
+    if(ROUTE.facts){ROUTE.facts=null;ROUTE.raw=ROUTE.raw.replace(/&facts=[a-z]+/,'');history.replaceState(history.state,'','#'+ROUTE.raw);}   // the saved choice wins once you switch
+    lnSVPaint(card);dlog('learn','facts view',v,card.id);return;}
   if(a==='level'){const l=b.dataset.l;state.settings.level=l;state.settings.t=Date.now();stSave();$('#lnBody').innerHTML=lnBodyHtml(card,l);
     $$('.ln-lv [data-l]').forEach(x=>x.setAttribute('aria-current',x===b));if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');return;}
   if(['start','pick','mv','order','next','rwords','rcheck','rshow','lcheck','fold','fcheck'].includes(a)){lnCheckAct(card,a,b);return;}

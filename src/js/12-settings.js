@@ -1,4 +1,4 @@
-/* Biology Studio — Settings (theme, motion (V1, H5), storage + save log, backup, Reviewer mode (H2), testing mode, version) and the Colour key (D-031 re-check on this screen).
+/* Biology Studio — Settings (theme, motion (V1, H5), card facts Book · Research (SR2, D-115), storage + save log, backup, Reviewer mode (H2), testing mode, version) and the Colour key (D-031 re-check on this screen).
    Owner doc: build/design-plan.md §4.4–4.5. EDIT: words in STR; colour tokens in src/css/app.css :root. */
 'use strict';
 const SET_CK_LAYERS=['epi','hypo','ecto','meso','endo','crest','ctx'];
@@ -23,6 +23,7 @@ SCREENS.settings=function(v){
      <label class="btn">${esc(STR.importB)}<input type="file" accept="application/json,.json" data-act="import" class="sr"></label></div>
    </section>
    <section class="card"><h2>${esc(STR.setGStudy)}</h2>
+     <h3 class="sm" id="setSvT">${esc(STR.ln.srcVSetT)}</h3><div class="seg" role="group" aria-labelledby="setSvT" aria-describedby="setSvH">${CONFIG.learn.srcViews.map(k=>`<button type="button" data-srcv-set="${k}" aria-current="${(CONFIG.learn.srcViews.includes(state.settings.src)?state.settings.src:CONFIG.learn.srcView)===k}">${esc(STR.ln.srcVs[k])}</button>`).join('')}</div><p class="xs mut" id="setSvH">${esc(STR.ln.srcVSetHint)}</p>
      ${setSwRow('rvmode',state.review.on,STR.rv.setT,STR.rv.setHint,FLAGS.test)}
      ${state.review.on?`<a class="btn" href="#review" style="margin-top:8px">${esc(STR.rv.title)}</a>`:''}
      ${setSwRow('testmode',FLAGS.test,STR.testT,STR.testHint,false)}
@@ -32,6 +33,7 @@ SCREENS.settings=function(v){
 };
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-theme-set]');if(t){setTheme(t.dataset.themeSet);return;}
+  const sv=e.target.closest('[data-srcv-set]');if(sv){state.settings.src=sv.dataset.srcvSet;state.settings.t=Date.now();stSave();$$('[data-srcv-set]').forEach(x=>x.setAttribute('aria-current',x===sv));return;}   // SR2 (D-115): the card's Book · Research view, in place (focus stays)
   const mo=e.target.closest('[data-motion-set]');if(mo){state.settings.motion=mo.dataset.motionSet;state.settings.t=Date.now();stSave();render();return;}
   if(e.target.closest('[data-act=export]')){stExport();return;}
   if(e.target.closest('[data-act=rvmode]')){state.review.on=!state.review.on;state.review.t=Date.now();stSave();buildShell();render();return;}   // H2: show / hide the Review tab

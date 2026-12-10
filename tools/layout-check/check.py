@@ -58,6 +58,7 @@ SCREENS = {
     "progress-desk": "progress=desk&desk=fresh", "progress-desk-stale": "progress=desk&desk=stale", "progress-desk-empty": "progress=desk&desk=empty",   # W6 Desk tab on the demo snapshots (tools/layout-check/fixtures/desk-*.json; never the network)
     "step": "step=C1", "step-blocked": "step=P1", "step-idea": "step=IB01",
     "cards": "cards", "card": "card=E05.01.01", "card-noto": "card=E05.02.01", "card-guide": "card=E00.01.06", "card-clin": "card=E05.05.01", "deck": "deck",
+    "card-research": "card=E05.01.01&facts=research", "card-clin-research": "card=E05.05.01&facts=research",   # SR2 (D-115): the card's Research view (chips on every fact, More open)
     # L2 lessons, Today plans, Mixed review (D-070)
     "lessons": "lessons", "lesson": "lesson=E05", "lesson-noscene": "lesson=E06", "card-lesson": "card=E05.02.01&lesson=E05&step=check",
     "card-lesson-noscene": "card=E06.00.01&lesson=E06", "mix": "mix", "mix-go": "mix=go", "deck-go": "deck=go",
@@ -264,7 +265,7 @@ async def run(a):
                             path = out / "shots" / f"real_{w}x{h}_{sname}.png"
                             await page.screenshot(path=str(path))
                             shots.setdefault("real tablets", []).append((f"{w}×{h} on {scr[0]}×{scr[1]} {sname}", path))
-                        elif text in BIG_TEXT and sname in ("today", "card", "viewer", "settings", "lesson", "map", "map-week4", "metro-line", "progress-plan", "res-research"):
+                        elif text in BIG_TEXT and sname in ("today", "card", "card-research", "viewer", "settings", "lesson", "map", "map-week4", "metro-line", "progress-plan", "res-research"):
                             path = out / "shots" / f"big{text}_{w}x{h}_{sname}.png"
                             await page.screenshot(path=str(path))
                             shots.setdefault(f"text {text}", []).append((f"{w}×{h} {sname} {text}%", path))
@@ -514,6 +515,21 @@ async def learn_flows(browser, base, report):
     await page.click("[data-ln=dstart]"); await page.click("[data-ln=dshow]"); await page.click("[data-ln=dgot]")
     d = await page.evaluate("(()=>{const x=Object.values(state.deck).find(v=>v.n===1);return x?Math.round((x.due-lnDay0(Date.now()))/864e5):null;})()")
     ok("Deck: Got it brings a prompt back in 3 days", d == 3, d)
+    # SR2 (D-115): Book · Research — Book by default; Research adds the chips + opens More, in place (focus stays); saved across a reload; guide cards have no switch
+    CH = "(()=>{const t=[...document.querySelectorAll('#lnCard .ln-text .src-chip')].filter(x=>!x.closest('#lnSrc'));return t.length;})()"
+    await page.evaluate("location.hash='#card=E05.01.01'"); await page.wait_for_function("window.LN_READY==='card=E05.01.01'", timeout=30000)
+    b = await page.evaluate("({sv:lnSV(LN.open['E05.01.01']),chips:" + CH + ",cur:document.querySelector('.ln-sv [aria-current=true]')?.dataset.v,cls:document.querySelector('#lnCard').classList.contains('src-book')})")
+    await page.click(".ln-sv [data-v=research]"); await page.wait_for_timeout(200)
+    r = await page.evaluate("({sv:state.settings.src,chips:" + CH + ",more:!document.querySelector('#lnMore')||document.querySelector('#lnMore').open,first:document.querySelector('#lnSrc p b')?.textContent,focus:document.activeElement?.dataset?.v,cls:document.querySelector('#lnCard').classList.contains('src-research'),ready:window.LN_READY})")
+    ok("SR2 Book by default (fewer chips on fact lines), Research adds them, opens More, lists research first, focus stays",
+       b["sv"] == "book" and b["cur"] == "book" and b["cls"] and r["sv"] == "research" and r["chips"] > b["chips"] and r["more"] and r["first"] == "Checked against" and r["focus"] == "research" and r["cls"], [b, r])
+    await page.wait_for_timeout(900); await page.reload(); await page.wait_for_function("window.LN_READY==='card=E05.01.01'", timeout=30000)
+    k = await page.evaluate("({s:state.settings.src,cur:document.querySelector('.ln-sv [aria-current=true]')?.dataset.v})")
+    ok("SR2 the Research choice survives a reload (saved on the device)", k == {"s": "research", "cur": "research"}, k)
+    await page.click(".ln-sv [data-v=book]"); await page.wait_for_timeout(900)
+    await page.evaluate("location.hash='#card=E00.01.06'"); await page.wait_for_function("window.LN_READY==='card=E00.01.06'", timeout=30000)   # the guide card (kind: guide)
+    g = await page.evaluate("({sw:!!document.querySelector('.ln-sv'),s:state.settings.src})")
+    ok("SR2 guide cards have no switch; Book is back", g == {"sw": False, "s": "book"}, g)
     # 3. an old (v6) save opens and is back-filled (A1, A4)
     await page.evaluate("""(async()=>{const tx=STORE.db.transaction('state','readwrite');tx.objectStore('state').put({schema:1,rev:STORE.rev,app:6,visited:{'E05.01.01':5},answers:{},settings:{theme:'light',motion:'system',t:1},last:{route:'today'}},'main');await new Promise(r=>tx.oncomplete=r);})()""")
     await page.goto(f"{base}#card=E05.01.01"); await page.reload(); await page.wait_for_function("window.LN_READY==='card=E05.01.01'", timeout=30000)
