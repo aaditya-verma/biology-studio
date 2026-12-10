@@ -32,10 +32,9 @@ function mvHome(v){const r=ROUTE,M=MAPD.M,view=r.v||'chapter';
   r.crumbs=[{label:STR.mapTitle,hash:'map'}];if(view!=='chapter')r.crumbs.push({label:STR.mv.views[view],hash:hashOf(r)});
   const nF=Object.values(BM.F).filter(Boolean).length;
   v.innerHTML=`<div class="bm bm-v" data-view="${esc(view)}">
-    <div class="mv-head"><div class="row"><h1 style="flex:1;margin:0">${esc(STR.mapTitle)}</h1>${mvTabs('map')}</div>
-     ${bmSearchBar()}
-     <div class="row ln-tools"><div class="seg" role="group" aria-label="${esc(STR.bmViewGroup)}">${['chapter','week','layer'].map(k=>`<button type="button" data-mvgo="${esc(hashOf({name:'map',v:k==='chapter'?null:k}))}" aria-current="${view===k}">${esc(STR.mv.views[k])}</button>`).join('')}</div>
-      <span class="sp"></span>${bmFiltBtn(nF)}</div></div>
+    <div class="mv-head"><div class="row mv-trow"><h1>${esc(STR.mapTitle)}</h1>${mvTabs('map')}</div>
+     <div class="row mv-srow">${bmSearchBar()}${bmFiltBtn(nF)}</div>
+     <div class="row ln-tools"><div class="seg" role="group" aria-label="${esc(STR.bmViewGroup)}">${['chapter','week','layer'].map(k=>`<button type="button" data-mvgo="${esc(hashOf({name:'map',v:k==='chapter'?null:k}))}" aria-current="${view===k}">${esc(STR.mv.views[k])}</button>`).join('')}</div></div></div>
     <div class="mv-body">${mvBody()}</div>
     ${bmFiltDialog()}</div>`;
   bmWire(v);mvAfter();
@@ -48,13 +47,14 @@ function mvBody(){const r=ROUTE,view=r.v||'chapter';
   if(view==='week')return mvRiver();
   if(view==='layer')return mvBloom('map');
   return mvMosaic();}
-function mvSplit(view,det,lab){return `<div class="mv"><section class="mv-view" aria-label="${esc(lab)}">${view}</section><section class="mv-det" aria-label="${esc(STR.mv.detail)}" aria-live="polite">${det}</section></div>`;}
+function mvSplit(view,det,lab){return `<div class="mv"><section class="mv-view" aria-label="${esc(lab)}">${view}</section><section class="mv-det" aria-label="${esc(STR.mv.detail)}">${det}</section></div>`;}
 /* after a replace-render: put focus back where the learner was (wide), or on the new detail (one pane) */
 function mvAfter(){const f=MV.focus;if(!f)return;requestAnimationFrame(()=>{MV.focus=null;   // cleared a frame later: render() reads it after this screen draws (no jump to the h1)
   
   const onePane=['dev-p','dev-tp'].includes(DEV.cls),det=$('.mv-det [data-mvfocus]');
   if(onePane&&det&&f.det){det.focus({preventScroll:true});det.scrollIntoView({block:'start',behavior:motionReduced()?'auto':'smooth'});return;}
-  const el=f.sel&&$(f.sel);if(el)el.focus({preventScroll:true});});}
+  const el=f.sel&&$(f.sel);if(el&&!el.disabled&&el.getClientRects().length){el.focus({preventScroll:true});return;}
+  if(det)det.focus({preventScroll:true});});}   // G-A11y r1: the target is gone or disabled (a drilled row, the last week) → the detail heading, never <body> or the h1
 
 /* ---------- Mosaic (D-114 (1)) ---------- */
 function mvMosaic(){const M=MAPD.M,due=mvDue(),pick=ROUTE.pick&&M.chapters.find(c=>c.id===ROUTE.pick),T=CONFIG.mapv.tile;
@@ -65,7 +65,7 @@ function mvMosaic(){const M=MAPD.M,due=mvDue(),pick=ROUTE.pick&&M.chapters.find(
     else{const l=mvLayerOf(L);band=`<span class="mv-band L-${esc(l)}" aria-hidden="true"></span>`;line=STR.mv.tileLayer(M.vocab.layer[l]);}
     const t=c.title.split(':')[0];
     return `<button type="button" class="mv-tile ${sz}${MV.col!=='layer'?' h'+lv:''}" data-mvgo="${esc(hashOf({name:'map',pick:c.id}))}" data-mvdet="1" aria-current="${pick&&pick.id===c.id}" aria-label="${esc(c.id+' '+t+', '+n+' '+STR.concepts+', '+line)}">${band}<span class="xs mono">${esc(c.id)} · ${n}</span><span class="t">${esc(t)}</span><span class="m sm">${esc(line)}</span>${sz!=='t-11'?`<span class="mv-mini" aria-hidden="true">${L.map(o=>`<i class="s-${mvState(o.id,due)}"></i>`).join('')}</span>`:''}</button>`;}).join('');
-  const colSeg=`<div class="row mv-col"><span class="sm mut" id="mvColL">${esc(STR.mv.colBy)}</span><div class="seg" role="group" aria-labelledby="mvColL">${['mastery','due','layer'].map(k=>`<button type="button" data-mvcol="${k}" aria-current="${MV.col===k}">${esc(STR.mv.col[k])}</button>`).join('')}</div></div>`;
+  const colSeg=`<div class="row mv-col"><span class="sm mut" id="mvColL">${esc(STR.mv.colBy)}</span><div class="seg" role="group" aria-labelledby="mvColL">${['mastery','due','layer'].map(k=>`<button type="button" data-mvcol="${k}" aria-pressed="${MV.col===k}">${esc(STR.mv.col[k])}</button>`).join('')}</div></div>`;
   const view=`${colSeg}<div class="mv-mosaic">${tiles}</div>${MV.col!=='layer'?`<p class="xs mut">${esc(STR.mv.heatKey[MV.col])}</p>`:''}`;
   return mvSplit(view,pick?mvStrip(pick,due):mvHomeDet(),STR.mv.views.chapter);}
 function mvStrip(c,due){const L=MAPD.C.filter(o=>o.ch===c.id),k=mvCounts(L,due);
@@ -82,13 +82,13 @@ function mvHomeDet(){const C=MAPD.C,M=MAPD.M,done=C.filter(o=>o.x1).length,parts
 function mvRiver(){const C=MAPD.C,due=mvDue(),W=CONFIG.mapv.lastWeek,weeks=[];for(let w=1;w<=W+1;w++)weeks.push(w);
   const by={};for(const o of C){const w=mvWeek(o);if(w)(by[w]??=[]).push(o);}
   const cur=weeks.find(w=>(by[w]||[]).some(o=>mvState(o.id,due)!=='mast'))||W+1,sel=ROUTE.wk&&by[ROUTE.wk]?ROUTE.wk:cur,noDay=C.filter(o=>!o.day).length;
-  const cell=(L,lane)=>`<span class="mv-cell${lane?' lane-'+lane:''}"><b>${L.length||'·'}</b><span class="mv-mini" aria-hidden="true">${L.map(o=>`<i class="s-${mvState(o.id,due)}"></i>`).join('')}</span></span>`;
+  const cell=(L,lane)=>`<span class="mv-cell">${lane?`<span class="mv-lb L-${lane}" aria-hidden="true"></span>`:''}<b>${L.length||'·'}</b><span class="mv-mini" aria-hidden="true">${L.map(o=>`<i class="s-${mvState(o.id,due)}"></i>`).join('')}</span></span>`;
   const rows=weeks.filter(w=>by[w]).map(w=>{const L=by[w],k=mvCounts(L,due),span=w<=2,oth=L.filter(o=>!MV_LANE[o.layer]),when=w<cur?'past':w===cur?'now':'ahead';
     const lab=w>W?STR.mv.fetal:STR.mv.wk(w);
     return `<button type="button" class="mv-wk ${when}" data-mvgo="${esc(hashOf({name:'map',v:'week',wk:w}))}" data-mvdet="1" aria-current="${w===sel}" aria-label="${esc(lab+', '+STR.mv.when[when]+', '+L.length+' '+STR.concepts+', '+STR.mv.tileMast(k.mast,L.length)+(k.due?', '+STR.mv.tileDue(k.due):''))}">
       <span class="mv-wl"><b>${esc(lab)}</b><span class="xs">${esc(STR.mv.when[when])}</span></span>
       ${span?`<span class="mv-cells span">${cell(L)}</span>`:`<span class="mv-cells">${['ecto','meso','endo'].map(l=>cell(L.filter(o=>MV_LANE[o.layer]===l),l)).join('')}</span>${oth.length?`<span class="mv-oth xs"><span>${esc(STR.mv.other)}</span>${cell(oth)}</span>`:''}`}</button>`;}).join('');
-  const head=`<div class="mv-lanes" aria-hidden="true"><span></span>${['ecto','meso','endo'].map(l=>`<span>${sw(l)} ${esc(MAPD.M.vocab.layer[l])}${l==='ecto'?` <span class="xs mut">+ ${sw('crest')} ${esc(STR.mv.crest)}</span>`:''}</span>`).join('')}</div>`;
+  const head=`<ul class="mv-key mv-lanes" aria-label="${esc(STR.mv.lanesL)}">${['ecto','meso','endo'].map((l,i)=>`<li>${sw(l)} ${esc(STR.mv.lane[i])}${l==='ecto'?` <span class="mut">(+ ${sw('crest')} ${esc(STR.mv.crest)})</span>`:''}</li>`).join('')}<li>${esc(STR.mv.laneOrder)}</li></ul>`;
   const view=`<p class="sm mut">${esc(STR.mv.riverLead)}</p>${head}<div class="mv-river">${rows}</div><p class="xs mut">${esc(STR.mv.noDay(noDay))}</p>`;
   return mvSplit(view,mvWeekDet(sel,by[sel]||[],due,weeks.filter(w=>by[w])),STR.mv.views.week);}
 function mvWeekDet(w,L,due,ws){const W=CONFIG.mapv.lastWeek,i=ws.indexOf(w),prev=ws[i-1],next=ws[i+1],k=mvCounts(L,due);
@@ -109,24 +109,25 @@ function mvBloomTree(node){const C=MAPD.C,V=MAPD.M.vocab,[l,s]=(node||'').split(
 function mvBloom(from){const V=MAPD.M.vocab,T=mvBloomTree(ROUTE.node||''),node=T.lvl===2?ROUTE.node:T.lvl===1?(ROUTE.node||'').split('.')[0]:'',[l,s]=node.split('.'),due=mvDue(),base=from==='map'?{name:'map',v:'layer'}:{name:'explore'};
   const nh=n=>hashOf({...base,node:n||null});
   const crumbs=[{lab:STR.mv.all,n:''}];if(T.lvl>=1)crumbs.push({lab:V.layer[l],n:l});if(T.lvl>=2)crumbs.push({lab:V.system[s],n:node});
-  const bc=`<nav class="mv-bc sm" aria-label="${esc(STR.mv.bloomPath)}">${crumbs.map((c,i)=>i<crumbs.length-1?`<button type="button" class="btn ghost sm" data-mvgo="${esc(nh(c.n))}">${esc(c.lab)}</button><span aria-hidden="true">›</span>`:`<b aria-current="location">${esc(c.lab)}</b>`).join('')}</nav>`;
+  const bc=`<nav class="mv-bc sm" aria-label="${esc(STR.mv.bloomPath)}">${crumbs.map((c,i)=>i<crumbs.length-1?`<button type="button" class="btn ghost sm" data-mvgo="${esc(nh(c.n))}" data-mvdet="1">${esc(c.lab)}</button><span aria-hidden="true">›</span>`:`<b aria-current="location">${esc(c.lab)}</b>`).join('')}</nav>`;
   /* the SVG: pointer-only and aria-hidden (thin arcs can't be 44 px targets) — the list beside it is the keyboard / screen-reader path */
   const R0=70,R1=150,R2=230,cx=240,cy=240,tot=T.L.length||1;let a=0,arcs='',outer='';
   const arc=(r0,r1,a0,a1)=>{const p=(r,t)=>[cx+r*Math.sin(t),cy-r*Math.cos(t)],big=a1-a0>Math.PI?1:0,[x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);
-    if(a1-a0>=2*Math.PI-1e-6)return `M${cx} ${cy-r1}A${r1} ${r1} 0 1 1 ${cx-.01} ${cy-r1}ZM${cx} ${cy-r0}A${r0} ${r0} 0 1 0 ${cx-.01} ${cy-r0}Z`;
+    if(a1-a0>=2*Math.PI-1e-6)return arc(r0,r1,a0,a0+Math.PI)+arc(r0,r1,a0+Math.PI,a1);   // a full ring = two half rings (one arc can't close on itself)
     return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${big} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 ${big} 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;};
   /* a label only where it fits its arc (≈ 10 units a character at 18 px), cut with … — the list carries every full name */
   const lab=(r,a0,a1,t,w)=>{const fit=Math.floor(Math.min(r*(a1-a0),w)/10.5);if(fit<6)return '';const m=(a0+a1)/2,x=cx+r*Math.sin(m),y=cy-r*Math.cos(m);
     return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="mv-bt">${esc(t.length>fit?t.slice(0,fit-1)+'…':t)}</text>`;};
   for(const g of T.ring){const a1=a+g.L.length/tot*2*Math.PI,lay=g.layer,leaf=g.leaf,go=leaf?`concept=${leaf.id}`:nh(T.lvl===0?g.k:l+'.'+g.k);
     const fill=leaf?`mv-s-${mvState(leaf.id,due)}`:`mv-p-${lay}`;
-    arcs+=`<path d="${arc(R0,R1+(T.lvl===2?R2-R1:0),a,a1)}" class="mv-arc ${fill}" ${leaf?'data-go':'data-mvgo'}="${esc(go)}"><title>${esc(g.lab)} · ${g.L.length}</title></path>`;
-    arcs+=lab(T.lvl===2?(R0+R2)/2:(R0+R1)/2,a,a1,g.lab,T.lvl===2?R2-R0:R1-R0);
+    arcs+=`<path d="${T.lvl===2?arc(R1+4,R2,a,a1):arc(R0,R1,a,a1)}" class="mv-arc ${fill}" ${leaf?'data-go':'data-mvgo'}="${esc(go)}"><title>${esc(g.lab)} · ${g.L.length}</title></path>`;
+    if(T.lvl<2)arcs+=lab((R0+R1)/2,a,a1,T.lvl===0?STR.mv.layerShort[g.k]||g.lab:g.lab,R1-R0);
     if(T.lvl<2){let b=a;const sub=T.lvl===0?Object.entries(g.L.reduce((m,o)=>(m[o.system]=(m[o.system]||0)+1,m),{})).sort((x,y)=>y[1]-x[1]).map(([k,n])=>({lab:V.system[k],n,k})):g.L.map(o=>({lab:o.name,n:1,o}));
       for(const u of sub){const b1=b+u.n/tot*2*Math.PI;outer+=`<path d="${arc(R1+4,R2,b,b1)}" class="mv-arc ${u.o?'mv-s-'+mvState(u.o.id,due):'mv-p-'+lay+' o2'}"${u.o?` data-go="concept=${esc(u.o.id)}"`:` data-mvgo="${esc(T.lvl===0?nh(g.k+'.'+u.k):'')}"`}><title>${esc(u.lab)} · ${u.n}</title></path>`;b=b1;}}
     a=a1;}
-  const ctr=T.lvl===0?STR.mv.all:T.lvl===1?V.layer[l]:V.system[s];
-  const svg=`<svg class="mv-bloom" viewBox="0 0 480 480" aria-hidden="true" focusable="false">${mvPatDefs()}${arcs}${outer}<circle cx="${cx}" cy="${cy}" r="${R0-4}" class="mv-bc0"${T.lvl?` data-mvgo="${esc(nh(T.lvl===2?l:''))}"`:''}/><text x="${cx}" y="${cy-4}" class="mv-bt c">${esc(ctr.length>16?ctr.slice(0,15)+'…':ctr)}</text><text x="${cx}" y="${cy+16}" class="mv-bt c n">${T.L.length}</text></svg>`;
+  if(T.lvl===2)arcs=`<path d="${arc(R0,R1,0,2*Math.PI)}" class="mv-arc mv-p-${esc(l)}" data-mvgo="${esc(nh(l))}"><title>${esc(V.layer[l])}</title></path>`+arcs;   // G-Art r1: two rings at every level — the layer stays round the leaves
+  const ctr=T.lvl===0?STR.mv.all:T.lvl===1?V.layer[l]:V.system[s],hub=T.lvl===0?STR.mv.allShort:T.lvl===1?(STR.mv.layerShort[l]||ctr):ctr;
+  const svg=`<svg class="mv-bloom" viewBox="0 0 480 480" aria-hidden="true" focusable="false">${mvPatDefs()}${arcs}${outer}<circle cx="${cx}" cy="${cy}" r="${R0-4}" class="mv-bc0"${T.lvl?` data-mvgo="${esc(nh(T.lvl===2?l:''))}"`:''}/><text x="${cx}" y="${cy-6}" class="mv-bt c">${esc(hub.length>10?hub.slice(0,9)+'…':hub)}</text><text x="${cx}" y="${cy+16}" class="mv-bt c n">${T.L.length}</text></svg>`;
   const list=T.ring.map(g=>g.leaf?mvRow(g.leaf,due):`<button type="button" class="lrow mv-row" data-mvgo="${esc(nh(T.lvl===0?g.k:l+'.'+g.k))}" data-mvdet="1">${sw(g.layer)}<span class="nm">${esc(g.lab)}<br><span class="xs mut">${esc(STR.mv.tileMast(mvCounts(g.L,due).mast,g.L.length))}</span></span><span class="id">${g.L.length}</span>${icon('fwd',18)}</button>`).join('');
   const lead=T.lvl===0?STR.mv.bloomLead:T.lvl===1?STR.mv.bloomL1:STR.mv.bloomL2;
   const view=`${bc}<p class="sm mut">${esc(lead)}</p><div class="mv-bloomw">${svg}</div>`;
@@ -136,7 +137,8 @@ function mvBloom(from){const V=MAPD.M.vocab,T=mvBloomTree(ROUTE.node||''),node=T
 function mvPatDefs(){const P=(id,fill,marks)=>`<pattern id="mvp-${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:${fill}"/>${marks}</pattern>`,ink='style="stroke:var(--pat-ink);stroke-width:1"';
   return `<defs>${P('ecto','var(--g-ecto)','<circle cx="4" cy="4" r="1.3" style="fill:var(--pat-ink-light)"/>')}${P('meso','var(--g-meso)',`<path d="M0 8L8 0" ${ink}/>`)}${P('endo','var(--g-endo)',`<path d="M0 4H8" ${ink}/>`)}
    ${P('crest','var(--g-crest)',`<path d="M0 8L8 0M0 0L8 8" ${ink}/>`)}${P('extra','var(--g-ctx)','<circle cx="2" cy="2" r=".9" style="fill:var(--pat-ink)"/><circle cx="6" cy="6" r=".9" style="fill:var(--pat-ink)"/>')}
-   ${P('multi','var(--g-meso)','<rect width="8" height="2.7" style="fill:var(--g-ecto)"/><rect y="5.3" width="8" height="2.7" style="fill:var(--g-endo)"/>')}${P('none','var(--L3)','')}${P('epi','var(--g-epi)','<circle cx="4" cy="4" r="1.6" style="fill:none;stroke:var(--pat-ink)"/>')}${P('hypo','var(--g-hypo)',`<path d="M4 0V8" ${ink}/>`)}</defs>`;}
+   ${P('multi','var(--L3)','<circle cx="2" cy="2" r="1.5" style="fill:var(--g-ecto)"/><circle cx="6" cy="4" r="1.5" style="fill:var(--g-meso)"/><circle cx="2" cy="6.5" r="1.5" style="fill:var(--g-endo)"/>')}${P('none','var(--L3)','')}${P('epi','var(--g-epi)','<circle cx="4" cy="4" r="1.6" style="fill:none;stroke:var(--pat-ink)"/>')}${P('hypo','var(--g-hypo)',`<path d="M4 0V8" ${ink}/>`)}
+   ${P('s-prog','var(--heat1)','<path d="M0 8L8 0" style="stroke:var(--ink);stroke-width:1.4"/>')}${P('s-mast','var(--heat3)','<circle cx="4" cy="4" r="1.6" style="fill:var(--heat-ink-hi)"/>')}</defs>`;}
 
 /* ---------- Explore tab: #explore (Bloom) · #explore=metro (Metro) ---------- */
 SCREENS.explore=function(v){
@@ -144,7 +146,7 @@ SCREENS.explore=function(v){
     ROUTE.crumbs=[{label:STR.mapTitle,hash:'map'},{label:STR.mv.tabExplore}];if(!MAPD.err)mapLoad().then(()=>{if(ROUTE.name==='explore')render();});return;}
   const r=ROUTE,view=r.view||'bloom';
   r.crumbs=[{label:STR.mapTitle,hash:'map'},{label:STR.mv.tabExplore,hash:'explore'}];if(view==='metro')r.crumbs.push({label:STR.mv.metro,hash:hashOf(r)});
-  v.innerHTML=`<div class="bm bm-v" data-view="${esc(view)}"><div class="mv-head"><div class="row"><h1 style="flex:1;margin:0">${esc(STR.mv.tabExplore)}</h1>${editBtn('explore',view,'src/js/22-mapviews.js (+ CONFIG.mapv, STR.mv)')}${mvTabs('explore')}</div>
+  v.innerHTML=`<div class="bm bm-v" data-view="${esc(view)}"><div class="mv-head"><div class="row mv-trow"><h1>${esc(STR.mv.tabExplore)}</h1>${editBtn('explore',view,'src/js/22-mapviews.js (+ CONFIG.mapv, STR.mv)')}${mvTabs('explore')}</div>
     <div class="row ln-tools"><div class="seg" role="group" aria-label="${esc(STR.mv.exploreL)}"><button type="button" data-mvgo="explore" aria-current="${view==='bloom'}">${esc(STR.mv.bloom)}</button><button type="button" data-mvgo="explore=metro" aria-current="${view==='metro'}">${esc(STR.mv.metro)}</button></div></div></div>
     <div class="mv-body">${view==='metro'?mvMetro():mvBloom('explore')}</div></div>`;
   mvAfter();dlog('map','explore',view,r.node||r.line||'',MAPD.C.length+' concepts');};
@@ -155,7 +157,7 @@ function mvLines(){const V=MAPD.M.vocab,byS={};for(const o of MAPD.C)(byS[o.syst
 function mvMetro(){const due=mvDue(),lines=mvLines(),sel=lines.find(x=>x.k===ROUTE.line);
   const lrow=x=>{const k=mvCounts(x.L,due),nx=x.L.find(o=>mvState(o.id,due)!=='mast');
     return `<button type="button" class="lrow mv-line" data-mvgo="${esc(hashOf({name:'explore',view:'metro',line:x.k}))}" data-mvdet="1" aria-current="${!!sel&&sel.k===x.k}"><span class="nm">${esc(x.lab)}<br><span class="xs mut">${esc(STR.mv.tileMast(k.mast,x.L.length))}${nx?' · '+esc(STR.mv.nextStop)+': '+esc(nx.name):' · '+esc(STR.mv.lineDone)}</span>
-      <span class="bm-bar" role="img" aria-label="${esc(STR.mv.tileMast(k.mast,x.L.length))}"><span style="width:${k.mast/x.L.length*100}%"></span></span></span><span class="id">${x.L.length}</span></button>`;};
+      <span class="bm-bar" aria-hidden="true"><span style="width:${k.mast/x.L.length*100}%"></span></span></span><span class="id">${x.L.length}</span></button>`;};
   const view=`<p class="sm mut">${esc(STR.mv.metroLead)}</p><div class="mv-lines">${lines.map(lrow).join('')}</div>`;
   return mvSplit(view,sel?mvRoute(sel,due,lines):`<div class="card"><p class="sm mut" tabindex="-1" data-mvfocus>${esc(STR.mv.pickLine)}</p></div>`,STR.mv.metro);}
 function mvRoute(x,due,lines){const V=MAPD.M.vocab,nx=x.L.find(o=>mvState(o.id,due)!=='mast'),k=mvCounts(x.L,due);
@@ -163,7 +165,7 @@ function mvRoute(x,due,lines){const V=MAPD.M.vocab,nx=x.L.find(o=>mvState(o.id,d
     return `<li class="mv-stop${tr.length?' ix':''}${nx&&nx.id===o.id?' nx':''}"><span class="mv-node" aria-hidden="true">${mvDot(o.id,due)}</span>
       <div class="mv-sb">${nx&&nx.id===o.id?`<span class="mv-nxl xs">${esc(STR.mv.nextStop)}</span>`:''}<button type="button" class="lk mv-stopb" data-go="concept=${esc(o.id)}" aria-label="${esc(mvName(o,due))}${tr.length?', '+esc(STR.mv.change(tr.length)):''}${nx&&nx.id===o.id?', '+esc(STR.mv.nextStop):''}">${esc(o.name)}</button>
       <span class="xs mut">${esc(o.id)}${o.day?' · '+esc(STR.mv.dayS(o.day)):''} · ${esc(STR.mv.st[mvState(o.id,due)])}</span>
-      ${tr.length?`<div class="mv-tr"><span class="xs mut"><span aria-hidden="true">⇄ </span>${esc(STR.mv.changeTo)}</span>${tr.map(s=>`<button type="button" class="btn sm" data-mvgo="${esc(hashOf({name:'explore',view:'metro',line:s}))}">${esc(V.system[s])}</button>`).join('')}</div>`:''}</div></li>`;}).join('');
+      ${tr.length?`<div class="mv-tr"><span class="xs mut"><span aria-hidden="true">⇄ </span>${esc(STR.mv.changeTo)}</span>${tr.map(s=>`<button type="button" class="lk mv-chip" data-mvgo="${esc(hashOf({name:'explore',view:'metro',line:s}))}" data-mvdet="1">${esc(V.system[s])}</button>`).join('')}</div>`:''}</div></li>`;}).join('');
   return `<div class="card"><h2 tabindex="-1" data-mvfocus>${esc(x.lab)} <span class="sm mut">· ${esc(STR.mv.stops(x.L.length))}</span></h2>${mvCountLine(k)}<ol class="mv-route" aria-label="${esc(STR.mv.routeL(x.lab))}">${stops}</ol></div>`;}
 
 /* ---------- Constellation = Needs / Unlocks (D-114 (5)); in the concept panel and the card ---------- */
@@ -172,10 +174,11 @@ function mvConst(o,onCard){if(!o||!MAPD.M)return '';const due=mvDue(),B=MAPD.byI
   const n=Math.max(1,pre.length,unl.length),cf=MV.cf,match=x=>cf==='all'||(cf==='prog'?['prog','due'].includes(mvState(x.id,due)):mvState(x.id,due)==='none');
   const goOf=x=>onCard&&typeof LN!=='undefined'&&LN.idx&&LN.idx.cards.some(c=>c.id===x.id&&(typeof lnVisible!=='function'||lnVisible(c)))?'card='+x.id:'concept='+x.id;
   const yOf=(i,m)=>(i+.5)/m*100,X={pp:4,p:22,c:50,u:78,uu:96};
-  const star=(x,col,i,m,ctr)=>`<button type="button" class="mv-star${ctr?' ctr':''}${!ctr&&!match(x)?' dim':''}" style="left:${X[col]}%;top:${yOf(i,m)}%" ${ctr?'aria-current="true" disabled':`data-go="${esc(goOf(x))}"`} aria-label="${esc((ctr?STR.mv.thisOne+': ':'')+mvName(x,due))}" title="${esc(x.id+' '+x.name)}"><span class="mv-orb L-${esc(x.layer)}">${mvDot(x.id,due)}</span><span class="mv-sl">${esc(x.name)}</span></button>`;
+  const star=(x,col,i,m,ctr)=>{const tag=ctr?'div':'button',off=!ctr&&!match(x),side=col==='p'?STR.needs:STR.unlocksT;   // G-A11y r1: the centre is not a control; a star says its side + whether the filter greys it
+    return `<${tag}${ctr?' role="img"':' type="button"'} class="mv-star${ctr?' ctr':''}${off?' dim':''}" style="left:${X[col]}%;top:${yOf(i,m)}%" ${ctr?'':`data-go="${esc(goOf(x))}"`} aria-label="${esc(ctr?STR.mv.thisOne+': '+mvName(x,due):side+': '+mvName(x,due)+(off?', '+STR.mv.offFilter:''))}" title="${esc(x.id+' '+x.name)}"><span class="mv-orb L-${esc(x.layer)}">${mvDot(x.id,due)}</span><span class="mv-sl">${esc(x.name)}</span></${tag}>`;};
   let lines='';const L=(x0,y0,x1,y1,c)=>`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" class="${c}"/>`;
-  pre.forEach((p,i)=>{lines+=L(X.p,yOf(i,pre.length),X.c,50,'k1');p.prereq.forEach(q=>{const j=pp.indexOf(q);if(j>=0)lines+=L(X.pp,yOf(j,pp.length),X.p,yOf(i,pre.length),'k2');});});
-  unl.forEach((u,i)=>{lines+=L(X.c,50,X.u,yOf(i,unl.length),'k1');u.unlocks.forEach(q=>{const j=uu.indexOf(q);if(j>=0)lines+=L(X.u,yOf(i,unl.length),X.uu,yOf(j,uu.length),'k2');});});
+  pre.forEach((p,i)=>{lines+=L(X.p,yOf(i,pre.length),X.c,50,'k1');p.prereq.forEach(q=>{const j=pp.indexOf(q);if(j>=0)lines+=L(X.pp,yOf(j,pp.length),X.p-13,yOf(i,pre.length),'k2');});});
+  unl.forEach((u,i)=>{lines+=L(X.c,50,X.u,yOf(i,unl.length),'k1');u.unlocks.forEach(q=>{const j=uu.indexOf(q);if(j>=0)lines+=L(X.u+13,yOf(i,unl.length),X.uu,yOf(j,uu.length),'k2');});});
   const faint=(A,x)=>A.map((_,j)=>`<circle cx="${x}" cy="${yOf(j,A.length)}" r="1.1" class="k2d"/>`).join('');
   const filt=`<div class="seg mv-cf" role="group" aria-label="${esc(STR.mv.cfL)}">${['all','prog','none'].map(k=>`<button type="button" data-mvcf="${k}" aria-pressed="${cf===k}">${esc(STR.mv.cf[k])}</button>`).join('')}</div>`;
   return `<section class="mv-const" aria-labelledby="mvConT"><h2 id="mvConT" class="ln-h">${esc(STR.mv.constT)}</h2>${filt}

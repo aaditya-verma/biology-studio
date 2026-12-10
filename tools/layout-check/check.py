@@ -879,7 +879,7 @@ async def k5_flows(browser, base, report):
         if not good:
             report["issues"].append({"kind": "rotate", "what": "K5 map pick " + json.dumps(st), "at": f"{vw}x{vh}"})
     await page.click("[data-mvcol=due]"); await page.wait_for_timeout(150)
-    st = await page.evaluate("({due:document.querySelector('[data-mvcol=due]').getAttribute('aria-current'), f:document.activeElement&&document.activeElement.dataset.mvcol, heat:document.querySelectorAll('.mv-tile.h0').length})")
+    st = await page.evaluate("({due:document.querySelector('[data-mvcol=due]').getAttribute('aria-pressed'), f:document.activeElement&&document.activeElement.dataset.mvcol, heat:document.querySelectorAll('.mv-tile.h0').length})")
     await page.click("[data-mvcol=layer]"); await page.wait_for_timeout(150)
     bands = await page.evaluate("document.querySelectorAll('.mv-tile .mv-band').length")
     nch = await page.evaluate("MAPD.M.chapters.length")
