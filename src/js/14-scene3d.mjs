@@ -499,7 +499,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     setStress(tris) { if (V.stress) { V.stress.geo.dispose(); V.stress.mat.dispose(); V.stress = null; }
       if (tris > 0) { const radial = 16, tub = Math.max(8, Math.round(tris / (2 * radial))); V.stress = { geo: new THREE.TorusKnotGeometry(0.9, 0.22, tub, radial), mat: new THREE.MeshStandardMaterial({ color: 0x8a909c, roughness: 0.6 }), tris: tub * radial * 2 }; }
       build(); kick(); return V.stress ? V.stress.tris : 0; },
-    /* a still of any state (drills: frames, folded, rotate target — card-spec §2a): render once at w×h, dpr 1, no labels; the live view is put back */
+    /* a still of any state (drills: frames, folded, rotate target — card-spec §2a): render once at w×h, dpr 1, no labels; the live view is put back; st.cut, if given, must be whole (lnShowState builds it from the scene's cut) — DSC */
     snapshot(st, w, h, decorate) {
       if (!V.scene || V.lost || !V.T) return null;
       const keep = api.state(), kw = V.w, kh = V.h, dpr = renderer.getPixelRatio(), had = Object.keys(V.opac).length;
