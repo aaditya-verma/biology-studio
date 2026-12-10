@@ -1709,7 +1709,7 @@
     {"id": "V4.q4", "kind": "decide", "ask": "T13c (U3b owner check) is open: go ahead leaving U3b's stage alone · go ahead + fold in U3b's follow-ups · wait for T13c?", "asked_in": "Bio · Build · V4 viewer controls", "asked": "2026-12-10", "answer": "Go ahead, leave U3b's stage alone (labels, framing, bar, notes line); T13c is done on v25; U3b's follow-ups stay U3b's (owner, 10 Dec 2026)", "status": "answered"}
    ],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Build · V4 viewer controls", "by": "Aaditya", "start": "2026-12-10 02:48", "outcome": "partial", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 2421a68; checks run 48395192898 green on 2421a68; check.py PASS (8 W-title-token warnings); started by the one-shot scheduled task bio-v4-viewer-when-clear (now off); scope step 1 waits on the owner"}],
+   "runs": [{"chat": "Bio · Build · V4 viewer controls", "by": "Aaditya", "start": "2026-12-10 02:48", "outcome": "done", "note": "route A (Claude Code, fresh cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 2421a68; checks run 48395192898 green on 2421a68; check.py PASS (8 W-title-token warnings); started by the one-shot scheduled task bio-v4-viewer-when-clear (now off); scope V4.q1–q4 answered (owner, all recommended); G-Eng r1–r3, G-A11y r1–r3, G-Art r1–r2 (fresh reviewer agents) pass; full layout-check 7574 checks 0 issues; checks run 48478420957 green on f502f07; lock released", "end": "2026-12-10 11:41", "commit": "f502f07"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
