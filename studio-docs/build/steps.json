@@ -1688,7 +1688,7 @@
    "lock": true,
    "gates": {},
    "check": null,
-   "decisions": ["D-099"],
+   "decisions": ["D-099", "D-113"],
    "prompt": "V4 viewer controls",
    "log": "—",
    "todo": [
@@ -2081,7 +2081,7 @@
    "gates": {},
    "check": null,
    "decisions": ["D-099"],
-   "prompt": null,
+   "prompt": "SR2 book vs research",
    "log": "—",
    "todo": [
     "Tentative — firm up when its prompt is written"
