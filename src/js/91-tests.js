@@ -91,6 +91,12 @@ function appTests(){
   t('deck day maths',(()=>{const t0=new Date(2026,10,21,22,30).getTime();return new Date(lnAddDays(t0,1)).getDate()===22&&new Date(lnAddDays(t0,7)).getDate()===28&&new Date(lnAddDays(t0,3)).getHours()===0;})());
   t('status pie shapes',['none','read','und','exp'].every(s=>lnPie(s).includes('<svg'))&&STR.ln.st.exp&&STR.ln.st.und);
   t('guide card rules (D-050)',appCite('APP Deck')==='Deck'&&appCite('APP')===''&&appCite('E05.01')===null&&CARD_RULES.marks.includes('ⓘ'));
+  // V4 (V4.q2): See-through = the scene's own value or CONFIG.viewer.seeThrough; Solid = the scene's value if solid, else 1; guides keep the switch
+  {const S={layers:[{id:'a',token:'epi',opacity:0.3},{id:'b',token:'meso',opacity:0.9},{id:'c',token:'hypo'},{id:'g',token:'guide'}]};
+   t('V4 layer steps',scOpVal(S,'a','see')===0.3&&scOpVal(S,'a','solid')===1&&scOpVal(S,'b','see')===CONFIG.viewer.seeThrough&&scOpVal(S,'b','solid')===0.9
+     &&scOpVal(S,'c','see')===CONFIG.viewer.seeThrough&&scOpVal(S,'c','solid')===1&&scOpVal(S,'a','see')<SC_SOLID&&CONFIG.viewer.seeThrough<SC_SOLID
+     &&scTissue(S.layers[0])&&!scTissue(S.layers[3])&&scOpNow(S,{opac:{a:1}},'a')===1&&scOpNow(S,{},'b')===0.9);
+   t('V4 strings',['hide','see','solid'].every(k=>typeof STR.vw.op[k]==='string')&&typeof STR.vw.opGroup==='function'&&STR.vw.sheetShow&&STR.vw.sheetHide);}
   t('L1F viewer strings intact',typeof STR.vw.discT==='string'&&typeof STR.vw.termsT==='string'&&typeof STR.vw.discShort==='function');
   t('L1F backup name = local date',stLocalDate(new Date(2026,10,21,0,30))==='2026-11-21'&&stLocalDate(new Date(2026,0,5,23,59))==='2026-01-05');
   t('L1F due line + fold strings (D-053)',STR.ln.dueOn(STR.ln.tomorrow)==='Due tomorrow'&&!!STR.ln.hidT&&!!STR.ln.readAgain&&typeof STR.ln.srcBook==='function'&&lnRun('none-such')===false);

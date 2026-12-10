@@ -1216,3 +1216,24 @@ html.dev-tp .res-tools-mk,html.dev-tl .res-tools-mk,html.dev-d .res-tools-mk{gri
 
 /* W6: a narrow tablet window (< 700 px, D-087) — the Desk tab goes one column too (add-only, after the D-087 block above) */
 @media (max-width:699px){html.dev-tp .tr-dk-cols{columns:1}}
+/* ── V4 viewer controls (D-113) ── add-only: the controls sheet on phone + tablet portrait (V4.q1) + per-layer Hidden · See-through · Solid (V4.q2) */
+.vw-grip,.vw-sht{display:none}
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-panel{padding-top:2px}
+html.dev-p .vw:not(.inl):not(.drill) .vw-panel::before{display:none}   /* the drawn grip becomes the real one below */
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-grip{display:grid;place-items:center;height:22px;cursor:grab;touch-action:none}
+.vw-grip span{width:42px;height:5px;border-radius:3px;background:var(--line-strong)}
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-sht{display:inline-grid;place-items:center}
+.vw-sht svg{width:max(20px,1.125rem);height:max(20px,1.125rem)}
+.vw-sht[aria-expanded="true"] svg{transform:rotate(180deg)}   /* open: ↓ folds it; folded: ↑ opens it */
+@media (prefers-reduced-motion:no-preference){.vw-sht svg{transition:transform .2s}}
+html:is(.dev-p,.dev-tp) .vw.fold .vw-sb{display:none}
+html:is(.dev-p,.dev-tp) .vw.fold .vw-stage{height:var(--vw-fold-h,50dvh)}   /* folded: the stage takes the screen down to the day row (13-viewer.js scFoldH) */
+.vw-ops{display:grid;gap:10px}
+.vw-lr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
+.vw-ln{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-width:0;flex:1 1 8em;overflow-wrap:anywhere}
+.vw .seg.vw-op{margin-top:0;flex:0 1 auto}
+.vw-op button{padding:0 10px;font-size:var(--fs-sm)}
+.vw-lr.off .vw-ln{color:var(--muted)} .vw-lr.off .vw-ln .sw{opacity:.35}
+.vw-ops+.vw-hint{margin-top:8px}
+.vw-sec[data-sec="layers"] .vw-tg{margin-top:12px}
+.vw-panel{position:relative}   /* V4: the screen-reader label list (#vwLblList, .sr = absolute) stays inside the side panel's scroll box — it made the laptop page ~870 px taller than the screen */

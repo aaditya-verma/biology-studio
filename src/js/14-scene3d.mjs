@@ -277,10 +277,10 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 400); cam.up.set(0, 0, 1);
   const V = { scene: null, day: 0, layersOn: {}, cut: { on: false, axis: 'y', at: -0.3 }, az: -90, el: 55, zoom: 1, fitU: 6,
     T: null, mats: {}, edgeMats: {}, objs: [], anchors: {}, dirty: true, w: 1, h: 1, cont: false, raf: 0, onFrame: null,
-    ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], front: new Set(), trace: null, tracer: null };
+    ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], front: new Set(), trace: null, tracer: null, opac: {} };
 
   function tokenOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId); return L ? L.token : 'guide'; }
-  function opacityOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId); return L && L.opacity != null ? L.opacity : 1; }
+  function opacityOf(layerId) { if (V.opac[layerId] != null) return V.opac[layerId]; const L = V.scene.layers.find(l => l.id === layerId); return L && L.opacity != null ? L.opacity : 1; }   // V4: a learner's See-through / Solid wins over the scene's value (session only; drills + stills pass none)
   function mat(layerId) {
     if (V.mats[layerId]) return V.mats[layerId];
     const tok = tokenOf(layerId), op = opacityOf(layerId);
@@ -448,13 +448,14 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     setScene(S, st = {}) {
       V.scene = S; V.front = new Set(S.parts.filter(p => p.kind === 'notochord').flatMap(p => Object.values(p.layers || {}))); V.day = st.day ?? S.start_day ?? S.days[0].day; V.fitU = keyState(S, V.day).fit_mm / S.units.mm_per_unit;
       V.layersOn = { ...(st.layersOn || Object.fromEntries(S.layers.map(l => [l.id, l.on !== false]))) };
-      V.cut = { ...(st.cut || S.cut) }; V.trace = st.trace || null; V.az = st.az ?? S.camera.azimuth_deg; V.el = st.el ?? S.camera.elevation_deg; V.zoom = st.zoom ?? 1;
+      V.cut = { ...(st.cut || S.cut) }; V.opac = { ...(st.opac || {}) }; V.trace = st.trace || null; V.az = st.az ?? S.camera.azimuth_deg; V.el = st.el ?? S.camera.elevation_deg; V.zoom = st.zoom ?? 1;
       disposeMats();
       if (!V.T) api.setTokens(); else build(); kick();
     },
-    state() { return { day: V.day, layersOn: { ...V.layersOn }, cut: { ...V.cut }, az: V.az, el: V.el, zoom: V.zoom, trace: V.trace }; },
+    state() { return { day: V.day, layersOn: { ...V.layersOn }, opac: { ...V.opac }, cut: { ...V.cut }, az: V.az, el: V.el, zoom: V.zoom, trace: V.trace }; },
     setTrace(id) { V.trace = id || null; build(); kick(); },   // V3: draw this tracer (a trace drill) or none
     setDay(d) { const K = V.scene.days; V.day = Math.max(K[0].day, Math.min(K[K.length - 1].day, d)); build(); kick(); },
+    setOpacity(id, op) { if (op == null) delete V.opac[id]; else V.opac[id] = Math.max(0.05, Math.min(1, +op)); disposeMats(); build(); kick(); },   // V4: per-layer See-through / Solid (null = the scene's own value)
     setLayer(id, on) { V.layersOn[id] = on; for (const o of V.objs) if (o.userData.layer === id) o.visible = on; kick(); },
     setCut(c) { Object.assign(V.cut, c); build(); kick(); },
     view(az, el, zoom) { if (az != null) V.az = az; if (el != null) V.el = Math.max(-89, Math.min(89, el)); if (zoom != null) V.zoom = Math.max(0.35, Math.min(10, zoom)); build(); kick(); },

@@ -58,7 +58,7 @@ function scViewer(v,S,o={}){
   const on=id=>st.layersOn?st.layersOn[id]!==false:(lay.find(l=>l.id===id)||{}).on!==false;
   const cut=st.cut||S.cut,dbg=dbgOn('viewer'),tr=scTr(),disc=scDiscs(S),R0=tr?tr.d0:d0,R1=tr?tr.d1:d1;   // V3: a trace drill scrubs its path's days
   const facts=S.facts.map(f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${esc(f.cite)}]</span> <b class="mark" title="${esc(STR.marks[f.mark]||'')}">${esc(f.mark)}</b></li>`).join('');
-  v.innerHTML=`<div class="vw${o.inline?' inl':''}${o.drill?' drill dt-'+esc(o.drill.type):''}" id="vw" data-id="${esc(S.id)}" data-tab="${esc(SC.tab)}">
+  v.innerHTML=`<div class="vw${o.inline?' inl':''}${o.drill?' drill dt-'+esc(o.drill.type):''}${!o.inline&&!o.drill&&SC.fold?' fold':''}" id="vw" data-id="${esc(S.id)}" data-tab="${esc(SC.tab)}">
   <section class="vw-stage stage-dark" id="vwStage" tabindex="0" aria-label="${esc(STR.vw.stageLabel(S.title))}" aria-describedby="${o.drill?'lnQ ':''}vwLblList">
     <div class="vw-cv" id="vwCv"></div>
     <svg class="vw-lead" id="vwLead" aria-hidden="true"></svg><div class="vw-lbls" id="vwLbls" aria-hidden="true"></div>
@@ -75,7 +75,7 @@ function scViewer(v,S,o={}){
       <div class="vw-turn row" role="group" aria-label="${esc(STR.vw.turnGroup)}">${tr?`<span class="vw-dl xs" aria-hidden="true">${esc(STR.vw.turnShort)}</span>`:''}${[['l','back'],['r','fwd'],['u','up'],['d','up']].map(([d,ic])=>`<button type="button" class="btn icon${d==='d'?' ln-dn':''}" data-vw="turn" data-d="${d}" aria-label="${esc(STR.vw.turn[d])}" title="${esc(STR.vw.turn[d])}">${icon(ic,20)}</button>`).join('')}
       <button type="button" class="btn sm" data-vw="dreset">${esc(STR.vw.dReset)}</button></div>`
     :o.inline?`<div class="vw-head row"><h3 class="vw-it" title="${esc(S.id)} · v${S.version}">${esc(S.title)}</h3><span class="sp"></span>${editBtn('scene',S.id,CONFIG.viewer.scenesUrl+S.id+'.json')}</div>`
-    :`<div class="vw-head row"><h1 id="cpT" tabindex="-1">${esc(S.title)}</h1><span class="sp"></span>${editBtn('scene',S.id,CONFIG.viewer.scenesUrl+S.id+'.json')}</div>`}
+    :`<div class="vw-grip" id="vwGrip" aria-hidden="true"><span></span></div><div class="vw-head row"><h1 id="cpT" tabindex="-1">${esc(S.title)}</h1><span class="sp"></span><button type="button" class="btn icon vw-sht" data-vw="sheet" aria-expanded="${!SC.fold}" aria-controls="vwSheetB" aria-label="${esc(SC.fold?STR.vw.sheetShow:STR.vw.sheetHide)}" title="${esc(SC.fold?STR.vw.sheetShow:STR.vw.sheetHide)}">${icon('up',20)}</button>${editBtn('scene',S.id,CONFIG.viewer.scenesUrl+S.id+'.json')}</div>`}
     ${o.drill&&!tr?'':`<div class="vw-day" role="group" aria-label="${esc(STR.vw.dayGroup)}">${tr?`<span class="vw-dl xs" aria-hidden="true">${esc(STR.vw.day)}</span>`:''}
       <button type="button" class="btn icon" data-vw="dprev" aria-label="${esc(tr?STR.vw.trPrev:STR.vw.dayPrev)}" title="${esc(tr?STR.vw.trPrev:STR.vw.dayPrev)} ( [ )">${icon('back',20)}</button>
       <div class="vw-range"><label class="vw-rl"><span class="sr">${esc(STR.vw.day)}</span><input type="range" id="vwDay" min="${R0}" max="${R1}" step="0.1" value="${st.day}"></label>
@@ -84,9 +84,13 @@ function scViewer(v,S,o={}){
       <button type="button" class="btn icon" data-vw="play" id="vwPlay" aria-label="${esc(STR.vw.play)}" title="${esc(STR.vw.play)} (Space)">${icon('play',20)}</button>
     </div>
     `}
-    ${o.drill?'':o.inline?`<div class="row vw-inl-act"><button type="button" class="btn sm" data-go="scene=${esc(S.id)}&day=${esc(fmtDay(st.day))}" id="vwFull" title="${esc(STR.ln.openFull)}">${icon('scene',18)} <span class="vf-t">${esc(STR.ln.openFull)}</span></button><span class="xs mut">${esc(DEV.input==='in-mouse'?STR.vw.hintMouse:STR.vw.hintTouch)}</span></div>`:`
+    ${o.drill?'':o.inline?`<div class="row vw-inl-act"><button type="button" class="btn sm" data-go="scene=${esc(S.id)}&day=${esc(fmtDay(st.day))}" id="vwFull" title="${esc(STR.ln.openFull)}">${icon('scene',18)} <span class="vf-t">${esc(STR.ln.openFull)}</span></button><span class="xs mut">${esc(DEV.input==='in-mouse'?STR.vw.hintMouse:STR.vw.hintTouch)}</span></div>`:`<div class="vw-sb" id="vwSheetB">
     <div class="seg vw-tabs" role="group" aria-label="${esc(STR.vw.sections)}">${['layers','cut','view','about'].concat(dbg?['debug']:[]).map(t=>`<button type="button" data-vw="tab" data-t="${t}" aria-current="${SC.tab===t}">${esc(STR.vw.tabs[t])}</button>`).join('')}</div>
-    <div class="vw-sec" data-sec="layers"><h2 class="vw-h">${esc(STR.vw.heads.layers)}</h2><div class="vw-tg">${lay.filter(l=>!l.drill).map(l=>`<button type="button" class="vw-t" data-vw="layer" data-l="${esc(l.id)}" role="switch" aria-checked="${on(l.id)}"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></button>`).join('')}</div></div>
+    <div class="vw-sec" data-sec="layers"><h2 class="vw-h">${esc(STR.vw.heads.layers)}</h2>
+      <div class="vw-ops">${lay.filter(l=>!l.drill&&scTissue(l)).map(l=>{const lv=!on(l.id)?'hide':scOpNow(S,st,l.id)<SC_SOLID?'see':'solid';return `<div class="vw-lr${lv==='hide'?' off':''}" role="group" aria-label="${esc(STR.vw.opGroup(l.label))}"><span class="vw-ln"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></span>
+        <div class="seg vw-op">${['hide','see','solid'].map(k=>`<button type="button" data-vw="lop" data-l="${esc(l.id)}" data-v="${k}" aria-pressed="${lv===k}">${esc(STR.vw.op[k])}</button>`).join('')}</div></div>`;}).join('')}</div>
+      <p class="xs mut vw-hint">${esc(STR.vw.opHint)}</p>
+      ${lay.some(l=>!l.drill&&!scTissue(l))?`<div class="vw-tg">${lay.filter(l=>!l.drill&&!scTissue(l)).map(l=>`<button type="button" class="vw-t" data-vw="layer" data-l="${esc(l.id)}" role="switch" aria-checked="${on(l.id)}"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></button>`).join('')}</div>`:''}</div>
     <div class="vw-sec" data-sec="cut"><h2 class="vw-h">${esc(STR.vw.heads.cut)}</h2>
       <div class="vw-tg"><button type="button" class="vw-t" data-vw="labels" role="switch" aria-checked="${SC.labels}"><span>${esc(STR.vw.labels)}</span></button>
       <button type="button" class="vw-t" data-vw="cut" role="switch" aria-checked="${!!cut.on}"><span>${esc(STR.vw.cut)}</span></button></div>
@@ -102,7 +106,7 @@ function scViewer(v,S,o={}){
       <p class="xs mut">${esc(STR.vw.marksKey)}</p><p class="xs mut"><span class="mono">${esc(S.id)} · v${S.version}</span></p><p class="xs mut" id="vwTech"></p></div>
     ${dbg?`<div class="vw-sec" data-sec="debug"><h2 class="vw-h">${esc(STR.vw.heads.debug)}</h2><p class="xs mut">${esc(STR.vw.measHint)}</p>
       <div class="row"><button type="button" class="btn" data-vw="measure" id="vwMeas">${esc(STR.vw.measure)}</button><button type="button" class="btn" data-vw="dbgbox">${esc(STR.vw.boxes)}</button><button type="button" class="btn" data-vw="lose">${esc(STR.vw.lose)}</button></div>
-      <textarea id="vwMeasOut" readonly aria-label="${esc(STR.vw.measOut)}" rows="8"></textarea><div class="row"><button type="button" class="btn" data-vw="mcopy">${esc(STR.copy)}</button><span class="sm mut" id="vwMeasMsg" role="status"></span></div></div>`:''}`}
+      <textarea id="vwMeasOut" readonly aria-label="${esc(STR.vw.measOut)}" rows="8"></textarea><div class="row"><button type="button" class="btn" data-vw="mcopy">${esc(STR.copy)}</button><span class="sm mut" id="vwMeasMsg" role="status"></span></div></div>`:''}</div>`}
     <p class="sr" id="vwLblList"></p>
   </section></div>`;
   scMount(S,st);
@@ -110,12 +114,34 @@ function scViewer(v,S,o={}){
 
 /* V3: the open trace drill (or null), the notes with a drawn tracer's disclaimer first (B2: the cell is drawn larger), the day steps */
 const scTr=()=>SC.drill&&SC.drill.type==='trace'?SC.drill:null;
+/* V4 (V4.q2): tissue layers get Hidden · See-through · Solid; guides (axes, planes, ruler) keep their switch. See-through = the scene's own value, or
+   CONFIG.viewer.seeThrough for a layer the scene draws solid; Solid = the scene's value if it is solid, else 1. Labels behind a layer hide only at Solid
+   (the engine's occlusion cut, SC_SOLID). Kept per scene for the session (V4.q3) in SC.st[id].opac; drills + stills start from the scene's values. */
+const SC_SOLID=0.6,scTissue=l=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(l.token);
+const scOp0=(S,id)=>{const L=S.layers.find(l=>l.id===id);return L&&L.opacity!=null?+L.opacity:1;};
+const scOpNow=(S,st,id)=>st.opac&&st.opac[id]!=null?st.opac[id]:scOp0(S,id);
+const scOpVal=(S,id,k)=>{const o=scOp0(S,id);return k==='see'?(o<SC_SOLID?o:CONFIG.viewer.seeThrough):(o>=SC_SOLID?o:1);};
+/* V4 (V4.q1): phone + tablet portrait — the panel is a sheet; folded = title + day row, and the stage takes the screen's height */
+/* a 3-step pill that scrolls sideways (big text, D-087) shows its chosen step: scrolled so that step clears the fade */
+function scOpShow(){$$('.vw-op').forEach(s=>{if(s.scrollWidth<=s.clientWidth+1)return;const b=s.querySelector('[aria-pressed="true"]');if(!b)return;const sr=s.getBoundingClientRect(),br=b.getBoundingClientRect();
+  if(br.right>sr.right-28)s.scrollLeft+=br.right-sr.right+28;else if(br.left<sr.left+28)s.scrollLeft-=sr.left+28-br.left;});}
+const scSheetCls=()=>DEV.cls==='dev-p'||DEV.cls==='dev-tp';
+function scFoldH(){const vw=$('#vw'),st=$('#vwStage'),pn=vw&&vw.querySelector('.vw-panel');if(!vw||!st||!pn)return;
+  if(!SC.fold||!scSheetCls()||vw.classList.contains('inl')||vw.classList.contains('drill')){vw.style.removeProperty('--vw-fold-h');return;}
+  vw.classList.remove('fold');const open=st.getBoundingClientRect().height;vw.classList.add('fold');   // the open sheet's stage height: folding never makes the stage smaller (short phones)
+  const top=st.getBoundingClientRect().top+window.scrollY;let bot=window.innerHeight;   // the folded sheet ends just above the floating bar / Back dock (fixed, so their tops are screen tops)
+  for(const el of $$('.nav,.dock')){const r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(cs.position==='fixed'&&cs.display!=='none'&&r.height&&r.top>window.innerHeight/2)bot=Math.min(bot,r.top);}
+  const h=Math.floor(bot-8-top-pn.offsetHeight),m=Math.ceil(open);vw.style.setProperty('--vw-fold-h',Math.max(m,h)+'px');
+  const over=document.documentElement.scrollHeight-window.innerHeight;if(h>m&&over>0&&over<120)vw.style.setProperty('--vw-fold-h',Math.max(m,h-over)+'px');}   // folded = one screen: no page scroll left over
+function scSheet(open){SC.fold=!open;const vw=$('#vw'),b=$('#vw [data-vw=sheet]');if(!vw)return;vw.classList.toggle('fold',SC.fold);
+  if(b){b.setAttribute('aria-expanded',open);const L=open?STR.vw.sheetHide:STR.vw.sheetShow;b.setAttribute('aria-label',L);b.title=L;}
+  scFoldH();if(SC.fold)window.scrollTo({top:0,behavior:motionReduced()?'auto':'smooth'});}
 function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace);return p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;}
 /* one engine + one canvas for the whole session; a re-render moves the canvas into the new stage (rotate keeps everything) */
 function scMount(S,st){
   const stage=$('#vwStage'),host=$('#vwCv');SC.ready=false;window.VW_READY=false;
   if(!SC.canvas){SC.canvas=document.createElement('canvas');SC.canvas.className='vw-canvas';SC.canvas.setAttribute('aria-hidden','true');scPointer(SC.canvas);}
-  host.appendChild(SC.canvas);scDay(st.day,true);setTimeout(vwKeysFit,0);
+  host.appendChild(SC.canvas);scDay(st.day,true);setTimeout(()=>{vwKeysFit();scOpShow();},0);scFoldH();
   scEngine().then(mod=>{
     if(!$('#vwStage'))return;
     SC.mod=mod;   // stamp works even without WebGL (G-Eng)
@@ -360,6 +386,12 @@ function scStep(d,dir){const tr=scTr();if(!tr)return dir>0?Math.floor(d+1+1e-6):
 function scStop(){if(!SC.playing)return;cancelAnimationFrame(SC.playing);clearInterval(SC.playing);SC.playing=0;requestAnimationFrame(()=>scOverlay());const b=$('#vwPlay');if(b){b.innerHTML=icon('play',20);b.setAttribute('aria-label',STR.vw.play);}
   const stp=$('#vwStamp');if(stp){stp.setAttribute('aria-live','polite');const t=stp.innerHTML;stp.innerHTML='';requestAnimationFrame(()=>{stp.innerHTML=t;});}}   // one announcement when Play stops
 
+/* V4 (V4.q1): drag the sheet's grip (pointer only — the header button does the same by tap, keyboard and screen reader): up opens, down folds; a tap toggles */
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('#vwGrip');if(!g||!scSheetCls())return;const y0=e.clientY;let done=false;try{g.setPointerCapture(e.pointerId);}catch(_){}
+  const mv=ev=>{const dy=ev.clientY-y0;if(done||Math.abs(dy)<CONFIG.viewer.sheetDrag)return;done=true;scSheet(dy<0);},
+    up=ev=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);if(!done&&ev.type==='pointerup'&&Math.abs(ev.clientY-y0)<8)scSheet(!!SC.fold);};
+  g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);});
+window.addEventListener('resize',()=>{if(SC.fold)scFoldH();});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-vw]');if(!b||!b.closest('#vw'))return;const S=scCur(),E=SC.eng,a=b.dataset.vw;if(!S)return;const st=SC.st[S.id];
   if(a==='relaunch'){try{SC.eng&&SC.eng.dispose();}catch(_){}SC.eng=null;if(SC.canvas)SC.canvas.remove();SC.canvas=null;SC.cur=null;render();return;}
@@ -367,7 +399,10 @@ document.addEventListener('click',e=>{
   if(a==='tab'){SC.tab=b.dataset.t;$('#vw').dataset.tab=SC.tab;$$('.vw-tabs [data-t]').forEach(x=>x.setAttribute('aria-current',x===b));return;}
   if(a==='dprev'||a==='dnext'){scStop();scDay(scStep(st.day,a==='dnext'?1:-1));return;}
   if(a==='play'){scPlay();return;}
+  if(a==='sheet'){scSheet(b.getAttribute('aria-expanded')!=='true');return;}
   if(!E)return;
+  if(a==='lop'){const id=b.dataset.l,k=b.dataset.v;E.setLayer(id,k!=='hide');if(k!=='hide')E.setOpacity(id,scOpVal(S,id,k));
+    b.parentElement.querySelectorAll('[data-vw=lop]').forEach(x=>x.setAttribute('aria-pressed',x===b));b.closest('.vw-lr').classList.toggle('off',k==='hide');scSave();scOverlay();scOpShow();return;}
   if(a==='layer'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setLayer(b.dataset.l,on);scSave();return;}
   if(a==='labels'){SC.labels=!SC.labels;b.setAttribute('aria-checked',SC.labels);scOverlay();return;}
   if(a==='cut'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setCut({on});$('#vwCut').disabled=!on;scSave();return;}

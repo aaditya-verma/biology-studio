@@ -33,7 +33,8 @@ const CONFIG={
     secPerDay:2.5,                            // Play speed (full motion)
     stepMs:1600,                              // Play with reduced motion: jump key to key
     tweenMs:450,                              // view preset camera move (0 with reduced motion)
-    measure:{phaseMs:4000,warmFrames:10,orbitDegPerS:20,stress:[50000,150000,300000]}   // ?debug=viewer › Measure fps
+    measure:{phaseMs:4000,warmFrames:10,orbitDegPerS:20,stress:[50000,150000,300000]},   // ?debug=viewer › Measure fps
+    seeThrough:0.35, sheetDrag:40              // EDIT (V4): See-through for a layer the scene draws solid; px a drag on the sheet's grip must go to fold / open it
   },
   // EDIT (SR1, D-098): Resources + source sheet — repo links for dossiers and THIRD_PARTY (read on GitHub)
   src:{repo:'https://github.com/aaditya-verma/biology-studio/blob/main/',dossiers:'studio-docs/research/dossiers/',index:'studio-docs/research/source-index.md'},

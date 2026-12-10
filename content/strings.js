@@ -45,6 +45,8 @@ const STR={
     dayShort:d=>'d'+d, dayLong:d=>'Day '+d, daysRange:d=>'Days '+d[0]+'–'+d[1],
     tabs:{layers:'Layers',cut:'Cut',view:'View',about:'About',debug:'Debug'},
     heads:{layers:'Layers',cut:'Labels & cut',view:'View',about:'About this scene',debug:'Debug'},
+    op:{hide:'Hidden',see:'See-through',solid:'Solid'}, opGroup:l=>l+': how it shows', opHint:'See-through lets you see the layers under it. Labels behind a layer hide only when it is Solid.',   // V4 (V4.q2)
+    sheetShow:'Show controls', sheetHide:'Hide controls',   // V4 (V4.q1): the controls sheet on phone + tablet portrait
     labels:'Labels', cut:'Cut', cutAxis:'Cut direction', cutAxes:{x:'Cross-section',y:'Lengthwise'}, cutAt:'Cut position',
     views:{three:'3/4 view',top:'From the back',side:'From the side',cut:'Face the cut',reset:'Reset'},
     zoom:'Zoom', zoomIn:'Zoom in', zoomOut:'Zoom out',
