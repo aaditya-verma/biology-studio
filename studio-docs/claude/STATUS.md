@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 10 Dec 2026 · Bio · Build · SR2 book vs research (SR2 → owner check T20, v28, D-115; lock released after CI). Before: 10 Dec 2026 · Bio · Build · K5 map views (K5 → owner check T19, v27, D-114; lock released after CI). Before: 10 Dec 2026 · Bio · Fix · drill still cut (DSC → owner check T18, v26; lock released after CI). Before: 10 Dec 2026 · Bio · Build · V4 viewer controls (V4 → owner check T17, v25, D-113; DSC Fix added; lock released after CI). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T done, D-112 proposed, R1F row; lock released). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
-- Build lock: Aaditya · Bio · Build · SR2 book vs research · 10 Dec 2026, 20:02 IST (cloud clone, route A, lock lane)
+- Build lock: free since 10 Dec 2026, 23:53 IST (SR2 → owner check T20; checks run 48604679658 green on 141d1e8 after a re-run)
 
 ## Now
 - **SR2 built — Book · Research switch** (10 Dec, `Bio · Build · SR2 book vs research`, route A, app **v28**, **D-115** proposed): every concept card has *Facts from: Book · Research* beside *Level*. **Book** (default) = the exam read: book sections on the fact lines, facts beyond the book folded under More. **Research** = the research sources on every fact, *beyond the book* facts marked, More open, Sources research first. Saved on your device (also Settings › Study › *Card facts*); no fact removed, the Check unchanged; Resources unchanged. Gates G-Eng, G-A11y, G-Art pass; full layout-check 0 issues. → owner check **T20** (~6 min; can share the T17–T19 sitting).
@@ -24,7 +24,7 @@ Schedule (auto · check.py --next · est. from 10 Dec; order fixed, dates move):
 - Critical path: GATE (ends ~17 Dec)
 - Your inputs first: LD1.q1 (blocks a start · unblocks 4) · T2 (unblocks 52) · H1.q4 (unblocks 51)
 - Run in: R1F → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: Aaditya · Bio · Build · SR2 book vs research · 10 Dec 2026, 20:02 IST (cloud clone, route A, lock lane)
+- Lock: free
 <!-- /next:auto -->
 1. **W5b** — next lock-lane chat (cloud clone, route A, prompt in master plan §13, tentative: scope step first) while LD1 waits; **R1F** goes first once LD1 is done (prompt to write); **FA** after **FD** (FD writes its prompt).
 2. You: **M1V8.q1** (fix the laptop drives), then **LD1.q1** (reference copy) — LD1, M1V8 and R1 wait on them; and T4 part A + P1.q2 for R1F → R1.
