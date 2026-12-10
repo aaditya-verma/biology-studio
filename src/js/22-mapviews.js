@@ -190,7 +190,7 @@ function mvConst(o,onCard){if(!o||!MAPD.M)return '';const due=mvDue(),B=MAPD.byI
     <div class="mv-sky" style="--rows:${n}" role="group" aria-label="${esc(STR.mv.constL(o.name,pre.length,unl.length))}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${lines}${faint(pp,X.pp)}${faint(uu,X.uu)}</svg>
      ${pre.map((x,i)=>star(x,'p',i,pre.length)).join('')}${star(o,'c',0,1,true)}${unl.map((x,i)=>star(x,'u',i,unl.length)).join('')}
      ${!pre.length?`<span class="mv-none xs mut" style="left:22%">${esc(STR.mv.noNeeds)}</span>`:''}${!unl.length?`<span class="mv-none xs mut" style="left:78%">${esc(STR.mv.noUnlocks)}</span>`:''}</div>
-    <p class="xs mut">${esc(STR.mv.constKey(pp.length,uu.length))}</p></section>`;}
+    <p class="xs mut mv-ckey">${esc(STR.mv.constKey(pp.length,uu.length))}</p></section>`;}
 /* the card screen loads before map.json may have: fill the placeholder when it arrives */
 function mvConstFill(id){const h=$('#mvConstH');if(!h)return;const paint=()=>{const x=$('#mvConstH');if(x&&MAPD.byId[id]&&ROUTE.id===id)x.innerHTML=mvConst(MAPD.byId[id],true);};
   if(MAPD.M)paint();else mapLoad().then(paint);}

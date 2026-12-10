@@ -1359,7 +1359,7 @@ html.dev-pl .mv-bloomw{max-width:min(480px,calc(100dvh - var(--top-h) - 24px))}
 .mv-star:not(.ctr):hover .mv-orb{border-color:var(--ink)}
 .mv-none{position:absolute;top:50%;transform:translate(-50%,-50%);width:26%;text-align:center}
 /* G-Art r2: list mode — after the base rules (same specificity, so source order decides; cf. D-087) */
-@container (max-width:18em){.mv-sky{height:auto!important;min-height:0;margin:6px 0;display:flex;flex-direction:column;gap:6px}.mv-sky>svg,.mv-none,.mv-cols{display:none}
+@container (max-width:18em){.mv-sky{height:auto!important;min-height:0;margin:6px 0;display:flex;flex-direction:column;gap:6px}.mv-sky>svg,.mv-none,.mv-cols,.mv-ckey{display:none}
  .mv-star,.mv-star.ctr{position:static;transform:none;width:100%;flex-direction:row;align-items:center;gap:10px;text-align:left;min-height:var(--tap)}
  .mv-sl{text-align:left;-webkit-line-clamp:unset;display:block}.mv-side{display:block}.mv-star .mv-orb{flex:none}.mv-star.ctr .mv-orb{width:44px;height:44px;outline-offset:2px}}
 html.rm .mv-det [data-mvfocus]{scroll-behavior:auto}
