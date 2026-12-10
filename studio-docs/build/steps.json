@@ -1763,8 +1763,7 @@
    ],
    "inputs": [],
    "est": {"chats": 2},
-   "runs": [{"chat": "Bio · Build · K5 map views", "by": "Aaditya", "start": "2026-12-10 15:21", "outcome": "done", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat; owner said route B, lock lane runs route A per I8 (1)); open run; start HEAD 059b53d; check.py PASS (8 W-title-token warnings); lock free since 14:55 IST (DSC); G-Eng r1–r2, G-A11y r1–r2, G-Art r1–r3 (fresh reviewer agents) pass; full layout-check 8646 checks 0 issues; checks run 48535506989 green on 452f569; lock released",
-    "commit": "452f569", "end": "2026-12-10 17:59"}],
+   "runs": [{"chat": "Bio · Build · K5 map views", "by": "Aaditya", "start": "2026-12-10 15:21", "outcome": "done", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat; owner said route B, lock lane runs route A per I8 (1)); open run; start HEAD 059b53d; check.py PASS (8 W-title-token warnings); lock free since 14:55 IST (DSC); G-Eng r1–r2, G-A11y r1–r2, G-Art r1–r3 (fresh reviewer agents) pass; full layout-check 8646 checks 0 issues; checks run 48535506989 green on 452f569; lock released", "commit": "452f569", "end": "2026-12-10 17:59"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -2147,7 +2146,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Build · SR2 book vs research", "by": "Aaditya", "start": "2026-12-10 20:02", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; started by scheduled task bio-sr2-sources-when-clear after main checks 48556512492 went green on 3bfd59b; start HEAD 3bfd59b; check.py PASS (8 W-title-token warnings); lock free since 17:59 IST (K5); SR1 at owner check T14 accepted as is (owner: no T14 notes)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {

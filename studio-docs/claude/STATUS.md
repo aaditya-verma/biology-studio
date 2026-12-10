@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 10 Dec 2026 · Bio · Build · K5 map views (K5 → owner check T19, v27, D-114; lock released after CI). Before: 10 Dec 2026 · Bio · Fix · drill still cut (DSC → owner check T18, v26; lock released after CI). Before: 10 Dec 2026 · Bio · Build · V4 viewer controls (V4 → owner check T17, v25, D-113; DSC Fix added; lock released after CI). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T done, D-112 proposed, R1F row; lock released). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
-- Build lock: free since 10 Dec 2026, 17:59 IST (K5 → owner check T19; checks run 48535506989 green on 452f569)
+- Build lock: Aaditya · Bio · Build · SR2 book vs research · 10 Dec 2026, 20:02 IST (cloud clone, route A, lock lane)
 
 ## Now
 - **K5 built — Book map views** (10 Dec, `Bio · Build · K5 map views`, route A, app **v27**, **D-114** proposed): the Book map home is now the **Mosaic** — one tile per chapter, sized by its concepts, coloured by Mastery · Due · Layer; tap → the chapter's concepts. **By week** is the **River** (weeks 1–8, ecto · meso · endo lanes), **By layer** the **Bloom**; every concept shows **Needs · Unlocks** (a star view, a list at big text); new **Explore** tab (Bloom + Metro). Concept-graph data only. Gates G-Eng, G-A11y, G-Art pass; full layout-check 0 issues. → owner check **T19** (~10 min; can share the T17 + T18 sitting).
@@ -17,13 +17,13 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 10 Dec; order fixed, dates move):
-- Lock: R1F [Code] ~12 Dec next → SR2 [Code] ~12 Dec → L3 [Code] ~13 Dec → W5b [Code] ~12 Dec
+- Lock: SR2 [Code] ~12 Dec now → R1F [Code] ~12 Dec next → L3 [Code] ~13 Dec → W5b [Code] ~12 Dec → FA [Code] ~13 Dec
 - GPU: LD1 [Code] ~12 Dec next → R1 [Code] ~12 Dec
 - You (no lock): H1·T5 [Cowork] ~10 Dec now → H2·T10 [Cowork] ~10 Dec now → K1·T2 [Cowork] ~10 Dec now → +9 more now → V4·T17 [Cowork] ~11 Dec next → DSC·T18 [Cowork] ~11 Dec → K5·T19 [Cowork] ~11 Dec → W6·T13d [Cowork] ~11 Dec
 - Critical path: GATE (ends ~17 Dec)
 - Your inputs first: LD1.q1 (blocks a start · unblocks 4) · T2 (unblocks 52) · H1.q4 (unblocks 51)
 - Run in: R1F → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: free
+- Lock: Aaditya · Bio · Build · SR2 book vs research · 10 Dec 2026, 20:02 IST (cloud clone, route A, lock lane)
 <!-- /next:auto -->
 1. **SR2** — next lock-lane chat (cloud clone, route A, prompt in master plan §13, tentative: scope step first) while LD1 waits; **R1F** goes first once LD1 is done (prompt to write); then **FA** in the lock lane.
 2. You: **M1V8.q1** (fix the laptop drives), then **LD1.q1** (reference copy) — LD1, M1V8 and R1 wait on them; and T4 part A + P1.q2 for R1F → R1.
