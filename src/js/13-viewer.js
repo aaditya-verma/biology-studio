@@ -121,10 +121,10 @@ const SC_SOLID=0.6,scTissue=l=>['epi','hypo','ecto','meso','endo','crest','ctx']
 const scOp0=(S,id)=>{const L=S.layers.find(l=>l.id===id);return L&&L.opacity!=null?+L.opacity:1;};
 const scOpNow=(S,st,id)=>st.opac&&st.opac[id]!=null?st.opac[id]:scOp0(S,id);
 const scOpVal=(S,id,k)=>{const o=scOp0(S,id);return k==='see'?(o<SC_SOLID?o:CONFIG.viewer.seeThrough):(o>=SC_SOLID?o:1);};
-/* V4 (V4.q1): phone + tablet portrait — the panel is a sheet; folded = title + day row, and the stage takes the screen's height */
 /* a 3-step pill that scrolls sideways (big text, D-087) shows its chosen step: scrolled so that step clears the fade */
 function scOpShow(){$$('.vw-op').forEach(s=>{if(s.scrollWidth<=s.clientWidth+1)return;const b=s.querySelector('[aria-pressed="true"]');if(!b)return;const sr=s.getBoundingClientRect(),br=b.getBoundingClientRect();
   if(br.right>sr.right-28)s.scrollLeft+=br.right-sr.right+28;else if(br.left<sr.left+28)s.scrollLeft-=sr.left+28-br.left;});}
+/* V4 (V4.q1): phone + tablet portrait — the panel is a sheet; folded = title + day row, and the stage takes the screen's height */
 const scSheetCls=()=>DEV.cls==='dev-p'||DEV.cls==='dev-tp';
 function scFoldH(){const vw=$('#vw'),st=$('#vwStage'),pn=vw&&vw.querySelector('.vw-panel');if(!vw||!st||!pn)return;
   if(!SC.fold||!scSheetCls()||vw.classList.contains('inl')||vw.classList.contains('drill')){vw.style.removeProperty('--vw-fold-h');return;}
@@ -135,7 +135,7 @@ function scFoldH(){const vw=$('#vw'),st=$('#vwStage'),pn=vw&&vw.querySelector('.
   const over=document.documentElement.scrollHeight-window.innerHeight;if(h>m&&over>0&&over<120)vw.style.setProperty('--vw-fold-h',Math.max(m,h-over)+'px');}   // folded = one screen: no page scroll left over
 function scSheet(open){SC.fold=!open;const vw=$('#vw'),b=$('#vw [data-vw=sheet]');if(!vw)return;vw.classList.toggle('fold',SC.fold);
   if(b){b.setAttribute('aria-expanded',open);const L=open?STR.vw.sheetHide:STR.vw.sheetShow;b.setAttribute('aria-label',L);b.title=L;}
-  scFoldH();if(SC.fold)window.scrollTo({top:0,behavior:motionReduced()?'auto':'smooth'});}
+  scFoldH();if(!SC.fold)scOpShow();if(SC.fold)window.scrollTo({top:0,behavior:motionReduced()?'auto':'smooth'});}
 function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace);return p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;}
 /* one engine + one canvas for the whole session; a re-render moves the canvas into the new stage (rotate keeps everything) */
 function scMount(S,st){
@@ -151,7 +151,7 @@ function scMount(S,st){
       if(!e.ok){SC.engErr=e.err||'WebGL';throw new Error(SC.engErr);}SC.eng=e;}
     const E=SC.eng;E.onFrame(scOverlay);E.setPan(SC.drill?0:scStart(S).pan);E.setShift(SC.drill?(SC.drill.shift??(SC.drill.type==='label'?CONFIG.viewer.drillShift:0)):scShift0(S));   // drills: the subject sits below the stamp + notes plate (G-Art); phone: the scene's start framing (L1F)
     const trace=scTr()?scTr().trace:null;   // V3: the marked cell only in its trace drill (never Try it)
-    if(SC.cur!==S.id){E.setScene(S,{day:st.day,layersOn:st.layersOn,cut:st.cut,az:st.az,el:st.el,zoom:st.zoom??scStart(S).zoom,trace});SC.cur=S.id;}else{E.setTokens();if((E.state().trace||null)!==trace){E.setTrace(trace);dlog('viewer','trace',trace||'off');}if(Math.abs(E.state().day-st.day)>1e-6)E.setDay(st.day);}
+    if(SC.cur!==S.id){E.setScene(S,{day:st.day,layersOn:st.layersOn,opac:st.opac,cut:st.cut,az:st.az,el:st.el,zoom:st.zoom??scStart(S).zoom,trace});SC.cur=S.id;}else{E.setTokens();if((E.state().trace||null)!==trace){E.setTrace(trace);dlog('viewer','trace',trace||'off');}if(Math.abs(E.state().day-st.day)>1e-6)E.setDay(st.day);}
     if(dbgOn('viewer')&&S.debug!==true)E.setDebug(!!SC.dbgBoxes);
     if(SC.ro)SC.ro.disconnect();SC.ro=new ResizeObserver(()=>{const r=host.getBoundingClientRect();E.resize(r.width,r.height);if(SC.ready&&scFitOk(S))scFit(S);});SC.ro.observe(host);   // rotate / resize: a new stage size refits (G-Eng r1 #1)
     const r=host.getBoundingClientRect();E.resize(r.width,r.height);
@@ -396,7 +396,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-vw]');if(!b||!b.closest('#vw'))return;const S=scCur(),E=SC.eng,a=b.dataset.vw;if(!S)return;const st=SC.st[S.id];
   if(a==='relaunch'){try{SC.eng&&SC.eng.dispose();}catch(_){}SC.eng=null;if(SC.canvas)SC.canvas.remove();SC.canvas=null;SC.cur=null;render();return;}
   if(a==='disc'){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);SC.discOpen=o;scOverlay();return;}
-  if(a==='tab'){SC.tab=b.dataset.t;$('#vw').dataset.tab=SC.tab;$$('.vw-tabs [data-t]').forEach(x=>x.setAttribute('aria-current',x===b));return;}
+  if(a==='tab'){SC.tab=b.dataset.t;$('#vw').dataset.tab=SC.tab;$$('.vw-tabs [data-t]').forEach(x=>x.setAttribute('aria-current',x===b));scOpShow();return;}
   if(a==='dprev'||a==='dnext'){scStop();scDay(scStep(st.day,a==='dnext'?1:-1));return;}
   if(a==='play'){scPlay();return;}
   if(a==='sheet'){scSheet(b.getAttribute('aria-expanded')!=='true');return;}
@@ -456,4 +456,4 @@ function vwKeysFit(){$$('.vw-keys').forEach(k=>{const sp=[...k.children];if(!sp.
   const r=x=>x.getBoundingClientRect(),keep=[];const pri=sp.slice().sort((a,b)=>(b.classList.contains('on')-a.classList.contains('on'))||((b===sp[0]||b===sp[sp.length-1])-(a===sp[0]||a===sp[sp.length-1])));
   pri.forEach(x=>{const q=r(x);if(keep.some(o=>q.left<o.right+6&&q.right>o.left-6))x.classList.add('kh');else keep.push(q);});});}
 addEventListener('resize',()=>setTimeout(vwKeysFit,120));try{document.fonts&&document.fonts.ready.then(()=>vwKeysFit());}catch(_){}
-if(typeof onDevice==='function')onDevice(()=>setTimeout(vwKeysFit,120));
+if(typeof onDevice==='function')onDevice(()=>setTimeout(()=>{vwKeysFit();if(SC.fold)scFoldH();scOpShow();},120));   // V4 (G-Eng): a class change (rotation) re-measures the folded stage

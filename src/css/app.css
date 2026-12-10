@@ -1227,7 +1227,7 @@ html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-sht{display:inline-grid;pl
 .vw-sht[aria-expanded="true"] svg{transform:rotate(180deg)}   /* open: ↓ folds it; folded: ↑ opens it */
 @media (prefers-reduced-motion:no-preference){.vw-sht svg{transition:transform .2s}}
 html:is(.dev-p,.dev-tp) .vw.fold .vw-sb{display:none}
-html:is(.dev-p,.dev-tp) .vw.fold .vw-stage{height:var(--vw-fold-h,50dvh)}   /* folded: the stage takes the screen down to the day row (13-viewer.js scFoldH) */
+html.dev-p .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(220px,50dvh,560px))} html.dev-tp .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(340px,56dvh,900px))}   /* folded: the stage takes the screen down to the day row (13-viewer.js scFoldH) */
 .vw-ops{display:grid;gap:10px}
 .vw-lr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
 .vw-ln{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-width:0;flex:1 1 8em;overflow-wrap:anywhere}
