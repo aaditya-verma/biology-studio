@@ -712,6 +712,15 @@ async def drill_flows(browser, base, report, preview):
     await page.wait_for_timeout(2500)
     st = await page.evaluate("({lost:SC.eng.lost(),msg:!document.querySelector('#vwLost').classList.contains('hidden')})")
     n1 = await page.evaluate(lit)
+    # DSC: a still draws the state it is given — two stills that differ only by the cut (the demo frames options, cut.at 0.2 vs 0.6) or only by the day differ
+    # (U3b–v25: the cut assignment sat inside a // comment in snapshot(), so every frames / folded still drew the live cut and the options looked the same)
+    dsc = await page.evaluate("""(()=>{const S=SC.loaded['sc-E05.02.01'],o=%s,a=lnShowState(S,o[0].show),b=lnShowState(S,o[2].show),
+      U=st=>{const r=SC.eng.snapshot(st,240,150);return r?r.url:null;},ua=U(a),ub=U(b),ua2=U(a),uc=U({...a,cut:{...a.cut,on:false}}),ud=U({...a,cut:{...a.cut,on:false},day:a.day-2}),ud0=U({...a,cut:{...a.cut,on:false}});
+      return {ok:!!ua&&!!ub,cutDiffers:ua!==ub,same:ua===ua2,offDiffers:ua!==uc,dayDiffers:ud!==ud0,cutKept:JSON.stringify(SC.eng.state().cut)};})()""" % json.dumps(fx["checks"][next(i for i, q in enumerate(fx["checks"]) if q["type"] == "frames")]["options"]))
+    live = await page.evaluate("JSON.stringify(SC.eng.state().cut)")
+    ok("DSC: stills differing only by cut (frames cut.at 0.2 vs 0.6, cut on vs off) differ; the same state gives the same still", dsc["ok"] and dsc["cutDiffers"] and dsc["offDiffers"] and dsc["same"], dsc)
+    ok("DSC: stills differing only by day differ", dsc["ok"] and dsc["dayDiffers"], dsc)
+    ok("DSC: a still leaves the live cut as it was", dsc["cutKept"] == live, {"after": dsc["cutKept"], "live": live})
     # mouse hover names a structure outside drills, with no page error (G-Eng R1: a broken hover went unseen)
     await page.mouse.move(683, 330); await page.mouse.move(700, 345); await page.wait_for_timeout(200)
     hov = await page.evaluate("(()=>{const r=SC.canvas.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()")

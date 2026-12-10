@@ -504,7 +504,8 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       if (!V.scene || V.lost || !V.T) return null;
       const keep = api.state(), kw = V.w, kh = V.h, dpr = renderer.getPixelRatio(), had = Object.keys(V.opac).length;
       if (had) { V.opac = {}; disposeMats(); }   // V4 (G-Eng r2): a still always draws the scene's own opacity, never the learner's See-through / Solid
-      V.day = st.day ?? keep.day; V.layersOn = { ...keep.layersOn, ...(st.layersOn || {}) }; V.trace = null;   // a still never draws a marked cell (V3: the path is the answer) V.cut = { ...keep.cut, ...(st.cut || {}) };
+      V.day = st.day ?? keep.day; V.layersOn = { ...keep.layersOn, ...(st.layersOn || {}) }; V.trace = null;   // a still never draws a marked cell (V3: the path is the answer)
+      V.cut = { ...keep.cut, ...(st.cut || {}) };   // DSC: the check's cut (was inside the comment above since U3b, so stills never drew it); restored below
       V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1;
       build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); renderer.render(scene3, cam);
       const ppm = pxPerUnit() / V.scene.units.mm_per_unit;
