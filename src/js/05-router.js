@@ -28,8 +28,8 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
   if(name==='progress'){const v=p.get('progress');r.view=['board','plan','inputs','desk'].includes(v)?v:'map';const fx=p.get('desk');if(r.view==='desk'&&FLAGS.test&&CONFIG.tracker.deskFxs.includes(fx))r.fx=fx;}   // W6: &desk=<demo snapshot> in testing mode only
   if(name==='step')r.id=p.get('step')||null;
   if(name==='card'){r.id=p.get('card')||null;if(!r.id||!/^E\d\d\.\d\d\.\d\d$/.test(r.id))return {name:'cards',raw:h};
-    const ls=p.get('lesson'),sk=p.get('step');if(ls&&CONFIG.learn.lessons.includes(ls)){r.lesson=ls;if(['read','check','scene','drill','remember'].includes(sk))r.step=sk;}
-    const fv=p.get('facts');if(CONFIG.learn.srcViews.includes(fv))r.facts=fv;}   // SR2 (D-115): &facts=research opens the card in that view for this visit (links, layout-check); never saved   // L1 reader; a bad id → the card list · L2: opened from a lesson
+    const ls=p.get('lesson'),sk=p.get('step');if(ls&&CONFIG.learn.lessons.includes(ls)){r.lesson=ls;if(['read','check','scene','drill','remember'].includes(sk))r.step=sk;}   // L1 reader; a bad id → the card list · L2: opened from a lesson
+    const fv=p.get('facts');if(CONFIG.learn.srcViews.includes(fv))r.facts=fv;}   // SR2 (D-115): &facts=research opens the card in that view for this visit (links, layout-check); not saved as the setting, nor in last.route
   if(name==='lesson'){r.ch=p.get('lesson');if(!r.ch||!/^E\d\d$/.test(r.ch))return {name:'lessons',raw:h};}
   if(name==='mix')r.view=p.get('mix')==='go'?'go':'run';
   if(name==='deck')r.view=p.get('deck')==='go'?'go':'all';
@@ -84,5 +84,5 @@ function routeChanged(){const prev=ROUTE;ROUTE=parseHash(location.hash);
   if(st0.n==null)history.replaceState(Object.assign({},st0,{n:st0.bs==='base'?0:fresh?HIST.n+1:Math.max(1,HIST.n-1)}),'',location.hash||'#'+CONFIG.home);   // every entry is marked: reloads never add a second base; a new step = n + 1
   HIST.n=Math.max(1,history.state.n|0);HIST.names[HIST.n]=ROUTE.name;
   dlog('router',prev.raw,'→',ROUTE.raw);
-  if(state&&!['settings','colours','studio','calib','progress','step'].includes(ROUTE.name)){state.last.route=hashOf(ROUTE);stSave();}
+  if(state&&!['settings','colours','studio','calib','progress','step'].includes(ROUTE.name)){state.last.route=hashOf({...ROUTE,facts:null});stSave();}   // G-Eng SR2: a one-visit view is never kept
   render(prev||{});}

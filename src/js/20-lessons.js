@@ -132,7 +132,7 @@ function lsGoto(kind){const sel={read:'#lnBody',check:'#lnCheck',scene:'#lnTry',
   if(f){if(!f.matches('button,canvas')&&!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:true});}}
 function lsMove(ch,L,st){const nx=lsAfter(ch,L,st);
   if(!nx||nx.si!==st.si){toast(STR.ls.sitDoneT(st.si+1));go('lesson='+ch);return;}
-  if(nx.card===st.card){history.replaceState(history.state,'','#'+lsHash(ch,nx));ROUTE.step=nx.kind;ROUTE.raw=lsHash(ch,nx);if(state)state.last.route=ROUTE.raw;lsBarPaint();lsGoto(nx.kind);$('#lsNow')?.setAttribute('tabindex','-1');return;}
+  if(nx.card===st.card){const fq=ROUTE.facts?'&facts='+ROUTE.facts:'';history.replaceState(history.state,'','#'+lsHash(ch,nx)+fq);ROUTE.step=nx.kind;ROUTE.raw=lsHash(ch,nx)+fq;if(state)state.last.route=lsHash(ch,nx);lsBarPaint();lsGoto(nx.kind);$('#lsNow')?.setAttribute('tabindex','-1');return;}
   document.activeElement?.blur?.();go(lsHash(ch,nx));}   // another card: no button keeps focus — the shell focuses the new card's title (G-A11y: a second Enter must not tick a step)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(!b||ROUTE.name!=='card'||!ROUTE.lesson)return;
   const ch=ROUTE.lesson,L=LS.les[ch],st=lsCurStep();if(!L||!st)return;const a=b.dataset.ls;

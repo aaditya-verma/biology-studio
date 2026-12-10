@@ -424,7 +424,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!
     return;}
   const card=LN.open[ROUTE.id];if(ROUTE.name!=='card'||!card)return;
   if(a==='ref'){e.preventDefault();const o=b.getAttribute('aria-expanded')!=='true',box=document.getElementById('lnR-'+b.dataset.k);b.setAttribute('aria-expanded',o);if(box)box.classList.toggle('hidden',!o);return;}
-  if(a==='srcv'){const v=b.dataset.v;if(!CONFIG.learn.srcViews.includes(v)||card.kind==='guide')return;state.settings.src=v;state.settings.t=Date.now();stSave();
+  if(a==='srcv'){const v=b.dataset.v;if(!CONFIG.learn.srcViews.includes(v)||card.kind==='guide')return;state.settings.src=v;state.settings.t=Date.now();stSave();   // a tap is a choice: it is saved even on the view a &facts link already shows (else the view would flip back)
     if(ROUTE.facts){ROUTE.facts=null;ROUTE.raw=ROUTE.raw.replace(/&facts=[a-z]+/,'');history.replaceState(history.state,'','#'+ROUTE.raw);}   // the saved choice wins once you switch
     lnSVPaint(card);dlog('learn','facts view',v,card.id);return;}
   if(a==='level'){const l=b.dataset.l;state.settings.level=l;state.settings.t=Date.now();stSave();$('#lnBody').innerHTML=lnBodyHtml(card,l);
