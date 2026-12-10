@@ -5,7 +5,7 @@
  "owner": "Aaditya",
  "collaborator": "Professor",
  "calendar": {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "off": [], "note": "Your time for chats per day, Mon…Sun, in minutes (EDIT; W2.q1). Dates are estimates: they move with today, status and runs."},
- "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "R1F", "SR2", "FA", "L3", "GATE", "K3", "K4", "W5b"],
+ "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "R1F", "SR2", "FA", "L3", "GATE", "K3", "K4", "W5b"],
  "surfaces": {"on": ["Code", "Cowork", "split"], "traits": ["tests", "connectors", "artifacts", "owner"], "rules": [{"if": {"uses": "prof"}, "on": ["Cowork", "Code"], "warn": ["Code"], "why": "the Professor's chats: Cowork by default, Code allowed with a warning (W3.q1)"}, {"if": {"uses": "gpu"}, "on": "Code", "hard": true, "why": "renders on the laptop GPU: desktop app with the laptop shell on"}, {"if": {"trait": "tests"}, "on": "Code", "hard": true, "why": "runs the tests and repo tools"}, {"if": {"files_over": 15}, "on": "Code", "hard": true, "why": "touches more than 15 files"}, {"if": {"lock": true}, "on": "Code", "hard": true, "why": "takes the build lock: changes app or tools, runs the checks, pushes"}, {"if": {"trait": "connectors"}, "on": "Cowork", "split": true, "why": "needs connectors (PubMed, Drive, GitHub web, …)"}, {"if": {"trait": "artifacts"}, "on": "Cowork", "split": true, "why": "makes or reads an artifact or design canvas"}, {"if": {"trait": "owner"}, "on": "Cowork", "split": true, "why": "an owner check or review with you"}, {"if": {"type": ["Build", "Fix", "Content", "Episode"]}, "on": "Code", "why": "edits repo files and runs the validators before the commit (a tie goes to Code — W3 answer 2)"}, {"if": {"type": ["Research", "Ideation", "Review"]}, "on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough (a tie goes to Cowork — W3 answer 2)"}], "note": "Where each chat runs (W3 D-080, W3F). Code · Cowork · split (a Code part + a Cowork part joined by run.handoff). The first matching rule gives the suggestion; a `hard` rule (GPU, tests, > 15 files, the lock) makes Code required — Cowork is then an error; a hard rule + a `split` rule (connectors, artifacts, owner) → split. `warn` = allowed but warned (the Professor on Code). Steps add `traits`/`files` to their `run` so the rules can see them. EDIT here; check.py --write fills a missing `run`."},
  "steps": [
   {
@@ -1739,6 +1739,31 @@
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
+   "id": "K5",
+   "title": "K5 map views — Mosaic, River, star view, Explore",
+   "type": "Build",
+   "chat": "Bio · Build · K5 map views",
+   "status": "in progress",
+   "needs": ["U3", "U3b"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open", "G-Art": "open", "G-A11y": "open"},
+   "check": null,
+   "decisions": ["D-036", "D-087"],
+   "prompt": null,
+   "log": "",
+   "todo": [
+    "Spec first: fold map-views-draft.md (Bio · Ideation · Map views, 10 Dec 2026, owner approved the recommended mix) into design-plan §4.3; record D-K5 as D-114",
+    "Mosaic = Book map home (tiles sized by concept count, Mastery · Due · Layer colouring, chapter strip); River = By week view; Constellation = Needs / Unlocks in the concept card + panel; Explore tab = Bloom + Metro",
+    "Concept-graph data only, no book text; phone + tablet portrait one pane, landscape + desktop view │ detail (C13)",
+    "Checks: full layout-check matrix + in-app tests; gates G-Eng, G-Art, G-A11y by fresh reviewers; owner check T-K5"
+   ],
+   "inputs": [],
+   "est": {"chats": 2},
+   "runs": [{"chat": "Bio · Build · K5 map views", "by": "Aaditya", "start": "2026-12-10 15:21", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat; owner said route B, lock lane runs route A per I8 (1)); open run; start HEAD 059b53d; check.py PASS (8 W-title-token warnings); lock free since 14:55 IST (DSC)"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
+  },
+  {
    "id": "W3",
    "title": "W3 run surface — code/cowork tags",
    "type": "Build",
@@ -2128,7 +2153,7 @@
    "chat": "Bio · Build · U3 look screens",
    "status": "done",
    "needs": ["U2", "SR1"],
-   "unblocks": ["V4", "U3b", "GATE", "FA"],
+   "unblocks": ["V4", "K5", "U3b", "GATE", "FA"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
    "check": null,
@@ -2149,7 +2174,7 @@
    "chat": "Bio · Build · U3b look screens",
    "status": "owner check",
    "needs": ["U3", "W5"],
-   "unblocks": [],
+   "unblocks": ["K5"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
    "check": {"id": "T13c", "state": "open"},
