@@ -2916,7 +2916,7 @@
    "gates": {"G-Eng": "open", "G-Learn": "open", "G-Art": "open"},
    "check": null,
    "decisions": ["D-113", "D-114", "D-115"],
-   "prompt": null,
+   "prompt": "TBF tablet run fixes",
    "log": "—",
    "todo": [
     "Tentative — firm up when its prompt is written (owner changes from the T17–T20 tablet run, 12 Dec 2026; lock lane, route A, no GPU; order = the owner's, 12 Dec 2026)",
