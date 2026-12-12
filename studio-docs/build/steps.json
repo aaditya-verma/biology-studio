@@ -2928,7 +2928,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · tablet run fixes", "by": "Aaditya", "start": "2026-12-12 18:21", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD bb85300; waited for checks run 48970797269 (bb85300) to finish green; check.py PASS (8 W-title-token warnings); lock free since 10 Dec 23:53 IST (SR2); scope fixed by the ready prompt (master plan §13), no scope step"}],
+   "runs": [{"chat": "Bio · Fix · tablet run fixes", "by": "Aaditya", "start": "2026-12-12 18:21", "outcome": "done", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD bb85300; waited for checks run 48970797269 (bb85300) to finish green; check.py PASS (8 W-title-token warnings); lock free since 10 Dec 23:53 IST (SR2); scope fixed by the ready prompt (master plan §13), no scope step; G-Eng r1, G-Learn r1, G-Art r1, G-Sci r1 (fresh reviewer agents) pass, no MUST; full layout-check 8914 checks 0 issues; checks run 48977819432 green on 38571e6; lock released", "commit": "38571e6", "end": "2026-12-12 19:38"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
