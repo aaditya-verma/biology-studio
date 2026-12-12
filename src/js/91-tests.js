@@ -24,9 +24,9 @@ function appTests(){
   t('K5: lanes — crest rides in Ecto; several / none / extra are Other',MV_LANE.crest==='ecto'&&MV_LANE.ecto==='ecto'&&MV_LANE.meso==='meso'&&MV_LANE.endo==='endo'&&!MV_LANE.multi&&!MV_LANE.none&&!MV_LANE.extra);
   t('K5: tile sizes (≥ 24 → 2×2, ≥ 13 → 2×1)',CONFIG.mapv.tile.big===24&&CONFIG.mapv.tile.wide===13);
   t('K5: words for every state + view',['due','mast','prog','none'].every(k=>STR.mv.st[k])&&['chapter','week','layer'].every(k=>STR.mv.views[k])&&['mastery','due','layer'].every(k=>STR.mv.col[k])&&['all','prog','none'].every(k=>STR.mv.cf[k]));
-  { const sv=state.cards,sd=state.deck;try{state.cards={'E05.02.01':{read:1,und:2},'E05.02.02':{read:1}};state.deck={'E05.02.03#r1':{due:0}};
+  { const sv=state.cards,sd=state.deck,si=LN.idx,so=LN.open;try{LN.idx=null;LN.open={};state.cards={'E05.02.01':{read:1,und:2},'E05.02.02':{read:1}};state.deck={'E05.02.03#r1':{due:0}};
     t('K5: state — due › mastered › in progress › not started',mvState('E05.02.03')==='due'&&mvState('E05.02.01')==='mast'&&mvState('E05.02.02')==='prog'&&mvState('E05.01.01')==='none');
-    state.deck={'E05.02.01#r1':{due:0}};t('K5: a due mastered concept shows as due',mvState('E05.02.01')==='due');}finally{state.cards=sv;state.deck=sd;} }
+    state.deck={'E05.02.01#r1':{due:0}};t('K5: a due mastered concept shows as due',mvState('E05.02.01')==='due');}finally{state.cards=sv;state.deck=sd;LN.idx=si;LN.open=so;} }   // TBF: LN.idx/LN.open set aside — with the card index loaded (card, Today) the deck dropped the demo ids and this failed off the map page
   if(MAPD.M){const o=MAPD.byId['E05.02.01'],h=mvConst(o),T0=mvBloomTree(''),T1=mvBloomTree('meso'),T2=mvBloomTree('meso.cv');
     t('K5: Constellation — one star per need + unlock + the centre',(h.match(/class="mv-star/g)||[]).length===o.prereq.length+o.unlocks.length+1&&(h.match(/class="mv-star ctr/g)||[]).length===1&&!/<button[^>]*mv-star ctr/.test(h));
     t('K5: Bloom rings add up (all → layer → system)',T0.ring.reduce((n,g)=>n+g.L.length,0)===MAPD.C.length&&T1.ring.reduce((n,g)=>n+g.L.length,0)===MAPD.C.filter(x=>x.layer==='meso').length&&T2.ring.every(g=>g.leaf&&g.leaf.layer==='meso'&&g.leaf.system==='cv'));

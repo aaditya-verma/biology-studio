@@ -328,6 +328,9 @@ async def run(a):
             await review_flows(browser, base, report)
         if not a.only or a.only.startswith(("map", "explore", "metro", "concept")):
             await k5_flows(browser, base, report)
+        # TBF (T17–T20 tablet run): fold kept across a turn, tablet portrait Mosaic 3 across in book order, no stray " · " before chips
+        if not a.only or a.only.startswith(("viewer", "map", "card")):
+            await tbf_flows(browser, base, report)
         # real mode (no ?test): saving survives a reload; Back at home stays in the app (C8)
         report.setdefault("flows", [])
         ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
@@ -940,6 +943,66 @@ async def k5_flows(browser, base, report):
         st = await page.evaluate("({h:location.hash, y:scrollY, f:document.activeElement&&document.activeElement.dataset.mvgo})")
         ok(f"pick keeps the scroll + focus on the tile ({vw}x{vh})", st["h"] == "#map&pick=E16" and abs(st["y"] - y0) < 4 and st["f"] == "map&pick=E16", dict(st, y0=y0))
         await ctx.close()
+
+
+async def tbf_flows(browser, base, report):
+    """TBF (D-113 (1), D-114 (1)+(8), D-115 (1); owner changes from the T17–T20 tablet run, 12 Dec 2026):
+    1. the folded controls sheet stays folded across tablet portrait → landscape → portrait — also when the tablet reports the old
+       (landscape) window size at the last resize of the turn back (the class must still settle to portrait);
+    3. tablet portrait (dev-tp 640×1024) Mosaic = 3 across, tiles in book order (DOM and on screen), no empty cell before the last row,
+       Cardiovascular (2×2) a 2×1 tile;
+    4. a fact cite with no book section starts with its chip — never "[ · R…" — in both views."""
+    report.setdefault("flows", [])
+    def ok(name, cond, info=""):   # failed flows become issues at the end of run()
+        report["flows"].append({"flow": "TBF " + name, "ok": bool(cond), "seen": str(info)[:300]})
+    SHEET = "({cls:DEV.cls, fold:!!SC.fold, k:document.querySelector('#vw').classList.contains('fold'), sb:getComputedStyle(document.querySelector('#vwSheetB')).display, exp:document.querySelector('#vw [data-vw=sheet]').getAttribute('aria-expanded')})"
+    # 1. fold kept across a turn
+    ctx = await browser.new_context(viewport={"width": 640, "height": 1024}, screen={"width": 640, "height": 1024}, has_touch=True, is_mobile=True)
+    page = await ctx.new_page()
+    await page.goto(f"{base}?test=1&debug=0#scene=sc-E00.01.04&day=16")
+    await page.wait_for_function("window.BOOTED && window.VW_READY===true && document.querySelector('#vw [data-vw=sheet]')", timeout=30000)
+    await page.tap("#vw [data-vw=sheet]"); await page.wait_for_timeout(400)
+    st0 = await page.evaluate(SHEET)
+    await page.set_viewport_size({"width": 1024, "height": 640}); await page.wait_for_timeout(700)
+    st1 = await page.evaluate(SHEET)
+    await page.set_viewport_size({"width": 640, "height": 1024}); await page.wait_for_timeout(700)
+    st2 = await page.evaluate(SHEET)
+    folded = lambda st, cls: st["cls"] == cls and st["fold"] and st["k"] and st["exp"] == "false" and (st["sb"] == "none") == (cls == "dev-tp")
+    ok("T17: folded sheet stays folded, tablet portrait → landscape (side panel shows all) → portrait", folded(st0, "dev-tp") and folded(st1, "dev-tl") and folded(st2, "dev-tp"), [st0, st1, st2])
+    # the turn back where the last resize still reads the landscape window (the size settles a moment later, with no resize of its own)
+    await page.set_viewport_size({"width": 1024, "height": 640}); await page.wait_for_timeout(700)
+    # (in-page timers, G-Eng r1: the size is restored 200 ms after the resize, after the 80 ms read and before the first settle re-read)
+    await page.evaluate("""(()=>{const W=Object.getOwnPropertyDescriptor(window,'innerWidth'),H=Object.getOwnPropertyDescriptor(window,'innerHeight');Object.defineProperty(window,'innerWidth',{configurable:true,get:()=>1024});Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>640});
+      addEventListener('resize',()=>setTimeout(()=>{window.__mid=DEV.cls;Object.defineProperty(window,'innerWidth',W);Object.defineProperty(window,'innerHeight',H);},200),{once:true});})()""")
+    await page.set_viewport_size({"width": 640, "height": 1024}); await page.wait_for_timeout(1600)
+    st3 = await page.evaluate(SHEET); mid = await page.evaluate("window.__mid")
+    ok("T17: the class settles to portrait after a turn whose last resize read the old size — sheet still folded", mid == "dev-tl" and folded(st3, "dev-tp"), dict(st3, before_settle=mid))
+    await ctx.close()
+    # 3. tablet portrait Mosaic: 3 across, book order, no hole before the last row; 2×2 → 2×1 (640 = the owner's tablet, 600 = a 7" tablet, G-Eng r1)
+    for tw, th in [(640, 1024), (600, 960)]:
+        ctx = await browser.new_context(viewport={"width": tw, "height": th}, screen={"width": tw, "height": th}, has_touch=True, is_mobile=True)
+        page = await ctx.new_page()
+        await page.goto(f"{base}?test=1&debug=0#map")
+        await page.wait_for_function("window.BOOTED && MAPD && MAPD.M && document.querySelector('.mv-tile')", timeout=20000)
+        m = await page.evaluate("""(()=>{const g=document.querySelector('.mv-mosaic'),t=[...g.querySelectorAll('.mv-tile')],cols=getComputedStyle(g).gridTemplateColumns.split(' ').length;
+          const r=t.map(x=>{const b=x.getBoundingClientRect();return {id:(x.dataset.mvgo||'').split('pick=')[1],l:b.left,t:b.top,w:b.width,h:b.height,big:x.classList.contains('t-22')}});
+          const vis=[...r].sort((a,b)=>Math.abs(a.t-b.t)>2?a.t-b.t:a.l-b.l).map(o=>o.id),col=(r[0]||{}).w||1;
+          const rows={};r.forEach(o=>{const k=Math.round(o.t);rows[k]=(rows[k]||0)+Math.round(o.w/col);});const ks=Object.keys(rows).map(Number).sort((a,b)=>a-b);
+          const one=r.find(o=>!o.big),big=r.find(o=>o.big);
+          return {cls:DEV.cls,cols,dom:r.map(o=>o.id),vis,book:MAPD.M.chapters.map(c=>c.id),holes:ks.slice(0,-1).filter(k=>rows[k]<cols).map(k=>rows[k]),big:big&&one?{w:Math.round(big.w/one.w),h:Math.round(big.h/one.h)}:null}})()""")
+        ok(f"T19: tablet portrait {tw}×{th} Mosaic 3 across, book order (DOM + screen), no empty cell before the last row, Cardiovascular 2×1",
+           m["cls"] == "dev-tp" and m["cols"] == 3 and m["dom"] == m["book"] and m["vis"] == m["book"] and not m["holes"] and m["big"] == {"w": 2, "h": 1}, {k: m[k] for k in ("cls", "cols", "holes", "big")})
+        await ctx.close()
+    # 4. no stray " · " before the chips of a cite with no book section (E05.01.01 f9 = "· R05b, R05c"), Book + Research
+    ctx = await browser.new_context(viewport={"width": 820, "height": 1180}, has_touch=True, is_mobile=True)
+    page = await ctx.new_page()
+    for view in ("book", "research"):
+        await page.goto(f"{base}?test=1&debug=0#card=E05.01.01&facts={view}")
+        await page.wait_for_function("window.LN_READY==='card=E05.01.01' && document.querySelector('.src-chip')", timeout=30000)
+        c = await page.evaluate("[...document.querySelectorAll('#lnCard li > span.xs.mut')].map(s=>s.textContent.trim()).filter(t=>t.startsWith('['))")
+        bad = [t for t in c if t.startswith("[ ·") or t.startswith("[·")]
+        ok(f"T20: no cite starts with ' · ' ({view} view)", c and not bad and any(t.startswith("[R05b") for t in c), bad or c[:4])
+    await ctx.close()
 
 
 async def tracker_flows(browser, base, report, vps):

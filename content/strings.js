@@ -346,7 +346,7 @@ const STR={
     marksLead:'Every fact line on a card carries one mark. It tells you how sure we are and where the fact comes from.',
     markLong:{'✔✔':'The book says it and a Tier 1 source (human embryo collections or peer-reviewed research) agrees.','✔':'The book says it. We have not yet found an outside source that checks it.',
       '⚑':'The book and newer research differ. The card gives the book answer (the exam answer) and the newer evidence under More, and we record why.',
-      '✚':'Beyond the book: depth from a Tier 1 source, shown only under More (or at the deepest level) and labelled "beyond Langman". When the evidence is not from humans, the line names the species.','≈':'Not yet cited or not sure. A card with this mark stays a draft.',
+      '✚':'Beyond the book: depth from a Tier 1 source, shown only under More (or at the deepest level); the Research view labels it "beyond the book". When the evidence is not from humans, the line names the species.','≈':'Not yet cited or not sure. A card with this mark stays a draft.',
       'ⓘ':'How the app works — on guide cards only, not science.'},
     citeHow:'How to read a cite: [E05.02 · R06 CS6] = book section E05.02, checked against source R06 at Carnegie stage 6. Tap a section to open it in the Book map, or a source to see what it is.'},
   // K5 map views (D-114; src/js/22-mapviews.js)

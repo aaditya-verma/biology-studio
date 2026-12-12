@@ -1259,7 +1259,8 @@ html.dev-pl .mv{grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
 html:is(.dev-tl,.dev-d) .mv{grid-template-columns:minmax(0,60fr) minmax(0,40fr)}
 html:is(.dev-pl,.dev-tl,.dev-d) .mv-det{position:sticky;top:calc(var(--top-h) + 12px);max-height:calc(100dvh - var(--top-h) - 32px);overflow:auto;border-radius:var(--r-card)}
 html.dev-d .bm-v{max-width:1400px}
-html.dev-tp .mv-mosaic{grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr))}   /* §2: tablet portrait 3 across */
+html.dev-tp .mv-mosaic{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(9rem,calc((100% - 20px) / 3))),1fr))}   /* §2: tablet portrait 3 across — never more (a column is ≥ a third; 20px = the two .mv-mosaic gaps), fewer only when big text can't fit 9rem (a 600 px 7" tablet keeps 3) (TBF, D-114 (1), T19: 12.5rem gave 2 across at 640 px) */
+html.dev-tp .mv-tile.t-21{grid-column:auto} html.dev-tp .mv-tile.t-22{grid-row:auto}   /* TBF (D-114 (8), T19): ≤ 3 across in book order — a wide tile is one column (2-wide tiles left empty thirds); Cardiovascular (2×2) keeps its larger 2×1 tile */
 html.dev-pl .mv-head{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}html.dev-pl .mv-head>.mv-trow{flex:1 1 100%}html.dev-pl .mv-head>.mv-srow{flex:1 1 16rem}html.dev-pl .mv-head>.ln-tools{flex:0 1 auto}   /* G-Art r2: phone landscape — search and the view switch share a row */
 @media (max-width:699px){html.dev-tl .mv{grid-template-columns:minmax(0,1fr)} html.dev-tl .mv-det{position:static;max-height:none}}   /* a narrow tablet window: one column (D-087) */
 .mv-det [data-mvfocus]{scroll-margin-top:calc(var(--top-h) + 12px)}

@@ -135,11 +135,13 @@ function scFoldH(){const vw=$('#vw'),st=$('#vwStage'),pn=vw&&vw.querySelector('.
   for(const el of $$('.nav,.dock')){const r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(cs.position==='fixed'&&cs.display!=='none'&&r.height&&r.top>window.innerHeight/2)bot=Math.min(bot,r.top);}
   const h=Math.floor(bot-8-top-pn.offsetHeight),m=Math.ceil(open);{const v=Math.max(m,h)+'px';if(vw.style.getPropertyValue('--vw-fold-h')!==v)vw.style.setProperty('--vw-fold-h',v);}
   const over=document.documentElement.scrollHeight-window.innerHeight;if(h>m&&over>0&&over<120)vw.style.setProperty('--vw-fold-h',Math.max(m,h-over)+'px');}   // folded = one screen: no page scroll left over
-function scSheet(open){SC.fold=!open;const vw=$('#vw'),b=$('#vw [data-vw=sheet]');if(!vw)return;vw.classList.toggle('fold',SC.fold);
-  if(b){b.setAttribute('aria-expanded',open);b.title=open?STR.vw.sheetHide:STR.vw.sheetShow;}   // one name (Controls); aria-expanded carries the state (G-A11y)
+function scSheet(open){SC.fold=!open;const vw=$('#vw');if(!vw)return;scSheetSync();
   scFoldH();scSheetFocus();if(!SC.fold)scOpShow();
   if(SC.fold){const pn=vw.querySelector('.vw-panel'),stg=$('#vwStage');requestAnimationFrame(()=>{if(!pn||!stg)return;const b=motionReduced()?'auto':'smooth',top=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0,bar=parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0;
     if(pn.getBoundingClientRect().bottom-stg.getBoundingClientRect().top>window.innerHeight-top-bar)stg.scrollIntoView({block:'start',behavior:b});else pn.scrollIntoView({block:'end',behavior:b});});}}   // folded: the day row ends above the bar + dock (2.4.11); if stage + day row can't both fit, the stamp stays in view instead (G-Art r2)   // folded: the day row ends above the bar + Back dock (scroll-padding-bottom, 2.4.11)
+/* TBF (D-113 (1), T17): the page always shows SC.fold — class, button state + name — so a turn (or any re-measure) can never bring the sheet back open */
+function scSheetSync(){const vw=$('#vw'),b=$('#vw [data-vw=sheet]');if(!vw||vw.classList.contains('inl')||vw.classList.contains('drill'))return;const f=!!SC.fold;vw.classList.toggle('fold',f);
+  if(b){if(b.getAttribute('aria-expanded')!==String(!f))b.setAttribute('aria-expanded',!f);const t=f?STR.vw.sheetShow:STR.vw.sheetHide;if(b.title!==t)b.title=t;}}   // one name (Controls); aria-expanded carries the state (G-A11y)
 /* a hidden sheet never keeps focus: it goes to the sheet button (G-A11y, 2.4.3 — e.g. folded, rotated to landscape, focus in a pill, rotated back) */
 function scSheetFocus(){const sb=$('#vwSheetB'),bt=$('#vw [data-vw=sheet]');if(SC.fold&&scSheetCls()&&sb&&bt&&sb.contains(document.activeElement))bt.focus({preventScroll:true});}
 function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace);return p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;}
@@ -397,7 +399,7 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest('#vwGrip');
   const mv=ev=>{const dy=ev.clientY-y0;if(done||Math.abs(dy)<CONFIG.viewer.sheetDrag)return;done=true;scSheet(dy<0);},
     up=ev=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);if(!done&&ev.type==='pointerup'&&Math.abs(ev.clientY-y0)<8)scSheet(!!SC.fold);};
   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);});
-window.addEventListener('resize',()=>{clearTimeout(SC.opT);SC.opT=setTimeout(()=>{if(SC.fold){scFoldH();scSheetFocus();}scOpShow();},120);});   // debounced (G-Eng r2): no refit during a phone's URL-bar animation
+window.addEventListener('resize',()=>{clearTimeout(SC.opT);SC.opT=setTimeout(()=>{scSheetSync();if(SC.fold){scFoldH();scSheetFocus();}scOpShow();},120);});   // debounced (G-Eng r2): no refit during a phone's URL-bar animation
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-vw]');if(!b||!b.closest('#vw'))return;const S=scCur(),E=SC.eng,a=b.dataset.vw;if(!S)return;const st=SC.st[S.id];
   if(a==='relaunch'){try{SC.eng&&SC.eng.dispose();}catch(_){}SC.eng=null;if(SC.canvas)SC.canvas.remove();SC.canvas=null;SC.cur=null;render();return;}
@@ -462,4 +464,4 @@ function vwKeysFit(){$$('.vw-keys').forEach(k=>{const sp=[...k.children];if(!sp.
   const r=x=>x.getBoundingClientRect(),keep=[];const pri=sp.slice().sort((a,b)=>(b.classList.contains('on')-a.classList.contains('on'))||((b===sp[0]||b===sp[sp.length-1])-(a===sp[0]||a===sp[sp.length-1])));
   pri.forEach(x=>{const q=r(x);if(keep.some(o=>q.left<o.right+6&&q.right>o.left-6))x.classList.add('kh');else keep.push(q);});});}
 addEventListener('resize',()=>setTimeout(vwKeysFit,120));try{document.fonts&&document.fonts.ready.then(()=>vwKeysFit());}catch(_){}
-if(typeof onDevice==='function')onDevice(()=>setTimeout(()=>{vwKeysFit();if(SC.fold){scFoldH();scSheetFocus();}scOpShow();},120));   // V4 (G-Eng): a class change (rotation) re-measures the folded stage
+if(typeof onDevice==='function')onDevice(()=>setTimeout(()=>{vwKeysFit();scSheetSync();if(SC.fold){scFoldH();scSheetFocus();}scOpShow();},120));   // V4 (G-Eng): a class change (rotation) re-measures the folded stage

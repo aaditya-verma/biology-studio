@@ -140,7 +140,7 @@
    "prompt": "These cuts across the midline show the stages the notochord goes through. Put them in the order they happen.",
    "options": [
     {
-     "text": "A flat band of cells lies within the bottom layer, level with it.",
+     "text": "A band of cells within the bottom layer.",
      "show": {
       "day": 17,
       "cut": {

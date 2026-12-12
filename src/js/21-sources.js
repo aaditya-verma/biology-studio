@@ -17,7 +17,7 @@ function citeHtml(cite,mark,opt){let p;try{p=parseCite(cite);}catch(_){return es
   const sec=x=>{const k=x.sec||x.ch,nm=secN[k]||chN[x.ch]||'';return `<a class="cite-b" href="#${esc(srcUrlSec(x.ch,x.sec))}" title="${esc(STR.src.bookAt(k,nm))}">${esc(k)}${x.loc?' '+esc(x.loc):''}</a>`;};
   const src=x=>{const r=reg[x.id];return `<a class="src-chip" href="#res=research&amp;id=${esc(x.id)}" role="button" aria-haspopup="dialog" data-src="${esc(x.id)}"${mark?` data-mark="${esc(mark)}"`:''} aria-label="${esc(STR.src.chipL(x.id+(x.loc?' '+x.loc:''),r?r.name:''))}">${esc(x.id)}${x.loc?' '+esc(x.loc):''}</a>`;};
   const L=p.sections.map(sec).join(', '),R=(opt&&opt.book&&L?[]:p.sources.map(src)).concat(p.xrefs.map(sec)).join(', ');   // SR2 (D-115): opt.book drops the Rxx chips when the cite has a book section
-  return L&&R?L+' · '+R:L||(' · '+R);}
+  return L&&R?L+' · '+R:L||R;}   // TBF (D-115 (1), T20): no book section → the chips alone (was "[ · R05b, R05c]")
 
 /* the source sheet (one dialog, made on first use; a bottom sheet on phone portrait like every dialog — D-087) */
 function srcDlg(){let d=$('#srcdlg');if(d)return d;d=document.createElement('dialog');d.id='srcdlg';d.className='src-dlg';d.setAttribute('aria-labelledby','srcdT');
@@ -128,5 +128,6 @@ function srcTests(t){
     t('SR1 cite: a bad cite stays plain text',citeHtml('nonsense')==='nonsense');
     const hb=citeHtml('E05.01 · R06 CS6','✔✔',{book:true}),hp=citeHtml('· R06 CS6','✚',{book:true});
     t('SR2 cite, Book view: the book section stays, the source chip goes; a cite with no book section (✚) keeps its chip',/href="#map=E05&amp;sec=E05.01"/.test(hb)&&!/data-src=/.test(hb)&&/data-src="R06"/.test(hp),[hb,hp]);
+    const hr=citeHtml('· R06 CS6','✚');t('TBF cite: no book section → starts with the chip, no stray " · " (both views)',/^<a class="src-chip"/.test(hp)&&/^<a class="src-chip"/.test(hr)&&!/^\s*·/.test(hp+hr),[hp,hr]);
     const r=srcReg();t('SR1 data: every source a card cites opens (url), the book has none',(CD.src.registry||[]).filter(x=>x.usedBy&&x.usedBy.cards.length&&x.id!=='R00').every(x=>x.url)&&!(r.R00||{}).url);}
 }

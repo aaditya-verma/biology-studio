@@ -154,7 +154,7 @@ function cardCheck(card,stem,ctx){
     if(mk==='⚑'){if(!f.decision||!src.decisions.includes(f.decision))E('E-mark',fid,'⚑ needs decision: D-0xx that exists in DECISIONS');
       if(!card.facts.some(x=>x.where==='more'))E('E-mark',fid,"⚑ needs the newer evidence as a 'more' fact");}
     if(mk==='✚'){if(f.where!=='more')E('E-mark',fid,'✚ lives in More only');if(!t1)E('E-mark',fid,'✚ needs a Tier 1 source');
-      if(!String(f.text||'').toLowerCase().includes('beyond langman'))E('E-mark',fid,"✚ text must say 'beyond Langman'");}
+      if(String(f.text||'').trimStart().toLowerCase().startsWith('beyond langman'))E('E-mark',fid,"✚ text must not start with 'Beyond Langman' — the app labels the line (D-115)");}   // TBF (D-115, T20): the app says "beyond the book"
     if(mk==='≈')(final?E:W)(final?'E-approx':'W-approx',fid,'≈ blocks reviewed/shipped (B1)');}
   const tn=card.terms.new||[],tk=card.terms.known||[];
   const ex=card.terms.exception;

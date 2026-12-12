@@ -30,6 +30,7 @@ function deviceApply(){
 }
 const devLine=()=>DEV.cls+' · screen '+DEV.sw+'×'+DEV.sh+' · window '+innerWidth+'×'+innerHeight+(DEV.split?' · split':'');   // overlay + Settings › Version (D-087)
 const onDevice=f=>DEV.listeners.push(f);
-let devT=0;addEventListener('resize',()=>{clearTimeout(devT);devT=setTimeout(deviceApply,80);});
+let devT=0,devS=[];const devSoon=()=>{clearTimeout(devT);devT=setTimeout(deviceApply,80);devS.forEach(clearTimeout);devS=CONFIG.device.settleMs.map(ms=>setTimeout(deviceApply,ms));};
+addEventListener('resize',devSoon);   // TBF (D-113 (1), T17): a turn re-checks once more after it settles — a tablet can report the old window size at the last resize, which left the landscape class on a portrait screen (the folded sheet looked open)
 addEventListener('DOMContentLoaded',()=>deviceApply());addEventListener('load',()=>deviceApply());   // the text size is known only after styles load (big-text flag)
-try{matchMedia('(pointer: fine)').addEventListener('change',deviceApply);screen.orientation&&screen.orientation.addEventListener('change',deviceApply);}catch(_){}
+try{matchMedia('(pointer: fine)').addEventListener('change',deviceApply);screen.orientation&&screen.orientation.addEventListener('change',()=>{deviceApply();devSoon();});matchMedia('(orientation: portrait)').addEventListener('change',devSoon);}catch(_){}

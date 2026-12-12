@@ -16,7 +16,7 @@ const CONFIG={
   leaveWindowMs:2000,                         // Android Back at home: a second press within this leaves
   // device classes (§2, D-087): touch — the SCREEN's short side < phone ⇒ phone, else tablet (orientation from the window); fine pointer — window ≥ tablet wide ⇒ desktop
   // split screen = the window < splitW of the screen's width or < splitH of its height (compact chrome, never a phone)
-  device:{phone:600,tablet:1024,splitW:0.75,splitH:0.7},
+  device:{phone:600,tablet:1024,splitW:0.75,splitH:0.7,settleMs:[450,1200]},   // settleMs (TBF, T17): the class is re-read at these times (ms) after a resize / turn, once the window size has settled (some tablets report it late)
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
   debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons'],

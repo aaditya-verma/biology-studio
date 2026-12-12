@@ -97,6 +97,13 @@
    "expect": "E-mark"
   },
   {
+   "name": "plus with old prefix",
+   "set": {
+    "facts.8.text": "Beyond Langman: human single-cell studies find these cells side by side."
+   },
+   "expect": "E-mark"
+  },
+  {
    "name": "flag without decision",
    "set": {
     "facts.2.mark": "⚑"

@@ -637,8 +637,8 @@ def mark_rules(f, p, fid, card, src, final, E, W):
             E("E-mark", fid, "✚ lives in More only")
         if not tier1:
             E("E-mark", fid, "✚ needs a Tier 1 source")
-        if "beyond langman" not in jstr(f.get("text") or "").lower():
-            E("E-mark", fid, "✚ text must say 'beyond Langman'")
+        if jstr(f.get("text") or "").lstrip().lower().startswith("beyond langman"):   # TBF (D-115, T20 owner pick): the app labels ✚ lines "beyond the book"; a non-human source is named in the text ("Mouse study: …")
+            E("E-mark", fid, "✚ text must not start with 'Beyond Langman' — the app labels the line (D-115)")
     if mk == "≈":
         (E if final else W)("E-approx" if final else "W-approx", fid, "≈ blocks reviewed/shipped (B1)")
 
