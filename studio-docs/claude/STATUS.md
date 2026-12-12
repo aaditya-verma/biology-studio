@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock — nothing else (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md`. Updated: 12 Dec 2026 · Bio · Check · T17–T20 part 2 (phone + laptop deferred by the owner; tablet changes → tentative lock-lane Fix **TBF**, queued before R1F). Before: 12 Dec 2026 · Bio · Check · T17–T20 (tablet run done; T17–T20 stay open for phone + laptop; docs only, lock untouched). Before: 10 Dec 2026 · Bio · Build · SR2 book vs research (SR2 → owner check T20, v28, D-115; lock released after CI). Before: 10 Dec 2026 · Bio · Build · K5 map views (K5 → owner check T19, v27, D-114; lock released after CI). Before: 10 Dec 2026 · Bio · Fix · drill still cut (DSC → owner check T18, v26; lock released after CI). Before: 10 Dec 2026 · Bio · Build · V4 viewer controls (V4 → owner check T17, v25, D-113; DSC Fix added; lock released after CI). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T done, D-112 proposed, R1F row; lock released). Before: 28 Nov 2026 · Bio · Build · M1b v8 install (stopped at start checks, M1V8 parked, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first (D-110; STATUS cut to one screen — the old Now lines are in the build log). Before: 27 Nov 2026 · Bio · Build · W6 desk.)*
 
 ## Lock
-- Build lock: free since 10 Dec 2026, 23:53 IST (SR2 → owner check T20; checks run 48604679658 green on 141d1e8 after a re-run)
+- Build lock: **held** by `Bio · Fix · tablet run fixes` (TBF, Aaditya) since 12 Dec 2026, 18:21 IST — cloud clone, route A, lock lane; start HEAD bb85300 (checks run 48970797269 green). Before: free since 10 Dec 2026, 23:53 IST (SR2).
 
 ## Now
 - **TBF Fix row added** (12 Dec, `Bio · Check · T17–T20 part 2`): the five tablet-run changes, in the owner's order — T17 fold kept across rotation · T18 picture C wording · T19 Mosaic 3 across on tablet portrait · T20 no stray "[ ·" · T20 drop "Beyond Langman:". Tentative (D-099 a), lock lane, next lock chat `Bio · Fix · tablet run fixes`. The phone + laptop part is deferred; T17–T20 stay open.
@@ -20,13 +20,13 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 12 Dec; order fixed, dates move):
-- Lock: TBF [Code] ~13 Dec next → R1F [Code] ~13 Dec → W5b [Code] ~13 Dec → FA [Code] ~15 Dec
-- GPU: LD1 [Code] ~13 Dec next → R1 [Code] ~14 Dec
+- Lock: TBF [Code] ~12 Dec now → R1F [Code] ~13 Dec next → L3 [Code] ~14 Dec → W5b [Code] ~13 Dec → FA [Code] ~14 Dec
+- GPU: LD1 [Code] ~13 Dec next → R1 [Code] ~13 Dec
 - You (no lock): H1·T5 [Cowork] ~12 Dec now → H2·T10 [Cowork] ~12 Dec now → K1·T2 [Cowork] ~12 Dec now → +18 more now → FD [Cowork] ~14 Dec next → GATE [Cowork] ~19 Dec
 - Critical path: GATE (ends ~19 Dec)
 - Your inputs first: LD1.q1 (blocks a start · unblocks 4) · T2 (unblocks 53) · H1.q4 (unblocks 52)
-- Run in: TBF → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: free
+- Run in: R1F → Code (takes the build lock: changes app or tools, runs the checks, pushes) · LD1 → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Lock: **held** by `Bio · Fix · tablet run fixes` (TBF, Aaditya) since 12 Dec 2026, 18:21 IST — cloud clone, route A, lock lane; start HEAD bb85300 (checks run 48970797269 green). Before: free since 10 Dec 2026, 23:53 IST (SR2).
 <!-- /next:auto -->
 1. **TBF** — next lock-lane chat `Bio · Fix · tablet run fixes` (cloud clone, route A, tentative: write its prompt / scope first from the steps.json to-do); then **W5b** — lock-lane chat (cloud clone, route A, prompt in master plan §13, tentative: scope step first) while LD1 waits; **R1F** goes first once LD1 is done (prompt to write); **FA** after **FD** (FD writes its prompt).
 2. You: **M1V8.q1** (fix the laptop drives), then **LD1.q1** (reference copy) — LD1, M1V8 and R1 wait on them; and T4 part A + P1.q2 for R1F → R1.

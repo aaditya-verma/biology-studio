@@ -2909,17 +2909,16 @@
    "title": "TBF tablet-run fixes — fold, wording, 3 across, chips",
    "type": "Fix",
    "chat": "Bio · Fix · tablet run fixes",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["V4", "DSC", "K5", "SR2"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open", "G-Learn": "open", "G-Art": "open"},
+   "gates": {"G-Eng": "open", "G-Learn": "open", "G-Art": "open", "G-Sci": "open"},
    "check": null,
    "decisions": ["D-113", "D-114", "D-115"],
    "prompt": "TBF tablet run fixes",
    "log": "—",
    "todo": [
-    "Tentative — firm up when its prompt is written (owner changes from the T17–T20 tablet run, 12 Dec 2026; lock lane, route A, no GPU; order = the owner's, 12 Dec 2026)",
     "1 · T17 (D-113): a folded controls sheet stays folded across a rotation — tablet portrait → landscape → portrait comes back folded (today it comes back open; SC.fold)",
     "2 · T18: Notochord E05.02.01 q4 picture C text → G-Learn's \"A band of cells within the bottom layer\" (today \"A flat band of cells lies within the bottom layer, level with it.\"; content/E/cards/E05.02.01.json, card-check)",
     "3 · T19 (D-114): tablet portrait Mosaic 3 across, not 2 — book order kept (no dense flow), Cardiovascular's larger tile with it; no empty half-rows beside E00, E07, E12, E14, E21",
@@ -2929,7 +2928,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Fix · tablet run fixes", "by": "Aaditya", "start": "2026-12-12 18:21", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD bb85300; waited for checks run 48970797269 (bb85300) to finish green; check.py PASS (8 W-title-token warnings); lock free since 10 Dec 23:53 IST (SR2); scope fixed by the ready prompt (master plan §13), no scope step"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
