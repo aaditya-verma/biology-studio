@@ -54,7 +54,7 @@ Name `Bio · Dispatcher`, hourly, on this laptop. Prompt:
 > 5. Reply with the tick's first line and stop.
 
 ## The job queue (W5b, D-116) — Studio home `handoff\queue.json`
-What leaves the laptop (desk.json `queue`) is checked field by field: an id that isn't a plain id, or a kind / lane / status outside the lists, goes out as `?`, and queue.json errors go out only as a count — the laptop page and `--check` show them in full. Add or change rows by hand **between ticks** (a tick that finds the file changed under it saves nothing and tries again next hour). A row with an odd shape is a `W-queue` warning in `check.py` and stops the queue (nothing starts) until it's fixed — it never stops `sync.bat`.
+What leaves the laptop (desk.json `queue`) is checked field by field: an id that isn't a plain id, or a kind / lane / status outside the lists, goes out as `?`, handoff names only as plain folder names, times only as times, command-log reasons only in the tick's own wording, and queue.json errors go out only as a count — the laptop page and `--check` show them in full. Add or change rows by hand **between ticks** (a tick that finds the file changed under it saves nothing and tries again next hour). A row with an odd shape is a `W-queue` warning in `check.py` and stops the queue (nothing starts) until it's fixed — it never stops `sync.bat`.
 
 **Jobs are rows, never scheduled tasks** (RULES I10). The tick is the only writer; it runs before the snapshot is built, from the dispatcher clone, and only when that clone is at `origin/main` and clean. Design: Studio home `handoff\w5-commit-queue\README.md` items 1–11.
 ```json

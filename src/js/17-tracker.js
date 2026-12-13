@@ -289,13 +289,13 @@ function trDeskView(){const T=STR.tr.dk,d=DK.d,by=trBy(),L=STR.tr.pl;
 const dkCmd=(flags)=>'python tools/dispatch/dispatch.py '+flags;
 function dkQueue(d,nm,unk,bad,tag,none){const T=STR.tr.dk.q;
   if(d.schema===1||d.queue===undefined)return `<p class="sm mut">${esc(T.old)}</p>`;if(d.queue===null)return unk('queue');
-  const Q=d.queue,rows=Array.isArray(Q.rows)?Q.rows:[],by={};rows.forEach(r=>{if(r&&r.id)by[r.id]=r;});
+  const Q=d.queue,rows=Array.isArray(Q.rows)?Q.rows.filter(r=>r&&typeof r==='object'):[],by={};rows.forEach(r=>{if(r.id)by[r.id]=r;});
   // G-Art round 1: what needs you, what runs, what's next — id + title at body size (as Next 5), reasons muted, lanes one muted line
   const cp=(flags,label,id)=>`<button type="button" class="btn sm tr-qcp" data-tract="copyq" data-cmd="${esc(dkCmd(flags))}"><span aria-hidden="true">⧉ </span>${esc(label)}<span class="sr"> ${esc(id?T.cpFor(id):T.cpSr)}</span></button>`;
   const st=r=>['failed','paused'].includes(r.status)?bad(T.st[r.status]||r.status):'';
-  const row=(r,act)=>`<li><b class="mono">${esc(r.id)}</b>${r.step&&nm(r.step)?` ${esc(nm(r.step))}`:''}${st(r)}${r.hand?tag(T.hand):''}${r.run_now?tag(T.runNow):''}
+  const row=(r,act)=>{if(r.id==='?')act='';return `<li><b class="mono">${esc(r.id)}</b>${r.step&&nm(r.step)?` ${esc(nm(r.step))}`:''}${st(r)}${r.hand?tag(T.hand):''}${r.run_now?tag(T.runNow):''}
     <br><span class="xs mut">${esc(T.kindLane(T.kind[r.kind]||r.kind||'?',T.lane[r.lane]||r.lane||'?'))}${r.status==='running'&&r.since?' · '+esc(T.since(dkWhen(r.since))):''}${(Array.isArray(r.why)?r.why:[]).map(w=>' · '+esc(w)).join('')}</span>
-    ${act?`<span class="tr-qact">${act}</span>`:''}</li>`;
+    ${act?`<span class="tr-qact">${act}</span>`:''}</li>`;};   // an id the Dispatcher hid ('?') gets no copy line (G-Eng r3)
   const L=Q.lanes||{},lanes=['lock','gpu','free'].filter(l=>L[l]).map(l=>esc(T.lane[l])+': '+(L[l].running?esc(T.laneRun(L[l].running)):esc(T.laneFree))+(L[l].held?' ('+esc(T.held)+')':'')).join(' · ');
   const run=rows.filter(r=>r.status==='running'),nx=(Array.isArray(Q.next)?Q.next:[]).map(i=>by[i]).filter(Boolean),stop=rows.filter(r=>['failed','paused'].includes(r.status));
   const B=Q.budget||{},cap=(n,c)=>c==null?T.noCap(n):T.ofCap(n,c);

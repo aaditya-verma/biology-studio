@@ -24,7 +24,7 @@ Jobs are rows in Studio home `handoff\\queue.json`, never scheduled tasks. The D
   python tools/dispatch/dispatch.py --selftest                    # pure rules + files, no network, no git (also in CI)
   --home <dir>  Studio home (default: found from this file, or BIO_STUDIO_HOME) · --debug  print every rule as it runs
 """
-import argparse, contextlib, copy, datetime as dt, html, http.server, json, os, re, secrets, sys, tempfile, threading, time
+import argparse, contextlib, copy, datetime as dt, hashlib, html, http.server, json, os, re, secrets, sys, tempfile, threading, time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -196,8 +196,11 @@ def validate(q, steps_by=None):
     st = q.get("state") if isinstance(q.get("state"), dict) else {}
     if "hold" in st and not (isinstance(st["hold"], list) and all(x in LANES for x in st["hold"])):
         E.append("queue.json: state.hold must be a list of lanes")
-    if "budget" in st and not isinstance(st["budget"], dict):
-        E.append("queue.json: state.budget must be an object")
+    bud = st.get("budget")
+    I = lambda x: isinstance(x, int) and not isinstance(x, bool) and x >= 0
+    if "budget" in st and not (isinstance(bud, dict) and all(I(bud.get(k, 0)) for k in ("jobs", "minutes"))
+                               and all(bud.get(k) is None or I(bud[k]) for k in ("jobs_cap", "minutes_cap"))):
+        E.append("queue.json: state.budget must be an object of whole numbers (jobs, minutes, jobs_cap, minutes_cap)")
     if E:
         return E
     ids = [r.get("id") if isinstance(r, dict) else None for r in q["rows"]]
@@ -242,10 +245,10 @@ def validate(q, steps_by=None):
         if r.get("kind") == "commit" and not r.get("handoff"):
             E.append(f"{tag}: a commit row names its handoff folder")
         a = r.get("attempts", 0)
-        if not isinstance(a, int) or a < 0:
+        if not isinstance(a, int) or isinstance(a, bool) or a < 0:
             E.append(f"{tag}: attempts is a whole number")
         m = r.get("minutes")
-        if m is not None and (not isinstance(m, int) or m <= 0):
+        if m is not None and (not isinstance(m, int) or isinstance(m, bool) or m <= 0):
             E.append(f"{tag}: minutes is a whole number > 0")
     for c in cycles(q["rows"]):
         E.append("needs loop: " + " → ".join(c))
@@ -364,8 +367,8 @@ def gate_ok(g, row, world):
         if world["handoffs"] is None:
             return False, "handoff folder not found"
         if not h or not h["readme"]:
-            return False, f"handoff {row.get('handoff')} has no README"
-        return (not h["committed"], f"handoff {row.get('handoff')} is already committed")
+            return False, f"handoff {safe_name(row.get('handoff'))} has no README"      # a folder name, never free text (G-Eng r3 M1)
+        return (not h["committed"], f"handoff {safe_name(row.get('handoff'))} is already committed")
     if g == "gpu_idle":
         return (world["gpu_idle"] is True, "GPU busy" if world["gpu_idle"] is False else "GPU state unknown here")
     return False, f"unknown gate {g}"
@@ -379,6 +382,8 @@ def budget_today(q, world):
     b = st.get("budget")
     if not isinstance(b, dict) or b.get("date") != today:
         b = st["budget"] = {"date": today, "jobs": 0, "minutes": 0, "jobs_cap": DAY_JOBS, "minutes_cap": world["day_min"], "ignore": False}
+    for k, dflt in (("jobs", 0), ("minutes", 0), ("jobs_cap", DAY_JOBS), ("minutes_cap", world["day_min"])):
+        b.setdefault(k, dflt)          # a hand-trimmed budget is filled in, never a KeyError (G-Eng r3 S1)
     return b
 
 
@@ -468,7 +473,7 @@ def blockers(row, q, world, rows_by, busy):
         if world["lock"] != "free":
             why.append("the build lock is held" if world["lock"] == "held" else "lock state unknown")
     if lane in ("lock", "gpu"):
-        o = [s for s, lanes, _ in open_runs(world) if lane in lanes and s != row.get("step")]
+        o = [s for s, lanes, _ in open_runs(world) if lane in lanes]      # its own step's open run too: one load per lane (G-Eng r3 M3)
         if o:
             why.append(f"open run on {', '.join(o)}")
     ok, w = world["laptop_ok"]
@@ -490,7 +495,15 @@ def apply_commands(q, cmds, world, owner):
     st = q.setdefault("state", {})
     for c in cmds:
         cid = c.get("id") if isinstance(c, dict) else None
-        if not isinstance(cid, str) or cid in applied:
+        if not isinstance(cid, str) or not cid:          # no id: it can't be applied once only — refused, said once (G-Eng r3 S3)
+            key = "noid:" + hashlib.sha1(json.dumps(c, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
+            if key not in applied:
+                applied.append(key)
+                note(q, {"cmd": c.get("cmd") if isinstance(c, dict) and c.get("cmd") in CMDS else "?", "job": None, "state": "refused",
+                         "reason": "no command id", "source": None}, now)
+                msgs.append("Command not applied: a command in dispatch-commands.json has no id — add it again with dispatch.py")
+            continue
+        if cid in applied:
             continue
 
         applied.append(cid)
@@ -507,7 +520,9 @@ def apply_commands(q, cmds, world, owner):
         if why:
             msgs.append(f"Command not applied: {c.get('cmd') if isinstance(c, dict) else '?'} {c.get('job') or ''} — {why}".replace("  ", " "))
         dbg("command", c.get("cmd"), c.get("job"), why or "applied")
-    live = {c.get("id") for c in cmds if isinstance(c, dict)}
+    live = {c.get("id") for c in cmds if isinstance(c, dict) and isinstance(c.get("id"), str)}
+    live |= {"noid:" + hashlib.sha1(json.dumps(c, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
+             for c in cmds if not (isinstance(c, dict) and isinstance(c.get("id"), str) and c.get("id"))}
     q["applied"] = [i for i in applied if i in live]    # an id leaves `applied` only once its command left the file: never replayed (G-Eng M1)
     return msgs
 
@@ -660,7 +675,7 @@ def start(q, r, world, msgs, forced):
     note(q, {"id": r["id"], "result": "started" + (" (run now)" if forced else "") + (" — by hand" if HAND_ONLY else "")}, now, "results")
     if HAND_ONLY:
         one = lambda t: " ".join(str(t).split())          # a notice is one line: a multi-line prompt is folded (G-Eng S4)
-        msgs.append(f"Ready, run by hand: {r['id']} — chat «{one(r.get('chat') or r.get('title') or r['id'])}»"
+        msgs.append(f"Ready, run by hand: {r['id']} (started {stamp(now)[11:16]}, try {int(r.get('attempts') or 0) + 1}) — chat «{one(r.get('chat') or r.get('title') or r['id'])}»"
                     + (f", prompt «{one(r['prompt'])}»" if r.get("prompt") else "") + ". When it ends: dispatch.py --result " + r["id"] + " done|failed")
 
 
@@ -701,6 +716,18 @@ def stale_check(q, world):
 
 # ---- the public view (desk.json schema 2 `queue`; ids, states and counts only) ----
 RESULT_RE = re.compile(r"^(started( \(run now\))?( — by hand)?|done|(failed|partial) \(\d+/\d+\))$")   # = finish() + start() wording
+DATE_RE = re.compile(r"^\d{4}-\d\d-\d\d$")
+LOG_REASON_RE = re.compile(r"^(unknown command|a job id is needed|lane must be lock or gpu|move: up, down or top|budget: 120m, a job count, ignore or reset"
+                           r"|a one-line reason is needed|result: done, failed or partial|bad time|no command id|only the owner's commands are applied"
+                           r"|no such job|the job is (waiting|ready|running|done|failed|paused|skipped)|the job is not paused|the job is not running"
+                           r"|only a failed, paused or skipped job can be retried|within \d+ min of the last poke|nothing ready to start)$")
+
+
+def safe_reason(x):
+    """A command-log reason is published only in the tick's own wording (G-Eng r3 M1)."""
+    return isinstance(x, str) and bool(LOG_REASON_RE.match(x))
+
+
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$")    # a handoff folder name safe to show
 
 
@@ -722,6 +749,7 @@ def view(q, world, res, stale, pub=lambda s: s):
     hold = st.get("hold") if isinstance(st.get("hold"), list) else []
     rows = [r for r in q.get("rows") or [] if isinstance(r, dict)] if isinstance(q.get("rows"), list) else []
     P = lambda x: pub(x) if isinstance(x, str) else None
+    AT = lambda x: x if isinstance(x, str) and parse_stamp(x) else None         # a time, or nothing (G-Eng r3 M1)
     R_ = lambda a: [x for x in a if isinstance(x, dict)] if isinstance(a, list) else []
     one = lambda x, ok: x if x in ok else "?"
     num = lambda x: x if isinstance(x, int) and not isinstance(x, bool) and x >= 0 else 0
@@ -738,17 +766,17 @@ def view(q, world, res, stale, pub=lambda s: s):
                   "since": P(r["last_run"]) if isinstance(r.get("last_run"), str) and parse_stamp(r["last_run"]) else None,
                   "why": [pub(w) for w in why.get(r.get("id"), [])] if isinstance(r.get("id"), str) else []} for r in rows],
         "next": nxt, "lanes": lanes, "paused": bool(st.get("paused")), "hand_only": HAND_ONLY,
-        "budget": {"date": P(b.get("date")), "jobs": num(b.get("jobs", 0)), "jobs_cap": b.get("jobs_cap") if isinstance(b.get("jobs_cap"), int) else None,
+        "budget": {"date": b["date"] if isinstance(b.get("date"), str) and DATE_RE.match(b["date"]) else None, "jobs": num(b.get("jobs", 0)), "jobs_cap": b.get("jobs_cap") if isinstance(b.get("jobs_cap"), int) else None,
                    "minutes": num(b.get("minutes", 0)), "minutes_cap": b.get("minutes_cap") if isinstance(b.get("minutes_cap"), int) else None,
                    "ignore": bool(b.get("ignore")), "cool_min": COOL_MIN, "night": list(NIGHT) if NIGHT else None},
         # the errors themselves quote the file — published as a count; the laptop page and --check show them in full
         "errors": [f"{len(E)} error{'s' if len(E) != 1 else ''} in queue.json — nothing starts; run dispatch.py --check on the laptop"] if E else [],
         "stale": [{"id": x["id"], "detail": pub(x["detail"])} for x in stale],
         "results": [{"id": safe_id(x.get("id")), "result": x["result"] if isinstance(x.get("result"), str) and RESULT_RE.match(x["result"]) else "?",
-                     "at": P(x.get("at"))} for x in R_(q.get("results"))[-RESULTS_N:]],
+                     "at": AT(x.get("at"))} for x in R_(q.get("results"))[-RESULTS_N:]],
         "commands": [{"cmd": one(x.get("cmd"), list(CMDS) + ["poke", "?"]), "job": safe_id(x.get("job")) if x.get("job") is not None else None,
-                      "state": one(x.get("state"), ("applied", "refused", "ignored")), "reason": P(x.get("reason")),   # tick-written fixed wording
-                      "at": P(x.get("at"))} for x in R_(q.get("log"))[-LOG_N:]],
+                      "state": one(x.get("state"), ("applied", "refused", "ignored")), "reason": x["reason"] if x.get("reason") is None or safe_reason(x["reason"]) else "?",
+                      "at": AT(x.get("at"))} for x in R_(q.get("log"))[-LOG_N:]],
     }
 
 
@@ -906,6 +934,8 @@ def page_html(v, now, token="", pending=0):
 
     def acts(r):
         s, i, main, more = r["status"], r["id"], [], []
+        if i == "?":          # an id that is not a plain id: fix queue.json first, no buttons (G-Eng r3)
+            return ""
         if s in ("waiting", "ready"):
             main.append(F("run-now", "Run now", i, cls="main"))
             main.append(f'<span class="move" role="group" aria-label="Move {esc(i)}">{F("move", "↑", i, "up", sr="Up " + i, hide=True)}{F("move", "↓", i, "down", sr="Down " + i, hide=True)}{F("move", "⤒", i, "top", sr="To the top " + i, hide=True)}</span>')
@@ -1444,6 +1474,40 @@ def t_review(case, run, st):
     q = fx_q(fx_row("a", step="A", status="paused", attempts=2))
     run(q)
     case("a paused row whose step is done is done (G-Eng r2 N4)", st(q, "a") == "done")
+    # G-Eng r3: every published field filled with free text (a valid queue, so the reasons go out too)
+    H = {"Call Priya about Dr Rao grant": {"readme": False, "committed": False, "alerts": [], "placeholders": set()}}
+    q = fx_q(fx_row("J1", kind="commit", handoff="Call Priya about Dr Rao grant", gate=["handoff_ready"]))
+    q["state"]["budget"] = {"date": "Priya secret", "jobs": 0, "minutes": 0, "jobs_cap": 4, "minutes_cap": 180}
+    q["results"] = [{"id": "J1", "result": "done", "at": "Priya secret"}]
+    q["log"] = [{"cmd": "pause", "job": "J1", "state": "refused", "reason": "Rao secret", "at": "Rao secret", "source": "page"}]
+    w = fx_world(handoffs=H)
+    r = decide(q, w)
+    v = json.dumps(view(q, w, r, stale_check(q, w)), ensure_ascii=False)
+    case("every published field: no free text (handoff name, budget date, result time, log reason + time) (G-Eng r3 M1)",
+         "Rao" not in v and "Priya" not in v and "handoff ? has no README" in v, v[:500])
+    steps = fx_steps()
+    steps[2] = dict(steps[2], status="in progress", runs=[{"start": "2026-12-13 10:00", "end": None}])
+    r = run(fx_q(fx_row("JC", lane="gpu", step="C")), fx_world(steps=steps, gpu=True))
+    case("a lane job waits while its own step already holds that lane (G-Eng r3 M3)", not r["started"] and "open run on C" in r["why"]["JC"], r)
+    q = fx_q(fx_row("a"))
+    r1 = run(q)
+    r2 = run(q, fx_world(NOW + dt.timedelta(minutes=40)), cmds=[fx_cmd("result", "a", "failed", at="2026-12-13 15:30"), fx_cmd("resume", "a", at="2026-12-13 15:31")])
+    h1 = [m for m in r1["notices"] if m.startswith("Ready")]
+    h2 = [m for m in r2["notices"] if m.startswith("Ready")]
+    case("a job handed out again gets a new notice (not deduped as the same text) (G-Eng r3 M2)", h1 and h2 and h1 != h2, (h1, h2))
+    q = fx_q(fx_row("a"))
+    q["state"]["budget"] = {"date": "2026-12-13"}
+    r = run(q)
+    q2 = fx_q(fx_row("a"))
+    q2["state"]["budget"] = {"date": "2026-12-13", "jobs": "3"}
+    case("a trimmed budget is filled in; a typed-wrong one is a queue error, no crash (G-Eng r3 S1)", r["started"] == ["a"] and validate(q2, None), validate(q2, None))
+    q = fx_q(fx_row("a"))
+    m = apply_commands(q, [{"id": ["x"], "cmd": "pause-all"}, {"cmd": "pause-all", "by": "Owner", "at": "2026-12-13 14:59"}], fx_world(), "Owner")
+    m2 = apply_commands(q, [{"id": ["x"], "cmd": "pause-all"}, {"cmd": "pause-all", "by": "Owner", "at": "2026-12-13 14:59"}], fx_world(), "Owner")
+    case("commands with a list id or no id: refused and said once, no crash (G-Eng r3 S2, S3)", not q["state"].get("paused") and len(m) == 2 and not m2
+         and [x["reason"] for x in q["log"]] == ["no command id", "no command id"], (m, m2))
+    q = fx_q(fx_row("a", attempts=True), fx_row("b", minutes=True))
+    case("validate: true is not a number (G-Eng r3 N3)", len([e for e in validate(q, None) if "whole number" in e]) == 2)
     q = fx_q(fx_row("a"))
     m = apply_commands(q, [fx_cmd("pause-all", by=None)], fx_world(), None)
     case("no owner in steps.json: no command applied", not q["state"].get("paused") and m, m)
@@ -1596,6 +1660,11 @@ def main():
             return 1 if v["errors"] else 0
     except (QueueError, desk.DeskError) as e:
         print(f"dispatch: {e}")
+        return 2
+    except Exception as e:          # noqa: BLE001 — a hand-edit nobody foresaw: one line, not a traceback (G-Eng r3 S1)
+        print(f"dispatch: could not read the queue ({type(e).__name__}: {e}) — run with --debug for the details")
+        if DEBUG:
+            raise
         return 2
     ap.print_help()
     return 2
