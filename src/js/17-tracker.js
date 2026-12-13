@@ -7,11 +7,11 @@
    EDIT: words in STR.tr, paths in CONFIG.tracker, status looks in app.css § 9 (.st-*), sizes in TR_SIZE. */
 'use strict';
 /* EDIT: vocabularies — JSON-style on purpose: tools/tracker/check.py parses this object and fails if it differs from its own */
-const TR_RULES={"statuses":["idea","planned","ready","in progress","gates","owner check","done","parked","proposed"],
+const TR_RULES={"statuses":["idea","planned","queued","ready","in progress","gates","owner check","done","parked","proposed"],
   "types":["Ideation","Build","Research","Content","Episode","Review","Fix","Idea"],
   "gates":["G-Sci","G-Learn","G-Story","G-Art","G-Eng","G-A11y","G-Owner"],
   "met":["owner check","done"],"started":["ready","in progress","gates","owner check","done"]};
-const TR_SLUG={'idea':'idea','planned':'plan','ready':'ready','in progress':'now','gates':'gates','owner check':'check','done':'done','parked':'parked','proposed':'prop'};
+const TR_SLUG={'idea':'idea','planned':'plan','queued':'queued','ready':'ready','in progress':'now','gates':'gates','owner check':'check','done':'done','parked':'parked','proposed':'prop'};
 /* EDIT: map sizes (CSS px) — node height ≥ --tap; columns shrink to min, then the map scrolls inside its own frame (§2 rule 6) */
 const TR_SIZE={nodeH:48,rowH:60,colMin:64,colMax:150,laneLabelW:92,headH:36,gap:12};
 const TR={D:null,err:null,loading:null,lock:{text:null,at:null,h:null},plan:'',backlog:'',at:0,ms:0,issues:[],P:null,lastNode:null,tapHl:null,
@@ -41,7 +41,7 @@ function trBlockers(s,by,lock){   // what stops this step starting now (empty = 
   (s.inputs||[]).forEach(x=>{if(x.blocks&&x.status==='open')why.push({k:'input',id:x.id});});
   if(s.lock&&lock&&lock.text&&(!s.chat||lock.chat!==s.chat))why.push({k:'lock',who:lock.text});   // held by another chat (exact chat name)
   return why;}
-const trCanStartNow=(s,by,lock)=>['ready','planned'].includes(s.status)&&!trBlockers(s,by,lock).length;
+const trCanStartNow=(s,by,lock)=>['ready','planned','queued'].includes(s.status)&&!trBlockers(s,by,lock).length;
 function trDepths(vis){   // longest path from a visible root; a loop (never in checked data) is cut, not followed
   const set=new Set(vis.map(s=>s.id)),by={},d={},on=new Set();vis.forEach(s=>by[s.id]=s);
   const f=id=>{if(d[id]!=null)return d[id];if(on.has(id))return 0;on.add(id);
@@ -145,7 +145,7 @@ function trDrawMap(){
     edges+=`<path d="${d}" class="${met?'met':'wait'}" data-a="${esc(n)}" data-b="${esc(s.id)}" marker-end="url(#trArr)"/>`;}));
   const lab=vert?lanes.map((l,i)=>`<div class="tr-lane v" style="left:${i*col}px;width:${col}px">${esc((col<96?T.laneShort:T.lane)[l]||l)}</div>`).join('')
     :lanes.map(l=>`<div class="tr-lane h" style="top:${TR._laneY[l]}px;height:${Z.rowH}px;width:${Z.laneLabelW-8}px">${esc(T.lane[l]||l)}</div>`).join('');
-  const nodes=vis.map(s=>{const p=pos[s.id],go=trCanStartNow(s,by,TR.lock),bl=['ready','planned','idea'].includes(s.status)&&trBlockers(s,by,TR.lock).length;
+  const nodes=vis.map(s=>{const p=pos[s.id],go=trCanStartNow(s,by,TR.lock),bl=['ready','planned','queued','idea'].includes(s.status)&&trBlockers(s,by,TR.lock).length;
     return `<button type="button" class="tr-node st-${TR_SLUG[s.status]}${go?' go':''}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${Z.nodeH}px" data-go="step=${esc(s.id)}"
       aria-label="${esc(T.nodeLabel(s.id,s.title,T.st[s.status],go,bl))}" title="${esc(s.id+' · '+s.title+' · '+T.st[s.status])}"><b>${esc(s.id)}</b><span>${esc(wide?T.st[s.status]:T.stShort[s.status])}${go&&wide?' ◎':''}</span></button>`;}).join('');
   box.style.width=W+'px';box.style.height=H+'px';const sh=$('.tr-scrollhint');if(sh)sh.classList.toggle('hidden',W<=avail+1);
@@ -170,7 +170,7 @@ function trKey(){const T=STR.tr,used=new Set(TR.D.steps.map(s=>s.status));
     <li><svg width="36" height="12" aria-hidden="true" class="tr-edges"><path d="M2 6H34" class="wait"/></svg><span>${esc(T.edgeWait)}</span></li></ul></section>`;}
 function trBoard(){const T=STR.tr,by=trBy(),S=TR.D.steps.filter(s=>s.type!=='Idea'),col={now:[],ready:[],blocked:[],done:[]};
   S.forEach(s=>{const st=s.status;if(['in progress','gates','owner check'].includes(st))col.now.push(s);else if(st==='done')col.done.push(s);
-    else if(['ready','planned'].includes(st)&&!trBlockers(s,by,TR.lock).length)col.ready.push(s);else if(st!=='parked')col.blocked.push(s);});
+    else if(['ready','planned','queued'].includes(st)&&!trBlockers(s,by,TR.lock).length)col.ready.push(s);else if(st!=='parked')col.blocked.push(s);});
   const card=(s,k)=>{let sub='';const bl=trBlockers(s,by,TR.lock);
     if(k==='now'){const g=Object.values(s.gates||{}),p=g.filter(x=>x==='pass'||x==='na').length;sub=(g.length?T.gatesN(p,g.length):'')+(s.check?' · '+s.check.id+' '+(T.ck[s.check.state]||s.check.state):'');}
     else if(k==='ready')sub=s.chat;else if(k==='blocked')sub=T.needsShort(bl.map(trWhy));else sub=(s.log||'').split(' · ')[0];
@@ -231,8 +231,8 @@ const trTent=s=>!!s&&Array.isArray(s.todo)&&s.todo.length>0&&String(s.todo[0]).t
 const dkMs=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(typeof t==='string'?t:'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-330*60000:null;};   // "2026-11-27 11:22 IST" → ms
 const dkIst=ms=>{const t=new Date(ms+330*60000).toISOString();return t.slice(0,10)+' '+t.slice(11,16)+' IST';};
 const dkWhen=t=>{const m=/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(typeof t==='string'?t:'');return m?trDay(m[1])+(m[2]?', '+m[2]:''):String(t||'');};
-const dkShape=j=>!!j&&j.schema===1&&['now','next','inputs','running','slips','checks','answers'].every(k=>j[k]==null||Array.isArray(j[k]))
-  &&['lock','ci','pipeline','reasons'].every(k=>j[k]==null||typeof j[k]==='object')&&(j.generated_at==null||typeof j.generated_at==='string');   // G-Eng W6: a bad copy never breaks the render
+const dkShape=j=>!!j&&(j.schema===1||j.schema===2)&&['now','next','inputs','running','slips','checks','answers'].every(k=>j[k]==null||Array.isArray(j[k]))
+  &&['lock','ci','pipeline','reasons','queue'].every(k=>j[k]==null||typeof j[k]==='object')&&(j.queue==null||(Array.isArray(j.queue.rows)&&typeof j.queue.lanes==='object'&&j.queue.lanes!==null))&&(j.generated_at==null||typeof j.generated_at==='string');   // G-Eng W6: a bad copy never breaks the render
 function dkLoad(fx){const key=fx||'live',C=CONFIG.tracker;
   if(DK.key===key&&DK.loading)return DK.loading;
   if(DK.key===key&&(DK.d||DK.err)&&(fx||Date.now()-DK.at<C.deskRefetchMin*60000))return Promise.resolve();   // live: fetched again when the tab opens after deskRefetchMin
@@ -282,7 +282,32 @@ function trDeskView(){const T=STR.tr.dk,d=DK.d,by=trBy(),L=STR.tr.pl;
   return `<p class="sm mut">${esc(T.lead)}</p><div class="tr-dk">${snap}<div class="tr-dk-cols">
     ${sec('lock',T.lockT,'',lock)}${sec('now',T.nowT,T.nowHelp,nowB)}${sec('next',T.nextT,T.nextHelp,nextB)}
     ${sec('in',T.inT,d.inputs?T.inHelp(d.inputs.length):'',inB)}${sec('runs',T.runsT,T.runsHelp,runB)}${sec('slips',T.slipsT,T.slipsHelp,slipB)}
-    ${sec('ci',T.ciT,'',ciB)}${sec('chk',T.chkT,C?T.chkHelp(nBad):'',chkB)}${sec('pipe',T.pipeT,T.pipeHelp,pipeB)}${sec('ans',T.ansT,T.ansHelp,ansB)}</div></div>`;}
+    ${sec('q',T.q.T,T.q.help,dkQueue(d,nm,unk,bad,tag,none))}${sec('ci',T.ciT,'',ciB)}${sec('chk',T.chkT,C?T.chkHelp(nBad):'',chkB)}${sec('pipe',T.pipeT,T.pipeHelp,pipeB)}${sec('ans',T.ansT,T.ansHelp,ansB)}</div></div>`;}
+/* Job queue (W5b, D-116): desk.json schema 2 `queue` — ids, states and counts. Controls are copyable command lines (W5b.q3): the laptop
+   applies them on the next Dispatcher tick; this page never writes. Schema 1 (before W5b) or null → said in words. */
+const dkCmd=(flags)=>'python tools/dispatch/dispatch.py '+flags;
+function dkQueue(d,nm,unk,bad,tag,none){const T=STR.tr.dk.q;
+  if(d.schema===1||d.queue===undefined)return `<p class="sm mut">${esc(T.old)}</p>`;if(d.queue===null)return unk('queue');
+  const Q=d.queue,rows=Array.isArray(Q.rows)?Q.rows:[],by={};rows.forEach(r=>{if(r&&r.id)by[r.id]=r;});
+  const cp=(flags,label,id)=>`<button type="button" class="btn sm tr-qcp" data-tract="copyq" data-cmd="${esc(dkCmd(flags))}">${esc(label)}${id?`<span class="sr"> ${esc(id)}</span>`:''}</button>`;
+  const st=r=>['failed','paused'].includes(r.status)?bad(T.st[r.status]||r.status):tag(Object.hasOwn(T.st,r.status)?T.st[r.status]:String(r.status||'?'));
+  const row=(r,act)=>`<li><span class="mono">${esc(r.id)}</span>${r.step&&nm(r.step)?` <span class="xs">${esc(nm(r.step))}</span>`:''}${st(r)}${r.hand?tag(T.hand):''}${r.run_now?tag(T.runNow):''}
+    <br><span class="xs mut">${esc(T.kindLane(T.kind[r.kind]||r.kind||'?',T.lane[r.lane]||r.lane||'?'))}${r.status==='running'&&r.since?' · '+esc(T.since(dkWhen(r.since))):''}</span>
+    ${(Array.isArray(r.why)?r.why:[]).map(w=>`<br><span class="xs">${esc(w)}</span>`).join('')}${act?`<span class="tr-qact">${act}</span>`:''}</li>`;
+  const L=Q.lanes||{},lanes=['lock','gpu','free'].filter(l=>L[l]).map(l=>`<li><b>${esc(T.lane[l])}</b> · ${L[l].running?esc(T.laneRun(L[l].running)):esc(T.laneFree)}${L[l].held?tag(T.held):''}</li>`).join('');
+  const run=rows.filter(r=>r.status==='running'),nx=(Array.isArray(Q.next)?Q.next:[]).map(i=>by[i]).filter(Boolean),stop=rows.filter(r=>['failed','paused'].includes(r.status));
+  const B=Q.budget||{},cap=(n,c)=>c==null?T.noCap(n):T.ofCap(n,c);
+  const sub=(t,a)=>a.length?`<h3 class="tr-qh">${esc(t)}</h3><ul class="tr-dkc">${a.join('')}</ul>`:'';
+  const stale=Array.isArray(Q.stale)?Q.stale:[],errs=Array.isArray(Q.errors)?Q.errors:[],cmds=Array.isArray(Q.commands)?Q.commands:[];
+  return `${Q.paused?`<p class="banner bad">${esc(T.paused)}</p>`:''}${errs.map(e=>`<p class="banner bad">${esc(T.err(e))}</p>`).join('')}${Q.hand_only?`<p class="xs mut">${esc(T.handOnly)}</p>`:''}
+    <ul class="tr-dkc">${lanes}</ul>
+    ${rows.length?'':`<p class="sm mut">${esc(T.empty)}</p>`}${sub(T.runT,run.map(r=>row(r)))}${sub(T.nextT,nx.map(r=>row(r,cp('--run-now '+r.id,T.cpRunNow,r.id))))}
+    ${sub(T.stopT,stop.map(r=>row(r,cp('--resume '+r.id,T.cpResume,r.id)+cp('--retry '+r.id,T.cpRetry,r.id))))}
+    <p class="sm">${esc(T.budget(cap(B.jobs||0,B.jobs_cap),cap(B.minutes||0,B.minutes_cap)))}${B.ignore?tag(T.ignored):''}</p>
+    ${stale.length?`<details class="tr-pmore"><summary class="lk">${esc(T.staleN(stale.length))}</summary><ul class="tr-dkc">${stale.map(x=>`<li><span class="mono xs">${esc(x.id)}</span> <span class="xs">${esc(x.detail)}</span></li>`).join('')}</ul></details>`:`<p class="xs mut">${esc(T.staleNone)}</p>`}
+    ${cmds.length?`<details class="tr-pmore"><summary class="lk">${esc(T.cmdsN(cmds.length))}</summary><ul class="tr-dkc">${cmds.slice().reverse().map(c=>`<li><span class="mono xs">${esc(c.cmd)}</span> ${esc(c.job||'')}${c.state==='refused'?bad(T.refused):tag(c.state==='ignored'?T.ignoredC:T.applied)}${c.reason?` <span class="xs mut">${esc(c.reason)}</span>`:''}</li>`).join('')}</ul></details>`:''}
+    <details class="tr-pmore"><summary class="lk">${esc(T.ctlT)}</summary><p class="xs mut">${esc(T.ctlHelp)}</p><div class="tr-qact">${cp('--run-next',T.cpRunNext)}${Q.paused?cp('--resume-all',T.cpResumeAll):cp('--pause-all',T.cpPauseAll)}
+      ${['lock','gpu'].map(l=>L[l]&&L[l].held?cp('--release '+l,T.cpRelease(T.lane[l])):cp('--hold '+l,T.cpHold(T.lane[l]))).join('')}${cp('--budget-today ignore',T.cpIgnore)}${cp('--budget-today reset',T.cpReset)}</div></details>`;}
 
 /* ---- #step=<id> ---- */
 SCREENS.step=function(v){
@@ -290,7 +315,7 @@ SCREENS.step=function(v){
   const T=STR.tr,by=trBy(),s=by[ROUTE.id];ROUTE.crumbs=[{label:T.title,hash:'progress'},{label:s?s.id:(ROUTE.id||'?')}];
   if(!s){v.innerHTML=`<div class="tr">${trHead('')}<p class="empty">${esc(T.noStep(ROUTE.id))}</p></div>`;window.TR_READY=ROUTE.raw;return;}
   TR.lastNode=s.id;   // Back to the map focuses the last step you looked at (rail clicks too — G-A11y N4)
-  const bl=trBlockers(s,by,TR.lock),notYet=['ready','planned','idea','proposed','parked'].includes(s.status),pr=trPrompt(s.prompt);
+  const bl=trBlockers(s,by,TR.lock),notYet=['ready','planned','queued','idea','proposed','parked'].includes(s.status),pr=trPrompt(s.prompt);
   const chip=id=>{const o=by[id];return o?`<button type="button" class="lk" data-go="step=${esc(id)}">${trSw(o.status)}<span class="mono">${esc(id)}</span> ${esc(T.st[o.status])}${TR_RULES.met.includes(o.status)?' ✓':''}</button>`:`<span class="lk">${esc(id)} ?</span>`;};
   const ideaTxt=s.type==='Idea'?trIdeaText(s):null;
   // red only for a real block (a step or your answer); the lock alone, ideas and parked items get a calm note (G-Art R1)
@@ -337,8 +362,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-trac
   let txt='';
   if(a==='copyp'){const s=trBy()[ROUTE.id],p=s&&trPrompt(s.prompt);const rl=s?trSurface(TR.D,s):null,run=rl&&rl.on?'\n'+T.runLine(rl.on,rl.why):'';txt=s?(p?T.chatLine(s.chat)+run+'\n\n'+p:s.chat+run):'';}
   if(a==='reply'){const x=trInputs()[+b.dataset.i];if(x)txt=T.replyText(x.id,x.step.chat,x.text);}
+  if(a==='copyq')txt=b.dataset.cmd||'';   // W5b: a Dispatcher command line — run it on the laptop or paste it into any chat
   if(!txt)return;
-  try{await navigator.clipboard.writeText(txt);toast(STR.copied);}catch(_){$('#editT').textContent=T.copyByHand;$('#editChat').textContent=a==='copyp'?trBy()[ROUTE.id].chat:((trInputs()[+b.dataset.i]||{}).step||{}).chat||'';$('#editTxt').value=txt;$('#editMsg').textContent=STR.copyFail;$('#editdlg').showModal();}
+  try{await navigator.clipboard.writeText(txt);toast(STR.copied);}catch(_){$('#editT').textContent=T.copyByHand;$('#editChat').textContent=a==='copyp'?trBy()[ROUTE.id].chat:a==='copyq'?T.dk.q.where:((trInputs()[+b.dataset.i]||{}).step||{}).chat||'';$('#editTxt').value=txt;$('#editMsg').textContent=STR.copyFail;$('#editdlg').showModal();}
   dlog('tracker','copied',a,txt.length,'chars');});
 let trRz=0;addEventListener('resize',()=>{clearTimeout(trRz);trRz=setTimeout(()=>{if(ROUTE.name==='progress'&&(ROUTE.view||'map')==='map'&&TR.D)trDrawMap();},120);});
 onDevice(()=>{if(!(ROUTE.name==='progress'&&(ROUTE.view||'map')==='map'&&TR.D))return;   // keep the focused node and the map's sideways scroll across the redraw

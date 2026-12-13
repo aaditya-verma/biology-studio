@@ -2,6 +2,7 @@
 # 1. map data checks (tools/map, dry run)  2. scene-check (C3)  3. card-check (C3; + selftest, calibration, Python ↔ app parity — S1)  4. stills (C11, WebGL via SwiftShader)
 # 4b. progress map: build/steps.json — ids, loops, unmet needs, done with open gates (W1, D-040)
 # 4c. episode tools: builder selftest + the R1 render tools' selftests (R1T; ffmpeg from apt)
+# 4d. Dispatcher: desk.py selftest (W5) + the job queue selftest and its status page at every layout size (W5b, D-116)
 # 5. layout-check (+ --selftest, D-087; + the sync.bat lock guard selftest): §2 matrix + real-tablet sizes + 150/200 % text, incl. the 3D viewer, Studio and progress map, in-app tests, rotate, Studio flows, D-031 colour re-check.
 # Reports + contact sheets are uploaded as artifacts (download from the run page). EDIT: Python/Playwright versions here —
 # Playwright is pinned to the version the still baselines were made with (tools/stills; a new Chromium = re-baseline after review).
@@ -61,8 +62,12 @@ jobs:
         run: python tools/stills/stills.py
       - name: Lock guard selftest (sync.bat, D-087)
         run: python tools/ci/lock_guard.py --selftest
-      - name: Dispatcher selftest (W5, D-101)
+      - name: Dispatcher selftest (W5, D-101; + the W5b job queue, D-116)
         run: python tools/dispatch/desk.py --selftest
+      - name: Job queue selftest + status page on every layout size (W5b, D-116)
+        run: |
+          python tools/dispatch/dispatch.py --selftest
+          python tools/dispatch/dispatch.py --page-check
       - name: Layout audit selftest (D-087 — each new check fails its v18 case, passes its v19 case)
         run: python tools/layout-check/check.py --selftest
       - name: Layout check (13 sizes × orientations + real tablets × 100/125 % × light/dark + 150/200 % text)

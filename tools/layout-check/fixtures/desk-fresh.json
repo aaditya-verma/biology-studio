@@ -1,7 +1,7 @@
 {
- "_note": "Demo snapshot for layout-check and testing mode (#progress=desk&desk=fresh, W6). Copied from desk-data on 27 Nov 2026; _age_h sets generated_at relative to now.",
+ "_note": "Demo snapshot for layout-check and testing mode (#progress=desk&desk=fresh, W6). Copied from desk-data on 27 Nov 2026; _age_h sets generated_at relative to now. W5b (13 Dec 2026): schema 2 with a demo job queue (dispatch.py view of a made-up queue on real step ids).",
  "_age_h": 1,
- "schema": 1,
+ "schema": 2,
  "generated_at": "2026-11-27 11:22 IST",
  "stale_after_h": 6,
  "source": {
@@ -1100,5 +1100,187 @@
   "reasons": {}
  },
  "answers": [],
- "reasons": {}
+ "reasons": {},
+ "queue": {
+  "rows": [
+   {
+    "id": "P1b.commit",
+    "kind": "commit",
+    "lane": "free",
+    "status": "running",
+    "step": "P1",
+    "needs": [],
+    "attempts": 0,
+    "run_now": false,
+    "hand": true,
+    "since": "2026-12-13 14:00 IST",
+    "why": []
+   },
+   {
+    "id": "R1F",
+    "kind": "build",
+    "lane": "lock",
+    "status": "waiting",
+    "step": "R1F",
+    "needs": [],
+    "attempts": 0,
+    "run_now": false,
+    "hand": false,
+    "since": null,
+    "why": [
+     "step R1F waits for LD1",
+     "open run on W5b"
+    ]
+   },
+   {
+    "id": "LD1.render",
+    "kind": "render",
+    "lane": "gpu",
+    "status": "waiting",
+    "step": "LD1",
+    "needs": [],
+    "attempts": 0,
+    "run_now": false,
+    "hand": false,
+    "since": null,
+    "why": [
+     "waiting on you: LD1.q1",
+     "gate gpu_idle: GPU state unknown here"
+    ]
+   },
+   {
+    "id": "FA",
+    "kind": "build",
+    "lane": "lock",
+    "status": "waiting",
+    "step": "FA",
+    "needs": [
+     "P1b.commit"
+    ],
+    "attempts": 0,
+    "run_now": false,
+    "hand": false,
+    "since": null,
+    "why": [
+     "waits for P1b.commit",
+     "step FA waits for FD",
+     "open run on W5b"
+    ]
+   },
+   {
+    "id": "CI.daily",
+    "kind": "check",
+    "lane": "free",
+    "status": "failed",
+    "step": null,
+    "needs": [],
+    "attempts": 1,
+    "run_now": false,
+    "hand": false,
+    "since": null,
+    "why": [
+     "failed — resume or retry it"
+    ]
+   },
+   {
+    "id": "M1V8",
+    "kind": "build",
+    "lane": "lock",
+    "status": "paused",
+    "step": "M1V8",
+    "needs": [],
+    "attempts": 2,
+    "run_now": false,
+    "hand": false,
+    "since": null,
+    "why": []
+   },
+   {
+    "id": "X2a.commit",
+    "kind": "commit",
+    "lane": "lock",
+    "status": "skipped",
+    "step": null,
+    "needs": [],
+    "attempts": 0,
+    "run_now": false,
+    "hand": false,
+    "since": null,
+    "why": []
+   }
+  ],
+  "next": [
+   "R1F",
+   "LD1.render",
+   "FA"
+  ],
+  "lanes": {
+   "lock": {
+    "running": null,
+    "held": false
+   },
+   "gpu": {
+    "running": null,
+    "held": false
+   },
+   "free": {
+    "running": "P1b.commit",
+    "held": false
+   }
+  },
+  "paused": false,
+  "hand_only": true,
+  "budget": {
+   "date": "2026-12-13",
+   "jobs": 0,
+   "jobs_cap": 4,
+   "minutes": 0,
+   "minutes_cap": 180,
+   "ignore": false,
+   "cool_min": 10,
+   "night": null
+  },
+  "errors": [],
+  "stale": [
+   {
+    "id": "orphan_handoff",
+    "detail": "handoff lst-step-ticker: no queue row and no Committed line"
+   }
+  ],
+  "results": [
+   {
+    "id": "P1b.commit",
+    "result": "started — by hand",
+    "at": "2026-12-13 14:00 IST"
+   },
+   {
+    "id": "CI.daily",
+    "result": "failed (1/2)",
+    "at": "2026-12-13 13:00 IST"
+   }
+  ],
+  "commands": [
+   {
+    "cmd": "run-now",
+    "job": "R1F",
+    "state": "applied",
+    "reason": null,
+    "at": "2026-12-13 14:50 IST"
+   },
+   {
+    "cmd": "move",
+    "job": "FA",
+    "state": "refused",
+    "reason": "no such job",
+    "at": "2026-12-13 14:51 IST"
+   },
+   {
+    "cmd": "poke",
+    "job": null,
+    "state": "ignored",
+    "reason": "within 5 min of the last poke",
+    "at": "2026-12-13 14:52 IST"
+   }
+  ]
+ }
 }

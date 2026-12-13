@@ -22,6 +22,10 @@ Checks steps.json against the rules the app's #progress page also uses (src/js/1
                         (without `override`) = warning. --write fills a missing `run` from the rules; --next tags each step [Code]/[Cowork]
                         W3F (D-081): `hard` rules (GPU, tests, > 15 files, lock) make Code required — Cowork is an error; hard + a `split`
                         rule (connectors, artifacts, owner) → split, which needs run.handoff (error); `warn` = allowed, warned (Professor on Code)
+  job queue ........... (W5b, D-116) when Studio home's handoff/queue.json is found (--queue PATH, BIO_STUDIO_HOME, or a parent folder
+                        with handoff/ + repo/; never in CI): warns on a handoff with no queue row and no Committed line, a row whose handoff
+                        is missing, a `queued` step with no row, a needs loop or a placeholder clash (tools/dispatch/dispatch.py stale_check);
+                        --next adds a Queue line. Status `queued` = the step's work is a row in that queue (the Plan dates it like planned)
   title token ......... (TTG) W-title-token: a `title`/`chat` word longer than TITLE_TOKEN_MAX (12) or a joined word (letters glued by
                         / . _ + \\ : @ = or a camelCase hump) may split mid-word on #progress=plan/board at 640×360 with 125–200 % text;
                         GLOSSARY terms (bold or backticked) and numbers are exempt (warning — approximates layout-check midword, §7);
@@ -40,6 +44,7 @@ Run from the repo root:
   python tools/tracker/check.py --next          # W2: the schedule a chat reads first (rows, critical path, your inputs ranked)
   python tools/tracker/check.py --next --write  # … and refresh the auto block in STATUS § Next (--dry-run: show only)
   python tools/tracker/check.py --next --today 2026-11-22 --json   # plan from a date, as JSON
+  python tools/tracker/check.py --queue D:/Studio/handoff/queue.json   # W5b: also check the job queue (found by itself in a laptop clone)
 EDIT: vocabularies below (keep src/js/17-tracker.js TR_RULES in step — the in-app test compares them).
 """
 import argparse, copy, datetime as dt, json, math, re, shutil, subprocess, sys
@@ -50,7 +55,7 @@ DOCS = ROOT / "studio-docs"
 STEPS = DOCS / "build" / "steps.json"
 
 # EDIT: vocabularies (mirror TR_RULES in src/js/17-tracker.js)
-STATUSES = ["idea", "planned", "ready", "in progress", "gates", "owner check", "done", "parked", "proposed"]
+STATUSES = ["idea", "planned", "queued", "ready", "in progress", "gates", "owner check", "done", "parked", "proposed"]
 TYPES = ["Ideation", "Build", "Research", "Content", "Episode", "Review", "Fix", "Idea"]
 GATES = ["G-Sci", "G-Learn", "G-Story", "G-Art", "G-Eng", "G-A11y", "G-Owner"]
 GATE_STATES = ["open", "pass", "fail", "na"]
@@ -374,7 +379,7 @@ def check(doc, refs, only=None, lock=(None, None), now=None, todo_tokens=False):
 PLAN_DEF = {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "horizon": 120,
             "chats": {"Ideation": 0.5, "Build": 1, "Research": 1, "Content": 1, "Episode": 2, "Review": 0.5, "Fix": 0.5, "Idea": 1},
             "rows": ["lock", "gpu", "research", "owner", "prof"], "exclusive": ["lock", "gpu"], "met": ["done", "owner check"],
-            "running": ["in progress", "gates"], "waiting": ["ready", "planned"], "unplanned": ["idea", "parked", "proposed"]}
+            "running": ["in progress", "gates"], "waiting": ["ready", "planned", "queued"], "unplanned": ["idea", "parked", "proposed"]}
 USES = ["gpu", "research", "prof"]
 RUN_OUTCOMES = ["done", "partial", "stopped", "fail"]
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$")
@@ -918,6 +923,56 @@ def next_text(doc, P, lock):
     return "\n".join(out)
 
 
+# ---- W5b (D-116): the job queue in Studio home (tools/dispatch/dispatch.py owns its rules; this only reports) ----
+def find_queue(arg=None):
+    """Path of handoff/queue.json, or None (CI, a cloud clone): --queue, BIO_STUDIO_HOME, or a parent folder with handoff/ + repo/."""
+    import os
+    if arg:
+        return Path(arg)
+    if os.environ.get("BIO_STUDIO_HOME"):
+        return Path(os.environ["BIO_STUDIO_HOME"]) / "handoff" / "queue.json"
+    for p in ROOT.parents:
+        if (p / "handoff").is_dir() and (p / "repo").is_dir():
+            return p / "handoff" / "queue.json"
+    return None
+
+
+def dispatch_mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tracker_dispatch", ROOT / "tools" / "dispatch" / "dispatch.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def check_queue(doc, qpath):
+    """(warnings, the queue or None). A missing file is an empty queue; an unreadable one is one warning."""
+    if qpath is None:
+        return [], None
+    D = dispatch_mod()
+    try:
+        q = D.load_queue(Path(qpath).parent) if Path(qpath).name == D.QUEUE_FILE else (json.loads(Path(qpath).read_text(encoding="utf-8")))
+    except (D.QueueError, OSError, ValueError) as ex:
+        return [f"W-queue: {Path(qpath).name} not readable ({ex})"], None
+    by = {s["id"]: s for s in doc.get("steps", [])}
+    W = [f"W-queue: {e}" for e in D.validate(q, by)]
+    world = D.world_of(None, doc.get("steps", []), doc.get("owner"), None, (None, ""), None, D.scan_handoffs(Path(qpath).parent), 0)
+    world["now"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    W += [f"W-queue: {x['detail']}" for x in D.stale_check(q, world)]
+    return W, q
+
+
+def queue_line(q):
+    rows = [r for r in (q or {}).get("rows") or [] if isinstance(r, dict)]
+    if not rows:
+        return None
+    n = lambda st: [r.get("id") for r in rows if r.get("status") == st]
+    bits = [f"{k} {', '.join(map(str, v[:4]))}{' …' if len(v) > 4 else ''}" for k, v in (("running", n("running")), ("ready", n("ready")),
+                                                                                       ("waiting", n("waiting")), ("stopped", n("failed") + n("paused")))
+            if v]
+    return "- Queue (Studio home handoff\\queue.json): " + " · ".join(bits) + (" · PAUSED" if (q.get("state") or {}).get("paused") else "")
+
+
 AUTO_A, AUTO_B = "<!-- next:auto -->", "<!-- /next:auto -->"
 
 
@@ -1002,9 +1057,9 @@ def preview(doc, lock):
             col["Now"].append(s)
         elif st == "done":
             col["Done"].append(s)
-        elif st in ("ready", "planned") and not startable(s, by, lock[0]):
+        elif st in ("ready", "planned", "queued") and not startable(s, by, lock[0]):
             col["Ready"].append(s)
-        elif st in ("ready", "planned", "idea", "proposed"):
+        elif st in ("ready", "planned", "queued", "idea", "proposed"):
             col["Blocked"].append(s)
     for k, v in col.items():
         print(f"{k} ({len(v)}): " + ", ".join(f"{s['id']}" + (f" [{s['status']}]" if k == "Now" else "") for s in v))
@@ -1189,6 +1244,31 @@ def selftest(refs):
         ("title token: warning only, never an error", lambda: (lambda EW: not EW[0] and any("W-title-token" in w for w in EW[1]))(
             check(dict(copy.deepcopy(good), steps=[dict(copy.deepcopy(good["steps"][0]), title=cir2_old, unblocks=[])]), dict(refs, gloss=set())))),
     ]
+    # W5b (D-116): status `queued` is valid and dated like planned; the queue warnings fire (a temp Studio home)
+    import tempfile
+    qd = Path(tempfile.mkdtemp(prefix="tracker-queue-"))
+    try:
+        (qd / "orphan").mkdir()
+        (qd / "orphan" / "README.md").write_text("open\n", encoding="utf-8")
+        qrow = {"id": "J1", "title": "j", "kind": "commit", "step": "V1", "handoff": "gone", "prompt": None, "needs": [], "lane": "lock", "gate": [],
+                "status": "waiting", "attempts": 0, "last_run": None, "last_result": None, "created_by": "t", "notes": ""}
+        (qd / "queue.json").write_text(json.dumps({"schema": 1, "rows": [qrow], "state": {}, "results": [], "log": [], "applied": []}), encoding="utf-8")
+        qdoc = copy.deepcopy(good)
+        qdoc["steps"][1]["status"] = "queued"
+        qdoc["steps"].append(dict(copy.deepcopy(good["steps"][1]), id="V2", status="queued", needs=[], unblocks=[], inputs=[]))
+        QW = check_queue(qdoc, qd / "queue.json")[0]
+        QL = queue_line(check_queue(qdoc, qd / "queue.json")[1]) or ""     # the folder is removed before the cases run
+        tcases += [
+            ("W5b: status queued is valid", lambda: not [e for e in check(qdoc, refs)[0] if "status `queued`" in e]),
+            ("W5b: queued is dated like planned", lambda: "V1" in plan(qdoc, "2026-11-19")["dates"] and "queued" in PLAN_DEF["waiting"]),
+            ("W5b: handoff with no row and no Committed line warns", lambda: any("handoff orphan" in w for w in QW)),
+            ("W5b: row whose handoff is missing warns", lambda: any("handoff gone not found" in w for w in QW)),
+            ("W5b: queued step with no row warns", lambda: any("step V2 is queued" in w for w in QW) and not any("step V1 is queued" in w for w in QW)),
+            ("W5b: no queue file found → no queue warnings (CI)", lambda: check_queue(qdoc, None) == ([], None)),
+            ("W5b: --next Queue line", lambda: QL.endswith("waiting J1")),
+        ]
+    finally:
+        shutil.rmtree(qd, ignore_errors=True)
     for name, fn in tcases:
         n += 1
         hit = bool(fn())
@@ -1267,6 +1347,7 @@ def main():
     ap.add_argument("--next", action="store_true", help="W2: print the schedule (rows, critical path, ranked inputs); with --write also STATUS § Next auto block")
     ap.add_argument("--todo-tokens", action="store_true", help="TTG: also warn on to-do words that may break mid-word (one warning per step)")
     ap.add_argument("--today", help="W2: plan from this date (YYYY-MM-DD, default today IST)")
+    ap.add_argument("--queue", help="W5b: path of Studio home handoff/queue.json (default: found from this clone's folder, or none)")
     a = ap.parse_args()
     DBG = a.debug
     refs = load_refs()
@@ -1289,6 +1370,9 @@ def main():
         if DBG:
             print(json.dumps(P, ensure_ascii=False, indent=1))
         txt = next_text(doc, P, lock)
+        ql = queue_line(check_queue(doc, find_queue(a.queue))[1])
+        if ql and not a.json:
+            print(ql)   # printed, never written into STATUS (the queue is the laptop's; STATUS is shared)
         print(json.dumps(P, ensure_ascii=False) if a.json else txt)
         return write_next(txt, a.dry_run) if a.write else 0
     if a.write:
@@ -1303,6 +1387,7 @@ def main():
     lock = read_lock()
     E, W = check(doc, refs, a.only, lock, todo_tokens=a.todo_tokens)
     E += parity()
+    W += check_queue(doc, find_queue(a.queue))[0]
     if a.preview and not E:
         preview(doc, lock)
     if a.json:

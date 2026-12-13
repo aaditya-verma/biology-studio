@@ -3,6 +3,7 @@
 Owner doc: tools/dispatch/README.md. Run by the scheduled task `Bio · Dispatcher` (hourly), from the dispatcher's own clone.
 
 Each tick:
+  0. (W5b, D-116) runs the job queue — tools/dispatch/dispatch.py: owner commands, ready jobs (1 per lane), budget, out/live/dispatch.html;
   1. reads origin/main in THIS clone (<Studio home>/dispatch/clone) — the laptop clone is only looked at (git state) …
   2. runs the routine checks (report only: a failing check is a row, never a crash);
   3. lists every pipeline task (steps, open runs, handoffs, code-queue, scheduled tasks), read-only;
@@ -15,6 +16,7 @@ desk.json is PUBLIC: ids, states and counts only — no answer text, no local pa
   python tools/dispatch/desk.py --preview           # short text board; changes nothing
   python tools/dispatch/desk.py --only checks       # one section as JSON; changes nothing
   python tools/dispatch/desk.py --selftest          # temporary repos, no network
+  python tools/dispatch/desk.py --tick --poke       # a poke (a job ended): the same tick; a second poke within 5 min only logs (W5b)
   --debug  print every git command · --home <dir>  Studio home (default: found from this file, or BIO_STUDIO_HOME)
 Exit: 0 = tick done (failing checks are rows) · 1 = could not publish or commit · 2 = tick could not run.
 Lines starting `NOTIFY: ` are for the owner; each is printed once, until it changes.
@@ -28,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # EDIT: settings
 BRANCH = "desk-data"          # the only branch ever pushed
 REMOTE_FILE = "build/desk.json"
-SCHEMA = 1
+SCHEMA = 2                    # W5b (D-116): + `queue`; readers accept 1 and 2
 PUBLISH_H = 5                 # publish unchanged content after this long …
 STALE_H = 6                   # … so it stays under D-099's stale limit (readers compare generated_at)
 RUN_FLAG_H = 6                # an open run older than this is flagged
@@ -41,7 +43,7 @@ GH_TIMEOUT = 60
 HANDOFF_SKIP = {"code-queue.md", "desk-answers.json"}   # EDIT: handoff files read as something else
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 VOLATILE = ("generated_at", "age_h")      # never count as a content change
-SECTIONS = ("source", "now", "lock", "next", "inputs", "running", "slips", "ci", "checks", "pipeline", "answers")
+SECTIONS = ("source", "now", "lock", "next", "inputs", "running", "slips", "ci", "checks", "pipeline", "answers", "queue")
 STEPS_REL = "studio-docs/build/steps.json"
 DEBUG = False
 
@@ -64,14 +66,15 @@ def why_local(e):
 
 class Ctx:
     """Where things are. `now` and `ci_runs` can be replaced by the selftest."""
-    def __init__(self, root, home, now=None, ci_runs=None, tasks_dir=None, dry=False):
+    def __init__(self, root, home, now=None, ci_runs=None, tasks_dir=None, dry=False, poke=False):
         self.root, self.home = Path(root), Path(home)
         self.laptop = self.home / "repo" / "biology-studio"
         self.handoff = self.home / "handoff"
         self.out = self.root / "out" / "dispatch"
         self.tasks = Path(tasks_dir) if tasks_dir else Path.home() / ".claude" / "scheduled-tasks"
         self.now = now or dt.datetime.now(IST)
-        self.ci_runs, self.dry = ci_runs, dry
+        self.ci_runs, self.dry, self.poke = ci_runs, dry, poke
+        self.queue = None                              # (view, None) or (None, error) once the tick ran the queue (W5b)
         self.online = self.laptop_fetched = None       # None = not fetched (dry run or preview)
         self._chk = self._doc = self._plan = self._ci = None
 
@@ -431,7 +434,7 @@ def p_steps(ctx):
     for s in ctx.doc["steps"]:
         if s["type"] == "Idea" or s["status"] in ("done", "parked"):
             continue
-        wait = s["status"] in ("idea", "planned", "ready", "proposed")      # started steps wait for nothing here
+        wait = s["status"] in ("idea", "planned", "queued", "ready", "proposed")      # started steps wait for nothing here
         why = ctx.chk.startable(s, by, None) if wait else []
         if wait and s.get("lock") and holder and holder_chat(ctx, holder) != s["chat"]:
             why.append("the build lock")
@@ -708,8 +711,51 @@ def s_answers(ctx):
     return apply_answers(ctx, commit=False)["rows"]
 
 
+# ---- the job queue (W5b, D-116): tools/dispatch/dispatch.py; the tick is its only writer ----
+DISPATCH = load_module(Path(__file__).with_name("dispatch.py"), "desk_dispatch")
+
+
+def queue_world(ctx):
+    """What the queue rules see: lock, laptop clone, CI, handoffs, today's chat minutes (W2 calendar). Unknown = None, never a guess."""
+    try:
+        lock = "held" if lock_state(ctx, ctx.root)[0] else "free"
+    except Exception:
+        lock = None
+    try:
+        st, detail = c_laptop(ctx)
+        lap = (st == "pass", None if st == "pass" else "laptop clone: " + detail)
+    except Exception as e:
+        lap = (None, "laptop clone: " + why_public(e))
+    try:
+        st = c_ci(ctx)[0]
+        ci = True if st == "pass" else False if st == "fail" else None
+    except Exception:
+        ci = None
+    day_min = ctx.chk.plan_cal(ctx.doc)["day_min"][ctx.now.astimezone(IST).weekday()]
+    return DISPATCH.world_of(ctx.now, ctx.doc["steps"], ctx.doc.get("owner"), lock, lap, ci, DISPATCH.scan_handoffs(ctx.handoff), day_min)
+
+
+def run_queue(ctx):
+    """Once per tick: commands, ready jobs, the page. Dry run / preview: the same answer, nothing written."""
+    if ctx.queue is None:
+        try:
+            v, msgs = DISPATCH.tick(ctx.handoff, queue_world(ctx), dry=ctx.dry, poke=ctx.poke,
+                                    page=None if ctx.dry else ctx.laptop / "out" / "live" / "dispatch.html", pub=public)
+            ctx.queue = (v, None, msgs)
+        except Exception as e:
+            ctx.queue = (None, e, [])
+    return ctx.queue
+
+
+def s_queue(ctx):
+    v, e, _ = run_queue(ctx)
+    if e:
+        raise e if isinstance(e, DeskError) else DeskError(public(str(e)) if isinstance(e, DISPATCH.QueueError) else "queue not run", why_local(e))
+    return v
+
+
 FNS = dict(source=s_source, now=s_now, lock=s_lock, next=s_next, inputs=s_inputs, running=s_running, slips=s_slips,
-           ci=s_ci, checks=s_checks, pipeline=s_pipeline, answers=s_answers)
+           ci=s_ci, checks=s_checks, pipeline=s_pipeline, answers=s_answers, queue=s_queue)
 
 
 def build(ctx, only=None, answers=None):
@@ -885,6 +931,11 @@ def tick_body(ctx):
     except Exception as e:
         rc = 1
         msgs.append("Desk answers not read: " + why_local(e))
+    v, qe, qmsgs = run_queue(ctx)
+    msgs += qmsgs
+    if qe:
+        rc = 1
+        msgs.append("Job queue not run: " + why_local(qe))
     d = build(ctx, answers=ans["rows"] if ans else None)
     red = [r["id"] for r in (d["checks"] or []) if r["state"] == "fail"]
     if red:
@@ -931,6 +982,11 @@ def preview_text(d):
     p = d["pipeline"] or {}
     L.append(f"pipeline: steps {size(p.get('steps'))} · open handoffs {size((p.get('handoffs') or {}).get('open'))} · "
              f"queue {size((p.get('code_queue') or {}).get('open'))} · scheduled {size(p.get('scheduled'))}")
+    Q = d.get("queue")
+    if Q:
+        L.append("queue: " + ", ".join(f"{l} {x['running'] or ('held' if x['held'] else 'free')}" for l, x in Q["lanes"].items())
+                 + f" · rows {len(Q['rows'])} · next {', '.join(Q['next']) or 'none'}" + (" · PAUSED" if Q["paused"] else "")
+                 + (f" · {len(Q['errors'])} errors" if Q["errors"] else ""))
     L += [f"unknown {k}: {v}" for k, v in {**d["reasons"], **p.get("reasons", {})}.items()]
     return "\n".join(L)
 
@@ -1065,7 +1121,7 @@ def t_publish(f, case):
     main = git(f.origin, "rev-parse", "main")
     rc, out = f.run()
     d = f.remote()
-    case("first tick publishes", rc == 0 and d and d["schema"] == 1, out)
+    case("first tick publishes schema 2 with a queue section (W5b)", rc == 0 and d and d["schema"] == 2 and d["queue"]["rows"] == [], out)
     case("main is untouched, the branch holds one file", git(f.origin, "rev-parse", "main") == main and git(f.origin, "ls-tree", "-r", "--name-only", BRANCH).strip() == REMOTE_FILE)
     case("every section known", all(d[k] is not None for k in SECTIONS) and not d["reasons"], d["reasons"])
     case("next has dates and the tentative flag", {c["id"]: c["tentative"] for c in d["next"]} == {"T1": False, "T2": True} and all(c["start"] for c in d["next"]), d["next"])
@@ -1407,7 +1463,44 @@ def t_guards(f, case):
     case("a token in a URL is removed, the URL kept", got == "https://h/r", got)
 
 
-SELFTESTS = [t_publish, t_rejected, t_offline, t_ci, t_answers, t_bad_answers, t_blocked, t_restore, t_crlf, t_robust, t_checks, t_pipeline, t_guards]
+def t_queue(f, case):
+    """W5b (D-116): the tick runs the queue — handed-out jobs, commands, the page, the public view, broken files."""
+    Q = DISPATCH
+    row = lambda i, **k: dict({"id": i, "title": "Secret title", "kind": "build", "step": None, "handoff": None, "prompt": "secret prompt words",
+                               "chat": "Bio · Build · Hidden", "needs": [], "lane": "lock", "gate": [], "status": "waiting", "attempts": 0,
+                               "last_run": None, "last_result": None, "created_by": "t", "notes": ""}, **k)
+    qf = f.home / "handoff" / Q.QUEUE_FILE
+    Q.write_atomic(qf, {"schema": 1, "rows": [row("J1"), row("J2", lane="free", needs=["T1"])], "state": {}, "results": [], "log": [], "applied": []})
+    rc, out = f.run(dry=True)
+    case("queue: dry run writes neither queue.json nor the page", json.loads(qf.read_text())["rows"][0]["status"] == "waiting"
+         and not (f.lap / "out/live/dispatch.html").exists(), out)
+    rc, out = f.run()
+    q, d = json.loads(qf.read_text()), f.remote()
+    case("queue: a ready lock job is handed out by hand, one notice", q["rows"][0]["status"] == "running" and q["rows"][0]["hand"]
+         and out.count("NOTIFY: Ready, run by hand: J1") == 1, out)
+    case("queue: a job that needs an unfinished step waits, with the reason", d["queue"]["rows"][1]["why"] == ["waits for T1"], d["queue"]["rows"])
+    pub = json.dumps(d)
+    case("queue: no titles, prompts or chat names published", not any(x in pub for x in ("Secret title", "secret prompt", "Hidden")))
+    case("queue: the status page is written to the laptop clone, untracked", "J1" in (f.lap / "out/live/dispatch.html").read_text(encoding="utf-8") and not dirty_paths(f.lap))
+    rc, out = f.run(now=NOW + dt.timedelta(hours=1))
+    case("queue: the hand-out notice is not repeated", "Ready, run by hand" not in out, out)
+    Q.add_command(f.home / "handoff", "result", "J1", "done", by="Owner", now=NOW + dt.timedelta(hours=1))
+    Q.add_command(f.home / "handoff", "pause-all", by="Prof", now=NOW + dt.timedelta(hours=1))
+    rc, out = f.run(now=NOW + dt.timedelta(hours=2))
+    q, d = json.loads(qf.read_text()), f.remote()
+    case("queue: owner command applied, someone else's refused and logged", q["rows"][0]["status"] == "done" and not q["state"].get("paused")
+         and [c["state"] for c in d["queue"]["commands"]] == ["applied", "refused"], d["queue"]["commands"])
+    rc, out = f.run(now=NOW + dt.timedelta(hours=2, minutes=2), poke=True)
+    rc2, out2 = f.run(now=NOW + dt.timedelta(hours=2, minutes=4), poke=True)
+    case("queue: a second poke within 5 min only logs", json.loads(qf.read_text())["log"][-1]["state"] == "ignored", out2)
+    qf.write_text("{broken", encoding="utf-8")
+    rc, out = f.run(now=NOW + dt.timedelta(hours=3))
+    d = f.remote()
+    case("queue: broken queue.json → queue null + reason, snapshot still published, file kept", rc == 1 and d["queue"] is None
+         and "queue" in d["reasons"] and qf.read_text() == "{broken" and "NOTIFY: Job queue not run" in out, (rc, d["reasons"]))
+
+
+SELFTESTS = [t_publish, t_rejected, t_offline, t_ci, t_answers, t_bad_answers, t_blocked, t_restore, t_crlf, t_robust, t_checks, t_pipeline, t_guards, t_queue]
 
 
 def find_home(arg):
@@ -1432,6 +1525,7 @@ def main():
     ap.add_argument("--debug", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--home")
+    ap.add_argument("--poke", action="store_true")
     a = ap.parse_args()
     DEBUG = a.debug
     if a.selftest:
@@ -1440,7 +1534,7 @@ def main():
         ap.print_help()
         return 2
     try:
-        ctx = Ctx(ROOT, find_home(a.home), dry=a.dry_run or not a.tick)
+        ctx = Ctx(ROOT, find_home(a.home), dry=a.dry_run or not a.tick, poke=a.poke)
         if a.only:
             print(json.dumps(build(ctx, a.only), ensure_ascii=False, indent=1))
             return 0

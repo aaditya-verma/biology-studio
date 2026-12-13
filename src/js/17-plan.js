@@ -9,7 +9,7 @@
 const PLAN_DEF={"day_min":[180,180,180,180,180,360,360],"chat_min":60,"check_min":15,"input_min":10,"horizon":120,
   "chats":{"Ideation":0.5,"Build":1,"Research":1,"Content":1,"Episode":2,"Review":0.5,"Fix":0.5,"Idea":1},
   "rows":["lock","gpu","research","owner","prof"],"exclusive":["lock","gpu"],"met":["done","owner check"],
-  "running":["in progress","gates"],"waiting":["ready","planned"],"unplanned":["idea","parked","proposed"]};
+  "running":["in progress","gates"],"waiting":["ready","planned","queued"],"unplanned":["idea","parked","proposed"]};
 
 function planDay(iso,add){const [y,m,d]=iso.split('-').map(Number),t=new Date(Date.UTC(y,m-1,d+add));
   return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0');}

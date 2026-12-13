@@ -53,6 +53,9 @@ function appTests(){
   t('desk: route + demo only in testing mode',parseHash('#progress=desk').view==='desk'&&hashOf(parseHash('#progress=desk'))==='progress=desk'&&parseHash('#progress=desk&desk=nope').fx===undefined&&(parseHash('#progress=desk&desk=stale').fx==='stale')===!!FLAGS.test);   // W6
   t('desk: IST time both ways',dkMs('2026-11-27 11:22 IST')===Date.UTC(2026,10,27,5,52)&&dkIst(Date.UTC(2026,10,27,5,52))==='2026-11-27 11:22 IST'&&dkMs('')===null&&dkWhen('2026-11-27 11:22 IST')==='27 Nov, 11:22');
   t('desk: tentative = todo line 1 (as check.py)',trTent({todo:['Tentative — firm up']})&&trTent({todo:['tentative x']})&&!trTent({todo:['x','Tentative']})&&!trTent({todo:[]})&&!trTent(null));
+  t('desk: schema 2 + queue read, a bad queue refused (W5b)',dkShape({schema:2,queue:{rows:[],lanes:{}}})&&dkShape({schema:2,queue:null})&&dkShape({schema:1})&&!dkShape({schema:2,queue:{rows:'x',lanes:{}}})&&!dkShape({schema:3}));
+  t('tracker: queued status has words, a slug and is dated like planned (W5b)',TR_RULES.statuses.includes('queued')&&STR.tr.st.queued&&STR.tr.stShort.queued&&STR.tr.stHelp.queued&&TR_SLUG.queued==='queued'&&PLAN_DEF.waiting.includes('queued'));
+  t('desk: queue words + copy line',STR.tr.dk.q.T&&STR.tr.dk.q.old&&dkCmd('--run-now R1F')==='python tools/dispatch/dispatch.py --run-now R1F'&&['waiting','ready','running','done','failed','paused','skipped'].every(k=>STR.tr.dk.q.st[k]));
   t('desk: words for every section',['snapT','lockT','nowT','nextT','inT','runsT','slipsT','ciT','chkT','pipeT','ansT'].every(k=>STR.tr.dk[k])&&STR.tr.v.desk&&STR.tr.pl.tent);
   t('plan: scheduler loaded',typeof trPlan==='function'&&PLAN_DEF.rows.length===5&&PLAN_DEF.rows.every(r=>STR.tr.pl.rows[r]));
   (()=>{const d={queue:['B'],steps:[{id:'A',type:'Build',status:'done',lock:true,needs:[],inputs:[]},{id:'B',type:'Build',status:'planned',lock:true,needs:['A'],inputs:[]},
@@ -71,7 +74,7 @@ function appTests(){
       fl=trSurface(d,{type:'Research',run:{on:'Cowork',why:'x',files:20}}),cw=trSurface(d,{type:'Research',run:{on:'Cowork',why:'x',traits:['connectors']}});
     t('surface: W3F professor default + warn, split, hard files',p.on==='Cowork'&&!p.warn&&pc.warn&&pc.fit&&sp.allowed.join()==='split'&&sp.fit&&sp.hard
       &&fl.hard&&trRunOff(fl)&&!cw.hard&&cw.on==='Cowork'&&cw.fit&&typeof STR.tr.pl.runWarn==='function'&&STR.tr.pl.runHard);})();
-  t('tracker rules',TR_RULES.statuses.length===9&&TR_RULES.met.join()==='owner check,done'&&Object.keys(TR_SLUG).length===9&&TR_RULES.statuses.every(s=>STR.tr.st[s]&&STR.tr.stShort[s]&&STR.tr.stHelp[s]));
+  t('tracker rules',TR_RULES.statuses.length===10&&TR_RULES.met.join()==='owner check,done'&&Object.keys(TR_SLUG).length===10&&TR_RULES.statuses.every(s=>STR.tr.st[s]&&STR.tr.stShort[s]&&STR.tr.stHelp[s]));
   (()=>{const S=[{id:'A',status:'done',needs:[],inputs:[]},{id:'B',status:'owner check',needs:['A'],inputs:[]},{id:'C',status:'ready',needs:['B'],inputs:[],lock:true,chat:'Bio · Build · C'},
       {id:'D',status:'planned',needs:['C'],inputs:[{id:'D.q1',status:'open',blocks:true}]}],by={};S.forEach(s=>by[s.id]=s);
     t('can start when needs met (owner check counts)',trBlockers(by.C,by,{text:null}).length===0);

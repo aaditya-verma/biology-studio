@@ -219,6 +219,7 @@ def hub(out=OUT):
     page = (f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live runs</title>'
             + (f'<meta http-equiv="refresh" content="{REFRESH}">' if live else "") + CSS
             + f'<h1>Live runs</h1><p>updated {time.strftime("%H:%M:%S")}{" · refreshes every %d s" % REFRESH if live else ""} · open a run for its output and screenshots</p>'
+            + ('<p><a href="dispatch.html">Dispatcher queue</a> — the job queue, written each Dispatcher tick (W5b; buttons: dispatch.py --serve)</p>' if (Path(out) / "dispatch.html").exists() else "")
             + f'<table><tr><th>Run</th><th>State</th><th>Started</th><th>Elapsed</th><th>Shots</th></tr>{tr}</table>')
     write_atomic(Path(out) / "index.html", page)
 
@@ -298,6 +299,9 @@ def selftest():
             and (live / "run-index.html").exists() and "Live runs" in (live / "index.html").read_text(encoding="utf-8"))
         h = (live / "index.html").read_text(encoding="utf-8")
         chk("hub lists every run", all(s in h for s in ("self pass", "self fail", "self attach", "self missing")))
+        chk("hub: no queue link until the Dispatcher wrote dispatch.html (W5b)", 'href="dispatch.html"' not in h)
+        (live / "dispatch.html").write_text("x", encoding="utf-8"); hub(live)
+        chk("hub links the queue page once it exists (W5b)", 'href="dispatch.html"' in (live / "index.html").read_text(encoding="utf-8"))
     print(("PASS" if ok else "FAIL") + ": live selftest")
     return 0 if ok else 1
 
