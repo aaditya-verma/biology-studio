@@ -263,7 +263,8 @@ function trDeskView(){const T=STR.tr.dk,d=DK.d,by=trBy(),L=STR.tr.pl;
   const live=`<p class="xs mut">${esc(T.lockLive(TR.lock.text||T.lockFree))}</p>`;
   const K=d.lock,lock=(K==null?unk('lock'):K.state==='free'?`<p>${esc(T.lockFree)}</p>`
     :`<p>${esc(T.lockHeld(K.chat||'?',K.since?dkWhen(K.since):''))}${K.age_h!=null?' · '+esc(T.age(K.age_h)):''}</p>${K.old?`<p class="banner bad">${esc(T.lockOld)}</p>`:''}${K.since_reason?`<p class="xs mut">${esc(K.since_reason)}</p>`:''}`)+live;
-  const nowB=d.now==null?unk('now'):list(d.now.map(c=>item(c.id,c.id,nm(c.id)||c.title||'',esc(row(c.row))+' · '+esc(stw(c.status)))));
+  const qRun=d.queue&&Array.isArray(d.queue.rows)?d.queue.rows.filter(r=>r&&r.status==='running').length:0;   // G-Art r2: Now and the queue never contradict
+  const nowB=d.now==null?unk('now'):d.now.length?list(d.now.map(c=>item(c.id,c.id,nm(c.id)||c.title||'',esc(row(c.row))+' · '+esc(stw(c.status))))):qRun?`<p class="sm mut">${esc(T.q.nowQ(qRun))}</p>`:none;
   const nextB=d.next==null?unk('next'):list(d.next.map(c=>item(c.id,c.id,nm(c.id)||c.title||'',esc(c.start?L.when(trDay(c.start),trDay(c.end||c.start)):L.noDate)+' · '+esc(row(c.row))+(c.tentative?` <span class="badge">${esc(L.tent)}<span class="sr"> — ${esc(L.tentHelp)}</span></span>`:'')+(c.slipped?bad(L.slipped):''),c.tentative?'tent':'')));
   const inB=d.inputs==null?unk('inputs'):more(d.inputs.map(x=>item(x.step,x.id,nm(x.step),esc(STR.tr.kind[x.kind]||x.kind||'')+' · '+esc(T.unblocksN(x.unblocks||0))+(x.blocks?bad(T.blocks):''))),5);
   const runB=d.running==null?unk('running'):list(d.running.map(r=>item(r.step,r.step,r.chat||nm(r.step),esc(dkWhen(r.start))+' · '+esc(T.runAge(r.age_h))+(r.old?' ·'+bad(T.runOld):'')+(r.old_reason?' · '+esc(r.old_reason):''))));
@@ -365,8 +366,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-trac
   if(a==='reply'){const x=trInputs()[+b.dataset.i];if(x)txt=T.replyText(x.id,x.step.chat,x.text);}
   if(a==='copyq')txt=b.dataset.cmd||'';   // W5b: a Dispatcher command line — run it on the laptop or paste it into any chat
   if(!txt)return;
-  try{await navigator.clipboard.writeText(txt);toast(STR.copied);}catch(_){$('#editT').textContent=T.copyByHand;$('#editChat').textContent=a==='copyp'?trBy()[ROUTE.id].chat:a==='copyq'?T.dk.q.where:((trInputs()[+b.dataset.i]||{}).step||{}).chat||'';if(a==='copyq'){const L=$('#editChatL'),X=$('#editTxt');L.textContent=T.dk.q.whereL;X.setAttribute('aria-label',T.dk.q.cmdL);   /* G-A11y round 1: a command, not a chat name */
-      $('#editdlg').addEventListener('close',()=>{L.textContent=STR.editChat;X.setAttribute('aria-label',STR.editT);},{once:true});}$('#editTxt').value=txt;$('#editMsg').textContent=STR.copyFail;$('#editdlg').showModal();}
+  try{await navigator.clipboard.writeText(txt);toast(STR.copied);}catch(_){$('#editT').textContent=T.copyByHand;$('#editChat').textContent=a==='copyp'?trBy()[ROUTE.id].chat:a==='copyq'?T.dk.q.where:((trInputs()[+b.dataset.i]||{}).step||{}).chat||'';if(a==='copyq'){const L=$('#editChatL'),X=$('#editTxt');const C=$('#editCopy');L.textContent=T.dk.q.whereL;X.setAttribute('aria-label',T.dk.q.cmdL);C.textContent=T.dk.q.copyCmd;   /* G-A11y round 1: a command, not a chat name */
+      $('#editdlg').addEventListener('close',()=>{L.textContent=STR.editChat;X.setAttribute('aria-label',STR.editT);C.textContent=STR.copy;},{once:true});}$('#editTxt').value=txt;$('#editMsg').textContent=STR.copyFail;$('#editdlg').showModal();}
   dlog('tracker','copied',a,txt.length,'chars');});
 let trRz=0;addEventListener('resize',()=>{clearTimeout(trRz);trRz=setTimeout(()=>{if(ROUTE.name==='progress'&&(ROUTE.view||'map')==='map'&&TR.D)trDrawMap();},120);});
 onDevice(()=>{if(!(ROUTE.name==='progress'&&(ROUTE.view||'map')==='map'&&TR.D))return;   // keep the focused node and the map's sideways scroll across the redraw

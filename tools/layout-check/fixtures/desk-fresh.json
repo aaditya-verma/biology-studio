@@ -1145,7 +1145,7 @@
     "since": null,
     "why": [
      "waiting on you: LD1.q1",
-     "gate gpu_idle: GPU state unknown here"
+     "the GPU must be idle: GPU state unknown here"
     ]
    },
    {
@@ -1178,9 +1178,7 @@
     "run_now": false,
     "hand": false,
     "since": null,
-    "why": [
-     "failed — resume or retry it"
-    ]
+    "why": []
    },
    {
     "id": "M1V8",

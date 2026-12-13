@@ -195,7 +195,7 @@ const STR={
         cpRunNow:'Run now', cpResume:'Resume', cpRetry:'Retry', cpRunNext:'Run next', cpPauseAll:'Pause all', cpResumeAll:'Resume all',
         cpHold:l=>'Keep '+l+' free', cpRelease:l=>'Release '+l, cpIgnore:'No cap today', cpReset:'Reset today’s cap',
         cpFor:i=>'for '+i+' — copies the command', cpSr:'— copies the command',
-        where:'Run on the laptop (dispatcher clone), or paste into any chat', whereL:'Where:', cmdL:'Command'},
+        where:'Run on the laptop (dispatcher clone), or paste into any chat', whereL:'Where:', cmdL:'Command', copyCmd:'Copy command', nowQ:n=>'No step chat — '+n+' job'+(n===1?'':'s')+' running in the Job queue below'},
       ansT:'Pending answers', ansHelp:'your answers from the Desk chat, waiting for the Dispatcher to commit them (you push with sync.bat)', ans:{queued:'queued',committed:'committed',bad:'not accepted'}},
     pl:{lead:'Estimated dates. The order stays fixed (D-047); dates move with today, each step’s status, its runs and your calendar.',
       tent:'tentative', tentHelp:'not scoped yet — dates are rough until its prompt is written (D-099)',

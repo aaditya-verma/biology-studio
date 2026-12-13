@@ -1493,6 +1493,12 @@ def t_queue(f, case):
     rc, out = f.run(now=NOW + dt.timedelta(hours=2, minutes=2), poke=True)
     rc2, out2 = f.run(now=NOW + dt.timedelta(hours=2, minutes=4), poke=True)
     case("queue: a second poke within 5 min only logs", json.loads(qf.read_text())["log"][-1]["state"] == "ignored", out2)
+    Q.write_atomic(qf, {"schema": 1, "rows": [row("Meeting with Priya"), row("J3", step="Dr Rao grant", needs=["finish the grant for Dr Rao"])],
+                        "state": {}, "results": [], "log": [], "applied": []})
+    rc, out = f.run(now=NOW + dt.timedelta(hours=2, minutes=30))
+    pub = json.dumps(f.remote(), ensure_ascii=False)
+    case("queue: a hand-typed bad queue.json publishes no free text — ids checked, errors as a count (G-Eng r2)",
+         "Rao" not in pub and "Priya" not in pub and "error" in json.dumps(f.remote()["queue"]["errors"]), pub[:300])
     qf.write_text("{broken", encoding="utf-8")
     rc, out = f.run(now=NOW + dt.timedelta(hours=3))
     d = f.remote()

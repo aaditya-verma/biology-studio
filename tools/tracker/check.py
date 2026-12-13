@@ -962,7 +962,7 @@ def check_queue(doc, qpath):
         W += [f"W-queue: {x['detail']}" for x in D.stale_check(q, world)]
     except Exception as ex:          # noqa: BLE001 — report, never stop the guard
         return [f"W-queue: {Path(qpath).name} could not be checked ({type(ex).__name__})"], None
-    return W, (q if isinstance(q, dict) else None)
+    return W, (q if isinstance(q, dict) and not D.validate(q, by) else None)      # an invalid queue has no Queue line (G-Eng r2 S3)
 
 
 def queue_line(q):

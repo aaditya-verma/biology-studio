@@ -46,6 +46,8 @@ GATES = {   # EDIT: a row's own gates (`gate` list) — each must pass before th
     "handoff_ready": "the row's handoff folder has a README and no Committed line",
     "gpu_idle": "the laptop GPU is idle (nvidia-smi; Part 2 — unknown in the cloud)",
 }
+GATE_WORD = {"ci_green": "CI must be green", "lock_free": "the build lock must be free", "no_open_build_run": "no open build run",
+             "handoff_ready": "its handoff must be ready", "gpu_idle": "the GPU must be idle"}    # EDIT: how a gate reads in a waiting reason
 MAX_ATTEMPTS = 2          # 2 failures → paused + notify (item 4)
 COOL_MIN = 10             # minutes between two starts (item 11)
 POKE_MIN = 5              # a poke within this many minutes of the last one is ignored (logged)
@@ -146,7 +148,11 @@ def file_lock(p, wait_s=10):
             fd = os.open(lk, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             break
         except FileExistsError:
-            if time.time() - lk.stat().st_mtime > 60:
+            try:
+                old = time.time() - lk.stat().st_mtime > 60
+            except FileNotFoundError:           # released between the two calls: try again (G-Eng r2 S1)
+                continue
+            if old:
                 lk.unlink(missing_ok=True)
             elif time.time() - t0 > wait_s:
                 raise QueueError("the commands file is busy — try again")
@@ -187,6 +193,11 @@ def validate(q, steps_by=None):
     for k, t in (("state", dict), ("applied", list), ("log", list), ("results", list)):
         if k in q and not isinstance(q[k], t):
             E.append(f"queue.json: `{k}` must be {'an object' if t is dict else 'a list'}")
+    st = q.get("state") if isinstance(q.get("state"), dict) else {}
+    if "hold" in st and not (isinstance(st["hold"], list) and all(x in LANES for x in st["hold"])):
+        E.append("queue.json: state.hold must be a list of lanes")
+    if "budget" in st and not isinstance(st["budget"], dict):
+        E.append("queue.json: state.budget must be an object")
     if E:
         return E
     ids = [r.get("id") if isinstance(r, dict) else None for r in q["rows"]]
@@ -447,12 +458,12 @@ def blockers(row, q, world, rows_by, busy):
     for g in row.get("gate") or []:
         ok, w = gate_ok(g, row, world)
         if not ok:
-            why.append(f"gate {g}: {w}")
+            why.append(f"{GATE_WORD.get(g, g)}: {w}")
     lane = row.get("lane")
     if lane in (q["state"].get("hold") or []):
-        why.append(f"{lane} lane held for you")
+        why.append(f"{LANE_NAME.get(lane, lane)} held for you")
     if lane in busy:
-        why.append(f"{lane} lane busy: {busy[lane]}")
+        why.append(f"{LANE_NAME.get(lane, lane)} busy: {busy[lane]}")
     if lane == "lock":
         if world["lock"] != "free":
             why.append("the build lock is held" if world["lock"] == "held" else "lock state unknown")
@@ -587,7 +598,7 @@ def decide(q, world, poke=False):
     rows_by = {r["id"]: r for r in q["rows"]}
     # finished by themselves
     for r in q["rows"]:
-        if r["status"] in ("waiting", "ready", "running", "failed") and is_done(r, world, rows_by):
+        if r["status"] in ("waiting", "ready", "running", "failed", "paused") and is_done(r, world, rows_by):
             if r["status"] == "running":
                 finish(q, r, "done", world, "its step or handoff finished")
             else:
@@ -601,12 +612,12 @@ def decide(q, world, poke=False):
         if r["status"] in ("done", "skipped", "running", "paused"):
             continue
         if r["status"] == "failed":
-            why[r["id"]] = ["failed — resume or retry it"]
+            why[r["id"]] = []          # the "failed" badge says it; the action is Retry / Resume (G-Art r2)
             red.append(r["id"])
             continue
         b = blockers(r, q, world, rows_by, busy)
         if r["lane"] in lanes_started:
-            b.append(f"{r['lane']} lane: {lanes_started[r['lane']]} started this tick")
+            b.append(f"{LANE_NAME.get(r['lane'], r['lane'])}: {lanes_started[r['lane']]} started this tick")
         if b:
             r["status"] = "waiting"
             why[r["id"]] = b
@@ -663,56 +674,80 @@ def stale_check(q, world):
     if H is not None:
         for r in rows:
             if isinstance(r.get("handoff"), str) and r.get("status") not in ("done", "skipped") and r["handoff"] not in H:
-                out.append({"id": "missing_files", "detail": f"{r.get('id')}: handoff {r['handoff']} not found"})
+                out.append({"id": "missing_files", "detail": f"{safe_id(r.get('id'))}: handoff {safe_name(r['handoff'])} not found"})
         named = {r.get("handoff") for r in rows if isinstance(r.get("handoff"), str)}
         for n, h in H.items():
             if not h["committed"] and n not in named and n not in ORPHAN_SKIP:
-                out.append({"id": "orphan_handoff", "detail": f"handoff {n}: no queue row and no Committed line"})
+                out.append({"id": "orphan_handoff", "detail": f"handoff {safe_name(n)}: no queue row and no Committed line"})
         seen = {}
         for n, h in sorted(H.items()):
             if h["committed"]:
                 continue
             for p in sorted(h["placeholders"]):
                 if p in seen and seen[p] != n:
-                    out.append({"id": "placeholder_clash", "detail": f"{p} in handoffs {seen[p]} and {n}"})
+                    out.append({"id": "placeholder_clash", "detail": f"{p} in handoffs {safe_name(seen[p])} and {safe_name(n)}"})
                 seen.setdefault(p, n)
     for c in cycles(rows):
-        out.append({"id": "needs_loop", "detail": " → ".join(c)})
+        out.append({"id": "needs_loop", "detail": " → ".join(safe_id(x) for x in c)})
     for s in world["steps"].values():
         if isinstance(s, dict) and s.get("status") == "queued" and not any(r.get("step") == s["id"] for r in rows):
-            out.append({"id": "queued_no_row", "detail": f"step {s['id']} is queued but has no queue row"})
+            out.append({"id": "queued_no_row", "detail": f"step {safe_id(s['id'])} is queued but has no queue row"})
     for r in rows:
         last = parse_stamp(r.get("last_run"))
         if r.get("status") == "running" and last and world["now"] - last > dt.timedelta(hours=RUN_FLAG_H):
-            out.append({"id": "long_running", "detail": f"{r.get('id')}: running over {RUN_FLAG_H} h"})
+            out.append({"id": "long_running", "detail": f"{safe_id(r.get('id'))}: running over {RUN_FLAG_H} h"})
     return out
 
 
 # ---- the public view (desk.json schema 2 `queue`; ids, states and counts only) ----
+RESULT_RE = re.compile(r"^(started( \(run now\))?( — by hand)?|done|(failed|partial) \(\d+/\d+\))$")   # = finish() + start() wording
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$")    # a handoff folder name safe to show
+
+
+def safe_id(x):
+    """A row / step id as published: only a well-formed id, else '?' (a hand edit's free text never leaves the laptop; G-Eng r2 M1)."""
+    return x if isinstance(x, str) and ID_RE.match(x) else "?"
+
+
+def safe_name(x):
+    return x if isinstance(x, str) and NAME_RE.match(x) else "?"
+
+
 def view(q, world, res, stale, pub=lambda s: s):
+    """The public view: ids, states and counts only. Every field is checked against its allowed form; free text never goes out."""
     if not isinstance(q, dict):
         q = {}
     st = q.get("state") if isinstance(q.get("state"), dict) else {}
     b = st.get("budget") if isinstance(st.get("budget"), dict) else {}
+    hold = st.get("hold") if isinstance(st.get("hold"), list) else []
     rows = [r for r in q.get("rows") or [] if isinstance(r, dict)] if isinstance(q.get("rows"), list) else []
-    P = lambda x: pub(x) if isinstance(x, str) else None          # every text from the file goes through pub() (G-Eng nit)
+    P = lambda x: pub(x) if isinstance(x, str) else None
     R_ = lambda a: [x for x in a if isinstance(x, dict)] if isinstance(a, list) else []
-    lanes = {l: {"running": next((r["id"] for r in rows if r.get("status") == "running" and r.get("lane") == l), None),
-                 "held": l in (st.get("hold") or [])} for l in LANES}
-    nxt = [r["id"] for r in rows if r.get("status") in ("ready", "waiting")][:5]
+    one = lambda x, ok: x if x in ok else "?"
+    num = lambda x: x if isinstance(x, int) and not isinstance(x, bool) and x >= 0 else 0
+    E = res.get("errors") or []
+    why = res.get("why") if isinstance(res.get("why"), dict) and not E else {}       # reasons only for a valid queue (ids checked)
+    lanes = {l: {"running": next((safe_id(r.get("id")) for r in rows if r.get("status") == "running" and r.get("lane") == l), None),
+                 "held": l in hold} for l in LANES}
+    nxt = [safe_id(r.get("id")) for r in rows if r.get("status") in ("ready", "waiting")][:5]
     return {
-        "rows": [{"id": r.get("id"), "kind": r.get("kind"), "lane": r.get("lane"), "status": r.get("status"), "step": r.get("step"),
-                  "needs": [x for x in r.get("needs") or [] if isinstance(x, str)], "attempts": r.get("attempts", 0),
-                  "run_now": bool(r.get("run_now")), "hand": bool(r.get("hand")), "since": pub(r["last_run"]) if isinstance(r.get("last_run"), str) else None,
-                  "why": [pub(w) for w in (res.get("why") or {}).get(r.get("id"), [])]} for r in rows],
+        "rows": [{"id": safe_id(r.get("id")), "kind": one(r.get("kind"), KINDS), "lane": one(r.get("lane"), LANES),
+                  "status": one(r.get("status"), ROW_STATES), "step": safe_id(r["step"]) if r.get("step") is not None else None,
+                  "needs": [safe_id(x) for x in r.get("needs")] if isinstance(r.get("needs"), list) else [], "attempts": num(r.get("attempts", 0)),
+                  "run_now": bool(r.get("run_now")), "hand": bool(r.get("hand")),
+                  "since": P(r["last_run"]) if isinstance(r.get("last_run"), str) and parse_stamp(r["last_run"]) else None,
+                  "why": [pub(w) for w in why.get(r.get("id"), [])] if isinstance(r.get("id"), str) else []} for r in rows],
         "next": nxt, "lanes": lanes, "paused": bool(st.get("paused")), "hand_only": HAND_ONLY,
-        "budget": {"date": b.get("date"), "jobs": b.get("jobs", 0), "jobs_cap": b.get("jobs_cap"), "minutes": b.get("minutes", 0),
-                   "minutes_cap": b.get("minutes_cap"), "ignore": bool(b.get("ignore")), "cool_min": COOL_MIN,
-                   "night": list(NIGHT) if NIGHT else None},
-        "errors": [pub(e) for e in res.get("errors") or []],
+        "budget": {"date": P(b.get("date")), "jobs": num(b.get("jobs", 0)), "jobs_cap": b.get("jobs_cap") if isinstance(b.get("jobs_cap"), int) else None,
+                   "minutes": num(b.get("minutes", 0)), "minutes_cap": b.get("minutes_cap") if isinstance(b.get("minutes_cap"), int) else None,
+                   "ignore": bool(b.get("ignore")), "cool_min": COOL_MIN, "night": list(NIGHT) if NIGHT else None},
+        # the errors themselves quote the file — published as a count; the laptop page and --check show them in full
+        "errors": [f"{len(E)} error{'s' if len(E) != 1 else ''} in queue.json — nothing starts; run dispatch.py --check on the laptop"] if E else [],
         "stale": [{"id": x["id"], "detail": pub(x["detail"])} for x in stale],
-        "results": [{"id": P(x.get("id")), "result": P(x.get("result")), "at": P(x.get("at"))} for x in R_(q.get("results"))[-RESULTS_N:]],
-        "commands": [{"cmd": P(x.get("cmd")), "job": P(x.get("job")), "state": P(x.get("state")), "reason": P(x.get("reason")),
+        "results": [{"id": safe_id(x.get("id")), "result": x["result"] if isinstance(x.get("result"), str) and RESULT_RE.match(x["result"]) else "?",
+                     "at": P(x.get("at"))} for x in R_(q.get("results"))[-RESULTS_N:]],
+        "commands": [{"cmd": one(x.get("cmd"), list(CMDS) + ["poke", "?"]), "job": safe_id(x.get("job")) if x.get("job") is not None else None,
+                      "state": one(x.get("state"), ("applied", "refused", "ignored")), "reason": P(x.get("reason")),   # tick-written fixed wording
                       "at": P(x.get("at"))} for x in R_(q.get("log"))[-LOG_N:]],
     }
 
@@ -739,12 +774,20 @@ def tick(handoff, world, dry=False, poke=False, page=None, pub=lambda s: s):
         except QueueError:
             now_q = None
         if now_q != q0:          # a hand edit landed during the tick: keep it, apply nothing now (G-Eng S6)
+            msgs = [m for m in msgs if not m.startswith("Ready, run by hand:")]     # that start was not saved (G-Eng r2 N8)
             msgs.append("queue.json changed during the tick — not saved; the next tick applies the commands")
+            v = view(q0, world, {"errors": [], "why": {}}, stale, pub)
         else:
             write_atomic(handoff / QUEUE_FILE, q)
-            msgs += prune_commands(handoff, set(q.get("applied") or []))
+            try:         # queue.json is saved: from here a failure is a note, never a lost hand-out (G-Eng r2 S1)
+                msgs += prune_commands(handoff, set(q.get("applied") or []))
+            except Exception as e:          # noqa: BLE001
+                msgs.append(f"Owner commands not tidied ({type(e).__name__}) — they stay applied once")
     if not dry and page:
-        write_page(page, v, world["now"])
+        try:
+            write_page(page, v, world["now"], errors=res["errors"])
+        except Exception as e:          # noqa: BLE001
+            msgs.append(f"Queue page not written ({type(e).__name__}) — the queue itself ran")
     return v, msgs
 
 
@@ -776,14 +819,14 @@ PAGE_CSS = """<style>
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-size:1rem;line-height:1.45;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
 main{max-width:1100px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right)) 32px max(12px,env(safe-area-inset-left))}
 h1{font-size:1.4rem;margin:.3em 0}h2{font-size:1.1rem;margin:0 0 .4em}p{margin:.3em 0}
-.grid{columns:2 22rem;column-gap:12px}
+.grid{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start}
 section{break-inside:avoid;display:block;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 section.you{border:2px solid var(--bad)}
 .mut{color:var(--mut)}.sm{font-size:.9rem}.mono{font-family:ui-monospace,Consolas,monospace}
 .badge{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 .5em;font-size:.85rem;margin-left:.3em}
 .bad{color:var(--bad)}
 ul{list-style:none;margin:0;padding:0}li{padding:8px 0;border-top:1px solid var(--line)}li:first-child{border-top:0}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}form{margin:0;display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}form{margin:0;display:inline-flex;gap:6px;flex-wrap:wrap;align-items:end;max-width:100%}
 .move{display:inline-flex;gap:2px}.move button{padding:0 10px}
 button,input{font:inherit;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--mut);background:var(--card);color:var(--fg);padding:0 14px;max-width:100%}
 button{cursor:pointer;border-color:var(--line-strong);font-weight:600}button.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -792,8 +835,8 @@ details.more>summary{display:inline-flex;align-items:center;min-height:44px;min-
 details.more>summary::before{content:'▸';margin-right:.35em}details.more[open]>summary::before{content:'▾'}details.more[open]{flex-basis:100%}details.more .acts{margin-top:2px}
 .field{display:flex;flex-direction:column;gap:2px;max-width:100%}.field label{font-size:.9rem;color:var(--mut)}
 button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
-a{color:var(--plum)}output{display:block;margin-top:8px}output:empty{display:none}code{word-break:break-all}
-.said{border-left:4px solid var(--plum);padding:6px 10px;background:color-mix(in srgb,var(--plum) 8%,transparent)}.said.bad{border-color:var(--bad)}
+a{color:var(--plum)}output{display:block;margin-top:8px}output.said:empty{margin:0;padding:0;border:0;background:none}code{word-break:break-all}
+.said{border-left:4px solid var(--plum);padding:6px 10px;background:color-mix(in srgb,var(--plum) 8%,transparent)}.said.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
 .banner{border-left:4px solid var(--bad);padding:6px 10px;background:color-mix(in srgb,var(--bad) 8%,transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>"""
@@ -802,15 +845,17 @@ PAGE_JS = """<script>
 // The answer shows right under the button pressed (G-A11y round 1), with a Copy button for the command line.
 (function(){var dbg=/[?&]debug=1/.test(location.search);
 function q(a){return '"'+String(a).replace(/["`$\\\\]/g,'')+'"';}
-function say(f,t,cli){var box=f.closest('li,section'),o=box.querySelector(':scope > output.said')||box.appendChild(document.createElement('output'));
-  o.className='said'+(cli?' bad':'');o.setAttribute('role','status');o.textContent=t;
-  if(cli){var c=document.createElement('code');c.textContent=cli;var b=document.createElement('button');b.type='button';b.textContent='Copy';
-    b.addEventListener('click',function(){(navigator.clipboard?navigator.clipboard.writeText(cli):Promise.reject()).then(function(){b.textContent='Copied';},function(){var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — copy it';});});
+function box(f){var x=f.closest('li,section'),o=x.querySelector(':scope > output.said');
+  if(!o){o=document.createElement('output');o.className='said';o.setAttribute('role','status');x.appendChild(o);}return o;}   // made empty first, so the first answer is read out (G-A11y r2)
+function say(f,t,cli){var o=box(f);
+  o.className='said'+(cli?' bad':'');o.textContent=t;
+  if(cli){var c=document.createElement('code');c.textContent=cli;var b=document.createElement('button');b.type='button';b.textContent='Copy';var sp=document.createElement('span');sp.className='sr';sp.textContent=' command '+cli.slice(cli.indexOf('.py ')+4);b.appendChild(sp);
+    b.addEventListener('click',function(){var sr=b.querySelector('.sr');function lab(t){b.textContent=t;if(sr)b.appendChild(sr);}(navigator.clipboard?navigator.clipboard.writeText(cli):Promise.reject()).then(function(){lab('Copied');},function(){var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r);lab('Selected — copy it');});});
     o.appendChild(document.createElement('br'));o.appendChild(c);o.appendChild(document.createTextNode(' '));o.appendChild(b);}
   if(o.scrollIntoView)o.scrollIntoView({block:'nearest'});}
 document.querySelectorAll('form[data-cli]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
   var d=new URLSearchParams(new FormData(f)),cli='python tools/dispatch/dispatch.py '+f.getAttribute('data-cli')+(d.get('arg')&&f.hasAttribute('data-arg')?' '+q(d.get('arg')):'');
-  if(dbg)console.log('[dispatch] submit',d.toString());
+  box(f);if(dbg)console.log('[dispatch] submit',d.toString());
   fetch('command',{method:'POST',body:d,headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(function(r){return r.text().then(function(t){
     if(!r.ok)throw new Error(t||('HTTP '+r.status));say(f,t+' It applies on the next tick.');});})
   .catch(function(x){if(dbg)console.log('[dispatch] post failed',x);
@@ -828,7 +873,7 @@ def nice(s):
     return f"{d.day} {d.strftime('%b')}, {d.strftime('%H:%M')}" if d else (s or "")
 
 
-def form(cmd, label, job=None, arg=None, ask=None, token="", cls="", sr=None):
+def form(cmd, label, job=None, arg=None, ask=None, token="", cls="", sr=None, hide=False):
     """One button (a POST form). ask = a visible text-field label (reason / budget). sr = screen-reader words after the label."""
     flag = "--" + cmd + (f" {job}" if job else "") + (f" {arg}" if arg and not ask else "")
     hid = f'<input type="hidden" name="cmd" value="{esc(cmd)}"><input type="hidden" name="token" value="{esc(token)}">'
@@ -841,7 +886,7 @@ def form(cmd, label, job=None, arg=None, ask=None, token="", cls="", sr=None):
         flag += " --reason" if cmd == "skip" else ""
     srt = sr if sr is not None else job
     return (f'<form method="post" action="command" data-cli="{esc(flag)}"{" data-arg" if ask else ""}>{hid}{field}'
-            f'<button type="submit"{f" class={cls}" if cls else ""}>{esc(label)}{f"<span class=sr> {esc(srt)}</span>" if srt else ""}</button></form>')
+            f'<button type="submit"{f" class={cls}" if cls else ""}>{f'<span aria-hidden="true">{esc(label)}</span>' if hide else esc(label)}{f"<span class=sr> {esc(srt)}</span>" if srt else ""}</button></form>')
 
 
 def page_html(v, now, token="", pending=0):
@@ -863,7 +908,7 @@ def page_html(v, now, token="", pending=0):
         s, i, main, more = r["status"], r["id"], [], []
         if s in ("waiting", "ready"):
             main.append(F("run-now", "Run now", i, cls="main"))
-            main.append(f'<span class="move" role="group" aria-label="Move {esc(i)}">{F("move", "↑", i, "up", sr="Up " + i)}{F("move", "↓", i, "down", sr="Down " + i)}{F("move", "⤒", i, "top", sr="To the top " + i)}</span>')
+            main.append(f'<span class="move" role="group" aria-label="Move {esc(i)}">{F("move", "↑", i, "up", sr="Up " + i, hide=True)}{F("move", "↓", i, "down", sr="Down " + i, hide=True)}{F("move", "⤒", i, "top", sr="To the top " + i, hide=True)}</span>')
             more += [F("pause", "Pause", i), F("skip", "Skip", i, ask="Reason to skip")]
         elif s == "failed":
             main.append(F("retry", "Retry", i, cls="main"))
@@ -921,21 +966,30 @@ def page_html(v, now, token="", pending=0):
             f'<title>Dispatcher queue</title>{PAGE_CSS}<main><h1>Dispatcher queue</h1>'
             f'<p class="sm mut">Updated {esc(nice(stamp(now)))} by the Dispatcher tick · <a href="index.html">live runs</a></p>{err}{top}'
             f'<section aria-labelledby="h-g"><h2 id="h-g" class="sr">Whole queue</h2><div class="acts">{glob}</div></section>'
-            f'<div class="grid">'
+            f'<div class="grid"><div class="col">'
             + (sec("y", f"Needs you ({n_you})", you, "you") if you else "")
-            + sec("r", "Now running", li(running)) + sec("n", "Next 5", li(nxt)) + sec("l", "Lanes", f"<ul>{lanes}</ul>")
+            + sec("r", "Now running", li(running)) + sec("n", "Next jobs", li(nxt)) + sec("l", "Lanes", f"<ul>{lanes}</ul>")
+            + '</div><div class="col">'      # two fixed columns: opening a fold never moves a card to the other side (G-Art r2)
             + sec("b", "Budget", bud) + sec("s", "Stale-check", stale) + sec("o", "Skipped and done", li(other))
-            + sec("x", "Last 10 results", res) + sec("c", "Command log", log)
-            + f'</div></main>{PAGE_JS}</html>')
+            + sec("x", "Last results", res) + sec("c", "Command log", log)
+            + f'</div></div></main>{PAGE_JS}</html>')
 
 
-def write_page(p, v, now):
+def write_page(p, v, now, errors=None):
+    """The laptop page (local only, so it may show the full queue.json errors) + the view the --serve page reads."""
     p = Path(p)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    (p.parent / "dispatch-view.json").write_text(json.dumps({"at": stamp(now), "view": v}, ensure_ascii=False), encoding="utf-8")
+    v = dict(v, errors=list(errors)) if errors else v
+    write_atomic(p.parent / "dispatch-view.json", {"at": stamp(now), "view": v})
     tmp = p.with_name(p.name + ".tmp")
     tmp.write_text(page_html(v, now), encoding="utf-8")
-    os.replace(tmp, p)
+    for n in range(10):
+        try:
+            os.replace(tmp, p)
+            return
+        except PermissionError:
+            time.sleep(0.1 * (n + 1))
+    tmp.unlink(missing_ok=True)
+    raise QueueError(f"{p.name} is busy")
 
 
 # ---- --serve: the page with working buttons, localhost only ----
@@ -974,9 +1028,10 @@ def serve(home, owner, port, out_dir):
             except (OSError, ValueError, KeyError):
                 v, at = view(empty_queue(), {"now": dt.datetime.now(IST)}, {}, []), dt.datetime.now(IST)
             try:
-                applied = set(load_queue(handoff).get("applied") or [])
+                qq = load_queue(handoff)
+                applied = set(qq.get("applied") or []) if isinstance(qq, dict) and isinstance(qq.get("applied"), list) else set()
                 pending = sum(1 for c in load_commands(handoff) if isinstance(c, dict) and c.get("id") not in applied)
-            except QueueError:
+            except Exception:          # noqa: BLE001 — the page still shows
                 pending = 0
             self._send(200, page_html(v, at, token, pending), "text/html; charset=utf-8")
 
@@ -992,8 +1047,10 @@ def serve(home, owner, port, out_dir):
             if n < 0 or n > 4000:
                 return self._send(413, "too long")
             f = {k: v[0] for k, v in parse_qs(self.rfile.read(n).decode("utf-8", "replace")).items()}
-            if not secrets.compare_digest(f.get("token", ""), token):
+            if not secrets.compare_digest(f.get("token", "").encode("utf-8"), token.encode("utf-8")):
                 return self._send(403, "Old page — reload it and try again.")
+            if not owner:
+                return self._send(400, "Not sent: steps.json names no owner, so the tick would refuse it.")
             try:
                 c = add_command(handoff, f.get("cmd"), f.get("job") or None, f.get("arg") or None, by=owner, source="page")
             except QueueError as e:
@@ -1008,8 +1065,8 @@ def board(v):
     L = ["queue: " + (", ".join(f"{l} {'held ' if x['held'] else ''}{x['running'] or 'free'}" for l, x in v["lanes"].items()))
          + (" · PAUSED" if v["paused"] else "")]
     for r in v["rows"]:
-        L.append(f"  {r['status']:<8}{r['id']:<14}{r['lane']:<5}{'; '.join(r['why'])}")
-    L += [f"  error   {e}" for e in v["errors"]] + [f"  stale   {x['id']}: {x['detail']}" for x in v["stale"]]
+        L.append(f"  {str(r['status']):<8}{str(r['id']):<14}{str(r['lane']):<5}{'; '.join(map(str, r['why']))}")
+    L += [f"  error   {e}" for e in v.get("errors_full") or v["errors"]] + [f"  stale   {x['id']}: {x['detail']}" for x in v["stale"]]
     return "\n".join(L)
 
 
@@ -1089,7 +1146,7 @@ def t_order(case, run, st):
     run(q2, cmds=[fx_cmd("run-now", "g")])
     case("lock and gpu lanes side by side (run now)", st(q2, "a") == "running" and st(q2, "g") == "running")
     r = run(q, fx_world(NOW + dt.timedelta(minutes=11)))
-    case("busy lane: the next lock job waits", "lock lane busy: a" in r["why"]["b"], r["why"]["b"])
+    case("busy lane: the next lock job waits", "Build lock busy: a" in r["why"]["b"], r["why"]["b"])
     case("after the cool-down another lane starts", r["started"] == ["g"], r)
 
 
@@ -1123,8 +1180,8 @@ def t_safety(case, run, st):
     case("integrity alert: never starts", "integrity alert in its handoff" in r["why"]["a"])
     q = fx_q(fx_row("a", gate=["ci_green"]), fx_row("g", lane="gpu", gate=["gpu_idle"]))
     r = run(q, fx_world(ci=False), cmds=[fx_cmd("run-now", "a"), fx_cmd("run-now", "g")])
-    case("run now skips the budget but not a failed gate (says which)", not r["started"] and "gate ci_green: CI on main is not green" in r["why"]["a"], r["why"])
-    case("gpu_idle unknown in the cloud: gpu job waits", "gate gpu_idle: GPU state unknown here" in r["why"]["g"])
+    case("run now skips the budget but not a failed gate (says which)", not r["started"] and "CI must be green: CI on main is not green" in r["why"]["a"], r["why"])
+    case("gpu_idle unknown in the cloud: gpu job waits", "the GPU must be idle: GPU state unknown here" in r["why"]["g"])
 
 
 def t_budget(case, run, st):
@@ -1202,7 +1259,7 @@ def t_controls(case, run, st):
     case("resume all", st(q, "a") == "running")
     q = fx_q(fx_row("a"), fx_row("g", lane="gpu"))
     r = run(q, cmds=[fx_cmd("hold", arg="lock")])
-    case("hold lane: lock kept free for you", st(q, "a") == "waiting" and "lock lane held for you" in r["why"]["a"])
+    case("hold lane: lock kept free for you", st(q, "a") == "waiting" and "Build lock held for you" in r["why"]["a"])
     run(q, fx_world(NOW + dt.timedelta(minutes=11)), cmds=[fx_cmd("release", arg="lock")])
     case("release lane", st(q, "a") == "running")
     q = fx_q(fx_row("a"), fx_row("b"), fx_row("c"))
@@ -1269,8 +1326,8 @@ def t_files(case, run, st):
         case("public view: no titles, prompts or chat names", "a prompt" not in pub and "Bio · Build" not in pub and v["rows"][0]["status"] == "running", pub[:300])
         h = page.read_text(encoding="utf-8")
         case("page: needs you first, then running, next, lanes, budget, stale, results, log, buttons",
-             all(x in h for x in ("Needs you (1)", "Now running", "Next 5", "Lanes", "Budget", "Stale-check", "Last 10 results", "Command log", 'name="cmd" value="resume"'))
-             and h.index("Needs you") < h.index("Now running") < h.index("Next 5") and "Waiting on" not in h)
+             all(x in h for x in ("Needs you (1)", "Now running", "Next jobs", "Lanes", "Budget", "Stale-check", "Last results", "Command log", 'name="cmd" value="resume"'))
+             and h.index("Needs you") < h.index("Now running") < h.index("Next jobs") and "Waiting on" not in h and h.count('<div class="col">') == 2)
         case("page: one main button a row, the rest under More; lane words = the app's", h.count('class=main') == 1 and "<summary>More" in h
              and "Hold Build lock" in h and "Hold Laptop GPU" in h and "Hold gpu" not in h, h.count('class=main'))
         h2 = page_html({**v, "rows": [{**v["rows"][0], "why": ['<img src=x onerror=alert(1)>']}]}, NOW)
@@ -1339,20 +1396,24 @@ def t_review(case, run, st):
     by = {x["id"]: x for x in fx_steps()}
     for name, q in (("a list", []), ("state a list", dict(fx_q(), state=[])), ("needs of objects", fx_q(fx_row("a", needs=[{"x": 1}]))),
                     ("gate of lists", fx_q(fx_row("a", gate=[["x"]]))), ("step a list", fx_q(fx_row("a", step=["A"]))),
-                    ("handoff a list", fx_q(fx_row("a", kind="commit", handoff=["h"])))):
+                    ("handoff a list", fx_q(fx_row("a", kind="commit", handoff=["h"]))),
+                    ("a row with no id", fx_q({k: v for k, v in fx_row("a").items() if k != "id"})), ("needs a number", fx_q(fx_row("a", needs=5))),
+                    ("status a list", fx_q(fx_row("a", status=["x"]))), ("id a number", fx_q(fx_row("a", id=5))),
+                    ("hold a number", dict(fx_q(fx_row("a")), state={"hold": 5}))):
         try:
             E = validate(q, by)
             S = stale_check(q, fx_world(handoffs={"h": {"readme": True, "committed": False, "alerts": [], "placeholders": set()}}))
             r = decide(q, fx_world()) if isinstance(q, dict) and isinstance(q.get("rows"), list) and isinstance(q.get("state"), dict) else {"errors": E, "started": []}
             v = view(q, fx_world(), r, S)
-            case(f"odd shape ({name}): an error, nothing started, no crash", E and not r["started"] and isinstance(v["rows"], list), E)
+            board(v), page_html(v, NOW)
+            case(f"odd shape ({name}): an error, nothing started, no crash (view, board, page)", E and not r["started"] and isinstance(v["rows"], list), E)
         except Exception as e:          # noqa: BLE001
             case(f"odd shape ({name}): an error, nothing started, no crash", False, f"{type(e).__name__}: {e}")
     q = fx_q(fx_row("a"), fx_row("b"))
     run(q)
     r = run(q, fx_world(NOW + dt.timedelta(hours=1)), cmds=[fx_cmd("pause", "a")])
     case("pause on a running job refused (its lane stays busy)", st(q, "a") == "running" and any("the job is running" in m for m in r["notices"])
-         and "lock lane busy: a" in r["why"]["b"], r)
+         and "Build lock busy: a" in r["why"]["b"], r)
     q = fx_q(fx_row("a"), fx_row("b", needs=["A"]))
     run(q, poke=True)
     r = run(q, fx_world(NOW + dt.timedelta(hours=1, minutes=0)), poke=False)
@@ -1367,7 +1428,22 @@ def t_review(case, run, st):
     case("hand-out notice is one line with the result line", n and "\n" not in n[0] and n[0].endswith("done|failed") and "line one line two" in n[0], n)
     q = fx_q(fx_row("f1", lane="free"), fx_row("f2", lane="free"))
     r = run(q, cmds=[fx_cmd("run-now", "f1"), fx_cmd("run-now", "f2")])
-    case("free lane: 1 per tick even with run now on both", r["started"] == ["f1"] and "free lane: f1 started this tick" in r["why"]["f2"][0], r)
+    case("free lane: 1 per tick even with run now on both", r["started"] == ["f1"] and "No lane: f1 started this tick" in r["why"]["f2"][0], r)
+    secret = fx_q(fx_row("Meeting with Priya"), fx_row("b", step="Dr Rao grant", needs=["finish the grant for Dr Rao"]),
+                  fx_row("c", lane="Dr Rao lane", status="paused"))
+    secret["results"] = [{"id": "Dr Rao", "result": "call Dr Rao at 5", "at": "x"}]
+    r = decide(secret, fx_world())
+    v = json.dumps(view(secret, fx_world(), r, stale_check(secret, fx_world())), ensure_ascii=False)
+    case("bad queue.json: no free text in the public view (ids checked, errors as a count) (G-Eng r2 M1)",
+         "Rao" not in v and "Priya" not in v and r["errors"] and '"?"' in v and "error" in v, v[:400])
+    cs = [dict(fx_cmd("pause-all"), id="c0")] + [dict(fx_cmd("hold", arg="lock"), id=f"h{i}") for i in range(600)] + [dict(fx_cmd("resume-all"), id="c9")]
+    q = fx_q(fx_row("a"))
+    for k in range(3):          # the file is never tidied here (a failed prune): every id stays applied, nothing replays
+        apply_commands(q, cs, fx_world(NOW + dt.timedelta(hours=k)), "Owner")
+    case("600 commands left in the file over 3 ticks: none replays (G-Eng r2 N3)", not q["state"].get("paused") and len(q["applied"]) == 602)
+    q = fx_q(fx_row("a", step="A", status="paused", attempts=2))
+    run(q)
+    case("a paused row whose step is done is done (G-Eng r2 N4)", st(q, "a") == "done")
     q = fx_q(fx_row("a"))
     m = apply_commands(q, [fx_cmd("pause-all", by=None)], fx_world(), None)
     case("no owner in steps.json: no command applied", not q["state"].get("paused") and m, m)
@@ -1393,7 +1469,7 @@ def page_check():
              fx_row("Y", status="paused", attempts=2), fx_row("Z", status="skipped", notes="skipped: later"), fx_row("W", status="done"))
     q["log"] = [{"at": "2026-12-13 14:5" + str(i) + " IST", "cmd": c, "job": j, "state": s, "reason": rs, "source": "page"}
                 for i, (c, j, s, rs) in enumerate([("run-now", "R1F", "applied", None), ("move", "FA", "refused", "no such job"), ("pause-all", None, "applied", None)])]
-    q["results"] = [{"at": "2026-12-13 14:00 IST", "id": "P1b.commit", "result": "started — by hand"}, {"at": "2026-12-13 13:00 IST", "id": "X.check", "result": "failed (1/2)"}]
+    q["results"] = [{"at": "2026-12-13 13:00 IST", "id": "X.check", "result": "failed (1/2)"}, {"at": "2026-12-13 14:00 IST", "id": "P1b.commit", "result": "started — by hand"}]   # file order: oldest first
     w = fx_world(handoffs={"h1": {"readme": True, "committed": False, "alerts": [], "placeholders": set()},
                            "h-orphan-with-a-very-long-name": {"readme": True, "committed": False, "alerts": [], "placeholders": set()}})
     res = decide(q, w)
@@ -1480,6 +1556,11 @@ def main():
         home = desk.find_home(a.home)
         steps = json.loads((ROOT / "studio-docs/build/steps.json").read_text(encoding="utf-8"))
         owner = steps.get("owner")
+        cmds_ = [c for c, on in (("run-now", a.run_now), ("pause", a.pause), ("resume", a.resume), ("retry", a.retry), ("hold", a.hold),
+                                 ("release", a.release), ("budget-today", a.budget_today), ("skip", a.skip), ("move", a.move), ("result", a.result),
+                                 ("run-next", a.run_next), ("pause-all", a.pause_all), ("resume-all", a.resume_all)) if on]
+        if len(cmds_) > 1:
+            raise QueueError("one control a call: " + ", ".join("--" + c for c in cmds_))
         cmd = next(((c, j, x) for c, j, x in (
             ("run-now", a.run_now, None), ("pause", a.pause, None), ("resume", a.resume, None), ("retry", a.retry, None),
             ("hold", None, a.hold), ("release", None, a.release), ("budget-today", None, a.budget_today),
@@ -1502,7 +1583,10 @@ def main():
             return 0
         if a.check or a.preview or a.dry_run:      # all three only read: the board as the next tick would see it
             ctx = desk.Ctx(ROOT, home, dry=True)
-            v, msgs = tick(home / "handoff", desk.queue_world(ctx), dry=True)
+            w = desk.queue_world(ctx)
+            v, msgs = tick(home / "handoff", w, dry=True)
+            q_ = load_queue(home / "handoff")
+            v["errors_full"] = validate(q_, w["steps"]) if v["errors"] else []      # local only: --check shows them in full
             if a.only:
                 v = dict(v, rows=[r for r in v["rows"] if r["id"] == a.only])
                 msgs = [m for m in msgs if a.only in m]
