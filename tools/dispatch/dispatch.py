@@ -101,10 +101,10 @@ def empty_queue():
 
 def read_json(p, what):
     try:
-        return json.loads(Path(p).read_text(encoding="utf-8"))
+        return json.loads(Path(p).read_text(encoding="utf-8-sig"))      # a BOM from Notepad / PowerShell 5 is fine (G-Eng r4 S2)
     except FileNotFoundError:
         return None
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, RecursionError) as e:
         raise QueueError(f"{what} is not readable JSON ({type(e).__name__})")
 
 
@@ -176,8 +176,9 @@ def add_command(handoff, cmd, job=None, arg=None, by=None, now=None, source="cli
         return c
     p = Path(handoff) / COMMANDS_FILE
     with file_lock(p):
-        cur = read_json(p, COMMANDS_FILE) or {"schema": 1, "commands": []}
-        if not isinstance(cur.get("commands"), list):
+        cur = read_json(p, COMMANDS_FILE)
+        cur = {"schema": 1, "commands": []} if cur is None else cur
+        if not isinstance(cur, dict) or not isinstance(cur.get("commands"), list):
             raise QueueError(f"{COMMANDS_FILE} has no commands list")
         cur["commands"].append(c)
         write_atomic(p, cur)
@@ -193,6 +194,8 @@ def validate(q, steps_by=None):
     for k, t in (("state", dict), ("applied", list), ("log", list), ("results", list)):
         if k in q and not isinstance(q[k], t):
             E.append(f"queue.json: `{k}` must be {'an object' if t is dict else 'a list'}")
+    if any(not isinstance(x, str) for x in q.get("applied") or []) or any(not isinstance(x, dict) for x in (q.get("log") or []) + (q.get("results") or [])):
+        E.append("queue.json: applied holds command ids; log and results hold objects")
     st = q.get("state") if isinstance(q.get("state"), dict) else {}
     if "hold" in st and not (isinstance(st["hold"], list) and all(x in LANES for x in st["hold"])):
         E.append("queue.json: state.hold must be a list of lanes")
@@ -242,6 +245,9 @@ def validate(q, steps_by=None):
                 E.append(f"{tag}: needs `{x}` — no such row or step")
         if r.get("step") is not None and steps_by is not None and r["step"] not in steps_by:
             E.append(f"{tag}: step `{r['step']}` not in steps.json")
+        need = step_lanes(r, {"steps": steps_by or {}})
+        if need and r.get("lane") not in need:
+            E.append(f"{tag}: lane must be {' or '.join(sorted(need))} (its step / a commit holds {', '.join(sorted(need))})")
         if r.get("kind") == "commit" and not r.get("handoff"):
             E.append(f"{tag}: a commit row names its handoff folder")
         a = r.get("attempts", 0)
@@ -256,28 +262,42 @@ def validate(q, steps_by=None):
 
 
 def cycles(rows):
+    """Needs loops, each once — an iterative three-colour walk, O(rows + needs) (G-Eng r4 M2: the old path walk was exponential)."""
     by = {r["id"]: r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)}
-    out, seen = [], set()
-
-    def walk(i, path):
-        if i in path:
-            loop = path[path.index(i):] + [i]
-            key = frozenset(loop)
-            if key not in seen:
-                seen.add(key)
-                out.append(loop)
-            return
-        for x in (by[i].get("needs") or []) if i in by and isinstance(by[i].get("needs"), list) else []:
-            if isinstance(x, str) and x in by:
-                walk(x, path + [i])
-    for i in by:
-        walk(i, [])
+    nxt = {i: [x for x in (r.get("needs") if isinstance(r.get("needs"), list) else []) if isinstance(x, str) and x in by] for i, r in by.items()}
+    colour, out, seen = {i: 0 for i in by}, [], set()       # 0 not seen · 1 on the current path · 2 finished
+    for root in by:
+        if colour[root]:
+            continue
+        path, stack = [root], [iter(nxt[root])]
+        colour[root] = 1
+        while stack:
+            x = next(stack[-1], None)
+            if x is None:
+                colour[path.pop()] = 2
+                stack.pop()
+            elif colour[x] == 1:
+                loop = path[path.index(x):] + [x]
+                key = frozenset(loop)
+                if key not in seen:
+                    seen.add(key)
+                    out.append(loop)
+            elif colour[x] == 0:
+                colour[x] = 1
+                path.append(x)
+                stack.append(iter(nxt[x]))
     return out
+
+
+def cmd_name(c):
+    """The command's name if it is one of CMDS, else '?' (a list or object never reaches a set lookup; G-Eng r4 M1)."""
+    x = c.get("cmd") if isinstance(c, dict) else None
+    return x if isinstance(x, str) and x in CMDS else "?"
 
 
 def cmd_shape(c):
     """None if the command is well formed, else why (fixed wording, safe to publish)."""
-    if not isinstance(c, dict) or c.get("cmd") not in CMDS:
+    if cmd_name(c) == "?":
         return "unknown command"
     need_job, arg = CMDS[c["cmd"]]
     if need_job and not (isinstance(c.get("job"), str) and ID_RE.match(c["job"])):
@@ -441,6 +461,19 @@ def need_done(x, world, rows_by):
     return bool(s and s.get("status") in ("done", "owner check"))
 
 
+def step_lanes(row, world):
+    """The lanes a row's work holds: its step's (lock if the step takes the lock, gpu if it uses the GPU) + lock for a commit."""
+    s = world["steps"].get(row.get("step") or "") if isinstance(row.get("step"), str) else None
+    out = set()
+    if s and s.get("lock"):
+        out.add("lock")
+    if s and "gpu" in (s.get("uses") or []):
+        out.add("gpu")
+    if row.get("kind") == "commit":
+        out.add("lock")
+    return out
+
+
 def blockers(row, q, world, rows_by, busy):
     """Safety + order reasons this row can't start now (empty = only the budget may stop it). Never skipped by run now."""
     why = []
@@ -448,7 +481,8 @@ def blockers(row, q, world, rows_by, busy):
         why.append("paused (all)")
     for x in row.get("needs") or []:
         if not need_done(x, world, rows_by):
-            why.append(f"waits for {x}" + (" (failed)" if x in rows_by and rows_by[x].get("status") in ("failed", "paused") else ""))
+            why.append(f"waits for {x}" + (" (failed)" if x in rows_by and rows_by[x].get("status") in ("failed", "paused")
+                                           else " (skipped — retry it or edit the needs)" if x in rows_by and rows_by[x].get("status") == "skipped" else ""))
     s = world["steps"].get(row.get("step") or "")
     if s and s.get("status") not in ("done", "owner check", "in progress", "gates"):
         for x in s.get("needs") or []:       # a step's own needs (steps.json) hold its job too
@@ -469,13 +503,13 @@ def blockers(row, q, world, rows_by, busy):
         why.append(f"{LANE_NAME.get(lane, lane)} held for you")
     if lane in busy:
         why.append(f"{LANE_NAME.get(lane, lane)} busy: {busy[lane]}")
-    if lane == "lock":
+    held = {lane} | step_lanes(row, world)          # every lane the work holds is checked, not only the row's own (G-Eng r4 M3)
+    if "lock" in held:
         if world["lock"] != "free":
             why.append("the build lock is held" if world["lock"] == "held" else "lock state unknown")
-    if lane in ("lock", "gpu"):
-        o = [s for s, lanes, _ in open_runs(world) if lane in lanes]      # its own step's open run too: one load per lane (G-Eng r3 M3)
-        if o:
-            why.append(f"open run on {', '.join(o)}")
+    o = sorted({s for s, lanes, _ in open_runs(world) if held & set(lanes)} | {s for s, _, _ in open_runs(world) if s == row.get("step")})
+    if o:          # its own step's open run too, on any lane: that work is already under way (G-Eng r3 M3, r4 S1)
+        why.append(f"open run on {', '.join(o)}")
     ok, w = world["laptop_ok"]
     if ok is not True:
         why.append(w or "laptop clone state unknown")
@@ -499,7 +533,7 @@ def apply_commands(q, cmds, world, owner):
             key = "noid:" + hashlib.sha1(json.dumps(c, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
             if key not in applied:
                 applied.append(key)
-                note(q, {"cmd": c.get("cmd") if isinstance(c, dict) and c.get("cmd") in CMDS else "?", "job": None, "state": "refused",
+                note(q, {"cmd": cmd_name(c), "job": None, "state": "refused",
                          "reason": "no command id", "source": None}, now)
                 msgs.append("Command not applied: a command in dispatch-commands.json has no id — add it again with dispatch.py")
             continue
@@ -515,10 +549,10 @@ def apply_commands(q, cmds, world, owner):
             why = "no such job"
         if not why:
             why = do_command(q, c, r, world)
-        note(q, {"cmd": c.get("cmd") if isinstance(c, dict) and c.get("cmd") in CMDS else "?", "job": r["id"] if r else None,
+        note(q, {"cmd": cmd_name(c), "job": r["id"] if r else None,
                  "state": "refused" if why else "applied", "reason": why, "source": c.get("source") if isinstance(c, dict) else None}, now)
         if why:
-            msgs.append(f"Command not applied: {c.get('cmd') if isinstance(c, dict) else '?'} {c.get('job') or ''} — {why}".replace("  ", " "))
+            msgs.append(f"Command not applied: {cmd_name(c)} {safe_id(c.get('job')) if c.get('job') is not None else ''} — {why}".replace("  ", " "))
         dbg("command", c.get("cmd"), c.get("job"), why or "applied")
     live = {c.get("id") for c in cmds if isinstance(c, dict) and isinstance(c.get("id"), str)}
     live |= {"noid:" + hashlib.sha1(json.dumps(c, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
@@ -544,6 +578,7 @@ def do_command(q, c, r, world):
         if r["status"] in ("done", "skipped", "running"):
             return f"the job is {r['status']}"
         r["status"] = "paused"
+        r["run_now"] = False            # a Run now pressed before the pause doesn't skip the budget after Resume (G-Eng r4 N3)
     elif cmd == "resume":
         if r["status"] not in ("paused", "failed"):
             return "the job is not paused"
@@ -551,10 +586,13 @@ def do_command(q, c, r, world):
     elif cmd in ("hold", "release"):
         h = [x for x in st.get("hold") or [] if x != a]
         st["hold"] = h + [a] if cmd == "hold" else h
-    elif cmd == "move":
-        i = rows.index(r)
-        j = 0 if a == "top" else max(0, i - 1) if a == "up" else min(len(rows) - 1, i + 1)
-        rows.insert(j, rows.pop(i))
+    elif cmd == "move":           # among the rows still to run, so ↑ ↓ always visibly move it (G-Eng r4 N1)
+        live = [k for k, x in enumerate(rows) if x.get("status") in ("waiting", "ready", "paused", "failed")]
+        if r["status"] not in ("waiting", "ready", "paused", "failed"):
+            return f"the job is {r['status']}"
+        k = live.index(rows.index(r))
+        t = live[0] if a == "top" else live[max(0, k - 1)] if a == "up" else live[min(len(live) - 1, k + 1)]
+        rows.insert(t, rows.pop(rows.index(r)))
     elif cmd == "budget-today":
         b = budget_today(q, world)
         k, v = budget_arg(a)
@@ -596,6 +634,9 @@ def finish(q, r, res, world, why=""):
 
 def decide(q, world, poke=False):
     """One tick over the queue (q is changed in place). Returns {started, notices, why, errors}. Never raises on bad rows."""
+    if not isinstance(q, dict):
+        E = validate(q, world["steps"])
+        return {"started": [], "notices": ["queue.json has errors — nothing started: " + E[0]], "why": {}, "errors": E, "poke": None}
     now, msgs, started = world["now"], [], []
     st = q.setdefault("state", {})
     E = validate(q, world["steps"])
@@ -775,7 +816,7 @@ def view(q, world, res, stale, pub=lambda s: s):
         "results": [{"id": safe_id(x.get("id")), "result": x["result"] if isinstance(x.get("result"), str) and RESULT_RE.match(x["result"]) else "?",
                      "at": AT(x.get("at"))} for x in R_(q.get("results"))[-RESULTS_N:]],
         "commands": [{"cmd": one(x.get("cmd"), list(CMDS) + ["poke", "?"]), "job": safe_id(x.get("job")) if x.get("job") is not None else None,
-                      "state": one(x.get("state"), ("applied", "refused", "ignored")), "reason": x["reason"] if x.get("reason") is None or safe_reason(x["reason"]) else "?",
+                      "state": one(x.get("state"), ("applied", "refused", "ignored")), "reason": None if x.get("reason") is None else x["reason"] if safe_reason(x["reason"]) else "?",
                       "at": AT(x.get("at"))} for x in R_(q.get("log"))[-LOG_N:]],
     }
 
@@ -985,7 +1026,7 @@ def page_html(v, now, token="", pending=0):
     stale = "<ul>" + "".join(f'<li><span class="mono">{esc(x["id"])}</span> {esc(x["detail"])}</li>' for x in v.get("stale") or []) + "</ul>" if v.get("stale") else '<p class="mut">All clear</p>'
     res = "<ul>" + "".join(f'<li><span class="mono">{esc(x["id"])}</span> {esc(x["result"])} <span class="sm mut">{esc(nice(x["at"]))}</span></li>' for x in reversed(v.get("results") or [])) + "</ul>" if v.get("results") else '<p class="mut">None yet</p>'
     log = "<ul>" + "".join(f'<li><span class="mono">{esc(x["cmd"])}</span> {esc(x.get("job") or "")} <span class="badge{" bad" if x["state"] == "refused" else ""}">{esc(x["state"])}</span>'
-                           f'{(" " + esc(x["reason"])) if x.get("reason") else ""} <span class="sm mut">{esc(nice(x["at"]))}</span></li>' for x in reversed(v.get("commands") or [])) + "</ul>" if v.get("commands") else '<p class="mut">None yet</p>'
+                           f'{(" " + esc(x.get("reason"))) if x.get("reason") else ""} <span class="sm mut">{esc(nice(x["at"]))}</span></li>' for x in reversed(v.get("commands") or [])) + "</ul>" if v.get("commands") else '<p class="mut">None yet</p>'
     err = "".join(f'<p class="banner">queue.json error: {esc(e)}</p>' for e in v.get("errors") or [])
     top = ((f'<p class="banner"><b>Paused</b> — nothing starts until you resume.</p>' if v.get("paused") else "")
            + (f'<p class="sm">Part 1: a started job is handed to you (“by hand”) — open its chat and paste its prompt; nothing launches by itself yet.</p>' if v.get("hand_only") else "")
@@ -1185,7 +1226,7 @@ def t_needs(case, run, st):
     r = run(q)
     case("needs a step not done: waits", "waits for B" in r["why"]["a"])
     case("needs a done step / done row: starts", r["started"] == ["b"] and st(q, "c") == "waiting", r)
-    q = fx_q(fx_row("a", step="D", kind="check", lane="free"), fx_row("b", step="E"))
+    q = fx_q(fx_row("a", step="D", kind="check"), fx_row("b", step="E"))
     r = run(q)
     w = fx_world()
     w["steps"]["B"]["needs"] = ["C"]
@@ -1508,6 +1549,64 @@ def t_review(case, run, st):
          and [x["reason"] for x in q["log"]] == ["no command id", "no command id"], (m, m2))
     q = fx_q(fx_row("a", attempts=True), fx_row("b", minutes=True))
     case("validate: true is not a number (G-Eng r3 N3)", len([e for e in validate(q, None) if "whole number" in e]) == 2)
+    # G-Eng r4
+    q = fx_q(fx_row("a"))
+    try:
+        m = apply_commands(q, [{"id": "c1", "cmd": ["run-now"], "job": "a", "by": "Owner", "at": "2026-12-13 14:59"},
+                               {"cmd": {"x": 1}, "by": "Owner"}], fx_world(), "Owner")
+        ok = len(m) == 2 and all(x["cmd"] == "?" and x["state"] == "refused" for x in q["log"])
+    except Exception as e:          # noqa: BLE001
+        ok, m = False, repr(e)
+    case("a command whose cmd is a list or object: refused, no crash (G-Eng r4 M1)", ok, m)
+    rows = []
+    for k in range(40):
+        rows += [fx_row(f"E{k}.build", lane="lock", needs=[f"E{k - 1}.commit"] if k else []),
+                 fx_row(f"E{k}.commit", kind="commit", handoff=f"h{k}", needs=[f"E{k}.build"] + ([f"E{k - 1}.commit"] if k else []))]
+    t0 = time.time()
+    E = validate(fx_q(*rows), None)
+    loop = cycles([fx_row("x", needs=["y"]), fx_row("y", needs=["z"]), fx_row("z", needs=["x"]), fx_row("w", needs=["x"])])
+    case("needs loops: 80 rows in the episode pattern checked in < 1 s; a loop still found once (G-Eng r4 M2)",
+         time.time() - t0 < 1 and not E and len(loop) == 1 and set(loop[0]) == {"x", "y", "z"}, (time.time() - t0, E, loop))
+    chain = [fx_row(f"c{k}", needs=[f"c{k - 1}"] if k else []) for k in range(3000)]
+    case("a 3000-row chain: no RecursionError", cycles(chain) == [])
+    by = {x["id"]: x for x in fx_steps()}
+    E = validate(fx_q(fx_row("a", step="B", lane="free"), fx_row("b", step="C", lane="lock"), fx_row("c", kind="commit", handoff="h", lane="free")), by)
+    case("a row's lane must be its step's lane; a commit on the lock lane (G-Eng r4 M3)",
+         sum("lane must be" in e for e in E) == 3, E)
+    steps = fx_steps()
+    steps.append(dict(steps[1], id="F", lock=False, status="in progress", runs=[{"start": "2026-12-13 10:00", "end": None}]))
+    r = run(fx_q(fx_row("R", lane="free", step="F")), fx_world(steps=steps))
+    case("a free-lane job waits while its own step has an open run (G-Eng r4 S1)", not r["started"] and "open run on F" in r["why"]["R"], r)
+    d = Path(tempfile.mkdtemp(prefix="queue-r4-"))
+    try:
+        (d / QUEUE_FILE).write_bytes(b"\xef\xbb\xbf" + json.dumps(fx_q(fx_row("a"))).encode("utf-8"))
+        ok = load_queue(d)["rows"][0]["id"] == "a"
+    except QueueError:
+        ok = False
+    finally:
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)
+    case("a queue.json saved with a BOM reads (G-Eng r4 S2)", ok)
+    q = fx_q(fx_row("a"))
+    q["log"] = [{"cmd": "pause", "state": "applied"}]
+    q2 = fx_q(fx_row("a"))
+    q2["applied"] = [["x"]]
+    try:
+        v = view(q, fx_world(), decide(q, fx_world()), [])
+        page_html(v, NOW)
+        r2 = decide(q2, fx_world())
+        r3 = decide([], fx_world())
+        ok = r2["errors"] and r3["errors"] and v["commands"][0]["reason"] is None
+    except Exception as e:          # noqa: BLE001
+        ok = repr(e)
+    case("a log line with no reason, a list in applied, a list queue: no crash (G-Eng r4 S3)", ok is True or bool(ok) and not isinstance(ok, str), ok)
+    q = fx_q(fx_row("a"), fx_row("b"))
+    q["state"]["last_start"] = "2026-12-13 14:55 IST"
+    run(q, cmds=[fx_cmd("run-now", "b"), fx_cmd("pause", "b")])
+    case("pause clears run now (G-Eng r4 N3)", st(q, "b") == "paused" and not next(x for x in q["rows"] if x["id"] == "b").get("run_now"))
+    q = fx_q(fx_row("a"), fx_row("d1", status="done"), fx_row("d2", status="done"), fx_row("b"))
+    apply_commands(q, [fx_cmd("move", "b", "up")], fx_world(), "Owner")
+    case("move up skips done rows (G-Eng r4 N1)", [x["id"] for x in q["rows"]].index("b") < [x["id"] for x in q["rows"]].index("a"), [x["id"] for x in q["rows"]])
     q = fx_q(fx_row("a"))
     m = apply_commands(q, [fx_cmd("pause-all", by=None)], fx_world(), None)
     case("no owner in steps.json: no command applied", not q["state"].get("paused") and m, m)

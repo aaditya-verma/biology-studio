@@ -885,6 +885,7 @@ def notify(ctx, msgs):
     except (OSError, ValueError):
         old = []
     old = old if isinstance(old, list) else []
+    msgs = [" ".join(str(m).split()) for m in msgs]          # one line each: a stray newline can't forge a second NOTIFY line (G-Eng r4 S4)
     for m in msgs:
         if m not in old:
             print("NOTIFY: " + m)

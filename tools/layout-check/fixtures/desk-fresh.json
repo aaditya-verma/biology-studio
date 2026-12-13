@@ -1106,7 +1106,7 @@
    {
     "id": "P1b.commit",
     "kind": "commit",
-    "lane": "free",
+    "lane": "lock",
     "status": "running",
     "step": "P1",
     "needs": [],
@@ -1129,6 +1129,7 @@
     "since": null,
     "why": [
      "step R1F waits for LD1",
+     "Build lock busy: P1b.commit",
      "open run on W5b"
     ]
    },
@@ -1164,6 +1165,7 @@
     "why": [
      "waits for P1b.commit",
      "step FA waits for FD",
+     "Build lock busy: P1b.commit",
      "open run on W5b"
     ]
    },
@@ -1214,7 +1216,7 @@
   ],
   "lanes": {
    "lock": {
-    "running": null,
+    "running": "P1b.commit",
     "held": false
    },
    "gpu": {
@@ -1222,7 +1224,7 @@
     "held": false
    },
    "free": {
-    "running": "P1b.commit",
+    "running": null,
     "held": false
    }
   },

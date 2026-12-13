@@ -952,8 +952,8 @@ def check_queue(doc, qpath):
     D = dispatch_mod()
     try:
         q = D.load_queue(Path(qpath).parent) if Path(qpath).name == D.QUEUE_FILE else (json.loads(Path(qpath).read_text(encoding="utf-8")))
-    except (D.QueueError, OSError, ValueError) as ex:
-        return [f"W-queue: {Path(qpath).name} not readable ({ex})"], None
+    except Exception as ex:          # noqa: BLE001 — any unreadable file is one warning (sync.bat runs this; G-Eng r4 S3)
+        return [f"W-queue: {Path(qpath).name} not readable ({type(ex).__name__})"], None
     try:      # a hand-edited queue.json of any shape is one warning, never a traceback that stops sync.bat (G-Eng M2)
         by = {s["id"]: s for s in doc.get("steps", [])}
         W = [f"W-queue: {e}" for e in D.validate(q, by)]
