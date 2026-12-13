@@ -151,10 +151,15 @@ def file_lock(p, wait_s=10):
         except (FileExistsError, PermissionError):      # Windows: PermissionError while the old lock file is being deleted
             try:
                 old = time.time() - lk.stat().st_mtime > 60
-            except FileNotFoundError:           # released between the two calls: try again (G-Eng r2 S1)
-                continue
+            except FileNotFoundError:           # released between the two calls, or the folder can't be written (G-Eng r2 S1, r6 S2)
+                old = False
+                if time.time() - t0 > wait_s:
+                    raise QueueError("the commands file can't be written here")
             if old:
-                lk.unlink(missing_ok=True)
+                try:
+                    lk.unlink(missing_ok=True)
+                except OSError:
+                    raise QueueError("the commands file is busy — try again")
             elif time.time() - t0 > wait_s:
                 raise QueueError("the commands file is busy — try again")
             time.sleep(0.05)
@@ -887,7 +892,9 @@ def prune_commands(handoff, applied):
         with file_lock(p):
             cur = read_json(p, COMMANDS_FILE)
             if isinstance(cur, dict) and isinstance(cur.get("commands"), list):
-                keep = [c for c in cur["commands"] if not (isinstance(c, dict) and c.get("id") in applied)]
+                key = lambda c: c.get("id") if isinstance(c, dict) and isinstance(c.get("id"), str) and c.get("id") else \
+                    "noid:" + hashlib.sha1(json.dumps(c, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
+                keep = [c for c in cur["commands"] if key(c) not in applied]          # refused no-id commands go too (G-Eng r6)
                 if len(keep) != len(cur["commands"]):
                     cur["commands"] = keep
                     write_atomic(p, cur)
@@ -1122,7 +1129,11 @@ def serve(home, owner, port, out_dir):
                 pending = sum(1 for c in load_commands(handoff) if isinstance(c, dict) and c.get("id") not in applied)
             except Exception:          # noqa: BLE001 — the page still shows
                 pending = 0
-            self._send(200, page_html(v, at, token, pending), "text/html; charset=utf-8")
+            try:
+                body = page_html(v, at, token, pending)
+            except Exception:          # noqa: BLE001 — a hand-spoilt view file: show the empty page (G-Eng r6)
+                body = page_html(view(empty_queue(), {"now": at}, {}, []), at, token, pending)
+            self._send(200, body, "text/html; charset=utf-8")
 
         def do_POST(self):
             if not self._local():
@@ -1648,6 +1659,18 @@ def t_review(case, run, st):
     q = fx_q(fx_row("a"))
     m = apply_commands(q, [fx_cmd("pause-all", at="2026-12-11 09:00")], fx_world(), "Owner")
     case("a command older than 24 h is refused, not applied late", not q["state"].get("paused") and "older than 24 h" in q["log"][-1]["reason"], m)
+    # G-Eng r6: --result with a --reason note (CLI)
+    import subprocess
+    d = Path(tempfile.mkdtemp(prefix="queue-r6-"))
+    try:
+        (d / "handoff").mkdir()
+        (d / "repo").mkdir()
+        out = subprocess.run([sys.executable, str(Path(__file__)), "--home", str(d), "--result", "X1", "failed", "--reason", "fine", "--dry-run"],
+                             capture_output=True, text=True, encoding="utf-8", timeout=60).stdout
+    finally:
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)
+    case("--result ID failed --reason note works (G-Eng r6 S1)", "would queue: result X1 failed fine" in out, out)
     q = fx_q(fx_row("a"))
     m = apply_commands(q, [fx_cmd("pause-all", by=None)], fx_world(), None)
     case("no owner in steps.json: no command applied", not q["state"].get("paused") and m, m)
@@ -1768,7 +1791,7 @@ def main():
         cmd = next(((c, j, x) for c, j, x in (
             ("run-now", a.run_now, None), ("pause", a.pause, None), ("resume", a.resume, None), ("retry", a.retry, None),
             ("hold", None, a.hold), ("release", None, a.release), ("budget-today", None, a.budget_today),
-            ("skip", a.skip, a.reason), ("move", (a.move or [None])[0], (a.move or [None, None])[1]),
+            ("skip", a.skip, a.reason) if a.skip else (None, None, None), ("move", (a.move or [None])[0], (a.move or [None, None])[1]),
             ("result", (a.result or [None])[0], " ".join(x for x in ((a.result or [None, None])[1], a.reason) if x) or None),
             ("run-next", None, None) if a.run_next else (None, None, None), ("pause-all", None, None) if a.pause_all else (None, None, None),
             ("resume-all", None, None) if a.resume_all else (None, None, None)) if c and (j or x or c in ("run-next", "pause-all", "resume-all"))), None)

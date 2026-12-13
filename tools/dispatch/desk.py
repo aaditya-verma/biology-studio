@@ -877,6 +877,12 @@ def tick_unlock(lock):
             lock[0].unlink(missing_ok=True)
 
 
+def print_now(msgs):
+    """Hand-out lines: printed at once, never deduped — each is unique (start time + try) and its row is saved as running."""
+    for m in msgs:
+        print("NOTIFY: " + " ".join(str(m).split()), flush=True)
+
+
 def notify(ctx, msgs):
     """Print each message once; print it again only after it went away and came back."""
     f = ctx.out / "notified.json"
@@ -933,7 +939,11 @@ def tick_body(ctx):
         rc = 1
         msgs.append("Desk answers not read: " + why_local(e))
     v, qe, qmsgs = run_queue(ctx)
-    ctx.qmsgs = list(qmsgs)          # queue.json is saved by now: if the rest of the tick fails, these are still told
+    hand = [m for m in qmsgs if m.startswith("Ready, run by hand:")]
+    if hand and not ctx.dry:
+        print_now(hand)        # queue.json says running: tell it now, before the slow publish (a killed tick can't lose it; G-Eng r6 S3)
+        qmsgs = [m for m in qmsgs if m not in hand]
+    ctx.qmsgs = list(qmsgs)          # if the rest of the tick fails, these are still told
     msgs += qmsgs
     if qe:
         rc = 1
