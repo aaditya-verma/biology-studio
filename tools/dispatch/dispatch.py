@@ -714,7 +714,7 @@ PAGE_CSS = """<style>
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
 main{max-width:1100px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right)) 32px max(12px,env(safe-area-inset-left))}
 h1{font-size:1.4rem;margin:.3em 0}h2{font-size:1.1rem;margin:0 0 .4em}p{margin:.3em 0}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 .mut{color:var(--mut)}.sm{font-size:.9rem}.mono{font-family:ui-monospace,Consolas,monospace}
 .badge{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 .5em;font-size:.85rem;margin-left:.3em}
@@ -785,11 +785,11 @@ def page_html(v, now, token="", pending=0):
             a += [form("result", "Done", r["id"], "done", token=token), form("result", "Failed", r["id"], "failed", token=token)]
         return f'<div class="acts">{"".join(a)}</div>' if a else ""
 
-    def item(r, why=True):
+    def item(r, why=True, act=True):
         w = "".join(f'<br><span class="sm">{esc(x)}</span>' for x in (r.get("why") or [])) if why else ""
         flags = (' <span class="badge">run now</span>' if r.get("run_now") else "") + (' <span class="badge">by hand</span>' if r.get("hand") else "")
         since = f'<br><span class="sm mut">since {esc(r["since"])}</span>' if r.get("status") == "running" and r.get("since") else ""
-        return f"<li>{T(r)} {st(r)}{flags}{since}{w}{acts(r)}</li>"
+        return f"<li>{T(r)} {st(r)}{flags}{since}{w}{acts(r) if act else ''}</li>"
 
     lanes = "".join(f'<li><b>{esc(l)}</b> — {("running " + esc(x["running"])) if x["running"] else "free"}'
                     f'{" · <span class=badge>held for you</span>" if x["held"] else ""}<div class="acts">'
@@ -822,7 +822,7 @@ def page_html(v, now, token="", pending=0):
             f'<div class="grid"><section aria-labelledby="h-l"><h2 id="h-l">Lanes</h2><ul>{lanes}</ul></section>'
             f'<section aria-labelledby="h-r"><h2 id="h-r">Now running</h2>{li(running)}</section>'
             f'<section aria-labelledby="h-n"><h2 id="h-n">Next 5</h2>{li(nxt)}</section>'
-            f'<section aria-labelledby="h-w"><h2 id="h-w">Waiting on</h2><p class="sm mut">jobs that wait for another job, a step or you</p>{li(waiting)}</section>'
+            f'<section aria-labelledby="h-w"><h2 id="h-w">Waiting on</h2><p class="sm mut">jobs that wait for another job, a step or you (buttons under Next 5)</p>{li(waiting, lambda r: item(r, act=False))}</section>'
             f'<section aria-labelledby="h-b"><h2 id="h-b">Budget</h2>{bud}</section>'
             f'<section aria-labelledby="h-s"><h2 id="h-s">Stale-check</h2>{stale}</section>'
             f'<section aria-labelledby="h-o"><h2 id="h-o">Stopped, skipped and done</h2>{li(other)}</section>'
