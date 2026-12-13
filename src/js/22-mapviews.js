@@ -106,6 +106,8 @@ function mvBloomTree(node){const C=MAPD.C,V=MAPD.M.vocab,[l,s]=(node||'').split(
   if(l&&V.layer[l]&&s&&V.system[s]&&C.some(o=>o.layer===l&&o.system===s)){const L=C.filter(o=>o.layer===l&&o.system===s);return {lvl:2,L,ring:L.map(o=>({k:o.id,lab:o.name,L:[o],layer:l,leaf:o}))};}
   if(l&&V.layer[l]&&C.some(o=>o.layer===l)){const L=C.filter(o=>o.layer===l);return {lvl:1,L,ring:kids(L,o=>o.system,k=>V.system[k],()=>l)};}
   return {lvl:0,L:C,ring:kids(C,o=>o.layer,k=>V.layer[k],k=>k)};}
+/* the drawn width of a Bloom label line at fs units, bold, in the body font (canvas measureText; G-Art r1) — CW a character if there is no canvas; +4 % while the web font is still loading (the fallback face is narrower) */
+let MVTC=null;function mvTextW(s,fs,CW){try{if(!MVTC)MVTC=document.createElement('canvas').getContext('2d');const f=getComputedStyle(document.documentElement).getPropertyValue('--font').trim()||'sans-serif',font=`700 ${fs}px ${f}`;MVTC.font=font;const w=MVTC.measureText(s).width;if(!w)return s.length*CW;return document.fonts&&!document.fonts.check(font,s)?w*1.04:w;}catch(e){return s.length*CW;}}
 function mvBloom(from){const V=MAPD.M.vocab,T=mvBloomTree(ROUTE.node||''),node=T.lvl===2?ROUTE.node:T.lvl===1?(ROUTE.node||'').split('.')[0]:'',[l,s]=node.split('.'),due=mvDue(),base=from==='map'?{name:'map',v:'layer'}:{name:'explore'};
   const nh=n=>hashOf({...base,node:n||null});
   const crumbs=[{lab:STR.mv.all,n:''}];if(T.lvl>=1)crumbs.push({lab:V.layer[l],n:l});if(T.lvl>=2)crumbs.push({lab:V.system[s],n:node});
@@ -115,17 +117,18 @@ function mvBloom(from){const V=MAPD.M.vocab,T=mvBloomTree(ROUTE.node||''),node=T
   const arc=(r0,r1,a0,a1)=>{const p=(r,t)=>[cx+r*Math.sin(t),cy-r*Math.cos(t)],big=a1-a0>Math.PI?1:0,[x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);
     if(a1-a0>=2*Math.PI-1e-6)return arc(r0,r1,a0,a0+Math.PI)+arc(r0,r1,a0+Math.PI,a1);   // a full ring = two half rings (one arc can't close on itself)
     return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${big} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 ${big} 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;};
-  /* a label only where its box fits inside its wedge (≈ 10.5 units a character, 22 a line at 20 px): one line, else words wrapped to 2–3 lines; nothing fits whole → no label — the list carries every full name (owner T19: names were cut at the ring's width) */
+  /* a label only where its box fits inside its wedge (each line's real width, mvTextW, + 2 the halo + 4 clear of the wedge line; 22 a line at 20 px — G-Art r1: a fixed width per character put bold labels on the edges): one line, else words wrapped to 2–3 lines; nothing fits whole → no label — the list carries every full name (owner T19: names were cut at the ring's width) */
   const inW=(r0,r1,a0,a1)=>(x,y)=>{const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy);let t=Math.atan2(dx,-dy);if(t<a0-1e-9)t+=2*Math.PI;return r>=r0&&r<=r1&&t>=a0&&t<=a1;};
-  const wrap=(t,k)=>{const w=t.split(' ');if(k===1||w.length<k)return k===1?[t]:null;let best=null;
+  const wrap=(t,k)=>{const w=t.split(' ').reduce((a,s,i,A)=>(A[i-1]==='&'?a[a.length-1]+=' '+s:a.push(s),a),[]);   /* "& word" stays together: & starts a line, never ends one (G-Art r1) */
+    if(k===1||w.length<k)return k===1?[t]:null;let best=null;
     const go=(i,acc)=>{if(acc.length===k-1){const L=[...acc,w.slice(i).join(' ')];const m=Math.max(...L.map(s=>s.length));if(!best||m<best.m)best={L,m};return;}for(let j=i+1;j<=w.length-(k-1-acc.length);j++)go(j,[...acc,w.slice(i,j).join(' ')]);};go(0,[]);return best&&best.L;};
   const lab=(r0,r1,a0,a1,t,sh)=>{const ok=inW(r0+2,r1-2,a0,a1);
-    const fits=(L,[rr,m],CW,LH)=>{const w=Math.max(...L.map(s=>s.length))*CW/2,h=L.length*LH/2,x=cx+rr*Math.sin(m),y=cy-rr*Math.cos(m);return [[-w,-h],[w,-h],[w,h],[-w,h],[0,-h],[0,h],[-w,0],[w,0]].every(([u,v])=>ok(x+u,y+v));};
+    const fits=(L,[rr,m],CW,LH,fs)=>{const w=Math.max(...L.map(s=>mvTextW(s,fs,CW)))/2+6,h=L.length*LH/2,x=cx+rr*Math.sin(m),y=cy-rr*Math.cos(m);return [[-w,-h],[w,-h],[w,h],[-w,h],[0,-h],[0,h],[-w,0],[w,0]].every(([u,v])=>ok(x+u,y+v));};
     const out=(L,[rr,m],fs,LH)=>{const x=cx+rr*Math.sin(m),y=cy-rr*Math.cos(m),y0=y-(L.length-1)*LH/2;return L.map((s,i)=>`<text x="${x.toFixed(1)}" y="${(y0+i*LH).toFixed(1)}" class="mv-bt${fs<20?' s':''}">${esc(s)}</text>`).join('');};
     /* places to try: middle of the wedge first, then out from it (radius × angle) */
     const rs=[];for(const dr of [0,8,-8,16,-16,24])for(const f of [.5,.4,.6,.3,.7])rs.push([(r0+r1)/2+dr,a0+(a1-a0)*f]);
     /* EDIT: the full name at 20 then 18 units, then the short name (STR.mv.sysShort) — 18 units ≥ 12 px on a 360 px phone (Bloom drawn at ≈ 0.69); never cut with … */
-    for(const tx of sh&&sh!==t?[t,sh]:[t])for(const [fs,CW,LH] of [[20,10.5,22],[18,9.45,20]])for(const k of [1,2,3]){const L=wrap(tx,k);if(!L)continue;for(const pl of rs)if(fits(L,pl,CW,LH))return out(L,pl,fs,LH);}
+    for(const tx of sh&&sh!==t?[t,sh]:[t])for(const [fs,CW,LH] of [[20,12,22],[18,10.8,20]])for(const k of [1,2,3]){const L=wrap(tx,k);if(!L)continue;for(const pl of rs)if(fits(L,pl,CW,LH,fs))return out(L,pl,fs,LH);}
     return '';};
   for(const g of T.ring){const a1=a+g.L.length/tot*2*Math.PI,lay=g.layer,leaf=g.leaf,go=leaf?`concept=${leaf.id}`:nh(T.lvl===0?g.k:l+'.'+g.k);
     const fill=leaf?`mv-s-${mvState(leaf.id,due)}`:`mv-p-${lay}`;
