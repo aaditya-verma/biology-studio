@@ -54,6 +54,7 @@ POKE_MIN = 5              # a poke within this many minutes of the last one is i
 DAY_JOBS = 4              # default daily cap on started jobs (run now skips it); owner: --budget-today 6
 NIGHT = None              # EDIT: (from_h, to_h) IST hours when unattended chaining may start jobs, e.g. (22, 7); None = any hour
 KIND_MIN = {"commit": 20, "build": 60, "render": 90, "research": 60, "check": 15}   # minutes counted against the budget when a row has no `minutes`
+CMD_MAX_H = 24            # an owner command older than this is refused, not applied late
 RUN_FLAG_H = 6            # a running row (or open run) older than this is stale
 LOG_N, RESULTS_N = 20, 10
 ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9.-]{0,39}$")
@@ -147,7 +148,7 @@ def file_lock(p, wait_s=10):
         try:
             fd = os.open(lk, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             break
-        except FileExistsError:
+        except (FileExistsError, PermissionError):      # Windows: PermissionError while the old lock file is being deleted
             try:
                 old = time.time() - lk.stat().st_mtime > 60
             except FileNotFoundError:           # released between the two calls: try again (G-Eng r2 S1)
@@ -194,6 +195,8 @@ def validate(q, steps_by=None):
     for k, t in (("state", dict), ("applied", list), ("log", list), ("results", list)):
         if k in q and not isinstance(q[k], t):
             E.append(f"queue.json: `{k}` must be {'an object' if t is dict else 'a list'}")
+    if E:
+        return E
     if any(not isinstance(x, str) for x in q.get("applied") or []) or any(not isinstance(x, dict) for x in (q.get("log") or []) + (q.get("results") or [])):
         E.append("queue.json: applied holds command ids; log and results hold objects")
     st = q.get("state") if isinstance(q.get("state"), dict) else {}
@@ -246,7 +249,7 @@ def validate(q, steps_by=None):
         if r.get("step") is not None and steps_by is not None and r["step"] not in steps_by:
             E.append(f"{tag}: step `{r['step']}` not in steps.json")
         need = step_lanes(r, {"steps": steps_by or {}})
-        if need and r.get("lane") not in need:
+        if need and isinstance(r.get("lane"), str) and r.get("lane") not in need:
             E.append(f"{tag}: lane must be {' or '.join(sorted(need))} (its step / a commit holds {', '.join(sorted(need))})")
         if r.get("kind") == "commit" and not r.get("handoff"):
             E.append(f"{tag}: a commit row names its handoff folder")
@@ -352,12 +355,17 @@ def scan_handoffs(folder):
         if not p.is_dir():
             continue
         rd = p / "README.md"
-        text = rd.read_text(encoding="utf-8", errors="replace") if rd.exists() else ""
+        try:
+            text = rd.read_text(encoding="utf-8", errors="replace") if rd.is_file() else ""
+        except OSError:          # a locked README is read next tick (G-Eng r5)
+            text = ""
         ph = set()
-        for f in sorted(p.rglob("*.md")) + sorted(p.rglob("*.json")):
-            with contextlib.suppress(OSError):
-                ph |= set(PLACEHOLDER_RE.findall(f.read_text(encoding="utf-8", errors="replace")))
-        out[p.name] = {"readme": rd.exists(), "committed": bool(COMMITTED_RE.search(text)),
+        if not COMMITTED_RE.search(text):          # placeholders matter only in handoffs still open
+            for f in sorted(p.rglob("*.md")) + sorted(p.rglob("*.json")):
+                with contextlib.suppress(OSError):
+                    if f.stat().st_size <= 2_000_000:
+                        ph |= set(PLACEHOLDER_RE.findall(f.read_text(encoding="utf-8", errors="replace")))
+        out[p.name] = {"readme": rd.is_file(), "committed": bool(COMMITTED_RE.search(text)),
                        "alerts": [m.strip() for m in ALERT_RE.findall(text)], "placeholders": ph}
     return out
 
@@ -474,6 +482,11 @@ def step_lanes(row, world):
     return out
 
 
+def holds(row, world):
+    """The lanes a row's job occupies while it runs: its own lane + its step's (free is no lane)."""
+    return ({row.get("lane")} | step_lanes(row, world)) - {"free", None}
+
+
 def blockers(row, q, world, rows_by, busy):
     """Safety + order reasons this row can't start now (empty = only the budget may stop it). Never skipped by run now."""
     why = []
@@ -499,11 +512,11 @@ def blockers(row, q, world, rows_by, busy):
         if not ok:
             why.append(f"{GATE_WORD.get(g, g)}: {w}")
     lane = row.get("lane")
-    if lane in (q["state"].get("hold") or []):
-        why.append(f"{LANE_NAME.get(lane, lane)} held for you")
-    if lane in busy:
-        why.append(f"{LANE_NAME.get(lane, lane)} busy: {busy[lane]}")
-    held = {lane} | step_lanes(row, world)          # every lane the work holds is checked, not only the row's own (G-Eng r4 M3)
+    held = holds(row, world)          # every lane the work holds is checked, not only the row's own (G-Eng r4 M3, r5 M1)
+    for l in sorted(held & set(q["state"].get("hold") or [])):
+        why.append(f"{LANE_NAME.get(l, l)} held for you")
+    for l in sorted(held & set(busy)):
+        why.append(f"{LANE_NAME.get(l, l)} busy: {busy[l]}")
     if "lock" in held:
         if world["lock"] != "free":
             why.append("the build lock is held" if world["lock"] == "held" else "lock state unknown")
@@ -544,6 +557,8 @@ def apply_commands(q, cmds, world, owner):
         why = cmd_shape(c)
         if not why and (owner is None or c.get("by") != owner):
             why = "only the owner's commands are applied"
+        if not why and now - parse_stamp(c["at"]) > dt.timedelta(hours=CMD_MAX_H):
+            why = f"older than {CMD_MAX_H} h — send it again"          # a press from days ago never fires late (G-Eng r4/r5)
         r = rows_by.get(c.get("job")) if not why and CMDS[c["cmd"]][0] else None
         if not why and CMDS[c["cmd"]][0] and r is None:
             why = "no such job"
@@ -660,7 +675,7 @@ def decide(q, world, poke=False):
             else:
                 r["status"] = "done"
     budget_today(q, world)
-    busy = {r["lane"]: r["id"] for r in q["rows"] if r["status"] == "running" and r["lane"] != "free"}
+    busy = {l: r["id"] for r in q["rows"] if r["status"] == "running" for l in holds(r, world)}      # every lane a running job holds (G-Eng r5 M1)
     why, red = {}, []
     lanes_started = {}
     run_next = st.pop("run_next", False)
@@ -672,8 +687,8 @@ def decide(q, world, poke=False):
             red.append(r["id"])
             continue
         b = blockers(r, q, world, rows_by, busy)
-        if r["lane"] in lanes_started:
-            b.append(f"{LANE_NAME.get(r['lane'], r['lane'])}: {lanes_started[r['lane']]} started this tick")
+        for l in sorted((holds(r, world) | {r["lane"]}) & set(lanes_started)):
+            b.append(f"{LANE_NAME.get(l, l)}: {lanes_started[l]} started this tick")
         if b:
             r["status"] = "waiting"
             why[r["id"]] = b
@@ -686,9 +701,10 @@ def decide(q, world, poke=False):
             continue
         start(q, r, world, msgs, forced)
         started.append(r["id"])
-        lanes_started[r["lane"]] = r["id"]
-        if r["lane"] != "free":
-            busy[r["lane"]] = r["id"]
+        for l in holds(r, world) | {r["lane"]}:
+            lanes_started[l] = r["id"]
+            if l != "free":
+                busy[l] = r["id"]
         if run_next:
             run_next = False
     if run_next and no_start:
@@ -761,7 +777,8 @@ DATE_RE = re.compile(r"^\d{4}-\d\d-\d\d$")
 LOG_REASON_RE = re.compile(r"^(unknown command|a job id is needed|lane must be lock or gpu|move: up, down or top|budget: 120m, a job count, ignore or reset"
                            r"|a one-line reason is needed|result: done, failed or partial|bad time|no command id|only the owner's commands are applied"
                            r"|no such job|the job is (waiting|ready|running|done|failed|paused|skipped)|the job is not paused|the job is not running"
-                           r"|only a failed, paused or skipped job can be retried|within \d+ min of the last poke|nothing ready to start)$")
+                           r"|only a failed, paused or skipped job can be retried|within \d+ min of the last poke|nothing ready to start"
+                           r"|older than \d+ h — send it again)$")
 
 
 def safe_reason(x):
@@ -796,7 +813,8 @@ def view(q, world, res, stale, pub=lambda s: s):
     num = lambda x: x if isinstance(x, int) and not isinstance(x, bool) and x >= 0 else 0
     E = res.get("errors") or []
     why = res.get("why") if isinstance(res.get("why"), dict) and not E else {}       # reasons only for a valid queue (ids checked)
-    lanes = {l: {"running": next((safe_id(r.get("id")) for r in rows if r.get("status") == "running" and r.get("lane") == l), None),
+    on = lambda r, l: r.get("lane") == l or (isinstance(r.get("lane"), str) and l in step_lanes(r, world if isinstance(world.get("steps"), dict) else {"steps": {}}))
+    lanes = {l: {"running": next((safe_id(r.get("id")) for r in rows if r.get("status") == "running" and on(r, l)), None),
                  "held": l in hold} for l in LANES}
     nxt = [safe_id(r.get("id")) for r in rows if r.get("status") in ("ready", "waiting")][:5]
     return {
@@ -1607,6 +1625,29 @@ def t_review(case, run, st):
     q = fx_q(fx_row("a"), fx_row("d1", status="done"), fx_row("d2", status="done"), fx_row("b"))
     apply_commands(q, [fx_cmd("move", "b", "up")], fx_world(), "Owner")
     case("move up skips done rows (G-Eng r4 N1)", [x["id"] for x in q["rows"]].index("b") < [x["id"] for x in q["rows"]].index("a"), [x["id"] for x in q["rows"]])
+    # G-Eng r5: a busy lane is every lane a running job holds
+    steps = fx_steps() + [dict(fx_steps()[1], id="M", lock=True, uses=["gpu"]), dict(fx_steps()[1], id="G", lock=False, uses=["gpu"])]
+    w = fx_world(steps=steps, gpu=True)
+    q = fx_q(fx_row("A", lane="gpu", step="G", status="running", last_run="2026-12-13 14:00 IST", hand=True), fx_row("B", lane="lock", step="M"))
+    r = run(q, w)
+    case("a lock+gpu job waits while another job holds the GPU (G-Eng r5 M1)", not r["started"] and "Laptop GPU busy: A" in r["why"]["B"], r)
+    q = fx_q(fx_row("L", lane="lock", status="running", last_run="2026-12-13 14:00 IST"), fx_row("K", kind="commit", handoff="h", lane="gpu", step="G"))
+    r = run(q, w)
+    case("a commit on a GPU step waits while the build lock is busy", not r["started"] and "Build lock busy: L" in r["why"]["K"], r)
+    q = fx_q(fx_row("A", lane="gpu", step="G"), fx_row("B", lane="lock", step="M"))
+    r = run(q, w, cmds=[fx_cmd("run-now", "A"), fx_cmd("run-now", "B")])
+    case("one tick: a gpu job and a lock+gpu job never both start", r["started"] == ["A"] and any("started this tick" in x for x in r["why"]["B"]), r)
+    v = view(fx_q(fx_row("B", lane="lock", step="M", status="running")), w, {"errors": []}, [])
+    case("the view shows the GPU as taken by a lock+gpu job", v["lanes"]["gpu"]["running"] == "B" and v["lanes"]["lock"]["running"] == "B", v["lanes"])
+    try:
+        E = validate(dict(fx_q(fx_row("a")), log="x", results=2.5, applied=5), None) + validate(fx_q(fx_row("a", step="M", lane=["lock"])), {x["id"]: x for x in steps})
+        ok = len(E) >= 4
+    except Exception as e:          # noqa: BLE001
+        ok, E = False, repr(e)
+    case("validate: log/results/applied of the wrong type and a list lane are errors, no crash (G-Eng r5 S1)", ok, E)
+    q = fx_q(fx_row("a"))
+    m = apply_commands(q, [fx_cmd("pause-all", at="2026-12-11 09:00")], fx_world(), "Owner")
+    case("a command older than 24 h is refused, not applied late", not q["state"].get("paused") and "older than 24 h" in q["log"][-1]["reason"], m)
     q = fx_q(fx_row("a"))
     m = apply_commands(q, [fx_cmd("pause-all", by=None)], fx_world(), None)
     case("no owner in steps.json: no command applied", not q["state"].get("paused") and m, m)

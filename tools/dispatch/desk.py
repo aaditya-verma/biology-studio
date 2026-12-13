@@ -903,7 +903,7 @@ def tick(ctx):
     except Exception as e:      # told once, not every hour
         if lockf:
             e.told = True
-            notify(ctx, ["The dispatcher tick could not run: " + why_local(e)])
+            notify(ctx, list(getattr(ctx, "qmsgs", [])) + ["The dispatcher tick could not run: " + why_local(e)])   # the queue's hand-outs are never lost (G-Eng r5 S2)
         raise
     finally:
         if lockf:
@@ -933,6 +933,7 @@ def tick_body(ctx):
         rc = 1
         msgs.append("Desk answers not read: " + why_local(e))
     v, qe, qmsgs = run_queue(ctx)
+    ctx.qmsgs = list(qmsgs)          # queue.json is saved by now: if the rest of the tick fails, these are still told
     msgs += qmsgs
     if qe:
         rc = 1
