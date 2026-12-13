@@ -1458,7 +1458,7 @@
    "gates": {"G-Eng": "open", "G-Learn": "open"},
    "check": null,
    "decisions": ["D-105", "D-107", "D-111", "D-112"],
-   "prompt": null,
+   "prompt": "R1F render fixes",
    "log": "—",
    "todo": [
     "Tentative — firm up when its prompt is written (R1T leftovers, D-112 h; lock lane, cloud Code clone, route A, no GPU)",

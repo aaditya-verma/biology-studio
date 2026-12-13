@@ -12,7 +12,9 @@ python tools/dispatch/desk.py --tick --dry-run    # what a tick would do; no fet
 python tools/dispatch/desk.py --tick              # from the dispatcher clone only
 python tools/dispatch/desk.py --selftest          # temporary repos, no network (also in CI)
 python tools/dispatch/desk.py --tick --poke       # W5b: a poke (a job ended) — a second one within 5 min only logs
-python tools/dispatch/dispatch.py --check         # W5b: validate queue.json + commands, print the board; writes nothing
+python tools/dispatch/dispatch.py --check         # W5b: validate queue.json + commands, print the board; writes nothing (--only ID: one row)
+python tools/dispatch/dispatch.py --preview       # W5b: the same as --check (RULES I5)
+python tools/dispatch/dispatch.py --run-now R1F --dry-run   # W5b: any control flag + --dry-run checks the command and writes nothing
 python tools/dispatch/dispatch.py --selftest      # W5b: queue rules + files + the local server (also in CI)
 python tools/dispatch/dispatch.py --page-check    # W5b: the queue page at every layout-check size, light/dark, 100/125/200 % (CI)
 ```
@@ -52,6 +54,8 @@ Name `Bio · Dispatcher`, hourly, on this laptop. Prompt:
 > 5. Reply with the tick's first line and stop.
 
 ## The job queue (W5b, D-116) — Studio home `handoff\queue.json`
+Add or change rows by hand **between ticks** (a tick that finds the file changed under it saves nothing and tries again next hour). A row with an odd shape is a `W-queue` warning in `check.py` and stops the queue (nothing starts) until it's fixed — it never stops `sync.bat`.
+
 **Jobs are rows, never scheduled tasks** (RULES I10). The tick is the only writer; it runs before the snapshot is built, from the dispatcher clone, and only when that clone is at `origin/main` and clean. Design: Studio home `handoff\w5-commit-queue\README.md` items 1–11.
 ```json
 {"schema": 1, "rows": [{"id": "P1b.commit", "title": "S1E01 ② commit", "kind": "commit", "step": "P1", "handoff": "p1b-s1e01",
@@ -69,9 +73,9 @@ Name `Bio · Dispatcher`, hourly, on this laptop. Prompt:
 - **Public** (`desk.json` → `queue`): ids, kinds, lanes, states, reasons, counts, the last 10 results and 20 commands. Never titles, prompts, chat names or paths.
 
 ## Your controls (W5b.q3) — `handoff\dispatch-commands.json`
-Commands are requests; the next tick applies each once (only yours: `by` = the owner) and logs it (applied · refused + why). Three ways, one log:
-1. **Laptop page with buttons:** `python tools/dispatch/dispatch.py --serve` → http://localhost:8798/ (localhost only; a page token, so another site can't post). The tick also writes the same page, read-only, to `out\live\dispatch.html` (linked from the live hub).
-2. **Phone:** the Desk tab's *Job queue* section — each control is a *Copy* button with the command line; paste it into any chat or run it on the laptop. Runs when the laptop is on.
+Commands are requests; the next tick applies each once (only yours: `by` = the owner; none at all if steps.json names no owner) and logs it (applied · refused + why). Once queue.json is saved, the tick takes the applied commands out of the file, so it stays short and an old command can never run twice. A running job can't be paused (its lane would look free while the chat still works): close it with `--result`. Three ways, one log:
+1. **Laptop page with buttons:** `python tools/dispatch/dispatch.py --serve` → http://localhost:8798/ (localhost only; a page token, so another site can't post). The tick also writes the same page, read-only, to `out\live\dispatch.html` (linked from the live hub). Cards in order: *Needs you* (failed, paused, waiting on your answer, running too long, held lanes), *Now running*, *Next 5*, *Lanes*, *Budget*, *Stale-check*, *Skipped and done*, the last results and the command log. Each row has one main button (*Run now*, *Retry* or *Resume*), the ↑ ↓ ⤒ moves, and *More* (pause, skip with a reason). The answer to a press shows under that row; on the read-only page it gives the command line and a *Copy* button instead.
+2. **Phone:** the Desk tab's *Job queue* section (straight after *Now*): *Needs you*, *Running*, *Next jobs*, the lanes on one line and today's budget. Each control is a ⧉ button that copies the command line; paste it into any chat or run it on the laptop. Runs when the laptop is on.
 3. **Command line** (dispatcher clone): `--run-now ID` · `--run-next` · `--pause-all` · `--resume-all` · `--pause ID` · `--resume ID` · `--retry ID` · `--hold lock|gpu` · `--release lock|gpu` · `--move ID up|down|top` · `--skip ID --reason "why"` · `--budget-today 120m|6|ignore|reset` · `--result ID done|failed|partial [--reason "note"]`.
 ```json
 {"schema": 1, "commands": [{"id": "c20261213150000-a1b2c3", "cmd": "run-now", "job": "R1F", "arg": null, "by": "Aaditya", "at": "2026-12-13 15:00", "source": "page"}]}
