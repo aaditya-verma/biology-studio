@@ -1843,20 +1843,32 @@
    "title": "W5b dispatcher — job queue, chaining, owner controls, dispatcher page",
    "type": "Build",
    "chat": "Bio · Build · W5b job queue",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["W5"],
    "unblocks": [],
    "lock": true,
-   "gates": {},
+   "gates": {"G-Eng": "open", "G-A11y": "open", "G-Art": "open"},
    "check": null,
-   "decisions": ["D-101"],
+   "decisions": ["D-099", "D-101", "D-116"],
    "prompt": "W5b job queue",
    "log": "—",
    "todo": [
-    "Tentative — firm up when its prompt is written",
-    "Scope: Studio home handoff\\w5-commit-queue items 1–11 — queue.json, starting jobs (1 per lane), chaining, usage budget, owner controls, dispatch.html, migration rows"
+    "Part 1 (cloud, route A, W5b.q1): tools/dispatch/dispatch.py — queue.json rows (handoff item 2 fields), readiness each tick (needs, lane free, main = origin/main + clean, row gates, integrity), at most 1 job per lane in queue order, 2 failures → paused; ready jobs are marked ready, run by hand + a notification with the chat name and prompt",
+    "Chaining + budget (item 11): poke handling with loop guards (1 start per job per poke, 2 attempts, N a day, pokes within 5 min ignored), daily cap on jobs + chat minutes, 10 min cool-down, optional night window; stop on red",
+    "Owner controls (W5b.q3): run now, run next, pause/resume all + one, hold lane, reorder, budget for today, skip/cancel with a reason, retry — from dispatch-commands.json (dispatch.html buttons, any chat) and the command line; one command log (last 20)",
+    "Stale-check additions (item 5): rows whose files are missing, needs cycles, R placeholder clashes (open runs, orphan handoffs and D clashes are already W5)",
+    "Tracker (item 7, W5b.q5): new status queued (Plan shows Queued); check.py warns on a handoff with no row, a row with no handoff, a queued step with no row; --next reads queue.json",
+    "Show it: desk.json schema 2 queue section (ids, states, counts only), Desk tab Queue part with copyable commands, dispatch.html status page (lanes, running, next 5, waiting-on chains, stale-check, last 10 results, command log) on the live hub; selftest ≥ 30 cases",
+    "Rules + docs: new RULES I-rule (jobs are rows; Bio · Dispatcher is the only scheduled task), I8 (8) exception for parked chats, D-116, tools/dispatch/README.md",
+    "Part 2 (laptop, route B, after M1V8.q1): day-1 test that an unattended run may fire another task, starting jobs for real + poke chaining, migration rows (item 8), old scheduled tasks retired (item 9), one real tick, the owner re-pastes the Bio · Dispatcher prompt"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "W5b.q1", "kind": "decide", "ask": "Split W5b: part 1 now in the cloud clone (queue rows, readiness, 1 job per lane, chaining rules, budget, owner controls, rest of the stale-check, tracker queued status, desk.json queue section, Desk tab Queue, dispatch.html; the tick marks jobs ready, run by hand) and part 2 later on the laptop after M1V8.q1 (day-1 poke test, starting jobs for real, migration rows, old tasks retired, a real tick, the Dispatcher prompt re-pasted) — recommended: yes", "asked_in": "Bio · Build · W5b job queue", "asked": "2026-12-13", "answer": "Yes — part 1 now (cloud, route A), part 2 on the laptop after M1V8.q1 · scope OK by the owner, 13 Dec 2026, in Bio · Build · W5b job queue (\"ok\" — all as recommended)", "status": "answered", "d": "D-116"},
+    {"id": "W5b.q2", "kind": "decide", "ask": "Where the queue lives — recommended: Studio home handoff\\queue.json, the Dispatcher its only writer; ids, states and counts published in desk.json (schema 2) for the Desk tab; not on main (CI per tick, D-101)", "asked_in": "Bio · Build · W5b job queue", "asked": "2026-12-13", "answer": "Studio home handoff\\queue.json, Dispatcher only writer; ids, states, counts in desk.json schema 2 · scope OK by the owner, 13 Dec 2026, in Bio · Build · W5b job queue (\"ok\" — all as recommended)", "status": "answered", "d": "D-116"},
+    {"id": "W5b.q3", "kind": "decide", "ask": "Where the owner controls go — recommended: dispatch.html on the laptop (live hub) has working buttons writing handoff\\dispatch-commands.json; the Desk tab on the phone shows each control as a command line to copy into any chat or Desk (queued, runs when the laptop is on); laptop command line dispatch.py --run-now <id>, --pause-all, --budget-today …; one command log", "asked_in": "Bio · Build · W5b job queue", "asked": "2026-12-13", "answer": "As recommended: buttons on the laptop page, copyable commands on the Desk tab, the laptop command line; one command log · scope OK by the owner, 13 Dec 2026, in Bio · Build · W5b job queue (\"ok\" — all as recommended)", "status": "answered", "d": "D-116"},
+    {"id": "W5b.q4", "kind": "decide", "ask": "Where the code lives — recommended: new tools/dispatch/dispatch.py (queue, rules, page), imported by desk.py --tick: one tick, one scheduled task, desk.py otherwise unchanged", "asked_in": "Bio · Build · W5b job queue", "asked": "2026-12-13", "answer": "New dispatch.py imported by desk.py --tick · scope OK by the owner, 13 Dec 2026, in Bio · Build · W5b job queue (\"ok\" — all as recommended)", "status": "answered", "d": "D-116"},
+    {"id": "W5b.q5", "kind": "decide", "ask": "Step status for queued work: the handoff says parked (item 5) and queued (item 7); parked already means on hold in steps.json — recommended: queued only, shown on Plan as Queued", "asked_in": "Bio · Build · W5b job queue", "asked": "2026-12-13", "answer": "queued, shown as Queued · scope OK by the owner, 13 Dec 2026, in Bio · Build · W5b job queue (\"ok\" — all as recommended)", "status": "answered", "d": "D-116"}
+   ],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Build · W5b job queue", "by": "Aaditya", "start": "2026-12-13 14:03", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 852b64b (checks run on 852b64b green); check.py PASS (8 W-title-token warnings); lock free since 12 Dec 19:38 IST (TBF); no open lock-lane run; desk.json on desk-data last published 27 Nov 2026 23:21 IST (over 6 h, logged); tentative row: scope step first (W5b.q1…), owner OK before any code"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
