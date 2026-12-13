@@ -1858,7 +1858,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Build · W5b job queue", "by": "Aaditya", "start": "2026-12-13 14:03", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 852b64b (checks run on 852b64b green); check.py PASS (8 W-title-token warnings); lock free since 12 Dec 19:38 IST (TBF); no open lock-lane run; desk.json on desk-data last published 27 Nov 2026 23:21 IST (over 6 h, logged); tentative row: scope step first (W5b.q1…), owner OK before any code"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
