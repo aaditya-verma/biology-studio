@@ -111,17 +111,26 @@ function mvBloom(from){const V=MAPD.M.vocab,T=mvBloomTree(ROUTE.node||''),node=T
   const crumbs=[{lab:STR.mv.all,n:''}];if(T.lvl>=1)crumbs.push({lab:V.layer[l],n:l});if(T.lvl>=2)crumbs.push({lab:V.system[s],n:node});
   const bc=`<nav class="mv-bc sm" aria-label="${esc(STR.mv.bloomPath)}">${crumbs.map((c,i)=>i<crumbs.length-1?`<button type="button" class="btn ghost sm" data-mvgo="${esc(nh(c.n))}" data-mvdet="1">${esc(c.lab)}</button><span aria-hidden="true">›</span>`:`<b aria-current="location">${esc(c.lab)}</b>`).join('')}</nav>`;
   /* the SVG: pointer-only and aria-hidden (thin arcs can't be 44 px targets) — the list beside it is the keyboard / screen-reader path */
-  const R0=70,R1=150,R2=230,cx=240,cy=240,tot=T.L.length||1;let a=0,arcs='',outer='';
+  const R0=62,R1=166,R2=232,cx=240,cy=240,tot=T.L.length||1;let a=0,arcs='',outer='';
   const arc=(r0,r1,a0,a1)=>{const p=(r,t)=>[cx+r*Math.sin(t),cy-r*Math.cos(t)],big=a1-a0>Math.PI?1:0,[x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);
     if(a1-a0>=2*Math.PI-1e-6)return arc(r0,r1,a0,a0+Math.PI)+arc(r0,r1,a0+Math.PI,a1);   // a full ring = two half rings (one arc can't close on itself)
     return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${big} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 ${big} 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;};
-  /* a label only where it fits its arc (≈ 10 units a character at 18 px), cut with … — the list carries every full name */
-  const lab=(r,a0,a1,t,w)=>{const fit=Math.floor(Math.min(r*(a1-a0),w)/10.5);if(fit<6)return '';const m=(a0+a1)/2,x=cx+r*Math.sin(m),y=cy-r*Math.cos(m);
-    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="mv-bt">${esc(t.length>fit?t.slice(0,fit-1)+'…':t)}</text>`;};
+  /* a label only where its box fits inside its wedge (≈ 10.5 units a character, 22 a line at 20 px): one line, else words wrapped to 2–3 lines; nothing fits whole → no label — the list carries every full name (owner T19: names were cut at the ring's width) */
+  const inW=(r0,r1,a0,a1)=>(x,y)=>{const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy);let t=Math.atan2(dx,-dy);if(t<a0-1e-9)t+=2*Math.PI;return r>=r0&&r<=r1&&t>=a0&&t<=a1;};
+  const wrap=(t,k)=>{const w=t.split(' ');if(k===1||w.length<k)return k===1?[t]:null;let best=null;
+    const go=(i,acc)=>{if(acc.length===k-1){const L=[...acc,w.slice(i).join(' ')];const m=Math.max(...L.map(s=>s.length));if(!best||m<best.m)best={L,m};return;}for(let j=i+1;j<=w.length-(k-1-acc.length);j++)go(j,[...acc,w.slice(i,j).join(' ')]);};go(0,[]);return best&&best.L;};
+  const lab=(r0,r1,a0,a1,t,sh)=>{const ok=inW(r0+2,r1-2,a0,a1);
+    const fits=(L,[rr,m],CW,LH)=>{const w=Math.max(...L.map(s=>s.length))*CW/2,h=L.length*LH/2,x=cx+rr*Math.sin(m),y=cy-rr*Math.cos(m);return [[-w,-h],[w,-h],[w,h],[-w,h],[0,-h],[0,h],[-w,0],[w,0]].every(([u,v])=>ok(x+u,y+v));};
+    const out=(L,[rr,m],fs,LH)=>{const x=cx+rr*Math.sin(m),y=cy-rr*Math.cos(m),y0=y-(L.length-1)*LH/2;return L.map((s,i)=>`<text x="${x.toFixed(1)}" y="${(y0+i*LH).toFixed(1)}" class="mv-bt${fs<20?' s':''}">${esc(s)}</text>`).join('');};
+    /* places to try: middle of the wedge first, then out from it (radius × angle) */
+    const rs=[];for(const dr of [0,8,-8,16,-16,24])for(const f of [.5,.4,.6,.3,.7])rs.push([(r0+r1)/2+dr,a0+(a1-a0)*f]);
+    /* EDIT: the full name at 20 then 18 units, then the short name (STR.mv.sysShort) — 18 units ≥ 12 px on a 360 px phone (Bloom drawn at ≈ 0.69); never cut with … */
+    for(const tx of sh&&sh!==t?[t,sh]:[t])for(const [fs,CW,LH] of [[20,10.5,22],[18,9.45,20]])for(const k of [1,2,3]){const L=wrap(tx,k);if(!L)continue;for(const pl of rs)if(fits(L,pl,CW,LH))return out(L,pl,fs,LH);}
+    return '';};
   for(const g of T.ring){const a1=a+g.L.length/tot*2*Math.PI,lay=g.layer,leaf=g.leaf,go=leaf?`concept=${leaf.id}`:nh(T.lvl===0?g.k:l+'.'+g.k);
     const fill=leaf?`mv-s-${mvState(leaf.id,due)}`:`mv-p-${lay}`;
     arcs+=`<path d="${T.lvl===2?arc(R1+4,R2,a,a1):arc(R0,R1,a,a1)}" class="mv-arc ${fill}" ${leaf?'data-go':'data-mvgo'}="${esc(go)}"><title>${esc(g.lab)} · ${g.L.length}</title></path>`;
-    if(T.lvl<2)arcs+=lab((R0+R1)/2,a,a1,T.lvl===0?STR.mv.layerShort[g.k]||g.lab:g.lab,R1-R0);
+    if(T.lvl<2)arcs+=lab(R0,R1,a,a1,T.lvl===0?STR.mv.layerShort[g.k]||g.lab:g.lab,T.lvl===1?STR.mv.sysShort[g.k]:null);
     if(T.lvl<2){let b=a;const sub=T.lvl===0?Object.entries(g.L.reduce((m,o)=>(m[o.system]=(m[o.system]||0)+1,m),{})).sort((x,y)=>y[1]-x[1]).map(([k,n])=>({lab:V.system[k],n,k})):g.L.map(o=>({lab:o.name,n:1,o}));
       for(const u of sub){const b1=b+u.n/tot*2*Math.PI;outer+=`<path d="${arc(R1+4,R2,b,b1)}" class="mv-arc ${u.o?'mv-s-'+mvState(u.o.id,due):'mv-p-'+lay+' o2'}"${u.o?` data-go="concept=${esc(u.o.id)}"`:` data-mvgo="${esc(T.lvl===0?nh(g.k+'.'+u.k):'')}"`}><title>${esc(u.lab)} · ${u.n}</title></path>`;b=b1;}}
     a=a1;}
