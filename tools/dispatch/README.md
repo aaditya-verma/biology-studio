@@ -1,8 +1,8 @@
 # tools/dispatch — the dispatcher tick (W5, D-099, D-101)
 
-*(Purpose: what `desk.py` does each hour, the two files it reads and writes for Desk, and the scheduled task's prompt. Updated: 24 Nov 2026 · Bio · Build · W5 dispatcher — new.)*
+*(Purpose: what `desk.py` does each hour, the files it reads and writes for Desk and the job queue, and the scheduled task's prompt. Updated: 13 Dec 2026 · Bio · Build · W5b job queue — the job queue (`dispatch.py`), desk.json schema 2, owner controls, Part 2 to-do (D-116). Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — new.)*
 
-One scheduled task, `Bio · Dispatcher`, runs `desk.py --tick` every hour. It reports and commits owner answers; it starts no jobs (that is W5b).
+One scheduled task, `Bio · Dispatcher`, runs `desk.py --tick` every hour. It reports, commits owner answers and runs the **job queue** (W5b, below). In Part 1 the queue *hands* a job to you instead of launching it (RULES I10).
 
 ## Use
 ```
@@ -11,6 +11,10 @@ python tools/dispatch/desk.py --only checks       # one section as JSON, changes
 python tools/dispatch/desk.py --tick --dry-run    # what a tick would do; no fetch, nothing written
 python tools/dispatch/desk.py --tick              # from the dispatcher clone only
 python tools/dispatch/desk.py --selftest          # temporary repos, no network (also in CI)
+python tools/dispatch/desk.py --tick --poke       # W5b: a poke (a job ended) — a second one within 5 min only logs
+python tools/dispatch/dispatch.py --check         # W5b: validate queue.json + commands, print the board; writes nothing
+python tools/dispatch/dispatch.py --selftest      # W5b: queue rules + files + the local server (also in CI)
+python tools/dispatch/dispatch.py --page-check    # W5b: the queue page at every layout-check size, light/dark, 100/125/200 % (CI)
 ```
 Exit 0 = tick done (a failing check is a row, not an error) · 1 = could not publish or commit · 2 = tick could not run. `NOTIFY: ` lines are for the owner, each printed once.
 
@@ -25,6 +29,7 @@ Exit 0 = tick done (a failing check is a row, not an error) · 1 = could not pub
 Desk (and W6's Desk tab) read it at `https://raw.githubusercontent.com/aaditya-verma/biology-studio/desk-data/build/desk.json`. The branch holds only this file; a push to it runs no CI and never touches `main`.
 - Published when the content changes, or after 5 h. **Over 6 h since `generated_at` = stale.** `generated_at` and `age_h` alone never count as a change.
 - **Public:** ids, states and counts. No answer text, local paths or task descriptions.
+- **Schema 2** (W5b, D-116) = schema 1 + `queue` (below); readers (the Desk tab) accept 1 and 2.
 - Schema 1: `generated_at` (IST) · `stale_after_h` · `source` (main commit) · `now` · `lock` · `next` (5, with dates) · `inputs` (ranked; the question text is in steps.json under the same id) · `running` · `slips` · `ci` · `checks` (`id`, `state` pass/warn/fail/unknown, `detail`) · `pipeline` (`steps`, `handoffs`, `code_queue`, `scheduled`, `reasons`) · `answers` (`id`, `state`, `reason`) · `reasons`.
 - A section that can't be read is `null`, with the cause in `reasons`. Scheduled tasks' on/off state is in no readable file, so `enabled` is always `null`.
 
@@ -46,5 +51,34 @@ Name `Bio · Dispatcher`, hourly, on this laptop. Prompt:
 > 4. If step 2 printed nothing at all, a Python traceback, or Python could not start it, send me one notification saying so. Otherwise send nothing else. Do not repair anything.
 > 5. Reply with the tick's first line and stop.
 
+## The job queue (W5b, D-116) — Studio home `handoff\queue.json`
+**Jobs are rows, never scheduled tasks** (RULES I10). The tick is the only writer; it runs before the snapshot is built, from the dispatcher clone, and only when that clone is at `origin/main` and clean. Design: Studio home `handoff\w5-commit-queue\README.md` items 1–11.
+```json
+{"schema": 1, "rows": [{"id": "P1b.commit", "title": "S1E01 ② commit", "kind": "commit", "step": "P1", "handoff": "p1b-s1e01",
+  "prompt": "Ready prompt — …", "chat": "Bio · Episode · …", "needs": ["P1"], "lane": "lock", "gate": ["handoff_ready"],
+  "status": "waiting", "attempts": 0, "last_run": null, "last_result": null, "created_by": "Aaditya", "notes": "", "minutes": 20}],
+ "state": {}, "results": [], "log": [], "applied": []}
+```
+- **Fields:** `kind` commit · build · render · research · check; `lane` lock · gpu · free; `status` waiting · ready · running · done · failed · paused · skipped; `needs` = row ids or step ids; `gate` = ci_green · lock_free · no_open_build_run · handoff_ready · gpu_idle; `minutes` (optional) counts against the budget (default by kind). Ids are permanent (A2). A queue with an error (unknown field, bad kind, a missing need, a needs loop …) is shown, never run.
+- **Ready** when every need is done (a row: `done`; a step: done or owner check), the row's step's own needs are met, nothing is owed by you (an open blocking input on its step; a `check` row's owner check), no `INTEGRITY-ALERT` line in its handoff README, its gates pass, its lane is free (lock: STATUS free + no open run on a lock step; gpu: no open run on a GPU step) and not held for you, and the laptop clone is clean and in sync. Not paused.
+- **Start:** at most 1 job per lane per tick, in queue order (lock and gpu side by side; free counts too), inside the **budget**: a daily cap on jobs (`DAY_JOBS`, 4) and minutes (your W2 calendar minutes for the day), `COOL_MIN` (10) minutes between starts, an optional `NIGHT` window; resets at midnight IST. **Run now** / **Run next** skip the budget, never a safety gate. Part 1: the row goes `running` with `hand: true` and you get one notice: *Ready, run by hand: <id> — chat «…», prompt «…»*.
+- **Done by itself:** a commit row when its handoff README gets a Committed line; a check row when its owner check passes; any other row when its step is done or in owner check. Otherwise give the result: `dispatch.py --result <id> done|failed|partial`.
+- **Stop on red:** a failed row stays `failed`, its dependents wait, one notice. **Resume** it to try again; a 2nd failure → `paused` + notice. **Retry** resets the attempts.
+- **Poke:** `desk.py --tick --poke` (Part 2: a finished job fires the Dispatcher task). A poke within 5 min of the last is ignored and logged.
+- **Stale-check** (report only): a row whose handoff is missing, a handoff with no row and no Committed line, a `queued` step with no row, a needs loop, a D/R placeholder (`D-?<step><letter>`, `R?<step>-nn`) in two open handoffs, a job running over 6 h. `check.py` shows the same as warnings in a laptop clone (W5b.q5).
+- **Public** (`desk.json` → `queue`): ids, kinds, lanes, states, reasons, counts, the last 10 results and 20 commands. Never titles, prompts, chat names or paths.
+
+## Your controls (W5b.q3) — `handoff\dispatch-commands.json`
+Commands are requests; the next tick applies each once (only yours: `by` = the owner) and logs it (applied · refused + why). Three ways, one log:
+1. **Laptop page with buttons:** `python tools/dispatch/dispatch.py --serve` → http://localhost:8798/ (localhost only; a page token, so another site can't post). The tick also writes the same page, read-only, to `out\live\dispatch.html` (linked from the live hub).
+2. **Phone:** the Desk tab's *Job queue* section — each control is a *Copy* button with the command line; paste it into any chat or run it on the laptop. Runs when the laptop is on.
+3. **Command line** (dispatcher clone): `--run-now ID` · `--run-next` · `--pause-all` · `--resume-all` · `--pause ID` · `--resume ID` · `--retry ID` · `--hold lock|gpu` · `--release lock|gpu` · `--move ID up|down|top` · `--skip ID --reason "why"` · `--budget-today 120m|6|ignore|reset` · `--result ID done|failed|partial [--reason "note"]`.
+```json
+{"schema": 1, "commands": [{"id": "c20261213150000-a1b2c3", "cmd": "run-now", "job": "R1F", "arg": null, "by": "Aaditya", "at": "2026-12-13 15:00", "source": "page"}]}
+```
+
+## Part 2 — on the laptop, after M1V8.q1 (W5b.q1)
+Not built yet: (1) the day-1 test — may an unattended run fire another task (the poke)? If not, chaining stays hourly and the page says so; (2) launching a started job headless (`HAND_ONLY = False`), opening/closing its run in steps.json; (3) the migration rows (handoff item 8: P1 ②, FD close-out, FA, M1V8, LST docs if still open) and retiring the old scheduled tasks (item 9); (4) one real tick; (5) the new `Bio · Dispatcher` prompt (poke + run lines) — you re-paste it then. Until then the prompt below stays as it is: its NOTIFY lines already carry the queue's notices.
+
 ## EDIT
-Settings at the top of `desk.py` (`BRANCH`, `PUBLISH_H`, `STALE_H`, `RUN_FLAG_H`, `LOCK_FLAG_H`, `NEXT_N`, `HANDOFF_SKIP`).
+Settings at the top of `desk.py` (`BRANCH`, `PUBLISH_H`, `STALE_H`, `RUN_FLAG_H`, `LOCK_FLAG_H`, `NEXT_N`, `HANDOFF_SKIP`) and of `dispatch.py` (`HAND_ONLY`, `KINDS`, `LANES`, `GATES`, `MAX_ATTEMPTS`, `COOL_MIN`, `POKE_MIN`, `DAY_JOBS`, `NIGHT`, `KIND_MIN`, `ORPHAN_SKIP`; page look in `PAGE_CSS`, script in `PAGE_JS`).

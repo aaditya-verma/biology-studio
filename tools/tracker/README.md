@@ -17,7 +17,7 @@ https://aaditya-verma.github.io/biology-studio/#progress (Map · Board · Your i
 | `id` | Permanent (RULES A2). Build ids from README (`M1`, `C1`…), `W1`, `X1.<ch>` per chapter, `GATE`, `IB<nn>` = backlog item, Ideation rows `PB UR QB DR`, later `D1 G1`. |
 | `title`, `type` | Short name; type = chat type = map lane: Ideation · Build · Research · Content · Episode · Review · Fix · Idea. |
 | `chat` | `Bio · <Type> · <Step>` — the name the next chat uses. |
-| `status` | idea · planned · ready · in progress · gates · owner check · done · parked · proposed. |
+| `status` | idea · planned · queued · ready · in progress · gates · owner check · done · parked · proposed. `queued` (W5b, D-116): the step's work is a row in Studio home `handoff\queue.json` — dated like planned; `check.py` warns when a queued step has no row (only where the queue is found: a laptop clone or `--queue`). |
 | `needs` / `unblocks` | Step ids it needs; `unblocks` is **derived** (never hand-edit). A need is met when that step is `done` or `owner check`. |
 | `lock` | true = the chat takes the build lock (STATUS § Lock). |
 | `gates` | `{"G-Eng": "open"|"pass"|"fail"|"na"}`. |
