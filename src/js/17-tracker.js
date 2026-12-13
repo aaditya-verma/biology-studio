@@ -280,30 +280,31 @@ function trDeskView(){const T=STR.tr.dk,d=DK.d,by=trBy(),L=STR.tr.pl;
     <li>${cq==null?esc(T.unknown(PR.code_queue||T.noReason)):esc(T.queueN((cq.open||[]).length,cq.done||0))}</li></ul>`;
   const A=d.answers,ansB=A==null?unk('answers'):A.length?`<ul class="tr-dkc">${A.map(a=>`<li><span class="mono">${esc(a.id||'?')}</span> ${a.state==='bad'?bad(T.ans.bad):tag(Object.hasOwn(T.ans,a.state)?T.ans[a.state]:String(a.state))}${a.reason?` <span class="xs mut">${esc(a.reason)}</span>`:''}</li>`).join('')}</ul>`:none;
   return `<p class="sm mut">${esc(T.lead)}</p><div class="tr-dk">${snap}<div class="tr-dk-cols">
-    ${sec('lock',T.lockT,'',lock)}${sec('now',T.nowT,T.nowHelp,nowB)}${sec('next',T.nextT,T.nextHelp,nextB)}
+    ${sec('lock',T.lockT,'',lock)}${sec('now',T.nowT,T.nowHelp,nowB)}${sec('q',T.q.T,T.q.help,dkQueue(d,nm,unk,bad,tag,none))}${sec('next',T.nextT,T.nextHelp,nextB)}
     ${sec('in',T.inT,d.inputs?T.inHelp(d.inputs.length):'',inB)}${sec('runs',T.runsT,T.runsHelp,runB)}${sec('slips',T.slipsT,T.slipsHelp,slipB)}
-    ${sec('q',T.q.T,T.q.help,dkQueue(d,nm,unk,bad,tag,none))}${sec('ci',T.ciT,'',ciB)}${sec('chk',T.chkT,C?T.chkHelp(nBad):'',chkB)}${sec('pipe',T.pipeT,T.pipeHelp,pipeB)}${sec('ans',T.ansT,T.ansHelp,ansB)}</div></div>`;}
+    ${sec('ci',T.ciT,'',ciB)}${sec('chk',T.chkT,C?T.chkHelp(nBad):'',chkB)}${sec('pipe',T.pipeT,T.pipeHelp,pipeB)}${sec('ans',T.ansT,T.ansHelp,ansB)}</div></div>`;}
 /* Job queue (W5b, D-116): desk.json schema 2 `queue` — ids, states and counts. Controls are copyable command lines (W5b.q3): the laptop
    applies them on the next Dispatcher tick; this page never writes. Schema 1 (before W5b) or null → said in words. */
 const dkCmd=(flags)=>'python tools/dispatch/dispatch.py '+flags;
 function dkQueue(d,nm,unk,bad,tag,none){const T=STR.tr.dk.q;
   if(d.schema===1||d.queue===undefined)return `<p class="sm mut">${esc(T.old)}</p>`;if(d.queue===null)return unk('queue');
   const Q=d.queue,rows=Array.isArray(Q.rows)?Q.rows:[],by={};rows.forEach(r=>{if(r&&r.id)by[r.id]=r;});
-  const cp=(flags,label,id)=>`<button type="button" class="btn sm tr-qcp" data-tract="copyq" data-cmd="${esc(dkCmd(flags))}">${esc(label)}${id?`<span class="sr"> ${esc(id)}</span>`:''}</button>`;
-  const st=r=>['failed','paused'].includes(r.status)?bad(T.st[r.status]||r.status):tag(Object.hasOwn(T.st,r.status)?T.st[r.status]:String(r.status||'?'));
-  const row=(r,act)=>`<li><span class="mono">${esc(r.id)}</span>${r.step&&nm(r.step)?` <span class="xs">${esc(nm(r.step))}</span>`:''}${st(r)}${r.hand?tag(T.hand):''}${r.run_now?tag(T.runNow):''}
-    <br><span class="xs mut">${esc(T.kindLane(T.kind[r.kind]||r.kind||'?',T.lane[r.lane]||r.lane||'?'))}${r.status==='running'&&r.since?' · '+esc(T.since(dkWhen(r.since))):''}</span>
-    ${(Array.isArray(r.why)?r.why:[]).map(w=>`<br><span class="xs">${esc(w)}</span>`).join('')}${act?`<span class="tr-qact">${act}</span>`:''}</li>`;
-  const L=Q.lanes||{},lanes=['lock','gpu','free'].filter(l=>L[l]).map(l=>`<li><b>${esc(T.lane[l])}</b> · ${L[l].running?esc(T.laneRun(L[l].running)):esc(T.laneFree)}${L[l].held?tag(T.held):''}</li>`).join('');
+  // G-Art round 1: what needs you, what runs, what's next — id + title at body size (as Next 5), reasons muted, lanes one muted line
+  const cp=(flags,label,id)=>`<button type="button" class="btn sm tr-qcp" data-tract="copyq" data-cmd="${esc(dkCmd(flags))}"><span aria-hidden="true">⧉ </span>${esc(label)}<span class="sr"> ${esc(id?T.cpFor(id):T.cpSr)}</span></button>`;
+  const st=r=>['failed','paused'].includes(r.status)?bad(T.st[r.status]||r.status):'';
+  const row=(r,act)=>`<li><b class="mono">${esc(r.id)}</b>${r.step&&nm(r.step)?` ${esc(nm(r.step))}`:''}${st(r)}${r.hand?tag(T.hand):''}${r.run_now?tag(T.runNow):''}
+    <br><span class="xs mut">${esc(T.kindLane(T.kind[r.kind]||r.kind||'?',T.lane[r.lane]||r.lane||'?'))}${r.status==='running'&&r.since?' · '+esc(T.since(dkWhen(r.since))):''}${(Array.isArray(r.why)?r.why:[]).map(w=>' · '+esc(w)).join('')}</span>
+    ${act?`<span class="tr-qact">${act}</span>`:''}</li>`;
+  const L=Q.lanes||{},lanes=['lock','gpu','free'].filter(l=>L[l]).map(l=>esc(T.lane[l])+': '+(L[l].running?esc(T.laneRun(L[l].running)):esc(T.laneFree))+(L[l].held?' ('+esc(T.held)+')':'')).join(' · ');
   const run=rows.filter(r=>r.status==='running'),nx=(Array.isArray(Q.next)?Q.next:[]).map(i=>by[i]).filter(Boolean),stop=rows.filter(r=>['failed','paused'].includes(r.status));
   const B=Q.budget||{},cap=(n,c)=>c==null?T.noCap(n):T.ofCap(n,c);
   const sub=(t,a)=>a.length?`<h3 class="tr-qh">${esc(t)}</h3><ul class="tr-dkc">${a.join('')}</ul>`:'';
   const stale=Array.isArray(Q.stale)?Q.stale:[],errs=Array.isArray(Q.errors)?Q.errors:[],cmds=Array.isArray(Q.commands)?Q.commands:[];
   return `${Q.paused?`<p class="banner bad">${esc(T.paused)}</p>`:''}${errs.map(e=>`<p class="banner bad">${esc(T.err(e))}</p>`).join('')}${Q.hand_only?`<p class="xs mut">${esc(T.handOnly)}</p>`:''}
-    <ul class="tr-dkc">${lanes}</ul>
-    ${rows.length?'':`<p class="sm mut">${esc(T.empty)}</p>`}${sub(T.runT,run.map(r=>row(r)))}${sub(T.nextT,nx.map(r=>row(r,cp('--run-now '+r.id,T.cpRunNow,r.id))))}
-    ${sub(T.stopT,stop.map(r=>row(r,cp('--resume '+r.id,T.cpResume,r.id)+cp('--retry '+r.id,T.cpRetry,r.id))))}
-    <p class="sm">${esc(T.budget(cap(B.jobs||0,B.jobs_cap),cap(B.minutes||0,B.minutes_cap)))}${B.ignore?tag(T.ignored):''}</p>
+    ${rows.length?'':`<p class="sm mut">${esc(T.empty)}</p>`}${sub(T.stopT,stop.map(r=>row(r,(r.status==='paused'?cp('--resume '+r.id,T.cpResume,r.id)+cp('--retry '+r.id,T.cpRetry,r.id):cp('--retry '+r.id,T.cpRetry,r.id)+cp('--resume '+r.id,T.cpResume,r.id)))))}
+    ${sub(T.runT,run.map(r=>row(r)))}${sub(T.nextT,nx.map(r=>row(r,cp('--run-now '+r.id,T.cpRunNow,r.id))))}
+    ${lanes?`<p class="xs mut tr-qlanes">${esc(T.lanesT)}: ${lanes}</p>`:''}
+    <h3 class="tr-qh">${esc(T.budgetT)}</h3><p>${esc(T.budget(cap(B.jobs||0,B.jobs_cap),cap(B.minutes||0,B.minutes_cap)))}${B.ignore?tag(T.ignored):''}</p>
     ${stale.length?`<details class="tr-pmore"><summary class="lk">${esc(T.staleN(stale.length))}</summary><ul class="tr-dkc">${stale.map(x=>`<li><span class="mono xs">${esc(x.id)}</span> <span class="xs">${esc(x.detail)}</span></li>`).join('')}</ul></details>`:`<p class="xs mut">${esc(T.staleNone)}</p>`}
     ${cmds.length?`<details class="tr-pmore"><summary class="lk">${esc(T.cmdsN(cmds.length))}</summary><ul class="tr-dkc">${cmds.slice().reverse().map(c=>`<li><span class="mono xs">${esc(c.cmd)}</span> ${esc(c.job||'')}${c.state==='refused'?bad(T.refused):tag(c.state==='ignored'?T.ignoredC:T.applied)}${c.reason?` <span class="xs mut">${esc(c.reason)}</span>`:''}</li>`).join('')}</ul></details>`:''}
     <details class="tr-pmore"><summary class="lk">${esc(T.ctlT)}</summary><p class="xs mut">${esc(T.ctlHelp)}</p><div class="tr-qact">${cp('--run-next',T.cpRunNext)}${Q.paused?cp('--resume-all',T.cpResumeAll):cp('--pause-all',T.cpPauseAll)}
@@ -364,7 +365,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-trac
   if(a==='reply'){const x=trInputs()[+b.dataset.i];if(x)txt=T.replyText(x.id,x.step.chat,x.text);}
   if(a==='copyq')txt=b.dataset.cmd||'';   // W5b: a Dispatcher command line — run it on the laptop or paste it into any chat
   if(!txt)return;
-  try{await navigator.clipboard.writeText(txt);toast(STR.copied);}catch(_){$('#editT').textContent=T.copyByHand;$('#editChat').textContent=a==='copyp'?trBy()[ROUTE.id].chat:a==='copyq'?T.dk.q.where:((trInputs()[+b.dataset.i]||{}).step||{}).chat||'';$('#editTxt').value=txt;$('#editMsg').textContent=STR.copyFail;$('#editdlg').showModal();}
+  try{await navigator.clipboard.writeText(txt);toast(STR.copied);}catch(_){$('#editT').textContent=T.copyByHand;$('#editChat').textContent=a==='copyp'?trBy()[ROUTE.id].chat:a==='copyq'?T.dk.q.where:((trInputs()[+b.dataset.i]||{}).step||{}).chat||'';if(a==='copyq'){const L=$('#editChatL'),X=$('#editTxt');L.textContent=T.dk.q.whereL;X.setAttribute('aria-label',T.dk.q.cmdL);   /* G-A11y round 1: a command, not a chat name */
+      $('#editdlg').addEventListener('close',()=>{L.textContent=STR.editChat;X.setAttribute('aria-label',STR.editT);},{once:true});}$('#editTxt').value=txt;$('#editMsg').textContent=STR.copyFail;$('#editdlg').showModal();}
   dlog('tracker','copied',a,txt.length,'chars');});
 let trRz=0;addEventListener('resize',()=>{clearTimeout(trRz);trRz=setTimeout(()=>{if(ROUTE.name==='progress'&&(ROUTE.view||'map')==='map'&&TR.D)trDrawMap();},120);});
 onDevice(()=>{if(!(ROUTE.name==='progress'&&(ROUTE.view||'map')==='map'&&TR.D))return;   // keep the focused node and the map's sideways scroll across the redraw

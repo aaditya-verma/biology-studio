@@ -627,7 +627,7 @@ html.dev-p .tr-node,html.dev-tp .tr-node{background:var(--strip) 0 0/5px 100% no
 .st-gates{--strip:repeating-linear-gradient(0deg,var(--ink) 0 4px,transparent 4px 9px);border:2px dashed var(--ink)}
 .st-check{--st-fill:var(--st-acc);--strip:repeating-linear-gradient(0deg,var(--accent-text) 0 2px,transparent 2px 5px);border:2px solid var(--accent-text)}
 .st-plan{border:2px solid var(--line-strong)}
-.st-queued{--strip:repeating-linear-gradient(90deg,var(--line-strong) 0 3px,transparent 3px 6px);border:2px solid var(--line-strong)}   /* W5b (D-116): a row in the job queue — the plan border + a dashed strip */
+.st-queued{--strip:repeating-linear-gradient(0deg,var(--line-strong) 0 2px,transparent 2px 6px);border:2px solid var(--line-strong)}   /* W5b (D-116): a row in the job queue — the plan border + a grey ladder strip (thin rungs: holds at 5 px, no pause-glyph look; G-Art round 1) */
 .st-idea{--st-fill:var(--surface-2);border:2px dotted var(--line-strong)}
 .st-parked{--st-fill:var(--surface-2);--strip:repeating-linear-gradient(45deg,var(--line-strong) 0 1px,transparent 1px 4px);border:2px dotted var(--line-strong)}
 .st-prop{--strip:repeating-linear-gradient(90deg,var(--accent-text) 0 2px,transparent 2px 5px);border:2px dashed var(--accent-text)}
@@ -726,7 +726,8 @@ html.dev-d .tr-dk-cols{columns:3}
 .tr-dks{min-width:0} .tr-dks h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 4px}
 .tr-dks .banner{margin:8px 0 0}
 .tr-dkc{list-style:none;padding:0;margin:0;display:grid;gap:6px} .tr-dkc li{min-width:0;overflow-wrap:anywhere}
-.tr-qh{font-size:var(--fs-sm,.9rem);margin:10px 0 4px}   /* W5b (D-116): Job queue sub-lists on the Desk tab */
+.tr-qh{font-size:1rem;font-weight:700;margin:12px 0 4px;padding-top:8px;border-top:1px solid var(--line)}   /* W5b (D-116): Job queue sub-lists on the Desk tab; G-Art round 1: body size, bold, a rule above */
+.tr-qh:first-child{border-top:0;padding-top:0;margin-top:4px}.tr-qlanes{margin:10px 0 0}
 .tr-qact{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tr-dk .tr-pmore>summary::before{content:'▸' / '';flex:none;width:1em;margin-right:6px;color:var(--muted);font-weight:700} .tr-dk .tr-pmore[open]>summary::before{content:'▾' / ''}   /* G-A11y W6: folded lists show they open, as .ln-more */
 

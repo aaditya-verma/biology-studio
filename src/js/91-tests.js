@@ -55,6 +55,11 @@ function appTests(){
   t('desk: tentative = todo line 1 (as check.py)',trTent({todo:['Tentative — firm up']})&&trTent({todo:['tentative x']})&&!trTent({todo:['x','Tentative']})&&!trTent({todo:[]})&&!trTent(null));
   t('desk: schema 2 + queue read, a bad queue refused (W5b)',dkShape({schema:2,queue:{rows:[],lanes:{}}})&&dkShape({schema:2,queue:null})&&dkShape({schema:1})&&!dkShape({schema:2,queue:{rows:'x',lanes:{}}})&&!dkShape({schema:3}));
   t('tracker: queued status has words, a slug and is dated like planned (W5b)',TR_RULES.statuses.includes('queued')&&STR.tr.st.queued&&STR.tr.stShort.queued&&STR.tr.stHelp.queued&&TR_SLUG.queued==='queued'&&PLAN_DEF.waiting.includes('queued'));
+  t('desk: queue reads needs you → running → next jobs; lanes one line; budget heading; short copy labels (G-Art round 1)',(()=>{const T=STR.tr.dk.q,
+    h=dkQueue({schema:2,queue:{rows:[{id:'A',status:'failed',kind:'build',lane:'lock',why:[]},{id:'B',status:'running',kind:'commit',lane:'lock',why:[]},{id:'C',status:'waiting',kind:'build',lane:'gpu',why:['waits for B']}],
+      next:['C'],lanes:{lock:{running:'B',held:false},gpu:{running:null,held:false},free:{running:null,held:false}},budget:{jobs:1,jobs_cap:4,minutes:20,minutes_cap:180}}},
+      ()=>'',()=>'',x=>` <span class="badge bad">${x}</span>`,x=>` <span class="badge">${x}</span>`,'');const i=x=>h.indexOf('>'+x+'</h3>');
+    return i(T.stopT)>=0&&i(T.stopT)<i(T.runT)&&i(T.runT)<i(T.nextT)&&i(T.budgetT)>0&&h.includes(T.lanesT+': ')&&!/<h3[^>]*>Lanes/.test(h)&&!/>Copy:/.test(h)&&!h.includes('>waiting<');})());
   t('desk: queue words + copy line',STR.tr.dk.q.T&&STR.tr.dk.q.old&&dkCmd('--run-now R1F')==='python tools/dispatch/dispatch.py --run-now R1F'&&['waiting','ready','running','done','failed','paused','skipped'].every(k=>STR.tr.dk.q.st[k]));
   t('desk: words for every section',['snapT','lockT','nowT','nextT','inT','runsT','slipsT','ciT','chkT','pipeT','ansT'].every(k=>STR.tr.dk[k])&&STR.tr.v.desk&&STR.tr.pl.tent);
   t('plan: scheduler loaded',typeof trPlan==='function'&&PLAN_DEF.rows.length===5&&PLAN_DEF.rows.every(r=>STR.tr.pl.rows[r]));

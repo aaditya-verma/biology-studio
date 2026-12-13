@@ -954,12 +954,15 @@ def check_queue(doc, qpath):
         q = D.load_queue(Path(qpath).parent) if Path(qpath).name == D.QUEUE_FILE else (json.loads(Path(qpath).read_text(encoding="utf-8")))
     except (D.QueueError, OSError, ValueError) as ex:
         return [f"W-queue: {Path(qpath).name} not readable ({ex})"], None
-    by = {s["id"]: s for s in doc.get("steps", [])}
-    W = [f"W-queue: {e}" for e in D.validate(q, by)]
-    world = D.world_of(None, doc.get("steps", []), doc.get("owner"), None, (None, ""), None, D.scan_handoffs(Path(qpath).parent), 0)
-    world["now"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
-    W += [f"W-queue: {x['detail']}" for x in D.stale_check(q, world)]
-    return W, q
+    try:      # a hand-edited queue.json of any shape is one warning, never a traceback that stops sync.bat (G-Eng M2)
+        by = {s["id"]: s for s in doc.get("steps", [])}
+        W = [f"W-queue: {e}" for e in D.validate(q, by)]
+        world = D.world_of(None, doc.get("steps", []), doc.get("owner"), None, (None, ""), None, D.scan_handoffs(Path(qpath).parent), 0)
+        world["now"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+        W += [f"W-queue: {x['detail']}" for x in D.stale_check(q, world)]
+    except Exception as ex:          # noqa: BLE001 — report, never stop the guard
+        return [f"W-queue: {Path(qpath).name} could not be checked ({type(ex).__name__})"], None
+    return W, (q if isinstance(q, dict) else None)
 
 
 def queue_line(q):
@@ -1258,6 +1261,14 @@ def selftest(refs):
         qdoc["steps"].append(dict(copy.deepcopy(good["steps"][1]), id="V2", status="queued", needs=[], unblocks=[], inputs=[]))
         QW = check_queue(qdoc, qd / "queue.json")[0]
         QL = queue_line(check_queue(qdoc, qd / "queue.json")[1]) or ""     # the folder is removed before the cases run
+        QODD = []          # G-Eng M2: a hand-edited queue.json of an odd shape is a warning, never a traceback (sync.bat runs this)
+        for odd in ([], {"schema": 1, "rows": [], "state": []}, {"schema": 1, "rows": [dict(qrow, needs=[{"x": 1}])]},
+                    {"schema": 1, "rows": [dict(qrow, step=["V1"])]}, {"schema": 1, "rows": [dict(qrow, gate=[["x"]])]}):
+            (qd / "queue.json").write_text(json.dumps(odd), encoding="utf-8")
+            try:
+                QODD.append(bool(check_queue(qdoc, qd / "queue.json")[0]))
+            except Exception:          # noqa: BLE001
+                QODD.append(False)
         tcases += [
             ("W5b: status queued is valid", lambda: not [e for e in check(qdoc, refs)[0] if "status `queued`" in e]),
             ("W5b: queued is dated like planned", lambda: "V1" in plan(qdoc, "2026-11-19")["dates"] and "queued" in PLAN_DEF["waiting"]),
@@ -1266,6 +1277,7 @@ def selftest(refs):
             ("W5b: queued step with no row warns", lambda: any("step V2 is queued" in w for w in QW) and not any("step V1 is queued" in w for w in QW)),
             ("W5b: no queue file found → no queue warnings (CI)", lambda: check_queue(qdoc, None) == ([], None)),
             ("W5b: --next Queue line", lambda: QL.endswith("waiting J1")),
+            ("W5b: odd queue.json shapes warn, never crash (G-Eng M2)", lambda: QODD == [True] * 5),
         ]
     finally:
         shutil.rmtree(qd, ignore_errors=True)
