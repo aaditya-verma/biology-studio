@@ -1758,6 +1758,7 @@
     "Checks: layout-check — 8 new screens (map-pick, map-week, map-week4, map-layer, explore, explore-node, metro, metro-line) + K5 flows (pick keeps scroll + focus, rotate, Colour by, River Later, search, Filters + Clear, star filter, Bloom drill, Metro route); full run 8646 checks 0 issues (in-app 201/201, rotate 19/19, flows 169/169, colour 1072/1072) + --selftest 32/32; stills 0 problems; scene-check, card-check (+ parity, calibrate), lesson-check, tracker, desk, lock guard selftests green",
     "Gates (fresh reviewer agents): G-Eng r1 PASS WITH FIXES (MUST: a pick jumped the page to the top; Filters count, Clear, hard-coded test counts) → fixed, r2 pass; G-A11y r1 FAIL (heat fill never painted, focus after drill, star names) → r2 PASS WITH FIXES → applied; G-Art r1 FAIL (heat fill, 200 % header, Bloom labels, River legend) → r2 PASS WITH FIXES → r3 PASS",
     "Follow-up (G-Art r3 NIT): tablet portrait 3 across — the 2×1 tiles E02–E05 each leave an empty third column; make 13–19-concept chapters 1×1 at 3 across, or let a 2×1 span the row",
+    "Follow-up done (BLF, v31, 14 Dec 2026): Bloom labels whole — no name cut with …, wrapped or short form, else no label (owner T19)",
     "Follow-up (draft): Metro octilinear layout pass — stays in Explore until it reads at 360 px",
     "T19 (owner, ~10 min, v27): Mosaic, By week, Needs · Unlocks, Explore on phone + tablet + laptop + big text; confirms D-114"
    ],
@@ -2948,23 +2949,25 @@
    "title": "BLF Bloom labels whole — wrap, short names, no cut text",
    "type": "Fix",
    "chat": "Bio · Fix · Bloom labels",
-   "status": "in progress",
+   "status": "done",
    "needs": ["K5"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Art": "open"},
+   "gates": {"G-Art": "pass"},
    "check": null,
    "decisions": ["D-114"],
    "prompt": null,
-   "log": "—",
+   "log": "14 Dec 2026 · Bloom labels whole — a label only where it fits its wedge (real width, wrapped 2–3 lines, & keeps its word), 18-unit and short-name fallbacks, else none (the list names all); thicker inner ring; in-app test; app v31 — G-Art r1–r2 pass; full layout-check 8914 checks 0 issues · by Aaditya",
    "todo": [
-    "1 · T19 (owner, 10 Dec): Bloom system labels cut off — land the ready fix 74528be (claude/funny-gauss-wapnll): fit-in-wedge placement, wrap to 2–3 lines, 18-unit and short-name fallbacks (STR.mv.sysShort), else no label; thicker inner ring; in-app test that fails on the old code",
-    "2 · app v30 → v31 on the changed files (22-mapviews.js, 91-tests.js, strings.js, app.css) + sw.js CACHE/SHELL + 00-version.js",
-    "3 · checks: layout-check --only explore, explore-node, map-layer, metro, then the full run 0 issues + --selftest; G-Art by a fresh reviewer (all 7 layers at 360 px, tablet, 200 % text, dark)"
+    "Done: src/js/22-mapviews.js lab() — cherry-pick 74528be (fit-in-wedge, wrap 2–3 lines, 18-unit + short-name fallbacks, never …; R0 70→62, R1 150→166) + G-Art r1 fixes: mvTextW() real width (canvas measureText) + 2 halo + 4 clear of the wedge line, \"& word\" kept together; STR.mv.sysShort + Overview (Orientation), Kidney (Urinary); .mv-bt.s 18 units; app v30 → v31",
+    "Tests: in-app 'K5: Bloom labels are whole names (or the short form), never cut with …' (fails on the old code); layout-check --only explore, explore-node, map-layer, metro 0 issues; full run 8914 checks 0 issues (in-app 210/210) + --selftest 32/32; tracker, card-check (+ parity), scene, lesson, stills, lock guard, dispatch selftests green",
+    "Gates (fresh reviewer agents): G-Art r1 PASS WITH FIXES (labels on wedge edges from a fixed width a character; & ending a line; Orientation unlabelled) → fixed; r2 PASS WITH FIXES (Urinary unlabelled beside a same-size labelled wedge) → Kidney; accepted NITs: small diagonal wedges unlabelled (the list names all), mixed 20/18 sizes, a name wraps differently per wedge",
+    "Outside BLF (G-Art, pre-existing): at 200 % text the Back dock sits over the Bloom's lower left; Bloom labels don't grow with text size; dark 'None' fill edges faint — for a later look pass",
+    "T19 (owner): Bloom labels whole (v31) — re-check with T19 part 2"
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · Bloom labels", "by": "Aaditya", "start": "2026-12-14 04:24", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD ba2beda; checks run on ba2beda green; check.py PASS (8 W-title-token warnings); lock free since 14 Dec 03:20 IST (W5b); started by the hourly scheduled check bio-blf-bloom-labels-when-clear (owner's prompt, 10 + 13 Dec), no scope step"}],
+   "runs": [{"chat": "Bio · Fix · Bloom labels", "by": "Aaditya", "start": "2026-12-14 04:24", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD ba2beda; checks run on ba2beda green; check.py PASS (8 W-title-token warnings); lock free since 14 Dec 03:20 IST (W5b); started by the hourly scheduled check bio-blf-bloom-labels-when-clear (owner's prompt, 10 + 13 Dec), no scope step; G-Art r1–r2 (fresh reviewer agents) pass; full layout-check 8914 checks 0 issues"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
