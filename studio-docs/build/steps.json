@@ -3001,15 +3001,15 @@
    "title": "LD1 anatomy look-dev — one hero shot",
    "type": "Build",
    "chat": "Bio · Build · LD1 look-dev",
-   "status": "planned",
+   "status": "owner check",
    "needs": ["P1F"],
    "unblocks": ["R1F", "R1", "M1V8"],
    "lock": false,
-   "gates": {"G-Art": "open", "G-Sci": "open", "G-Eng": "open"},
-   "check": {"id": "T16", "state": "open"},
+   "gates": {"G-Art": "pass", "G-Sci": "pass", "G-Eng": "pass"},
+   "check": {"id": "T16", "state": "open", "since": "2026-12-14", "note": "watch the Cycles 8-s clip + frames on the laptop, then the phone (steps in Studio home handoff\\ld1\\README.md until the end-duties Fix writes them into the checklist)"},
    "decisions": ["D-041", "D-105", "D-110", "D-111"],
    "prompt": "LD1 look-dev",
-   "log": "—",
+   "log": "14 Dec 2026 · LD1 look-dev — tools/look-dev/ (spec README + look_dev.py, I5 flags, H7 manifest) builds \"Cut across the disc\" (S13, day 17) in the D-041 look; Measured on the RTX 5060 (Blender 4.5.10, driver 610.74): Cycles OptiX 128 spp denoised 1.78 s/frame 720p, 3.26 s/frame 1080p; Eevee Next 64 spp 0.78 / 1.33 s/frame; VRAM peak ≤ 2.7 GB; projection at 30 fps: every S1E01 cut ≤ 1.05 nights even all-Cycles at 1080p → proposal Cycles for every cut, Eevee previews only (changes D-111 j; no cloud GPU, LD1.q4); gates by fresh reviewers: G-Eng PASS with notes (1 round, fixes applied), G-Sci PASS with notes (3 rounds), G-Art PASS for the Lesson bar on Cycles (3 rounds; Short + primer bar vs QR03 still FAIL → LD1.q5); ΔE00 vs tokens under AgX: meso 3.5, ecto 11.7, endo 11.4 (Cycles) → LD1.q6; outputs on F:\\StudioBackup\\renders\\look-dev\\LD1-2026-12-14 (464 files, hashes verified) · by Aaditya",
    "todo": [
     "GPU lane, no lock (D-105, D-110, D-111 a): laptop clone, route B; touches only tools/look-dev/ + render outputs, the LD1 row and one build-log line; any other tool change → stop and hand it to a lock-lane Fix",
     "Waits on the drive fix M1V8.q1 and the reference copy LD1.q1 (laptop-only)",
@@ -3017,17 +3017,21 @@
     "Measure s/frame in Cycles + Eevee Next: 8 s at 720p/24 fps in each engine (Measured → pipeline reference §3 via the next lock holder)",
     "Propose the hybrid render plan (Cycles: Short, primer, hero shots; Eevee Next: Lesson body — D-111 j), with nights per cut; over 2 nights for one cut → owner decides on cloud GPU (LD1.q4, RULES §F)",
     "Gates: G-Art vs the QR refs (QR03 = Short + primer bar, QR04/QR05 = Lesson bar; temp frames only, deleted after, G5), G-Sci (visual-style §4 cavity rule), G-Eng",
-    "Result replaces T1 and answers M1.q3 (D-111 f); doc end duties (numbers, D-entry, T16 steps, R1a prompt draft) → handoff to a lock-lane Bio · Fix · LD1 end duties (P1F pattern)"
+    "Result replaces T1 and answers M1.q3 (D-111 f); doc end duties (numbers, D-entry, T16 steps, R1a prompt draft) → handoff to a lock-lane Bio · Fix · LD1 end duties (P1F pattern)",
+    "Done 14 Dec 2026: build, Measure, gates (G-Art pass on the Lesson bar only), F: copy; end duties for the lock lane in Studio home handoff\\ld1\\README.md → Bio · Fix · LD1 end duties",
+    "Lock-lane Fix (from G-Eng r1): .gitignore add *.blend, *.exr, renders/ (outside the GPU lane's folders)"
    ],
    "inputs": [
     {"id": "LD1.q1", "kind": "action", "ask": "LG.q1: copy QR03, QR04, QR05 + Record_2026-11-17 from Drive › research/quality-refs/ (Embryo Studio folder) to Studio home `_lookgap-tmp\\` (outside the repo, temp, G5) — laptop-only, after the drive fix M1V8.q1", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Copied to E:\\Projects\\biology_studio\\_lookgap-tmp\\ on the new laptop: QR03 reference reel 45.4 MB, QR04 reference video 1 45.2 MB, QR05 reference video 2 82.4 MB, Record_2026-11-17 10.4 MB · by Aaditya, 14 Dec 2026 (owner laptop session, recorded by `Bio · Fix · laptop move`)", "status": "answered", "d": "D-111", "blocks": true},
     {"id": "LD1.q2", "kind": "decide", "ask": "LG.q2: which reference is the bar for which cut?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "QR03 = bar for the Short + primer; QR04/QR05 = bar for the Lesson · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
     {"id": "LD1.q3", "kind": "decide", "ask": "LG.q4: which shot does LD1 build?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "\"Cut across the disc\", day-17 cross-section — Lesson S13 (lines L16–L17); the review said S10/S11, but those are day-16 shots · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
-    {"id": "LD1.q4", "kind": "decide", "ask": "LG.q8: cloud GPU for the render?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Only if the free hybrid render goes over 2 nights for one cut (~$0.34/h, RunPod RTX 4090); decide after LD1's numbers · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"}
+    {"id": "LD1.q4", "kind": "decide", "ask": "LG.q8: cloud GPU for the render?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Only if the free hybrid render goes over 2 nights for one cut (~$0.34/h, RunPod RTX 4090); decide after LD1's numbers · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
+    {"id": "LD1.q5", "kind": "decide", "ask": "G-Art passed the Lesson bar (QR04/QR05) on Cycles but not the Short + primer bar (QR03). Remaining look items (glassier SSS so cell edges glow, a warm rim on the tissue, a warmer clearer amnion — a round-4 try moved ectoderm to ΔE00 16 and was reverted) and scene items (tissue environment in depth, 9:16 Short camera). Carry all of them into R1a and re-gate against QR03 there (recommended), or reopen LD1 for another look round first?", "asked_in": "Bio · Build · LD1 look-dev", "asked": "2026-12-14", "answer": null, "status": "open", "d": null},
+    {"id": "LD1.q6", "kind": "decide", "ask": "visual-style §5 asks each germ layer within ΔE00 ≤ 8 of its D-031 token after the grade. The grade is masked off the layers, but AgX + SSS + nuclei/patterns put ecto 11.7 and endo 11.4 (meso 3.5) in Cycles; tuning albedo/saturation could not close it. Options: (a) keep AgX and amend §5 to measure the grade's own shift (pass — the grade never touches the layers) with rendered ΔE reported, not gated; (b) Standard view transform for finals (closer tokens, less filmic); (c) more tuning in R1a. Recommend (a).", "asked_in": "Bio · Build · LD1 look-dev", "asked": "2026-12-14", "answer": null, "status": "open", "d": null}
    ],
    "uses": ["gpu"],
    "est": {"chats": 2},
-   "runs": [{"chat": "Bio · Build · LD1 look-dev", "by": "Aaditya", "start": "2026-12-14 11:17", "outcome": "partial", "note": "Code, new laptop GPU (RTX 5060 8 GB), route B, GPU lane (no lock); start HEAD 1b55bd1; start checks: disks Healthy, WD F: 0/0 read errors, NVMe counters not reported (owner accepted; System log clean since 14 Dec), E: 520 GB free, git fsck clean, GPU idle, _lookgap-tmp holds QR03/QR04/QR05/Record_2026-11-17, tracker PASS on Python 3.12.10 (installed at start), checks green on 6bc2a3c (1b55bd1 docs-only, run in progress)"}],
+   "runs": [{"chat": "Bio · Build · LD1 look-dev", "by": "Aaditya", "start": "2026-12-14 11:17", "outcome": "done", "note": "Code, new laptop GPU (RTX 5060 8 GB), route B, GPU lane (no lock); start HEAD 1b55bd1; Python 3.12.10 installed by the owner at start (was missing on the new laptop); open run pushed as dda5404; start checks: disks Healthy, WD F: 0/0 read errors, NVMe counters not reported (owner accepted; System log clean since 14 Dec), E: 520 GB free, git fsck clean, GPU idle, _lookgap-tmp holds QR03/QR04/QR05/Record_2026-11-17, tracker PASS on Python 3.12.10 (installed at start), checks green on 6bc2a3c (1b55bd1 docs-only, run in progress); gates G-Eng 1 round, G-Sci 3, G-Art 3 (fresh agents); end duties → handoff\\ld1 for Bio · Fix · LD1 end duties", "end": "2026-12-14 12:30"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   }
  ]
