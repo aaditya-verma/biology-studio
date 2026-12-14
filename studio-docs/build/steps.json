@@ -2967,7 +2967,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · Bloom labels", "by": "Aaditya", "start": "2026-12-14 04:24", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD ba2beda; checks run on ba2beda green; check.py PASS (8 W-title-token warnings); lock free since 14 Dec 03:20 IST (W5b); started by the hourly scheduled check bio-blf-bloom-labels-when-clear (owner's prompt, 10 + 13 Dec), no scope step; G-Art r1–r2 (fresh reviewer agents) pass; full layout-check 8914 checks 0 issues"}],
+   "runs": [{"chat": "Bio · Fix · Bloom labels", "by": "Aaditya", "start": "2026-12-14 04:24", "outcome": "done", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD ba2beda; checks run on ba2beda green; check.py PASS (8 W-title-token warnings); lock free since 14 Dec 03:20 IST (W5b); started by the hourly scheduled check bio-blf-bloom-labels-when-clear (owner's prompt, 10 + 13 Dec), no scope step; G-Art r1–r2 (fresh reviewer agents) pass; full layout-check 8914 checks 0 issues; checks run 49183395536 green on bc419d8; lock released", "end": "2026-12-14 06:39", "commit": "bc419d8"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
