@@ -2993,7 +2993,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · laptop move", "by": "Aaditya", "start": "2026-12-14 09:52", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 7a09004; checks green on 7a09004; check.py PASS (8 W-title-token warnings); lock free since 14 Dec 06:39 IST (BLF); owner said yes to running it in this chat"}],
+   "runs": [{"chat": "Bio · Fix · laptop move", "by": "Aaditya", "start": "2026-12-14 09:52", "outcome": "done", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 7a09004; checks green on 7a09004; check.py PASS (8 W-title-token warnings); lock free since 14 Dec 06:39 IST (BLF); owner said yes to running it in this chat; checks run 49212247678 green on 6bc2a3c; lock released", "end": "2026-12-14 11:00", "commit": "6bc2a3c"}],
    "run": {"on": "Code", "why": "takes the build lock: changes docs + steps.json, runs the checks, pushes"}
   },
   {
