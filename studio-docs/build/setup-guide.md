@@ -1,6 +1,6 @@
 # Setup guide — run Biology Studio on a second laptop
 
-*(Purpose: §0 = the reviewer's zero-setup start; §0a–§8 = full setup for a collaborator's Windows + NVIDIA laptop, and how two people share the project. Updated: 22 Nov 2026 · Bio · Build · U2 part 2 — §6a: sync.bat lock guard (`--lock-ok`, staged-only commit, D-087) + trouble row. Before: 22 Nov 2026 · Bio · Fix · CI guard — §6a: sync.bat pre-push guard, ci.bat CI status (D-083). Before: 22 Nov 2026 · Bio · Research · X1 Ch 13 — §3 + §5 step 2: private `references\` folder in Studio home that chats stage from (D-069). Before: 21 Nov 2026 · Bio · Build · H2 reviewer mode — §0 Reviewer: start here (D-060, D-061). Before: 17 Nov 2026 · Bio · Build · H1 shared repo — repo live, §6a commit route (D-027).)*
+*(Purpose: §0 = the reviewer's zero-setup start; §0a–§8 = full setup for a collaborator's Windows + NVIDIA laptop, and how two people share the project. Updated: 14 Dec 2026 · Bio · Fix · laptop move (§5: new laptop E: Studio home, Python 3.12, Blender 4.5 LTS, PyTorch cu128, conda terms, FFmpeg from a normal window, PowerShell vs Anaconda Prompt). Before: 22 Nov 2026 · Bio · Build · U2 part 2 — §6a: sync.bat lock guard (`--lock-ok`, staged-only commit, D-087) + trouble row. Before: 22 Nov 2026 · Bio · Fix · CI guard — §6a: sync.bat pre-push guard, ci.bat CI status (D-083). Before: 22 Nov 2026 · Bio · Research · X1 Ch 13 — §3 + §5 step 2: private `references\` folder in Studio home that chats stage from (D-069). Before: 21 Nov 2026 · Bio · Build · H2 reviewer mode — §0 Reviewer: start here (D-060, D-061). Before: 17 Nov 2026 · Bio · Build · H1 shared repo — repo live, §6a commit route (D-027).)*
 
 **Reviewing only?** Read **§0** and stop there — nothing to install.
 
@@ -77,10 +77,10 @@ Put your own Langman's Medical Embryology 14e PDF in **`<Studio home>\references
 5. In the desktop app, connect your Studio folder (§5 step 2) when a chat asks for it.
 
 ## 5. Laptop setup (≈ 1 h; Windows, NVIDIA)
-Use **Anaconda Prompt** (or Miniconda Prompt) for every command. After installing anything with `winget`, close and reopen the prompt.
+Use **Anaconda Prompt** (or Miniconda Prompt) for the project commands (`conda`, `python`, `git`, `sync.bat`) — it is the old Windows command line. System checks written as PowerShell (`Get-PhysicalDisk`, `Get-WinEvent`, `Get-Volume`) go in **Windows PowerShell**, as administrator. After installing anything with `winget`, close and reopen the window (new tools only show up in a new one). *(Updated 14 Dec 2026, `Bio · Fix · laptop move`: set up on an RTX 5060 laptop.)*
 
 1. **Check the GPU.** Run `nvidia-smi`. Note the GPU name, driver version and memory (VRAM). Update the driver if it is old: NVIDIA app → Drivers → **Studio Driver** (more stable for Blender than Game Ready).
-2. **Make your Studio home.** Any drive works. Owner uses `D:\Projects\biology_studio`; if you have no D: drive use `C:\Projects\biology_studio`. Inside it:
+2. **Make your Studio home.** Any drive works. Pick a healthy SSD with ≥ 50 GB free (check it first: `Get-PhysicalDisk` Healthy **and** `Get-PhysicalDisk | Get-StorageReliabilityCounter` ReadErrorsUncorrected 0 (blank = not reported: check the System log for disk event 7 instead) — Healthy alone missed a failing disk, D-110 d). Owner uses `E:\Projects\biology_studio` on the new laptop (14 Dec 2026; was `D:\Projects\biology_studio` on the old one, whose D: failed). Inside it:
    ```
    tools\     kits and scripts (from the repo)
    apps\      Blender portable (optional), ComfyUI — never in the repo
@@ -90,26 +90,30 @@ Use **Anaconda Prompt** (or Miniconda Prompt) for every command. After installin
    ```
    **`references\` layout** (one place, so connecting Studio home to a chat covers every file it needs): `book\` — your Langman 14e PDF (`langman-14e.pdf`); `nmc\` — `UG-Curriculum-Vol-I.pdf`, `-Vol-II.pdf`, `-Vol-III.pdf` (from nmc.org.in) and the 2024 MGMUHS reprint if you have it; `papers\` — full-text PDFs you download for a chat (name them by registry id, e.g. `R05en.pdf`); `misc\` — anything else a prompt asks for. It sits beside `repo\`, not inside it, so it can never be committed (RULES G1, I8 (5)). The folder's own `README.md` lists what belongs there.
    Wherever a doc says `D:\Projects\biology_studio`, use your own Studio home.
-3. **Install the tools** (one line each):
+3. **Install the tools** (one line each; add `--exact --accept-package-agreements --accept-source-agreements` to skip prompts). Run them in a **normal** (not administrator) window — FFmpeg installs per-user and winget refuses that from an administrator window:
    - Python: `winget install Anaconda.Miniconda3` (skip if Anaconda is installed)
    - Git: `winget install Git.Git`
    - ffmpeg: `winget install Gyan.FFmpeg`
    - Node.js: `winget install OpenJS.NodeJS.LTS`
    - eSpeak NG (voice helper): `winget install eSpeak-NG.eSpeak-NG`
-   - Blender 4.2 LTS or newer: `winget install BlenderFoundation.Blender` (or blender.org → portable zip into `apps\`)
+   - Blender **4.5 LTS** (the project's version; RTX 50 cards need 4.4+): `winget install --id BlenderFoundation.Blender.LTS.4.5 --exact` — not plain `BlenderFoundation.Blender`, which is the newest (5.x)
 4. **Python environment** (≈ 10 min, ~3 GB):
    ```
-   conda create -n bio python=3.11 -y
+   conda create -n bio python=3.12 -y
    conda activate bio
-   pip install torch --index-url https://download.pytorch.org/whl/cu124
-   pip install pillow numpy soundfile kokoro piper-tts
+   pip install pillow numpy
+   pip install torch --index-url https://download.pytorch.org/whl/cu128
+   pip install soundfile kokoro piper-tts
    ```
+   **Python 3.12, not 3.11:** the repo's tools use 3.12 f-strings (CI runs 3.12); on 3.11 `tools\tracker\check.py` fails with *f-string: unmatched '('*. A fresh Miniconda first asks you to accept its channel terms (*CondaToSNonInteractiveError*): run the three `conda tos accept --override-channels --channel …` lines it prints, then `conda create` again. **PyTorch:** `cu128` is needed for RTX 50 cards (cu124 builds don't run on them); torch, soundfile and the voices are only needed from the voice/render steps (R1) — `pillow numpy` is enough for `sync.bat`, the checks and LD1.
 5. **Get the repo.** `cd <Studio home>\repo` → `git clone https://github.com/aaditya-verma/biology-studio.git` (a browser window asks you to sign in to GitHub once). Kits are then in `repo\biology-studio\tools\` — e.g. `tools\m1-bakeoff`. Run `sync.bat` in that folder to pull the latest.
 6. **Check everything works** (`conda activate bio`, then `cd` into the kit folder):
    - `ffmpeg -hide_banner -encoders | findstr nvenc` → must list `h264_nvenc`.
    - `python bakeoff.py hw` → writes `out\hw.json` (GPU, VRAM, CPU, RAM, Blender, ffmpeg). Any "MISSING" → see §8.
    - `python bakeoff.py quick` → ~5 min test render of every method (every 12th frame).
-   - Blender → Edit › Preferences › System › Cycles Render Devices → **OptiX** lists your GPU.
+   - Blender → Edit › Preferences › System › Cycles Render Devices → **OptiX** lists your GPU. Or from the prompt: `"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" -b --python-expr "import bpy;p=bpy.context.preferences.addons['cycles'].preferences;p.compute_device_type='OPTIX';p.get_devices();print('DEVICES',[(d.name,d.type) for d in p.devices])"` → your GPU with `OPTIX`.
+   - `python -X utf8 tools\tracker\check.py` in the repo → `PASS`. If your Studio home has a `handoff\` folder, it also prints `W-queue` warnings for old handoffs (W5b part 1) — expected.
+   - Windows' `Win32_VideoController` reports at most 4 GB VRAM; trust `nvidia-smi`.
 7. **Optional — AI video (≈ 40 min, ~16 GB):** follow the kit's `C_ai\README.md`; put ComfyUI in `<Studio home>\apps\ComfyUI`. Needs about 8 GB VRAM; if it runs out of memory, use the free Hugging Face fallback described there.
 8. **Report back:** send `out\hw.json` to the owner (or open a chat, step 9). It goes into `build/pipeline-reference.md` as **Laptop 2**; owner check **T5** is then done.
 9. **First chat:** in your Project, start `Bio · Review · Laptop 2 setup` and say: *"Read claude/STATUS.md and build/setup-guide.md. My laptop setup is done — read out\hw.json from my Studio folder, record it as Laptop 2 in build/pipeline-reference.md, tick T5, and tell me what I can work on."*
@@ -159,7 +163,7 @@ Docs exist **only** in `studio-docs/` of the repo. Project knowledge is a read-o
 | `bakeoff.py hw` says Blender MISSING | Install to `C:\Program Files\Blender Foundation\…`, or put the portable folder in `<Studio home>\apps\blender-…\`. |
 | No `h264_nvenc` | Update the NVIDIA driver; check `nvidia-smi` works. The kit falls back to x264 (slower, same quality). |
 | OptiX not listed in Blender | Update to the Studio Driver; older (GTX) cards use CUDA — the kit falls back automatically. |
-| `torch` says CUDA not available | `pip uninstall torch -y` then the `cu124` install line again (in the `bio` env). |
+| `torch` says CUDA not available | `pip uninstall torch -y` then the `cu128` install line again (§5 step 4, in the `bio` env; cu128 is needed on RTX 50 cards). |
 | three.js step fails on first run | It installs three.js + Playwright itself; run `npx playwright install chromium` in `B_three\` if asked. |
 | Out of GPU memory (AI video) | Close games/Chrome; use the online fallback in `C_ai\README.md`. |
 | Claude can't see my files | Open the chat in the desktop app on this laptop and connect the Studio folder. |

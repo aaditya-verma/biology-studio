@@ -1,10 +1,11 @@
 # Pipeline reference — Expected vs Measured
 
-*(Purpose: laptop, phone, tablet, desktop, render and voice numbers; build only on Measured. Updated: 25 Nov 2026 · Bio · Episode · S1E01 animatic (S1E01 voice speeds + animatic record times; venv-bio rebuilt 24 Nov after D: crash damage, same pins). Before: 21 Nov 2026 · Bio · Build · M1b v7c results — §3 host ship rows (720p render, size, laptop loudness, gates) + §5 row (D-062). Before: 21 Nov 2026 · Bio · Fix · L1 polish — §2 notochord fps row still open (T7b step 10). Before: 21 Nov 2026 · Bio · Build · V2 3D drills — §2 notochord scene row (owner fps open, T8) + stills row. Before: 21 Nov 2026 · Bio · Build · M1b host results — §3 host rows from the v5 RESULTS.md, §5 log rows, §7 host kit (D-051). Before: 21 Nov 2026 · Bio · Fix · M1b merge — §1 idle row (P8 · 6 W · 43 °C, from M1b Step 1). Before: 20 Nov 2026 · Bio · Build · M1 bake-off (part 2) — Laptop 1 + toolchain recorded, §3 Measured, §5 log, §6 driver/FFmpeg pin; before: 19 Nov 2026 · Bio · Build · V1 viewer — §2 viewer rows; before: 18 Nov 2026 · Bio · Fix · doc reconcile — ported from the uploaded copy (D-033): §2 phone + tablet + desktop, 1080p rows in §2–§3, §4 check 2.)*
+*(Purpose: laptop, phone, tablet, desktop, render and voice numbers; build only on Measured. Updated: 14 Dec 2026 · Bio · Fix · laptop move (§1 old laptop retired for GPU steps, §1a new laptop: RTX 5060 8 GB, E: Studio home, Python 3.12). Before: 25 Nov 2026 · Bio · Episode · S1E01 animatic (S1E01 voice speeds + animatic record times; venv-bio rebuilt 24 Nov after D: crash damage, same pins). Before: 21 Nov 2026 · Bio · Build · M1b v7c results — §3 host ship rows (720p render, size, laptop loudness, gates) + §5 row (D-062). Before: 21 Nov 2026 · Bio · Fix · L1 polish — §2 notochord fps row still open (T7b step 10). Before: 21 Nov 2026 · Bio · Build · V2 3D drills — §2 notochord scene row (owner fps open, T8) + stills row. Before: 21 Nov 2026 · Bio · Build · M1b host results — §3 host rows from the v5 RESULTS.md, §5 log rows, §7 host kit (D-051). Before: 21 Nov 2026 · Bio · Fix · M1b merge — §1 idle row (P8 · 6 W · 43 °C, from M1b Step 1). Before: 20 Nov 2026 · Bio · Build · M1 bake-off (part 2) — Laptop 1 + toolchain recorded, §3 Measured, §5 log, §6 driver/FFmpeg pin; before: 19 Nov 2026 · Bio · Build · V1 viewer — §2 viewer rows; before: 18 Nov 2026 · Bio · Fix · doc reconcile — ported from the uploaded copy (D-033): §2 phone + tablet + desktop, 1080p rows in §2–§3, §4 check 2.)*
 
 Rule C4: build only on the **Measured** column. Expected values are rough starting guesses, to be replaced by measurements (M1 onwards). Fill "Checked on" with date + device. Local-first on the owner's NVIDIA laptop (D-014, RULES C12).
 
 ## 1. Laptop 1 — owner's render machine (fill first in M1)
+**Retired for GPU steps 14 Dec 2026 (`Bio · Fix · laptop move`):** its D: (Seagate HDD, the Studio home) kept failing — 80 uncorrected read errors, bad-block events daily. The rows below stay as the M1 record; GPU work moved to **§1a**.
 | Item | Expected | Measured | Checked on |
 |---|---|---|---|
 | Maker / OS family | — | MSI · Windows x64 | 17 Nov 2026 · desktop-app bridge |
@@ -17,6 +18,16 @@ Rule C4: build only on the **Measured** column. Expected values are rough starti
 | GPU temperature at idle | — | **P8 · 6 W · 43 °C** (NVIDIA overlay off, Power management mode Normal; replaces the earlier ~80 °C reading) | owner, 20 Nov 2026 |
 
 **How to fill:** `python bakeoff.py hw` (kit, §7) writes all of these to `out\hw.json`. By hand: Anaconda Prompt → `nvidia-smi` (top-right box: driver + CUDA; middle: GPU name, `xxxxMiB` total = VRAM) · Task Manager › Performance › GPU (Dedicated GPU memory) / CPU / Memory · Blender › Edit › Preferences › System › Cycles Render Devices › OptiX (your GPU listed = yes).
+
+### 1a. Laptop 1 (new) — owner's render machine from 14 Dec 2026
+| Item | Expected | Measured | Checked on |
+|---|---|---|---|
+| GPU model + driver (`nvidia-smi`) | NVIDIA RTX | **RTX 5060 Laptop GPU (Blackwell)** · driver **610.74** · **8 GB** (8151 MiB; Windows' Win32_VideoController caps at 4 GB — trust nvidia-smi) | owner, 14 Dec 2026 |
+| CPU / RAM / disk / OS | — | Core 7 240H 10 cores · 16 GB · SK hynix 1 TB NVMe (Healthy) · Studio home `E:\Projects\biology_studio`, 523 GB free · Windows 11 Home | owner, 14 Dec 2026 |
+| Blender OptiX | yes on RTX | **yes** — Blender 4.5.10 LTS lists the RTX 5060 as OPTIX + CUDA (RT cores: hardware ray-trace) | owner, 14 Dec 2026 |
+| ffmpeg NVENC | yes | **yes** — h264_nvenc, hevc_nvenc, av1_nvenc (Blackwell has AV1 encode) on FFmpeg 9.1 (gyan full); the 7.1.1 pin was for the old 580 driver | owner, 14 Dec 2026 |
+| Toolchain | — | Git 2.56 · Miniconda, env `bio` **Python 3.12** · Node 26.15 · eSpeak NG 1.52 · Blender 4.5.10 LTS (winget, Program Files) · PyTorch not yet (cu128 when R1 needs it) | owner, 14 Dec 2026 |
+| s/frame, VRAM peak | — | LD1 measures (8 s at 720p, Cycles + Eevee Next) | — |
 
 ### 1b. Laptop 2 — the Professor's (filled in T5 from `out\hw.json`)
 | Item | Expected | Measured | Checked on |

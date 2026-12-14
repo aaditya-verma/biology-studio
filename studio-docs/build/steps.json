@@ -1491,9 +1491,9 @@
     "S1E01 voice = V-d Indic Parler-TTS speaker Thoma (owner pick 27 Nov 2026, D-045): run from apps/venv-parler on the fp16 copy, fixed description + seed; listen for dropped words and respell any wrong term in the voice text",
     "Word timings + label onsets: run R1T's timing extractor (TTS timings or a free local forced aligner) and Measure it (C4)",
     "GPU lane, no lock (D-105, D-110 b): laptop clone, route B; touches only content/E/episodes + render outputs; uses the R1T tools (render_check.py, mix, chapters.vtt, renditions + manifest) — a tool change → stop and hand it to a lock-lane Fix",
-    "GPU-step start checks (D-110 d; any fail → stop): Get-PhysicalDisk HealthStatus Healthy; D: free space ≥ 30 GB (state the actual figure); git fsck clean on the laptop clone; GPU idle (nvidia-smi)",
+    "GPU-step start checks (D-110 d; any fail → stop): Get-PhysicalDisk HealthStatus Healthy and ReadErrorsUncorrected 0 (reliability counter); the Studio home drive (E: on the new laptop since 14 Dec, LMV) free space ≥ 30 GB (state the actual figure); git fsck clean on the laptop clone; GPU idle (nvidia-smi)",
     "End duty (D-110 d, H7): copy render outputs + manifest to F: and verify sizes/hashes",
-    "D: + F: not safe as of 28 Nov 2026 (M1V8 run 2: live NTFS repairs on D:, bad blocks, F: lost writes) — don't render until M1V8.q1 is answered; add the System-log check (Ntfs 55/98/130, disk 7/51/153) to the start checks",
+    "D: + F: not safe as of 28 Nov 2026 (M1V8 run 2: live NTFS repairs on D:, bad blocks, F: lost writes) — don't render until M1V8.q1 is answered; add the System-log check (no disk 7/51/153 and no Ntfs 55/98/130 errors — Ntfs 98 Information is routine) to the start checks",
     "Wording (T4 part A, P1.q2) and V-need code (tools/episode/s1e01_data.py, tools/s1e01-animatic, tools/m1b-host) go in through the lock lane (R1T if T4 is answered by then, else a lock-lane Fix) before R1 starts; R1 only lists which V-needs stay stubs",
     "Split (D-111 i): R1a scene build (geometry, LD1 materials, cameras, close stubs N3/N4/N6) + R1b render + voice + mix — LD1's end duties write R1a's prompt",
     "R1a framing (look-gap review): subject 45–60 % of frame height, one move per shot; animatic records at 30 fps, not 15",
@@ -1934,7 +1934,7 @@
    "title": "M1b v8 install — host look pass",
    "type": "Build",
    "chat": "Bio · Build · M1b v8 install",
-   "status": "parked",
+   "status": "planned",
    "needs": ["M1b", "LD1"],
    "unblocks": [],
    "lock": true,
@@ -1949,14 +1949,15 @@
     "sheet2d.py retired (owner, 24 Nov): the PNGs out/sheet/sheet2d_*.png stay; Studio home still has the junk copy — delete it, and drop the kit v8 README row at install",
     "block-scan the whole repo tree. Corruption predates the crash, so other committed files may be bad",
     "Superseded 9 Dec 2026 (D-111 e): runs after LD1 — was: runs first in the lock lane after W6 (D-110 a, c); still keeps the lock (installs its kit into tools/m1b-host), laptop clone, route B, sync line ends --lock-ok",
-    "GPU-step start checks (D-110 d; any fail → stop): Get-PhysicalDisk HealthStatus Healthy; D: free space ≥ 30 GB (state the actual figure); git fsck clean on the laptop clone; GPU idle (nvidia-smi)",
+    "GPU-step start checks (D-110 d; any fail → stop): Get-PhysicalDisk HealthStatus Healthy and ReadErrorsUncorrected 0 (reliability counter); the Studio home drive (E: on the new laptop since 14 Dec, LMV) free space ≥ 30 GB (state the actual figure); git fsck clean on the laptop clone; GPU idle (nvidia-smi)",
     "End duty (D-110 d, H7): copy any render outputs (+ manifest if written) to F: and verify sizes/hashes",
-    "Parked 28 Nov 2026 (run 2 stopped): D: is still corrupting — NTFS repaired D: 61 times during the start scans, 147 bad-block events on the Seagate, and F: had lost writes on 25 Nov. Unpark (status → ready) only after M1V8.q1; then re-run the start checks plus a block-scan of out\\ and the System log (Ntfs 55/98/130, disk 7/51/153) — Get-PhysicalDisk alone is not enough",
+    "Parked 28 Nov 2026 (run 2 stopped): D: is still corrupting — NTFS repaired D: 61 times during the start scans, 147 bad-block events on the Seagate, and F: had lost writes on 25 Nov. [Done 14 Dec 2026, LMV: M1V8.q1 answered, status → planned (needs LD1)] Unpark only after M1V8.q1; then re-run the start checks plus a block-scan of out\\ and the System log (no disk 7/51/153 and no Ntfs 55/98/130 errors — Ntfs 98 Information is routine) — Get-PhysicalDisk alone is not enough",
     "Block-scan done 28 Nov: no tracked repo file damaged; v8 + v7c kits clean — re-scan before install, since D: is still changing",
-    "Runs after LD1 in the GPU lane (LG.q5, D-111 e); still parked on M1V8.q1 and keeps the lock (D-110 c)"
+    "Runs after LD1 in the GPU lane (LG.q5, D-111 e) and keeps the lock (D-110 c); was parked on M1V8.q1 until 14 Dec (LMV)",
+    "Unparked 14 Dec 2026 (LMV): M1V8.q1 answered — runs on the new laptop (Studio home E:, Blender 4.5 LTS, RTX 5060); still after LD1 (D-111 e) and keeps the lock; the parked kit handoff\\m1b-v8\\ came over in the Studio home restore — re-check INSTALL.md paths for E: before install"
    ],
    "inputs": [
-    {"id": "M1V8.q1", "kind": "action", "ask": "Fix the laptop drives before any GPU step: back up D: (anything not in git/Drive), run `chkdsk D: /scan` (admin), plan to replace the Seagate ST1000LM049 (D:), and check F: (WD My Passport) before trusting it for H7 copies; tell a chat the result", "asked_in": "Bio · Build · M1b v8 install", "asked": "2026-11-28", "answer": null, "status": "open", "d": null},
+    {"id": "M1V8.q1", "kind": "action", "ask": "Fix the laptop drives before any GPU step: back up D: (anything not in git/Drive), run `chkdsk D: /scan` (admin), plan to replace the Seagate ST1000LM049 (D:), and check F: (WD My Passport) before trusting it for H7 copies; tell a chat the result", "asked_in": "Bio · Build · M1b v8 install", "asked": "2026-11-28", "answer": "Done by moving: backup of the old Studio home to F:\\StudioBackup (3.26 GB, 6,324 files, 0 failed) + the small own folders to C:; old D: (Seagate ST1000LM049) retired — chkdsk D: /scan clean file system but 16 KB bad sectors, 80 uncorrected / 29,048 total read errors, 242 bad-block events in 14 days, still on 14 Dec; GPU steps move to the new laptop (RTX 5060 Laptop 8 GB, driver 610.74, Core 7 240H, 16 GB, SK hynix 1 TB NVMe Healthy) — Studio home E:\\Projects\\biology_studio (523 GB free), restored from F: (0 failed), repo cloned, git fsck clean, Blender 4.5.10 LTS sees the GPU as OptiX, NVENC h264/hevc/av1, tracker check PASS on Python 3.12; F: (WD My Passport) 0 uncorrected errors, 30-day System log only Ntfs 98 Information (healthy) — OK for render copies · by Aaditya, 14 Dec 2026 (owner laptop session, recorded by `Bio · Fix · laptop move`)", "status": "answered", "d": null},
     {"id": "M1V8.q2", "kind": "decide", "ask": "LG.q5: M1V8 before or after LD1?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "M1V8 runs after LD1 · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"}
    ],
    "uses": ["gpu"],
@@ -2975,18 +2976,19 @@
    "title": "LMV laptop move — new laptop for GPU steps, docs follow",
    "type": "Fix",
    "chat": "Bio · Fix · laptop move",
-   "status": "in progress",
+   "status": "done",
    "needs": [],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open"},
+   "gates": {"G-Eng": "pass"},
    "check": null,
    "decisions": ["D-110", "D-111"],
    "prompt": null,
-   "log": "—",
+   "log": "14 Dec 2026 · laptop move — M1V8.q1 + LD1.q1 answered from the owner's laptop session (old D: retired, GPU steps on the new laptop: RTX 5060 8 GB, Studio home E:, Blender 4.5 LTS, Python 3.12; references in _lookgap-tmp); M1V8 unparked (planned, after LD1); setup guide §5, master plan §13 LD1/M1V8/R1 start checks, pipeline reference §1a — G-Eng r1 pass with fixes · by Aaditya",
    "todo": [
     "1 · M1V8.q1 + LD1.q1 answered from the owner's laptop session (14 Dec 2026): backup, old D: retired, GPU steps move to the new laptop (Studio home E:), F: checked, reference copies in _lookgap-tmp",
     "2 · master plan §13 LD1 + M1V8 start checks and steps.json M1V8 to-dos: the Studio home drive on the new laptop, not the old D: (Seagate)",
+    "4 · G-Eng r1 (fresh reviewer) PASS WITH FIXES — 2 MUST (trouble table cu124 → cu128; M1V8 header still \"parked\" + Ntfs 98 errors-only) + 5 SHOULD (M1V8/R1 to-dos D: → Studio home drive, STATUS (unpark), R1 torch ≥ 2.7 cu128 vs D-054 pin, pipeline reference §1a) + 2 NIT applied; NIT left: GLOSSARY / claude README / DECISIONS history still name D: as the old Studio home (historical, fine)",
     "3 · setup guide §5: Python 3.12, Blender 4.5 LTS, PyTorch cu128 on RTX 50, conda terms, FFmpeg from a normal window, PowerShell vs Anaconda Prompt; STATUS + build log"
    ],
    "inputs": [],
@@ -3018,7 +3020,7 @@
     "Result replaces T1 and answers M1.q3 (D-111 f); doc end duties (numbers, D-entry, T16 steps, R1a prompt draft) → handoff to a lock-lane Bio · Fix · LD1 end duties (P1F pattern)"
    ],
    "inputs": [
-    {"id": "LD1.q1", "kind": "action", "ask": "LG.q1: copy QR03, QR04, QR05 + Record_2026-11-17 from Drive › research/quality-refs/ (Embryo Studio folder) to Studio home `_lookgap-tmp\\` (outside the repo, temp, G5) — laptop-only, after the drive fix M1V8.q1", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": null, "status": "open", "d": "D-111", "blocks": true},
+    {"id": "LD1.q1", "kind": "action", "ask": "LG.q1: copy QR03, QR04, QR05 + Record_2026-11-17 from Drive › research/quality-refs/ (Embryo Studio folder) to Studio home `_lookgap-tmp\\` (outside the repo, temp, G5) — laptop-only, after the drive fix M1V8.q1", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Copied to E:\\Projects\\biology_studio\\_lookgap-tmp\\ on the new laptop: QR03 reference reel 45.4 MB, QR04 reference video 1 45.2 MB, QR05 reference video 2 82.4 MB, Record_2026-11-17 10.4 MB · by Aaditya, 14 Dec 2026 (owner laptop session, recorded by `Bio · Fix · laptop move`)", "status": "answered", "d": "D-111", "blocks": true},
     {"id": "LD1.q2", "kind": "decide", "ask": "LG.q2: which reference is the bar for which cut?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "QR03 = bar for the Short + primer; QR04/QR05 = bar for the Lesson · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
     {"id": "LD1.q3", "kind": "decide", "ask": "LG.q4: which shot does LD1 build?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "\"Cut across the disc\", day-17 cross-section — Lesson S13 (lines L16–L17); the review said S10/S11, but those are day-16 shots · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
     {"id": "LD1.q4", "kind": "decide", "ask": "LG.q8: cloud GPU for the render?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Only if the free hybrid render goes over 2 nights for one cut (~$0.34/h, RunPod RTX 4090); decide after LD1's numbers · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"}
