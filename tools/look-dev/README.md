@@ -1,10 +1,17 @@
-# tools/look-dev — LD1 anatomy look-dev (one hero shot, two engines)
+# tools/look-dev — the Blender look + the S1E01 shot builder
 
-*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
+*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
 
-GPU lane, no lock (D-105, D-110, D-111 a): only LD1 writes this folder. Changes after LD1 go through a lock-lane Fix.
+GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Changes after R1a go through a lock-lane Fix.
 
-## 1. The shot
+| File | What it owns |
+|---|---|
+| `scene.py` | the look: tokens, materials, lights, background, engine settings, masked grade, the ΔE00 probe. First half = the LD1 v1.3 look, unchanged; second half = the R1a look (LD1.q5 = carry) |
+| `disc.py` | the embryo geometry as a function of the day (numpy only, no Blender); `--selftest` |
+| `shots.py` | every S1E01 3D shot: segments, cameras, marked cell, label anchors, manifests (§6) |
+| `look_dev.py` | the LD1 hero shot (§1–§5), now on top of `scene.py` |
+
+## 1. The LD1 hero shot
 **"Cut across the disc"**: the day-17 cross-section. Lesson **S13**, lines L16–L17, General G12 (LD1.q3).
 
 | | |
@@ -55,10 +62,51 @@ python tools/live/live.py "LD1 cycles 720p" -- python tools/look-dev/look_dev.py
 ## 3. Outputs (never in the repo)
 `<out>/<engine>-<res>-<frames>/`: `frames/frame_####.png`, `ld1-<engine>-<res>.mp4` (x264 veryfast crf 23, yuv420p, D-112 d), `timing.json` (per-frame seconds), `manifest.json`, `probe/` (still: final frame + cryptomatte masks + ΔE00 per layer), `scene.blend` (`--debug` / `--only build`).
 
-**Manifest (H7):** scene hash (sha256 of this script + the settings JSON) · Blender version + build hash · NVIDIA driver + GPU name + VRAM · engine + device + denoiser · samples · resolution · fps · frame range · seed · s/frame (mean, median, first, max) · total wall time and render time · peak VRAM (absolute and above the idle baseline) · mp4 size + sha256 · subject share of frame height at the first and last frame · ΔE00 per layer (still probe).
+**Manifest (H7):** scene hash (sha256 of this script + `scene.py` + the settings JSON) · Blender version + build hash · NVIDIA driver + GPU name + VRAM · engine + device + denoiser · samples · resolution · fps · frame range · seed · s/frame (mean, median, first, max) · total wall time and render time · peak VRAM (absolute and above the idle baseline) · mp4 size + sha256 · subject share of frame height at the first and last frame · ΔE00 per layer (still probe).
 
 ## 4. Projection
 `--project` reads every manifest under `--out` and estimates each S1E01 cut at 720p and 1080p: Short 51.8 s · Lesson primer 20.7 s · Lesson body 307.9 s (328.6 − primer) · General 189.5 s (script.json `lengths_s`, `primer._dur`), at **30 fps** (visual-style §1; LD1 measures at 24 fps per frame, so the frame time carries over). A night = 8 h of render. Assumes every shot costs what this hero shot costs, so the result is an estimate, not a Measured value.
 
 ## 5. Edit points
-`# EDIT:` blocks at the top of `look_dev.py`: tokens, geometry, lights, camera, grade (ASC CDL slope/offset/power), sample counts, cut lengths.
+`# EDIT:` blocks: tokens, materials, lights and grade (ASC CDL slope/offset/power) at the top of `scene.py`; geometry, camera, sample counts and cut lengths at the top of `look_dev.py`.
+
+## 6. shots.py — every S1E01 3D shot (R1a)
+Reads `content/E/episodes/S1E01/shots.json` (generated: never hand-edit), `render.json` (hand-edited: state + cameras per shot), the scene files and the word timings. Host shots (S01, S24) and the 2D diagram (S21) are not built here.
+
+```
+python tools/look-dev/shots.py --check                                        # data rules for render.json, renders nothing
+python tools/look-dev/shots.py --shot S13 --cam lesson --at 0.1,0.5,0.9       # Cycles stills at shares of the shot
+python tools/look-dev/shots.py --cut short --engine eevee --preview --step 3  # moving previews (10 fps), every Short shot
+python tools/look-dev/shots.py --cut lesson --cam lesson --plan plan.json     # a plan for tools/episode/shots_render.py (R1b); write it again after any edit: the runner re-renders a shot only when its plan entry changed
+"C:\Program Files\Blender Foundation\Blender 4.5\4.5\python\bin\python.exe" tools/look-dev/disc.py --selftest   # needs numpy
+```
+
+| Flag | Meaning |
+|---|---|
+| `--shot`/`--only S13,S04` · `--cut lesson\|general\|short` · `--cam lesson\|short` | what to render (default: every shot of the Lesson cut, both cameras; the Short cut has `cam_short` only) |
+| `--engine cycles\|eevee` | Cycles = finals, Eevee Next = previews only (D-117) |
+| `--at 0.1,0.9` · `--frames A B` · `--step N` | stills at shares of the shot · a frame range · every Nth frame |
+| `--res 720\|1080\|W H` · `--samples` · `--seed` · `--preview` | size, quality; `--preview` = half size, few samples |
+| `--timings FILE` | word timings (default: the animatic's; R1b passes its own) |
+| `--probe` | stills: layer masks + the D-118 check (the grade's own shift ≤ 8; rendered ΔE00 reported only) |
+| `--out DIR` · `--plan FILE` · `--dry-run` · `--debug` · `--check` · `--blender` | as named; `--out` inside the repo is refused |
+
+**Outputs** (default Studio home `renders\r1a\`, never in the repo): `<stills|clip>/<cut>-<shot>-<cam>-<engine>-<res>p/` with `frames/` (PNG + `anchors.json` + `blender.json`), an mp4 for clips, and `manifest.json` (H7). `anchors.json` gives R1b's overlays, per frame: label anchors and the subject's box (shares of the frame, top-left origin), day, stage, size, pixels per unit, the axes' screen directions. A re-render replaces its folder.
+
+### render.json
+`trace.t-meso` = the marked cell's path and `trace.ghosts` = the earlier cells (scene-spec §6 keys: `day`, `x` cranial and `y` left as shares of the half-length and half-width, `in` = layer). `shots.<id>.segs[]`, or `<id>_<cut>` where a cut differs:
+
+| Key | Meaning |
+|---|---|
+| `f` | `[from, to]` share of the shot; segments tile it |
+| `day` | number, `[a, b]` or `[[f, day], …]`; every state value below takes the same three forms |
+| `scene`, `cut`, `sacs`, `pitch` | scene file (days 15–17 always take size, stage, streak and layers from `sc-E00.01.04`; `sc-E05.02.01` adds the notochord and day 18, blended in over the first 0.25 day after day 17, `HANDOVER` in disc.py) · cut plane (`["x", at]` crosswise, `["y", at]` lengthwise) · amnion + yolk sac on/off · cell size |
+| `mix`, `dim`, `alpha`, `glow`, `hl` | epiblast → ectoderm 0..1 · grey-out and see-through per layer · glow on the `node`, `streak` or `both` |
+| `cell`, `squash`, `ghosts`, `stream`, `ring` | marked cell (1, a track, or the line id it appears on) · its squeeze at the streak · earlier cells · midline stream (1, or the share of the segment where it starts) · plum ring: `cell`, `node`, `streak`, `caudal`, `entry` |
+| `cam_lesson`, `cam_short` | `az`, `el` (0 = seen from the head, −90 = from the right, 180 = from the tail), `fit` (what is measured), `fill` (its share of frame height, 0.45–0.60), `pan`, `follow` (1 = re-measured each frame, for a subject that grows or travels). One `[a, b]` per camera = the one move. `cam_short` inherits `cam_lesson`. |
+| `noto_look` | `[cell size, plate width, 1 = rod all the way to the node]`: how the notochord is drawn from above (S02d only) |
+| rare camera keys | `at` (`[x, y]`: where the subject's centre sits, shares of the frame) · `fstop` (depth of field) · `rig` (light distance factor) · `why` (the reason for a `fill` outside 0.45–0.60) |
+
+The camera stands still in the first 0.5 s of every label (`--check` tests the easing; every render tests the real camera and stops if it moves). The marked cell is kept in frame by one constant sideways shift per segment. **Simplifications** (shot sheet, "Not to scale"): layer thickness and cell size exaggerated · the marked cell and earlier cells drawn on the cut face, larger than their neighbours · notochord drawn as rows of seven cells · no chorionic cavity, connecting stalk or extraembryonic mesoderm · the sacs are left out of S15–S17 and the S02d section (the scene file says so too) · the S02d hold draws the rod all the way to the node and wider than life · the notochordal process, the oropharyngeal and the cloacal membrane are not drawn in the `sc-E00.01.04` shots, so there mesoderm crosses the midline cranial to the node · S18 uses our own simplified spine segment, not the Z-Anatomy mesh.
+
+**Edit points:** `# EDIT:` lines in `scene.py` (edges, nucleus, light power, tissue colours), `disc.py` (thickness, groove, node, cell size) and `shots.py` (lens, depth of field, framing, Cycles paths). `R1A_TUNE` (JSON of Cycles settings) is for timing tests only; it is recorded in the manifest.
