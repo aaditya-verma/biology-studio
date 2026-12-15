@@ -3003,7 +3003,7 @@
    "chat": "Bio · Build · LD1 look-dev",
    "status": "owner check",
    "needs": ["P1F"],
-   "unblocks": ["R1F", "R1", "M1V8"],
+   "unblocks": ["R1F", "R1", "M1V8", "LDE"],
    "lock": false,
    "gates": {"G-Art": "pass", "G-Sci": "pass", "G-Eng": "pass"},
    "check": {"id": "T16", "state": "open", "since": "2026-12-14", "note": "watch the Cycles 8-s clip + frames on the laptop, then the phone (steps in Studio home handoff\\ld1\\README.md until the end-duties Fix writes them into the checklist)"},
@@ -3033,6 +3033,28 @@
    "est": {"chats": 2},
    "runs": [{"chat": "Bio · Build · LD1 look-dev", "by": "Aaditya", "start": "2026-12-14 11:17", "outcome": "done", "note": "Code, new laptop GPU (RTX 5060 8 GB), route B, GPU lane (no lock); start HEAD 1b55bd1; Python 3.12.10 installed by the owner at start (was missing on the new laptop); open run pushed as dda5404; start checks: disks Healthy, WD F: 0/0 read errors, NVMe counters not reported (owner accepted; System log clean since 14 Dec), E: 520 GB free, git fsck clean, GPU idle, _lookgap-tmp holds QR03/QR04/QR05/Record_2026-11-17, tracker PASS on Python 3.12.10 (installed at start), checks green on 6bc2a3c (1b55bd1 docs-only, run in progress); gates G-Eng 1 round, G-Sci 3, G-Art 3 (fresh agents); end duties → handoff\\ld1 for Bio · Fix · LD1 end duties", "end": "2026-12-14 12:30"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
+  },
+  {
+   "id": "LDE",
+   "title": "LDE LD1 end duties — numbers, render plan, T16 steps, R1a prompt",
+   "type": "Fix",
+   "chat": "Bio · Fix · LD1 end duties",
+   "status": "in progress",
+   "needs": ["LD1"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open"},
+   "check": null,
+   "decisions": ["D-111"],
+   "prompt": null,
+   "log": "—",
+   "todo": [
+    "From the LD1 handoff (Studio home handoff\\ld1\\README.md, pasted into the chat): pipeline reference §3 Measured + §6; D-entry for the render plan (proposed) + card-check --write-sources; M1.q3 note; T16 steps in the owner checklist; R1a ready prompt + R1 rewritten as R1b (step ids only with the owner's OK); .gitignore (G-Eng r1 note); STATUS + build log"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · LD1 end duties", "by": "Aaditya", "start": "2026-12-15 09:20", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD a85bfb8; checks run 49298692081 green on a85bfb8; check.py PASS (8 W-title-token warnings); lock free since 14 Dec 11:00 IST (LMV); the ready prompt did not come through — owner said to work from the handoff + master plan §13 LD1 end duties, and to push to main (route A)"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes docs + steps.json, runs the checks, pushes"}
   }
  ]
 }
