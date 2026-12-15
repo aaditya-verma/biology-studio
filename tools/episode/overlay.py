@@ -265,34 +265,37 @@ def build(cut, render, shots_dir, epdir, only=None):
                     warns.append(f"{sid}: subject reaches the action rail (right edge at {x1:.0%} > {1 - B['safe']['right']:.0%})")
                 if y1 > B["subject"][1] + 1e-3 or y0 < B["axes"][0] - 1e-3:
                     warns.append(f"{sid}: subject runs {y0:.0%}–{y1:.0%}, outside the {B['axes'][0]:.0%}–{B['subject'][1]:.0%} room (top-left block, captions at {B['caption'][0]:.0%})")
-        # rings (render.json `ring`, any non-zero span of a segment)
+        # rings (render.json `ring`, any non-zero span of a segment; `f` may name a line id = the moment it starts)
+        share = lambda f, c=c: f if not isinstance(f, str) else ((mstart[f]["start"] - c["t0"]) / max(1e-6, c["t1"] - c["t0"]) if f in mstart else 0.0)  # noqa: E731
         for sg in (rshots.get(f"{sid}_{cut}") or rshots.get(sid) or {}).get("segs", []):
             rg = sg.get("ring")
             if rg and (not isinstance(rg, list) or any(v for _, v in rg)):
-                f0, f1 = sg.get("f", [0, 1]); ov["rings"].append({"t0": round(c["t0"] + f0 * (c["t1"] - c["t0"]), 3), "t1": round(c["t0"] + f1 * (c["t1"] - c["t0"]), 3), "shot": sid})
+                f0, f1 = [share(f) for f in sg.get("f", [0, 1])]
+                ov["rings"].append({"t0": round(c["t0"] + f0 * (c["t1"] - c["t0"]), 3), "t1": round(c["t0"] + f1 * (c["t1"] - c["t0"]), 3), "shot": sid})
         # labels
         names = meta.get("labels_general", meta.get("labels", [])) if cut == "general" else meta.get("labels", [])
         if names and not fkeys:
             errs.append(f"{sid}: {len(names)} label(s) but no anchors.json in {shots_dir / 'frames' / sid}"); names = []
         sw = [w for w in words if w[4] == sid]
+        rc_ok = sov.get("recall") is True or set(sov.get("recall") or [])
         for text in names:
             if text not in LABELS:
                 errs.append(f"{sid}: label '{text}' has no anchor/chip entry in overlay.LABELS"); continue
-            rx = re.compile(SH.WORD.get(text, re.escape(text.split()[-1])), re.I)
-            hit = next((w for w in sw if rx.search(w[0])), None)
+            rx = re.compile("(?:" + SH.WORD.get(text, re.escape(R.norm(text.split()[-1]))) + ")", re.I)
+            hit = next(((R.norm(x),) + w[1:] for w in sw for x in R.words_of(w[0]) if rx.fullmatch(R.norm(x))), None)   # whole word ("cells" is not "cell"); a token may hold two words
             carry = recall = None
-            if hit is None:
-                p = prev.get(text)
-                if cut in LESSON and p and p["_shot_end"] and abs(p["t_out"] - c["t0"]) < 1e-3 and idea_at(c["t0"] + 1e-3) is idea_at(p["t_full"]):
-                    carry = p         # the same label, still on, continued after the cut
-                elif p:
-                    recall = p        # named in an earlier shot, shown here by state (an end hold, the payoff): no new onset
+            p = prev.get(text)
+            if cut in LESSON and p and p["_shot_end"] and abs(p["t_out"] - c["t0"]) < 1e-3 and idea_at(c["t0"] + 1e-3) is idea_at(p["t_full"]):
+                carry = p             # still on at the cut, same idea: continue it (even if the voice says it again later in this shot)
+            elif hit is None:
+                if p and (rc_ok is True or text in rc_ok):
+                    recall = p        # opted in (render.json overlay.recall): named in an earlier shot, shown here by state — dimmed, no new onset
                 else:
-                    warns.append(f"{sid}: '{text}' is not spoken in this shot and not named earlier in the cut — not drawn"); continue
+                    warns.append(f"{sid}: '{text}' is not spoken in this shot" + (" (named earlier: add it to render.json overlay.recall to show it by state)" if p else " and not named earlier in the cut") + " — not drawn"); continue
             if carry:
-                t_in = t_full = c["t0"]; dim_at = c["t0"]; ln_end = c["t0"]
+                t_in = t_full = c["t0"]; dim_at = max(c["t0"], carry["_dim"]); ln_end = c["t0"]
             elif recall:
-                t_in = c["t0"]; t_full = t_in + TIMING["fade"]; dim_at = c["t1"]; ln_end = c["t1"]
+                t_in = c["t0"]; t_full = t_in + TIMING["fade"]; dim_at = t_in; ln_end = c["t1"]
             else:
                 lead = TIMING["lead_early"] if sov.get("lead") is True or text in (sov.get("lead") or []) else TIMING["lead"]
                 t_in = max(c["t0"], hit[1] - lead); t_full = t_in + TIMING["fade"]; ln_end = lend.get(hit[3], hit[2])
@@ -309,17 +312,21 @@ def build(cut, render, shots_dir, epdir, only=None):
                   "t_out": round(t_out, 3), "anchor": None, "_shot_end": shot_end, "_toks": LABELS[text][1], "_dim": round(dim_at, 3)}
             if carry or recall:
                 src = carry or recall
-                lb["carry_of"] = src.get("carry_of") or src["id"]
+                lb["carry_of"] = src.get("carry_of") or src["id"]; lb["spoken"] = src.get("spoken")
                 if recall:
                     lb["recall"] = True
-            elif hit[3] and next((ln for ln in lines if ln["id"] == hit[3]), {}).get("kind") == "primer":
-                lb["primer"] = True
+            else:
+                lb["spoken"] = R.norm(hit[0])     # the word the label lands on (render_check MM3/MM7 use the same word)
+                if next((ln for ln in lines if ln["id"] == hit[3]), {}).get("kind") == "primer":
+                    lb["primer"] = True
             if cut in LESSON:
                 lb["dim_at"] = lb["_dim"]
-            # ≤ N on screen: the oldest leaves
-            on = sorted([x for x in ov["labels"] if x["t_in"] <= t_in < x["t_out"]], key=lambda x: x["t_in"])
+            # ≤ N on screen (a fading label still counts): the oldest leaves
+            on = sorted([x for x in ov["labels"] if x["t_in"] <= t_in < x["t_out"] + (0 if x["_shot_end"] else TIMING["fade"]) and not (x["shot"] != sid and x["_shot_end"])],
+                        key=lambda x: x["t_in"])
             while len(on) >= TIMING["max_on"][cut]:
-                old = on.pop(0); old["t_out"] = round(max(old["t_full"], t_in), 3); old["_shot_end"] = False
+                old = on.pop(0); old["t_out"] = round(max(old["t_full"], t_in - TIMING["fade"]), 3); old["_shot_end"] = False
+                old["_evicted"] = True
             # place at t_full
             fr = fr_at(t_full); A = (fr or {}).get("anchors", {})
             keys = [k for k in LABELS[text][0] if k in A]
@@ -327,7 +334,9 @@ def build(cut, render, shots_dir, epdir, only=None):
                 errs.append(f"{sid}: '{text}' — no anchor {LABELS[text][0]} at {t_full:.2f} s"); n_id -= 1; continue
             bb = fr.get("bbox"); subj = [bb[0] * W, bb[1] * H, bb[2] * W, bb[3] * H] if bb else None
             bw, bh = ink.text_box(text, capL, chip=True)
-            live = [x for x in ov["labels"] if x["t_in"] < t_out + 0.3 and t_in < x["t_out"] + 0.3]
+            # labels on screen with this one; a label that cut out hard at the end of another shot does not count
+            live = [x for x in ov["labels"] if x["t_in"] < t_out + 0.3 and t_in < x["t_out"] + 0.3 and not (x["shot"] != sid and x["_shot_end"])]
+            tracks = [fr_at(t_full + (t_out - t_full) * q) for q in (0.0, 0.5, 1.0)]   # the place must hold while the dot moves
             best = None
             for key in keys:
                 dot = [A[key][0] * W, A[key][1] * H]
@@ -340,13 +349,19 @@ def build(cut, render, shots_dir, epdir, only=None):
                         cx = dot[0] + u[0] * gap + (bw / 2 if u[0] > 0.3 else -bw / 2 if u[0] < -0.3 else 0)
                         cy = dot[1] + u[1] * gap + (bh / 2 if u[1] > 0.3 else -bh / 2 if u[1] < -0.3 else 0)
                         b = [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2]
-                        if not (region[0] <= b[0] and b[2] <= region[2] and region[1] <= b[1] and b[3] <= region[3]):
-                            continue
-                        if any(overlap(b, r) for r in reserved):
+                        off = [b[0] - dot[0], b[1] - dot[1]]
+                        ok = True
+                        for tf in tracks:   # every sampled frame: inside the band, off the reserved blocks, ≤ 12 %
+                            pa = ((tf or {}).get("anchors") or {}).get(key)
+                            if not pa:
+                                continue
+                            dd = [pa[0] * W, pa[1] * H]; bb_ = [dd[0] + off[0], dd[1] + off[1], dd[0] + off[0] + bw, dd[1] + off[1] + bh]
+                            if not (region[0] <= bb_[0] and bb_[2] <= region[2] and region[1] <= bb_[1] and bb_[3] <= region[3]) or any(overlap(bb_, r) for r in reserved) \
+                                    or not 0 < box_dist(dd, bb_) <= (DIST - 0.005) * S:
+                                ok = False; break
+                        if not ok:
                             continue
                         d = box_dist(dot, b)
-                        if d > (DIST - 0.005) * S or box_dist(dot, b) == 0:
-                            continue
                         q = near_pt(dot, b); ld = [dot, q]
                         bad = False
                         for x in live:
@@ -360,7 +375,7 @@ def build(cut, render, shots_dir, epdir, only=None):
                         if best is None or score < best[0]:
                             best = (score, key, dot, b, ld, on_subj)
             if not best:
-                errs.append(f"{sid}: no place for '{text}' at {t_full:.2f} s (band, distance ≤ {DIST:.0%}, other labels)"); n_id -= 1; continue
+                errs.append(f"{sid}: no place for '{text}' at {t_full:.2f} s (band, distance ≤ {DIST:.0%} over the label's time, other labels)"); n_id -= 1; continue
             _, key, dot, b, ld, on_subj = best
             lb.update(anchor=key, dot=[round(v, 1) for v in dot], box=[round(v, 1) for v in b], leader=[[round(v, 1) for v in p] for p in ld],
                       _off=[b[0] - dot[0], b[1] - dot[1]], _region=region)
@@ -369,8 +384,6 @@ def build(cut, render, shots_dir, epdir, only=None):
             if on_subj:
                 lb["ctx_ok"] = True
                 warns.append(f"{sid}: '{text}' sits on the subject (no place outside it within {DIST:.0%}) — ctx_ok; G-Art checks the dimming")
-            if lb["t_out"] - lb["t_full"] < TIMING["dwell"][cut] - 1e-6 and not lb.get("carry_of"):
-                errs.append(f"{sid}: '{text}' dwell {lb['t_out'] - lb['t_full']:.2f} s < {TIMING['dwell'][cut]} s (shot ends at {c['t1']:.2f} s)")
             ov["labels"].append(lb); sp["labels"].append(lb); prev[text] = lb
         # strings: stamp (+ scale bar), tag, media, title, part, legend
         if fkeys:
@@ -403,11 +416,19 @@ def build(cut, render, shots_dir, epdir, only=None):
             else:
                 for I in ideas:
                     a_, b_ = max(I["t0"], c["t0"]), min(I["t1"], c["t1"])
-                    if b_ > a_ + 1e-3 and I.get("title"):
+                    if b_ > a_ + 0.1 and I.get("title"):
                         sp["strings"].append({"text": I["title"], "kind": "title", "t0": round(a_, 3), "t1": round(b_, 3), "slot": "title", "_fade": abs(a_ - I["t0"]) < 1e-3})
             if rov.get("part"):
                 sp["strings"].append({"text": rov["part"], "kind": "part", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "part"})
         ov["strings"] += [{k: v for k, v in s.items() if not k.startswith("_") and k != "slot"} for s in sp["strings"]]
+    # dwell over the whole carry chain (a label carried across a cut is one label on screen); recalls have their own dwell
+    for lb in ov["labels"]:
+        if lb.get("carry_of") and not lb.get("recall"):
+            continue
+        end = max([lb["t_out"]] + [x["t_out"] for x in ov["labels"] if x.get("carry_of") == lb["id"] and not x.get("recall")])
+        if end - lb["t_full"] < TIMING["dwell"][cut] - 1e-6:
+            errs.append(f"{lb['shot']}: '{lb['text']}' dwell {end - lb['t_full']:.2f} s < {TIMING['dwell'][cut]} s"
+                        + (" (pushed out by a newer label)" if lb.get("_evicted") else " (its shot ends first)"))
     if cut in LESSON and not rov.get("part"):
         warns.append("no Part chip: render.json has no overlay.part (owner names it, e.g. 'Gastrulation · Part 1')")
     # merge runs of the same string across cuts (title, stamp, tag) for the track
@@ -418,7 +439,7 @@ def build(cut, render, shots_dir, epdir, only=None):
             m["t1"] = s["t1"]
         else:
             merged.append(dict(s))
-    ov["strings"] = merged
+    ov["strings"] = [s for s in merged if s["t1"] - s["t0"] >= 0.1]   # no sub-0.1 s slices where an idea boundary and a cut nearly meet
     if only:
         plan = {k: v for k, v in plan.items() if k in only}
     ov["warnings"], ov["errors"] = warns, errs
@@ -525,9 +546,12 @@ def encode(frames_iter, n, W, H, fps, out):
     p = subprocess.Popen(R.FF + ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", str(CLIP_CRF),
                                  "-preset", "medium", "-pix_fmt", "yuv420p", "-frames:v", str(n), str(out)], stdin=subprocess.PIPE)
     k = 0
-    for im in frames_iter:
-        p.stdin.write(im.convert("RGB").tobytes()); k += 1
-    p.stdin.close()
+    try:
+        for im in frames_iter:
+            p.stdin.write(im.convert("RGB").tobytes()); k += 1
+        p.stdin.close()
+    except BrokenPipeError:
+        pass
     if p.wait() != 0:
         raise SystemExit(f"ffmpeg failed on {out}")
     return k
@@ -554,7 +578,9 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
         sid = c["id"]; anp = shots_dir / "frames" / sid / "anchors.json"
         an = R.jload(anp) if anp.exists() else {}; frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
         pngs = frames_of(shots_dir, sid)
-        h = R.sha_text(json.dumps({k: v for k, v in plan.get(sid, {}).items()}, default=str, sort_keys=True), c["rec"].get("plan_hash"), c["rec"].get("rendered"), Path(__file__).read_bytes())[:16]
+        h = R.sha_text(json.dumps({k: v for k, v in plan.get(sid, {}).items()}, default=str, sort_keys=True), json.dumps(c["rec"], sort_keys=True, default=str),
+                       anp.read_bytes() if anp.exists() else b"", (R.HERE / "bands.json").read_bytes(), FONT.read_bytes(), Path(__file__).read_bytes(),
+                       "".join(f"{q.name}:{q.stat().st_size}:{q.stat().st_mtime_ns}" for q in pngs))[:16]   # any input of the picture changes the hash
         rec = dict(c["rec"], clip=f"clips/{sid}.mp4", overlay_hash=h, overlay_src=str((shots_dir / c["rec"]["clip"]).resolve()))
         clip = ovdir / "clips" / f"{sid}.mp4"
         tt = lambda k, c=c: c["t0"] + k / fps  # noqa: E731
@@ -596,10 +622,11 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
         key = re.sub(r" at [\d.]+ s.*", "", m)
         if key not in [re.sub(r" at [\d.]+ s.*", "", x) for x in seen]:
             seen.append(m)
-    for m in seen:
-        print("WARN frame:", m)
+    for m in seen:   # a moving dot that breaks the distance or overlap rule in a drawn frame is an error, not a warning (G-Eng r1)
+        print(("WARN" if "missing" in m else "ERROR") + " frame:", m)
     if seen:
-        out_ov["warnings"] += [f"frame: {m}" for m in seen]; R.jsave(render / "overlay.json", out_ov)
+        ov["errors"] += [f"frame: {m}" for m in seen if "missing" not in m]
+        out_ov["warnings"] += [f"frame: {m}" for m in seen if "missing" in m]; out_ov["errors"] = list(ov["errors"]); R.jsave(render / "overlay.json", out_ov)
     return {"overlay": out_ov, "errors": ov["errors"], "checks": seen}
 
 
@@ -683,13 +710,38 @@ def selftest():
     b = [int(v) for v in L[0]["box"]]
     T.check("the label is drawn in its box (frame differs from before its fade-in)", float(abs(f_on[b[1]:b[3], b[0]:b[2]] - f_off[b[1]:b[3], b[0]:b[2]]).mean()) > 8)
     T.check("--stills: one PNG per label + one per shot", len(list((rd / "overlay-stills").glob("*.png"))) == 5, sorted(x.name for x in (rd / "overlay-stills").glob("*.png")))
-    r2 = run("lesson", rd, sd, ep)
-    T.check("resume: unchanged shots are skipped", not r2["errors"])
-    ep, rd, sd = world("lesson", 640, 360, {"G1": ["Mesoderm"], "G2": ["Endoderm"], "G3": ["Mesoderm", "Endoderm"]}, n=(75, 75, 60),
-                       lines_by_shot={"G1": ["the mesoderm is here"], "G2": ["the endoderm is here"], "G3": ["and now all of it together"]})
+    m0 = (rd / "shots-ov/clips/A1.mp4").stat().st_mtime_ns; r2 = run("lesson", rd, sd, ep)
+    T.check("resume: unchanged shots are skipped (clip untouched)", not r2["errors"] and (rd / "shots-ov/clips/A1.mp4").stat().st_mtime_ns == m0)
+    an = R.jload(sd / "frames/A1/anchors.json"); an["frames"]["1"]["day"] = 17.5; (sd / "frames/A1/anchors.json").write_text(json.dumps(an))
+    run("lesson", rd, sd, ep)
+    T.check("resume: a changed anchors.json re-composites the shot", (rd / "shots-ov/clips/A1.mp4").stat().st_mtime_ns != m0)
+    # one matcher in both tools (G-Eng r1): "Primitive streak" said as "the streak", "Marked cell" never matched by "cells"
+    ep, rd, sd = world("lesson", 640, 360, {"H1": ["Primitive streak", "Marked cell"]}, n=(150,),
+                       lines_by_shot={"H1": ["epiblast cells move to the streak and our marked one too"]})
+    o = run("lesson", rd, sd, ep, dry=True)["overlay"]; L = {x["text"]: x for x in o["labels"]}
+    T.check("label lands on its own word: streak → 'streak', Marked cell → 'marked' (not 'cells')", L["Primitive streak"]["spoken"] == "streak" and L["Marked cell"]["spoken"] == "marked", L)
+    rc = RC.check("lesson", R.jload(ep / "script.json"), o, R.jload(rd / "timings.json"), R.jload(rd / "lesson-mix.json"), only={"MM3", "MM7"},
+                  captions="WEBVTT\n\n00:00.000 --> 00:05.000\nepiblast cells move to the streak and our marked one too\n")
+    T.check("render_check MM3 + MM7 pass with the same words", rc["items"]["MM3"]["auto"] == "pass" and rc["items"]["MM7"]["auto"] == "pass", (rc["items"]["MM3"], rc["items"]["MM7"]))
+    tm = R.jload(rd / "timings.json"); w = tm["lines"]["H1L0"]["w"]; k = [x[0] for x in w].index("streak"); w[k - 1:k + 1] = [["the streak", w[k - 1][1], w[k][2]]]; R.jsave(rd / "timings.json", tm)
+    o2 = run("lesson", rd, sd, ep, dry=True)["overlay"]; L2 = {x["text"]: x for x in o2["labels"]}
+    rc2 = RC.check("lesson", R.jload(ep / "script.json"), o2, tm, R.jload(rd / "lesson-mix.json"), only={"MM3"})
+    T.check("a timing token holding two words ('the streak') still lands the label, in both tools", L2["Primitive streak"]["spoken"] == "streak" and rc2["items"]["MM3"]["auto"] == "pass", (L2, rc2["items"]["MM3"]))
+    # a label still on at the cut is carried even when the next shot says it again; dwell counts over the chain (G-Learn r1, G-Eng r1)
+    ep, rd, sd = world("lesson", 640, 360, {"K1": ["Mesoderm"], "K2": ["Mesoderm"]}, n=(45, 120),
+                       lines_by_shot={"K1": ["one two three four five mesoderm"], "K2": ["it spreads and the mesoderm grows wide"]})
+    o = run("lesson", rd, sd, ep, dry=True); L = o["overlay"]["labels"]
+    T.check("carried across the cut even though K2 says it again; no dwell error for the short first entry", len(L) == 2 and L[1].get("carry_of") == L[0]["id"]
+            and abs(L[1]["t_in"] - 1.5) < 1e-3 and not o["errors"], (L, o["errors"]))
+    gw = dict(n=(75, 75, 60), lines_by_shot={"G1": ["the mesoderm is here"], "G2": ["the endoderm is here"], "G3": ["and now all of it together"]})
+    ep, rd, sd = world("lesson", 640, 360, {"G1": ["Mesoderm"], "G2": ["Endoderm"], "G3": ["Mesoderm", "Endoderm"]}, **gw)
+    o = run("lesson", rd, sd, ep, dry=True)
+    T.check("recall is opt-in: without render.json overlay.recall the label is not drawn (warning)", [x["text"] for x in o["overlay"]["labels"] if x["shot"] == "G3"] == ["Endoderm"]
+            and any("overlay.recall" in w for w in o["overlay"]["warnings"]), o["overlay"]["warnings"])
+    ep, rd, sd = world("lesson", 640, 360, {"G1": ["Mesoderm"], "G2": ["Endoderm"], "G3": ["Mesoderm", "Endoderm"]}, sov={"recall": ["Mesoderm"]}, **gw)
     o = run("lesson", rd, sd, ep, dry=True)["overlay"]; g3 = [x for x in o["labels"] if x["shot"] == "G3"]
     T.check("recall: a label named two shots back shows for the whole end-hold shot; the one still on is carried", [x["text"] for x in g3] == ["Mesoderm", "Endoderm"]
-            and g3[0].get("recall") and g3[0]["carry_of"] == "lb1" and abs(g3[0]["t_in"] - 5.0) < 1e-3 and abs(g3[0]["t_out"] - 7.0) < 1e-3
+            and g3[0].get("recall") and g3[0]["carry_of"] == "lb1" and abs(g3[0]["t_in"] - 5.0) < 1e-3 and abs(g3[0]["t_out"] - 7.0) < 1e-3 and g3[0]["dim_at"] == g3[0]["t_in"]
             and not g3[1].get("recall") and g3[1]["carry_of"] == "lb2", g3)
     # 2. Short: band 38–75 %, ≤ 3 at once, Short dwell, burned captions flag
     ep, rd, sd = world("short", 360, 640, {"B1": ["Mesoderm", "Endoderm", "Epiblast", "Primitive streak"]},

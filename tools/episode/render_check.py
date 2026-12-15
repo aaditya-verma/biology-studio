@@ -102,7 +102,7 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
     words = []
     for lid, L in (timings or {}).get("lines", {}).items():
         if lid in starts:
-            words += [(R.norm(w), starts[lid] + a, starts[lid] + b, lid) for w, a, b in L["w"]]
+            words += [(R.norm(x), starts[lid] + a, starts[lid] + b, lid) for w, a, b in L["w"] for x in (R.words_of(w) or [w])]   # a token may hold two words ("Primitive node")
     words.sort(key=lambda x: x[1])
 
     def onset(term, near):
@@ -145,7 +145,8 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
                 f.append(f"{lb['id']}: text on the subject (Lesson: outside its outline)")
         for i, a in enumerate(labels):
             for b in labels[i + 1:]:
-                if a["t_in"] < b["t_out"] + 0.3 and b["t_in"] < a["t_out"] + 0.3:
+                apart = a.get("shot") and b.get("shot") and a["shot"] != b["shot"] and not (a["t_in"] < b["t_out"] and b["t_in"] < a["t_out"])   # a hard cut between them
+                if a["t_in"] < b["t_out"] + 0.3 and b["t_in"] < a["t_out"] + 0.3 and not apart:
                     if overlap(a["box"], b["box"]):
                         f.append(f"{a['id']} and {b['id']}: boxes overlap")
                     la, lb_ = a.get("leader") or [a["dot"]], b.get("leader") or [b["dot"]]
@@ -161,12 +162,23 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
     deltas = []
     cues = vtt_cues(captions) if captions else None
     f3, f7 = [], []
+    lab_by = {x["id"]: x for x in labels}; recalls = []
     for lb in labels:
-        if lb.get("carry_of"):   # the same label continued after a cut (overlay.py, Lesson): its onset + term were checked on the first entry
+        if lb.get("carry_of"):   # overlay.py: a label continued after a cut, or (recall) shown by state; its onset + term were checked on the first entry
+            src = lab_by.get(lb["carry_of"])
+            if not src or src["text"] != lb["text"] or src["t_in"] >= lb["t_in"] or src.get("carry_of"):
+                f3.append(f"{lb['id']}: carry_of '{lb['carry_of']}' is not an earlier first entry of '{lb['text']}'"); continue
+            if not lb.get("recall"):
+                chain = sorted([x for x in labels if x.get("carry_of") == lb["carry_of"] and not x.get("recall") and x["t_in"] < lb["t_in"]] + [src], key=lambda x: x["t_in"])
+                if abs(chain[-1]["t_out"] - lb["t_in"]) > 0.02:
+                    f3.append(f"{lb['id']}: carried, but '{lb['text']}' was off from {chain[-1]['t_out']:.2f} s to {lb['t_in']:.2f} s")
+            else:
+                recalls.append(f"{lb['id']} '{lb['text']}' {lb['t_in']:.1f} s")
             continue
-        tw = onset(lb.get("term") or lb["text"], lb["t_in"])
+        said = lb.get("spoken") or lb.get("term") or lb["text"]   # the word the label lands on (overlay.py) — one matcher in both tools
+        tw = onset(said, lb["t_in"])
         if tw is None:
-            f7.append(f"{lb['id']}: term '{lb.get('term') or lb['text']}' never spoken")
+            f7.append(f"{lb['id']}: term '{said}' never spoken")
             f3.append(f"{lb['id']}: no spoken onset for its term"); continue
         dl = lb["t_in"] - tw; deltas.append(abs(dl))
         if not ONSET[0] - 1e-6 <= dl <= ONSET[1] + 1e-6:
@@ -175,17 +187,25 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
         if cues is not None:
             k = [i for i, c in enumerate(cues) if c["start"] - 0.05 <= tw <= c["end"] + 0.05]
             ctext = " ".join(cues[i]["text"] for i in range(max(0, min(k) - 1), min(len(cues), max(k) + 2))) if k else ""
-            cw = [R.norm(w) for w in R.words_of(ctext)]; tt = [R.norm(w) for w in R.words_of(lb.get("term") or lb["text"])]
+            cw = [R.norm(w) for w in R.words_of(ctext)]; tt = [R.norm(w) for w in R.words_of(said)]
             if not any(cw[i:i + len(tt)] == tt for i in range(len(cw) - len(tt) + 1)):
                 f7.append(f"{lb['id']}: term not in the captions at {tw:.2f} s")
     if want("MM3"):
         res["MM3"] = item(fails=f3, note=f"max |Δ| {max(deltas):.2f} s" if deltas else "no labels")
     if want("MM7"):
-        res["MM7"] = item(fails=f7 + ([] if cues is not None or not labels else ["no caption file: can't show each term reaches the captions"]))
+        res["MM7"] = item(fails=f7 + ([] if cues is not None or not labels else ["no caption file: can't show each term reaches the captions"]),
+                          human="pending" if recalls else "na", note=("recall labels (shown by state, not spoken then — the learning designer rules each): " + "; ".join(recalls)) if recalls else "")
     # MM4
     if want("MM4"):
         lim = DWELL.get(cut, 1.5)
-        res["MM4"] = item(fails=[f"{lb['id']}: dwell {lb['t_out'] - lb['t_full']:.2f} s < {lim} s" for lb in labels if lb["t_out"] - lb["t_full"] < lim - 1e-6 and not lb.get("carry_of")])
+        f = []
+        for lb in labels:   # dwell over a carry chain (one label on screen across a cut); a recall has its own dwell
+            if lb.get("carry_of") and not lb.get("recall"):
+                continue
+            end = max([lb["t_out"]] + [x["t_out"] for x in labels if x.get("carry_of") == lb["id"] and not x.get("recall")])
+            if end - lb["t_full"] < lim - 1e-6:
+                f.append(f"{lb['id']}: dwell {end - lb['t_full']:.2f} s < {lim} s")
+        res["MM4"] = item(fails=f)
     # MM5
     if want("MM5"):
         f = []
@@ -430,8 +450,16 @@ def selftest():
         T.check(f"{name} → {key} fails ('{msg}')", rr["items"][key]["auto"] == "fail" and hit, fails(rr))
     L0 = lambda f: f["overlay"]["labels"][0]; L1 = lambda f: f["overlay"]["labels"][1]
     mut("4-word label", lambda f: L1(f).update(text="The node sits here"), "MM1", "> 3 words")
-    mut("carried label that is never spoken still fails MM3 on its first entry", lambda f: (f["overlay"]["labels"].append(dict(L1(f), id="lb9", text="Somite", term="somite", t_in=30.0, t_full=30.0, t_out=32.0, carry_of="lb8")),
-        f["overlay"]["labels"].append(dict(L1(f), id="lb8", text="Somite", term="somite", t_in=28.0, t_full=28.3, t_out=30.0))), "MM3", "lb8: no spoken onset")
+    carry = lambda f, **kw: f["overlay"]["labels"].append(dict(L1(f), id="lb9", shot="S04", t_in=L1(f)["t_out"], t_full=L1(f)["t_out"], t_out=L1(f)["t_out"] + 0.5, carry_of="lb2", **kw))  # noqa: E731
+    mut("carry_of pointing to another text", lambda f: carry(f, text="Notochord"), "MM3", "not an earlier first entry")
+    mut("carry_of that is not contiguous", lambda f: (carry(f), L1(f).update(t_out=L1(f)["t_out"] - 0.8)), "MM3", "was off from")
+    mut("recall shorter than the dwell", lambda f: carry(f, recall=True), "MM4", "lb9: dwell")
+    f9 = copy.deepcopy(fx); carry(f9); L1(f9).update(t_out=L1(f9)["t_in"] + 0.9); f9["overlay"]["labels"][-1].update(t_in=L1(f9)["t_out"], t_full=L1(f9)["t_out"], t_out=L1(f9)["t_out"] + 1.5)
+    r9 = run(f9, "lesson", preview=True)
+    T.check("a label carried across a cut: dwell counted over the chain, no onset check on the carry", r9["items"]["MM4"]["auto"] == "pass" and not any("lb9" in x for x in r9["items"]["MM3"]["fails"]), fails(r9))
+    f8 = copy.deepcopy(fx); carry(f8, recall=True); f8["overlay"]["labels"][-1]["t_out"] += 1.5; r8 = run(f8, "lesson", preview=True)
+    T.check("a recall is listed for the learning designer (MM7 human pending)", r8["items"]["MM7"]["human"] == "pending" and "lb9" in r8["items"]["MM7"]["note"], r8["items"]["MM7"])
+    T.check("label onset uses the word it lands on (spoken), not the whole term", not any("lb2" in x for x in run(dict(fx, overlay=dict(fx["overlay"], labels=[dict(L1(fx), term="primitive node", spoken="node")])), "lesson", preview=True)["items"]["MM3"]["fails"]))
     mut("5-word legend string", lambda f: f["overlay"]["strings"].append({"text": "one two three four five", "kind": "legend", "t0": 0, "t1": 1}), "MM1", "5 words > 4")
     mut("5-word stamp (not exempt)", lambda f: f["overlay"]["strings"].append({"text": "day 17 about 1.5 mm", "kind": "stamp", "t0": 0, "t1": 1}), "MM1", "stamp")
     mut("label 60 px from its dot", lambda f: L0(f).update(box=[245, 165, 360, 195]), "MM2", "from its dot")
