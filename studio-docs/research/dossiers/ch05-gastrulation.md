@@ -1,6 +1,6 @@
 # Research dossier — Ch 5 · Week 3 · gastrulation (for C1 cards + S1E01)
 
-*(Purpose: cited, marked facts, misconceptions and staging for Ch 5 — the source C1 drafts from. Updated: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (§9 re-checked: nothing closable, reasons given). Before: 17 Nov 2026 · Bio · Research · X1 Ch 05. Started 17 Nov 2026 (D-011). Own words only; no book sentences or figures (RULES §G).)*
+*(Purpose: cited, marked facts, misconceptions and staging for Ch 5 — the source C1 drafts from. Updated: 15 Dec 2026 · Bio · Fix · R1a end duties (§7 notochord fold direction, R05a, from R1a). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (§9 re-checked: nothing closable, reasons given). Before: 17 Nov 2026 · Bio · Research · X1 Ch 05. Started 17 Nov 2026 (D-011). Own words only; no book sentences or figures (RULES §G).)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (More / Tier D only, "beyond Langman") · **≈** blocks final.
 **Ages:** days after fertilization (the book's convention). R06/R08 count post-ovulation (≈ same, ±1 day). R02's revised ages run older — see D-030.
@@ -100,6 +100,7 @@ NMC 2024 Anatomy: topic 79 "Third to eighth week": **AN79.1** primitive streak (
 - **R01 3D Atlas, CS7 model onward:** disc outline, streak position, notochordal process — check `sc-E05.01.02` and the S1E01/M1 shot. *Not yet viewed — needs the owner's download (STATUS reminder).*
 - **R02 VHE serial sections CS6–CS9:** transverse section through the streak → the cut-plane view ending the S1E01 beats (teaching method 10). CS8 representative embryo (#10157) lacks a visible streak — use #5960 drawings' level for orientation.
 - **R05a (CC BY):** its figures may be adapted with credit — the only Tier 1 visual we could reuse; still draw our own (G2).
+- **Notochord fold direction (scene note, R1a):** the notochordal plate arches dorsally and its edges meet ventrally as it rolls into the rod — so the S1E01 renders fold it that way (S15–S16). `[R05a — de Bree, de Bakker & Oostra 2018, *PLoS ONE* 13:e0205752, doi 10.1371/journal.pone.0205752]` One source (Tier 1, human); no second source found (R1a, 15 Dec 2026). Scene direction only — not a card fact until a second source or the book confirms it.
 - **R22 folding module:** pacing benchmark.
 
 ## 8. Why learners struggle here (M05)

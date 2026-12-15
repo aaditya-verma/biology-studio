@@ -61,6 +61,14 @@
     "Germ layers"
    ],
    "tag": "Simplified",
+   "exaggerations": [
+    {
+     "what": "notochord in the end hold",
+     "how_much": "drawn all the way to the node and wider than life",
+     "why": "so the rod reads from above at phone size (R1a, G-Sci; playbook §2 item 9)",
+     "exam_fact": false
+    }
+   ],
    "needs": [
     "N2",
     "N7"
@@ -684,9 +692,9 @@
    "kind": "endcard",
    "scene": "end card",
    "day": null,
-   "what": "'Full episode in the app' + chip 'Gastrulation · Part 1'; key structure + title inside the centre 4:5 crop (§15)",
+   "what": "'Full episode in the app' + chip 'Gastrulation · Part 1'; key structure + title inside the centre 4:5 crop (§15); backdrop = the day-17 section (R1a), so it carries the section shots' tag",
    "labels": [],
-   "tag": null,
+   "tag": "Not to scale",
    "needs": []
   }
  ],

@@ -1465,7 +1465,9 @@
     "Label overlay compositor: labels, leaders, chips, day/scale stamp, tags, legend, Part chip on the rendered frames (visual-style §10–§15) → overlay.json (spec §5); route (Blender-projected anchors + 2D, or a three.js pass) after LD1/R1a",
     "T4 part A + P1.q2 wording in tools/episode/s1e01_data.py (+ rebuild) and the V-need code in tools/s1e01-animatic + tools/m1b-host — once the owner answers",
     "Music cues for mix.py (free/CC0 pads; resolves only at segment ends) or none — owner decides",
-    "torchaudio in apps/venv-parler for timing.py --method ctc (laptop, RULES §F free); voice_parler DESCRIPTION = the sample-round text"
+    "torchaudio in apps/venv-parler for timing.py --method ctc (laptop, RULES §F free); voice_parler DESCRIPTION = the sample-round text",
+    "From R1a (R1E, 15 Dec 2026): overlay notes for the compositor in master plan §13 R1b prompt (d) — SS1 disc at the action rail, S02c/S05 fill 9:16, S14 stream + S16 first-frame labels early, S03 stamp jump, S02d Simplified whole hold, S14 stamp + Time compressed while the day counts back; Short bands D-119 (subject 38–75 %, captions 76–80 % top-anchored) — read from one config, as captions.py's ASS_TOP",
+    "Candidate scope (from R1a, owner OK): G-Sci's day-16/17 pick → align sc-E00.01.04 + sc-E05.02.01 (R1a row to-do)"
    ],
    "inputs": [],
    "est": {"chats": 1},
@@ -1482,8 +1484,8 @@
    "unblocks": ["R1b", "R1E"],
    "lock": false,
    "gates": {"G-Art": "pass", "G-Sci": "pass", "G-Eng": "pass"},
-   "check": null,
-   "decisions": ["D-031", "D-041", "D-046", "D-107", "D-111", "D-117", "D-118"],
+   "check": {"id": "T22", "state": "open", "since": "2026-12-15", "note": "sheets, four full-size frames and four Eevee 360p movement previews on the laptop (F:\\StudioBackup\\renders\\r1a\\R1a-2026-12-15), then a sheet + SS4 preview on the phone; steps in the owner checklist T22 (written by Bio · Fix · R1a end duties)"},
+   "decisions": ["D-031", "D-041", "D-046", "D-107", "D-111", "D-117", "D-118", "D-119"],
    "prompt": "R1a scene build",
    "log": "15 Dec 2026 · R1a scene build — tools/look-dev/ split into scene.py (LD1 look; frame 96 rebuilt at PSNR 77 dB), disc.py (geometry, selftest) and shots.py (per-shot builder, --check, --plan), shot data in content/E/episodes/S1E01/render.json; every S1E01 3D shot in two cameras (S21 2D, S01/S24 host not built); N3, N4, N6 closed, N12 for renders; Measured Cycles 128 spp 720p medians 2.15–2.95 s/frame per cut, VRAM ≤ 3.6 GB → R1b estimate Lesson ≈ 6.3 h at 720p, ≈ 11.6 h (1.4 nights) at 1080p; D-118 grade shift ≤ 0.08; animatic re-recorded at 30 fps; gates by fresh reviewers, 5 rounds: G-Art, G-Sci, G-Eng PASS; outputs on F:\\StudioBackup\\renders\\r1a\\R1a-2026-12-15 (6,273 files, hashes verified); _lookgap-tmp reference copies deleted (G5) · by Aaditya",
    "todo": [
@@ -1496,7 +1498,10 @@
     "R1a framing (look-gap review): subject 45–60 % of frame height, one move per shot; animatic records at 30 fps, not 15",
     "R1a carries G-Sci's LD1 note: let a little light through the Cycles yolk sac near the rim so it reads hollow at frame 1's size; and (LD1.q5 = carry, owner 15 Dec 2026) the QR03 look + scene items (glassier SSS, warm tissue rim, warmer amnion, tissue environment in depth, 9:16 Short camera)",
     "R1a deletes the LD1 reference copies in Studio home `_lookgap-tmp\\` once it passes G-Art (G5, D-111)",
-    "Done 15 Dec 2026: build, gates, F: copy, reference copies deleted; end duties for the lock lane in Studio home handoff\\r1a\\README.md → Bio · Fix · R1a end duties (it also writes the owner check and its T-id)"
+    "Done 15 Dec 2026: build, gates, F: copy, reference copies deleted; end duties for the lock lane in Studio home handoff\\r1a\\README.md → Bio · Fix · R1a end duties (it also writes the owner check and its T-id)",
+    "End duties done 15 Dec 2026 by Bio · Fix · R1a end duties (R1E): pipeline reference §3 Measured + R1b estimate; scene spec §10 render.json; renditions.py scene hash covers render.json + each shot's R1a hashes; S02d exaggeration, SS7 tag Not to scale, R03 → \"Ours is next.\" in s1e01_data.py (rebuilt); animatic t-meso day 16 x −0.68; dossier ch05 fold-direction source (R05a); setup guide §5 Playwright browser note; R1a.q2 → visual-style §1 + D-119 + captions.py; owner check T22; R1b prompt (master plan §13). The Studio home handoff\\r1a folder can be deleted (owner, laptop)",
+    "To-do (G-Sci, then a lock-lane Fix — R1F or its own): day-16/17 mismatch between sc-E00.01.04 and sc-E05.02.01 (day 16: mesoderm 0.15 / 0.85, endoderm 0.43 / 0.92, size 0.3 / 0.4 mm; day 17: mesoderm 0.75 / 0.97, endoderm 0.85 / 0.99). G-Sci picks the values; then the app's two scene files agree and disc.py's HANDOVER blend can go (lock lane). Renders use the first file up to day 17 and blend to the second over 0.25 day until then",
+    "To-do (laptop, owner or the next GPU-lane chat, before R1b): restore the damaged Studio home tools\\s1e01-animatic\\record.mjs (from the repo copy, which is fine) and out\\lesson.wav (from F:\\StudioBackup\\renders\\r1a\\R1a-2026-12-15\\animatic\\, 327.2 s, −14.1 LUFS) — in Studio home and in F:'s copies (copied in November from the failing old drive); the 68 voice lines are intact"
    ],
    "inputs": [
     {"id": "R1a.q1", "kind": "decide", "ask": "S18 (adult disc): R1a drew its own simplified spine segment in the episode look instead of the Z-Anatomy one (N8, D-021). Keep ours (recommended: same look, no extra licence line, G-Sci + G-Art passed it as a declared simplification), or build the Z-Anatomy segment before R1b?", "asked_in": "Bio · Build · R1a scene build", "asked": "2026-12-15", "answer": "Keep our own simplified spine segment (declared simplification); no Z-Anatomy segment before R1b · by Aaditya, 15 Dec 2026 (answered \"Yes\" to both recommendations in Bio · Build · R1a scene build)", "status": "answered", "d": null},
@@ -1531,7 +1536,9 @@
     "D: + F: not safe as of 28 Nov 2026 (M1V8 run 2: live NTFS repairs on D:, bad blocks, F: lost writes) — don't render until M1V8.q1 is answered; add the System-log check (no disk 7/51/153 and no Ntfs 55/98/130 errors — Ntfs 98 Information is routine) to the start checks",
     "Wording (T4 part A, P1.q2) and V-need code (tools/episode/s1e01_data.py, tools/s1e01-animatic, tools/m1b-host) go in through the lock lane (R1T if T4 is answered by then, else a lock-lane Fix) before R1 starts; R1 only lists which V-needs stay stubs",
     "Renderer (D-117, proposed until LD1.q7): Cycles (OptiX) for every S1E01 cut, Eevee Next for previews only; LD1 projection at 30 fps: Lesson body 8.4 h at 1080p (≈ 1 night), every other cut < 1 night — no cloud GPU (LD1.q4)",
-    "R1T done 9 Dec 2026 (closed no N-items, D-111 b); its leftovers (compositor, wording + V-need code, music, torchaudio) are R1F — R1 needs R1F"
+    "R1T done 9 Dec 2026 (closed no N-items, D-111 b); its leftovers (compositor, wording + V-need code, music, torchaudio) are R1F — R1 needs R1F",
+    "From R1a (R1E, 15 Dec 2026): plans from tools/look-dev/shots.py --plan after the final voice timings; shots.py --check --timings first (≈10 % faster voice: S10 + SS4 fail → move their day keys in render.json); render.json edits allowed here, tools/look-dev/ not; overlays, D-119 Short bands, R03 wording, S21 + S01/S24 not built — all in master plan §13 R1b prompt; needs owner check T22",
+    "Before the render: the laptop restore in the R1a row to-do (record.mjs + lesson.wav) and the G-Sci day-16/17 pick (R1a row to-do) — or render with R1a's blend and note it"
    ],
    "inputs": [
     {"id": "R1b.q1", "kind": "decide", "ask": "(Was R1.q1.) LG.q3 (R1 hold): start R1 now, or hold it for the anatomy look-dev?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Hold R1 until LD1 passes G-Art against the references · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},

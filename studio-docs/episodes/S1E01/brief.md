@@ -1,6 +1,6 @@
 # S1E01 Gastrulation — episode brief
 
-*(Purpose: what S1E01 is for, who it is for and how it is built, per audience profile. Updated: 27 Nov 2026 · Bio · Episode · S1E01 primer (P1F: terms strip → "Meet the parts" primer, beats → learner-paced ideas, spec 2, D-107). Before: 22 Nov 2026 · Bio · Episode · S1E01 script (P1 ①). Script: `episodes/S1E01/script.md` · table read: `table-read.md` · storyboard + shot list: `storyboard.md` · data: `content/E/episodes/S1E01/`.)*
+*(Purpose: what S1E01 is for, who it is for and how it is built, per audience profile. Updated: 15 Dec 2026 · Bio · Fix · R1a end duties (Short captions 76–80 %, D-119). Before: 27 Nov 2026 · Bio · Episode · S1E01 primer (P1F: terms strip → "Meet the parts" primer, beats → learner-paced ideas, spec 2, D-107). Before: 22 Nov 2026 · Bio · Episode · S1E01 script (P1 ①). Script: `episodes/S1E01/script.md` · table read: `table-read.md` · storyboard + shot list: `storyboard.md` · data: `content/E/episodes/S1E01/`.)*
 
 **Id** S1E01 · **Title** Gastrulation · **Season 1** "How does a flat disc become a body?" (Part 1) · **Format** Journey — ride with one marked epiblast cell (dossier §8) · **Host** Nani (D-048; 3D in Blender, H-a, D-059) · **Language** English (D-032 (3)) · **Cards** ★ E05.01.01–04 core; E05.02.01, E00.01.04 support (all Reviewed, C1).
 
@@ -35,7 +35,7 @@
 | Recap / teaser | opener = the question (first Part: no previous end state) · teaser ≤ 5 s | same | none; end card "Full episode in the app" |
 | Primer (D-107) | ~20 s (scratch 18.5 s): germ layers · primitive node · notochord | 15 s (scratch 16.4 s): epiblast · hypoblast · primitive streak — "the top layer, the bottom layer, the groove" | none |
 | Pace (D-107) | Study pace: 8 ideas, pauses after each | Study pace: 4 ideas | Watch (never pauses) |
-| Captions | 85–95 %, VTT toggle | same | kinetic, burned in, **68–72 % bottom-anchored** (M1b.q10 = B) |
+| Captions | 85–95 %, VTT toggle | same | kinetic, burned in, **76–80 % top-anchored** (R1a.q2, D-119; was 68–72 %, M1b.q10 = B) |
 
 ## Story spine (ABT, playbook §5)
 **And** a flat disc of two layers sits ready in week three. **But** a body needs three layers — where can a third come from? **Therefore** cells from the top layer dive in through a groove and rebuild the layers below. Protagonist: one marked epiblast cell (a metaphor-free "we follow it" — cells don't want, D5). Stakes (MBBS): leftover streak cells can form a teratoma. Payoff: the section view, our cell in the middle layer. Motif for the season: the section view and the day stamp.
@@ -54,7 +54,7 @@ Each idea = one objective, 20–60 s, ending on a reveal hold; Study pace pauses
 - **General (4):** i01 The groove (open + primer + groove) · i02 The first cells in · i03 Three layers (G09–G12) · i04 Back to our question (G13–G17, ~55 s). The draft's "one per segment" doesn't fit: the open can't stand alone (no break at the end of the primer), the dive runs ~75 s so it splits after G08, and "This becomes" (G13–G14, ~20 s, at the floor) joins the payoff and Checks (P1F gates G-Learn + G-Story).
 
 ## Shot rules from M1b (D-059, D-062)
-- Host shots: captions 68–72 %, bottom-anchored above the 75 % Shorts UI.
+- Host shots: captions 76–80 %, top-anchored at 76 %, like the anatomy shots (R1a.q2, D-119); checked with `--safe` on, since the band is inside the bottom 25 % Shorts UI zone.
 - Anatomy shots (Short): **M1b.q10 = B** — same 68–72 % band; axes + scale bar move top-left (patch note, not yet applied: `patches/visual-style-s1.md`, `patches/scene-spec.md`).
 - Tokens on screen next to Nani (SS1 hook) → neutral/cool key on her or a token panel (D-059 (5)). The S02 terms strip is retired (P1F); the primer parts are 3D shots without the host.
 - Host shots plan a 16:9 `cam_lesson` beside the 9:16 camera (one scene, two cameras) — V-need N1.

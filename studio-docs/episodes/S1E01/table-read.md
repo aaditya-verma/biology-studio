@@ -10,13 +10,13 @@ Method: speech time = words ÷ 143 wpm (Kokoro `af_heart` 0.66, measured 143 wpm
 |---|---|---|---|---|---|---|
 | MBBS Lesson | 641 | 4:29 | **5:29** | 3:00–5:30 | 143 | 117 |
 | General Lesson cut | 366 | 2:33 | **3:10** | 1:40–3:10 | 143 | 116 |
-| 9:16 Short | 100 | 0:42 | **0:52** | 0:44–1:00 | 143 | 116 |
+| 9:16 Short | 101 | 0:42 | **0:52** | 0:44–1:00 | 143 | 116 |
 
 Short chapters (grammar 8 s, visual-style §2):
 
 - R01 Ch1 hook: 17 words · 7.1 s speech + 0.8 s hold = 7.9 s
 - R02 Ch2: 16 words · 6.7 s speech + 1.5 s hold = 8.2 s
-- R03 Ch3: 15 words · 6.3 s speech + 1.5 s hold = 7.8 s
+- R03 Ch3: 16 words · 6.7 s speech + 1.5 s hold = 8.2 s
 - R04 Ch4: 17 words · 7.1 s speech + 1.5 s hold = 8.6 s
 - R05 Ch5: 15 words · 6.3 s speech + 1.5 s hold = 7.8 s
 - R06 Ch6 payoff: 15 words · 6.3 s speech + 2.0 s hold = 8.3 s

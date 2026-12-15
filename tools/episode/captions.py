@@ -16,6 +16,7 @@ CAP = {"lesson": (42, 1), "general": (42, 1), "short": (22, 2)}   # EDIT: max ch
 CPS_MAX = 20.0                                                     # EDIT: reading speed limit (characters per second)
 MIN_CUE = 0.8                                                      # EDIT: shortest cue (s)
 ASS_FONT, ASS_SIZE, ASS_KEY, ASS_TEXT = "Atkinson Hyperlegible Next", 58, "&H0030C8FF", "&H00F5F5F5"   # EDIT: Short captions (720×1280)
+ASS_TOP = 0.76                                                     # EDIT: Short caption top edge, share of the height (visual-style §1, D-119: band 76–80 %, top-anchored; a 2nd line grows down)
 DEFAULT_SCRIPT = R.REPO / "content/E/episodes/S1E01/script.json"
 
 
@@ -96,7 +97,7 @@ def build(cut, script, mix, timings):
         ass = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 720\nPlayResY: 1280\nWrapStyle: 0\n\n[V4+ Styles]\n"
                "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
                "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-               f"Style: Cap,{ASS_FONT},{ASS_SIZE},{ASS_TEXT},{ASS_TEXT},&H00101010,&H99000000,1,0,0,0,100,100,0,0,3,2,0,2,60,60,300,1\n\n"
+               f"Style: Cap,{ASS_FONT},{ASS_SIZE},{ASS_TEXT},{ASS_TEXT},&H00101010,&H99000000,1,0,0,0,100,100,0,0,3,2,0,8,60,60,{round(ASS_TOP * 1280)},1\n\n"
                "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ev) + "\n")
     return {"cut": cut, "cues": len(cues), "over_cps": slow, "errors": errs}, vtt, tr.lstrip("\n"), ass
 
@@ -130,6 +131,7 @@ def selftest():
     T.check("> 20 cps listed", build("lesson", script, mix, fast)[0]["over_cps"], build("lesson", script, mix, fast)[0])
     r2, vtt2, _, ass2 = build("short", script, {"lines": [{"id": "R1", "start": 1.0}]}, tim)
     T.check("Short: ASS with key terms coloured + 2-line VTT cues ≤ 22 chars", ass2 and "\\b1}primitive" in ass2 and all(len(x) <= 22 for c in vtt2.split("\n\n")[1:] for x in c.splitlines()[1:]), (ass2 or "")[-200:] + vtt2)
+    T.check("Short: captions top-anchored at 76 % (alignment 8, MarginV 973 of 1280; D-119)", ",0,8,60,60,973," in (ass2 or ""), (ass2 or "")[:400])
     T.check("missing timings → error", build("lesson", script, mix, {"lines": {}})[0]["errors"])
     R.jsave(d / "script.json", script); R.jsave(d / "timings.json", tim); R.jsave(d / "lesson-mix.json", mix)
     r = subprocess.run([sys.executable, __file__, "--render", str(d), "--script", str(d / "script.json"), "--only", "lesson", "--dry-run"], capture_output=True, text=True)

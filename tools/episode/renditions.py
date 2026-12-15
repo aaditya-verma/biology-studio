@@ -35,10 +35,11 @@ EPISODE_DIR = R.REPO / "content/E/episodes"
 
 
 def scene_hash(episode, extra=(), shots=()):
-    """sha256 over script.json, shots.json, every scene JSON the shots name, every file a rendered shot's args name (.blend, scripts)
-    and --scene-files."""
+    """sha256 over script.json, shots.json, render.json (R1a shot data), every scene JSON the shots name, every file a rendered shot's
+    args name (.blend, scripts), each shot's own scene_hash + code_sha256 from its plan settings (tools/look-dev/shots.py) and
+    --scene-files — so a shot-data or look-code edit never leaves an old rendition marked current (R1E)."""
     ep = EPISODE_DIR / episode; parts, files = [], []
-    for f in ("script.json", "shots.json"):
+    for f in ("script.json", "shots.json", "render.json"):
         if (ep / f).exists():
             files.append(ep / f)
     if (ep / "shots.json").exists():
@@ -53,6 +54,9 @@ def scene_hash(episode, extra=(), shots=()):
                 files.append(Path(v))
         if s.get("args"):
             parts += [f"args:{s['id']}", json_dumps(s["args"])]
+        for k in ("scene_hash", "code_sha256"):
+            if (s.get("settings") or {}).get(k):
+                parts += [f"{k}:{s['id']}", str(s["settings"][k])]
     for f in files:
         parts += [str(f.name), R.sha256(f)]
     return R.sha_text(*parts), {str(f): R.sha256(f) for f in files}
@@ -273,6 +277,14 @@ def selftest():
     R.write_wav(d / "long.wav", np.zeros(int(9 * R.SR), np.float32) + 1e-4)
     e = run(args(mix=str(d / "long.wav"), preview=True))
     T.check("picture shorter than the mix → error", any("shorter than the mix" in x for x in e), e)
+    # scene hash (R1E): render.json is an input; a shot's own R1a scene_hash/code_sha256 changes the episode hash
+    sh0, inp = scene_hash("S1E01")
+    T.check("scene hash covers render.json when the episode has one", not (EPISODE_DIR / "S1E01/render.json").exists()
+            or any(Path(k).name == "render.json" for k in inp), sorted(Path(k).name for k in inp))
+    a1 = scene_hash("S1E01", shots=[{"id": "S13", "settings": {"scene_hash": "a" * 64, "code_sha256": "c" * 64}}])[0]
+    a2 = scene_hash("S1E01", shots=[{"id": "S13", "settings": {"scene_hash": "b" * 64, "code_sha256": "c" * 64}}])[0]
+    a3 = scene_hash("S1E01", shots=[{"id": "S13", "settings": {"scene_hash": "a" * 64, "code_sha256": "d" * 64}}])[0]
+    T.check("a shot's scene_hash or code_sha256 changes the episode scene hash", len({sh0, a1, a2, a3}) == 4)
     T.done()
 
 

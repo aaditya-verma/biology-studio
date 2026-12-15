@@ -6,7 +6,7 @@ const S4 = 'sc-E00.01.04', S5 = 'sc-E05.02.01';
 const NOCUT = { on: false, axis: 'y', at: 0 }, LEN = { on: true, axis: 'y', at: 0.02 }, X = at => ({ on: true, axis: 'x', at, slab_mm: 0.016 });
 export const T_MESO = { kind: 'tracer', id: 't-meso', layer: 'tracer', path: [   // N4 stub: waits in the epiblast at the groove, goes in on "goes in later" (day 15.85–16), ends in mesoderm (check.mjs: never ahead of the sheet)
   { day: 15, x: -0.2, y: 0.3, in: 'epiblast' }, { day: 15.5, x: -0.6, y: 0.1, in: 'epiblast' }, { day: 15.85, x: -0.8, y: 0, in: 'epiblast' }, { day: 15.93, x: -0.82, y: 0, in: 'streak' },
-  { day: 16, x: -0.82, y: 0.03, in: 'mesoderm' }, { day: 17, x: -0.27, y: 0.42, in: 'mesoderm' }] };
+  { day: 16, x: -0.68, y: 0.03, in: 'mesoderm' }, { day: 17, x: -0.27, y: 0.42, in: 'mesoderm' }] };
 /* earlier cells: in before the endoderm block shows (day ≈ 15.18), then spread behind its front */
 export const GHOSTS = [0, 1, 2, 3, 4, 5].map(i => { const late = i > 2, k = i % 3, d = late ? 15.27 + k * 0.03 : 15.08 + k * 0.02, x = late ? -0.86 : -0.915 + k * 0.012; return { kind: 'tracer', id: 't-ghost' + i, layer: 'tracer', path: [
   { day: 15, x: (late ? -0.28 : -0.52) + k * 0.1, y: 0, in: 'epiblast' }, { day: d - 0.03, x, y: 0, in: 'epiblast' }, { day: d, x, y: 0, in: 'streak' }, { day: d + 0.09, x: x - 0.005, y: 0, in: 'endoderm' },

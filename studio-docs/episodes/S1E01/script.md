@@ -181,7 +181,7 @@ Primer (15.9 s): epiblast (G02c, `E05.01.04`, epi) · hypoblast (G02d, `E05.01.0
 - **G17** `3:04` · S24 — Next: how does this flat disc fold into a body?  
   ↳ *(teaser, no fact)*
 
-## 9:16 Short — 9:16 (1080×1920 master, 720×1280 ship) · 0:52 · 100 words
+## 9:16 Short — 9:16 (1080×1920 master, 720×1280 ship) · 0:52 · 101 words
 
 
 **Ch1 hook**
@@ -196,7 +196,7 @@ Primer (15.9 s): epiblast (G02c, `E05.01.04`, epi) · hypoblast (G02d, `E05.01.0
 
 **Ch3**
 
-- **R03** `0:16` · SS3 · title **THE DIVE** — Cells move to the groove, let go of their neighbours and slip underneath. Ours too.  
+- **R03** `0:16` · SS3 · title **THE DIVE** — Cells move to the groove, let go of their neighbours and slip underneath. Ours is next.  
   ↳ `E05.01.03#f1` [E05.01] ✔
 
 **Ch4**
@@ -211,7 +211,7 @@ Primer (15.9 s): epiblast (G02c, `E05.01.04`, epi) · hypoblast (G02d, `E05.01.0
 
 **Ch6 payoff**
 
-- **R06** `0:40` · SS6 · title **THIS BECOMES** — Three layers. Ours is in the middle one. Mesoderm builds muscle, bone, heart and blood.  
+- **R06** `0:41` · SS6 · title **THIS BECOMES** — Three layers. Ours is in the middle one. Mesoderm builds muscle, bone, heart and blood.  
   ↳ `E00.01.04#f1` [E05.01] ✔✔; `E00.01.04#f3` [E05.01] ✔; `E05.01.03#f6` [E06.02] ✔
 
 **End card**
