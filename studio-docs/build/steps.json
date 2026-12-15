@@ -1457,7 +1457,7 @@
    "lock": true,
    "gates": {"G-Eng": "open", "G-Learn": "open"},
    "check": null,
-   "decisions": ["D-105", "D-107", "D-111", "D-112"],
+   "decisions": ["D-105", "D-107", "D-111", "D-112", "D-120"],
    "prompt": "R1F render fixes",
    "log": "—",
    "todo": [
