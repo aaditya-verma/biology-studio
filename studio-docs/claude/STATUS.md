@@ -24,12 +24,12 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 15 Dec; order fixed, dates move):
-- Lock: M1V8 [Code] ~17 Dec (slipped) next → R1F [Code] ~17 Dec → L3 [Code] ~19 Dec → FA [Code] ~19 Dec
-- GPU: R1a [Code] ~18 Dec next → R1b [Code] ~18 Dec
-- You (no lock): H1·T5 [Cowork] ~15 Dec now → H2·T10 [Cowork] ~15 Dec now → K1·T2 [Cowork] ~15 Dec now → +9 more now → V4·T17 [Cowork] ~16 Dec next → DSC·T18 [Cowork] ~16 Dec → K5·T19 [Cowork] ~16 Dec → W5b·T21 [Cowork] ~16 Dec
+- Lock: M1V8 [Code] ~17 Dec (slipped) next → R1F [Code] ~17 Dec → L3 [Code] ~18 Dec → FA [Code] ~19 Dec
+- GPU: R1a [Code] ~15 Dec now → R1b [Code] ~18 Dec next
+- You (no lock): H1·T5 [Cowork] ~15 Dec now → H2·T10 [Cowork] ~15 Dec now → K1·T2 [Cowork] ~15 Dec now → +5 more now → L1F·T7b [Cowork] ~16 Dec next → C2·T3d [Cowork] ~16 Dec → L2·T9 [Cowork] ~16 Dec → V3·T8b [Cowork] ~16 Dec
 - Critical path: GATE (ends ~22 Dec)
 - Your inputs first: T2 (unblocks 53) · H1.q4 (unblocks 52) · T5 (unblocks 52)
-- Run in: M1V8 → Code (renders on the laptop GPU: desktop app with the laptop shell on) · R1a → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Run in: M1V8 → Code (renders on the laptop GPU: desktop app with the laptop shell on) · R1b → Code (renders on the laptop GPU: desktop app with the laptop shell on)
 - Lock: **free** since 15 Dec 2026, 10:46 IST (LDE → LD1 done, T16 pass; checks run 49461347015 green on 0fdc4a2). Before: held by `Bio · Fix · LD1 end duties` (LDE, Aaditya) from 15 Dec 2026, 09:20 IST.
 <!-- /next:auto -->
 1. Lock lane: **R1F** `Bio · Fix · R1 tools 2` (prompt in master plan §13 "Ready prompt — R1F render fixes") — LD1 is done, so it can run (step 1 is the scope); **FA** after **FD** (FD writes its prompt); **L3** after **R1**. None can start today — the lock is free for a Fix row or W5b part 2 (new laptop). W5b part 1 ✅ (owner check T21).

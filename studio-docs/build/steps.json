@@ -1477,7 +1477,7 @@
    "title": "R1a scene build — every S1E01 3D shot, two cameras",
    "type": "Build",
    "chat": "Bio · Build · R1a scene build",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["LD1"],
    "unblocks": ["R1b"],
    "lock": false,
@@ -1500,6 +1500,7 @@
    "inputs": [],
    "uses": ["gpu"],
    "est": {"chats": 2},
+   "runs": [{"chat": "Bio · Build · R1a scene build", "by": "Aaditya", "start": "2026-12-15 10:47", "outcome": "partial", "note": "Code, new laptop GPU (RTX 5060 8 GB), route B, GPU lane (no lock); open run; start HEAD 0521725 (docs-only after 0fdc4a2; checks run 49461347015 green on 0fdc4a2, 49469741837 in progress on 0521725); start checks: T16 pass, LD1.q5 carry + LD1.q6 (a); disks Healthy, WD F: 0/0 read errors (admin counters by the owner), NVMe counters blank (owner accepted), System log no disk/ntfs errors in 7 days; E: 520 GB free, git fsck clean, stash empty; GPU idle, Blender 4.5.10 sees the RTX 5060 as OptiX; Python 3.12.10; tracker PASS; lock free; owner away and OK'd this chat running sync.bat itself for R1a's commits"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {
