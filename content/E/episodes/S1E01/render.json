@@ -20,7 +20,7 @@
   "S02c": {"note": "Primer 2: the node alone is lit; still", "segs": [
    {"f": [0, 1], "day": 16, "scene": "sc-E05.02.01", "dim": {"epi": 0.82, "meso": 0.9, "endo": 0.9, "hypo": 0.9, "noto": 0.9}, "hl": "node", "ring": "node", "glow": 0.25, "cam_lesson": {"az": 180, "el": 56, "fit": "node", "fill": 0.55}, "cam_short": {"fill": 0.45}}
   ]},
-  "S02d": {"note": "Primer 3: the rod alone, then all three parts in place (hold)", "overlay": {"recall": ["Germ layers"], "why": "the end hold shows all three primer parts in place (shot sheet); Germ layers was named in S02b (D-120 a, proposed)"}, "segs": [
+  "S02d": {"note": "Primer 3: the rod alone, then all three parts in place (hold)", "overlay": {"recall": ["Germ layers"], "why": "the end hold shows all three primer parts in place (shot sheet); Germ layers was named in S02b (D-120 a)"}, "segs": [
    {"f": [0, 0.6], "day": 18, "scene": "sc-E05.02.01", "cut": ["x", 0.2], "sacs": false, "mix": 1, "dim": {"epi": 0.55, "meso": 0.6, "endo": 0.55, "hypo": 0.6}, "cam_lesson": {"az": 0, "el": 10, "fit": "mid", "fill": 0.48}, "cam_short": {"fill": 0.45}},
    {"f": [0.6, 1], "day": 18, "scene": "sc-E05.02.01", "pitch": 0.34, "mix": 1, "alpha": {"epi": 0.12}, "glow": 0.9, "hl": "node", "cam_lesson": {"az": 180, "el": 60, "fit": "disc", "fill": 0.58}, "cam_short": {"fill": 0.5}, "noto_look": [1.6, 1, 1], "dim": {"meso": 0.45, "endo": 0.5}}
   ]},
@@ -91,7 +91,7 @@
   "S20": {"segs": [
    {"f": [0, 1], "day": 17, "mix": 1, "hl": "streak", "glow": 0.2, "ring": [[0, "entry"], [0.4, "caudal"]], "cam_lesson": {"az": 180, "el": 60, "fit": "disc", "fill": [0.5, 0.6]}, "cam_short": {"fill": [0.45, 0.52]}}
   ]},
-  "S22": {"overlay": {"recall": true, "why": "payoff: back to the S13 section, the three layers shown by state (shot sheet; General names them in S13) (D-120 a, proposed)"}, "segs": [
+  "S22": {"overlay": {"recall": true, "why": "payoff: back to the S13 section, the three layers shown by state (shot sheet; General names them in S13) (D-120 a)"}, "segs": [
    {"f": [0, 1], "day": 17, "cut": ["x", -0.3], "mix": 1, "cell": 1, "ring": "cell", "cam_lesson": {"az": 0, "el": 16, "fit": "layers", "fill": [0.46, 0.5]}, "cam_short": {"fill": [0.45, 0.5], "fit": "section"}}
   ]},
   "S23": {"note": "The marked cell stays hidden until the answer (L31a)", "segs": [
