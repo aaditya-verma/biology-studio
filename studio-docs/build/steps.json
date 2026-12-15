@@ -229,7 +229,7 @@
    "inputs": [
     {"id": "M1.q1", "kind": "action", "ask": "Run the M1 kit on the laptop (README in the kit; ~20 min setup, then python bakeoff.py all; AI clip per C_ai\\README.md), keep it plugged in", "asked_in": "Bio · Build · M1 bake-off", "asked": "2026-11-17", "answer": "Done — kit run on the laptop (owner, 20 Nov 2026, ~10:08 IST): renders on driver 551.86, encodes re-run on 581.57; FFmpeg pinned 7.1.1; Method C not run", "status": "answered", "d": null},
     {"id": "M1.q2", "kind": "decide", "ask": "Align the kit’s shot.json with the app (grey ctx + plum outline, D-036) or keep the accent fill — recommended: align", "asked_in": "Bio · Build · V1 viewer", "asked": "2026-11-19", "answer": null, "status": "open", "d": "D-036"},
-    {"id": "M1.q3", "kind": "decide", "ask": "Pick renderer (O1–O3), voice (V-a/V-b) and encoder (E1/E2) from D-024 + D-045 after T1", "asked_in": "Bio · Build · M1 bake-off", "asked": "2026-11-17", "answer": "Answered by LD1's measured result (LG.q6, owner 9 Dec 2026, D-111 f): LD1 records the renderer pick; voice already V-d (D-045)", "status": "closed", "d": "D-045"},
+    {"id": "M1.q3", "kind": "decide", "ask": "Pick renderer (O1–O3), voice (V-a/V-b) and encoder (E1/E2) from D-024 + D-045 after T1", "asked_in": "Bio · Build · M1 bake-off", "asked": "2026-11-17", "answer": "Answered by LD1's measured result (LG.q6, owner 9 Dec 2026, D-111 f): LD1 records the renderer pick; voice already V-d (D-045). Renderer = Cycles (OptiX) for finals, Eevee Next for previews — LD1 Measured 14 Dec 2026 (D-117, proposed until LD1.q7); voice already V-d (D-045); T1 stays superseded (D-111 f)", "status": "closed", "d": "D-045"},
     {"id": "M1.q4", "kind": "action", "ask": "Optional: download the free 3D Atlas of Human Embryology PDFs (3dembryoatlas.com) to Drive › research/ (needed for the G-Sci look check vs R01 CS7)", "asked_in": "Bio · Build · M1 bake-off", "asked": "2026-11-17", "answer": null, "status": "open", "d": null},
     {"id": "M1.q5", "kind": "action", "ask": "Upload out\\for_drive\\ (3 clips, 3 manifests, 2 voices) to Drive › renders › bakeoff, then do T1 on the phone — T1 superseded by LD1 (D-111 f): upload only if you want the bake-off clips kept", "asked_in": "Bio · Build · M1 bake-off", "asked": "2026-11-20", "answer": null, "status": "open", "d": null},
     {"id": "M1.q6", "kind": "decide", "ask": "LG.q6: what replaces T1?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "LD1's measured result replaces T1 (closed as superseded) and answers M1.q3 · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"}
@@ -1483,8 +1483,8 @@
    "lock": false,
    "gates": {"G-Eng": "open", "G-A11y": "open", "G-Learn": "open"},
    "check": null,
-   "decisions": ["D-014", "D-024", "D-045", "D-105", "D-107", "D-110", "D-111", "D-112"],
-   "prompt": "R1 render",
+   "decisions": ["D-014", "D-024", "D-045", "D-105", "D-107", "D-110", "D-111", "D-112", "D-117"],
+   "prompt": "R1a scene build",
    "log": "—",
    "todo": [
     "Owner check T4 moved to L3 (player) — R1 QC is G-Eng + G-A11y (D-047)",
@@ -1495,13 +1495,16 @@
     "End duty (D-110 d, H7): copy render outputs + manifest to F: and verify sizes/hashes",
     "D: + F: not safe as of 28 Nov 2026 (M1V8 run 2: live NTFS repairs on D:, bad blocks, F: lost writes) — don't render until M1V8.q1 is answered; add the System-log check (no disk 7/51/153 and no Ntfs 55/98/130 errors — Ntfs 98 Information is routine) to the start checks",
     "Wording (T4 part A, P1.q2) and V-need code (tools/episode/s1e01_data.py, tools/s1e01-animatic, tools/m1b-host) go in through the lock lane (R1T if T4 is answered by then, else a lock-lane Fix) before R1 starts; R1 only lists which V-needs stay stubs",
-    "Split (D-111 i): R1a scene build (geometry, LD1 materials, cameras, close stubs N3/N4/N6) + R1b render + voice + mix — LD1's end duties write R1a's prompt",
+    "Split (D-111 i): R1a scene build (geometry, LD1 materials, cameras, close stubs N3/N4/N6) + R1b render + voice + mix — LD1's end duties write R1a's prompt — done 15 Dec 2026: master plan §13 has the R1a scene build prompt (next) and the R1b render + voice + mix prompt (the old R1 prompt rewritten); row ids R1a/R1b wait for R1.q2",
     "R1a framing (look-gap review): subject 45–60 % of frame height, one move per shot; animatic records at 30 fps, not 15",
+    "Renderer (D-117, proposed until LD1.q7): Cycles (OptiX) for every S1E01 cut, Eevee Next for previews only; LD1 projection at 30 fps: Lesson body 8.4 h at 1080p (≈ 1 night), every other cut < 1 night — no cloud GPU (LD1.q4)",
+    "R1a carries G-Sci's LD1 note: let a little light through the Cycles yolk sac near the rim so it reads hollow at frame 1's size; and, if LD1.q5 = carry, the QR03 look + scene items (glassier SSS, warm tissue rim, warmer amnion, tissue environment in depth, 9:16 Short camera)",
     "R1a deletes the LD1 reference copies in Studio home `_lookgap-tmp\\` once it passes G-Art (G5, D-111)",
     "R1T done 9 Dec 2026 (closed no N-items, D-111 b); its leftovers (compositor, wording + V-need code, music, torchaudio) are R1F — R1 needs R1F"
    ],
    "inputs": [
-    {"id": "R1.q1", "kind": "decide", "ask": "LG.q3 (R1 hold): start R1 now, or hold it for the anatomy look-dev?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Hold R1 until LD1 passes G-Art against the references · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"}
+    {"id": "R1.q1", "kind": "decide", "ask": "LG.q3 (R1 hold): start R1 now, or hold it for the anatomy look-dev?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Hold R1 until LD1 passes G-Art against the references · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
+    {"id": "R1.q2", "kind": "decide", "ask": "D-111 (i): split R1 into two step ids now — R1a scene build (prompt in master plan §13, drafted by LD1) and R1b render + voice + mix (the R1 prompt rewritten)? Recommended: yes — a lock-lane Fix then adds the R1a/R1b rows (R1b needs R1a) and retires R1.", "asked_in": "Bio · Fix · LD1 end duties", "asked": "2026-12-15", "answer": null, "status": "open", "d": "D-111"}
    ],
    "uses": ["gpu"],
    "est": {"chats": 2},
@@ -3006,8 +3009,8 @@
    "unblocks": ["R1F", "R1", "M1V8", "LDE"],
    "lock": false,
    "gates": {"G-Art": "pass", "G-Sci": "pass", "G-Eng": "pass"},
-   "check": {"id": "T16", "state": "open", "since": "2026-12-14", "note": "watch the Cycles 8-s clip + frames on the laptop, then the phone (steps in Studio home handoff\\ld1\\README.md until the end-duties Fix writes them into the checklist)"},
-   "decisions": ["D-041", "D-105", "D-110", "D-111"],
+   "check": {"id": "T16", "state": "open", "since": "2026-12-14", "note": "watch the Cycles 8-s clip + frames on the laptop, then the phone — steps in build/owner-test-checklist.md T16 (written 15 Dec 2026 by Bio · Fix · LD1 end duties); answer LD1.q5–q7 + R1.q2 there"},
+   "decisions": ["D-041", "D-105", "D-110", "D-111", "D-117"],
    "prompt": "LD1 look-dev",
    "log": "14 Dec 2026 · LD1 look-dev — tools/look-dev/ (spec README + look_dev.py, I5 flags, H7 manifest) builds \"Cut across the disc\" (S13, day 17) in the D-041 look; Measured on the RTX 5060 (Blender 4.5.10, driver 610.74): Cycles OptiX 128 spp denoised 1.78 s/frame 720p, 3.26 s/frame 1080p; Eevee Next 64 spp 0.78 / 1.33 s/frame; VRAM peak ≤ 2.7 GB; projection at 30 fps: every S1E01 cut ≤ 1.05 nights even all-Cycles at 1080p → proposal Cycles for every cut, Eevee previews only (changes D-111 j; no cloud GPU, LD1.q4); gates by fresh reviewers: G-Eng PASS with notes (1 round, fixes applied), G-Sci PASS with notes (3 rounds), G-Art PASS for the Lesson bar on Cycles (3 rounds; Short + primer bar vs QR03 still FAIL → LD1.q5); ΔE00 vs tokens under AgX: meso 3.5, ecto 11.7, endo 11.4 (Cycles) → LD1.q6; outputs on F:\\StudioBackup\\renders\\look-dev\\LD1-2026-12-14 (464 files, hashes verified) · by Aaditya",
    "todo": [
@@ -3019,7 +3022,9 @@
     "Gates: G-Art vs the QR refs (QR03 = Short + primer bar, QR04/QR05 = Lesson bar; temp frames only, deleted after, G5), G-Sci (visual-style §4 cavity rule), G-Eng",
     "Result replaces T1 and answers M1.q3 (D-111 f); doc end duties (numbers, D-entry, T16 steps, R1a prompt draft) → handoff to a lock-lane Bio · Fix · LD1 end duties (P1F pattern)",
     "Done 14 Dec 2026: build, Measure, gates (G-Art pass on the Lesson bar only), F: copy; end duties for the lock lane in Studio home handoff\\ld1\\README.md → Bio · Fix · LD1 end duties",
-    "Lock-lane Fix (from G-Eng r1): .gitignore add *.blend, *.exr, renders/ (outside the GPU lane's folders)"
+    "Lock-lane Fix (from G-Eng r1): .gitignore add *.blend, *.exr, renders/ (outside the GPU lane's folders) — done 15 Dec 2026 by Bio · Fix · LD1 end duties (LDE)",
+    "End duties done 15 Dec 2026 by Bio · Fix · LD1 end duties (LDE): pipeline reference §3 Measured + §6, D-117 (proposed), M1.q3 note, T16 steps, master plan §13 R1a prompt + R1 → R1b; the Studio home handoff\\ld1 folder can be deleted (owner, laptop)",
+    "G-Eng optional notes for a later lock-lane Fix: parse --g-* tokens from src/css/app.css instead of the copied TOKENS; a Blender watchdog (live.py shows a hang today)"
    ],
    "inputs": [
     {"id": "LD1.q1", "kind": "action", "ask": "LG.q1: copy QR03, QR04, QR05 + Record_2026-11-17 from Drive › research/quality-refs/ (Embryo Studio folder) to Studio home `_lookgap-tmp\\` (outside the repo, temp, G5) — laptop-only, after the drive fix M1V8.q1", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Copied to E:\\Projects\\biology_studio\\_lookgap-tmp\\ on the new laptop: QR03 reference reel 45.4 MB, QR04 reference video 1 45.2 MB, QR05 reference video 2 82.4 MB, Record_2026-11-17 10.4 MB · by Aaditya, 14 Dec 2026 (owner laptop session, recorded by `Bio · Fix · laptop move`)", "status": "answered", "d": "D-111", "blocks": true},
@@ -3027,7 +3032,8 @@
     {"id": "LD1.q3", "kind": "decide", "ask": "LG.q4: which shot does LD1 build?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "\"Cut across the disc\", day-17 cross-section — Lesson S13 (lines L16–L17); the review said S10/S11, but those are day-16 shots · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
     {"id": "LD1.q4", "kind": "decide", "ask": "LG.q8: cloud GPU for the render?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Only if the free hybrid render goes over 2 nights for one cut (~$0.34/h, RunPod RTX 4090); decide after LD1's numbers · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
     {"id": "LD1.q5", "kind": "decide", "ask": "G-Art passed the Lesson bar (QR04/QR05) on Cycles but not the Short + primer bar (QR03). Remaining look items (glassier SSS so cell edges glow, a warm rim on the tissue, a warmer clearer amnion — a round-4 try moved ectoderm to ΔE00 16 and was reverted) and scene items (tissue environment in depth, 9:16 Short camera). Carry all of them into R1a and re-gate against QR03 there (recommended), or reopen LD1 for another look round first?", "asked_in": "Bio · Build · LD1 look-dev", "asked": "2026-12-14", "answer": null, "status": "open", "d": null},
-    {"id": "LD1.q6", "kind": "decide", "ask": "visual-style §5 asks each germ layer within ΔE00 ≤ 8 of its D-031 token after the grade. The grade is masked off the layers, but AgX + SSS + nuclei/patterns put ecto 11.7 and endo 11.4 (meso 3.5) in Cycles; tuning albedo/saturation could not close it. Options: (a) keep AgX and amend §5 to measure the grade's own shift (pass — the grade never touches the layers) with rendered ΔE reported, not gated; (b) Standard view transform for finals (closer tokens, less filmic); (c) more tuning in R1a. Recommend (a).", "asked_in": "Bio · Build · LD1 look-dev", "asked": "2026-12-14", "answer": null, "status": "open", "d": null}
+    {"id": "LD1.q6", "kind": "decide", "ask": "visual-style §5 asks each germ layer within ΔE00 ≤ 8 of its D-031 token after the grade. The grade is masked off the layers, but AgX + SSS + nuclei/patterns put ecto 11.7 and endo 11.4 (meso 3.5) in Cycles; tuning albedo/saturation could not close it. Options: (a) keep AgX and amend §5 to measure the grade's own shift (pass — the grade never touches the layers) with rendered ΔE reported, not gated; (b) Standard view transform for finals (closer tokens, less filmic); (c) more tuning in R1a. Recommend (a).", "asked_in": "Bio · Build · LD1 look-dev", "asked": "2026-12-14", "answer": null, "status": "open", "d": null},
+    {"id": "LD1.q7", "kind": "decide", "ask": "Confirm D-117 (proposed): Cycles for every S1E01 cut, Eevee Next for previews only — changes D-111 (j) hybrid; Cycles is fast enough (worst cut 1.05 nights at 1080p) and Eevee does not match Cycles closely enough to cut between them (flatter ectoderm, white amnion fringe). Recommended: confirm.", "asked_in": "Bio · Fix · LD1 end duties", "asked": "2026-12-15", "answer": null, "status": "open", "d": "D-117"}
    ],
    "uses": ["gpu"],
    "est": {"chats": 2},

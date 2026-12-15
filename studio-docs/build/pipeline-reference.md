@@ -1,6 +1,6 @@
 # Pipeline reference — Expected vs Measured
 
-*(Purpose: laptop, phone, tablet, desktop, render and voice numbers; build only on Measured. Updated: 14 Dec 2026 · Bio · Fix · laptop move (§1 old laptop retired for GPU steps, §1a new laptop: RTX 5060 8 GB, E: Studio home, Python 3.12). Before: 25 Nov 2026 · Bio · Episode · S1E01 animatic (S1E01 voice speeds + animatic record times; venv-bio rebuilt 24 Nov after D: crash damage, same pins). Before: 21 Nov 2026 · Bio · Build · M1b v7c results — §3 host ship rows (720p render, size, laptop loudness, gates) + §5 row (D-062). Before: 21 Nov 2026 · Bio · Fix · L1 polish — §2 notochord fps row still open (T7b step 10). Before: 21 Nov 2026 · Bio · Build · V2 3D drills — §2 notochord scene row (owner fps open, T8) + stills row. Before: 21 Nov 2026 · Bio · Build · M1b host results — §3 host rows from the v5 RESULTS.md, §5 log rows, §7 host kit (D-051). Before: 21 Nov 2026 · Bio · Fix · M1b merge — §1 idle row (P8 · 6 W · 43 °C, from M1b Step 1). Before: 20 Nov 2026 · Bio · Build · M1 bake-off (part 2) — Laptop 1 + toolchain recorded, §3 Measured, §5 log, §6 driver/FFmpeg pin; before: 19 Nov 2026 · Bio · Build · V1 viewer — §2 viewer rows; before: 18 Nov 2026 · Bio · Fix · doc reconcile — ported from the uploaded copy (D-033): §2 phone + tablet + desktop, 1080p rows in §2–§3, §4 check 2.)*
+*(Purpose: laptop, phone, tablet, desktop, render and voice numbers; build only on Measured. Updated: 15 Dec 2026 · Bio · Fix · LD1 end duties (§3 LD1 hero shot Measured on the new laptop: Cycles + Eevee Next s/frame at 720p/1080p, VRAM, S1E01 projection; old rows labelled Laptop 1 (retired); §6 new-laptop setup facts). Before: 14 Dec 2026 · Bio · Fix · laptop move (§1 old laptop retired for GPU steps, §1a new laptop: RTX 5060 8 GB, E: Studio home, Python 3.12). Before: 25 Nov 2026 · Bio · Episode · S1E01 animatic (S1E01 voice speeds + animatic record times; venv-bio rebuilt 24 Nov after D: crash damage, same pins). Before: 21 Nov 2026 · Bio · Build · M1b v7c results — §3 host ship rows (720p render, size, laptop loudness, gates) + §5 row (D-062). Before: 21 Nov 2026 · Bio · Fix · L1 polish — §2 notochord fps row still open (T7b step 10). Before: 21 Nov 2026 · Bio · Build · V2 3D drills — §2 notochord scene row (owner fps open, T8) + stills row. Before: 21 Nov 2026 · Bio · Build · M1b host results — §3 host rows from the v5 RESULTS.md, §5 log rows, §7 host kit (D-051). Before: 21 Nov 2026 · Bio · Fix · M1b merge — §1 idle row (P8 · 6 W · 43 °C, from M1b Step 1). Before: 20 Nov 2026 · Bio · Build · M1 bake-off (part 2) — Laptop 1 + toolchain recorded, §3 Measured, §5 log, §6 driver/FFmpeg pin; before: 19 Nov 2026 · Bio · Build · V1 viewer — §2 viewer rows; before: 18 Nov 2026 · Bio · Fix · doc reconcile — ported from the uploaded copy (D-033): §2 phone + tablet + desktop, 1080p rows in §2–§3, §4 check 2.)*
 
 Rule C4: build only on the **Measured** column. Expected values are rough starting guesses, to be replaced by measurements (M1 onwards). Fill "Checked on" with date + device. Local-first on the owner's NVIDIA laptop (D-014, RULES C12).
 
@@ -65,29 +65,45 @@ Numbers measured on one laptop are labelled with it; a step built on Measured nu
 ## 3. Production toolchain
 | Item | Expected | Measured | Checked on |
 |---|---|---|---|
-| Blender Eevee 720p, seconds per frame | ~0.5–3 s on a gaming GPU | **1.81 s** (Eevee Next) | owner's MSI, 20 Nov 2026 · `out\hw.json` |
-| Blender Cycles + OptiX 720p, seconds per frame (64 spp, denoised) | ~2–10 s | **5.60 s** (OptiX, OptiX denoise) | owner's MSI, 20 Nov 2026 · `out\hw.json` |
+| **LD1 hero shot** (S13 "Cut across the disc", day 17: 479k triangles, random-walk SSS, DOF, cryptomatte-masked grade) — Cycles + OptiX 720p, 128 spp adaptive, OptiX denoise | ~2–10 s | **1.78 s/frame** (median 1.777; 192 frames in 342 s; first frame 2.1 s) · VRAM peak **2.33 GB** (+1.20 above idle) · x264 crf 23, 8 s clip: encode 8 s, **0.14 MB** | RTX 5060 Laptop 8 GB (Laptop 1 new, §1a), driver 610.74, Blender 4.5.10 LTS, 14 Dec 2026 · F:\StudioBackup\renders\look-dev\LD1-2026-12-14\cycles-720p-1-192\manifest.json |
+| Same, Cycles 1080p (24-frame sample) — the D-033 1080p rung | ~2–2.5× the 720p time | **3.26 s/frame** (1.84× 720p) · VRAM **2.72 GB** | same · `cycles-1080p-1-24` |
+| Same, Eevee Next 720p, 64 spp | ~0.5–3 s | **0.78 s/frame** (192 frames in 150 s) · VRAM **2.29 GB** · x264 crf 23, 8 s: **0.16 MB** | same · `eevee-720p-1-192` |
+| Same, Eevee Next 1080p (24 frames) | ~2–2.5× the 720p time | **1.33 s/frame** · VRAM **2.67 GB** | same · `eevee-1080p-1-24` |
+| 1080p rung (D-033), renders | ~2–2.5× 720p | **1.7–1.8× 720p** on this GPU (both engines) — answers the M1 1080p to-do for the new laptop | same |
+| Blender Eevee 720p, seconds per frame | ~0.5–3 s on a gaming GPU | **1.81 s** (Eevee Next) | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
+| Blender Cycles + OptiX 720p, seconds per frame (64 spp, denoised) | ~2–10 s | **5.60 s** (OptiX, OptiX denoise) | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
 | Same at 1080p (decides the 1080p rung, design plan §2) | ~2–2.5× the 720p time | **not measured** — kit ran 720p only; pending (M1 to-do; D-033 rung waits) | |
-| 20 s shot at 24 fps, total — Blender Eevee / Cycles | ~5–15 min / ~20–60 min | **14.5 min / 44.8 min** (866 s / 2 689 s wall, 480/480 frames) → a 90 s episode ≈ 65 min Eevee / 3.4 h Cycles | owner's MSI, 20 Nov 2026 · `out\hw.json` |
-| 20 s shot — headless three.js recorded to frames (WebGL on GPU?) | minutes | **8.9 s** (0.019 s/frame; 10.9 s wall) — WebGL on the GPU via ANGLE/D3D11, not SwiftShader | owner's MSI, 20 Nov 2026 · `out\hw.json` |
+| 20 s shot at 24 fps, total — Blender Eevee / Cycles | ~5–15 min / ~20–60 min | **14.5 min / 44.8 min** (866 s / 2 689 s wall, 480/480 frames) → a 90 s episode ≈ 65 min Eevee / 3.4 h Cycles | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
+| 20 s shot — headless three.js recorded to frames (WebGL on GPU?) | minutes | **8.9 s** (0.019 s/frame; 10.9 s wall) — WebGL on the GPU via ANGLE/D3D11, not SwiftShader | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
 | 20 s shot — Wan 2.2 TI2V-5B (ComfyUI): time per ~5 s clip, VRAM peak, control, accuracy | — | **not run** — 6 GB is likely too small locally; probably online-only (free tier) — pending, D-045 | |
-| 720p H.264 NVENC (p5, cq 23) — MB for 20 s, per method | ~3–5 MB | Cycles **0.63** · Eevee **2.75** · three.js **0.78** MB; encode 8.0 / 5.3 / 3.4 s | owner's MSI, 20 Nov 2026 · `out\hw.json` |
-| 720p H.264 x264 veryfast crf 23 — MB for 20 s (fallback) | ~3–5 MB | Cycles **0.26** · Eevee **0.30** · three.js **0.27** MB; encode 5.3 / 3.9 / 3.0 s — **x264 smaller and no slower** than Pascal NVENC at 720p/20 s | owner's MSI, 20 Nov 2026 · `out\hw.json` |
-| Local TTS voice 1 Kokoro-82M `af_heart`: quality, 20 terms, wpm | — | GPU: load 43 s; 20 terms + sentence in 20.1 s (first term 15.7 s warm-up, then ~0.15 s each); **165 wpm**. Quality + wrong terms: T1 | owner's MSI, 20 Nov 2026 · `out\hw.json` |
-| Local TTS voice 2 Piper `en_US-ryan-high`: same | — | CPU: 49.7 s total (includes Python start per call); **197 wpm** (fast for teaching). Quality + wrong terms: T1 | owner's MSI, 20 Nov 2026 · `out\hw.json` |
+| 720p H.264 NVENC (p5, cq 23) — MB for 20 s, per method | ~3–5 MB | Cycles **0.63** · Eevee **2.75** · three.js **0.78** MB; encode 8.0 / 5.3 / 3.4 s | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
+| 720p H.264 x264 veryfast crf 23 — MB for 20 s (fallback) | ~3–5 MB | Cycles **0.26** · Eevee **0.30** · three.js **0.27** MB; encode 5.3 / 3.9 / 3.0 s — **x264 smaller and no slower** than Pascal NVENC at 720p/20 s | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
+| Local TTS voice 1 Kokoro-82M `af_heart`: quality, 20 terms, wpm | — | GPU: load 43 s; 20 terms + sentence in 20.1 s (first term 15.7 s warm-up, then ~0.15 s each); **165 wpm**. Quality + wrong terms: T1 | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
+| Local TTS voice 2 Piper `en_US-ryan-high`: same | — | CPU: 49.7 s total (includes Python start per call); **197 wpm** (fast for teaching). Quality + wrong terms: T1 | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
 | Subtitle drift over 90 s after alignment | < 100 ms | | |
-| **Host shot M1b-hs01 (Nani, 5 s, 150 frames, Eevee Next, AgX Punchy, cloth-sim shawl, library plate)** — shot render at 360×640, 8 samples | — | **93.4 s** (0.62 s/frame) · v5 preview | owner's MSI, 21 Nov 2026 03:53 · `tools\m1b-host\out\RESULTS.md` |
-| Host shot — same at 720×1280 ship (`m1b.py t1b`) | ~4× preview ≈ 6–8 min | **584.5 s** (3.9 s/frame, 150 frames; whole `t1b` ≈ 11 min incl. sheet 54 s) · v7c ship | owner's MSI, 21 Nov 2026 21:23 · `out\render_stats_ship.json`, `timings.json` |
-| Host clip size, 5 s 720×1280 x264 (ship) | ≤ 12 MB/min (H8) | **0.59–0.61 MB** (clean / cap-hi / cap-en) ≈ 7.2 MB/min · v7c; v7b 0.57–0.59 MB | owner's MSI, 21 Nov 2026 · `out\RESULTS.md` |
-| Host loudness on the laptop, ship (two-pass `loud.py`) | −14 ±0.5 / ≤ −1.5 dBTP | **−14.05 LUFS / −1.98 dBTP** ×3 (gain +14.69 dB, limiter −2.5) · v7c; v7b −14.04 / −2.11 | owner's MSI, 21 Nov 2026 · `out\loudness.json` |
-| Host vs plate + captions, ship | ≥ 3:1 on ≥ 90 % · text ≥ 4.5:1 | front 91 %, A 100 %, B 98–99 % · captions 11.5:1 text / 7.4:1 key · v7c | owner's MSI, 21 Nov 2026 · `out\RESULTS.md` |
-| Host character sheet (8 tiles + cloth sim 70 frames) at preview | — | **55.8 s** (sim 32.4 s) · v5 | owner's MSI, 21 Nov 2026 · `out\build_log_sheet.json` |
-| Kokoro `af_heart` S1E01 scratch read (62 lines) | — | Lesson 0.80 = **142 wpm** · General 0.75 = **143** · Short 0.80 = **146** (at 0.66: 115 / 126 / 118) · three.js 720p15 record: Lesson 4,718 frames in 320 s, General 2,644 in 178 s, Short 762 in 51 s | owner's MSI (GTX 1060), 25 Nov 2026 · D-104 |
-| Kokoro `af_heart` host line (4.6 s, speed 0.66) | — | load 3.2 s (warm) · synth 1.26 s · **143 wpm** · step 12.2 s | owner's MSI, 21 Nov 2026 · manifest v5 |
-| Host clip size, 5 s 360×640 x264 veryfast crf 20 | — | **0.29–0.30 MB** (clean / cap-en / cap-hi) | owner's MSI, 21 Nov 2026 · v5 |
-| Host loudness, v5 (single-pass loudnorm + −2 dB limiter) | −14 LUFS / ≤ −1 dBTP | **−15.17 LUFS / −1.10 dBTP** → missed −14 (D-051 fix) | owner's MSI, 21 Nov 2026 · `out\loudness.json` |
+| **Host shot M1b-hs01 (Nani, 5 s, 150 frames, Eevee Next, AgX Punchy, cloth-sim shawl, library plate)** — shot render at 360×640, 8 samples | — | **93.4 s** (0.62 s/frame) · v5 preview | Laptop 1 (retired), owner's MSI, 21 Nov 2026 03:53 · `tools\m1b-host\out\RESULTS.md` |
+| Host shot — same at 720×1280 ship (`m1b.py t1b`) | ~4× preview ≈ 6–8 min | **584.5 s** (3.9 s/frame, 150 frames; whole `t1b` ≈ 11 min incl. sheet 54 s) · v7c ship | Laptop 1 (retired), owner's MSI, 21 Nov 2026 21:23 · `out\render_stats_ship.json`, `timings.json` |
+| Host clip size, 5 s 720×1280 x264 (ship) | ≤ 12 MB/min (H8) | **0.59–0.61 MB** (clean / cap-hi / cap-en) ≈ 7.2 MB/min · v7c; v7b 0.57–0.59 MB | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\RESULTS.md` |
+| Host loudness on the laptop, ship (two-pass `loud.py`) | −14 ±0.5 / ≤ −1.5 dBTP | **−14.05 LUFS / −1.98 dBTP** ×3 (gain +14.69 dB, limiter −2.5) · v7c; v7b −14.04 / −2.11 | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\loudness.json` |
+| Host vs plate + captions, ship | ≥ 3:1 on ≥ 90 % · text ≥ 4.5:1 | front 91 %, A 100 %, B 98–99 % · captions 11.5:1 text / 7.4:1 key · v7c | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\RESULTS.md` |
+| Host character sheet (8 tiles + cloth sim 70 frames) at preview | — | **55.8 s** (sim 32.4 s) · v5 | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\build_log_sheet.json` |
+| Kokoro `af_heart` S1E01 scratch read (62 lines) | — | Lesson 0.80 = **142 wpm** · General 0.75 = **143** · Short 0.80 = **146** (at 0.66: 115 / 126 / 118) · three.js 720p15 record: Lesson 4,718 frames in 320 s, General 2,644 in 178 s, Short 762 in 51 s | Laptop 1 (retired), Laptop 1 (retired), owner's MSI (GTX 1060), 25 Nov 2026 · D-104 |
+| Kokoro `af_heart` host line (4.6 s, speed 0.66) | — | load 3.2 s (warm) · synth 1.26 s · **143 wpm** · step 12.2 s | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · manifest v5 |
+| Host clip size, 5 s 360×640 x264 veryfast crf 20 | — | **0.29–0.30 MB** (clean / cap-en / cap-hi) | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · v5 |
+| Host loudness, v5 (single-pass loudnorm + −2 dB limiter) | −14 LUFS / ≤ −1 dBTP | **−15.17 LUFS / −1.10 dBTP** → missed −14 (D-051 fix) | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\loudness.json` |
 | Host loudness, v6 method (two-pass, `loud.py`) on the same line | −14 ±0.5 / ≤ −1.5 dBTP | **−14.05 LUFS / −2.1 dBTP after AAC**, linear mode (gain +14.7 dB, limiter −2.5 dBTP) | cloud workspace, 21 Nov 2026, FFmpeg — **not the laptop**; laptop value comes with v6 |
 | ffmpeg NVENC assemble time for 90 s | < 30 s | | |
+
+**S1E01 projection from the LD1 hero shot** (`look_dev.py --project`; every shot costed like the hero shot, 30 fps, 1 night = 8 h; lengths from P1F's planned cuts):
+
+| Cut | s | Cycles 720p | Cycles 1080p | Eevee 720p | Eevee 1080p |
+|---|---|---|---|---|---|
+| Short | 51.8 | 0.8 h | 1.4 h | 0.3 h | 0.6 h |
+| Lesson primer | 20.7 | 0.3 h | 0.6 h | 0.1 h | 0.2 h |
+| Lesson body | 307.9 | 4.6 h | 8.4 h (1.05 nights) | 2.0 h | 3.4 h |
+| General | 189.5 | 2.8 h | 5.2 h | 1.2 h | 2.1 h |
+
+No cut goes over 2 nights → the paid cloud GPU (LD1.q4, ~$0.34/h RunPod RTX 4090; D-111 h) is **not triggered**; nothing paid is proposed. The projection is an estimate from one hero shot (Expected for R1b); R1b Measures each cut. Render plan: D-117 (proposed).
 
 ## 4. Checks to run (M1 bake-off)
 0. Record §1 (`bakeoff.py hw`, or by hand as above).
@@ -111,6 +127,7 @@ Numbers measured on one laptop are labelled with it; a step built on Measured nu
 - Book PDF: Langman 14e, 429 pp, ~211 MB; in Drive › Projects › Embryo Studio › book/ (uploaded 17 Nov 2026; keep private).
 - Render machine: owner's MSI NVIDIA gaming laptop, Windows, Anaconda installed (D-014). Owner reads and approves on the phone.
 - Laptop 1 driver: Pascal's last branch is 580 → keep driver 581.x; FFmpeg stays **7.1.1** for NVENC (8.x+ needs a newer NVENC API); Blender stays on 4.5 LTS until a newer release is checked against Pascal. Pin these in R1's kit README.
+- Laptop 1 (new, §1a): **Python 3.12** was not installed when LD1 started (the M1V8.q1 note said "tracker check PASS on Python 3.12", but no Python was on the laptop) — the owner ran `winget install -e --id Python.Python.3.12` on 14 Dec 2026. FFmpeg there is **9.1** (winget Gyan.FFmpeg): fine for x264; NVENC not used by LD1. The Laptop 1 (retired) driver/FFmpeg pins above are for the old Pascal GPU only.
 - Network access in Claude sessions can be off; package installs and model downloads run on the laptop.
 - The chat bridge (desktop app) can read/write files under connected folders; it can't run commands unless a device shell tool is offered.
 - Exchange format between Blender and three.js: glTF (.glb).

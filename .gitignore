@@ -20,6 +20,10 @@ node_modules/
 *.ckpt
 *.pt
 *.blend1
+# Blender scenes, EXR frames and render outputs stay in Studio home / F: (LD1 G-Eng note, D-111; added by Bio · Fix · LD1 end duties)
+*.blend
+*.exr
+renders/
 __pycache__/
 .DS_Store
 Thumbs.db
