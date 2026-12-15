@@ -285,8 +285,10 @@ def build(cut, render, shots_dir, epdir, only=None):
             hit = next(((R.norm(x),) + w[1:] for w in sw for x in R.words_of(w[0]) if rx.fullmatch(R.norm(x))), None)   # whole word ("cells" is not "cell"); a token may hold two words
             carry = recall = None
             p = prev.get(text)
-            if cut in LESSON and p and p["_shot_end"] and abs(p["t_out"] - c["t0"]) < 1e-3 and idea_at(c["t0"] + 1e-3) is idea_at(p["t_full"]):
-                carry = p             # still on at the cut, same idea: continue it (even if the voice says it again later in this shot)
+            if cut in LESSON and p and p["_shot_end"] and abs(p["t_out"] - c["t0"]) < 1e-3 and idea_at(c["t0"] + 1e-3) is idea_at(p["t_full"]) \
+                    and not (p.get("recall") and hit):
+                carry = p             # still on at the cut, same idea: continue it (even if the voice says it again later: it brightens then, `lift`);
+                                      # a recall the voice now names lands fresh instead
             elif hit is None:
                 if p and (rc_ok is True or text in rc_ok):
                     recall = p        # opted in (render.json overlay.recall): named in an earlier shot, shown here by state — dimmed, no new onset
@@ -313,8 +315,10 @@ def build(cut, render, shots_dir, epdir, only=None):
             if carry or recall:
                 src = carry or recall
                 lb["carry_of"] = src.get("carry_of") or src["id"]; lb["spoken"] = src.get("spoken")
-                if recall:
-                    lb["recall"] = True
+                if recall or carry.get("recall"):
+                    lb["recall"] = True   # a carry out of a recall is still never spoken: listed for the learning designer, own dwell
+                if carry and hit:          # the voice names it again in this shot: full leader + chip from the word to the line end + 0.3 s
+                    lb["lift"] = [round(max(c["t0"], hit[1] - TIMING["lead"]), 3), round(lend.get(hit[3], hit[2]) + TIMING["after_line"], 3)]
             else:
                 lb["spoken"] = R.norm(hit[0])     # the word the label lands on (render_check MM3/MM7 use the same word)
                 if next((ln for ln in lines if ln["id"] == hit[3]), {}).get("kind") == "primer":
@@ -325,8 +329,10 @@ def build(cut, render, shots_dir, epdir, only=None):
             on = sorted([x for x in ov["labels"] if x["t_in"] <= t_in < x["t_out"] + (0 if x["_shot_end"] else TIMING["fade"]) and not (x["shot"] != sid and x["_shot_end"])],
                         key=lambda x: x["t_in"])
             while len(on) >= TIMING["max_on"][cut]:
-                old = on.pop(0); old["t_out"] = round(max(old["t_full"], t_in - TIMING["fade"]), 3); old["_shot_end"] = False
-                old["_evicted"] = True
+                old = on.pop(0)
+                if old["t_out"] <= t_in:      # already fading out: leave it alone (G-Eng r2)
+                    continue
+                old["t_out"] = round(min(old["t_out"], max(old["t_full"], t_in - TIMING["fade"])), 3); old["_shot_end"] = False; old["_evicted"] = True
             # place at t_full
             fr = fr_at(t_full); A = (fr or {}).get("anchors", {})
             keys = [k for k in LABELS[text][0] if k in A]
@@ -439,7 +445,9 @@ def build(cut, render, shots_dir, epdir, only=None):
             m["t1"] = s["t1"]
         else:
             merged.append(dict(s))
-    ov["strings"] = [s for s in merged if s["t1"] - s["t0"] >= 0.1]   # no sub-0.1 s slices where an idea boundary and a cut nearly meet
+    ov["strings"] = [s for s in merged if s["t1"] - s["t0"] >= 0.1 or s["kind"] not in ("title", "part")]   # no sub-0.1 s title slices where an idea boundary and a cut nearly meet
+    for sp in plan.values():
+        sp["strings"] = [s for s in sp["strings"] if s["t1"] - s["t0"] >= 0.1 or s["kind"] not in ("title", "part")]
     if only:
         plan = {k: v for k, v in plan.items() if k in only}
     ov["warnings"], ov["errors"] = warns, errs
@@ -490,10 +498,10 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
             if overlap(bx, by):
                 checks.append(f"{sid} {x['id']}+{y['id']}: boxes overlap at {t:.2f} s")
     for lb, dot, b, a in live:
-        dim = STYLE["dim"] if cut in LESSON and t >= lb.get("_dim", 1e9) else 1.0
+        dim = STYLE["dim"] if cut in LESSON and t >= lb.get("_dim", 1e9) and not (lb.get("lift") and lb["lift"][0] <= t < lb["lift"][1]) else 1.0
         draw_leader(dr, ink, [dot, near_pt(dot, b)], dot, a * dim)
     for lb, dot, b, a in live:
-        dim = STYLE["dim"] if cut in LESSON and t >= lb.get("_dim", 1e9) else 1.0
+        dim = STYLE["dim"] if cut in LESSON and t >= lb.get("_dim", 1e9) and not (lb.get("lift") and lb["lift"][0] <= t < lb["lift"][1]) else 1.0
         draw_text_box(layer, ink, b, lb["text"], STYLE["label_cap"]["short" if cut == "short" else "lesson"], a, lb["_toks"], dim)
     # strings
     sh = BANDS["short"]; ls = BANDS["lesson"]; sc = ink.sc
@@ -552,6 +560,8 @@ def encode(frames_iter, n, W, H, fps, out):
         p.stdin.close()
     except BrokenPipeError:
         pass
+    except BaseException:
+        p.kill(); p.wait(); raise
     if p.wait() != 0:
         raise SystemExit(f"ffmpeg failed on {out}")
     return k
@@ -570,21 +580,32 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
         print("ERROR", e)
     if dry:
         return {"overlay": out_ov, "errors": ov["errors"], "checks": []}
-    R.jsave(render / "overlay.json", out_ov)
     ovdir = render / "shots-ov"; log = R.jload(shots_dir / "shots-log.json")
     olog = R.jload(ovdir / "shots-log.json", {"shots": []}) if (ovdir / "shots-log.json").exists() else {"shots": []}
     have = {s["id"]: s for s in olog.get("shots", [])}; recs = []
+    fixed = R.sha_text((R.HERE / "bands.json").read_bytes(), FONT.read_bytes(), Path(__file__).read_bytes())   # read once per run
+    warn_seen, err_seen = [], []
+
+    def sort_checks(sid, found):
+        """per shot: first message per kind; a moved dot breaking ≤ 12 % or an overlap is an error, a hidden anchor a warning"""
+        out, keys = [], set()
+        for m in found:
+            k = re.sub(r"\d+(?:\.\d+)?", "#", m.split(": ", 1)[0] + ": " + re.sub(r"\d+(?:\.\d+)?", "", m.split(": ", 1)[-1]))
+            if k not in keys:
+                keys.add(k); out.append(m)
+        return [m for m in out if "missing" not in m], [m for m in out if "missing" in m]
     for c in clips:
         sid = c["id"]; anp = shots_dir / "frames" / sid / "anchors.json"
         an = R.jload(anp) if anp.exists() else {}; frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
         pngs = frames_of(shots_dir, sid)
         h = R.sha_text(json.dumps({k: v for k, v in plan.get(sid, {}).items()}, default=str, sort_keys=True), json.dumps(c["rec"], sort_keys=True, default=str),
-                       anp.read_bytes() if anp.exists() else b"", (R.HERE / "bands.json").read_bytes(), FONT.read_bytes(), Path(__file__).read_bytes(),
+                       anp.read_bytes() if anp.exists() else b"", fixed,
                        "".join(f"{q.name}:{q.stat().st_size}:{q.stat().st_mtime_ns}" for q in pngs))[:16]   # any input of the picture changes the hash
         rec = dict(c["rec"], clip=f"clips/{sid}.mp4", overlay_hash=h, overlay_src=str((shots_dir / c["rec"]["clip"]).resolve()))
         clip = ovdir / "clips" / f"{sid}.mp4"
         tt = lambda k, c=c: c["t0"] + k / fps  # noqa: E731
         fr_of = lambda k, frames=frames, pngs=pngs: frames.get(int(pngs[k].stem)) if k < len(pngs) else None  # noqa: E731
+        checks = []
         if stills and sid in plan:
             sd = render / "overlay-stills"; sd.mkdir(parents=True, exist_ok=True)
             picks = [(lb["id"] + "-" + re.sub(r"\W+", "_", lb["text"]), lb["t_full"] + 0.05) for lb in plan[sid]["labels"]] + [("mid", (c["t0"] + c["t1"]) / 2)]
@@ -596,13 +617,15 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
         if preview or (only and sid not in only):
             if sid in have:
                 recs.append(have[sid])
+            e_, w_ = sort_checks(sid, checks); err_seen += e_; warn_seen += w_
             continue
         if not force and sid in have and have[sid].get("overlay_hash") == h and clip.exists():
-            print(f"skip {sid} (same overlay)"); recs.append(have[sid]); continue
+            print(f"skip {sid} (same overlay)"); recs.append(have[sid])
+            err_seen += have[sid].get("frame_errors", []); warn_seen += have[sid].get("frame_warnings", []); continue
         if len(pngs) != c["n"]:
             ov["errors"].append(f"{sid}: {len(pngs)} frames on disk, the log says {c['n']}"); continue
 
-        def gen(sid=sid, pngs=pngs):
+        def gen(sid=sid, pngs=pngs, checks=checks):
             for k, pth in enumerate(pngs):
                 im = Image.open(pth).convert("RGBA")
                 if im.size != (W, H):
@@ -612,22 +635,21 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
                 yield im
         t0 = time.time(); k = encode(gen(), len(pngs), W, H, fps, clip)
         print(f"  {sid}: {k} frames composited in {time.time() - t0:.1f} s")
+        e_, w_ = sort_checks(sid, checks); err_seen += e_; warn_seen += w_
+        rec.update(frame_errors=e_, frame_warnings=w_)   # kept with the clip, so a skipped re-run repeats them
         recs.append(rec)
+    for m in err_seen:
+        print("ERROR frame:", m)
+    for m in warn_seen:
+        print("WARN frame:", m)
+    ov["errors"] += [f"frame: {m}" for m in err_seen]
+    out_ov["warnings"] += [f"frame: {m}" for m in warn_seen]; out_ov["errors"] = list(ov["errors"])
+    R.jsave(render / "overlay.json", out_ov)   # written once, before the log that names its hash
     if not preview:
         order = [c["id"] for c in clips]; byid = {r["id"]: r for r in recs}
         R.jsave(ovdir / "shots-log.json", dict(log, shots=[byid[i] for i in order if i in byid], errors=list(log.get("errors", [])) + ov["errors"],
                                                overlay=R.sha256(render / "overlay.json"), tool=f"tools/episode/overlay.py @ {R.git_sha()}"))
-    seen = []
-    for m in checks:
-        key = re.sub(r" at [\d.]+ s.*", "", m)
-        if key not in [re.sub(r" at [\d.]+ s.*", "", x) for x in seen]:
-            seen.append(m)
-    for m in seen:   # a moving dot that breaks the distance or overlap rule in a drawn frame is an error, not a warning (G-Eng r1)
-        print(("WARN" if "missing" in m else "ERROR") + " frame:", m)
-    if seen:
-        ov["errors"] += [f"frame: {m}" for m in seen if "missing" not in m]
-        out_ov["warnings"] += [f"frame: {m}" for m in seen if "missing" in m]; out_ov["errors"] = list(ov["errors"]); R.jsave(render / "overlay.json", out_ov)
-    return {"overlay": out_ov, "errors": ov["errors"], "checks": seen}
+    return {"overlay": out_ov, "errors": ov["errors"], "checks": err_seen + warn_seen}
 
 
 # ----------------------------------------------------------------------------------------------------------------- selftest
@@ -743,6 +765,31 @@ def selftest():
     T.check("recall: a label named two shots back shows for the whole end-hold shot; the one still on is carried", [x["text"] for x in g3] == ["Mesoderm", "Endoderm"]
             and g3[0].get("recall") and g3[0]["carry_of"] == "lb1" and abs(g3[0]["t_in"] - 5.0) < 1e-3 and abs(g3[0]["t_out"] - 7.0) < 1e-3 and g3[0]["dim_at"] == g3[0]["t_in"]
             and not g3[1].get("recall") and g3[1]["carry_of"] == "lb2", g3)
+    # round 2: a recall carried on stays a recall; a recall the voice then names lands fresh; a carry the voice names again brightens (lift)
+    gw4 = dict(n=(75, 75, 60, 60), lines_by_shot={"G1": ["the mesoderm is here"], "G2": ["the endoderm is here"], "G3": ["and now all of it together"], "G4": ["still holding on here"]})
+    ep, rd, sd = world("lesson", 640, 360, {"G1": ["Mesoderm"], "G2": ["Endoderm"], "G3": ["Mesoderm"], "G4": ["Mesoderm"]}, sov={"recall": ["Mesoderm"]}, **gw4)
+    o = run("lesson", rd, sd, ep, dry=True)["overlay"]; g4 = [x for x in o["labels"] if x["shot"] == "G4"]
+    rc = RC.check("lesson", R.jload(ep / "script.json"), o, R.jload(rd / "timings.json"), R.jload(rd / "lesson-mix.json"), only={"MM3", "MM4", "MM7"})
+    T.check("a carry out of a recall stays a recall; render_check MM3 + MM4 pass and MM7 lists it", g4 and g4[0].get("recall") and rc["items"]["MM3"]["auto"] == "pass"
+            and rc["items"]["MM4"]["auto"] == "pass" and g4[0]["id"] in rc["items"]["MM7"]["note"], (g4, {k: rc["items"][k] for k in ("MM3", "MM4", "MM7")}))
+    gw4["lines_by_shot"]["G4"] = ["here the mesoderm is named"]
+    ep, rd, sd = world("lesson", 640, 360, {"G1": ["Mesoderm"], "G2": ["Endoderm"], "G3": ["Mesoderm"], "G4": ["Mesoderm"]}, sov={"recall": ["Mesoderm"]}, **gw4)
+    g4 = [x for x in run("lesson", rd, sd, ep, dry=True)["overlay"]["labels"] if x["shot"] == "G4"]
+    T.check("a recall the voice then names lands fresh on its word (G-Learn r2)", g4 and not g4[0].get("carry_of") and g4[0]["spoken"] == "mesoderm" and g4[0]["t_in"] > 7.0, g4)
+    ep, rd, sd = world("lesson", 640, 360, {"K1": ["Mesoderm"], "K2": ["Mesoderm"]}, n=(45, 120),
+                       lines_by_shot={"K1": ["one two three four five mesoderm"], "K2": ["it spreads and the mesoderm grows wide"]})
+    k2 = [x for x in run("lesson", rd, sd, ep, dry=True)["overlay"]["labels"] if x["shot"] == "K2"]
+    T.check("a carried label brightens (lift) when the voice names it again", k2 and k2[0].get("lift") and k2[0]["lift"][0] > 1.5, k2)
+    # round 2: a frame where the moving dot breaks the 12 % rule is an error in overlay.json AND the shots-ov log, and a re-run repeats it
+    ep, rd, sd = world("lesson", 640, 360, {"M1": ["Endoderm"]}, n=(90,), lines_by_shot={"M1": ["the endoderm forms now and moves"]})
+    an = R.jload(sd / "frames/M1/anchors.json")
+    for k, f in an["frames"].items():
+        u = (int(k) - 1) / 89; f["anchors"]["endoderm"] = [0.66 + 0.8 * max(0.0, 1 - abs(u - 0.8) / 0.08), 0.58]   # swings off the frame between the sampled frames
+    (sd / "frames/M1/anchors.json").write_text(json.dumps(an))
+    r1 = run("lesson", rd, sd, ep); lg = R.jload(rd / "shots-ov/shots-log.json"); r2 = run("lesson", rd, sd, ep)
+    T.check("moving dot breaking ≤ 12 % → error in overlay.json + shots-ov log; a skipped re-run repeats it",
+            any("frame:" in e for e in r1["errors"]) and any("frame:" in e for e in lg["errors"]) and any("frame:" in e for e in r2["errors"])
+            and R.jload(rd / "overlay.json")["errors"] and lg["overlay"] == R.sha256(rd / "overlay.json"), (r1["errors"], lg["errors"], r2["errors"]))
     # 2. Short: band 38–75 %, ≤ 3 at once, Short dwell, burned captions flag
     ep, rd, sd = world("short", 360, 640, {"B1": ["Mesoderm", "Endoderm", "Epiblast", "Primitive streak"]},
                        lines_by_shot={"B1": ["mesoderm then endoderm then epiblast then the streak now"]}, n=(180,), tag="Time compressed", tag2="Not to scale")

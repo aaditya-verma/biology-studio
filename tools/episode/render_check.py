@@ -193,8 +193,15 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
     if want("MM3"):
         res["MM3"] = item(fails=f3, note=f"max |Δ| {max(deltas):.2f} s" if deltas else "no labels")
     if want("MM7"):
+        allw = [w[0] for w in words]; unsaid = []
+        for lb in labels:   # the label lands on one word (`spoken`); its whole GLOSSARY term should still be said somewhere in the cut
+            tt = [R.norm(x) for x in R.words_of(lb.get("term") or lb["text"])]
+            if not lb.get("carry_of") and tt and not any(allw[i:i + len(tt)] == tt for i in range(len(allw) - len(tt) + 1)) and f"'{lb.get('term')}'" not in " ".join(unsaid):
+                unsaid.append(f"'{lb.get('term') or lb['text']}'")
+        note = "; ".join(x for x in (("recall labels (shown by state, not spoken then — the learning designer rules each): " + "; ".join(recalls)) if recalls else "",
+                                      ("terms on screen never said whole in this cut (label lands on a short form): " + ", ".join(unsaid)) if unsaid else "") if x)
         res["MM7"] = item(fails=f7 + ([] if cues is not None or not labels else ["no caption file: can't show each term reaches the captions"]),
-                          human="pending" if recalls else "na", note=("recall labels (shown by state, not spoken then — the learning designer rules each): " + "; ".join(recalls)) if recalls else "")
+                          human="pending" if recalls or unsaid else "na", note=note)
     # MM4
     if want("MM4"):
         lim = DWELL.get(cut, 1.5)
@@ -459,6 +466,8 @@ def selftest():
     T.check("a label carried across a cut: dwell counted over the chain, no onset check on the carry", r9["items"]["MM4"]["auto"] == "pass" and not any("lb9" in x for x in r9["items"]["MM3"]["fails"]), fails(r9))
     f8 = copy.deepcopy(fx); carry(f8, recall=True); f8["overlay"]["labels"][-1]["t_out"] += 1.5; r8 = run(f8, "lesson", preview=True)
     T.check("a recall is listed for the learning designer (MM7 human pending)", r8["items"]["MM7"]["human"] == "pending" and "lb9" in r8["items"]["MM7"]["note"], r8["items"]["MM7"])
+    r7 = run(dict(fx, overlay=dict(fx["overlay"], labels=[dict(L1(fx), term="primitive node", spoken="node")])), "lesson", preview=True)
+    T.check("a term never said whole in the cut → MM7 human pending with a note", r7["items"]["MM7"]["human"] == "pending" and "primitive node" in r7["items"]["MM7"]["note"], r7["items"]["MM7"])
     T.check("label onset uses the word it lands on (spoken), not the whole term", not any("lb2" in x for x in run(dict(fx, overlay=dict(fx["overlay"], labels=[dict(L1(fx), term="primitive node", spoken="node")])), "lesson", preview=True)["items"]["MM3"]["fails"]))
     mut("5-word legend string", lambda f: f["overlay"]["strings"].append({"text": "one two three four five", "kind": "legend", "t0": 0, "t1": 1}), "MM1", "5 words > 4")
     mut("5-word stamp (not exempt)", lambda f: f["overlay"]["strings"].append({"text": "day 17 about 1.5 mm", "kind": "stamp", "t0": 0, "t1": 1}), "MM1", "stamp")
