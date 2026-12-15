@@ -103,7 +103,7 @@ Numbers measured on one laptop are labelled with it; a step built on Measured nu
 | Lesson body | 307.9 | 4.6 h | 8.4 h (1.05 nights) | 2.0 h | 3.4 h |
 | General | 189.5 | 2.8 h | 5.2 h | 1.2 h | 2.1 h |
 
-No cut goes over 2 nights → the paid cloud GPU (LD1.q4, ~$0.34/h RunPod RTX 4090; D-111 h) is **not triggered**; nothing paid is proposed. The projection is an estimate from one hero shot (Expected for R1b); R1b Measures each cut. Render plan: D-117 (proposed).
+No cut goes over 2 nights → the paid cloud GPU (LD1.q4, ~$0.34/h RunPod RTX 4090; D-111 h) is **not triggered**; nothing paid is proposed. The projection is an estimate from one hero shot (Expected for R1b); R1b Measures each cut. Render plan: D-117 (decided 15 Dec 2026).
 
 ## 4. Checks to run (M1 bake-off)
 0. Record §1 (`bakeoff.py hw`, or by hand as above).
