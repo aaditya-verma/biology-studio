@@ -3108,7 +3108,7 @@
    "title": "R1E R1a end duties — Measured rows, doc changes, owner check, R1b prompt",
    "type": "Fix",
    "chat": "Bio · Fix · R1a end duties",
-   "status": "in progress",
+   "status": "done",
    "needs": ["R1a"],
    "unblocks": [],
    "lock": true,
@@ -3124,7 +3124,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · R1a end duties", "by": "Aaditya", "start": "2026-12-15 20:11", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD d3a9425 (= origin/main, tree clean); checks run 49533095359 green on d3a9425; check.py PASS (8 W-title-token warnings); lock free since 15 Dec 10:46 IST (LDE)"}],
+   "runs": [{"chat": "Bio · Fix · R1a end duties", "by": "Aaditya", "start": "2026-12-15 20:11", "outcome": "done", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD d3a9425 (= origin/main, tree clean); checks run 49533095359 green on d3a9425; check.py PASS (8 W-title-token warnings); lock free since 15 Dec 10:46 IST (LDE); G-Eng r1 (fresh reviewer agent) pass with fixes, all applied; owner kept Short captions at 76–80 % for R1b's gates to judge (D-119 c); checks run 49567968179 green on 844e661; lock released; scheduled task bio-r1f-when-clear (hourly) starts R1F when the lock is free", "end": "2026-12-15 21:21", "commit": "844e661"}],
    "run": {"on": "Code", "why": "takes the build lock: changes docs + steps.json, runs the checks, pushes"}
   }
  ]
