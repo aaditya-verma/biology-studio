@@ -16,7 +16,7 @@ CAP = {"lesson": (42, 1), "general": (42, 1), "short": (22, 2)}   # EDIT: max ch
 CPS_MAX = 20.0                                                     # EDIT: reading speed limit (characters per second)
 MIN_CUE = 0.8                                                      # EDIT: shortest cue (s)
 ASS_FONT, ASS_SIZE, ASS_KEY, ASS_TEXT = "Atkinson Hyperlegible Next", 58, "&H0030C8FF", "&H00F5F5F5"   # EDIT: Short captions (720×1280)
-ASS_TOP = 0.76                                                     # EDIT: Short caption top edge, share of the height (visual-style §1, D-119: band 76–80 %, top-anchored; a 2nd line grows down)
+ASS_TOP = R.jload(Path(__file__).with_name("bands.json"))["short"]["caption_top"]   # Short caption top edge from bands.json (one config with overlay.py; visual-style §1, D-119: band 76–80 %, top-anchored; a 2nd line grows down)
 DEFAULT_SCRIPT = R.REPO / "content/E/episodes/S1E01/script.json"
 
 

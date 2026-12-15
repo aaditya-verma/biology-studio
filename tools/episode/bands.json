@@ -1,0 +1,27 @@
+{
+ "about": "Every on-screen band of a RENDERED cut in one place (R1F; visual-style §1 Short, §10 Lesson; D-059, D-103, D-104, D-119). Numbers are shares of the frame (0–1). Read by tools/episode/captions.py (Short caption top) and tools/episode/overlay.py (labels, stamps, tags, title, Part chip, legend). The scratch animatic keeps its own tools/s1e01-animatic/bands.mjs (pre-D-119). EDIT here only; a band change needs a D-entry.",
+ "short": {
+  "safe": {"top": 0.14, "bottom": 0.25, "left": 0.04, "right": 0.14},
+  "title": [0.15, 0.21],
+  "stamp": [0.22, 0.24],
+  "legend": [0.25, 0.27],
+  "axes": [0.28, 0.34],
+  "axes_max_w": 0.30,
+  "tag": [0.345, 0.375],
+  "tag_max_w": 0.55,
+  "subject": [0.38, 0.75],
+  "caption": [0.76, 0.80],
+  "caption_top": 0.76,
+  "caption_max_w": 0.70
+ },
+ "lesson": {
+  "safe": 0.05,
+  "label_bottom": 0.85,
+  "stack_bottom": 0.84,
+  "caption": [0.85, 0.95],
+  "title_block": [0.05, 0.05, 0.50, 0.17],
+  "legend_block": [0.68, 0.05, 0.95, 0.11],
+  "stack_block": [0.05, 0.66, 0.40, 0.84],
+  "media_block": [0.70, 0.78, 0.95, 0.84]
+ }
+}

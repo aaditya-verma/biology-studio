@@ -1451,7 +1451,7 @@
    "title": "R1F render fixes — overlay, wording, music",
    "type": "Fix",
    "chat": "Bio · Fix · R1 tools 2",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["R1T", "LD1"],
    "unblocks": ["R1b"],
    "lock": true,
@@ -1461,15 +1461,15 @@
    "prompt": "R1F render fixes",
    "log": "—",
    "todo": [
-    "Tentative — firm up when its prompt is written (R1T leftovers, D-112 h; lock lane, cloud Code clone, route A, no GPU)",
-    "Label overlay compositor: labels, leaders, chips, day/scale stamp, tags, legend, Part chip on the rendered frames (visual-style §10–§15) → overlay.json (spec §5); route (Blender-projected anchors + 2D, or a three.js pass) after LD1/R1a",
-    "T4 part A + P1.q2 wording in tools/episode/s1e01_data.py (+ rebuild) and the V-need code in tools/s1e01-animatic + tools/m1b-host — once the owner answers",
-    "Music cues for mix.py (free/CC0 pads; resolves only at segment ends) or none — owner decides",
-    "torchaudio in apps/venv-parler for timing.py --method ctc (laptop, RULES §F free); voice_parler DESCRIPTION = the sample-round text",
-    "From R1a (R1E, 15 Dec 2026): overlay notes for the compositor in master plan §13 R1b prompt (d) — SS1 disc at the action rail, S02c/S05 fill 9:16, S14 stream + S16 first-frame labels early, S03 stamp jump, S02d Simplified whole hold, S14 stamp + Time compressed while the day counts back; Short bands D-119 (subject 38–75 %, captions 76–80 % top-anchored) — read from one config, as captions.py's ASS_TOP",
-    "Candidate scope (from R1a, owner OK): G-Sci's day-16/17 pick → align sc-E00.01.04 + sc-E05.02.01 (R1a row to-do)"
+    "Agreed scope (R1F.q1–q4, owner 15 Dec 2026): (a) label overlay compositor tools/episode/overlay.py — R1a's anchors.json + a 2D pass: labels + leaders, day/scale stamp, honesty + media tags, Lesson title, Part chip, legend; R1a overlay notes (d) (S14 Time compressed + early label, S16 early label, Short framing warnings for SS1/S02c/S05); D-119 bands in one config tools/episode/bands.json (captions.py reads it); (b) wording waits (T4 part A, P1.q2 open); (c) music none; (d) torchaudio + Parler DESCRIPTION = laptop steps written, not run",
+    "Out of scope: G-Sci's day-16/17 values (waits for G-Sci, R1a row to-do); axes gizmo (anchors have axes_px; later Fix); frames check on moving shots"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "R1F.q1", "kind": "decide", "ask": "Overlay compositor route: (a) Blender-projected anchors (R1a's anchors.json) + a 2D pass in tools/episode (recommended), or (b) a three.js overlay pass", "asked_in": "Bio · Fix · R1 tools 2", "asked": "2026-12-15", "answer": "(a) anchors.json + 2D pass; draws labels + leaders first, then day/scale stamp, tags, legend, Part chip; covers R1a's overlay notes (d) + D-119 Short bands in one config · by Aaditya, 15 Dec 2026 (\"Scope OK as proposed\")", "status": "answered", "d": null},
+    {"id": "R1F.q2", "kind": "decide", "ask": "T4 part A + P1.q2 wording + V-need code: both still open — wait (recommended) or guess", "asked_in": "Bio · Fix · R1 tools 2", "asked": "2026-12-15", "answer": "wait — s1e01_data.py and the V-need code unchanged until T4 part A + P1.q2 are answered · by Aaditya, 15 Dec 2026 (\"Scope OK as proposed\")", "status": "answered", "d": null},
+    {"id": "R1F.q3", "kind": "decide", "ask": "Music for S1E01: none — voice + room tone, silence at segment ends (recommended), or free/CC0 pads", "asked_in": "Bio · Fix · R1 tools 2", "asked": "2026-12-15", "answer": "none · by Aaditya, 15 Dec 2026 (\"Scope OK as proposed\")", "status": "answered", "d": null},
+    {"id": "R1F.q4", "kind": "decide", "ask": "torchaudio in apps\\venv-parler + the Thoma DESCRIPTION from the sample round: laptop-only — (b) write the steps, the owner or a laptop chat runs them (recommended), or (a) stop for a laptop chat now", "asked_in": "Bio · Fix · R1 tools 2", "asked": "2026-12-15", "answer": "(b) steps written in tools/episode/README.md (What R1 still needs); not run here · by Aaditya, 15 Dec 2026 (\"Scope OK as proposed\")", "status": "answered", "d": null}
+   ],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · R1 tools 2", "by": "Aaditya", "start": "2026-12-15 22:53", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 8b29d65 (= origin/main, tree clean, stash empty); checks run green on 8b29d65; check.py PASS (8 W-title-token warnings); lock free since 15 Dec 21:21 IST (R1E); owner chose R1F before M1V8 (laptop-only); T4 part A + P1.q2 still open → wording item waits; step 1 scope proposed, waiting for owner OK"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}

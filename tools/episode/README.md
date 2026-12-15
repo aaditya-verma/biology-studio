@@ -1,6 +1,6 @@
 # tools/episode — episode builder + R1 render tools
 
-*(Purpose: what each episode tool does, the R1 render chain in order, and what R1 still lacks. Updated: 9 Dec 2026 · Bio · Build · R1T render tools (R1T: render check, mix, chapters, renditions + manifest, timing extractor, voice runner, shot runner, captions, F: copy). Owner docs: `docs/episode-spec.md` (§3 ideas + primer, §5 render outputs), `build/studio-playbook.md` §2 (MM1–MM8) + §6b, RULES H5–H7, D-107, D-108, D-110, D-111.)*
+*(Purpose: what each episode tool does, the R1 render chain in order, and what R1 still lacks. Updated: 15 Dec 2026 · Bio · Fix · R1 tools 2 (R1F: label overlay compositor `overlay.py`, `bands.json`). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T: render check, mix, chapters, renditions + manifest, timing extractor, voice runner, shot runner, captions, F: copy). Owner docs: `docs/episode-spec.md` (§3 ideas + primer, §5 render outputs), `build/studio-playbook.md` §2 (MM1–MM8) + §6b, RULES H5–H7, D-107, D-108, D-110, D-111.)*
 
 ## Builder (P1, P1F)
 | Tool | Does |
@@ -19,18 +19,27 @@ Every tool takes `--dry-run --debug --only --preview` (RULES I5) and `--selftest
 | 4 | `mix.py` | voice + room tone + music → `<cut>-mix.wav` + `<cut>-mix.json` (idea-break rules: hold ≥ 1.5 s, ±0.3 s quiet, room tone ≥ 300 ms, music ducked or sustained, never a cadence mid-segment; −14 LUFS / TP ≤ −1 dBTP) | laptop (ffmpeg) |
 | 5 | `captions.py` | mix + timings → `<cut>.vtt`, `<cut>.transcript.txt`, `short.ass` (burned-in Short only); lists cues > 20 cps | laptop |
 | 6 | `chapters.py` | `<cut>-mix.json` + ideas[] → `<cut>.chapters.vtt` + `.chapters.txt` (YouTube list) from the **measured** pauses, not `_break` (D-108 d) | laptop |
+| 6b | `overlay.py` (R1F) | shot frames + `anchors.json` (from `tools/look-dev/shots.py`) + mix + timings → `overlay.json` (spec §5) + `shots-ov/clips/<shot>.mp4` + `shots-ov/shots-log.json`: labels (token chip + leader + dot that tracks the anchor), day/stage stamp, scale bar, honesty tag, media tag, Lesson idea title + Part chip, legend; `--stills` = one PNG per label for G-Art; `--preview` = track + stills, no clips | laptop (Pillow) |
 | 7 | `renditions.py` | clips (or one picture) + mix → `<cut>-master-v<NN>.mp4`, `<cut>-v<NN>-720p.mp4` (Short `720x1280`, burned captions) + `manifest-<cut>-v<NN>.json` (H7); x264 E1 default, `--encoder nvenc` E2 (D-045); never overwrites | laptop |
 | 8 | `render_check.py` | final render + mix + overlay track → MM1–MM8 auto items, pace, frames, loudness → into the manifest; the learning designer signs the human items | laptop |
 | 9 | `publish_copy.py` | manifest → copy to F: + size/sha256 verify, then `published: true` (D-110 d) | laptop |
 
 Shared code: `rtools.py` (audio I/O, voice activity, two-pass loudness — the M1b `loud.py` method, versioned paths, selftest runner).
 
-**Order in R1b:** 1 voice → 2 timing → (3 shots, any time after R1a) → 4 mix → 5 captions → 6 chapters → label overlay (see below) → 7 renditions → 8 render check → G-Learn sign-off → 9 F: copy.
+**Order in R1b:** 1 voice → 2 timing → (3 shots, any time after R1a) → 4 mix → 5 captions → 6 chapters → 6b overlay (renditions then takes `--shots-log <render>/shots-ov/shots-log.json`) → 7 renditions → 8 render check → G-Learn sign-off → 9 F: copy.
 
-## What R1 still needs (not built here — lock-lane Fix `R1F`, steps.json)
+## Label overlay (R1F, 15 Dec 2026)
+- **Route:** the renderer projects the named points (`anchors.json` per shot, written by `tools/look-dev/shots.py`); `overlay.py` draws in 2D on the PNG frames — no second 3D pass, any engine that writes the same anchors works (D-111 a).
+- **Bands** for every rendered cut sit in one file, `bands.json` (D-119: Short subject 38–75 %, captions 76–80 % top-anchored); `captions.py` reads its Short caption top from it. The scratch animatic keeps its own `tools/s1e01-animatic/bands.mjs` (pre-D-119).
+- **Per-shot data** in `content/E/episodes/S1E01/render.json` → `shots.<id>.overlay` (`tag`, `lead`, `legend`, `why`) and top-level `overlay.part` (the Part chip; not set yet — the owner names it). Format: `tools/look-dev/README.md` §6.
+- **Subject box** = the whole fitted subject (R1a's per-frame `bbox`), not the named structure's own outline — stricter than the rule; a label that can only sit on the subject gets `ctx_ok` and a warning for G-Art.
+- **Carried + recalled labels** (`carry_of`): a Lesson label still on at a cut continues as a new entry; a label the shot sheet lists but the voice named in an earlier shot shows for that whole shot (`recall`). `render_check.py` checks onset, term and dwell on the first entry only.
+- **Warnings it prints for R1b:** Short framing past the action rail or the caption band (SS1, S02c, S05 per R1a), a label never spoken in the cut, no scale bar on the adult shot (S18 needs a cm bar), the plan older than the final voice.
+
+## What R1 still needs (lock-lane Fix after R1F, or R1b — steps.json)
 - **Frames check on moving shots** — `render_check.py`'s frame grabs (black / frozen / size) are a weak check when the camera moves; G-Art still looks at the shots (it is not a substitute for watching).
-- **Label overlay compositor** — draws labels, leaders, token chips, day/scale stamp, honesty tags, legend and Part chip on the rendered frames (visual-style §10–§15) and writes `overlay.json` (spec §5), which `render_check.py` reads. Its anchors come from the scene's cameras, so its route — Blender-projected anchors + a 2D compositor, or a three.js overlay pass with the same cameras — waits for LD1/R1a.
-- **T4 part A + P1.q2 wording** into `s1e01_data.py` (+ rebuild) and the **V-need code** in `tools/s1e01-animatic/` + `tools/m1b-host` — both still wait on the owner (T4 part A, P1.q2 open on 9 Dec 2026). No N-item was closed in R1T.
+- **T4 part A + P1.q2 wording** into `s1e01_data.py` (+ rebuild) and the **V-need code** in `tools/s1e01-animatic/` + `tools/m1b-host` — still wait on the owner (open on 15 Dec 2026; R1F.q2 = wait). No N-item was closed in R1T or R1F.
 - **Blender shot scripts per engine** — LD1 (`tools/look-dev/`) and R1a own the scene; `shots_render.py` only runs the commands its plan names.
-- **Music** — no bed chosen yet; `mix.py` runs without one (room tone only). A track needs a licence check (G4, H10) and a `cues.json`.
-- **torchaudio** in `apps\venv-parler` for `timing.py --method ctc` (`pip install torchaudio==2.6.0` to match torch 2.6 cu124).
+- **Axes gizmo** — `anchors.json` has `axes_px`; `overlay.py` does not draw axes yet (the top-left block / Lesson stack keeps their room).
+- **Music** — none for S1E01 (owner, R1F.q3 = none, 15 Dec 2026): `mix.py` runs with room tone only.
+- **Laptop steps (R1F.q4, route B — the owner or a laptop chat):** in `apps\venv-parler`, `pip install torchaudio==2.6.0` (matches torch 2.6 cu124) and check `python -c "import torchaudio; print(torchaudio.__version__)"`; then copy the exact Thoma description from the 27 Nov sample round (Studio home `tools/s1e01-animatic/out/voice-samples/`) into `voice_parler.py` `DESCRIPTION` before the first final line — a tools edit, so a laptop chat that holds the lock (route B), never R1b.

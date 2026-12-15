@@ -162,6 +162,8 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
     cues = vtt_cues(captions) if captions else None
     f3, f7 = [], []
     for lb in labels:
+        if lb.get("carry_of"):   # the same label continued after a cut (overlay.py, Lesson): its onset + term were checked on the first entry
+            continue
         tw = onset(lb.get("term") or lb["text"], lb["t_in"])
         if tw is None:
             f7.append(f"{lb['id']}: term '{lb.get('term') or lb['text']}' never spoken")
@@ -183,7 +185,7 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
     # MM4
     if want("MM4"):
         lim = DWELL.get(cut, 1.5)
-        res["MM4"] = item(fails=[f"{lb['id']}: dwell {lb['t_out'] - lb['t_full']:.2f} s < {lim} s" for lb in labels if lb["t_out"] - lb["t_full"] < lim - 1e-6])
+        res["MM4"] = item(fails=[f"{lb['id']}: dwell {lb['t_out'] - lb['t_full']:.2f} s < {lim} s" for lb in labels if lb["t_out"] - lb["t_full"] < lim - 1e-6 and not lb.get("carry_of")])
     # MM5
     if want("MM5"):
         f = []
@@ -303,7 +305,7 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
         if abs(sx - sy) > 0.01:
             f.append(f"video {p['width']}×{p['height']} not the overlay's aspect {W}×{H}")
         for lb in labels:
-            if lb["t_in"] < 0.4:
+            if lb["t_in"] < 0.4 or lb.get("carry_of"):   # a carried label is already on screen before its entry starts
                 continue
             b = [int(lb["box"][0] * sx), int(lb["box"][1] * sy), int(lb["box"][2] * sx), int(lb["box"][3] * sy)]
             on = R.grab_frame(video, (lb["t_full"] + lb["t_out"]) / 2).astype(float)[b[1]:b[3], b[0]:b[2]]
@@ -428,6 +430,8 @@ def selftest():
         T.check(f"{name} → {key} fails ('{msg}')", rr["items"][key]["auto"] == "fail" and hit, fails(rr))
     L0 = lambda f: f["overlay"]["labels"][0]; L1 = lambda f: f["overlay"]["labels"][1]
     mut("4-word label", lambda f: L1(f).update(text="The node sits here"), "MM1", "> 3 words")
+    mut("carried label that is never spoken still fails MM3 on its first entry", lambda f: (f["overlay"]["labels"].append(dict(L1(f), id="lb9", text="Somite", term="somite", t_in=30.0, t_full=30.0, t_out=32.0, carry_of="lb8")),
+        f["overlay"]["labels"].append(dict(L1(f), id="lb8", text="Somite", term="somite", t_in=28.0, t_full=28.3, t_out=30.0))), "MM3", "lb8: no spoken onset")
     mut("5-word legend string", lambda f: f["overlay"]["strings"].append({"text": "one two three four five", "kind": "legend", "t0": 0, "t1": 1}), "MM1", "5 words > 4")
     mut("5-word stamp (not exempt)", lambda f: f["overlay"]["strings"].append({"text": "day 17 about 1.5 mm", "kind": "stamp", "t0": 0, "t1": 1}), "MM1", "stamp")
     mut("label 60 px from its dot", lambda f: L0(f).update(box=[245, 165, 360, 195]), "MM2", "from its dot")

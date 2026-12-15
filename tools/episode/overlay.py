@@ -1,0 +1,742 @@
+#!/usr/bin/env python3
+"""Label overlay compositor (R1F; visual-style §1, §10–§15; D-107, D-119; docs/episode-spec.md §5 overlay.json). Engine-agnostic
+(D-111 a): it reads rendered PNG frames + the label anchors the shot's own renderer wrote (tools/look-dev/shots.py → anchors.json:
+per frame the named points in 0–1 frame space, the subject box, day, stage, size, px per scene unit) and draws on top, in 2D:
+  labels    1–3 words + a token chip (colour + pattern, H5) + a leader line to a 6 px dot that tracks the anchor every frame; fade in
+            0.3 s at the spoken word (−0.1 s; `lead` shots −0.3 s), dwell ≥ 1.5 s Lesson / 1.0 s Short; Short: out when the voice moves
+            on; Lesson: leader + chip dim when the line ends, the text stays to the end of the idea (carried across a cut as a new entry
+            with `carry_of`); a label the shot sheet lists but the voice named in an EARLIER shot (an end hold, the payoff) shows for the
+            whole shot as a recall (`carry_of` + `recall`, no new onset); ≤ 3 at once (Short) / ≤ 6 (Lesson), the oldest leaves. Placed outside the subject's box, near edge ≤ 12 %
+            of the short side from the dot, inside the label band (bands.json), clear of the other labels + leaders; when no place is
+            outside the subject, it sits on it with `ctx_ok` and a warning (playbook §6b.2).
+  strings   day/stage stamp (from the anchors, so a count-back shows; "Adult" on the adult shot), scale bar ("0.1 mm"), one honesty
+            tag per shot (render.json overlay.tag, else the shot sheet's tag/tag_also by the §15 order), media tag on non-3D shots,
+            Lesson idea title (top-left; "Clinical link" on clinical shots; none on host shots), Part chip (render.json overlay.part),
+            legend chip (render.json shot overlay.legend, segment mode only).
+  rings     accent-ring spans from render.json (`ring`), for render_check MM6.
+In : <render>/<cut>-mix.json (final line starts), <render>/timings.json (final words), <shots>/shots-log.json + frames/<shot>/*.png
+     (+ anchors.json), content/E/episodes/<ep>/script.json + shots.json + render.json.
+Out: <render>/overlay.json (spec §5) and <render>/shots-ov/clips/<shot>.mp4 + shots-ov/shots-log.json — hand that log to renditions.py
+     (--shots-log <render>/shots-ov/shots-log.json). --preview: overlay.json + stills only (no clips). --stills: also one PNG per label at
+     full opacity + one per shot (<render>/overlay-stills/) for G-Art. Resumable: a clip with the same overlay hash is skipped.
+Usage: python tools/episode/overlay.py --cut lesson --render <render folder> [--shots <render>/shots] [--episode S1E01] [--only S13,S14]
+         [--stills] [--preview] [--force] [--debug] [--dry-run]
+       python tools/episode/overlay.py --selftest
+Exit 1 on any error (a label that can't be placed, a dwell under the limit, a missing anchor at the label's start …).
+EDIT: LABELS, TERM, STYLE, TIMING, TAG_ORDER below; bands in bands.json."""
+import json, math, re, subprocess, sys, time
+from pathlib import Path
+import rtools as R
+
+sys.path.insert(0, str(R.REPO / "tools/look-dev"))
+import shots as SH  # noqa: E402  (WORD: label → spoken word; PATTERN; scene tokens — one source with the renderer)
+
+BANDS = R.jload(R.HERE / "bands.json")
+TOK = {**SH.S.TOKENS_ALL}
+PAT = {**SH.PATTERN, "ctx": None, "accent": None, "noto": "diag"}
+# EDIT: label text → (anchor names in anchors.json, first that exists wins per side; chip tokens). N2 colour key.
+LABELS = {"Germ layers": (["mesoderm", "mesoderm_b"], ["ecto", "meso", "endo"]), "Epiblast": (["epiblast", "epiblast_b"], ["epi"]),
+          "Hypoblast": (["hypoblast", "hypoblast_b"], ["hypo"]), "Ectoderm": (["epiblast", "epiblast_b"], ["ecto"]),
+          "Mesoderm": (["mesoderm", "mesoderm_b"], ["meso"]), "Endoderm": (["endoderm", "endoderm_b"], ["endo"]),
+          "Primitive streak": (["streak"], ["ctx"]), "Primitive node": (["node"], ["ctx"]), "Notochord": (["notochord"], ["noto"]),
+          "Marked cell": (["cell"], ["accent"]), "Nucleus pulposus": (["nucleus"], ["noto"]),
+          "Sacrococcygeal teratoma": (["teratoma"], ["ctx"])}   # S21 diagram: its renderer writes the anchor
+TERM = {}                       # EDIT: label text → GLOSSARY term when it is not the text lower-cased
+FONT = R.REPO / "assets/fonts/atkinson-hyperlegible-next-latin-wght.woff2"   # EDIT: OFL, in the app already (titles: Josefin/Inter not yet in the registry)
+# EDIT: sizes in px at 1080 (Lesson: frame height; Short: frame width) — visual-style §1, §3, §12, §13, §15
+STYLE = {"label_cap": {"lesson": 32, "short": 40}, "title_cap": 48, "part_cap": 32, "tag_cap": 32, "stamp_cap": 32, "leader": 2, "leader_720": 3,
+         "dot": 6, "pad": 0.45, "scrim": (16, 16, 16, 196), "text": (245, 245, 245, 255), "edge": (16, 16, 16, 255), "dim": 0.4}
+# EDIT: timing (s) — D-107 / visual-style §12
+TIMING = {"fade": 0.3, "lead": 0.1, "lead_early": 0.3, "dwell": {"lesson": 1.5, "general": 1.5, "short": 1.0}, "after_line": 0.3,
+          "max_on": {"lesson": 6, "general": 6, "short": 3}}
+DIST = 0.12                     # near edge ≤ 12 % of the short side from the dot (MM2; render_check.DIST)
+TAG_ORDER = ["Not to scale", "Exaggerated for clarity", "Time compressed", "Simplified", "Colours illustrative"]   # §15
+MEDIA = {"diagram": "Diagram"}  # EDIT: shot kind → media tag (§13); 3D and host need none
+BARS_MM = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50]
+LESSON = ("lesson", "general")
+
+
+# ----------------------------------------------------------------------------------------------------------------- geometry
+def box_dist(pt, b):
+    dx = max(b[0] - pt[0], 0, pt[0] - b[2]); dy = max(b[1] - pt[1], 0, pt[1] - b[3])
+    return math.hypot(dx, dy)
+
+
+def overlap(a, b, m=0.0):
+    return a[0] < b[2] + m and b[0] < a[2] + m and a[1] < b[3] + m and b[1] < a[3] + m
+
+
+def near_pt(pt, b):
+    return [min(max(pt[0], b[0]), b[2]), min(max(pt[1], b[1]), b[3])]
+
+
+def seg_hits_box(p, q, b):
+    for k in range(33):
+        x, y = p[0] + (q[0] - p[0]) * k / 32, p[1] + (q[1] - p[1]) * k / 32
+        if b[0] < x < b[2] and b[1] < y < b[3]:
+            return True
+    return False
+
+
+def seg_cross(p1, p2, q1, q2):
+    o = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])  # noqa: E731
+    return o(p1, p2, q1) * o(p1, p2, q2) < 0 and o(q1, q2, p1) * o(q1, q2, p2) < 0
+
+
+def shift_in(b, reg):
+    """move box b (not resize) so it sits inside region reg"""
+    dx = max(reg[0] - b[0], 0) - max(b[2] - reg[2], 0); dy = max(reg[1] - b[1], 0) - max(b[3] - reg[3], 0)
+    return [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy]
+
+
+# ------------------------------------------------------------------------------------------------------------------ drawing
+class Ink:
+    """fonts + sizes for one frame size and cut"""
+    def __init__(self, W, H, cut):
+        from PIL import ImageFont
+        self.W, self.H, self.cut = W, H, cut
+        self.sc = (W if cut == "short" else H) / 1080.0
+        self._f = {}
+        ref = ImageFont.truetype(str(FONT), 200); ref.set_variation_by_name("Bold")
+        b = ref.getbbox("H"); self.cap_ratio = (b[3] - b[1]) / 200
+        ImageFont_ = ImageFont
+        self._mk = lambda px: ImageFont_.truetype(str(FONT), px)
+
+    def font(self, cap):
+        px = max(8, round(cap * self.sc / self.cap_ratio))
+        if px not in self._f:
+            f = self._mk(px); f.set_variation_by_name("Bold"); self._f[px] = f
+        return self._f[px]
+
+    def text_box(self, text, cap, chip=False):
+        f = self.font(cap); b = f.getbbox(text); c = cap * self.sc; pad = STYLE["pad"] * c
+        w = (b[2] - b[0]) + 2 * pad + (1.6 * c if chip else 0); h = c + 2 * pad + 0.35 * c
+        return w, h
+
+    def line_w(self):
+        return STYLE["leader_720"] if min(self.W, self.H) <= 720 else max(2, round(STYLE["leader"] * self.sc))
+
+
+def chip(tile, x, y, s, toks, a):
+    """token chip: colour + pattern (H5), drawn in its own square so the pattern never spills; the accent is a ring, never a fill (D-036)"""
+    from PIL import Image, ImageColor, ImageDraw
+    sq = Image.new("RGBA", (max(1, round(s)), max(1, round(s))), (0, 0, 0, 0)); dr = ImageDraw.Draw(sq); s = sq.size[0]; X, Y, x, y = x, y, 0, 0
+    n = len(toks)
+    for i, t in enumerate(toks):
+        x0 = x + s * i / n; x1 = x + s * (i + 1) / n
+        if t == "accent":
+            r = ImageColor.getrgb(TOK["accent"])
+            dr.ellipse([x + s * 0.12, y + s * 0.12, x + s * 0.88, y + s * 0.88], outline=r + (a,), width=max(2, round(s * 0.14)))
+            continue
+        r = ImageColor.getrgb(TOK.get(t, TOK["ctx"]))
+        dr.rectangle([x0, y, x1, y + s], fill=r + (a,))
+        p, st = PAT.get(t), max(3, s / 5)
+        ink = (255, 255, 255, round(a * 0.55)) if sum(r) < 380 else (20, 20, 20, round(a * 0.45))
+        k = 0.0
+        while k < s + (x1 - x0):
+            if p == "dots":
+                for j in range(int(s / st)):
+                    cx, cy = x0 + st / 2 + k, y + st / 2 + j * st
+                    if cx < x1:
+                        dr.ellipse([cx - st * 0.18, cy - st * 0.18, cx + st * 0.18, cy + st * 0.18], fill=ink)
+            elif p == "diag":
+                dr.line([(x0 + k, y + s), (x0 + k + s, y)], fill=ink, width=max(1, round(st * 0.25)))
+            elif p == "horiz" and k < s:
+                dr.line([(x0, y + k + st / 2), (x1, y + k + st / 2)], fill=ink, width=max(1, round(st * 0.25)))
+            elif p == "vert" and k < x1 - x0:
+                dr.line([(x0 + k + st / 2, y), (x0 + k + st / 2, y + s)], fill=ink, width=max(1, round(st * 0.25)))
+            k += st
+        dr.rectangle([x0, y, x1, y + s], outline=(16, 16, 16, a), width=1)
+    tile.alpha_composite(sq, (round(X), round(Y)))
+
+
+def draw_text_box(layer, ink, box, text, cap, alpha, toks=None, chip_alpha=1.0):
+    from PIL import Image, ImageDraw
+    if alpha <= 0.003:
+        return
+    c = cap * ink.sc; pad = STYLE["pad"] * c
+    x0, y0, x1, y1 = [round(v) for v in box]
+    tile = Image.new("RGBA", (max(1, x1 - x0), max(1, y1 - y0)), (0, 0, 0, 0)); dr = ImageDraw.Draw(tile)
+    sc = STYLE["scrim"]; dr.rounded_rectangle([0, 0, x1 - x0 - 1, y1 - y0 - 1], radius=round(c * 0.3), fill=sc[:3] + (round(sc[3] * alpha),))
+    tx = pad
+    if toks:
+        s = c * 1.15; chip(tile, pad, (y1 - y0 - s) / 2, s, toks, round(255 * alpha * chip_alpha)); tx = pad + 1.6 * c
+    f = ink.font(cap); b = f.getbbox(text)
+    dr.text((tx - b[0], (y1 - y0) / 2 - (b[1] + b[3]) / 2 + 0.05 * c), text, font=f, fill=STYLE["text"][:3] + (round(255 * alpha),))
+    layer.alpha_composite(tile, (x0, y0))
+
+
+def draw_leader(dr, ink, pts, dot, alpha):
+    if alpha <= 0.003:
+        return
+    w = ink.line_w(); e = STYLE["edge"][:3] + (round(255 * alpha),); t = STYLE["text"][:3] + (round(255 * alpha),)
+    if len(pts) > 1:
+        dr.line([tuple(p) for p in pts], fill=e, width=w + 2); dr.line([tuple(p) for p in pts], fill=t, width=w)
+    r = max(3, STYLE["dot"] * ink.sc / 2)
+    dr.ellipse([dot[0] - r - 1, dot[1] - r - 1, dot[0] + r + 1, dot[1] + r + 1], fill=e); dr.ellipse([dot[0] - r, dot[1] - r, dot[0] + r, dot[1] + r], fill=t)
+
+
+def draw_bar(dr, ink, x, y, px, alpha):
+    w = max(3, round(4 * ink.sc)); a = round(255 * alpha)
+    dr.rectangle([x - 1, y - 1, x + px + 1, y + w + 1], fill=STYLE["edge"][:3] + (a,)); dr.rectangle([x, y, x + px, y + w], fill=STYLE["text"][:3] + (a,))
+
+
+# ----------------------------------------------------------------------------------------------------------------- the track
+def regions(W, H, cut, legend=False, media=False):
+    """allowed label region + reserved blocks (px)"""
+    if cut == "short":
+        B = BANDS["short"]; s = B["safe"]
+        return [s["left"] * W, B["subject"][0] * H, (1 - s["right"]) * W, B["subject"][1] * H], []
+    B = BANDS["lesson"]; s = B["safe"]
+    res = [B["title_block"], B["stack_block"]] + ([B["legend_block"]] if legend else []) + ([B["media_block"]] if media else [])
+    return [s * W, s * H, (1 - s) * W, B["label_bottom"] * H], [[r[0] * W, r[1] * H, r[2] * W, r[3] * H] for r in res]
+
+
+def stamp_text(fr):
+    if not fr:
+        return None
+    if (fr.get("stage") or "").lower() == "adult" or (fr.get("day") == 0 and fr.get("size_mm") is None and fr.get("stage")):
+        return "Adult"
+    d = fr.get("day")
+    if d is None:
+        return None
+    t = f"Day {math.floor(d + 1e-6)}"
+    return t + (f" · {fr['stage']}" if fr.get("stage") else "")
+
+
+def pick_tag(meta, ov):
+    if ov.get("tag"):
+        return ov["tag"]
+    have = [t for t in (meta.get("tag"), meta.get("tag_also")) if t]
+    have.sort(key=lambda t: TAG_ORDER.index(t) if t in TAG_ORDER else 99)
+    return have[0] if have else None
+
+
+def build(cut, render, shots_dir, epdir, only=None):
+    """→ (overlay dict, per-shot draw plan). Pure: reads JSON, writes nothing."""
+    render, shots_dir, epdir = Path(render), Path(shots_dir), Path(epdir)
+    script = R.jload(epdir / "script.json"); metas = {s["id"]: s for s in R.jload(epdir / "shots.json")["shots"]}
+    rj = R.jload(epdir / "render.json"); rshots = rj.get("shots", {}); rov = rj.get("overlay", {})
+    mix = R.jload(render / f"{cut}-mix.json"); tim = R.jload(render / "timings.json"); log = R.jload(shots_dir / "shots-log.json")
+    fps = log["fps"]; W, H = log["size"]; S = min(W, H); errs, warns = [], []
+    lines = script["scripts"][cut]; mstart = {l["id"]: l for l in mix.get("lines", [])}
+    words = []   # (norm word, t0, t1, line id, shot)
+    for ln in lines:
+        m, T = mstart.get(ln["id"]), (tim.get("lines") or {}).get(ln["id"])
+        if m and T:
+            words += [(w, m["start"] + a, m["start"] + b, ln["id"], ln["shot"]) for w, a, b in T["w"]]
+    lend = {i: m["end"] for i, m in mstart.items()}
+    # ideas → segment spans on the final timeline
+    ideas = []
+    for I in (script.get("ideas") or {}).get(cut, []):
+        if I["from"] in mstart:
+            ideas.append({"id": I["id"], "title": I.get("title"), "t0": mstart[I["from"]]["start"]})
+    for k, I in enumerate(ideas):
+        I["t1"] = ideas[k + 1]["t0"] if k + 1 < len(ideas) else float(mix.get("dur_s", 1e9))
+    idea_at = lambda t: next((I for I in ideas if I["t0"] - 1e-6 <= t < I["t1"]), None)  # noqa: E731
+    # clips on the picture clock
+    clips, t = [], 0.0
+    for s in log["shots"]:
+        n = s.get("frame_count") or (s["frames"][1] - s["frames"][0] + 1)
+        clips.append({"id": s["id"], "t0": t, "t1": t + n / fps, "n": n, "rec": s}); t += n / fps
+    for c in clips:
+        first = next((ln for ln in lines if ln["shot"] == c["id"] and ln["id"] in mstart), None)
+        if first and abs(mstart[first["id"]]["start"] - c["t0"]) > 1.5 / fps:
+            warns.append(f"{c['id']}: picture starts at {c['t0']:.2f} s, its first line at {mstart[first['id']]['start']:.2f} s — shot plan older than the final voice (re-plan with --timings)")
+    ov = {"spec": 1, "cut": cut, "size": [W, H], "fps": fps, "labels": [], "rings": [], "focus": [], "strings": [], "burned_captions": cut == "short",
+          "tool": f"tools/episode/overlay.py @ {R.git_sha()}", "bands": "tools/episode/bands.json"}
+    ink = Ink(W, H, cut); plan = {}
+    capL = STYLE["label_cap"]["short" if cut == "short" else "lesson"]
+    n_id = 0; prev = {}   # label text → last entry (for Lesson carry)
+    for c in clips:
+        sid = c["id"]; meta = metas.get(sid, {}); sov = (rshots.get(f"{sid}_{cut}") or rshots.get(sid) or {}).get("overlay", {})
+        an = R.jload(shots_dir / "frames" / sid / "anchors.json", {}) if (shots_dir / "frames" / sid / "anchors.json").exists() else {}
+        frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
+        fkeys = sorted(frames)
+        fr_at = lambda tt, c=c, fkeys=fkeys, frames=frames: frames[fkeys[min(len(fkeys) - 1, max(0, int(round((tt - c["t0"]) * fps))))]] if fkeys else None  # noqa: E731
+        sp = {"labels": [], "strings": []}; plan[sid] = sp
+        legend = sov.get("legend"); media = MEDIA.get(meta.get("kind"))
+        region, reserved = regions(W, H, cut, bool(legend), bool(media))
+        if cut == "short" and fkeys:   # framing vs the D-119 bands (R1a notes: SS1 at the action rail, S02c/S05 fill the frame) — R1b moves cameras in render.json
+            B = BANDS["short"]; bbs = [frames[k]["bbox"] for k in fkeys if frames[k].get("bbox")]
+            if bbs:
+                x1 = max(b[2] for b in bbs); y0 = min(b[1] for b in bbs); y1 = max(b[3] for b in bbs)
+                if x1 > 1 - B["safe"]["right"] + 1e-3:
+                    warns.append(f"{sid}: subject reaches the action rail (right edge at {x1:.0%} > {1 - B['safe']['right']:.0%})")
+                if y1 > B["subject"][1] + 1e-3 or y0 < B["axes"][0] - 1e-3:
+                    warns.append(f"{sid}: subject runs {y0:.0%}–{y1:.0%}, outside the {B['axes'][0]:.0%}–{B['subject'][1]:.0%} room (top-left block, captions at {B['caption'][0]:.0%})")
+        # rings (render.json `ring`, any non-zero span of a segment)
+        for sg in (rshots.get(f"{sid}_{cut}") or rshots.get(sid) or {}).get("segs", []):
+            rg = sg.get("ring")
+            if rg and (not isinstance(rg, list) or any(v for _, v in rg)):
+                f0, f1 = sg.get("f", [0, 1]); ov["rings"].append({"t0": round(c["t0"] + f0 * (c["t1"] - c["t0"]), 3), "t1": round(c["t0"] + f1 * (c["t1"] - c["t0"]), 3), "shot": sid})
+        # labels
+        names = meta.get("labels_general", meta.get("labels", [])) if cut == "general" else meta.get("labels", [])
+        if names and not fkeys:
+            errs.append(f"{sid}: {len(names)} label(s) but no anchors.json in {shots_dir / 'frames' / sid}"); names = []
+        sw = [w for w in words if w[4] == sid]
+        for text in names:
+            if text not in LABELS:
+                errs.append(f"{sid}: label '{text}' has no anchor/chip entry in overlay.LABELS"); continue
+            rx = re.compile(SH.WORD.get(text, re.escape(text.split()[-1])), re.I)
+            hit = next((w for w in sw if rx.search(w[0])), None)
+            carry = recall = None
+            if hit is None:
+                p = prev.get(text)
+                if cut in LESSON and p and p["_shot_end"] and abs(p["t_out"] - c["t0"]) < 1e-3 and idea_at(c["t0"] + 1e-3) is idea_at(p["t_full"]):
+                    carry = p         # the same label, still on, continued after the cut
+                elif p:
+                    recall = p        # named in an earlier shot, shown here by state (an end hold, the payoff): no new onset
+                else:
+                    warns.append(f"{sid}: '{text}' is not spoken in this shot and not named earlier in the cut — not drawn"); continue
+            if carry:
+                t_in = t_full = c["t0"]; dim_at = c["t0"]; ln_end = c["t0"]
+            elif recall:
+                t_in = c["t0"]; t_full = t_in + TIMING["fade"]; dim_at = c["t1"]; ln_end = c["t1"]
+            else:
+                lead = TIMING["lead_early"] if sov.get("lead") is True or text in (sov.get("lead") or []) else TIMING["lead"]
+                t_in = max(c["t0"], hit[1] - lead); t_full = t_in + TIMING["fade"]; ln_end = lend.get(hit[3], hit[2])
+                dim_at = ln_end + TIMING["after_line"]
+            if recall:
+                want = c["t1"]
+            elif cut == "short":
+                want = max(t_full + TIMING["dwell"]["short"], ln_end + TIMING["after_line"])
+            else:
+                I = idea_at(t_full); want = I["t1"] if I else c["t1"]
+            t_out = min(want, c["t1"]); shot_end = want > c["t1"] - 1e-6
+            n_id += 1
+            lb = {"id": f"lb{n_id}", "shot": sid, "text": text, "term": TERM.get(text, text.lower()), "t_in": round(t_in, 3), "t_full": round(t_full, 3),
+                  "t_out": round(t_out, 3), "anchor": None, "_shot_end": shot_end, "_toks": LABELS[text][1], "_dim": round(dim_at, 3)}
+            if carry or recall:
+                src = carry or recall
+                lb["carry_of"] = src.get("carry_of") or src["id"]
+                if recall:
+                    lb["recall"] = True
+            elif hit[3] and next((ln for ln in lines if ln["id"] == hit[3]), {}).get("kind") == "primer":
+                lb["primer"] = True
+            if cut in LESSON:
+                lb["dim_at"] = lb["_dim"]
+            # ≤ N on screen: the oldest leaves
+            on = sorted([x for x in ov["labels"] if x["t_in"] <= t_in < x["t_out"]], key=lambda x: x["t_in"])
+            while len(on) >= TIMING["max_on"][cut]:
+                old = on.pop(0); old["t_out"] = round(max(old["t_full"], t_in), 3); old["_shot_end"] = False
+            # place at t_full
+            fr = fr_at(t_full); A = (fr or {}).get("anchors", {})
+            keys = [k for k in LABELS[text][0] if k in A]
+            if not keys:
+                errs.append(f"{sid}: '{text}' — no anchor {LABELS[text][0]} at {t_full:.2f} s"); n_id -= 1; continue
+            bb = fr.get("bbox"); subj = [bb[0] * W, bb[1] * H, bb[2] * W, bb[3] * H] if bb else None
+            bw, bh = ink.text_box(text, capL, chip=True)
+            live = [x for x in ov["labels"] if x["t_in"] < t_out + 0.3 and t_in < x["t_out"] + 0.3]
+            best = None
+            for key in keys:
+                dot = [A[key][0] * W, A[key][1] * H]
+                ctr = [(subj[0] + subj[2]) / 2, (subj[1] + subj[3]) / 2] if subj else [W / 2, H / 2]
+                away = [dot[0] - ctr[0], dot[1] - ctr[1]]; na = math.hypot(*away) or 1
+                for ang in range(0, 360, 30):
+                    u = [math.cos(math.radians(ang)), math.sin(math.radians(ang))]
+                    for g in (0.02, 0.04, 0.06, 0.08, 0.10):
+                        gap = g * S
+                        cx = dot[0] + u[0] * gap + (bw / 2 if u[0] > 0.3 else -bw / 2 if u[0] < -0.3 else 0)
+                        cy = dot[1] + u[1] * gap + (bh / 2 if u[1] > 0.3 else -bh / 2 if u[1] < -0.3 else 0)
+                        b = [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2]
+                        if not (region[0] <= b[0] and b[2] <= region[2] and region[1] <= b[1] and b[3] <= region[3]):
+                            continue
+                        if any(overlap(b, r) for r in reserved):
+                            continue
+                        d = box_dist(dot, b)
+                        if d > (DIST - 0.005) * S or box_dist(dot, b) == 0:
+                            continue
+                        q = near_pt(dot, b); ld = [dot, q]
+                        bad = False
+                        for x in live:
+                            if overlap(b, x["box"], 4) or seg_hits_box(dot, q, x["box"]) or seg_hits_box(x["dot"], (x.get("leader") or [x["dot"]])[-1], b) \
+                                    or seg_cross(dot, q, x["dot"], (x.get("leader") or [x["dot"]])[-1]):
+                                bad = True; break
+                        if bad:
+                            continue
+                        on_subj = bool(subj) and overlap(b, subj)
+                        score = (on_subj, round(d / S, 3), -(u[0] * away[0] + u[1] * away[1]) / na)
+                        if best is None or score < best[0]:
+                            best = (score, key, dot, b, ld, on_subj)
+            if not best:
+                errs.append(f"{sid}: no place for '{text}' at {t_full:.2f} s (band, distance ≤ {DIST:.0%}, other labels)"); n_id -= 1; continue
+            _, key, dot, b, ld, on_subj = best
+            lb.update(anchor=key, dot=[round(v, 1) for v in dot], box=[round(v, 1) for v in b], leader=[[round(v, 1) for v in p] for p in ld],
+                      _off=[b[0] - dot[0], b[1] - dot[1]], _region=region)
+            if subj:
+                lb["subject"] = [round(v, 1) for v in subj]
+            if on_subj:
+                lb["ctx_ok"] = True
+                warns.append(f"{sid}: '{text}' sits on the subject (no place outside it within {DIST:.0%}) — ctx_ok; G-Art checks the dimming")
+            if lb["t_out"] - lb["t_full"] < TIMING["dwell"][cut] - 1e-6 and not lb.get("carry_of"):
+                errs.append(f"{sid}: '{text}' dwell {lb['t_out'] - lb['t_full']:.2f} s < {TIMING['dwell'][cut]} s (shot ends at {c['t1']:.2f} s)")
+            ov["labels"].append(lb); sp["labels"].append(lb); prev[text] = lb
+        # strings: stamp (+ scale bar), tag, media, title, part, legend
+        if fkeys:
+            run_t, run_s = None, None
+            for k in fkeys + [None]:
+                txt = stamp_text(frames[k]) if k is not None else None
+                tt = c["t0"] + (fkeys.index(k) if k is not None else len(fkeys)) / fps
+                if txt != run_s:
+                    if run_s:
+                        sp["strings"].append({"text": run_s, "kind": "stamp", "t0": round(run_t, 3), "t1": round(tt, 3), "slot": "stamp"})
+                    run_t, run_s = tt, txt
+            mid = frames[fkeys[len(fkeys) // 2]]; mpu = an.get("mm_per_unit"); ppu = mid.get("px_per_unit")
+            if mpu and ppu:
+                ppm = ppu / mpu; lo, hi = 0.06 * W, 0.16 * W
+                mm = next((m for m in BARS_MM if lo <= m * ppm <= hi), None) or min(BARS_MM, key=lambda m: abs(m * ppm - 0.1 * W))
+                txt = f"{mm:g} mm"
+                sp["strings"].append({"text": txt, "kind": "stamp", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "bar", "_mm": mm, "_mpu": mpu})
+            elif meta.get("kind", "").startswith("3D"):
+                warns.append(f"{sid}: no scale bar (anchors.json has no mm_per_unit) — needs a cm bar by hand (shot sheet)")
+        tag = pick_tag(meta, sov)
+        if tag:
+            sp["strings"].append({"text": tag, "kind": "tag", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "tag"})
+        if media:
+            sp["strings"].append({"text": media, "kind": "tag", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "media"})
+        if legend:
+            sp["strings"].append({"text": legend, "kind": "legend", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "legend"})
+        if cut in LESSON and meta.get("kind") != "host":
+            if meta.get("clinical"):
+                sp["strings"].append({"text": "Clinical link", "kind": "tag", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "title"})
+            else:
+                for I in ideas:
+                    a_, b_ = max(I["t0"], c["t0"]), min(I["t1"], c["t1"])
+                    if b_ > a_ + 1e-3 and I.get("title"):
+                        sp["strings"].append({"text": I["title"], "kind": "title", "t0": round(a_, 3), "t1": round(b_, 3), "slot": "title", "_fade": abs(a_ - I["t0"]) < 1e-3})
+            if rov.get("part"):
+                sp["strings"].append({"text": rov["part"], "kind": "part", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "part"})
+        ov["strings"] += [{k: v for k, v in s.items() if not k.startswith("_") and k != "slot"} for s in sp["strings"]]
+    if cut in LESSON and not rov.get("part"):
+        warns.append("no Part chip: render.json has no overlay.part (owner names it, e.g. 'Gastrulation · Part 1')")
+    # merge runs of the same string across cuts (title, stamp, tag) for the track
+    merged = []
+    for s in ov["strings"]:
+        m = next((x for x in reversed(merged) if x["text"] == s["text"] and x["kind"] == s["kind"] and abs(x["t1"] - s["t0"]) < 1e-3), None)
+        if m:
+            m["t1"] = s["t1"]
+        else:
+            merged.append(dict(s))
+    ov["strings"] = merged
+    if only:
+        plan = {k: v for k, v in plan.items() if k in only}
+    ov["warnings"], ov["errors"] = warns, errs
+    return ov, plan, clips, ink
+
+
+def clean(ov):
+    out = json.loads(json.dumps(ov, default=str))
+    for lb in out["labels"]:
+        for k in [k for k in lb if k.startswith("_")]:
+            del lb[k]
+    return out
+
+
+# ----------------------------------------------------------------------------------------------------------------- frames
+def alpha_of(lb, t):
+    f = TIMING["fade"]
+    if t < lb["t_in"] - 1e-6:
+        return 0.0
+    if t < lb["t_full"]:
+        return (t - lb["t_in"]) / max(1e-6, lb["t_full"] - lb["t_in"])
+    if t <= lb["t_out"] or lb["_shot_end"]:
+        return 1.0
+    return max(0.0, 1 - (t - lb["t_out"]) / f)
+
+
+def compose(img, t, sid, plan, ink, cut, frame, checks):
+    """draw everything live at time t on one RGBA frame (in place)"""
+    from PIL import Image, ImageDraw
+    W, H = img.size; layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(layer)
+    sp = plan[sid]; A = (frame or {}).get("anchors", {})
+    live = []
+    for lb in sp["labels"]:
+        a = alpha_of(lb, t)
+        if a <= 0:
+            continue
+        p = A.get(lb["anchor"])
+        if p is None:
+            checks.append(f"{sid} {lb['id']}: anchor '{lb['anchor']}' missing at {t:.2f} s — label hidden"); continue
+        dot = [p[0] * W, p[1] * H]
+        b = shift_in([dot[0] + lb["_off"][0], dot[1] + lb["_off"][1], dot[0] + lb["_off"][0] + (lb["box"][2] - lb["box"][0]), dot[1] + lb["_off"][1] + (lb["box"][3] - lb["box"][1])], lb["_region"])
+        d = box_dist(dot, b)
+        if d > DIST * min(W, H) + 0.5:
+            checks.append(f"{sid} {lb['id']}: text {d:.0f} px from its dot at {t:.2f} s > {DIST:.0%} (the anchor moved toward the frame edge)")
+        live.append((lb, dot, b, a))
+    for i, (x, _, bx, _) in enumerate(live):
+        for y, _, by, _ in live[i + 1:]:
+            if overlap(bx, by):
+                checks.append(f"{sid} {x['id']}+{y['id']}: boxes overlap at {t:.2f} s")
+    for lb, dot, b, a in live:
+        dim = STYLE["dim"] if cut in LESSON and t >= lb.get("_dim", 1e9) else 1.0
+        draw_leader(dr, ink, [dot, near_pt(dot, b)], dot, a * dim)
+    for lb, dot, b, a in live:
+        dim = STYLE["dim"] if cut in LESSON and t >= lb.get("_dim", 1e9) else 1.0
+        draw_text_box(layer, ink, b, lb["text"], STYLE["label_cap"]["short" if cut == "short" else "lesson"], a, lb["_toks"], dim)
+    # strings
+    sh = BANDS["short"]; ls = BANDS["lesson"]; sc = ink.sc
+    for s in sp["strings"]:
+        if not s["t0"] - 1e-6 <= t < s["t1"] + 1e-6:
+            continue
+        a = min(1.0, (t - s["t0"]) / TIMING["fade"]) if s.get("_fade") else 1.0
+        slot = s["slot"]
+        cap = {"title": STYLE["title_cap"], "part": STYLE["part_cap"]}.get(slot, STYLE["tag_cap"] if s["kind"] == "tag" else STYLE["stamp_cap"])
+        if slot == "title" and s["kind"] == "tag":
+            cap = STYLE["title_cap"]
+        w, h = ink.text_box(s["text"], cap)
+        if cut == "short":
+            x = sh["safe"]["left"] * W
+            y = {"title": sh["title"][0] * H, "stamp": sh["stamp"][0] * H, "legend": sh["legend"][0] * H, "bar": sh["axes"][1] * H - h,
+                 "tag": sh["tag"][0] * H, "media": sh["tag"][0] * H, "part": sh["title"][0] * H}.get(slot, sh["tag"][0] * H)
+        else:
+            x = ls["safe"] * W; bot = ls["stack_bottom"] * H
+            y = {"title": ls["safe"] * H, "part": ls["safe"] * H + ink.text_box("Ag", STYLE["title_cap"])[1] + 0.01 * H, "bar": bot - h,
+                 "tag": bot - h, "stamp": bot - 2 * h - 0.01 * H, "legend": ls["safe"] * H, "media": bot - h}.get(slot, bot - h)
+            if slot == "legend" or slot == "media":
+                x = (1 - ls["safe"]) * W - w
+        if slot == "bar":
+            px = s["_mm"] / s["_mpu"] * (frame or {}).get("px_per_unit", 0)
+            if px <= 0:
+                continue
+            bx = x; draw_bar(dr, ink, bx + 0.4 * h, y + h * 0.5, px, a)
+            draw_text_box(layer, ink, [bx + 0.6 * h + px, y, bx + 0.6 * h + px + w, y + h], s["text"], cap, a)
+            continue
+        if slot == "tag":
+            bar = next((q for q in sp["strings"] if q["slot"] == "bar" and q["t0"] - 1e-6 <= t < q["t1"] + 1e-6), None)
+            if bar and cut in LESSON:   # tag beside the scale bar on one row (§10 (a), §15)
+                px = bar["_mm"] / bar["_mpu"] * (frame or {}).get("px_per_unit", 0); bw, _ = ink.text_box(bar["text"], STYLE["stamp_cap"])
+                x += 0.6 * h + px + bw + 0.4 * h
+        if s["kind"] == "stamp" and slot == "stamp" and cut in LESSON:
+            y = bot - 2 * h - 0.01 * H
+        draw_text_box(layer, ink, [x, y, x + w, y + h], s["text"], cap, a)
+    img.alpha_composite(layer)
+
+
+def frames_of(shots_dir, sid):
+    fd = Path(shots_dir) / "frames" / sid
+    return sorted(fd.glob("[0-9]*.png"), key=lambda p: int(p.stem))
+
+
+def encode(frames_iter, n, W, H, fps, out):
+    R.need("ffmpeg")
+    from shots_render import CLIP_CRF
+    out.parent.mkdir(parents=True, exist_ok=True)
+    p = subprocess.Popen(R.FF + ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", str(CLIP_CRF),
+                                 "-preset", "medium", "-pix_fmt", "yuv420p", "-frames:v", str(n), str(out)], stdin=subprocess.PIPE)
+    k = 0
+    for im in frames_iter:
+        p.stdin.write(im.convert("RGB").tobytes()); k += 1
+    p.stdin.close()
+    if p.wait() != 0:
+        raise SystemExit(f"ffmpeg failed on {out}")
+    return k
+
+
+def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, preview=False, force=False, dry=False):
+    from PIL import Image
+    render = Path(render); shots_dir = Path(shots_dir or render / "shots"); epdir = Path(epdir or R.REPO / "content/E/episodes/S1E01")
+    ov, plan, clips, ink = build(cut, render, shots_dir, epdir, only)
+    W, H = ov["size"]; fps = ov["fps"]; checks = []
+    out_ov = clean(ov)
+    print(f"{cut}: {len(ov['labels'])} labels, {len(ov['strings'])} strings, {len(ov['rings'])} rings · {len(ov['warnings'])} warnings · {len(ov['errors'])} errors")
+    for w in ov["warnings"]:
+        print("WARN", w)
+    for e in ov["errors"]:
+        print("ERROR", e)
+    if dry:
+        return {"overlay": out_ov, "errors": ov["errors"], "checks": []}
+    R.jsave(render / "overlay.json", out_ov)
+    ovdir = render / "shots-ov"; log = R.jload(shots_dir / "shots-log.json")
+    olog = R.jload(ovdir / "shots-log.json", {"shots": []}) if (ovdir / "shots-log.json").exists() else {"shots": []}
+    have = {s["id"]: s for s in olog.get("shots", [])}; recs = []
+    for c in clips:
+        sid = c["id"]; anp = shots_dir / "frames" / sid / "anchors.json"
+        an = R.jload(anp) if anp.exists() else {}; frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
+        pngs = frames_of(shots_dir, sid)
+        h = R.sha_text(json.dumps({k: v for k, v in plan.get(sid, {}).items()}, default=str, sort_keys=True), c["rec"].get("plan_hash"), c["rec"].get("rendered"), Path(__file__).read_bytes())[:16]
+        rec = dict(c["rec"], clip=f"clips/{sid}.mp4", overlay_hash=h, overlay_src=str((shots_dir / c["rec"]["clip"]).resolve()))
+        clip = ovdir / "clips" / f"{sid}.mp4"
+        tt = lambda k, c=c: c["t0"] + k / fps  # noqa: E731
+        fr_of = lambda k, frames=frames, pngs=pngs: frames.get(int(pngs[k].stem)) if k < len(pngs) else None  # noqa: E731
+        if stills and sid in plan:
+            sd = render / "overlay-stills"; sd.mkdir(parents=True, exist_ok=True)
+            picks = [(lb["id"] + "-" + re.sub(r"\W+", "_", lb["text"]), lb["t_full"] + 0.05) for lb in plan[sid]["labels"]] + [("mid", (c["t0"] + c["t1"]) / 2)]
+            for name, at in picks:
+                k = min(len(pngs) - 1, max(0, int((at - c["t0"]) * fps)))
+                if pngs:
+                    im = Image.open(pngs[k]).convert("RGBA"); compose(im, tt(k), sid, plan, ink, cut, fr_of(k), checks)
+                    im.convert("RGB").save(sd / f"{sid}-{name}.png")
+        if preview or (only and sid not in only):
+            if sid in have:
+                recs.append(have[sid])
+            continue
+        if not force and sid in have and have[sid].get("overlay_hash") == h and clip.exists():
+            print(f"skip {sid} (same overlay)"); recs.append(have[sid]); continue
+        if len(pngs) != c["n"]:
+            ov["errors"].append(f"{sid}: {len(pngs)} frames on disk, the log says {c['n']}"); continue
+
+        def gen(sid=sid, pngs=pngs):
+            for k, pth in enumerate(pngs):
+                im = Image.open(pth).convert("RGBA")
+                if im.size != (W, H):
+                    im = im.resize((W, H))
+                if plan.get(sid):
+                    compose(im, tt(k), sid, plan, ink, cut, fr_of(k), checks)
+                yield im
+        t0 = time.time(); k = encode(gen(), len(pngs), W, H, fps, clip)
+        print(f"  {sid}: {k} frames composited in {time.time() - t0:.1f} s")
+        recs.append(rec)
+    if not preview:
+        order = [c["id"] for c in clips]; byid = {r["id"]: r for r in recs}
+        R.jsave(ovdir / "shots-log.json", dict(log, shots=[byid[i] for i in order if i in byid], errors=list(log.get("errors", [])) + ov["errors"],
+                                               overlay=R.sha256(render / "overlay.json"), tool=f"tools/episode/overlay.py @ {R.git_sha()}"))
+    seen = []
+    for m in checks:
+        key = re.sub(r" at [\d.]+ s.*", "", m)
+        if key not in [re.sub(r" at [\d.]+ s.*", "", x) for x in seen]:
+            seen.append(m)
+    for m in seen:
+        print("WARN frame:", m)
+    if seen:
+        out_ov["warnings"] += [f"frame: {m}" for m in seen]; R.jsave(render / "overlay.json", out_ov)
+    return {"overlay": out_ov, "errors": ov["errors"], "checks": seen}
+
+
+# ----------------------------------------------------------------------------------------------------------------- selftest
+def selftest():
+    import numpy as np
+    from PIL import Image
+    T = R.Selftest("overlay"); d = T.tmp
+    import render_check as RC
+
+    def world(cut, W, H, labels_by_shot, day=(15, 15), lines_by_shot=None, n=(45, 60), tag="Not to scale", tag2=None, rov=None, sov=None, anchors_missing=False):
+        ep = d / f"ep-{cut}-{W}"; rd = d / f"render-{cut}-{W}"; sd = rd / "shots"
+        for p in (ep, sd):
+            p.mkdir(parents=True, exist_ok=True)
+        fps = 30; ids = list(labels_by_shot)
+        lines_by_shot = lines_by_shot or {s: [f"{s} the {' and '.join(w.lower() for w in labels_by_shot[s]) or 'disc'} forms here now"] for s in ids}
+        sc, ml, tl, t = [], [], {}, 0.0
+        log = {"spec": 1, "cut": cut, "fps": fps, "size": [W, H], "preview": False, "plan_ids": ids, "shots": [], "errors": []}
+        for k, s in enumerate(ids):
+            dur = n[k] / fps; lines = lines_by_shot[s]; per = dur / len(lines)
+            for j, text in enumerate(lines):
+                lid = f"{s}L{j}"; st = t + j * per; ws = text.split(); step = (per - 0.4) / len(ws)
+                sc.append({"id": lid, "shot": s, "text": text, "hold": 0.0, "kind": "primer" if s == ids[0] and j == 0 else "narration"})
+                ml.append({"id": lid, "start": round(st, 3), "end": round(st + per - 0.3, 3)})
+                tl[lid] = {"w": [[w, round(0.1 + i * step, 3), round(0.1 + (i + 1) * step - 0.02, 3)] for i, w in enumerate(ws)]}
+            fd = sd / "frames" / s; fd.mkdir(parents=True, exist_ok=True)
+            fr = {}
+            for i in range(n[k]):
+                Image.new("RGB", (W, H), (60 + 40 * k, 70, 90)).save(fd / f"{i + 1:05d}.png")
+                u = i / max(1, n[k] - 1); dd = day[0] + (day[1] - day[0]) * u if k == len(ids) - 1 else day[0]
+                A = {"mesoderm": [0.33 + 0.02 * u, 0.5], "epiblast": [0.5, 0.40], "endoderm": [0.66, 0.58], "streak": [0.5, 0.5], "node": [0.5, 0.45], "cell": [0.46, 0.52]}
+                if anchors_missing:
+                    A = {}
+                fr[str(i + 1)] = {"anchors": A, "bbox": [0.3, 0.38, 0.7, 0.62], "day": dd, "stage": None, "size_mm": 0.4, "px_per_unit": 0.2 * W, "share": 0.24}
+            (fd / "anchors.json").write_text(json.dumps({"shot": s, "fps": fps, "size": [W, H], "mm_per_unit": 0.1, "frames": fr}))
+            log["shots"].append({"id": s, "engine": "fake", "frames": [1, n[k]], "frame_count": n[k], "clip": f"clips/{s}.mp4", "size": [W, H], "plan_hash": "x", "preview": False})
+            t += dur
+        R.jsave(sd / "shots-log.json", log)
+        ideas = [{"id": "i1", "from": sc[0]["id"], "to": sc[-1]["id"], "title": "Three layers"}]
+        R.jsave(ep / "script.json", {"scripts": {cut: sc}, "ideas": {cut: ideas} if cut != "short" else {}})
+        R.jsave(ep / "shots.json", {"shots": [{"id": s, "kind": "3D", "labels": labels_by_shot[s], "tag": tag, **({"tag_also": tag2} if tag2 else {})} for s in ids]})
+        R.jsave(ep / "render.json", {"shots": {s: {"segs": [{"f": [0, 1], "ring": "cell"}], **({"overlay": sov} if sov else {})} for s in ids}, **({"overlay": rov} if rov else {})})
+        R.jsave(rd / f"{cut}-mix.json", {"cut": cut, "dur_s": round(t, 3), "lines": ml, "ideas": []})
+        R.jsave(rd / "timings.json", {"lines": tl})
+        return ep, rd, sd
+
+    # 1. Lesson: two labels in one shot, carried into the next shot
+    ep, rd, sd = world("lesson", 640, 360, {"A1": ["Mesoderm", "Endoderm"], "A2": ["Mesoderm"]}, day=(17, 16),
+                       lines_by_shot={"A1": ["the mesoderm and the endoderm form now"], "A2": ["it keeps on going over there"]}, n=(120, 75), rov={"part": "Test · Part 1"})
+    r = run("lesson", rd, sd, ep, dry=True)
+    T.check("dry run writes nothing", not (rd / "overlay.json").exists() and not (rd / "shots-ov").exists())
+    r = run("lesson", rd, sd, ep, stills=True)
+    o = R.jload(rd / "overlay.json"); L = o["labels"]
+    T.check("overlay.json spec 1 + size + fps", o.get("spec") == 1 and o["size"] == [640, 360] and o["fps"] == 30, o.get("size"))
+    T.check("no errors on a clean world", not r["errors"], r["errors"])
+    T.check("labels: 2 spoken + 1 carried across the cut", [x["text"] for x in L] == ["Mesoderm", "Endoderm", "Mesoderm"] and L[2].get("carry_of") == L[0]["id"], L)
+    T.check("carry starts at the cut at full opacity", abs(L[2]["t_in"] - 4.0) < 1e-3 and L[2]["t_in"] == L[2]["t_full"], L[2])
+    on_meso = 0.0 + 0.1 + 1 * ((4.0 - 0.4) / 7)
+    T.check("fade-in 0.1 s before the spoken word (MM3 window)", abs(L[0]["t_in"] - (on_meso - 0.1)) < 0.02, (L[0]["t_in"], on_meso))
+    T.check("Lesson: leader + chip dim when the line ends (dim_at)", "dim_at" in L[0] and L[0]["dim_at"] < L[0]["t_out"] + 1e-6, L[0])
+    S_ = 360
+    T.check("every label's near edge ≤ 12 % of the short side", all(box_dist(x["dot"], x["box"]) <= 0.12 * S_ for x in L), [box_dist(x["dot"], x["box"]) for x in L])
+    T.check("boxes of labels on screen together don't overlap", not overlap(L[0]["box"], L[1]["box"]), (L[0]["box"], L[1]["box"]))
+    T.check("Lesson labels stay above the bottom 15 % and inside the 5 % safe area", all(x["box"][3] <= 0.85 * 360 and x["box"][0] >= 32 for x in L))
+    T.check("Lesson labels outside the subject box (or ctx_ok)", all(not overlap(x["box"], x["subject"]) or x.get("ctx_ok") for x in L))
+    kinds = {(s["kind"], s["text"]) for s in o["strings"]}
+    T.check("stamp counts back 17 → 16 on the second shot", ("stamp", "Day 17") in kinds and ("stamp", "Day 16") in kinds, kinds)
+    T.check("scale bar string (mm) + tag + title + Part chip", ("tag", "Not to scale") in kinds and ("title", "Three layers") in kinds and ("part", "Test · Part 1") in kinds
+            and any(k == "stamp" and t.endswith(" mm") for k, t in kinds), kinds)
+    T.check("rings from render.json for MM6", len(o["rings"]) == 2)
+    scr = R.jload(ep / "script.json"); scr["scripts"]["lesson"] = scr["scripts"]["lesson"]
+    mix = R.jload(rd / "lesson-mix.json"); tim = R.jload(rd / "timings.json")
+    rc = RC.check("lesson", scr, o, tim, mix, only={"MM1", "MM2", "MM3", "MM4", "MM6"})
+    T.check("render_check MM1–MM4 + MM6 pass on the track (carried label not onset-checked)", all(rc["items"][k]["auto"] == "pass" for k in ("MM1", "MM2", "MM3", "MM4", "MM6")),
+            {k: rc["items"][k]["fails"] for k in rc["items"] if rc["items"][k]["auto"] == "fail"})
+    olog = R.jload(rd / "shots-ov/shots-log.json")
+    T.check("shots-ov log: same shots, clips in shots-ov/clips", [s["id"] for s in olog["shots"]] == ["A1", "A2"] and all((rd / "shots-ov" / s["clip"]).exists() for s in olog["shots"]))
+    p = R.probe(rd / "shots-ov/clips/A1.mp4")
+    T.check("clip: plan size + frame count kept", (p["width"], p["height"]) == (640, 360) and abs(p["duration"] - 4.0) < 0.05, p)
+    f_on = R.grab_frame(rd / "shots-ov/clips/A1.mp4", L[0]["t_full"] + 0.4).astype(float); f_off = R.grab_frame(rd / "shots-ov/clips/A1.mp4", 0.02).astype(float)
+    b = [int(v) for v in L[0]["box"]]
+    T.check("the label is drawn in its box (frame differs from before its fade-in)", float(abs(f_on[b[1]:b[3], b[0]:b[2]] - f_off[b[1]:b[3], b[0]:b[2]]).mean()) > 8)
+    T.check("--stills: one PNG per label + one per shot", len(list((rd / "overlay-stills").glob("*.png"))) == 5, sorted(x.name for x in (rd / "overlay-stills").glob("*.png")))
+    r2 = run("lesson", rd, sd, ep)
+    T.check("resume: unchanged shots are skipped", not r2["errors"])
+    ep, rd, sd = world("lesson", 640, 360, {"G1": ["Mesoderm"], "G2": ["Endoderm"], "G3": ["Mesoderm", "Endoderm"]}, n=(75, 75, 60),
+                       lines_by_shot={"G1": ["the mesoderm is here"], "G2": ["the endoderm is here"], "G3": ["and now all of it together"]})
+    o = run("lesson", rd, sd, ep, dry=True)["overlay"]; g3 = [x for x in o["labels"] if x["shot"] == "G3"]
+    T.check("recall: a label named two shots back shows for the whole end-hold shot; the one still on is carried", [x["text"] for x in g3] == ["Mesoderm", "Endoderm"]
+            and g3[0].get("recall") and g3[0]["carry_of"] == "lb1" and abs(g3[0]["t_in"] - 5.0) < 1e-3 and abs(g3[0]["t_out"] - 7.0) < 1e-3
+            and not g3[1].get("recall") and g3[1]["carry_of"] == "lb2", g3)
+    # 2. Short: band 38–75 %, ≤ 3 at once, Short dwell, burned captions flag
+    ep, rd, sd = world("short", 360, 640, {"B1": ["Mesoderm", "Endoderm", "Epiblast", "Primitive streak"]},
+                       lines_by_shot={"B1": ["mesoderm then endoderm then epiblast then the streak now"]}, n=(180,), tag="Time compressed", tag2="Not to scale")
+    r = run("short", rd, sd, ep, preview=True); o = R.jload(rd / "overlay.json"); L = o["labels"]
+    T.check("--preview: track only, no clips", not (rd / "shots-ov/clips").exists())
+    T.check("Short labels inside the 38–75 % band", all(0.38 * 640 - 0.5 <= x["box"][1] and x["box"][3] <= 0.75 * 640 + 0.5 for x in L), [x["box"] for x in L])
+    ev = sorted([(x["t_in"], 1) for x in L] + [(x["t_out"], -1) for x in L]); mx = max(np.cumsum([e[1] for e in ev]))
+    T.check("Short: ≤ 3 labels at once (the oldest leaves)", mx <= 3, ev)
+    T.check("tag picked by the §15 order (Not to scale beats Time compressed)", any(s["kind"] == "tag" and s["text"] == "Not to scale" for s in o["strings"]), o["strings"])
+    T.check("Short: burned_captions true, no title string", o["burned_captions"] and not any(s["kind"] == "title" for s in o["strings"]))
+    an = R.jload(sd / "frames/B1/anchors.json"); [f.update(bbox=[0.2, 0.3, 0.95, 0.8]) for f in an["frames"].values()]; (sd / "frames/B1/anchors.json").write_text(json.dumps(an))
+    w = run("short", rd, sd, ep, dry=True)["overlay"]["warnings"]
+    T.check("Short framing: action rail + subject past the caption band → warnings", any("action rail" in x for x in w) and any("outside the" in x for x in w), w)
+    # 3. render.json overlay.tag overrides the order (S14: Time compressed while the day counts back)
+    ep, rd, sd = world("lesson", 640, 360, {"C1": ["Mesoderm"]}, tag="Exaggerated for clarity", tag2="Time compressed", sov={"tag": "Time compressed", "lead": True})
+    o = run("lesson", rd, sd, ep, dry=True)["overlay"]
+    T.check("render.json overlay.tag wins", [s["text"] for s in o["strings"] if s["kind"] == "tag"] == ["Time compressed"], o["strings"])
+    T.check("lead: fade-in 0.3 s before the word", abs(o["labels"][0]["t_full"] - o["labels"][0]["t_in"] - 0.3) < 1e-6 and o["labels"][0]["t_in"] < 0.4, o["labels"][0])
+    # 4. errors: dwell under the limit, no anchors, unknown label
+    ep, rd, sd = world("lesson", 640, 360, {"D1": ["Mesoderm"]}, lines_by_shot={"D1": ["one two three four five six seven mesoderm"]}, n=(45,))
+    r = run("lesson", rd, sd, ep, dry=True)
+    T.check("dwell < 1.5 s at the shot end → error", any("dwell" in e for e in r["errors"]), r["errors"])
+    ep, rd, sd = world("lesson", 640, 360, {"E1": ["Mesoderm"]}, anchors_missing=True)
+    T.check("no anchor → error", any("no anchor" in e for e in run("lesson", rd, sd, ep, dry=True)["errors"]))
+    ep, rd, sd = world("lesson", 640, 360, {"F1": ["Somite"]})
+    T.check("label without a LABELS entry → error", any("LABELS" in e for e in run("lesson", rd, sd, ep, dry=True)["errors"]))
+    # 5. one config: captions.py reads the Short caption top from bands.json
+    import captions as CP
+    T.check("captions.ASS_TOP = bands.json short.caption_top (D-119, one config)", CP.ASS_TOP == BANDS["short"]["caption_top"] == BANDS["short"]["caption"][0])
+    T.done()
+
+
+def main():
+    ap = R.common_args(__doc__, "shot ids")
+    ap.add_argument("--cut", choices=["lesson", "general", "short"]); ap.add_argument("--render"); ap.add_argument("--shots")
+    ap.add_argument("--episode", default="S1E01"); ap.add_argument("--stills", action="store_true"); ap.add_argument("--force", action="store_true")
+    a = ap.parse_args(); R.set_debug(a)
+    if a.selftest:
+        return selftest()
+    if not a.cut or not a.render:
+        ap.error("--cut and --render are required")
+    r = run(a.cut, a.render, a.shots, R.REPO / "content/E/episodes" / a.episode, R.only_set(a), a.stills, a.preview, a.force, a.dry_run)
+    sys.exit(1 if r["errors"] else 0)
+
+
+if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    main()
