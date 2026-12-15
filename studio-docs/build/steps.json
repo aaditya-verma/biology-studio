@@ -3112,13 +3112,15 @@
    "needs": ["R1a"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open"},
+   "gates": {"G-Eng": "pass"},
    "check": null,
-   "decisions": ["D-111", "D-117", "D-118"],
+   "decisions": ["D-111", "D-117", "D-118", "D-119"],
    "prompt": null,
-   "log": "—",
+   "log": "15 Dec 2026 · R1a end duties — pipeline reference §3 R1a Measured + R1b estimate; scene spec §10 render.json; renditions.py scene hash covers render.json + each shot's R1a hashes; S02d exaggeration, SS7 Not to scale, R03 \"Ours is next.\"; animatic t-meso day 16; dossier ch05 fold source (R05a); setup guide Playwright note; D-119 Short bands (visual-style §1, captions.py); owner check T22; R1b prompt; G-Eng r1 pass with fixes · by Aaditya",
    "todo": [
-    "From the R1a handoff (Studio home handoff\\r1a\\README.md, attached to the chat): §1 pipeline reference §3 Measured rows; §2 changes to other files (laptop-only item 8 and G-Sci item 3 become to-dos); §4 owner-check steps with the next free T-id (set on the R1a row); §5 R1a.q2 into visual-style §1 (+ D-entry if the rules ask); §6 R1b prompt changes (master plan §13); §7 STATUS + build log"
+    "From the R1a handoff (Studio home handoff\\r1a\\README.md, attached to the chat): §1 pipeline reference §3 Measured rows; §2 changes to other files (laptop-only item 8 and G-Sci item 3 become to-dos); §4 owner-check steps with the next free T-id (set on the R1a row); §5 R1a.q2 into visual-style §1 (+ D-entry if the rules ask); §6 R1b prompt changes (master plan §13); §7 STATUS + build log",
+    "Done: handoff §1, §2 (items 1, 2, 4, 5, 6, 9; item 7 .gitignore was already done by LDE; items 3 + 8 → to-dos on the R1a row), §4 → T22 (R1a row check), §5 R1a.q2 → visual-style §1 + D-119 (+ scene spec, brief, storyboard, captions.py), §6 → master plan §13 R1b prompt, §7 STATUS",
+    "Story call made here (lock lane): SS3's R03 \"Ours too.\" → \"Ours is next.\" (the marked cell goes in during SS4) — G-Story + G-Learn confirm it on R1b's final"
    ],
    "inputs": [],
    "est": {"chats": 1},

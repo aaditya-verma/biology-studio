@@ -88,7 +88,7 @@
 - **SS4** (3D) `sc-E00.01.04` day 15.5→16 — S09 → S09 endoderm close → S10 → close on the marked cell's ring (4 shots ~2.4 s + 1.5 s hold). Labels: Mesoderm · tag: Exaggerated for clarity · cams: cam_short · needs: N3 · lines: R04
 - **SS5** (3D) `sc-E00.01.04` day 17 — S12 ring → S11 top → S12 cells-on-top close → 1.5 s close on the marked cell's ring (4 shots ~2.1 s + 1.5 s hold). Labels: none · tag: Exaggerated for clarity · cams: cam_short · needs: N3, N6 · lines: R05
 - **SS6** (3D) `sc-E00.01.04` day 17 — Section cut-in → ring on the marked cell in mesoderm → 2 s hold (3 beats). Labels: Mesoderm, Marked cell · tag: Not to scale · cams: cam_short · needs: N3, N7 · lines: R06
-- **SS7** (endcard) `end card` day — — 'Full episode in the app' + chip 'Gastrulation · Part 1'; key structure + title inside the centre 4:5 crop (§15). Labels: none · tag: none · cams: cam_short · lines: R07
+- **SS7** (endcard) `end card` day — — 'Full episode in the app' + chip 'Gastrulation · Part 1'; key structure + title inside the centre 4:5 crop (§15); backdrop = the day-17 section (R1a), so it carries the section shots' tag. Labels: none · tag: Not to scale · cams: cam_short · lines: R07
 
 ## Shot list (table)
 
@@ -128,7 +128,7 @@
 | SS4 | `sc-E00.01.04` | 15.5→16 | Mesoderm | Exaggerated for clarity | R04 | N3 |
 | SS5 | `sc-E00.01.04` | 17 | — | Exaggerated for clarity | R05 | N3, N6 |
 | SS6 | `sc-E00.01.04` | 17 | Mesoderm, Marked cell | Not to scale | R06 | N3, N7 |
-| SS7 | `end card` | — | — | — | R07 | — |
+| SS7 | `end card` | — | — | Not to scale | R07 | — |
 
 ## Simplifications and omissions (G-Sci item 9 — shown or in the description)
 

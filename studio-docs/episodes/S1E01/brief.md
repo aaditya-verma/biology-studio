@@ -55,7 +55,7 @@ Each idea = one objective, 20–60 s, ending on a reveal hold; Study pace pauses
 
 ## Shot rules from M1b (D-059, D-062)
 - Host shots: captions 76–80 %, top-anchored at 76 %, like the anatomy shots (R1a.q2, D-119); checked with `--safe` on, since the band is inside the bottom 25 % Shorts UI zone.
-- Anatomy shots (Short): **M1b.q10 = B** — same 68–72 % band; axes + scale bar move top-left (patch note, not yet applied: `patches/visual-style-s1.md`, `patches/scene-spec.md`).
+- Anatomy shots (Short): captions 76–80 %, top-anchored at 76 % (R1a.q2, D-119; was 68–72 %, M1b.q10 = B); axes + scale bar top-left (visual-style §1).
 - Tokens on screen next to Nani (SS1 hook) → neutral/cool key on her or a token panel (D-059 (5)). The S02 terms strip is retired (P1F); the primer parts are 3D shots without the host.
 - Host shots plan a 16:9 `cam_lesson` beside the 9:16 camera (one scene, two cameras) — V-need N1.
 

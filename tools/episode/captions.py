@@ -131,7 +131,7 @@ def selftest():
     T.check("> 20 cps listed", build("lesson", script, mix, fast)[0]["over_cps"], build("lesson", script, mix, fast)[0])
     r2, vtt2, _, ass2 = build("short", script, {"lines": [{"id": "R1", "start": 1.0}]}, tim)
     T.check("Short: ASS with key terms coloured + 2-line VTT cues ≤ 22 chars", ass2 and "\\b1}primitive" in ass2 and all(len(x) <= 22 for c in vtt2.split("\n\n")[1:] for x in c.splitlines()[1:]), (ass2 or "")[-200:] + vtt2)
-    T.check("Short: captions top-anchored at 76 % (alignment 8, MarginV 973 of 1280; D-119)", ",0,8,60,60,973," in (ass2 or ""), (ass2 or "")[:400])
+    T.check("Short: captions top-anchored at 76 % (alignment 8, MarginV 973 of 1280; D-119)", f",0,8,60,60,{round(ASS_TOP * 1280)}," in (ass2 or ""), (ass2 or "")[:400])
     T.check("missing timings → error", build("lesson", script, mix, {"lines": {}})[0]["errors"])
     R.jsave(d / "script.json", script); R.jsave(d / "timings.json", tim); R.jsave(d / "lesson-mix.json", mix)
     r = subprocess.run([sys.executable, __file__, "--render", str(d), "--script", str(d / "script.json"), "--only", "lesson", "--dry-run"], capture_output=True, text=True)
