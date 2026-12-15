@@ -1451,18 +1451,19 @@
    "title": "R1F render fixes — overlay, wording, music",
    "type": "Fix",
    "chat": "Bio · Fix · R1 tools 2",
-   "status": "in progress",
+   "status": "done",
    "needs": ["R1T", "LD1"],
    "unblocks": ["R1b"],
    "lock": true,
-   "gates": {"G-Eng": "open", "G-Learn": "open"},
+   "gates": {"G-Eng": "pass", "G-Learn": "pass"},
    "check": null,
    "decisions": ["D-105", "D-107", "D-111", "D-112", "D-120"],
    "prompt": "R1F render fixes",
-   "log": "—",
+   "log": "15 Dec 2026 · R1 tools 2 — label overlay compositor tools/episode/overlay.py (anchors.json from shots.py + a 2D pass: labels, token chips, leaders, day/stage stamp, scale bar, honesty + media tags, Lesson title, Part chip, legend; overlay.json + shots-ov clips/log for renditions; --stills for G-Art), bands.json (D-119, captions.py reads it), render_check: one word matcher, carry/recall checks, dwell runs; render.json overlay keys (S14 tag + lead, S16 lead, S02d + S22 recall); D-120 proposed; wording waits (T4 A, P1.q2), music none, torchaudio + DESCRIPTION = laptop steps; G-Eng r4 + G-Learn r3 pass · by Aaditya",
    "todo": [
     "Agreed scope (R1F.q1–q4, owner 15 Dec 2026): (a) label overlay compositor tools/episode/overlay.py — R1a's anchors.json + a 2D pass: labels + leaders, day/scale stamp, honesty + media tags, Lesson title, Part chip, legend; R1a overlay notes (d) (S14 Time compressed + early label, S16 early label, Short framing warnings for SS1/S02c/S05); D-119 bands in one config tools/episode/bands.json (captions.py reads it); (b) wording waits (T4 part A, P1.q2 open); (c) music none; (d) torchaudio + Parler DESCRIPTION = laptop steps written, not run",
-    "Out of scope: G-Sci's day-16/17 values (waits for G-Sci, R1a row to-do); axes gizmo (anchors have axes_px; later Fix); frames check on moving shots"
+    "Out of scope: G-Sci's day-16/17 values (waits for G-Sci, R1a row to-do); axes gizmo (anchors have axes_px; later Fix); frames check on moving shots",
+    "Left (not R1F): axes gizmo (anchors have axes_px) · frames check on moving shots · lift fade + --preview log sha (G-Eng NITs) · T4 part A + P1.q2 wording + V-need code (lock-lane Fix once answered) · laptop steps R1F.q4 · D-120 owner pick (R1b.q3)"
    ],
    "inputs": [
     {"id": "R1F.q1", "kind": "decide", "ask": "Overlay compositor route: (a) Blender-projected anchors (R1a's anchors.json) + a 2D pass in tools/episode (recommended), or (b) a three.js overlay pass", "asked_in": "Bio · Fix · R1 tools 2", "asked": "2026-12-15", "answer": "(a) anchors.json + 2D pass; draws labels + leaders first, then day/scale stamp, tags, legend, Part chip; covers R1a's overlay notes (d) + D-119 Short bands in one config · by Aaditya, 15 Dec 2026 (\"Scope OK as proposed\")", "status": "answered", "d": null},
@@ -1471,7 +1472,7 @@
     {"id": "R1F.q4", "kind": "decide", "ask": "torchaudio in apps\\venv-parler + the Thoma DESCRIPTION from the sample round: laptop-only — (b) write the steps, the owner or a laptop chat runs them (recommended), or (a) stop for a laptop chat now", "asked_in": "Bio · Fix · R1 tools 2", "asked": "2026-12-15", "answer": "(b) steps written in tools/episode/README.md (What R1 still needs); not run here · by Aaditya, 15 Dec 2026 (\"Scope OK as proposed\")", "status": "answered", "d": null}
    ],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · R1 tools 2", "by": "Aaditya", "start": "2026-12-15 22:53", "outcome": "partial", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 8b29d65 (= origin/main, tree clean, stash empty); checks run green on 8b29d65; check.py PASS (8 W-title-token warnings); lock free since 15 Dec 21:21 IST (R1E); owner chose R1F before M1V8 (laptop-only); T4 part A + P1.q2 still open → wording item waits; step 1 scope proposed, waiting for owner OK"}],
+   "runs": [{"chat": "Bio · Fix · R1 tools 2", "by": "Aaditya", "start": "2026-12-15 22:53", "outcome": "done", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD 8b29d65 (= origin/main, tree clean, stash empty); checks run green on 8b29d65; check.py PASS (8 W-title-token warnings); lock free since 15 Dec 21:21 IST (R1E); owner chose R1F before M1V8 (laptop-only); T4 part A + P1.q2 still open → wording item waits; scope OK 15 Dec (R1F.q1–q4 as recommended); gates G-Eng 4 rounds + G-Learn 3 rounds (fresh reviewer agents) pass; local CI list green; work on main d5e3036; lock released after CI", "end": "2026-12-15 23:27", "commit": "d5e3036"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -1523,7 +1524,7 @@
    "lock": false,
    "gates": {"G-Eng": "open", "G-A11y": "open", "G-Learn": "open"},
    "check": null,
-   "decisions": ["D-014", "D-024", "D-045", "D-105", "D-107", "D-110", "D-111", "D-112", "D-117"],
+   "decisions": ["D-014", "D-024", "D-045", "D-105", "D-107", "D-110", "D-111", "D-112", "D-117", "D-120"],
    "prompt": "R1b render + voice + mix",
    "log": "—",
    "todo": [
@@ -1538,11 +1539,13 @@
     "Renderer (D-117, proposed until LD1.q7): Cycles (OptiX) for every S1E01 cut, Eevee Next for previews only; LD1 projection at 30 fps: Lesson body 8.4 h at 1080p (≈ 1 night), every other cut < 1 night — no cloud GPU (LD1.q4)",
     "R1T done 9 Dec 2026 (closed no N-items, D-111 b); its leftovers (compositor, wording + V-need code, music, torchaudio) are R1F — R1 needs R1F",
     "From R1a (R1E, 15 Dec 2026): plans from tools/look-dev/shots.py --plan after the final voice timings; shots.py --check --timings first (≈10 % faster voice: S10 + SS4 fail → move their day keys in render.json); render.json edits allowed here, tools/look-dev/ not; overlays, D-119 Short bands, R03 wording, S21 + S01/S24 not built — all in master plan §13 R1b prompt; needs owner check T22",
-    "Before the render: the laptop restore in the R1a row to-do (record.mjs + lesson.wav) and the G-Sci day-16/17 pick (R1a row to-do) — or render with R1a's blend and note it"
+    "Before the render: the laptop restore in the R1a row to-do (record.mjs + lesson.wav) and the G-Sci day-16/17 pick (R1a row to-do) — or render with R1a's blend and note it",
+    "From R1F (15 Dec 2026): after chapters run tools/episode/overlay.py --cut <cut> --render <render> (--stills for G-Art), then renditions.py --shots-log <render>/shots-ov/shots-log.json; read its WARN lines (Short framing SS1/S02c/S05, labels not spoken — opt in via render.json overlay.recall or leave; S03 Hypoblast; S18 has no scale bar → cm bar; render.json overlay.part = the Part chip, owner names it); D-120 (R1b.q3) decided and G-Sci on S14's tag before R1 ships; render.json edits allowed, tools/episode not (lock lane)"
    ],
    "inputs": [
     {"id": "R1b.q1", "kind": "decide", "ask": "(Was R1.q1.) LG.q3 (R1 hold): start R1 now, or hold it for the anatomy look-dev?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Hold R1 until LD1 passes G-Art against the references · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
-    {"id": "R1b.q2", "kind": "decide", "ask": "D-111 (i): split R1 into two step ids now — R1a scene build (prompt in master plan §13, drafted by LD1) and R1b render + voice + mix (the R1 prompt rewritten)? Recommended: yes — a lock-lane Fix then adds the R1a/R1b rows (R1b needs R1a) and retires R1. (Was R1.q2.)", "asked_in": "Bio · Fix · LD1 end duties", "asked": "2026-12-15", "answer": "Yes — R1 split into R1a (new row) + R1b (this row, was R1; inputs R1.q1/q2 → R1b.q1/q2) · by Aaditya, 15 Dec 2026 (in `Bio · Fix · LD1 end duties`)", "status": "answered", "d": "D-111"}
+    {"id": "R1b.q2", "kind": "decide", "ask": "D-111 (i): split R1 into two step ids now — R1a scene build (prompt in master plan §13, drafted by LD1) and R1b render + voice + mix (the R1 prompt rewritten)? Recommended: yes — a lock-lane Fix then adds the R1a/R1b rows (R1b needs R1a) and retires R1. (Was R1.q2.)", "asked_in": "Bio · Fix · LD1 end duties", "asked": "2026-12-15", "answer": "Yes — R1 split into R1a (new row) + R1b (this row, was R1; inputs R1.q1/q2 → R1b.q1/q2) · by Aaditya, 15 Dec 2026 (in `Bio · Fix · LD1 end duties`)", "status": "answered", "d": "D-111"},
+    {"id": "R1b.q3", "kind": "decide", "ask": "D-120 (proposed): (a) recall labels opt-in per shot (S02d, S22), (b) Lesson labels stay to the idea end, (c) S14 shows Time compressed — yes to all three (recommended) or change; R1 does not ship until decided, and G-Sci checks S14's tag on R1b's frames", "asked_in": "Bio · Fix · R1 tools 2", "asked": "2026-12-15", "answer": null, "status": "open", "d": "D-120"}
    ],
    "uses": ["gpu"],
    "est": {"chats": 2},
