@@ -50,6 +50,29 @@ DEFAULT_SCRIPT = R.REPO / "content/E/episodes/S1E01/script.json"; DEFAULT_SHOTS 
 nwords = lambda s: len([w for w in re.split(r"\s+", s.strip()) if re.search(r"[A-Za-z0-9]", w)])
 
 
+def dwell_runs(labels):
+    """[(first entry, end)] for each unbroken stretch of one label on screen (overlay.py uses the same): a spoken entry + its carries
+    across cuts; or a run of back-to-back recalls of the same label (a recall carried on keeps `recall`)."""
+    runs = []
+    for lb in labels:
+        if lb.get("carry_of") and not lb.get("recall"):
+            continue
+        if lb.get("recall"):
+            same = [x for x in labels if x.get("recall") and x.get("carry_of") == lb["carry_of"] and x is not lb]
+            if any(abs(x["t_out"] - lb["t_in"]) < 0.02 and x["t_in"] < lb["t_in"] for x in same):
+                continue                                  # not the first of its run
+            end, seen = lb["t_out"], {lb["id"]}
+            while True:
+                nx = [x for x in same if x["id"] not in seen and abs(x["t_in"] - end) < 0.02]
+                if not nx:
+                    break
+                seen |= {x["id"] for x in nx}; end = max([end] + [x["t_out"] for x in nx])
+            runs.append((lb, end))
+        else:
+            runs.append((lb, max([lb["t_out"]] + [x["t_out"] for x in labels if x.get("carry_of") == lb["id"] and not x.get("recall")])))
+    return runs
+
+
 def item(auto="pass", human="na", fails=None, note=""):
     fails = fails or []
     return {"auto": ("fail" if fails else auto), "human": human, "fails": fails, "note": note}
@@ -206,10 +229,7 @@ def check(cut, script, overlay, timings, mix, mixwav=None, video=None, chapters=
     if want("MM4"):
         lim = DWELL.get(cut, 1.5)
         f = []
-        for lb in labels:   # dwell over a carry chain (one label on screen across a cut); a recall has its own dwell
-            if lb.get("carry_of") and not lb.get("recall"):
-                continue
-            end = max([lb["t_out"]] + [x["t_out"] for x in labels if x.get("carry_of") == lb["id"] and not x.get("recall")])
+        for lb, end in dwell_runs(labels):   # dwell over an unbroken stretch on screen (carries across a cut; back-to-back recalls)
             if end - lb["t_full"] < lim - 1e-6:
                 f.append(f"{lb['id']}: dwell {end - lb['t_full']:.2f} s < {lim} s")
         res["MM4"] = item(fails=f)
@@ -464,6 +484,8 @@ def selftest():
     f9 = copy.deepcopy(fx); carry(f9); L1(f9).update(t_out=L1(f9)["t_in"] + 0.9); f9["overlay"]["labels"][-1].update(t_in=L1(f9)["t_out"], t_full=L1(f9)["t_out"], t_out=L1(f9)["t_out"] + 1.5)
     r9 = run(f9, "lesson", preview=True)
     T.check("a label carried across a cut: dwell counted over the chain, no onset check on the carry", r9["items"]["MM4"]["auto"] == "pass" and not any("lb9" in x for x in r9["items"]["MM3"]["fails"]), fails(r9))
+    f7 = copy.deepcopy(fx); carry(f7, recall=True); x7 = f7["overlay"]["labels"][-1]; f7["overlay"]["labels"].append(dict(x7, id="lb10", t_in=x7["t_out"], t_full=x7["t_out"], t_out=x7["t_out"] + 1.2))
+    T.check("back-to-back recalls: dwell counted over the run (0.5 s + 1.2 s)", run(f7, "lesson", preview=True)["items"]["MM4"]["auto"] == "pass", fails(run(f7, "lesson", preview=True)))
     f8 = copy.deepcopy(fx); carry(f8, recall=True); f8["overlay"]["labels"][-1]["t_out"] += 1.5; r8 = run(f8, "lesson", preview=True)
     T.check("a recall is listed for the learning designer (MM7 human pending)", r8["items"]["MM7"]["human"] == "pending" and "lb9" in r8["items"]["MM7"]["note"], r8["items"]["MM7"])
     r7 = run(dict(fx, overlay=dict(fx["overlay"], labels=[dict(L1(fx), term="primitive node", spoken="node")])), "lesson", preview=True)

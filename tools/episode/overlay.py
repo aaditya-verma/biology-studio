@@ -330,7 +330,7 @@ def build(cut, render, shots_dir, epdir, only=None):
                         key=lambda x: x["t_in"])
             while len(on) >= TIMING["max_on"][cut]:
                 old = on.pop(0)
-                if old["t_out"] <= t_in:      # already fading out: leave it alone (G-Eng r2)
+                if old["t_out"] <= t_in:      # already fading out: leave it alone (G-Eng r2) — N+1 may show for ≤ 0.3 s while it fades, accepted
                     continue
                 old["t_out"] = round(min(old["t_out"], max(old["t_full"], t_in - TIMING["fade"])), 3); old["_shot_end"] = False; old["_evicted"] = True
             # place at t_full
@@ -427,11 +427,9 @@ def build(cut, render, shots_dir, epdir, only=None):
             if rov.get("part"):
                 sp["strings"].append({"text": rov["part"], "kind": "part", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "part"})
         ov["strings"] += [{k: v for k, v in s.items() if not k.startswith("_") and k != "slot"} for s in sp["strings"]]
-    # dwell over the whole carry chain (a label carried across a cut is one label on screen); recalls have their own dwell
-    for lb in ov["labels"]:
-        if lb.get("carry_of") and not lb.get("recall"):
-            continue
-        end = max([lb["t_out"]] + [x["t_out"] for x in ov["labels"] if x.get("carry_of") == lb["id"] and not x.get("recall")])
+    # dwell over each unbroken stretch on screen: a label carried across a cut, or back-to-back recalls
+    import render_check as RC
+    for lb, end in RC.dwell_runs(ov["labels"]):   # one rule in both tools
         if end - lb["t_full"] < TIMING["dwell"][cut] - 1e-6:
             errs.append(f"{lb['shot']}: '{lb['text']}' dwell {end - lb['t_full']:.2f} s < {TIMING['dwell'][cut]} s"
                         + (" (pushed out by a newer label)" if lb.get("_evicted") else " (its shot ends first)"))
@@ -590,7 +588,7 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
         """per shot: first message per kind; a moved dot breaking ≤ 12 % or an overlap is an error, a hidden anchor a warning"""
         out, keys = [], set()
         for m in found:
-            k = re.sub(r"\d+(?:\.\d+)?", "#", m.split(": ", 1)[0] + ": " + re.sub(r"\d+(?:\.\d+)?", "", m.split(": ", 1)[-1]))
+            k = m.split(": ", 1)[0] + ": " + re.sub(r"\d+(?:\.\d+)?", "#", m.split(": ", 1)[-1])   # keep the shot + label ids, drop the numbers
             if k not in keys:
                 keys.add(k); out.append(m)
         return [m for m in out if "missing" not in m], [m for m in out if "missing" in m]
@@ -615,9 +613,9 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
                     im = Image.open(pngs[k]).convert("RGBA"); compose(im, tt(k), sid, plan, ink, cut, fr_of(k), checks)
                     im.convert("RGB").save(sd / f"{sid}-{name}.png")
         if preview or (only and sid not in only):
-            if sid in have:
-                recs.append(have[sid])
-            e_, w_ = sort_checks(sid, checks); err_seen += e_; warn_seen += w_
+            if sid in have:   # not composited this run: its clip's stored frame problems still count (G-Eng r3)
+                recs.append(have[sid]); err_seen += have[sid].get("frame_errors", []); warn_seen += have[sid].get("frame_warnings", [])
+            e_, w_ = sort_checks(sid, checks); err_seen += [m for m in e_ if m not in err_seen]; warn_seen += [m for m in w_ if m not in warn_seen]
             continue
         if not force and sid in have and have[sid].get("overlay_hash") == h and clip.exists():
             print(f"skip {sid} (same overlay)"); recs.append(have[sid])
@@ -787,6 +785,8 @@ def selftest():
         u = (int(k) - 1) / 89; f["anchors"]["endoderm"] = [0.66 + 0.8 * max(0.0, 1 - abs(u - 0.8) / 0.08), 0.58]   # swings off the frame between the sampled frames
     (sd / "frames/M1/anchors.json").write_text(json.dumps(an))
     r1 = run("lesson", rd, sd, ep); lg = R.jload(rd / "shots-ov/shots-log.json"); r2 = run("lesson", rd, sd, ep)
+    r3 = run("lesson", rd, sd, ep, only={"none"}); lg3 = R.jload(rd / "shots-ov/shots-log.json")
+    T.check("--only other shots: the stored frame error still reaches the shots-ov log (G-Eng r3)", any("frame:" in e for e in r3["errors"]) and any("frame:" in e for e in lg3["errors"]), lg3["errors"])
     T.check("moving dot breaking ≤ 12 % → error in overlay.json + shots-ov log; a skipped re-run repeats it",
             any("frame:" in e for e in r1["errors"]) and any("frame:" in e for e in lg["errors"]) and any("frame:" in e for e in r2["errors"])
             and R.jload(rd / "overlay.json")["errors"] and lg["overlay"] == R.sha256(rd / "overlay.json"), (r1["errors"], lg["errors"], r2["errors"]))
