@@ -69,7 +69,7 @@ Numbers measured on one laptop are labelled with it; a step built on Measured nu
 | Same, Cycles 1080p (24-frame sample) — the D-033 1080p rung | ~2–2.5× the 720p time | **3.26 s/frame** (1.84× 720p) · VRAM **2.72 GB** | same · `cycles-1080p-1-24` |
 | Same, Eevee Next 720p, 64 spp | ~0.5–3 s | **0.78 s/frame** (192 frames in 150 s) · VRAM **2.29 GB** · x264 crf 23, 8 s: **0.16 MB** | same · `eevee-720p-1-192` |
 | Same, Eevee Next 1080p (24 frames) | ~2–2.5× the 720p time | **1.33 s/frame** · VRAM **2.67 GB** | same · `eevee-1080p-1-24` |
-| 1080p rung (D-033), renders | ~2–2.5× 720p | **1.7–1.8× 720p** on this GPU (both engines) — answers the M1 1080p to-do for the new laptop | same |
+| 1080p rung (D-033), renders | ~2–2.5× 720p | **1.7–1.8× 720p** on this GPU (both engines) — the 1080p rung timed on the new laptop (the M1 to-do was for the retired one) | same |
 | Blender Eevee 720p, seconds per frame | ~0.5–3 s on a gaming GPU | **1.81 s** (Eevee Next) | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
 | Blender Cycles + OptiX 720p, seconds per frame (64 spp, denoised) | ~2–10 s | **5.60 s** (OptiX, OptiX denoise) | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |
 | Same at 1080p (decides the 1080p rung, design plan §2) | ~2–2.5× the 720p time | **not measured** — kit ran 720p only; pending (M1 to-do; D-033 rung waits) | |
@@ -87,14 +87,14 @@ Numbers measured on one laptop are labelled with it; a step built on Measured nu
 | Host loudness on the laptop, ship (two-pass `loud.py`) | −14 ±0.5 / ≤ −1.5 dBTP | **−14.05 LUFS / −1.98 dBTP** ×3 (gain +14.69 dB, limiter −2.5) · v7c; v7b −14.04 / −2.11 | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\loudness.json` |
 | Host vs plate + captions, ship | ≥ 3:1 on ≥ 90 % · text ≥ 4.5:1 | front 91 %, A 100 %, B 98–99 % · captions 11.5:1 text / 7.4:1 key · v7c | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\RESULTS.md` |
 | Host character sheet (8 tiles + cloth sim 70 frames) at preview | — | **55.8 s** (sim 32.4 s) · v5 | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\build_log_sheet.json` |
-| Kokoro `af_heart` S1E01 scratch read (62 lines) | — | Lesson 0.80 = **142 wpm** · General 0.75 = **143** · Short 0.80 = **146** (at 0.66: 115 / 126 / 118) · three.js 720p15 record: Lesson 4,718 frames in 320 s, General 2,644 in 178 s, Short 762 in 51 s | Laptop 1 (retired), Laptop 1 (retired), owner's MSI (GTX 1060), 25 Nov 2026 · D-104 |
+| Kokoro `af_heart` S1E01 scratch read (62 lines) | — | Lesson 0.80 = **142 wpm** · General 0.75 = **143** · Short 0.80 = **146** (at 0.66: 115 / 126 / 118) · three.js 720p15 record: Lesson 4,718 frames in 320 s, General 2,644 in 178 s, Short 762 in 51 s | Laptop 1 (retired), owner's MSI (GTX 1060), 25 Nov 2026 · D-104 |
 | Kokoro `af_heart` host line (4.6 s, speed 0.66) | — | load 3.2 s (warm) · synth 1.26 s · **143 wpm** · step 12.2 s | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · manifest v5 |
 | Host clip size, 5 s 360×640 x264 veryfast crf 20 | — | **0.29–0.30 MB** (clean / cap-en / cap-hi) | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · v5 |
 | Host loudness, v5 (single-pass loudnorm + −2 dB limiter) | −14 LUFS / ≤ −1 dBTP | **−15.17 LUFS / −1.10 dBTP** → missed −14 (D-051 fix) | Laptop 1 (retired), owner's MSI, 21 Nov 2026 · `out\loudness.json` |
 | Host loudness, v6 method (two-pass, `loud.py`) on the same line | −14 ±0.5 / ≤ −1.5 dBTP | **−14.05 LUFS / −2.1 dBTP after AAC**, linear mode (gain +14.7 dB, limiter −2.5 dBTP) | cloud workspace, 21 Nov 2026, FFmpeg — **not the laptop**; laptop value comes with v6 |
 | ffmpeg NVENC assemble time for 90 s | < 30 s | | |
 
-**S1E01 projection from the LD1 hero shot** (`look_dev.py --project`; every shot costed like the hero shot, 30 fps, 1 night = 8 h; lengths from P1F's planned cuts):
+**S1E01 projection from the LD1 hero shot** (`look_dev.py --project`; every shot costed like the hero shot, 30 fps, 1 night = 8 h; lengths from P1F's planned cuts, Lesson 328.6 s = primer 20.7 + body 307.9):
 
 | Cut | s | Cycles 720p | Cycles 1080p | Eevee 720p | Eevee 1080p |
 |---|---|---|---|---|---|

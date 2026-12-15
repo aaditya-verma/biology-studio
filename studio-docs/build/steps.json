@@ -218,7 +218,7 @@
    "prompt": "M1",
    "log": "20 Nov 2026 · M1 bake-off (part 2: write-up) — laptop numbers Measured, D-045 options, T1 open",
    "todo": [
-    "1080p not timed — time one method at 1080p (D-033 rung waits)",
+    "1080p not timed — time one method at 1080p (D-033 rung waits) — timed on the new laptop by LD1, 14 Dec 2026: 1080p = 1.7–1.8× 720p (pipeline reference §3)",
     "Method C (Wan 2.2 5B) not run — 6 GB VRAM; likely online free tier only (D-045); pending",
     "G-Sci note: day-15 stamp says CS07 → CS06, start size ≈0.20 mm (dossier §1); streak drawn as a ridge, not a groove; 'broader cranially' hard to read — fix in the scene spec, not re-render",
     "G-Art fail: Eevee mesoderm through epiblast renders near-black; three.js inner layers washed out; colour key + disclaimer unreadable on a phone (C13); key swatches lack patterns (B3); node label halo differs; epiblast rim z-fight risk — carry to R1/V1 scene spec",
