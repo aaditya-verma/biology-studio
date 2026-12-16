@@ -181,7 +181,7 @@ def read_lock():
 def parse_lock(t):
     """STATUS text → the same pair. Free is written `free` or `**free**` (same rule: tools/ci/lock_guard.py lock_holder)."""
     m = re.search(r"^- Build lock: (.+)$", t, re.M)
-    if not m or re.match(r"\**free\b", m.group(1), re.I):
+    if not m or re.match(r"(?:free|\*\*free\*\*)(?=[\s.]|$)", m.group(1).strip(), re.I):
         return None, None
     d = re.search(r"(\d{1,2} [A-Z][a-z]{2} \d{4}), (\d{1,2}):(\d{2}) IST", m.group(1))
     when = None
@@ -1347,6 +1347,9 @@ def selftest(refs):
     for name, line, held in (
             ("lock: plain free", "free since 16 Dec 2026, 09:07 IST (H2b row done)", False),
             ("lock: bold free", "**free** since 16 Dec 2026, 07:59 IST (M1V8 done)", False),
+            ("lock: free with a full stop", "free. `Bio · Build · X` rests", False),
+            ("lock: extra space before free", " free since 16 Dec 2026, 09:07 IST", False),
+            ("lock: a holder whose name starts with free", "**free-body fix** · Bio · Fix · X · 16 Dec 2026, 05:00 IST", True),
             ("lock: bold held", "**held** by `Bio · Build · X` (X, Aaditya) since 16 Dec 2026, 05:00 IST. Before: free since 15 Dec 2026, 23:27 IST", True),
             ("lock: plain holder", "Aaditya · Bio · Build · X · 16 Dec 2026, 05:00 IST", True)):
         who, when = parse_lock(f"# S\n\n## Lock\n- Build lock: {line}\n")

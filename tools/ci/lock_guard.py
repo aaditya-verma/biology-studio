@@ -25,7 +25,7 @@ def lock_holder(text):
     if not m:
         return None
     v = m.group(1).strip()
-    return None if re.match(r"\**free\b", v, re.I) else v   # `free` or `**free**` (same rule: tools/tracker/check.py parse_lock)
+    return None if re.match(r"(?:free|\*\*free\*\*)(?=[\s.]|$)", v, re.I) else v   # `free` or `**free**` (same rule: tools/tracker/check.py parse_lock)
 
 
 def is_app(path):
@@ -70,6 +70,7 @@ def selftest():
     cases = [
         ("free", [], ["src/js/06-shell.js"], False, (0, "all")),
         ("**free** since 16 Dec 2026, 07:59 IST (M1V8 done)", [], ["src/js/06-shell.js"], False, (0, "all")),   # bold free is free
+        ("free-body chat · Bio · Fix · X · 16 Dec", [], ["src/js/06-shell.js"], False, (1, "stop")),   # a name that starts with free is a holder
         ("**held** by `Bio · Build · X` since 16 Dec 2026, 05:00 IST. Before: free since 15 Dec", [], ["src/js/06-shell.js"], False, (1, "stop")),
         ("Aaditya · `Bio · Build · U2 look tokens` · 22 Nov", [], ["studio-docs/research/x.md"], False, (0, "all")),
         ("Aaditya · `Bio · Build · U2 look tokens` · 22 Nov", [], ["src/css/app.css", "studio-docs/x.md"], False, (1, "stop")),   # 10b13d5's case
