@@ -30,8 +30,8 @@ function trLoad(force){
 
 /* ---- rules (pure; same as check.py) ---- */
 const trBy=()=>{const m={};(TR.D?TR.D.steps:[]).forEach(s=>m[s.id]=s);return m;};
-function trLockOf(statusText){   // STATUS § Lock: "- Build lock: <name> · <chat> · 19 Nov 2026, 21:49 IST" or "free (…)"
-  const m=/^- Build lock: (.+)$/m.exec(statusText||'');if(!m||/^free/.test(m[1]))return {text:null,at:null,h:null};
+function trLockOf(statusText){   // STATUS § Lock: "- Build lock: <name> · <chat> · 19 Nov 2026, 21:49 IST" or "free (…)"; free is written free or **free** (same rule: check.py parse_lock)
+  const m=/^- Build lock: (.+)$/m.exec(statusText||'');if(!m||/^(?:free|\*\*free\*\*)(?=[\s.]|$)/i.test(m[1].trim()))return {text:null,at:null,h:null};
   const d=/(\d{1,2}) ([A-Z][a-z]{2}) (\d{4}), (\d{1,2}):(\d{2}) IST/.exec(m[1]);let at=null;
   if(d){const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(d[2])/3;at=Date.UTC(+d[3],mo,+d[1],+d[4],+d[5])-330*60000;}
   const chat=m[1].replace(/^[^·]*· /,'').replace(/ · \d{1,2} [A-Z][a-z]{2} \d{4}.*$/,'').trim();   // "<name> · <chat name> · <date>" → chat name
