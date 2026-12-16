@@ -3171,7 +3171,7 @@
    "title": "XR10 second textbook cites — Moore 10e on the Ch 0–8 cards",
    "type": "Fix",
    "chat": "Bio · Fix · R10 incorporate",
-   "status": "in progress",
+   "status": "done",
    "needs": [],
    "unblocks": [],
    "lock": true,
@@ -3189,7 +3189,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · R10 incorporate", "by": "Aaditya", "start": "2026-12-16 19:43", "outcome": "partial", "note": "route A from the new laptop's clone (Claude Code, lock lane, no GPU); open run"}],
+   "runs": [{"chat": "Bio · Fix · R10 incorporate", "by": "Aaditya", "start": "2026-12-16 19:43", "outcome": "done", "note": "route A from the new laptop's clone (Claude Code, lock lane, no GPU); open run 21bad5c; start HEAD 99236cb; checks run 49831728480 green on 7759f72; lock released", "end": "2026-12-16 21:53", "commit": "7759f72"}],
    "run": {"on": "Code", "why": "takes the build lock: changes cards, checkers and docs, runs the checks, pushes"}
   }
  ]
