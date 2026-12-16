@@ -2,7 +2,7 @@
 Owner doc: build/visual-style.md §1 (captions band, sizes, scrim) · studio-playbook.md §5b (kinetic captions) · spec: host.json › captions.
 One phrase at a time, synced to Kokoro word timings; key words in the key colour + weight; then one Hindi line (Devanagari).
 Usage: python captions.py [--res ship|design|preview] [--debug] [--dry-run]"""
-import argparse, json, os
+import argparse, json, os, subprocess, tempfile
 
 KIT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(KIT, "out")
@@ -53,7 +53,24 @@ def mark_key(text, key, col, plain_col, C=None):
     return text
 
 
-def build(spec, words, lead, res, track="en", rm=False):
+def ink(ass_text, W, Hh, fonts):
+    """Ink box (x0, y0, x1, y1) of one ASS file's first frame, measured by libass itself (shaping, weight and scale included)."""
+    import numpy as np
+    with tempfile.TemporaryDirectory() as td:
+        open(os.path.join(td, "m.ass"), "w", encoding="utf-8").write(ass_text)
+        esc = os.path.abspath(fonts).replace("\\", "/").replace(":", "\\:")
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", f"color=black:s={W}x{Hh}:r=30:d=0.1",
+                            "-vf", f"ass=m.ass:fontsdir='{esc}'", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], cwd=td, capture_output=True)
+    a = np.frombuffer(r.stdout, np.uint8)
+    if a.size != W * Hh:
+        raise SystemExit("[captions] caption measuring failed: " + r.stderr.decode("utf-8", "replace")[-400:])
+    ys, xs = np.nonzero(a.reshape(Hh, W) > 60)
+    if not len(xs):
+        raise SystemExit("[captions] no ink measured (font missing?)")
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def build(spec, words, lead, res, track="en", rm=False, fonts=None):
     C = spec["captions"]; W, Hh = {"design": spec["video"]["design"], "ship": spec["video"]["ship"], "preview": spec["video"]["preview"]}[res]
     k = W / 1080.0
     size = round(C["size_px_1080"] * k); size_hi = round(size * C["deva_scale"])
@@ -74,19 +91,29 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: EN,{C['font_latin']},{size},{white},{white},{box},{box},1,0,0,0,100,100,0,0,3,{pad},0,2,{margin},{margin},0,1
-Style: HI,{C['font_deva']},{size_hi},{white},{white},{box},{box},1,0,0,0,100,100,0,0,3,{pad},0,2,{margin},{margin},0,1
+Style: EN,{C['font_latin']},{size},{white},{white},{box},{box},1,0,0,0,100,100,0,0,1,0,0,2,{margin},{margin},0,1
+Style: HI,{C['font_deva']},{size_hi},{white},{white},{box},{box},1,0,0,0,100,100,0,0,1,0,0,2,{margin},{margin},0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    pop = "{\\an2\\pos(%d,%d)}" % (W // 2, y) if rm else \
-        "{\\an2\\pos(%d,%d)\\fscx86\\fscy86\\t(0,120,\\fscx100\\fscy100)}" % (W // 2, y)  # EDIT: pop-in (120 ms, no flashing); none in reduced motion
-    ev, vtt = [], ["WEBVTT", ""]
     sty, key_ = ("HI", spec["line"]["key_hi"]) if track == "hi" else ("EN", spec["line"]["key_en"])
-    for t0, t1, ph in phrases(spec, words, lead, track):
-        ev.append(f"Dialogue: 0,{ts_ass(t0)},{ts_ass(t1)},{sty},,0,0,0,,{pop}{mark_key(ph, key_, kc, wc, C)}")
-        vtt += [f"{ts_vtt(t0)} --> {ts_vtt(t1)} line:60%", ph, ""]
+    ph_ = [(t0, t1, ph, mark_key(ph, key_, kc, wc, C)) for t0, t1, ph in phrases(spec, words, lead, track)]
+    # v8 (D-062 note 1): ONE box per phrase, drawn behind the text. libass' own box style draws a box per styled run, so the larger,
+    # heavier key word sat in its own stepped box. Every phrase's ink is measured by libass; the box height is the same for the track.
+    if not fonts:
+        raise SystemExit("[captions] fonts folder not given")
+    bx = [ink(head + f"Dialogue: 1,0:00:00.00,0:00:09.00,{sty},,0,0,0,,{{\\an2\\pos({W // 2},{y})}}{mk}\n", W, Hh, fonts) for *_, mk in ph_]
+    bot = max(b[3] for b in bx); one = min(b[3] - b[1] for b in bx); line_top = min(b[1] for b in bx if b[3] - b[1] < 1.7 * one)
+    dy = round(Hh * C.get("box_bottom_pct", 73) / 100) - (bot + pad)  # EDIT: box_bottom_pct = the box's lower edge (≤ 73, D-062)
+    an = "" if rm else "\\fscx86\\fscy86\\t(0,120,\\fscx100\\fscy100)"  # EDIT: pop-in (120 ms, no flashing); none in reduced motion
+    al, bc = "&H%02X&" % round(255 * (1 - C["scrim_alpha"])), tag(C["outline"])
+    ev, vtt = [], ["WEBVTT", ""]
+    for (t0, t1, ph, mk), b in zip(ph_, bx):
+        half = max(W // 2 - b[0], b[2] - W // 2) + round(1.6 * pad); top = min(line_top, b[1]) - pad; hh = bot + pad - top
+        ev.append(f"Dialogue: 0,{ts_ass(t0)},{ts_ass(t1)},{sty},,0,0,0,,{{\\an2\\pos({W // 2},{bot + pad + dy}){an}\\1c{bc}\\1a{al}\\p1}}m 0 0 l {2 * half} 0 {2 * half} {hh} 0 {hh}")
+        ev.append(f"Dialogue: 1,{ts_ass(t0)},{ts_ass(t1)},{sty},,0,0,0,,{{\\an2\\pos({W // 2},{y + dy}){an}}}{mk}")
+        vtt += [f"{ts_vtt(t0)} --> {ts_vtt(t1)} line:{C['band_top_pct']}%", ph, ""]
     return head + "\n".join(ev) + "\n", "\n".join(vtt)
 
 
@@ -94,7 +121,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", default="ship"); ap.add_argument("--debug", action="store_true")
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--only"); ap.add_argument("--preview", action="store_true")
-    ap.add_argument("--reduced-motion", action="store_true")
+    ap.add_argument("--reduced-motion", action="store_true"); ap.add_argument("--fonts", help="fonts folder (default host.json captions.fonts_dir)")
     a = ap.parse_args()
     res = "preview" if a.preview else a.res
     spec = json.load(open(os.path.join(KIT, "host.json"), encoding="utf-8"))
@@ -102,7 +129,7 @@ def main():
     d = os.path.join(OUT, "captions"); os.makedirs(d, exist_ok=True)
     rm = a.reduced_motion
     for tr in spec["captions"]["tracks"]:
-        ass, vtt = build(spec, wj["words"], wj["lead_in_s"], res, tr, rm)
+        ass, vtt = build(spec, wj["words"], wj["lead_in_s"], res, tr, rm, a.fonts or os.path.join(KIT, spec["captions"]["fonts_dir"]))
         if a.debug or a.dry_run:
             print(ass); print(vtt)
         if a.dry_run:

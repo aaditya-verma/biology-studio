@@ -1,8 +1,11 @@
-"""M1b host v2 (quality pass) — builds Nani Koshika in Blender from host.json and renders the character sheet or the 5-s 9:16 shot.
+"""M1b host v8 (look pass, D-059; v2 quality pass before) — builds Nani Koshika in Blender from host.json and renders the character sheet or the 5-s 9:16 shot.
 Owner doc: studio-docs/build/studio-playbook.md §5b (host rules) · look: build/visual-style.md · target: handoff/m1b-host/quality-target.md
 Spec: host.json (RULES I6; quality knobs under "quality"). Our own 3D model (no AI in the shot): same mesh + materials + seed + cloth sim
 for every angle, so identity holds by construction.
-Run through m1b.py, or:  blender -b -P blender_host.py -- --mode sheet|shot [--preview] [--only A|B|<tile>] [--debug] [--dry-run]
+v8 knobs (all in host.json, each falls back to the v7 look when off): quality.lantern (Cycles glass shell + volume core),
+quality.face.mouth/body_seg/sculpt, quality.shawl (heavy wool sim, self + floor collision, rounded hem, tassels via tassel.py),
+quality.tex.pattern (paisley), quality.arms.thumb, quality.book.pages_emit/page_light, video.dof_fstop. Mode shawltest = 4 stills.
+Run through m1b.py, or:  blender -b -P blender_host.py -- --mode sheet|shot|shawltest [--preview] [--only A|B|<tile>] [--debug] [--dry-run]
                           [--engine eevee|cycles] [--no-sim] [--strict] [--palette-pass] [--reduced-motion]
 D5 guard rails built in: no organelles, no layers, no internal blobs, never divides; props are blank (no diagrams, pages blank);
 hands are arms that leave the body (never separate pearl spheres — D5 R1). Every part is guarded: a failing part is logged to
@@ -33,6 +36,10 @@ PAL = H["palette"]
 V = SPEC["video"]
 Q = SPEC.get("quality", {})
 QS, QF, QA, QB, QP, QO = (Q.get(k, {}) for k in ("shawl", "face", "arms", "book", "plate", "outline"))
+QL, QM, QX = Q.get("lantern", {}), QF.get("mouth", {}), Q.get("finish", {})  # v8
+LANTERN = QL.get("on", False) and (ENGINE == "cycles" or not QL.get("cycles_only", True))  # glass + volume need Cycles
+sys.path.insert(0, KIT)
+import tassel  # noqa: E402  (pure-Python tassel maths, also used by m1b.py selftest)
 FPS = V["fps"]
 NF = int(round(V["seconds"] * FPS))
 random.seed(H["seed"])
@@ -89,6 +96,8 @@ def reset():
     w, h = {"design": V["design"], "ship": V["ship"], "preview": V["preview"]}[RES]
     if MODE == "sheet":
         w, h = (360, 450) if RES == "preview" else (1080, 1350)
+    if MODE == "shawltest":
+        w, h = (360, 450) if RES == "preview" else tuple(Q.get("shawltest", {}).get("px", [1080, 1350]))
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100
     sc.render.image_settings.file_format = "PNG"
     sc.view_settings.view_transform = "Standard" if PALPASS else V.get("view_transform", "AgX")  # EDIT: AgX look; Standard for ΔE pass
@@ -102,6 +111,12 @@ def reset():
         sc.render.engine = "CYCLES"
         sc.cycles.samples = 16 if PREVIEW else V["cycles_samples"]
         sc.cycles.use_denoising = True
+        sc.render.use_persistent_data = True  # v8: keep BVHs + textures between frames
+        try:
+            sc.cycles.volume_max_steps = V.get("cycles_volume_max_steps", 256)  # EDIT: v8 volume core
+            sc.cycles.volume_step_rate = V.get("cycles_volume_step_rate", 1.0)
+        except AttributeError as e:
+            dbg("volume settings", e)
         try:
             prefs = bpy.context.preferences.addons["cycles"].preferences
             for dev in ("OPTIX", "CUDA"):
@@ -229,9 +244,10 @@ class NT:
         return n
 
 
-def body_mat(body):
+def body_mat(body, lantern=None, name="pearl"):
     """Pearl: SSS + warm inner glow strongest low and where we look straight in, cheek blush, micro bump (target trait 1)."""
-    m = mat("pearl", PAL["body"], QF.get("body_rough", 0.22), sss=0.65, emit=PAL["glow"], coat=0.55)
+    lantern = LANTERN if lantern is None else lantern  # v8: arms + hands pass False (opaque pearl: glass hands vanished on the glass body)
+    m = mat(name, PAL["body"], QF.get("body_rough", 0.22), sss=0.65, emit=PAL["glow"], coat=0.55)
     g = NT(m); bs = g.bs
     setin(bs, "Subsurface Radius", (1.0, 0.62, 0.38)); setin(bs, "Coat Roughness", QF.get("coat_rough", 0.12))  # EDIT: warm jelly scatter
     tc = g.coords(body); s = g.sep(tc.outputs["Object"])
@@ -246,6 +262,13 @@ def body_mat(body):
         rim = g.math("POWER", rw.outputs["Facing"], QR.get("power", 2.0))  # EDIT: falloff (higher = thinner line at the very edge)
         rim_s = g.math("MULTIPLY", g.math("ADD", 1.0, g.math("MULTIPLY", low, QR.get("low_boost", 0.0))), QR.get("strength", 1.6))
         glow = g.math("ADD", glow, g.math("MULTIPLY", rim, rim_s))  # EDIT: rim brightness (0 = v6 look); v7b low_boost lifts the lower curve only
+    if lantern:  # v8 knob 1: thin glass shell; the volume core (build_core) carries most of the glow, the rim stays full
+        setin(bs, ["Transmission Weight", "Transmission"], QL.get("transmission", 0.9)); setin(bs, "IOR", QL.get("ior", 1.45))
+        setin(bs, ["Subsurface Weight", "Subsurface"], QL.get("shell_sss", 0.15)); setin(bs, "Roughness", QL.get("shell_rough", 0.14))
+        inner = g.math("MULTIPLY", g.math("MULTIPLY", low, facing), gs * QL.get("surface_glow_keep", 0.35))
+        glow = inner if not QR.get("on", True) else g.math("ADD", inner, g.math("MULTIPLY", rim, rim_s))
+    if name == "pearl_skin":
+        glow = g.math("MULTIPLY", glow, QA.get("glow_keep", 1.0))  # EDIT: v8 (G-Art r1) hands glow less than the belly, so they read in front of it
     g.link(glow, bs.inputs["Emission Strength"])
     cx, cz, csig, _ = QF.get("cheeks", [0.15, -0.005, 0.07, 0.025])
     comb = g.new("ShaderNodeCombineXYZ")
@@ -257,15 +280,57 @@ def body_mat(body):
     mott = g.noise(tc.outputs["Object"], 9.0, 3.0)
     base = g.mix(g.maprange(mott, 0.3, 0.7, 0.0, 0.10), lin(PAL["body"]), lin(PAL["body_floor"]))  # very soft mottling
     g.link(g.mix(bmask, base, lin(PAL["blush"])), bs.inputs["Base Color"])
-    g.bump(g.noise(tc.outputs["Object"], 220.0, 8.0), QF.get("micro_bump", 0.15), 0.002)  # EDIT: micro-texture
+    g.bump(g.noise(tc.outputs["Object"], 220.0, 8.0), QL.get("bump", 0.08) if lantern else QF.get("micro_bump", 0.15), 0.002)  # EDIT: micro-texture
     return m
 
 
-def lid_mat():
-    m = mat("lid", PAL["body"], 0.32, sss=0.5, coat=0.25)
-    g = NT(m); s = g.sep(g.coords().outputs["Object"])
-    lash = g.maprange(s.outputs["Z"], 0.0, 0.17, 1.0, 0.0)
-    g.link(g.mix(lash, lin(PAL["body"]), lin(PAL["ink"])), g.bs.inputs["Base Color"])
+def core_mat():
+    """v8: warm emissive volume inside the glass shell, brighter low (no surface: volume only). Glow, not anatomy (D5: no blobs —
+    one smooth core that fills the body, never separate parts)."""
+    C = QL.get("core", {}); m = bpy.data.materials.new("lantern_core"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); pv = nt.nodes.new("ShaderNodeVolumePrincipled")
+    setin(pv, "Color", lin(C.get("color", PAL["glow"]))); setin(pv, "Density", C.get("density", 0.55))
+    setin(pv, "Anisotropy", C.get("anisotropy", 0.25)); setin(pv, "Emission Color", lin(C.get("color", PAL["glow"])))
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sp.inputs[0])
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -HH, HH * 0.6
+    e = C.get("emit", 3.0); mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = e * (1 + C.get("low_boost", 2.0)), e * 0.4
+    nt.links.new(sp.outputs["Z"], mr.inputs["Value"]); nt.links.new(mr.outputs["Result"], pv.inputs["Emission Strength"])
+    nt.links.new(pv.outputs[0], out.inputs["Volume"])
+    return m
+
+
+def build_core(rig, body):
+    """v8: the lantern core = a scaled copy of the body shape (no face bumps), volume only. Named body_core (probe: body)."""
+    C = QL.get("core", {})
+    if not (LANTERN and C.get("on", True)):
+        return
+    k = C.get("scale", 0.82)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)
+    c = bpy.context.object; c.name = "body_core"
+    for v in c.data.vertices:
+        zn = v.co.z; s = RR * shape_k(zn) * k
+        v.co = Vector((v.co.x * s, v.co.y * s, zn * HH * k - HH * (1 - k) * 0.3))  # sits a little low (glow brighter low)
+    c.data.materials.append(core_mat()); c.parent = rig
+    for attr in ("visible_shadow",):
+        try:
+            setattr(c, attr, False)  # the core lights the shell, it does not cast a hard shadow on it
+        except AttributeError:
+            pass
+    P["core"] = c
+
+
+def lid_mat(body=None):
+    """v8 (G-Art r1): the lid is body skin (same pearl, same glow), not a grey shell; only the edge darkens to a lash line."""
+    m = body_mat(body, False, "lid") if body else mat("lid", PAL["body"], 0.5, sss=0.5)
+    g = NT(m); bs = g.bs; s = g.sep(g.coords().outputs["Object"])
+    setin(bs, "Roughness", 0.55); setin(bs, ["Coat Weight", "Coat"], 0.0); setin(bs, ["Specular IOR Level", "Specular"], 0.2)
+    lash = g.maprange(s.outputs["Z"], 0.0, QF.get("lash_w", 0.10), 1.0, 0.0)  # EDIT: lash line height (lid units)
+    col = bs.inputs["Base Color"]; em = bs.inputs["Emission Strength"]
+    src = col.links[0].from_socket if col.links else lin(PAL["body"])
+    g.link(g.mix(lash, src, lin(PAL["ink"])), col)
+    if em.links:
+        g.link(g.math("MULTIPLY", em.links[0].from_socket, g.math("SUBTRACT", 1.0, lash)), em)
     return m
 
 
@@ -290,20 +355,26 @@ def eye_mat():
 
 
 def shawl_mat():
-    m = mat("shawl", PAL["shawl"], 0.92, sheen=QS.get("sheen", 0.3))
+    m = mat("shawl", PAL["shawl"], QS.get("rough", 0.92), sheen=QS.get("sheen", 0.3))
     g = NT(m); setin(g.bs, "Sheen Roughness", QS.get("sheen_rough", 0.6))
-    if QS.get("sheen_tint"):  # v7c (D-058): warm wool sheen
+    if QS.get("sheen_tint"):  # v7c (D-058) / v8: warm wool sheen
         setin(g.bs, "Sheen Tint", lin(QS["sheen_tint"]))
     setin(g.bs, ["Specular IOR Level", "Specular"], QS.get("spec", 0.1))  # EDIT: wool, not satin (R1 read salmon)
     tc = g.coords(); uv = tc.outputs["UV"]
     alb = g.image(os.path.join(OUT, "tex", "shawl_albedo.png"), uv)
     hgt = g.image(os.path.join(OUT, "tex", "shawl_height.png"), uv, noncolor=True)
-    fuzz = g.noise(tc.outputs["Object"], 900.0, 2.0)
+    fuzz = g.noise(tc.outputs["Object"], QS.get("fuzz_scale", 900.0), 2.0)
     if alb:
         g.link(alb.outputs["Color"], g.bs.inputs["Base Color"])
     else:
         g.link(g.mix(g.noise(tc.outputs["Object"], 60.0), lin(PAL["shawl"]), lin(PAL["shawl_dark"])), g.bs.inputs["Base Color"])
-    h = g.math("ADD", hgt.outputs["Color"] if hgt else 0.5, g.math("MULTIPLY", fuzz, 0.35))
+    h = g.math("ADD", hgt.outputs["Color"] if hgt else 0.5, g.math("MULTIPLY", fuzz, QS.get("fuzz_bump", 0.35)))
+    if QS.get("weave_scale"):  # v8: fine weave = two crossed wave textures on the UV
+        ws = []
+        for ax in ("X", "Y"):
+            wv = g.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = ax
+            wv.inputs["Scale"].default_value = QS["weave_scale"]; g.link(uv, wv.inputs["Vector"]); ws.append(wv.outputs["Fac"])
+        h = g.math("ADD", h, g.math("MULTIPLY", g.math("MULTIPLY", ws[0], ws[1]), QS.get("weave_bump", 0.25)))
     g.bump(h, QS.get("bump", 0.35), 0.003)
     return m
 
@@ -314,13 +385,15 @@ def leather_mat():
     alb = g.image(os.path.join(OUT, "tex", "leather_albedo.png"), tc.outputs["Generated"], box=True)
     hgt = g.image(os.path.join(OUT, "tex", "leather_height.png"), tc.outputs["Generated"], noncolor=True, box=True)
     if alb:
-        g.link(alb.outputs["Color"], g.bs.inputs["Base Color"])
+        k = QB.get("cover_gain", 1.0)  # EDIT: v8 (G-Art r1) leather brightness; the cover faces away from every light
+        mg = g.new("ShaderNodeMix", data_type="RGBA"); mg.blend_type = "MULTIPLY"; mg.inputs[0].default_value = 1.0
+        mg.inputs[7].default_value = (k, k, k, 1.0); g.link(alb.outputs["Color"], mg.inputs[6]); g.link(mg.outputs[2], g.bs.inputs["Base Color"])
     g.bump(hgt.outputs["Color"] if hgt else g.noise(tc.outputs["Object"], 300.0), 0.4, 0.002)
     return m
 
 
 def pages_mat():
-    m = mat("book_pages", PAL["book_pages"], 0.85)  # blank pages, no lines (D5; G-Art R3 read the v2 bands as ruling)
+    m = mat("book_pages", PAL["book_pages"], 0.85, emit=PAL.get("page_glow", PAL["book_pages"]), emit_s=QB.get("pages_emit", 0.0))  # v8: pages glow  # blank pages, no lines (D5; G-Art R3 read the v2 bands as ruling)
     g = NT(m); tc = g.coords()
     g.link(g.mix(g.maprange(g.noise(tc.outputs["Object"], 25.0), 0.3, 0.7, 0.0, 0.10), lin(PAL["book_pages"]), lin("#C9B48E")), g.bs.inputs["Base Color"])
     return m
@@ -345,6 +418,7 @@ def attr_mat(name, rough=0.65):
 
 
 # ---------------- geometry helpers ----------------
+MW = QM.get("mouth_w", 0.042) if QM.get("style") == "crease" else 0.042  # mouth interior half-width (v8 0.036)
 HH = H["body"]["height"] / 2
 RR = H["body"]["width"] / 2
 TAPER = H["body"]["egg_taper"]
@@ -367,6 +441,13 @@ def bumps(x, z):
     s = na * math.exp(-((x - nx) ** 2 + (z - nz) ** 2) / ns ** 2)
     for sx in (-1, 1):
         s += ca * math.exp(-((x - sx * cx) ** 2 + (z - cz) ** 2) / cs ** 2)
+    if QM.get("style", "line") == "crease":  # v8 knob 2: carved mouth crease (corners up) + soft lower-lip bulge
+        mz, hl = QM.get("z", -0.03), QM.get("half_len", 0.052) * QF.get("mouth_scale", 1.0)  # carved crease widens with the v7c mouth
+        u = min(1.0, abs(x) / hl); zc = mz + QM.get("corner_up", 0.006) * u * u
+        along = math.exp(-max(0.0, abs(x) - hl * 0.85) ** 2 / (0.25 * hl) ** 2)
+        s -= QM.get("crease_depth", 0.012) * along * math.exp(-((z - zc) ** 2) / QM.get("crease_sigma", 0.0075) ** 2)
+        lx, lz, ls, la = QM.get("lower_lip", [0.0, -0.046, 0.016, 0.012])
+        s += la * math.exp(-((x - lx) ** 2 / (2.4 * ls) ** 2 + (z - lz) ** 2 / ls ** 2))
     return s
 
 
@@ -511,7 +592,8 @@ P = {}
 
 def build_materials(body):
     M["body"] = body_mat(body)
-    M["lid"] = lid_mat(); M["eye"] = eye_mat()
+    M["skin"] = body_mat(body, False, "pearl_skin")  # v8: arms, hands, thumbs
+    M["lid"] = lid_mat(body); M["eye"] = eye_mat()
     M["ink"] = mat("ink", PAL["ink"], 0.25, coat=0.6)
     M["brow"] = mat("brow", PAL["brow"], 0.7)
     M["crease"] = mat("crease", PAL["crease"], 0.5, sss=0.3)
@@ -519,10 +601,12 @@ def build_materials(body):
     M["hi"] = mat("eye_hi", "#FFFFFF", 0.1, emit="#FFFFFF", emit_s=6.0)
     M["mouth"] = mat("mouth_in", QF.get("mouth_col", "#2A0F14"), 0.6)  # EDIT: v7c darker #1A070B
     M["wire"] = mat("glasses", PAL["glasses"], 0.22, metal=1.0)
-    M["gold"] = mat("gold", PAL["corner_gold"], 0.30, metal=1.0)
+    M["gold"] = mat("gold", PAL["corner_gold"], 0.42, metal=0.6)  # v8: part-metal, a pure mirror showed only the dark room
     M["lens"] = lens_mat()
     M["shawl"] = shawl_mat()
-    M["fringe"] = mat("fringe", PAL["shawl"], 0.95, sheen=0.25)
+    M["fringe"] = mat("fringe", PAL["shawl"], QS.get("rough", 0.95), sheen=QS.get("fringe_sheen", QS.get("sheen", 0.25)))  # v8: same wool; thin strands are all grazing edge → own sheen
+    if QS.get("albedo_gain"):
+        setin(M["fringe"].node_tree.nodes["Principled BSDF"], "Base Color", tuple(c * k for c, k in zip(lin(PAL["shawl"]), (*QS["albedo_gain"], 1.0))))
     M["cover"] = leather_mat(); M["pages"] = pages_mat()
     M["ribbon"] = mat("ribbon", PAL["ribbon"], 0.45, sheen=0.4)
     M["bokeh"] = mat("bokeh", PAL["lamp"], 0.5, emit=PAL["lamp"], emit_s=QP.get("bokeh_emit", 5.0))  # EDIT: dimmer (owner, 21 Nov)
@@ -533,8 +617,45 @@ def build_materials(body):
     M["floor"] = mat("floor", PAL["wood"], 0.85)
 
 
+def studio_home():
+    d = KIT
+    for _ in range(6):
+        d = os.path.dirname(d)
+        if os.path.isdir(os.path.join(d, "apps")):
+            return d
+    return os.path.join(KIT, "..", "..")
+
+
+def sculpt_path():
+    sc_ = QF.get("sculpt", {})
+    return os.path.join(os.environ.get("STUDIO_HOME", studio_home()), sc_.get("file", "")) if sc_.get("on") and sc_.get("file") else None
+
+
+def apply_sculpt(b):
+    """Owner sculpt hook (face-sculpt guide): copy vertex positions from the sculpted body in a .blend (same vertex count)."""
+    p = sculpt_path()
+    if not p or not os.path.exists(p):
+        LOG["notes"].append(f"face sculpt: none ({os.path.relpath(p, KIT) if p else 'off'}) → scripted face"); return
+    name = QF["sculpt"].get("object", "body")
+    with bpy.data.libraries.load(p, link=False) as (src, dst):
+        dst.objects = [n for n in src.objects if n == name]
+    if not dst.objects:
+        LOG["notes"].append(f"face sculpt: no object '{name}' in {p}"); return
+    so = dst.objects[0]; n = len(b.data.vertices)
+    if len(so.data.vertices) != n:
+        LOG["notes"].append(f"face sculpt: vertex count {len(so.data.vertices)} ≠ {n} (keep body_seg as when you sculpted; no remesh) → scripted face"); return
+    co = [0.0] * (n * 3); so.data.vertices.foreach_get("co", co); b.data.vertices.foreach_set("co", co); b.data.update()
+    LOG["notes"].append(f"face sculpt: applied {os.path.basename(p)} — eyes, brows, glasses and the lip line stay on the scripted surface "
+                        "(FACE-SCULPT.md §4); check them in the front + side tiles")
+    print("[host] WARN face sculpt applied: face parts are placed on the scripted surface — check eyes/lip in the sheet", flush=True)
+
+
 def build_body(rig):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=128, ring_count=64, radius=1.0)
+    try:
+        sg, rg = (int(x) for x in QF.get("body_seg", [128, 64]))
+    except (TypeError, ValueError):
+        sg, rg = 128, 64; LOG["notes"].append("body_seg invalid → 128×64")  # EDIT: v8 256×128 so the crease carves cleanly
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=sg, ring_count=rg, radius=1.0)
     b = bpy.context.object; b.name = "body"
     for v in b.data.vertices:
         zn = v.co.z
@@ -542,6 +663,7 @@ def build_body(rig):
         x, y, z = v.co.x * s, v.co.y * s, zn * HH
         k = 1 + front_w(x, y) * bumps(x, z)
         v.co = Vector((x * k, y * k, z))
+    guard("sculpt", apply_sculpt, b)
     bpy.ops.object.shade_smooth(); b.parent = rig
     P["body"] = b
     return b
@@ -607,10 +729,12 @@ def build_face(rig):
         ue = [surf(sx * (ex + dx), ez - 0.046 + 0.004 * math.cos(dx * 60), 0.0012)[0] for dx in (-0.018, 0.0, 0.018)]
         curve_obj("undereye" + side, ue, 0.0013, M["crease"], rig, radii=[0.3, 1.0, 0.3])
     # mouth: closed smile line with corners + dark interior for visemes
-    mz = -0.03; c, n, q = surf(0, mz, 0.0015)
+    mz = QM.get("z", -0.03); c, n, q = surf(0, mz, 0.0015)
     xs = tuple(x * QF.get("mouth_scale", 1.0) for x in (-0.050, -0.025, 0.0, 0.025, 0.050))  # v7c (G-Eng #3): lip line widens with the mouth
     pts = [surf(x, mz, 0.0015)[0] - c for x in xs]
-    lip = curve_obj("lip", pts, 0.0042, M["lip"], rig, radii=[0.45, 0.9, 1.0, 0.9, 0.45])
+    crease = QM.get("style", "line") == "crease"
+    lip = curve_obj("lip", pts, QM.get("lip_w", 0.0026) if crease else 0.0042, M["lip"], rig,
+                    radii=QM.get("lip_radii", [0.2, 0.75, 1.0, 0.75, 0.2]) if crease else [0.45, 0.9, 1.0, 0.9, 0.45])  # v8: thin rosy line in the crease
     lip.location = c; P["lip"] = lip; P["lip_base"] = [Vector(p) for p in pts]
     for sx in (-1, 1):
         k_ = QF.get("mouth_scale", 1.0)  # dimples move out with the wider mouth
@@ -618,7 +742,7 @@ def build_face(rig):
         curve_obj("dimple" + str(sx), a, 0.0014, M["crease"], rig, radii=[0.8, 0.6, 0.2])
     mp, mn, mq = surf(0, mz - 0.012, 0.002)
     ms = QF.get("mouth_scale", 1.0)  # EDIT: v7c (D-058, G-Art) 1.3 = readable on a phone
-    P["mouth"] = sphere("mouth", mp, (0.042 * ms, 0.004, 0.002), M["mouth"], rig, 24, quat=mq)
+    P["mouth"] = sphere("mouth", mp, (MW * ms, 0.004, 0.002), M["mouth"], rig, 24, quat=mq)
 
 
 def build_glasses(rig):
@@ -687,12 +811,14 @@ def build_book(rig):
     spine.rotation_euler = (math.radians(QB.get("tilt_deg", -35)), 0, math.pi if QB.get("flip") else 0.0)  # EDIT: flip + −30 = pages toward her, cover to camera (R3)
     bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.014, depth=h, location=(0, 0.006, 0))
     sp = bpy.context.object; sp.name = "book_spine_leather"; sp.data.materials.append(M["cover"]); sp.parent = spine
+    if QX.get("book_bevel"):
+        b_ = sp.modifiers.new("bevel", "BEVEL"); b_.width = QX["book_bevel"]; b_.segments = 2
     for side, sx in (("L", -1), ("R", 1)):
         hinge = empty("book_half" + side, (0, 0, 0), spine)
         verts, faces = [], []
         box_geo((min(0, sx * hw), 0.0, -h / 2), Vector((hw, 0, 0)), Vector((0, 0.007, 0)), Vector((0, 0, h)), verts, faces)
         cv = mesh_obj("book_cover" + side, verts, faces, M["cover"], hinge, smooth_=False)
-        bv = cv.modifiers.new("bevel", "BEVEL"); bv.width = 0.0025; bv.segments = 2
+        bv = cv.modifiers.new("bevel", "BEVEL"); bv.width = QX.get("book_bevel", 0.0025); bv.segments = 3 if QX.get("book_bevel") else 2
         page_block("book_pages" + side, sx, hw - 0.010, h - QB.get("overhang", 0.026), t, curl, M["pages"], hinge)
         for zs in (-1, 1):  # gold corners wrapping the outer corners
             cx, cz, L = sx * (hw + 0.0015), zs * (h / 2 + 0.0015), 0.030
@@ -707,6 +833,12 @@ def build_book(rig):
     for side, sx in (("L", -1), ("R", 1)):
         P["book" + side].rotation_euler = (0, 0, sx * math.radians(QB.get("open_deg", -20)))
     P["spine"] = spine
+    PL = QB.get("page_light", {})
+    if PL.get("on"):  # v8: the open pages light her face from below
+        ld = bpy.data.lights.new("page_light", "AREA"); ld.energy = PL.get("energy", 4.0); ld.size = PL.get("size", 0.22)
+        ld.color = lin(PAL.get("page_glow", PAL["book_pages"]))[:3]
+        lo = link(bpy.data.objects.new("page_light", ld), spine); lo.location = (0, -(t + PL.get("lift", 0.05)), 0); lo.visible_camera = False
+        c_ = lo.constraints.new("TRACK_TO"); c_.target = P.get("eyeL") or rig; c_.track_axis = "TRACK_NEGATIVE_Z"; c_.up_axis = "UP_Y"
     bpy.context.view_layer.update()
     if P["hand_tgtL"].matrix_world.translation.x > 0:  # flipped book: the left hand takes the half that is now on the left
         P["hand_tgtL"], P["hand_tgtR"] = P["hand_tgtR"], P["hand_tgtL"]
@@ -730,8 +862,14 @@ def build_arms(rig):
         d = (Hp - P2).normalized(); P3 = Hp - d * 0.028
         path = catmull([P0, P1, P2, P3], 8)
         radii = [r0 + (r1 - r0) * i / (len(path) - 1) for i in range(len(path))]
-        arm = tube("arm" + side, path, radii, M["body"], rig)
-        hand = sphere("hand" + side, Hp, tuple(hs), M["body"], rig, 32, quat=d.to_track_quat("X", "Z"))
+        arm = tube("arm" + side, path, radii, M["skin"], rig)
+        hand = sphere("hand" + side, Hp, tuple(hs), M["skin"], rig, 32, quat=d.to_track_quat("X", "Z"))
+        TH = QA.get("thumb", {})
+        if TH.get("on"):  # v8 knob 4: mitten + thumb; named hand… so probes count it as body; follows the hand (child)
+            ax, ay, az = TH.get("at", [-0.25, 0.75, 0.25]); ts = TH.get("size", [0.03, 0.022, 0.02])
+            th_ = sphere("handthumb" + side, (ax, -sx * ay, az), tuple(t / h for t, h in zip(ts, hs)), M["skin"], hand, 24,
+                         quat=Quaternion((0, 0, 1), math.radians(35 * -sx)))  # EDIT: 'at' is in hand units (child of the hand sphere);
+            # if the thumb shows on the outside of the hand in the first preview, flip the sign of at[1] in host.json
         P["arm" + side], P["hand" + side] = arm, hand
         ARM_OBST.extend([(p, rr + 0.004) for p, rr in zip(path, radii)] + [(Hp, max(hs) + 0.004)])
 
@@ -752,7 +890,10 @@ def hook_arms():
 
 
 def shawl_key():
-    blob = json.dumps([QS, QA, QB, QF.get("nose"), QF.get("cheeks"), H["body"], "simv2"], sort_keys=True)
+    sp = sculpt_path(); sm = os.path.getmtime(sp) if sp and os.path.exists(sp) else 0
+    blob = json.dumps([{k: v for k, v in QS.items() if k not in ("tassel", "fringe_mode", "sheen", "sheen_tint", "rough", "weave_scale",
+                                                                  "weave_bump", "fuzz_scale", "fuzz_bump", "bump", "albedo_gain", "fringe_sheen", "smooth", "spec", "sheen_rough") and not k.startswith("_")},
+                       QA, QB, QF.get("nose"), QF.get("cheeks"), QM, QF.get("body_seg"), sm, H["body"], H["seed"], "simv3"], sort_keys=True)
     return hashlib.sha1(blob.encode()).hexdigest()[:12]
 
 
@@ -771,10 +912,10 @@ def build_shawl(rig, body):
             ztop = zf + (zb - zf) * (1 - c) / 2
             z = ztop + (zh - ztop) * t
             if j == 0:
-                r = egg_r(max(-0.99, min(0.99, z / HH))) + 0.018  # pinned shoulder line, just clear of the collider
+                r = egg_r(max(-0.99, min(0.99, z / HH))) + QS.get("pin_gap", 0.018)  # pinned shoulder line, just clear of the collider
             else:
                 zs = [z + (ztop - z) * k / 8 for k in range(9)]
-                r = max(egg_r(max(-0.99, min(0.99, zz / HH))) for zz in zs) + gap + flare * t + famp * t * math.sin(2 * math.pi * folds * u + ph_off)
+                r = max(egg_r(max(-0.99, min(0.99, zz / HH))) for zz in zs) + gap + flare * t + famp * t * math.sin(2 * math.pi * folds * u + ph_off + QS.get("fold_twist", 0.0) * t * (1 if u < 0.5 else -1))
             dirv = Vector((math.sin(phs), -math.cos(phs), 0))
             if j > 0:  # tent over the arms: start outside them (ray–sphere, analytic), then the sim lets it fall onto them
                 for c_, cr in ARM_OBST:
@@ -800,17 +941,35 @@ def build_shawl(rig, body):
             if state.startswith("sim ok"):
                 co = [0.0] * (n * 3); sh.data.vertices.foreach_get("co", co)
                 os.makedirs(os.path.dirname(cache), exist_ok=True); json.dump([round(x, 5) for x in co], open(cache, "w"))
+    for _ in range(int(QS.get("smooth", 0))):  # EDIT: v8 (G-Art r1) passes that melt the faceted crumple at the arms; edges + pins stay
+        co = [v.co.copy() for v in sh.data.vertices]
+        for j in range(2, NV):
+            for i in range(1, NU):
+                k = j * (NU + 1) + i
+                sh.data.vertices[k].co = co[k] * 0.5 + (co[k - 1] + co[k + 1] + co[k - NU - 1] + co[k + NU + 1]) * 0.125
+        for i in (0, NU):  # the two front edges: smooth along the edge only, so they stay where the sim put them
+            for j in range(2, NV):
+                k = j * (NU + 1) + i
+                sh.data.vertices[k].co = co[k] * 0.5 + (co[k - NU - 1] + co[k + NU + 1]) * 0.25
+    sh.data.update()
     LOG["shawl"] = state; print("[host] shawl:", state, flush=True)
     sh.data.materials.append(M["shawl"])
     so = sh.modifiers.new("thick", "SOLIDIFY"); so.thickness = QS.get("thickness", 0.012); so.offset = 0.0
-    sub = sh.modifiers.new("soft", "SUBSURF"); sub.levels = 1; sub.render_levels = 2
+    so.use_even_offset = True
+    if QS.get("hem_round"):  # v8: thick soft hem — round the solidify rim
+        bw, bs_ = QS.get("hem_bevel", [0.009, 3]); bv = sh.modifiers.new("hem", "BEVEL"); bv.width = bw; bv.segments = bs_
+        bv.limit_method = "ANGLE"
+    sub = sh.modifiers.new("soft", "SUBSURF"); sub.levels = 1; sub.render_levels = QS.get("subsurf_render", 2)
     P["shawl"] = sh
     guard("fringe", build_fringe, sh, NU, NV, rig)
 
 
 def simulate(sh, colliders, n):
     sc = bpy.context.scene; frames = QS.get("sim_frames", 70)
-    cols = []
+    cols = []; tmp_floor = None
+    if QS.get("floor_collide"):  # v8: the hem pools on the floor
+        tmp_floor = mesh_obj("sim_floor", [(-3, -3, -0.505), (3, -3, -0.505), (3, 3, -0.505), (-3, 3, -0.505)], [(0, 1, 2, 3)], None, None, smooth_=False)
+        colliders = list(colliders) + [tmp_floor]
     for o in colliders:
         md = o.modifiers.new("collision", "COLLISION"); cols.append((o, md))
         o.collision.thickness_outer = 0.006
@@ -827,7 +986,9 @@ def simulate(sh, colliders, n):
         s.shrink_min = QS.get("shrink", 0.0)  # EDIT: >0 pulls the wool in so it hugs the body (R3: v3 hung like a cape)
     except AttributeError:
         pass
-    cs = cl.collision_settings; cs.use_collision = True; cs.distance_min = 0.008; cs.use_self_collision = False
+    cs = cl.collision_settings; cs.use_collision = True; cs.distance_min = 0.008; cs.use_self_collision = QS.get("self_collision", False)
+    if cs.use_self_collision:
+        cs.self_distance_min = QS.get("self_dist", 0.006)  # v8: folds stack instead of passing through
     try:
         cs.collision_quality = 3
     except AttributeError:
@@ -843,6 +1004,8 @@ def simulate(sh, colliders, n):
     sh.modifiers.remove(cl)
     for o, md in cols:
         o.modifiers.remove(md)
+    if tmp_floor:
+        bpy.data.objects.remove(tmp_floor)
     sc.frame_end = old_end; sc.frame_set(1)
     bad = any(not math.isfinite(x) or abs(x) > 2.5 for x in co)
     if bad or len(me.vertices) != n:
@@ -852,8 +1015,38 @@ def simulate(sh, colliders, n):
     return f"sim ok {frames} frames {time.time() - t0:.1f} s"
 
 
+def build_tassels(sh, NU, NV, rig):
+    """v8: knotted tassels (tassel.py) → one curve object (strands) + one mesh (knots)."""
+    co = [v.co.copy() for v in sh.data.vertices]
+    hem = [tuple(co[NV * (NU + 1) + i]) for i in range(NU + 1)]; above = [tuple(co[(NV - 1) * (NU + 1) + i]) for i in range(NU + 1)]
+    T = QS.get("tassel", {})
+    strands, knots = tassel.tassels(hem, above, -0.505, T, H["seed"] + 23)
+    if len(strands) > tassel.settings(T)["budget"]:
+        LOG["notes"].append(f"tassels: {len(strands)} strands > budget — raise tassel.every"); strands = strands[:tassel.settings(T)["budget"]]
+    cd = bpy.data.curves.new("fringe", "CURVE"); cd.dimensions = "3D"; cd.bevel_depth = tassel.settings(T)["r"]; cd.bevel_resolution = 1
+    for pts in strands:
+        sp = cd.splines.new("POLY"); sp.points.add(len(pts) - 1)
+        for k, p in enumerate(pts):
+            sp.points[k].co = (p[0], p[1], p[2], 1)
+    fr = link(bpy.data.objects.new("fringe", cd), rig); fr.data.materials.append(M["fringe"]); P["fringe"] = fr
+    import bmesh
+    bm = bmesh.new()
+    for (c, r) in knots:
+        ret = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
+        bmesh.ops.translate(bm, verts=ret["verts"], vec=Vector(c))
+    me = bpy.data.meshes.new("fringe_knots"); bm.to_mesh(me); bm.free()
+    ko = link(bpy.data.objects.new("fringe_knots", me), rig); ko.data.materials.append(M["fringe"])
+    try:
+        me.shade_smooth()
+    except AttributeError:
+        pass
+    LOG["tassels"] = {"tassels": len(knots), "strands": len(strands)}
+
+
 def build_fringe(sh, NU, NV, rig):
-    """Long twisted fringe from the hem vertices (two plied strands each)."""
+    """Long twisted fringe from the hem vertices (two plied strands each). v8: fringe_mode 'tassel' → build_tassels."""
+    if QS.get("fringe_mode", "ply") == "tassel":
+        return build_tassels(sh, NU, NV, rig)
     co = [v.co.copy() for v in sh.data.vertices]
     rng = random.Random(H["seed"] + 23); L0, L1 = QS.get("fringe_len", [0.07, 0.09]); rr = QS.get("fringe_r", 0.0016)
     cd = bpy.data.curves.new("fringe", "CURVE"); cd.dimensions = "3D"; cd.bevel_depth = rr; cd.bevel_resolution = 1
@@ -876,7 +1069,7 @@ def build_fringe(sh, NU, NV, rig):
 
 
 # ---------------- plate: studio (sheet) or library (shot) ----------------
-SHEET_TILES = [("front", 0, 0, 3.4, 70, "warm"), ("side", 90, 0, 3.4, 70, "warm")] + \
+SHEET_TILES = [("front", 0, 0, 3.4, 70, "warm"), ("side", 90, 0, 4.3, 70, "warm")] + \
     [(e, -15, 3, 2.6, 85, e) for e in SPEC["expressions"]]  # EDIT: tile list (name, yaw, pitch, dist, lens, expr)
 
 
@@ -1070,6 +1263,12 @@ def build_plate(kind):
         ld = bpy.data.lights.new(name, "AREA"); ld.energy = energy; ld.color = lin(color)[:3]; ld.size = size
         lo = link(bpy.data.objects.new(name, ld)); lo.location = loc
         c = lo.constraints.new("TRACK_TO"); c.target = P["rig"]; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
+    ws = QP.get("shelf_wash")  # v8 (D-062): soft light behind the host, aimed at the shelves → the dark wool gets a plate to stand out from
+    if ws and kind != "studio":
+        ld = bpy.data.lights.new("shelf_wash", "AREA"); ld.energy = ws["energy"]; ld.size = ws.get("size", 2.0); ld.color = lin(ws.get("color", PAL["lamp"]))[:3]
+        lo = link(bpy.data.objects.new("shelf_wash", ld)); lo.location = ws.get("at", [0, 1.4, 0.1])
+        lo.rotation_euler = (math.radians(90), 0, 0)  # area lights shine along −Z → +Y, away from the camera and the host
+        lo.visible_camera = lo.visible_transmission = lo.visible_glossy = False
     for nm, dflt in (("key", [-2.3, -1.2, 1.3, 320, "#FFC890", 1.4]),     # EDIT: warm side key (≈2700 K, practical-motivated)
                      ("rim", [1.3, 1.9, 1.3, 340, PAL["lamp"], 1.0]),       # warm rim
                      ("fill", [2.0, -1.6, 0.1, 55, "#E8E0FF", 2.0])):      # soft cool fill
@@ -1082,7 +1281,7 @@ def build_plate(kind):
 EXPR = {
     "warm":      dict(bdz=0.004, btilt=6,    eye=0.88, smile=0.65, open=0.00, tilt=-4, look=0.0),
     "curious":   dict(bdz=0.026, btilt=12,   eye=1.12, smile=0.15, open=0.00, tilt=10, look=0.008, asym=1),
-    "delighted": dict(bdz=0.016, btilt=-4,   eye=0.45, smile=1.00, open=0.35, tilt=-5, look=0.0),
+    "delighted": dict(bdz=0.016, btilt=-4,   eye=0.66, smile=1.00, open=0.35, tilt=-5, look=0.0),
     "surprised": dict(bdz=0.036, btilt=0,    eye=1.28, smile=0.00, open=0.70, tilt=0,  look=0.0, oshape=1),
     "thinking":  dict(bdz=-0.006, btilt=-16, eye=0.70, smile=-0.10, open=0.00, tilt=-10, look=0.014, asym=1, gaze=18),
     "tsk":       dict(bdz=-0.012, btilt=-22, eye=0.58, smile=-0.40, open=0.00, tilt=7, look=-0.006),
@@ -1137,13 +1336,14 @@ def set_mouth(P, shape, op, f=None):
         return
     w = {"A": 1.0, "E": 1.2, "O": 0.62, "F": 0.95, "M": 1.0, "rest": 1.0}.get(shape, 1.0)
     ms = QF.get("mouth_scale", 1.0)
-    P["mouth"].scale = (0.042 * w * ms, 0.004, 0.002 + 0.038 * op * ms)
+    shut = op < 0.03  # v8 (G-Art r1): a shut mouth is the lip line alone; the flat interior under it read as a second, crossing line
+    P["mouth"].scale = (1e-4,) * 3 if shut else (MW * w * ms, 0.004, 0.002 + 0.038 * op * ms)
     key(P["mouth"], "scale", f)
 
 
 def camera(name, shot):
     cd = bpy.data.cameras.new(name); cd.lens = shot["lens_mm"]; cd.sensor_fit = "AUTO"
-    cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.2  # EDIT: macro DOF (visual-style §6)
+    cd.dof.use_dof = True; cd.dof.aperture_fstop = V.get("dof_fstop", 2.2)  # EDIT: macro DOF (visual-style §6); v8 f/2.8
     cam = link(bpy.data.objects.new(name, cd)); tgt = link(bpy.data.objects.new(name + "_aim", None))
 
     def place(d, f=None):
@@ -1232,6 +1432,11 @@ def anim_shot(rig):
         if not RM and o1 > 0:
             h.rotation_euler = (0, 0, sx * math.radians(QB.get("closed_deg", -84))); key(h, "rotation_euler", frame_of(o0))
         h.rotation_euler = (0, 0, sx * math.radians(QB.get("open_deg", -20))); key(h, "rotation_euler", frame_of(o1) if not RM else 1)
+    sp = P.get("spine")
+    if sp and not RM and o1 > 0:  # v8 (G-Art r2): the closing halves cut through her glassy body → start further out, settle as it opens
+        home = sp.location.copy()
+        sp.location = home + Vector((0, -QB.get("closed_forward", 0.0), 0)); key(sp, "location", frame_of(o0))
+        sp.location = home; key(sp, "location", frame_of(o1))
     rim = bpy.data.objects.get("rim")
     if rim and V.get("rim_flicker_hz"):  # slow warm flicker, far below 3/s (H5)
         e0 = rim.data.energy
@@ -1321,12 +1526,96 @@ def sheet(rig):
         print(f"[host] tile {tag} {time.time() - t0:.1f} s", flush=True)
 
 
+def shawltest(rig):
+    """v8 test-first: shawl turntable stills at 1080 on the studio plate (same model + sim cache as the shot) → out/review/shawl_<yaw>.png."""
+    T = Q.get("shawltest", {}); rv = os.path.join(OUT, "review"); os.makedirs(rv, exist_ok=True); sc = bpy.context.scene
+    apply_expr(P, rig, "warm"); set_mouth(P, "rest", 0.0)
+    for yaw in T.get("yaws", [0, 60, 120, 180]):
+        for o in [o for o in bpy.data.objects if o.type == "CAMERA"]:
+            bpy.data.objects.remove(o)
+        cam, place = camera(f"cam_shawl{yaw}", {"lens_mm": T.get("lens", 70), "cam_yaw_deg": yaw, "cam_pitch_deg": T.get("pitch", 4), "dist": T.get("dist", 3.0)})
+        place(T.get("dist", 3.0)); sc.camera = cam
+        sc.render.filepath = os.path.join(rv, f"shawl_{yaw:03d}.png"); t0 = time.time()
+        if not DRY:
+            bpy.ops.render.render(write_still=True)
+        print(f"[host] shawl still {yaw}° {time.time() - t0:.1f} s", flush=True)
+
+
+def frame_box():
+    """v8 (D-062): how far the shawl + fringe reach over each animated shot, in screen units (−1…1 = frame edges), checked every 3rd frame
+    with the expression tilts and the push-in. Logged as frame_box; RESULTS prints it. |x| > 1 = cut by the frame edge."""
+    sc = bpy.context.scene; out = {}
+    loc_pts = {}
+    sh, fr = P.get("shawl"), bpy.data.objects.get("fringe")
+    if sh:
+        loc_pts[sh] = [v.co.copy() for v in sh.data.vertices]
+    if fr and fr.type == "CURVE":
+        loc_pts[fr] = [p.co.to_3d() for s_ in fr.data.splines for p in (list(s_.points) or [])[::3]]
+    asp = sc.render.resolution_x / sc.render.resolution_y
+    for s in V["shots"]:
+        f0, f1 = frame_of(s["start_s"]), min(NF, frame_of(s["end_s"]) - 1); cam = bpy.data.objects["cam_" + s["id"]]
+        th = 18.0 / s["lens_mm"]; tw = th * asp; xs, ys = [], []
+        if cam.matrix_world.translation.z < -0.45 or cam_pose(s)[1].z < -0.45:  # floor = −0.505
+            LOG["notes"].append(f"camera {s['id']} is at or under the floor → raise cam_pitch_deg"); raise ValueError(f"camera {s['id']} under the floor")
+        for f in list(range(f0, f1, 3)) + [f1]:
+            sc.frame_set(f); inv = cam.matrix_world.inverted()
+            for o, pts in loc_pts.items():
+                m = inv @ o.matrix_world
+                for v in pts:
+                    q = m @ v; xs.append(q.x / (-q.z * tw)); ys.append(q.y / (-q.z * th))
+        out[s["id"]] = [round(x, 3) for x in (min(xs), max(xs), min(ys), max(ys))]
+    sc.frame_set(sc.frame_start)
+    LOG["frame_box"] = out; print("[host] frame box", json.dumps(out), flush=True)
+
+
+def shot_props():
+    """v8: each shot only shows its own lamp body + bokeh (shot B's lamp peeped into shot A after the pull-back). The lights stay on."""
+    for s in V["shots"]:
+        f0, f1 = frame_of(s["start_s"]), min(NF, frame_of(s["end_s"]) - 1)
+        for o in bpy.data.objects:
+            if o.type != "LIGHT" and o.name.startswith((f"lamp_{s['id']}_", f"bokeh_{s['id']}", f"lift_{s['id']}")):
+                home = o.location.copy(); away = home - Vector((0, 0, 60))  # moved far below the floor outside its own shot
+                for f, gone in ((1, f0 > 1), (f0, False), (f1 + 1, True)):
+                    if f <= NF:
+                        o.location = away if gone else home; o.keyframe_insert("location", frame=f)
+                for fc in o.animation_data.action.fcurves:
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "CONSTANT"
+
+
+def freeze_static():
+    """v8: the shawl never deforms after the sim, so its solidify + bevel + subsurf are baked once at render level. With
+    use_persistent_data (reset) this took a 360×640 frame from ≈ 15 s to ≈ 1.7 s on the RTX 5060 laptop; same picture."""
+    sh = P.get("shawl")
+    if not sh:
+        return
+    t0 = time.time()
+    for m_ in sh.modifiers:
+        if m_.type == "SUBSURF":
+            m_.levels = m_.render_levels
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(sh.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    sh.modifiers.clear(); sh.data = me
+    print(f"[host] shawl baked: {len(me.polygons)} faces, {time.time() - t0:.1f} s", flush=True)
+
+
 def main():
     t_all = time.time()
     sc = reset()
     rig = empty("rig"); P["rig"] = rig
     body = build_body(rig)
-    build_materials(body); body.data.materials.append(M["body"])
+    if guard("materials", build_materials, body) is None and "body" not in M:
+        LOG["notes"].append("materials failed → v7 plain pearl fallback")
+        M["body"] = mat("pearl", PAL["body"], 0.26, sss=0.65, emit=PAL["glow"])
+    for k_, fb in (("lid", "#F5EBFF"), ("eye", "#F6F1EE"), ("ink", PAL["ink"]), ("brow", PAL["brow"]), ("crease", PAL["crease"]), ("lip", PAL["lip"]),
+                   ("hi", "#FFFFFF"), ("mouth", "#2A0F14"), ("wire", PAL["glasses"]), ("gold", PAL["corner_gold"]), ("lens", "#FFFFFF"),
+                   ("shawl", PAL["shawl"]), ("fringe", PAL["shawl"]), ("cover", PAL["book_cover"]), ("pages", PAL["book_pages"]), ("ribbon", PAL["ribbon"]),
+                   ("bokeh", PAL["lamp"]), ("bulb", "#FFF2DC"), ("shade", PAL["lamp_shade"]), ("brass", "#6B5230"), ("lib", "#3A2A20"), ("floor", PAL["wood"])):
+        if k_ not in M:
+            M[k_] = mat(k_ + "_fallback", fb, 0.6)  # a failed material never stops the run (G-Eng)
+    M.setdefault("skin", M["body"])
+    body.data.materials.append(M["body"])
+    guard("lantern_core", build_core, rig, body)
     guard("face", build_face, rig)
     guard("glasses", build_glasses, rig)
     guard("book", build_book, rig)
@@ -1335,17 +1624,34 @@ def main():
     guard("hooks", hook_arms)
     sub = body.modifiers.new("soft", "SUBSURF"); sub.levels = 0; sub.render_levels = 1
     guard("outline", add_outline, body)  # after subsurf, so the hull follows the smoothed silhouette
-    plate = QP.get("sheet", "studio") if MODE == "sheet" else QP.get("shot", "library")
+    plate = QP.get("sheet", "studio") if MODE in ("sheet", "shawltest") else QP.get("shot", "library")
     guard("plate_" + plate, build_plate, plate)
     dbg("objects", len(bpy.data.objects), "engine", sc.render.engine, "res", RES)
+    if not DEBUG and not DRY:  # a debug .blend keeps the live modifiers to nudge
+        guard("freeze", freeze_static)
+    LOG["lantern"] = "on (Cycles)" if LANTERN else "off (" + ("Eevee" if ENGINE != "cycles" else "host.json") + ")"
     if MODE == "sheet":
         grade()
         sheet(rig)
+    elif MODE == "shawltest":
+        grade()
+        guard("shawltest", shawltest, rig)
     else:
         guard("anim", anim_shot, rig)
+        guard("frame_box", frame_box)
+        guard("shot_props", shot_props)
         grade()
         d = os.path.join(OUT, "frames", RES + ("_rm" if RM else "")); os.makedirs(d, exist_ok=True)
         sc.render.filepath = os.path.join(d, "f_")
+        if arg("--frames"):  # EDIT: --frames 39,114 = single test frames (look-dev) → out/frames/test_<res>, never mixed with a real render
+            d = os.path.join(OUT, "frames", "test_" + RES)
+            for f in (int(x) for x in arg("--frames").split(",")):
+                sc.frame_set(f); sc.camera = bpy.data.objects["cam_" + [s for s in V["shots"] if frame_of(s["start_s"]) <= f][-1]["id"]]
+                sc.render.filepath = os.path.join(d, f"f_{f:04d}.png"); t0 = time.time()
+                if not DRY:
+                    bpy.ops.render.render(write_still=True)
+                print(f"[host] frame {f} {time.time() - t0:.1f} s", flush=True)
+            print("[host] test frames →", d, flush=True); return
         if ONLY in ("A", "B"):
             s = [x for x in V["shots"] if x["id"] == ONLY][0]
             sc.frame_start, sc.frame_end = frame_of(s["start_s"]), min(NF, frame_of(s["end_s"]) - (0 if s["end_s"] >= V["seconds"] else 1))

@@ -3,14 +3,17 @@ Run from this folder in an Anaconda Prompt (conda activate bio):
   python m1b.py check                 # tools, fonts, GPU — writes nothing else
   python m1b.py all                   # tts → tex → sheet → palette → shot → captions → encode → report → compare
   python m1b.py all --preview         # 360×640, 8 samples: whole pipeline in ~3–5 min
+  python m1b.py selftest              # v8: checks host.json, the kit code, swatch ΔE, paisley + tassels — no Blender, writes nothing
+  python m1b.py shawltest             # v8 test-first: 4 shawl stills at 1080 + a board → out\\review\\shawl_*.png
   python m1b.py t1b                   # D-051: only what owner check T1b needs, one run at 720×1280 → out\\for_drive\\
   python m1b.py <step> [--only A|B|<expression>] [--debug] [--dry-run] [--cycles] [--nvenc] [--safe]
 Steps: check | tts | tex | sheet | shot | palette | captions | encode | report | compare (palette after shot: it reads the shot probes).  Output: out\\ (never committed) → out\\for_drive\\.
 Quality pass (v2): tex = generated shawl/leather textures; palette = ΔE00 on RENDERED pixels (probe masks from the front tile);
 compare = side-by-side with the Canva refs for G-Art (refs stay on the laptop: handoff\\m1b-host\\canva-refs)."""
-import argparse, glob, hashlib, json, os, shutil, subprocess, sys, time
+import argparse, glob, hashlib, json, math, os, shutil, subprocess, sys, time
 from datetime import datetime
 
+os.environ.setdefault("PYTHONUTF8", "1")  # child steps print Hindi captions
 KIT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(KIT, "out")
 SPEC = json.load(open(os.path.join(KIT, "host.json"), encoding="utf-8"))
@@ -58,7 +61,7 @@ def jsave(p, d):
 
 def timed(name, fn, a):
     t0 = time.time(); fn(a); dt = round(time.time() - t0, 1)
-    if not a.dry_run:
+    if not a.dry_run and name != "selftest":
         t = jload(TIMES, {}); t[name + ("_preview" if a.preview else "")] = dt; jsave(TIMES, t)
     print(f"[m1b] {name} {dt} s", flush=True)
 
@@ -99,12 +102,122 @@ def s_check(a):
         jsave(os.path.join(OUT, "check.json"), r)
 
 
+def voice_current():
+    """v8 install: the spoken line is reused while its words, voice and speed are unchanged, so a laptop without Kokoro can still render.
+    Force a new line with the `tts` step."""
+    A = os.path.join(OUT, "audio"); w = jload(os.path.join(A, "words.json"), {}) or {}; i = w.get("info") or {}; v = SPEC["line"]["voice"]
+    norm = lambda s: "".join(c for c in s.lower() if c.isalnum())
+    said = norm("".join(x.get("w", x.get("word", x.get("text", ""))) for x in w.get("words", [])))  # the words lipsync.py timed = what is in the audio
+    same = i.get("voice") == v["voice"] and i.get("speed") == v["speed"] and said == norm(SPEC["line"]["en"])
+    return same and all(os.path.exists(os.path.join(A, f)) for f in ("line.wav", "visemes.json"))
+
+
 def s_tts(a):
     sh([sys.executable, os.path.join(KIT, "lipsync.py")] + (["--debug"] if a.debug else []) + (["--dry-run"] if a.dry_run else []), check=True)
 
 
 def s_tex(a):
+    h0 = None if a.dry_run else begin("tex", a)
     sh([sys.executable, os.path.join(KIT, "tex.py")] + [f for f, on in (("--preview", a.preview), ("--debug", a.debug), ("--dry-run", a.dry_run)) if on], check=True)
+    if not a.dry_run:
+        finish("tex", a, h0)
+
+
+def _plain(x):
+    """host.json without its notes (keys starting with _), so rewording a comment never invalidates a render."""
+    if isinstance(x, dict):
+        return {k: _plain(v) for k, v in x.items() if not k.startswith("_") and k != "version_note"}
+    return [_plain(v) for v in x] if isinstance(x, list) else x
+
+
+def render_hash():
+    """Everything that changes the rendered pixels: render code, host.json (no notes, captions, audio or credit), visemes, sculpt file."""
+    sp = {k: v for k, v in _plain(jload(os.path.join(KIT, "host.json"))).items() if k not in ("captions", "encode", "credit", "line", "audio", "safe")}
+    h = hashlib.sha256(json.dumps(sp, sort_keys=True).encode())
+    sc = (sp.get("quality", {}).get("face", {}).get("sculpt") or {}).get("file")
+    for f in [os.path.join(KIT, x) for x in ("blender_host.py", "tex.py", "tassel.py")] + [os.path.join(OUT, "audio", "visemes.json")] + \
+            ([os.path.join(studio_home(), sc)] if sc else []):
+        h.update(open(f, "rb").read() if os.path.exists(f) else b"-")
+    return h.hexdigest()[:16]
+
+
+def text_hash():
+    """What is burned in as captions and written in the transcript (host.json on disk now, not the copy loaded at start)."""
+    sp = _plain(jload(os.path.join(KIT, "host.json"))); h = hashlib.sha256(json.dumps({k: sp.get(k) for k in ("captions", "line")}, sort_keys=True).encode())
+    h.update(open(os.path.join(KIT, "captions.py"), "rb").read())
+    return h.hexdigest()[:16]
+
+
+TEXT0 = text_hash()  # this run's SPEC was read together with this hash
+
+
+# v8 (G-Eng): each step leaves a stamp {id, hash, res, uses: ids of the steps it read}. QA walks the chain tex → sheet/shot → palette/encode,
+# so nothing from an older kit, another size or a crashed run can pass. tex + sheet folders are shared by both sizes → one stamp each.
+def stamp_path(step, a):
+    k = "" if step in ("tex", "sheet", "palette") else "_" + res(a) + ("_rm" if a.reduced_motion else "")
+    return os.path.join(OUT, "stamps", f"{step}{k}.json")
+
+
+def get_stamp(step, a):
+    return jload(stamp_path(step, a), {}) or {}
+
+
+def begin(step, a):
+    """Drop the old stamp and hash the kit BEFORE the work starts."""
+    if os.path.exists(stamp_path(step, a)):
+        os.remove(stamp_path(step, a))
+    return render_hash()
+
+
+def finish(step, a, h0, uses=(), **kw):
+    if render_hash() != h0:
+        sys.exit(f"[m1b] the kit was edited while `{step}` ran → its output is not trusted; run it again")
+    os.makedirs(os.path.join(OUT, "stamps"), exist_ok=True)
+    jsave(stamp_path(step, a), dict({"id": f"{step}-{time.time():.3f}", "hash": h0, "res": res(a), "uses": {u: get_stamp(u, a).get("id") for u in uses}}, **kw))
+
+
+def build_facts(mode, a):
+    bl = jload(os.path.join(OUT, f"build_log_{mode}.json"), {}) or {}
+    return {"engine": engine(a), "failed": bl.get("failed"), "shawl": bl.get("shawl"), "frame_box": bl.get("frame_box"), "no_sim": bool(a.no_sim)}
+
+
+def good_frames(fd, size):
+    """How many frames really decode at the right size (a damaged PNG is silently skipped by ffmpeg)."""
+    from PIL import Image
+    n = 0
+    for f in sorted(glob.glob(os.path.join(fd, "f_*.png"))):
+        try:
+            with Image.open(f) as im:
+                im.load(); n += im.size == tuple(size)
+        except Exception as e:
+            print("[m1b] bad frame", f, e)
+    return n
+
+
+def chain_check(a):
+    """→ list of problems (empty = every output comes from this kit, this size, complete)."""
+    bad = []; rh = render_hash(); st = {s: get_stamp(s, a) for s in ("tex", "sheet", "shot", "palette", "captions", "encode")}
+    for s, x in st.items():
+        if not x:
+            bad.append(f"{s}: no finished run"); continue
+        if x["hash"] != rh: bad.append(f"{s}: made with another version of the kit")
+        if x["res"] != res(a): bad.append(f"{s}: made at {x['res']}")
+        if s in ("captions", "encode") and x.get("text") != text_hash(): bad.append(f"{s}: captions / line edited since → run captions, encode, report")
+        bad += [f"{s}: older than the current {u}" for u, i in x["uses"].items() if not i or i != st.get(u, {}).get("id")]
+    if text_hash() != TEXT0: bad.append("host.json captions / line were edited while this ran")
+    for s in ("sheet", "shot"):
+        x = st[s]
+        if not x: continue
+        if x["engine"] != engine(a): bad.append(f"{s}: engine {x['engine']}")
+        if x["failed"] != []: bad.append(f"{s}: failed parts {x['failed']}")
+        if x["no_sim"] or not str(x["shawl"]).startswith(("sim ok", "cache ")): bad.append(f"{s}: shawl is not simulated ({x['shawl']})")
+    if st["shot"]:
+        want = round(SPEC["video"]["fps"] * SPEC["video"]["seconds"])
+        if st["shot"]["frames"] != want: bad.append(f"shot: {st['shot']['frames']} good frames of {want}")
+        fb = st["shot"]["frame_box"] or {}
+        bad += [f"shot {s['id']}: shawl cut by the frame {fb.get(s['id'])}" for s in SPEC["video"]["shots"]
+                if not fb.get(s["id"]) or fb[s["id"]][0] < -1 or fb[s["id"]][1] > 1]
+    return bad
 
 
 def blender(a, mode):
@@ -113,21 +226,122 @@ def blender(a, mode):
         b = "blender"
     if not b:
         sys.exit("[m1b] Blender not found — install 4.5 LTS or put it in apps\\blender*")
-    cmd = [b, "-b", "--factory-startup", "-P", os.path.join(KIT, "blender_host.py"), "--", "--mode", mode, "--res", res(a),
-           "--engine", "cycles" if a.cycles else "eevee"]
+    cmd = [b, "-b", "--factory-startup", "--python-exit-code", "1", "-P", os.path.join(KIT, "blender_host.py"), "--", "--mode", mode, "--res", res(a),
+           "--engine", engine(a)]
     for f, on in (("--preview", a.preview), ("--debug", a.debug), ("--dry-run", a.dry_run), ("--reduced-motion", a.reduced_motion),
                   ("--palette-pass", getattr(a, "palette_pass", False)), ("--no-sim", getattr(a, "no_sim", False)), ("--strict", getattr(a, "strict", False))):
         if on:
             cmd.append(f)
     if a.only:
         cmd += ["--only", a.only]
+    if getattr(a, "frames", None):
+        cmd += ["--frames", a.frames]
     sh(cmd, dry=a.dry_run, check=True)
 
 
+def engine(a):
+    """v8: host.json video.engine_default (cycles for the lantern body); --eevee forces the v7 Eevee look, --cycles forces Cycles."""
+    if getattr(a, "eevee", False):
+        return "eevee"
+    return "cycles" if a.cycles or SPEC["video"].get("engine_default") == "cycles" else "eevee"
+
+
+def s_shawltest(a):
+    """v8 test-first (draft knob 3): shawl turntable stills on the studio plate, same model + sim cache as the shot → a board with
+    a crop of the Canva turnaround beside them if it is on the laptop. Owner/G-Art score the shawl row (pass ≥ 4) before the full shot."""
+    blender(a, "shawltest")
+    if a.dry_run:
+        return
+    from PIL import Image, ImageDraw
+    rv = os.path.join(OUT, "review"); ims = sorted(glob.glob(os.path.join(rv, "shawl_[0-9]*.png")))
+    ref = os.path.join(studio_home(), "handoff", "m1b-host", "canva-refs", "nani-ref-turnaround.png")
+    items = ([("REF (crop)", Image.open(ref).convert("RGB"))] if os.path.exists(ref) else []) + [(os.path.basename(p)[6:9] + "°", Image.open(p).convert("RGB")) for p in ims]
+    if not ims:
+        print("[m1b] shawltest: no stills"); return
+    h = 700; items = [(l, im.resize((int(im.width * h / im.height), h))) for l, im in items]
+    W = sum(im.width for _, im in items) + 20 * (len(items) + 1); B = Image.new("RGB", (W, h + 60), "#101010"); d = ImageDraw.Draw(B); x = 20
+    for l, im in items:
+        B.paste(im, (x, 45)); d.text((x, 15), l, fill="#FFFFFF"); x += im.width + 20
+    B.save(os.path.join(rv, "shawl_board.png")); print("[m1b] shawltest → out\\review\\shawl_board.png (local only: the ref is an AI image)")
+
+
+def s_selftest(a):
+    """v8: no Blender, no GPU, writes nothing in out\\ — checks the spec, the kit code, colours, paisley density and tassel maths.
+    Exit 1 on any FAIL. Run it after every host.json edit."""
+    import py_compile, tempfile
+    sys.path.insert(0, KIT)
+    import de, tassel
+    res_ = []
+
+    def ok(name, cond, info=""):
+        res_.append((name, bool(cond), info)); print(f"[selftest] {'PASS' if cond else 'FAIL'}  {name}  {info}", flush=True)
+    V, Q, PAL = SPEC["video"], SPEC.get("quality", {}), SPEC["host"]["palette"]
+    ok("host.json version 8", SPEC.get("version") == 8, f"version {SPEC.get('version')}")
+    for f in ("blender_host.py", "m1b.py", "tex.py", "tassel.py", "de.py", "loud.py", "captions.py", "lipsync.py"):
+        try:
+            py_compile.compile(os.path.join(KIT, f), doraise=True, cfile=os.path.join(tempfile.gettempdir(), f + "c")); ok(f"compiles {f}", True)
+        except py_compile.PyCompileError as e:
+            ok(f"compiles {f}", False, str(e).splitlines()[-1])
+    L = Q.get("lantern", {})
+    ok("lantern values", 0 <= L.get("transmission", 0) <= 1 and 1.0 <= L.get("ior", 1.45) <= 2.0 and 0.5 <= L.get("core", {}).get("scale", 0.82) < 0.95,
+       f"transmission {L.get('transmission')} · IOR {L.get('ior')} · core {L.get('core', {}).get('scale')}")
+    ok("lantern needs Cycles → engine_default cycles", not (L.get("on") and L.get("cycles_only")) or V.get("engine_default") == "cycles", V.get("engine_default"))
+    ok("rim glow kept (D-052)", Q.get("rim", {}).get("on") and Q.get("rim", {}).get("strength", 0) > 0)
+    ok("outline still off (G-Art R5)", not Q.get("outline", {}).get("on"))
+    ok("DOF f-stop", 1.4 <= V.get("dof_fstop", 2.2) <= 8, f"f/{V.get('dof_fstop')}")
+    S = Q.get("shawl", {})
+    ok("shawl heavy wool sim", S.get("sim") and S.get("self_collision") and S.get("floor_collide") and S.get("mass", 0) >= 0.4, f"mass {S.get('mass')} · bending {S.get('bending')}")
+    tl = S.get("tassel", {}).get("len", [0, 0])
+    ok("tassels reach the floor, hem stays off it", -0.505 < S.get("z_hem", 0) <= -0.40 and S.get("z_hem", 0) - tl[1] <= -0.505,
+       f"z_hem {S.get('z_hem')} · tassel {tl} (floor −0.505; a hem on the floor splays the fringe flat — M1V8 shawltest)")
+    M_ = Q.get("face", {}).get("mouth", {})
+    ok("mouth = carved crease (moustache fix)", M_.get("style") == "crease" and M_.get("crease_sigma", 0) >= 2 * (math.pi * 0.37 / Q["face"].get("body_seg", [128])[0]) / 2,
+       f"sigma {M_.get('crease_sigma')} vs mesh step {math.pi * 0.37 / Q['face'].get('body_seg', [128])[0] * 2:.4f} (subsurf ×2)")
+    sp = os.path.join(studio_home(), Q.get("face", {}).get("sculpt", {}).get("file", ""))
+    print(f"[selftest] info  face sculpt file: {'found' if os.path.exists(sp) else 'none yet (scripted face)'} — {sp}")
+    sw = {k: PAL[k] for k in ("body", "shawl", "shawl_dark", "embroidery", "book_cover")}
+    for k, c in sw.items():
+        d, t, v = de.check(c); ok(f"swatch {k} {c} ΔE00 ≥ 15", d >= 15 or k == "book_cover", f"{d:.1f} vs {t} ({v})" + (" · prop: logged" if k == "book_cover" else ""))
+    for k in ("lip", "page_glow", "blush"):
+        d, t, v = de.check(PAL[k]); print(f"[selftest] info  feature {k} {PAL[k]} ΔE00 {d:.1f} vs {t} ({v}) — small feature, logged not gated")
+    hem_n = S.get("nu", 128) + 1; est = tassel.estimate(hem_n, S.get("tassel"))
+    ok("tassel strands within budget (6 GB)", est <= tassel.settings(S.get("tassel"))["budget"], f"≈{est} strands")
+    hem = [(0.42 * math.cos(t_), 0.42 * math.sin(t_), -0.49) for t_ in (2 * math.pi * i / hem_n for i in range(hem_n))]
+    above = [(x * 0.99, y * 0.99, z + 0.02) for x, y, z in hem]
+    st, kn = tassel.tassels(hem, above, -0.505, S.get("tassel"), 1)
+    zmin = min(p[2] for s_ in st for p in s_); lens = [math.dist(s_[0], s_[-1]) for s_ in st]
+    tip = sum(math.dist(s_[-1], (k_[0][0], k_[0][1], s_[-1][2])) for s_, k_ in zip(st, [kn[i * len(kn) // len(st)] for i in range(len(st))])) / len(st)
+    ok("tassels: none below the floor", zmin >= -0.505, f"min z {zmin:.4f}")
+    ok("tassels: uneven lengths", (max(lens) - min(lens)) / max(lens) > 0.2, f"{min(lens):.3f}–{max(lens):.3f}")
+    ok("tassels: knots = hem points / every", len(kn) == math.ceil(hem_n / max(1, S.get("tassel", {}).get("every", 1))), f"{len(kn)} knots, {len(st)} strands")
+    td = tempfile.mkdtemp(prefix="m1b_selftest_")
+    r = subprocess.run([sys.executable, os.path.join(KIT, "tex.py"), "--preview", "--shawl-only", "--stats", "--out", td], capture_output=True, text=True)
+    stats = {}
+    for line in r.stdout.splitlines():
+        if line.startswith("[tex] stats"):
+            stats = json.loads(line.split("stats", 1)[1])
+    ok("paisley texture builds", r.returncode == 0 and stats, (r.stderr.strip().splitlines() or [""])[-1][:120])
+    if stats:
+        g_ = S.get("albedo_gain")
+        ok("wool gain is three positive channels", g_ is None or (len(g_) == 3 and all(0 < x <= 3 for x in g_)), str(g_))
+        ok("paisley covers the field but leaves wool to see (fill 8–40 %, thread 6–40 %)", 0.08 <= stats["fill_frac"] <= 0.40 and 0.06 <= stats["thread_frac"] <= 0.40,
+           f"fill {stats['fill_frac']:.0%} · thread {stats['thread_frac']:.0%}")
+    shutil.rmtree(td, ignore_errors=True)
+    mins = V["seconds"] * V["fps"] * (45 * 60 / 600) * 2 * (V.get("cycles_samples", 64) / 64) / 60
+    print(f"[selftest] info  cost estimate: 5 s shot in Cycles + volume ≈ {mins:.0f} min at 720p on the old GTX 1060; the RTX 5060 is measured in pipeline-reference §3")
+    bad = [n for n, c, _ in res_ if not c]
+    print(f"[selftest] {'ALL PASS' if not bad else 'FAIL: ' + ', '.join(bad)}  ({len(res_) - len(bad)}/{len(res_)})", flush=True)
+    if bad:
+        sys.exit(1)
+
+
 def s_sheet(a):
-    blender(a, "sheet")
-    if not a.dry_run:
-        compose_sheet(a)
+    if a.dry_run or a.palette_pass:
+        blender(a, "sheet"); return
+    h0 = begin("sheet", a); blender(a, "sheet")
+    if not a.only:
+        finish("sheet", a, h0, ["tex"], **build_facts("sheet", a))
+    compose_sheet(a)
 
 
 def compose_sheet(a):
@@ -144,7 +358,7 @@ def compose_sheet(a):
     for layout, cols, tw in (("portrait", 2, 540), ("landscape", 4, 480)):
         th = int(tw * 1.25); lab = 56; top = 150; chips = 90
         rows = -(-len(names) // cols)
-        W, Hh = cols * tw, top + rows * (th + lab) + chips + 60
+        W, Hh = cols * tw, top + rows * (th + lab) + chips + 84
         S = Image.new("RGB", (W, Hh), pal["plate_bottom"]); d = ImageDraw.Draw(S)
         d.text((24, 22), f"{SPEC['host']['name']} — character sheet v{SPEC['version']}", fill="#FFFFFF", font=fnt(46))
         d.text((24, 84), "Front · side · 6 expressions · same model + seed (identity by construction)", fill="#D8CCE0", font=fnt(26, "Regular"))
@@ -154,11 +368,16 @@ def compose_sheet(a):
             x, y = (i % cols) * tw, top + (i // cols) * (th + lab)
             S.paste(tiles[n].resize((tw, th)), (x, y))
             d.text((x + 16, y + th + 10), n, fill="#FFFFFF", font=fnt(30))
-        cy = Hh - chips - 40
+        cy = Hh - chips - 64
         for j, (k, v) in enumerate([(k, v) for k, v in pal.items() if k in ("body", "glow", "shawl", "embroidery", "glasses", "book_cover")]):
             d.rectangle([24 + j * 170, cy, 24 + j * 170 + 48, cy + 48], fill=v, outline="#FFFFFF")
             d.text((80 + j * 170, cy + 8), f"{k}\n{v}", fill="#FFFFFF", font=fnt(16, "Regular"))
-        d.text((24, Hh - 40), SPEC["credit"], fill="#B9AEC2", font=fnt(18, "Regular"))
+        cf = fnt(18, "Regular"); cl = [""]  # v8 (G-A11y): wrap the credit, it ran off the portrait sheet
+        for wd in SPEC["credit"].split():
+            if d.textlength((cl[-1] + " " + wd).strip(), font=cf) > W - 48:
+                cl.append("")
+            cl[-1] = (cl[-1] + " " + wd).strip()
+        d.text((24, Hh - 18 - 24 * len(cl)), "\n".join(cl), fill="#B9AEC2", font=cf, spacing=5)
         S.save(os.path.join(OUT, "sheet", f"sheet_{layout}.png"))
     print("[m1b] sheet → out\\sheet\\sheet_portrait.png + sheet_landscape.png")
 
@@ -180,7 +399,7 @@ def contrast(c1, c2):
     return (a + 0.05) / (b + 0.05)
 
 
-def probe_sets():
+def probe_sets(a):
     """(tag, png, probe json) for the sheet front tile(s) and each shot camera's probe frame."""
     out = []
     for tag in ("front", "front_std"):
@@ -189,6 +408,8 @@ def probe_sets():
             out.append((tag, png, pj))
     for pj in sorted(glob.glob(os.path.join(OUT, "shot", "probe_shot_*.json"))):
         pr = jload(pj); png = os.path.join(OUT, "frames", pr.get("res", "ship"), "f_%04d.png" % pr["frame"])
+        if pr.get("res") != res(a) + ("_rm" if a.reduced_motion else ""):
+            continue  # v8 (G-Eng): probes of another size or of the reduced-motion variant never score this one → "not measured" = FAIL
         if os.path.exists(png):
             out.append((os.path.basename(pj)[6:-5], png, pj))
     return out
@@ -221,7 +442,7 @@ def separation(im, pr, de, regions=HOST_REGIONS):
         return None
     rat.sort(); des.sort(); k = len(rat) // 10
     share = sum(1 for x in rat if x >= SEP_RATIO) / len(rat)
-    return {"n": len(rat), "p10_ratio": round(rat[k], 2), "min_ratio": round(rat[0], 2), "share_ok": round(share, 3),
+    return {"n": len(rat), "p10_ratio": round(rat[k], 2), "median_ratio": round(rat[len(rat) // 2], 2), "min_ratio": round(rat[0], 2), "share_ok": round(share, 3),
             "p10_de": round(des[k], 1), "ok": share >= SEP_SHARE, "dropped": drop, "_pts": pts, "_skip": skip}
 
 
@@ -263,7 +484,7 @@ def s_palette(a):
     sys.path.insert(0, KIT); import de
     res_ = {"separation": {}}
     onscreen = SPEC.get("tokens_on_screen", [])  # EDIT: e.g. ["endo", "hypo"] when a shot shows germ layers; [] = host-only → info
-    for tag, png, pj in probe_sets():
+    for tag, png, pj in probe_sets(a):
         im = Image.open(png).convert("RGB"); pr = jload(pj); step = pr["step"]
         reg_of = {(x, y): r for r, pts in pr["pts"].items() for x, y in pts}
         out = {}
@@ -308,6 +529,7 @@ def s_palette(a):
     res_["parts"] = {"swatches": sw_ok, "tokens_px": px_ok, "host_vs_plate": sep_ok}
     if not a.dry_run:
         jsave(os.path.join(OUT, "palette_rendered.json"), res_)
+        finish("palette", a, render_hash(), ["sheet", "shot"])
     print("[m1b] palette:", json.dumps(res_, ensure_ascii=False))
 
 
@@ -386,12 +608,28 @@ def onion(ref_p, ours_p, out_p):
 def s_shot(a):
     if not os.path.exists(os.path.join(OUT, "audio", "visemes.json")):
         sys.exit("[m1b] run `python m1b.py tts` first")
+    if a.dry_run or a.frames:
+        blender(a, "shot"); return
+    h0 = begin("shot", a); fd = os.path.join(OUT, "frames", res(a) + ("_rm" if a.reduced_motion else ""))
+    if not a.only:  # v8 (G-Eng): start from an empty folder, so a crash can never leave an older version's frames to be encoded
+        for f in glob.glob(os.path.join(fd, "f_*.png")) + ([] if a.reduced_motion else glob.glob(os.path.join(OUT, "shot", "probe_shot_*.json"))):
+            os.remove(f)
+    sp_ = os.path.join(OUT, f"render_stats_{res(a)}.json"); keep = open(sp_, "rb").read() if a.reduced_motion and os.path.exists(sp_) else None
     blender(a, "shot")
+    if a.reduced_motion:  # blender_host writes one stats file per size → move it aside, put the normal one back
+        os.replace(sp_, sp_.replace(".json", "_rm.json"))
+        if keep:
+            open(sp_, "wb").write(keep)
+    if not a.only:
+        finish("shot", a, h0, ["tex"], frames=good_frames(fd, SPEC["video"][res(a)]), **build_facts("shot", a))
 
 
 def s_captions(a):
-    sh([sys.executable, os.path.join(KIT, "captions.py"), "--res", res(a)] + (["--debug"] if a.debug else []) + (["--dry-run"] if a.dry_run else [])
+    h0 = None if a.dry_run else begin("captions", a)
+    sh([sys.executable, os.path.join(KIT, "captions.py"), "--res", res(a), "--fonts", fonts_dir()] + (["--debug"] if a.debug else []) + (["--dry-run"] if a.dry_run else [])
        + (["--reduced-motion"] if a.reduced_motion else []), check=True)
+    if not a.dry_run:
+        finish("captions", a, h0, text=TEXT0)
 
 
 def ff_path(p):  # libass filter paths on Windows: forward slashes, escaped drive colon
@@ -402,7 +640,7 @@ def s_encode(a):
     """Frames + loudness-prepped line → one mp4 per caption track + clean. Audio: loud.py two-pass loudnorm (H6, D-051):
     −14 LUFS ±0.5, true peak ≤ −1.5 dBTP measured on every encoded file; an AAC overshoot lowers the limiter and redoes (≤ 3 rounds)."""
     sys.path.insert(0, KIT); import loud
-    r = res(a); E = SPEC["encode"]; A = SPEC["audio"]
+    r = res(a); E = SPEC["encode"]; A = SPEC["audio"]; h0 = None if a.dry_run or a.safe else begin("encode", a)
     wav = os.path.join(OUT, "audio", "line.wav"); norm = os.path.join(OUT, "audio", "line_norm.wav")
     rm = "_rm" if a.reduced_motion else ""
     v = os.path.join(OUT, "video"); os.makedirs(v, exist_ok=True)
@@ -421,7 +659,7 @@ def s_encode(a):
         res_ = {}
         for kind, vf in jobs:
             outp = os.path.join(v, f"{tag}_{kind}{'_safe' if a.safe else ''}.mp4")
-            sh(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-thread_queue_size", "64", "-framerate", str(SPEC["video"]["fps"]), "-i", fr, "-i", norm,
+            sh(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-framerate", str(SPEC["video"]["fps"]), "-i", fr, "-i", norm,
                 "-ar", "48000", "-c:a", "aac", "-b:a", "128k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-shortest",
                 "-vf", vf] + venc + [outp], dry=a.dry_run, check=True)
             if not a.dry_run:
@@ -435,11 +673,13 @@ def s_encode(a):
         print(f"[m1b] loudness miss (worst TP {worst_tp}) → limiter margin {margin:.1f} dB, re-encode", flush=True)
     linear = (lg or {}).get("normalization_type") == "linear"  # G-A11y R5: dynamic mode = pumping → fail
     ok = all(x["ok"] for x in res_.values()) and linear
-    jsave(os.path.join(OUT, "loudness.json"), {"tag": tag, "target": {"I": A["lufs"], "TP": A["tp"]}, "prep": lg, "linear": linear,
+    jsave(os.path.join(OUT, "loudness_safe.json" if a.safe else "loudness.json"), {"tag": tag, "target": {"I": A["lufs"], "TP": A["tp"]}, "prep": lg, "linear": linear,
                                                "limiter_margin_db": margin, "rounds": rnd + 1, "files": res_, "pass": ok})
     if not ok:
         print(f"[m1b] LOUDNESS FAIL after {rnd + 1} round(s) (linear={linear}) — see out\\loudness.json", flush=True)
     print("[m1b] loudness:", json.dumps(res_), flush=True)
+    if not a.safe:
+        finish("encode", a, h0, ["shot", "captions"], text=TEXT0, clips=sorted(res_))
 
 
 def clip_tag(a):
@@ -467,9 +707,9 @@ def qa(man, vids=None):
         worst = 0.0  # v7c (G-Eng): was 1.0, which made the check a constant (always the white-background worst case)
         for t in (0.5, 1.5, 2.5, 3.5, 4.5):  # brightest pixel in the caption band, under the scrim
             png = os.path.join(OUT, "qa_frame.png")
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-i", clean[0], "-frames:v", "1", png])
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-i", clean[0], "-frames:v", "1", png], check=True)
             im = Image.open(png).convert("RGB"); W, Hh = im.size
-            box = im.crop((int(W * 0.15), int(Hh * (C["band_top_pct"] - 6) / 100), int(W * 0.85), int(Hh * C["band_bottom_pct"] / 100)))  # v7c: +6 % above for a 2nd line
+            box = im.crop((int(W * 0.15), int(Hh * (C["band_top_pct"] - 6) / 100), int(W * 0.85), int(Hh * C.get("box_bottom_pct", C["band_bottom_pct"]) / 100)))  # v7c: +6 % above for a 2nd line
             worst = max(worst, max(lum(p) for p in (box.get_flattened_data() if hasattr(box, "get_flattened_data") else box.getdata())))
         s = int(C["outline"][1:3], 16) / 255  # scrim colour ≈ dark; composite: alpha·scrim + (1−alpha)·bg
         bgL = C["scrim_alpha"] * lum(tuple(int(C["outline"][i:i + 2], 16) for i in (1, 3, 5))) + (1 - C["scrim_alpha"]) * worst
@@ -485,12 +725,12 @@ def s_report(a):
     """One manifest per clip (H7, D-051) + RESULTS.md. for_drive\\ is emptied and refilled with THIS version only:
     the clips, one <clip>.manifest.json each, the sheets, the VTTs and RESULTS.md. Upload the files inside for_drive\\, not the folder."""
     t = jload(TIMES, {}); w = jload(os.path.join(OUT, "audio", "words.json"), {}); L = jload(os.path.join(OUT, "loudness.json"), {})
-    rs = {k: jload(os.path.join(OUT, f"render_stats_{k}.json")) for k in ("ship", "preview", "design")}
+    rs = {k: jload(os.path.join(OUT, f"render_stats_{k}{'_rm' if a.reduced_motion else ''}.json")) for k in ("ship", "preview", "design")}
     tag = clip_tag(a)
-    vids = sorted(v for v in glob.glob(os.path.join(OUT, "video", tag + "_*.mp4")) if "_safe" not in v)  # this version only
+    vids = [v for v in (os.path.join(OUT, "video", c) for c in get_stamp("encode", a).get("clips", [])) if os.path.exists(v)]  # exactly what the last encode wrote
     pal = jload(os.path.join(OUT, "palette_rendered.json"))
     base = {"shot_id": SPEC["shot_id"], "version": SPEC["version"], "made": datetime.now().isoformat(timespec="minutes"),
-            "scene_hash": sha_files(["host.json", "blender_host.py", "tex.py", "lipsync.py", "captions.py", "loud.py"]),
+            "scene_hash": sha_files(["host.json", "blender_host.py", "tex.py", "tassel.py", "lipsync.py", "captions.py", "loud.py"]),
             "host": SPEC["host"]["id"], "seed": SPEC["host"]["seed"], "voice": w.get("info"), "line_s": w.get("line_s"), "wpm": w.get("wpm"),
             "render": rs.get(res(a)), "gpu": cap(["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"]),
             "ffmpeg": cap(["ffmpeg", "-version"]).splitlines()[0] if shutil.which("ffmpeg") else "n/a",
@@ -499,7 +739,10 @@ def s_report(a):
     base["qa"] = qa(base, vids)
     base["qa"]["loudness_ok"] = bool(L.get("pass")) and L.get("tag") == tag
     base["qa"]["palette_ok"] = bool(pal and pal.get("pass"))
-    base["qa"]["pass"] = base["qa"]["pass"] and base["qa"]["loudness_ok"] and base["qa"]["palette_ok"]
+    probs = chain_check(a) + [f"clip missing or empty: {c}" for c in get_stamp("encode", a).get("clips", [])
+                              if not os.path.exists(os.path.join(OUT, "video", c)) or os.path.getsize(os.path.join(OUT, "video", c)) < 10000]
+    base["qa"]["render_ok"] = not probs; base["qa"]["problems"] = probs
+    base["qa"]["pass"] = all(base["qa"][k] for k in ("pass", "loudness_ok", "palette_ok", "render_ok"))
     fd = os.path.join(OUT, "for_drive")
     if os.path.isdir(fd):
         shutil.rmtree(fd)  # copies only — the originals stay in out\\video and are never overwritten (H7: bump the version)
@@ -532,21 +775,27 @@ def s_report(a):
         if pal.get("separation_missing"):
             lines.append(f"- Host vs plate NOT MEASURED for {pal['separation_missing']} → gate FAIL (run sheet + shot first)")
         for tg, sep in (pal.get("separation_shawl_info") or {}).items():
-            lines.append(f"- Shawl vs plate {tg} (info): p10 {sep['p10_ratio']}:1 · {round(100 * sep['share_ok'])} % ≥ 3:1")
+            lines.append(f"- Shawl vs plate {tg} (info): median {sep['median_ratio']}:1 · p10 {sep['p10_ratio']}:1 · {round(100 * sep['share_ok'])} % ≥ 3:1")
         lines.append(f"- Palette gate (swatches ≥ 15 · host/plate edge ≥ 3:1 · tokens on screen {pal.get('tokens_on_screen') or 'none'}): {pal.get('pass')}")
     for m_ in ("sheet", "shot"):
         bl = jload(os.path.join(OUT, f"build_log_{m_}.json"))
         if bl:
             lines.append(f"- build {m_}: shawl {bl.get('shawl')} · failed parts {bl.get('failed') or 'none'} · {bl.get('seconds')} s")
             lines += [f"  - note: {n}" for n in bl.get("notes", [])]
-    lines += [f"- {k}: {v} s" for k, v in t.items()]
+        for k, v in ((bl or {}).get("frame_box") or {}).items():
+            lines.append(f"- Frame box shot {k} (shawl + fringe, −1…1 = frame edges, worst over the shot): x {v[0]} … {v[1]} · {'OK' if v[0] >= -1 and v[1] <= 1 else 'CUT BY THE FRAME'}")
+    sfx = "_preview"; lines += [f"- {k}: {v} s" for k, v in t.items() if k.endswith(sfx) == a.preview]  # this size only
     lines += [f"- {b}: {m['mb']} MB · sha {m['sha256_16']}" for b, m in mans.items()]
     open(os.path.join(OUT, "RESULTS.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    if not base["qa"]["pass"]:
+        shutil.rmtree(fd)
+        sys.exit("[m1b] QA FAIL → nothing to upload (out\\for_drive\\ removed). See the QA line above and out\\RESULTS.md")
     shutil.copy2(os.path.join(OUT, "RESULTS.md"), fd)
-    print("\n".join(lines)); print("[m1b] upload the FILES inside out\\for_drive\\ (not the folder) to Drive › renders › bakeoff › host")
+    print("[m1b] upload the FILES inside out\\for_drive\\ (not the folder) to Drive › renders › bakeoff › host")
 
 
-STEPS = {"check": s_check, "tts": s_tts, "tex": s_tex, "sheet": s_sheet, "palette": s_palette, "shot": s_shot, "captions": s_captions,
+STEPS = {"selftest": s_selftest, "shawltest": s_shawltest, "check": s_check, "tts": s_tts, "tex": s_tex, "sheet": s_sheet, "palette": s_palette, "shot": s_shot, "captions": s_captions,
          "encode": s_encode, "report": s_report, "compare": s_compare}
 
 
@@ -554,10 +803,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=list(STEPS) + ["all", "t1b"])
     ap.add_argument("--only", help="shot A|B, or one sheet tile (front, side, warm, curious, …)")
-    ap.add_argument("--preview", action="store_true", help="360×640 / small tiles, 8 samples")
+    ap.add_argument("--frames", help="shot only: single test frames, e.g. 39,114 → out\\frames\\test_<res>\\ (look-dev; never shipped)")
+    ap.add_argument("--preview", action="store_true", help="360×640 / small tiles, fewer samples")
     ap.add_argument("--debug", action="store_true", help="verbose + save out\\debug\\host_*.blend")
     ap.add_argument("--dry-run", action="store_true", help="print commands; render and write nothing")
     ap.add_argument("--cycles", action="store_true", help="Cycles instead of Eevee (slow: ~5.6 s/frame at 720p)")
+    ap.add_argument("--eevee", action="store_true", help="v8: force Eevee (v7 look, lantern off); default engine = host.json video.engine_default")
     ap.add_argument("--nvenc", action="store_true", help="h264_nvenc instead of x264")
     ap.add_argument("--safe", action="store_true", help="paint the 9:16 safe zones (review only, never publish)")
     ap.add_argument("--reduced-motion", action="store_true", help="H5 variant: no push-in, no caption pop, no book snap")
@@ -567,13 +818,17 @@ def main():
     ap.add_argument("--onion", action="store_true", help="compare: also write onion boards (ours at 50 %% over the ref, silhouettes aligned)")
     a = ap.parse_args()
     if a.step == "all":
-        order = ["check", "tts", "tex", "sheet", "shot", "palette", "captions", "encode", "report", "compare"]
+        order = ["check"] + (["tts"] if not voice_current() else []) + ["tex", "sheet", "shot", "palette", "captions", "encode", "compare", "report"]
     elif a.step == "t1b":  # D-051: exactly what owner check T1b needs, one run, ship res; reuses line.wav if the voice is unchanged
         a.preview = False
-        need_tts = not os.path.exists(os.path.join(OUT, "audio", "visemes.json"))
-        order = ["check"] + (["tts"] if need_tts else []) + ["tex", "sheet", "shot", "palette", "captions", "encode", "report", "compare"]
+        need_tts = not voice_current()
+        order = ["check"] + (["tts"] if need_tts else []) + ["tex", "sheet", "shot", "palette", "captions", "encode", "compare", "report"]
     else:
         order = [a.step]
+    if len(order) > 1 and not a.dry_run:  # a crash half-way must not leave an older PASS lying there
+        shutil.rmtree(os.path.join(OUT, "for_drive"), ignore_errors=True)
+        if os.path.exists(os.path.join(OUT, "RESULTS.md")):
+            os.remove(os.path.join(OUT, "RESULTS.md"))
     for s in order:
         timed(s, STEPS[s], a)
 
