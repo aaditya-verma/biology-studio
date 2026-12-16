@@ -175,8 +175,13 @@ def read_lock():
         t = (DOCS / "claude" / "STATUS.md").read_text(encoding="utf-8")
     except OSError:
         return None, None
+    return parse_lock(t)
+
+
+def parse_lock(t):
+    """STATUS text → the same pair. Free is written `free` or `**free**` (same rule: tools/ci/lock_guard.py lock_holder)."""
     m = re.search(r"^- Build lock: (.+)$", t, re.M)
-    if not m or m.group(1).startswith("free"):
+    if not m or re.match(r"\**free\b", m.group(1), re.I):
         return None, None
     d = re.search(r"(\d{1,2} [A-Z][a-z]{2} \d{4}), (\d{1,2}):(\d{2}) IST", m.group(1))
     when = None
@@ -1338,6 +1343,17 @@ def selftest(refs):
         E2, W2 = surface_parity(doc)
         ok += not E2
         print(("PASS " if not E2 else "FAIL ") + name + (f"  {W2[0]}" if W2 else "") + (f"  {E2}" if E2 else ""))
+    # STATUS § Lock line: plain and bold `free` are free; a holder stays held even when the line also says "Before: free"
+    for name, line, held in (
+            ("lock: plain free", "free since 16 Dec 2026, 09:07 IST (H2b row done)", False),
+            ("lock: bold free", "**free** since 16 Dec 2026, 07:59 IST (M1V8 done)", False),
+            ("lock: bold held", "**held** by `Bio · Build · X` (X, Aaditya) since 16 Dec 2026, 05:00 IST. Before: free since 15 Dec 2026, 23:27 IST", True),
+            ("lock: plain holder", "Aaditya · Bio · Build · X · 16 Dec 2026, 05:00 IST", True)):
+        who, when = parse_lock(f"# S\n\n## Lock\n- Build lock: {line}\n")
+        hit = (who == line and when is not None and (when.hour, when.minute) == (5, 0)) if held else (who, when) == (None, None)
+        n += 1
+        ok += hit
+        print(("PASS " if hit else "FAIL ") + name)
     print(f"selftest {ok}/{n}")
     return ok == n
 
