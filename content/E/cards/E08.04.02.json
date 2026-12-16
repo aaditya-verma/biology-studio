@@ -18,14 +18,14 @@
   {
    "id": "f1",
    "text": "The placental membrane separates maternal from fetal blood; normally the two do not mix.",
-   "cite": "E08.04",
+   "cite": "E08.04 · R10 ch7 p112",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f2",
    "text": "A few fetal blood cells still leak into the mother's blood through tiny breaks in the membrane.",
-   "cite": "E08.04",
+   "cite": "E08.04 · R10 ch7 p116",
    "mark": "✔",
    "where": "main"
   },
@@ -89,7 +89,7 @@
   {
    "id": "f11",
    "text": "Steroid hormones cross easily; thyroxine crosses only slowly.",
-   "cite": "E08.04 CC",
+   "cite": "E08.04 CC · R10 ch7 p116",
    "mark": "✔",
    "where": "main"
   },
@@ -240,8 +240,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 5, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -264,14 +264,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round-4 fixes landed: q3 and r3 say 'many places', matching General. Fresh read: no new problems."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 5, batch A)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 5, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -325,14 +325,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "r3/q3 'many places' edit matches f4. Layers, haemochorial, IgG wk 14 (✔✔ R05bb/bc, book clock), ✔✔ f13 R05bd, ✚ f16 labelled in More — right vs dossier. Nothing left."
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 5, batch A)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "role": "QA & accessibility",
+   "agent": "XR10 G-A11y reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -340,7 +340,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon. mcq only. 'Red cells' is an anatomical term, not a colour cue. Audit: no findings."
+   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
   }
  },
  "log": [
@@ -448,6 +448,36 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f1, f2, f11 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-A11y pass (delta: R10 cites only)",
+   "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
   }
  ]
 }

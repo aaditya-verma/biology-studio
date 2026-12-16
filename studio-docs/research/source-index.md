@@ -2315,18 +2315,19 @@ Barton SC, Surani MA, Norris ML. Role of paternal and maternal genomes in mouse 
 - Dossiers: [ch04-second-week](dossiers/ch04-second-week.md)
 
 ### R10
-Moore, Persaud & Torchia, The Developing Human. — *Second opinion on any book fact; clinical correlates*
-- no link · Tier 2 · human
-- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
+Moore, Persaud & Torchia, The Developing Human, 10e. — *Second opinion on any book fact; clinical correlates*
+- [Web ↗](https://shop.elsevier.com/books/the-developing-human/moore/978-0-323-31338-4) · Tier 2 · human · © Elsevier → facts only, in our own words
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E00.01.01, E00.01.02, E00.01.04, E00.01.05, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.04.01, E06.00.01, E06.01.01, E06.01.02, E06.01.04, E06.02.01, E06.02.04, E06.02.05, E06.02.06, E06.03.01, E06.03.02, E06.03.03, E07.03.01, E07.05.01, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01
 
 ### R11
 Schoenwolf et al., Larsen's Human Embryology. — *Molecular / mechanism depth for*
-- no link · Tier 2 · human
+- no link · Tier 2 · human · © → facts only; no copy yet
 - Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
 
 ### R12
 Gilbert, Developmental Biology 6e. — *Mechanisms (signalling, gastrulation movements) — mostly non-human models*
-- no link · Tier 2
+- no link · Tier 2 · © → facts only
 
 ### R20
 UNSW Embryology. — *Sequencing ideas, stage overview, "one-minute" summaries as a length benchmark*

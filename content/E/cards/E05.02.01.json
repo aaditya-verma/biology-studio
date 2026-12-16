@@ -54,7 +54,7 @@
   {
    "id": "f7",
    "text": "In adults only bits of it remain, in the nucleus pulposus at the core of each intervertebral disc.",
-   "cite": "E05.02 · E10",
+   "cite": "E05.02 · E10, R10 ch4 p58",
    "mark": "✔",
    "where": "main"
   },
@@ -272,12 +272,43 @@
   "date": "20 Nov 2026"
  },
  "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "q5": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (V2 G-Learn reviewer agent (round 3)). Pass."
+  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "V2 G-Sci reviewer agent (round 3)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -312,45 +343,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Round 2: all 24 G-Sci lines re-signed ok (card text unchanged). q4 fixed; q5 ok. ⚑ D-029 handled; no ✚; no ≈ mark."
-  },
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "V2 G-Learn reviewer agent (round 3)",
-   "date": "21 Nov 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "q4": "ok",
-    "q5": "ok",
-    "m1": "ok",
-    "m2": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Round 2. card-check: 0 errors (sources.json regenerated). q4 frames fixed: with the thin slab each still shows only the section face, and the three stages are now clearly different on desktop and phone. Plate = a flat oval level inside the endoderm. Lifting = the same with a ridge rising above it. Rod = a round rod above the endoderm. Each matches its text, so there is one right order, and it is no trick. The new why explains the head-end-first gradient in plain words. q5 label is still ok (refutes m2). 5 Checks is acceptable for Understood in one run, but it is the most this card should carry"
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (V2 G-Sci reviewer agent (round 3)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "V2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-A11y reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -358,7 +358,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "q4 frames: each frame text (<=25 words) says what the cut shows without naming the stage; used as img alt, 3D-off text and in 'Describe the pictures'. q5 label: alt describes the cut and maps pins to plain structures (rod / bottom layer / top layer) without the term answers; answerable with 3D off. mcq/order checks are text. Completed keyboard-only with and without WebGL; touch targets pass layout-check. No colour words in any text. 125 % fits (contact sheets, report.md). The dev-pl stage-off-screen issue (app should) affects this card's label drill on phone landscape but does not block it."
+   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (V2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
   }
  },
  "log": [
@@ -451,6 +451,36 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass",
    "by": "QA & accessibility · V2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f7 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Sci, G-Learn, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-A11y pass (delta: R10 cites only)",
+   "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
   }
  ]
 }

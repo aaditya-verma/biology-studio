@@ -99,6 +99,7 @@ function appTests(){
   t('prompt extracted',(()=>{const keep=TR.plan;TR.plan='x\n**Ready prompt — K9** (chat)\n> line one\n> line two\n\n**Ready prompt — K10**\n> other';const p=trPrompt('K9');TR.plan=keep;return p==='line one\nline two';})());
   t('card rules mirror spec',CARD_RULES.budget.general===90&&CARD_RULES.budget.mbbs===160&&CARD_RULES.limits.sentence===25&&CARD_RULES.limits.newTerms===3);
   t('cite parse',(()=>{const p=parseCite('E05.01, E06.06 Tbl 6.4 · R06 CS6, E10');return p.sections.length===2&&p.sources[0].id==='R06'&&p.xrefs[0].ch==='E10';})());
+  t('cite textbook locator: source only (XR10, D-122)',(()=>{const p=parseCite('E05.01 · R10 ch4 p52');try{parseCite('E05.01 ch4 p52');return false;}catch(_){return p.sources[0].id==='R10'&&p.sources[0].loc==='ch4 p52';}})());
   t('cite range refused',(()=>{try{parseCite('E05.01–02');return false;}catch(_){return true;}})());
   t('words skip refs',cWords('Three layers form [f1].')===3&&cSentences('A b [f1]. C d? E.').length===3);
   t('strings for studio',STR.st&&Object.keys(STR.st.checklist).length===17&&STR.nav.studio);

@@ -5,6 +5,7 @@ apps/
 models/
 node_modules/
 *.pdf
+references/
 # EDIT: renders and audio live in Drive, not the repo (D-008)
 *.mp4
 *.mov

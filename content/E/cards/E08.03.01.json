@@ -18,14 +18,14 @@
   {
    "id": "f1",
    "text": "Early in development, villi cover the whole surface of the chorion.",
-   "cite": "E08.03",
+   "cite": "E08.03 · R10 ch7 p109",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f2",
    "text": "Villi at the embryonic pole keep growing and branching; this part is the chorion frondosum, the bushy chorion.",
-   "cite": "E08.03",
+   "cite": "E08.03 · R10 ch7 p109",
    "mark": "✔",
    "where": "main"
   },
@@ -39,7 +39,7 @@
   {
    "id": "f4",
    "text": "The decidua is the functional layer of the uterine lining, which is shed at birth.",
-   "cite": "E08.03",
+   "cite": "E08.03 · R10 ch7 p109",
    "mark": "✔",
    "where": "main"
   },
@@ -53,7 +53,7 @@
   {
    "id": "f6",
    "text": "The decidua over the abembryonic pole is the decidua capsularis; the rest of the uterine lining is the decidua parietalis.",
-   "cite": "E08.03",
+   "cite": "E08.03 · R10 ch7 p109",
    "mark": "✔",
    "where": "main"
   },
@@ -81,7 +81,7 @@
   {
    "id": "f10",
    "text": "The amniochorionic membrane is the membrane that ruptures in labour, when the waters break.",
-   "cite": "E08.03, E08.05",
+   "cite": "E08.03, E08.05 · R10 ch7 p111",
    "mark": "✔",
    "where": "main"
   },
@@ -192,8 +192,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 7, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -214,14 +214,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round-6 fix landed: General now explains villi ('finger-like') and amnion ('inner sac'), 90/90. Fresh read: frondosum, laeve, deciduae, amniochorionic membrane taught; q2 order cues are content, not wording; q1/q2 whys don't answer q3; m1 refuted by q1. Nothing left."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 7, batch A)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 7, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -267,14 +267,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Round-3 edit (villi and amnion glossed, two General sentences shortened) keeps every claim carried: general.1–8 map to f1–f10. Frondosum/laeve by month 3, three deciduae, laeve–parietalis fusion, amniochorionic membrane rupture all right vs E08.03/E08.05 dossier; ✔ marks fit. Nothing left."
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 7, batch A)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "role": "QA & accessibility",
+   "agent": "XR10 G-A11y reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -282,7 +282,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon; no unlabelled visual. Checks mcq/order only. No colour-only cues. Audit: no findings."
+   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
   }
  },
  "log": [
@@ -430,6 +430,36 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f1, f2, f4, f6, f10 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-A11y pass (delta: R10 cites only)",
+   "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
   }
  ]
 }

@@ -46,7 +46,7 @@
   {
    "id": "f5",
    "text": "The fetus's villous trees grow into these pools of maternal blood.",
-   "cite": "E08.04",
+   "cite": "E08.04 · R10 ch7 p109",
    "mark": "✔",
    "where": "main"
   },
@@ -60,7 +60,7 @@
   {
    "id": "f7",
    "text": "The septa divide the placenta into compartments, the cotyledons, which stay connected because the septa stop short.",
-   "cite": "E08.04",
+   "cite": "E08.04 · R10 ch7 p111",
    "mark": "✔",
    "where": "main"
   },
@@ -74,7 +74,7 @@
   {
    "id": "f9",
    "text": "Maternal blood enters through 80–100 spiral arteries that spurt it deep into the intervillous spaces; it drains back through endometrial veins.",
-   "cite": "E08.04, E08.10",
+   "cite": "E08.04, E08.10 · R10 ch7 p112",
    "mark": "✔",
    "where": "main"
   },
@@ -110,7 +110,7 @@
   {
    "id": "f14",
    "text": "The placenta covers about 15–30 % of the inner wall of the uterus.",
-   "cite": "E08.04",
+   "cite": "E08.04 · R10 ch7 p109",
    "mark": "✔",
    "where": "more"
   },
@@ -258,8 +258,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 3, batch B)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -282,14 +282,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round-2 r2 fix landed in General words (low walls from the mother's side, stop short, lobes connect). Checks are clean: no give-aways, and the blood path has one order. Nothing left."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 3, batch B)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 3, batch B)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -344,14 +344,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Only r2 changed (General words); it is right and carried by f6,f7. Rest re-checked vs dossier §2: blood path, septa, branching, spiral-artery remodelling (✔✔ R05az), preeclampsia clinical (✔✔ R05ay/az). Pass."
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 3, batch B)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "role": "QA & accessibility",
+   "agent": "XR10 G-A11y reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -359,7 +359,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon; no unlabelled visual. Checks mcq/order only. No colour-only cues. Audit: no findings."
+   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
   }
  },
  "log": [
@@ -427,6 +427,36 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f5, f7, f9, f14 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-A11y pass (delta: R10 cites only)",
+   "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
   }
  ]
 }

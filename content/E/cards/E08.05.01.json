@@ -124,7 +124,7 @@
   {
    "id": "f16",
    "text": "The umbilical arteries carry the fetus's used blood to the placenta; the umbilical vein brings oxygen-rich blood back.",
-   "cite": "E13.08",
+   "cite": "E13.08 · R10 ch13 p325",
    "mark": "✔",
    "where": "main",
    "note": "dossier §6 m5: Ch 13 fetal circulation; Ch 8 gives no flow direction"
@@ -242,8 +242,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 3, batch B)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -265,14 +265,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "All round-2 fixes landed: General names the chorion and the amnion reaching it (q1 step 3), the artery and vein flow (m1, r3), and omphalocele as a defect (q3, m2). General 89/90. No adult line is right for the cord. Nothing left."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 3, batch B)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 3, batch B)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -324,14 +324,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "New General lines (chorion by month 3, physiological hernia not omphalocele, artery/vein flow f16 cited E13.08 Vascular Development) are right and carried. f17 ✚ in More, labelled. Pass."
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 3, batch B)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "role": "QA & accessibility",
+   "agent": "XR10 G-A11y reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -339,7 +339,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon; no unlabelled visual. Checks mcq/order only. No colour-only cues. Audit: no findings."
+   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
   }
  },
  "log": [
@@ -407,6 +407,36 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f16 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-A11y pass (delta: R10 cites only)",
+   "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
   }
  ]
 }

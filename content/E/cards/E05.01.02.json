@@ -33,7 +33,7 @@
   {
    "id": "f3",
    "text": "It marks the body's long axis: the head end is opposite the streak, which lies caudally.",
-   "cite": "E05.01, E05.03",
+   "cite": "E05.01, E05.03 · R10 ch4 p52",
    "mark": "✔",
    "where": "main"
   },
@@ -48,14 +48,14 @@
   {
    "id": "f5",
    "text": "Leftover streak cells in the sacrococcygeal region can form a sacrococcygeal teratoma.",
-   "cite": "E05.05 CC",
+   "cite": "E05.05 CC · R10 ch4 p55",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f6",
    "text": "It is the most common tumour in newborns.",
-   "cite": "E05.05 CC",
+   "cite": "E05.05 CC · R10 ch4 p55",
    "mark": "✔",
    "where": "main"
   },
@@ -178,12 +178,41 @@
   "date": "20 Nov 2026"
  },
  "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 20 Nov 2026 (C1 G-Learn reviewer agent (round 2)). Pass."
+  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C1 G-Sci reviewer agent (round 2)",
-   "date": "20 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -218,43 +247,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "f5 split is right: origin ✔ book-only, three layers + prenatal detection ✔✔ (dossier §3 scope). Node wording is now our own."
-  },
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "C1 G-Learn reviewer agent (round 2)",
-   "date": "20 Nov 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "m1": "ok",
-    "m2": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "'Near the tailbone' gloss added; the card is clean."
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 20 Nov 2026 (C1 G-Sci reviewer agent (round 2)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "C1 G-A11y reviewer agent (round 1)",
-   "date": "20 Nov 2026",
+   "agent": "XR10 G-A11y reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -262,7 +262,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Checked body (general, mbbs), facts incl. More, misconceptions, checks (prompt/options/why), adult, clinical, remember against linked scene labels/disclaimers. alt: text carries meaning with scene unseen; no pointer phrases to the visual. input: plain mcq/order, short text options, no visual-only or 'all/both of the above' options. colour: no colour word anywhere in card text. text125: no unbroken run > 22 chars; longest option 39 chars (limit ~70). check.py --preview renders, 0 errors. sc-E00.01.04. Streak, node, pit located in words (caudal midline, cranial end). Clinical text expands 'sacrococcygeal region' as 'near the tailbone'. No colour or visual cue."
+   "notes": "Delta review: only cites changed since the version passed on 20 Nov 2026 (C1 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
   }
  },
  "log": [
@@ -305,6 +305,36 @@
    "date": "20 Nov 2026",
    "ev": "G-A11y pass",
    "by": "QA & accessibility · C1 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f3, f5, f6 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Sci, G-Learn, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-A11y pass (delta: R10 cites only)",
+   "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
   }
  ]
 }

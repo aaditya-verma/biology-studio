@@ -18,21 +18,21 @@
   {
    "id": "f1",
    "text": "Cavities in the lateral plate merge and split it into two layers.",
-   "cite": "E06.02",
+   "cite": "E06.02 · R10 ch4 p62",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f2",
    "text": "The parietal (somatic) layer, the outer one, is continuous with the mesoderm covering the amnion.",
-   "cite": "E06.02",
+   "cite": "E06.02 · R10 ch4 p62",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f3",
    "text": "The visceral (splanchnic) layer, the inner one, is continuous with the mesoderm covering the yolk sac.",
-   "cite": "E06.02",
+   "cite": "E06.02 · R10 ch4 p62",
    "mark": "✔",
    "where": "main"
   },
@@ -184,8 +184,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 7, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -207,14 +207,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round-6 fixes landed: q3 why and m2 gloss somites as 'paired blocks of tissue along the back', no 'mesoderm'. Fresh read: parietal/visceral layers, body cavity, endoderm, amnion taught (85/90); m1/m2 refuted by q2/q3. Non-blocking: objective still says 'lateral plate mesoderm' (objective is outside D-058 (1))."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 7, batch A)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 7, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -254,14 +254,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Round-3 edit (q3 why, m2 drop 'mesoderm') changes no science; m2 still matches dossier #13. All body sentences carried by f1–f8; parietal/visceral fates, sternum, serous membranes right vs E06.02; ✔ marks fit (book only). Nothing left."
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 7, batch A)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "role": "QA & accessibility",
+   "agent": "XR10 G-A11y reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -269,7 +269,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon; no unlabelled visual. Checks mcq/order only. No colour-only cues. Audit: no findings."
+   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
   }
  },
  "log": [
@@ -417,6 +417,36 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f1, f2, f3 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-A11y pass (delta: R10 cites only)",
+   "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
   }
  ]
 }

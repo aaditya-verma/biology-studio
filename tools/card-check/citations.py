@@ -272,6 +272,11 @@ def _loc_ok(loc):
     return loc is None or bool(re.match(r"^(CC|MR|Tbl \d+\.\d+|Fig \d+\.\d+|CS\d{1,2}(?:[–-]\d{1,2})?|p \d+)$", loc))
 
 
+def _src_loc_ok(loc):
+    """a source locator: the shared ones, or a textbook's chapter + printed page (R10 ch4 p52 — XR10, D-122)."""
+    return _loc_ok(loc) or bool(re.match(r"^ch\d{1,2} p\d{1,4}$", loc))
+
+
 def parse_cite(cite):
     """'E05.01, E05.07 · R06 CS6, E10' -> {'sections':[...], 'sources':[...], 'xrefs':[...]} or raises ValueError."""
     if not isinstance(cite, str) or not cite.strip():
@@ -297,7 +302,7 @@ def parse_cite(cite):
         for tok in [t.strip() for t in right.split(",")]:
             m = SRC_RE.match(tok)
             if m:
-                if not _loc_ok(m.group(2)):
+                if not _src_loc_ok(m.group(2)):
                     raise ValueError(f"unknown locator '{m.group(2)}' after {m.group(1)}")
                 out["sources"].append({"id": m.group(1), "loc": m.group(2)})
                 continue

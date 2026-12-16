@@ -46,14 +46,14 @@
   {
    "id": "f5",
    "text": "Cells that stay in the epiblast become ectoderm.",
-   "cite": "E05.01",
+   "cite": "E05.01 · R10 ch4 p52",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f6",
    "text": "Mesoderm goes on to build muscle, bone, connective tissue, the heart, vessels and blood.",
-   "cite": "E06.02",
+   "cite": "E06.02 · R10 ch4 p52",
    "mark": "✔",
    "where": "main"
   },
@@ -197,12 +197,42 @@
   "date": "20 Nov 2026"
  },
  "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 22 Nov 2026 (V3 G-Learn reviewer agent (round 2)). Pass."
+  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "V3 G-Sci reviewer agent (round 2)",
-   "date": "22 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -240,37 +270,7 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Round 2. Round 1 failed accuracy: the trace path entered at mid-streak (x −0.68), which the E05.04 fate map gives to mesoderm; now it goes in at the front of the streak (x −0.44, day 15.5, just behind the node), is in the endoderm from day 16 and drifts toward the head to x +0.56 by day 17 (honest: front-end endoderm spreads cranially). q4 why no longer clashes with f8. Scene fact kept at book level (E05.01 ✔). SHOULD (later V pass): the disc's endoderm sheet grows from the tail end, real endoderm spreads from the front of the streak."
-  },
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "V3 G-Learn reviewer agent (round 2)",
-   "date": "22 Nov 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "q4": "ok",
-    "m1": "ok",
-    "m2": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Round 2: hypoblast now named at General (s4, f2), so q1/q4 whys are taught; q3 why in plain words; q4 alt gives only place and day words and no layer name, and matches the path; q4 why refutes m1 without clashing with f8. The trace is a real picture test: nothing in the prompt, options, alt or q1–q3 says where this cell goes (q2's mesoderm ending is a lure); last place is right since q4's why would answer q1. SHOULD: gloss 'streak' at General via f1 on the next G-Sci pass."
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 22 Nov 2026 (V3 G-Sci reviewer agent (round 2)). Pass."
   }
  },
  "log": [
@@ -358,6 +358,31 @@
    "date": "22 Nov 2026",
    "ev": "status → reviewed",
    "by": "Studio rule (card-spec §5)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f5, f6 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Sci, G-Learn)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
   }
  ]
 }

@@ -1331,6 +1331,28 @@
     "facts.0.cite": "E05.01 · R01"
    },
    "expect": "E-srcurl"
+  },
+  {
+   "name": "chapter + page locator on a book section (XR10)",
+   "set": {
+    "facts.0.cite": "E05.01 ch4 p52"
+   },
+   "expect": "E-cite"
+  },
+  {
+   "name": "textbook locator without its page (XR10)",
+   "set": {
+    "facts.0.cite": "E05.01 · R10 ch4"
+   },
+   "expect": "E-cite"
+  },
+  {
+   "name": "✔✔ on a Tier 2 textbook alone (XR10)",
+   "set": {
+    "facts.0.cite": "E05.01 · R10 ch4 p52",
+    "facts.0.mark": "✔✔"
+   },
+   "expect": "E-mark"
   }
  ]
 }

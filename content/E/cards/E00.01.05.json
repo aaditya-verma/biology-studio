@@ -39,7 +39,7 @@
   {
    "id": "f4",
    "text": "At the streak, epiblast cells move down through the groove into the space between the layers.",
-   "cite": "E05.01",
+   "cite": "E05.01 · R10 ch4 p53",
    "mark": "✔",
    "where": "main"
   },
@@ -137,8 +137,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C1 G-Learn reviewer agent (round 3)",
-   "date": "20 Nov 2026",
+   "agent": "XR10 G-Learn reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -158,14 +158,14 @@
     "r2": "ok",
     "shows_up": "ok"
    },
-   "notes": "The stray 'epiblast' is gone from m2; 0 new terms."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 20 Nov 2026 (C1 G-Learn reviewer agent (round 3)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C1 G-Sci reviewer agent (round 3)",
-   "date": "20 Nov 2026",
+   "agent": "XR10 G-Sci reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -195,14 +195,14 @@
     "r1": "ok",
     "r2": "ok"
    },
-   "notes": "m2 'top-layer side' is accurate (dorsal = epiblast side, E04.01)."
+   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 20 Nov 2026 (C1 G-Sci reviewer agent (round 3)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "C1 G-A11y reviewer agent (round 1)",
-   "date": "20 Nov 2026",
+   "agent": "XR10 G-A11y reviewer agent (round 1)",
+   "date": "16 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -210,7 +210,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Checked body (general, mbbs), facts incl. More, misconceptions, checks (prompt/options/why), adult, clinical, remember against linked scene labels/disclaimers. alt: text carries meaning with scene unseen; no pointer phrases to the visual. input: plain mcq/order, short text options, no visual-only or 'all/both of the above' options. colour: no colour word anywhere in card text. text125: no unbroken run > 22 chars; longest option 27 chars (limit ~70). check.py --preview renders, 0 errors. sc-E00.01.04. Transverse section described fully in words (dorsal top, ventral bottom, layer order). Advisory wording: general body 'so you see it from side to side' and 'At the groove you can see cells dipping down', and q2 prompt 'can you see', describe what any section shows, not the scene, so meaning is carried; optional reword to 'shows'. Order check: 3 short steps."
+   "notes": "Delta review: only cites changed since the version passed on 20 Nov 2026 (C1 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
   }
  },
  "log": [
@@ -273,6 +273,36 @@
    "date": "20 Nov 2026",
    "ev": "G-A11y pass",
    "by": "QA & accessibility · C1 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "R10 (Moore 10e) cites added to f4 — marks stay ✔ (D-122); no text change",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Learn pass (delta: R10 cites only)",
+   "by": "Learning designer · XR10 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-Sci pass (delta: R10 cites only)",
+   "by": "Research librarian · XR10 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R10 incorporate"
+  },
+  {
+   "date": "16 Dec 2026",
+   "ev": "G-A11y pass (delta: R10 cites only)",
+   "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
   }
  ],
  "adult": "Later sections show the folded embryo, with ectoderm outside and endoderm lining the gut inside [f5]."

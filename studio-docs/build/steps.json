@@ -1096,10 +1096,10 @@
    "prompt": null,
    "log": "22 Nov 2026 · X2a Research · Ch 5–9 open to-dos: Ch 5 nothing closable (3 open); Ch 6 four AN ≈ closed from NMC Vol I (E06.02.05 AN52.7, E06.03.01 AN52.4, E06.03.03 AN52.6/25.2/43.4); Ch 7 pleuroperitoneal fold week 5 ✔✔ (R05lg), central tendon demoted to ✔ + ✚ mouse (R05lh; R05aa row fixed too); Ch 8 INTERGROWTH-21st (R05li–R05lk) week-12 CRL ✔✔, polyhydramnios diabetes share ✔✔ (R05ll), postpartum preeclampsia ✚ (R05lm); Ch 9 3 % major ✔✔ (R05ln), 3+ minor → 19.6 % ✔✔ (R05lp), CVS limb signal ✔✔ (R05lq–R05ls), radiation window ✚ (R05lu), alcohol–Shh ✚ animal (R05lv), R05bw full text read; E09.01.01 + E09.02.02 → ⚑; 16 sources R05lg–R05lv → D-090 a–c + notes d–f. G-Sci pass with fixes, 16 MUST + 17 SHOULD, all applied",
    "todo": [
-    "Ch 5–6: R01 look check (needs R01 plate PDFs) and Tier 2 (R10/R11) second opinions — no copies yet",
+    "Ch 5–6: R01 look check (needs R01 plate PDFs) and Tier 2 R11 (Larsen) second opinion — no copy yet (R10 done in XR10, 16 Dec 2026)",
     "Ch 5: I1 locator fix for E05.01/02 (I1's work)",
     "Ch 6/8: re-check the AN52.7 / AN52.4 / AN52.6 / AN25.2 / AN43.4 mappings and the AN81 closure in a chat with NMC Vol I (reviewer could not see the PDF)",
-    "Ch 7: Tier 1 day for the pleuropericardial folds (stays ≈); Tier 2 on the central-tendon split",
+    "Ch 7: Tier 1 day for the pleuropericardial folds (stays ≈); Tier 2 R11 on the central-tendon split (R10 done in XR10: Moore has the septum transversum)",
     "Ch 8: read the R05lj / R05lk centile tables (newborn and fetal size); a mid/late-pregnancy CRL standard; Csapo lutectomy full texts (D-044 a); ISSHP preeclampsia statement full text",
     "Ch 9: a guideline (FOGSI / ACOG / RCOG) for 'amniocentesis from 15 weeks'; R05lr full text for the 10-week CVS boundary; Chernobyl; the 15 % minor-anomaly prevalence; CC0/CC BY/PD screening images (media step)"
    ],
@@ -3175,13 +3175,17 @@
    "needs": [],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Sci": "open", "G-Learn": "open", "G-Eng": "open"},
+   "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Eng": "pass", "G-A11y": "pass", "G-Art": "pass"},
    "check": null,
-   "decisions": ["D-011"],
+   "decisions": ["D-011", "D-043", "D-122"],
    "prompt": null,
-   "log": "16 Dec 2026 · run open — R10 (Moore 10e) cites on confirmed lines; marks stay ✔ (owner pick: Tier 2 does not lift) · by Aaditya",
+   "log": "16 Dec 2026 · R10 = Moore 10e: 54 lines on 28 cards cite it, marks stay ✔ (D-122); 40 of the 94 drafted lines not confirmed; textbook locator in card-spec + both checkers; dossiers ch05–ch08 notes; app v32 — all gates pass · by Aaditya",
    "todo": [
-    "Owner pick in chat, 16 Dec 2026: keep ✔ and add R10 cites; ✔✔ keeps meaning book + Tier 1 (B7). The draft's lifts to ✔✔ are not applied"
+    "Owner pick in chat, 16 Dec 2026: keep ✔ and add R10 cites; ✔✔ keeps meaning book + Tier 1 (B7). The draft's lifts to ✔✔ are not applied",
+    "Next X research pass: Tier 1 check (R06/R08 stage tables) of three timings where Moore differs — end of the primitive streak (E05.01.02 f4, E05.05.01 f3), pleuroperitoneal closure (E07.05.01 f3), midgut return (E08.05.01 f7)",
+    "Later cards (Ch 9–21): cite R10 from the start; Langman → Moore chapter map in the Project draft claude/drafts/r10-moore-draft.md §2; check each page before citing",
+    "App, later lock-lane Fix (G-A11y SHOULD): a source chip's spoken name says 'chapter 4, page 52'; layout-check gets a card-research shot scrolled to the chips",
+    "Tools, later lock-lane Fix: raise the request queue of layout-check's and card-check's local server — on Windows it drops scripts and the run times out (old HEAD too)"
    ],
    "inputs": [],
    "est": {"chats": 1},

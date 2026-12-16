@@ -40,6 +40,7 @@ const cRefs=s=>[...String(s).matchAll(REF_RX())].flatMap(m=>m[1].split(',').map(
 /* ---------- citations (card-spec §4; tools/card-check/citations.py) ---------- */
 const SEC_RX=/^(E\d\d)(?:\.(\d\d))?(?:\s+(.+))?$/, SRC_RX=/^(R\d\d[a-z]{0,2})(?:\s+(.+))?$/;
 const locOk=l=>l==null||/^(CC|MR|Tbl \d+\.\d+|Fig \d+\.\d+|CS\d{1,2}(?:[–-]\d{1,2})?|p \d+)$/.test(l);
+const srcLocOk=l=>locOk(l)||/^ch\d{1,2} p\d{1,4}$/.test(l);   // a textbook's chapter + printed page (R10 ch4 p52 — XR10, D-122)
 function parseCite(cite){
   if(typeof cite!=='string'||!cite.trim())throw new Error('empty citation');
   const c=cite.trim().replace(/^\[+|\]+$/g,'').trim();
@@ -49,7 +50,7 @@ function parseCite(cite){
   if(left)for(const tok of left.split(',').map(t=>t.trim())){const m=tok.match(SEC_RX);if(!m)throw new Error(`'${tok}' is not a book section (E05.01)`);
     if(!locOk(m[3]))throw new Error(`unknown locator '${m[3]}' (CC, Tbl 6.4, Fig 6.1, CS7)`);out.sections.push({ch:m[1],sec:m[2]?m[1]+'.'+m[2]:null,loc:m[3]||null});}
   if(right)for(const tok of right.split(',').map(t=>t.trim())){let m=tok.match(SRC_RX);
-    if(m){if(!locOk(m[2]))throw new Error(`unknown locator '${m[2]}' after ${m[1]}`);out.sources.push({id:m[1],loc:m[2]||null});continue;}
+    if(m){if(!srcLocOk(m[2]))throw new Error(`unknown locator '${m[2]}' after ${m[1]}`);out.sources.push({id:m[1],loc:m[2]||null});continue;}
     m=tok.match(SEC_RX);if(m){out.xrefs.push({ch:m[1],sec:m[2]?m[1]+'.'+m[2]:null});continue;}
     throw new Error(`'${tok}' is not a registry source (R06 CS6) or a cross-chapter ref (E10)`);}
   if(!out.sections.length&&!out.sources.length)throw new Error('cites nothing');
