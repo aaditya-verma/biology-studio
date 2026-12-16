@@ -3165,6 +3165,28 @@
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · R1a end duties", "by": "Aaditya", "start": "2026-12-15 20:11", "outcome": "done", "note": "route A (Claude Code, cloud clone of main, lock lane D-105, no GPU, no sync.bat); open run; start HEAD d3a9425 (= origin/main, tree clean); checks run 49533095359 green on d3a9425; check.py PASS (8 W-title-token warnings); lock free since 15 Dec 10:46 IST (LDE); G-Eng r1 (fresh reviewer agent) pass with fixes, all applied; owner kept Short captions at 76–80 % for R1b's gates to judge (D-119 c); checks run 49567968179 green on 844e661; lock released; scheduled task bio-r1f-when-clear (hourly) starts R1F when the lock is free", "end": "2026-12-15 21:21", "commit": "844e661"}],
    "run": {"on": "Code", "why": "takes the build lock: changes docs + steps.json, runs the checks, pushes"}
+  },
+  {
+   "id": "XR10",
+   "title": "XR10 second textbook cites — Moore 10e on the Ch 0–8 cards",
+   "type": "Fix",
+   "chat": "Bio · Fix · R10 incorporate",
+   "status": "in progress",
+   "needs": [],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Sci": "open", "G-Learn": "open", "G-Eng": "open"},
+   "check": null,
+   "decisions": ["D-011"],
+   "prompt": null,
+   "log": "16 Dec 2026 · run open — R10 (Moore 10e) cites on confirmed lines; marks stay ✔ (owner pick: Tier 2 does not lift) · by Aaditya",
+   "todo": [
+    "Owner pick in chat, 16 Dec 2026: keep ✔ and add R10 cites; ✔✔ keeps meaning book + Tier 1 (B7). The draft's lifts to ✔✔ are not applied"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · R10 incorporate", "by": "Aaditya", "start": "2026-12-16 19:43", "outcome": "partial", "note": "route A from the new laptop's clone (Claude Code, lock lane, no GPU); open run"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes cards, checkers and docs, runs the checks, pushes"}
   }
  ]
 }
