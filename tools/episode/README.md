@@ -26,7 +26,7 @@ Every tool takes `--dry-run --debug --only --preview` (RULES I5) and `--selftest
 
 Shared code: `rtools.py` (audio I/O, voice activity, two-pass loudness — the M1b `loud.py` method, versioned paths, selftest runner).
 
-**Order in R1b:** 1 voice → 2 timing → (3 shots, any time after R1a) → 4 mix → 5 captions → 6 chapters → 6b overlay (renditions then takes `--shots-log <render>/shots-ov/shots-log.json`) → 7 renditions → 8 render check → G-Learn sign-off → 9 F: copy.
+**Order in R1b:** 1 voice → 2 timing → 3 shots (through the render queue, after the final timings; D-123) → 4 mix → 5 captions → 6 chapters → 6b overlay (renditions then takes `--shots-log <render>/shots-ov/shots-log.json`) → 7 renditions → 8 render check → G-Learn sign-off → 9 F: copy.
 
 ## Label overlay (R1F, 15 Dec 2026)
 - **Route:** the renderer projects the named points (`anchors.json` per shot, written by `tools/look-dev/shots.py`); `overlay.py` draws in 2D on the PNG frames — no second 3D pass, any engine that writes the same anchors works (D-111 a).
