@@ -1,6 +1,6 @@
 # tools/episode — episode builder + R1 render tools
 
-*(Purpose: what each episode tool does, the R1 render chain in order, and what R1 still lacks. Updated: 17 Dec 2026 · Bio · Build · RQ render queue (step 3 runs through `tools/render-queue/`). Before: 15 Dec 2026 · Bio · Fix · R1 tools 2 (R1F: label overlay compositor `overlay.py`, `bands.json`). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T: render check, mix, chapters, renditions + manifest, timing extractor, voice runner, shot runner, captions, F: copy). Owner docs: `docs/episode-spec.md` (§3 ideas + primer, §5 render outputs), `build/studio-playbook.md` §2 (MM1–MM8) + §6b, RULES H5–H7, D-107, D-108, D-110, D-111.)*
+*(Purpose: what each episode tool does, the R1 render chain in order, and what R1 still lacks. Updated: 17 Dec 2026 · Bio · Fix · timing line length (`timing.py` writes `measured_s`). Before: 17 Dec 2026 · Bio · Build · RQ render queue (step 3 runs through `tools/render-queue/`). Before: 15 Dec 2026 · Bio · Fix · R1 tools 2 (R1F: label overlay compositor `overlay.py`, `bands.json`). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T: render check, mix, chapters, renditions + manifest, timing extractor, voice runner, shot runner, captions, F: copy). Owner docs: `docs/episode-spec.md` (§3 ideas + primer, §5 render outputs), `build/studio-playbook.md` §2 (MM1–MM8) + §6b, RULES H5–H7, D-107, D-108, D-110, D-111.)*
 
 ## Builder (P1, P1F)
 | Tool | Does |
@@ -14,7 +14,7 @@ Every tool takes `--dry-run --debug --only --preview` (RULES I5) and `--selftest
 | # | Tool | In → out | Runs on |
 |---|---|---|---|
 | 1 | `voice_parler.py` | script.json → `voice/<line>.wav` + `voice.json` (Indic Parler-TTS **Thoma**, fixed description + seed, respellings from `content/E/episodes/<ep>/respell.json`; D-045) | laptop, `apps\venv-parler` |
-| 2 | `timing.py` | voice.json → `timings.json` (word onsets: `ctc` = torchaudio wav2vec2 forced aligner · `tts` = engine timings · `energy` = approximate fallback); `--compare A B` = the drift Measure (C4) | laptop (`ctc` needs torchaudio in `apps\venv-parler`) |
+| 2 | `timing.py` | voice.json → `timings.json` (word onsets + each line's length `measured_s`, which the picture is cut by: `ctc` = torchaudio wav2vec2 forced aligner · `tts` = engine timings · `energy` = approximate fallback); `--compare A B` = the drift Measure (C4) | laptop (`ctc` needs torchaudio in `apps\venv-parler`) |
 | 3 | `shots_render.py` | shot plan → `shots/clips/<shot>.mp4` + `shots-log.json` (engine per shot, version, settings, seed, s/frame; resumable) | laptop GPU (the engine commands come from LD1/R1a) |
 | 4 | `mix.py` | voice + room tone + music → `<cut>-mix.wav` + `<cut>-mix.json` (idea-break rules: hold ≥ 1.5 s, ±0.3 s quiet, room tone ≥ 300 ms, music ducked or sustained, never a cadence mid-segment; −14 LUFS / TP ≤ −1 dBTP) | laptop (ffmpeg) |
 | 5 | `captions.py` | mix + timings → `<cut>.vtt`, `<cut>.transcript.txt`, `short.ass` (burned-in Short only); lists cues > 20 cps | laptop |

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Timing extractor (R1T, D-107 MM3/MM7; playbook §6b.2): word onsets for every spoken line → timings.json (docs/episode-spec.md §5).
+Each line also gets `measured_s` = the length of its WAV, read the same way as mix.py: shots.py --timings cuts the picture by it.
 Methods (R1 picks one and Measures it, C4 — `--compare` gives the drift between two):
   tts     the TTS engine's own word timings (Kokoro-style {"lines": {id: {"w": [[word, t0, t1], …]}}}) mapped onto the script words
   ctc     free local forced aligner: torchaudio wav2vec2 ASR base 960h (MIT) + torchaudio.functional.forced_align — laptop only,
@@ -121,16 +122,21 @@ def extract(voice, method, tts=None, only=None, preview=False, base=None):
     base = Path(base or ".")
     for lid in ids:
         L = lines[lid]; path = base / L["file"]; spoken = L.get("spoken", L["text"])
+        if not path.is_file():
+            raise SystemExit(f"{lid}: no voice file {path}")
+        x = R.read_audio(path); size = len(x) / R.SR      # the WAV itself, as mix.py lays it (an engine's raw_s can be untrimmed)
+        if not len(x):
+            raise SystemExit(f"{lid}: {path} has no sound in it")
         if method == "tts":
             src = (tts or {}).get("lines", {}).get(lid)
             if not src:
                 raise SystemExit(f"{lid}: no TTS timings for this line")
             toks, dur = src["w"], src.get("raw_s") or (src["w"][-1][2] if src["w"] else 0)
         else:
-            x = R.read_audio(path); dur = len(x) / R.SR
+            dur = size
             toks = ctc_tokens(path, spoken) if method == "ctc" else energy_tokens(x, spoken)
         w = map_words(L["text"], toks, dur)
-        out[lid] = {"cut": L.get("cut"), "w": w, "speech": [w[0][1], w[-1][2]] if w else [0, 0], "approx": method == "energy"}
+        out[lid] = {"cut": L.get("cut"), "w": w, "speech": [w[0][1], w[-1][2]] if w else [0, 0], "measured_s": round(size, 4), "approx": method == "energy"}
         R.log("timing", lid, len(w), "words", out[lid]["speech"])
     return {"spec": 1, "method": method, "tool": f"tools/episode/timing.py @ {R.git_sha()}", "lines": out}
 
@@ -181,7 +187,21 @@ def selftest():
     T.check("cli --dry-run writes nothing", r.returncode == 0 and not out.exists(), r.stderr[-300:])
     r = subprocess.run([sys.executable, __file__, "--voice", str(T.tmp / "voice.json"), "--method", "energy", "--out", str(out)], capture_output=True, text=True)
     T.check("cli writes timings.json", r.returncode == 0 and out.exists(), r.stderr[-300:])
-    # 4. compare
+    # 4. line length (measured_s): the picture (shots.py) and the sound (mix.py) put every line at the same moment
+    sys.path.insert(0, str(R.REPO / "tools/look-dev")); import mix as MX, shots as SH
+    sc = R.jload(SH.EP / "script.json"); cut = "short"; v = {"lines": {}}
+    for k, L in enumerate(sc["scripts"][cut]):
+        f = T.tmp / f"{L['id']}.wav"; n = len(R.words_of(L["text"])); sr = 44100      # Parler's rate, not the mix's
+        R.write_wav(f, R.tone_words([[0.1 + 0.3 * i, 0.3 + 0.3 * i, 300] for i in range(n)], sr=sr)[: int(sr * (0.3 * n + 0.2 + 0.0137 * k))], sr)
+        v["lines"][L["id"]] = {"cut": cut, "file": f.name, "text": L["text"]}
+    tts = {"lines": {i: {"w": [["x", 0.1, 0.3]], "raw_s": 99.0} for i in v["lines"]}}
+    res, _ = MX.mix_cut(sc, v, cut, T.tmp, T.tmp, preview=True); want = {m["id"]: (m["start"], m["end"]) for m in res["lines"]}
+    for method in ("energy", "tts"):
+        tf = T.tmp / f"{method}.json"; R.jsave(tf, extract(v, method, tts, base=T.tmp))
+        got = {ln["id"]: (ln["s"], ln["e"]) for s in SH.timeline(cut, tf) for ln in s["lines"]}
+        off = max(abs(a - b) for i in want for a, b in zip(want[i], got[i]))
+        T.check(f"line length ({method}): picture and sound agree on every line within 5 ms", got.keys() == want.keys() and off < 0.005, f"{off:.4f} s")
+    # 5. compare
     A = {"method": "tts", "lines": {"L01": {"w": [["a", 0.0, 0.1], ["b", 0.5, 0.6]]}}}
     B = {"method": "ctc", "lines": {"L01": {"w": [["a", 0.02, 0.1], ["b", 0.44, 0.6]]}}}
     c = compare(A, B)
