@@ -1574,6 +1574,7 @@
     {"id": "RQ.q3", "kind": "decide", "ask": "D-123 (h): confirm how the two queues fit — the job queue (Dispatcher, queue.json) decides when a step starts; the render queue only orders shots inside the running GPU step. Recommended: yes", "asked_in": "Bio · Fix · render queue", "asked": "2026-12-16", "answer": null, "status": "open", "d": "D-123"}
    ],
    "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Build · RQ render queue", "by": "Aaditya", "start": "2026-12-17 08:16", "outcome": "partial", "note": "route A (Claude Code, separate clean clone on the new laptop, lock lane, no GPU, no sync.bat); start HEAD a7bb730; checks green on a7bb730; check.py PASS; lock free since 17 Dec 02:02 IST; owner OK on the plan and RQ.q1–q3 before the first push"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
