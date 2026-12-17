@@ -55,7 +55,7 @@ LESSON = [
   dict(id="L27", seg="Clinical link", shot="S21", text="Leftover streak cells near the base of the spine can form a sacrococcygeal teratoma, the most common tumour in newborns.", facts=["E05.01.02#f5", "E05.01.02#f6"], new=["sacrococcygeal teratoma"], hold=1.0),
   dict(id="L28", seg="Clinical link", shot="S21", text="It holds tissue from all three germ layers, and it is often found on scans before birth.", facts=["E05.01.02#f7"], hold=1.5),
   # Close — payoff on the section view (D9), 2 Checks, teaser
-  dict(id="L29", seg="Close", shot="S22", text="So, back to our question. Cells went in through the streak. The first replaced the hypoblast as endoderm, the next became mesoderm, and those left on top became ectoderm.", facts=["E05.01.03#f2", "E05.01.03#f3", "E05.01.03#f5"], hold=1.0),
+  dict(id="L29", seg="Close", shot="S22", text="So, back to our question. Cells went in through the streak. The first replaced the hypoblast as endoderm, the next, like ours, became mesoderm, and those left on top became ectoderm.", facts=["E05.01.03#f2", "E05.01.03#f3", "E05.01.03#f5"], hold=1.0),
   dict(id="L30", seg="Close", shot="S22", text="Three layers, all from the epiblast.", facts=["E05.01.04#f4"], hold=2.0),
   dict(id="L31", seg="Close", shot="S23", text="Two quick checks. On this section, tap the layer our cell joined.", facts=[], hold=4.0, kind="check", check="spatial: tap Mesoderm on the day-17 cross-section (answer from E05.01.03#f3)"),
   dict(id="L31a", seg="Close", shot="S23", text="The middle layer: mesoderm.", facts=["E05.01.03#f3"], hold=2.0, kind="reveal"),
@@ -73,7 +73,7 @@ GENERAL = [
   dict(id="G02d", seg="Open", shot="S02e", text="The hypoblast: the bottom layer, under it.", facts=["E00.01.01#f4"], new=["hypoblast"], hold=0.3, kind="primer"),
   dict(id="G02e", seg="Open", shot="S02f", text="The primitive streak: a groove at the tail end.", facts=["E05.01.02#f1", "E05.01.02#f3"], new=["primitive streak"], hold=2.0, kind="primer"),
   dict(id="G03", seg="1 The groove", shot="S03", text="This tiny disc is an embryo, about two weeks old. It has two layers. The upper one is the epiblast, our starting layer.", facts=["E05.01.04#f1"], hold=1.0),
-  dict(id="G04", seg="1 The groove", shot="S04", text="In week three a groove appears on that starting layer, at the tail end. This is the primitive streak.", facts=["E05.01.01#f1", "E05.01.01#f2", "E05.01.02#f1", "E05.01.02#f3"], hold=1.5),
+  dict(id="G04", seg="1 The groove", shot="S04", text="In week three a groove appears on that starting layer, at the tail end. This is the primitive streak.", facts=["E05.01.01#f2", "E05.01.02#f1", "E05.01.02#f3"], hold=1.5),
   dict(id="G05", seg="1 The groove", shot="S06", text="The head will form at the other end, so the streak marks which way is head and which way is tail.", facts=["E05.01.02#f3"], hold=1.5),
   dict(id="G06", seg="2 The dive", shot="S07", text="Let's go back a day and follow one cell from the starting layer. We have marked it.", facts=[], hold=1.0, kind="frame"),
   dict(id="G07", seg="2 The dive", shot="S08", text="Cells move toward the groove, let go of their neighbours and slip underneath. Think of a crowd filing down a narrow ramp, then spreading out in the thin gap between two floors. Unlike a ramp, the groove is made of the cells themselves.", facts=["E05.01.03#f1"], hold=1.5, kind="analogy"),
@@ -94,7 +94,7 @@ GENERAL = [
 # ---------------- 9:16 Short (6 × 8 s, visual-style §2) ----------------
 SHORT = [
   dict(id="R01", seg="Ch1 hook", shot="SS1", text="How does this one sheet of cells become three? Every tissue in your body comes from it.", facts=["E05.01.04#f4"], hold=0.8, kind="question", title=None),
-  dict(id="R02", seg="Ch2", shot="SS2", text="Watch this cell. In week three a groove appears at the tail end: the primitive streak.", facts=["E05.01.01#f1", "E05.01.01#f2", "E05.01.02#f1", "E05.01.02#f3"], new=["primitive streak"], hold=1.5, title="THE GROOVE"),
+  dict(id="R02", seg="Ch2", shot="SS2", text="Watch this cell. In week three a groove appears at the tail end: the primitive streak.", facts=["E05.01.01#f2", "E05.01.02#f1", "E05.01.02#f3"], new=["primitive streak"], hold=1.5, title="THE GROOVE"),
   dict(id="R03", seg="Ch3", shot="SS3", text="Cells move to the groove, let go of their neighbours and slip underneath. Ours is next.", facts=["E05.01.03#f1"], hold=1.5, title="THE DIVE"),
   dict(id="R04", seg="Ch4", shot="SS4", text="The first cells in replace the old layer underneath. Later ones, like ours, settle in between: mesoderm.", facts=["E05.01.03#f2", "E05.01.03#f3"], new=["mesoderm"], hold=1.5, title="A NEW MIDDLE"),
   dict(id="R05", seg="Ch5", shot="SS5", text="Cells left on top form the new top layer. Three layers from one sheet: gastrulation.", facts=["E05.01.03#f5", "E05.01.04#f4", "E05.01.01#f1"], new=["gastrulation"], hold=1.5, title="LEFT ON TOP"),

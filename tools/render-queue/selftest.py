@@ -493,9 +493,12 @@ def main():
     rc = W.cmd("--stop")[0]
     p.wait(60)
     T.check("--stop ends the runner while it is paused", rc == 0 and p.returncode == 0 and W.state()["now"]["state"] == "off", p.returncode)
+    n = len(W.rendered())
     p = W.start("--until-empty")
+    held = until(lambda: W.state()["now"].get("why") == "paused by you")      # a busy computer may need a while to start the runner
     time.sleep(0.8)
-    T.check("a pause lasts over a restart until --resume", W.state()["now"].get("why") == "paused by you" and p.poll() is None)
+    now = W.state()["now"].get("why")
+    T.check("a pause lasts over a restart until --resume", held and now == "paused by you" and p.poll() is None and len(W.rendered()) == n, (held, now, p.poll(), n, len(W.rendered())))
     W.cmd("--resume")
     p.wait(120)
     T.check("after the pauses the shot is whole", W.job("S13")["status"] == "done" and W.job("S13")["done_frames"] == W.job("S13")["total"])

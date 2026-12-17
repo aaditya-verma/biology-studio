@@ -93,7 +93,7 @@
       "ref": "E00.01.04#f5",
       "mark": "✔",
       "section": "E05.01, E05.07",
-      "cite": "E05.01, E05.07"
+      "cite": "E05.01, E05.07 · R10 ch4 p51"
      }
     ]
    },
@@ -185,7 +185,7 @@
       "ref": "E05.01.04#f1",
       "mark": "✔",
       "section": "E04.01",
-      "cite": "E04.01"
+      "cite": "E04.01 · R10 ch3 p41"
      }
     ]
    },
@@ -290,7 +290,7 @@
       "ref": "E05.01.02#f3",
       "mark": "✔",
       "section": "E05.01, E05.03",
-      "cite": "E05.01, E05.03"
+      "cite": "E05.01, E05.03 · R10 ch4 p52"
      }
     ]
    },
@@ -432,7 +432,7 @@
       "ref": "E05.01.03#f5",
       "mark": "✔",
       "section": "E05.01",
-      "cite": "E05.01"
+      "cite": "E05.01 · R10 ch4 p52"
      }
     ]
    },
@@ -464,7 +464,7 @@
       "ref": "E00.01.04#f3",
       "mark": "✔",
       "section": "E05.01",
-      "cite": "E05.01"
+      "cite": "E05.01 · R10 ch4 p66"
      },
      {
       "ref": "E00.01.04#f4",
@@ -492,7 +492,7 @@
       "ref": "E05.01.04#f4",
       "mark": "✔",
       "section": "E05.01, E05.07",
-      "cite": "E05.01, E05.07"
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
      },
      {
       "ref": "E05.01.01#m3",
@@ -671,7 +671,7 @@
       "ref": "E05.02.01#f7",
       "mark": "✔",
       "section": "E05.02",
-      "cite": "E05.02 · E10"
+      "cite": "E05.02 · E10, R10 ch4 p58"
      },
      {
       "ref": "E05.02.01#m1",
@@ -698,7 +698,7 @@
       "ref": "E05.01.03#f6",
       "mark": "✔",
       "section": "E06.02",
-      "cite": "E06.02"
+      "cite": "E06.02 · R10 ch4 p52"
      }
     ]
    },
@@ -744,13 +744,13 @@
       "ref": "E05.01.02#f5",
       "mark": "✔",
       "section": "E05.05 CC",
-      "cite": "E05.05 CC"
+      "cite": "E05.05 CC · R10 ch4 p55"
      },
      {
       "ref": "E05.01.02#f6",
       "mark": "✔",
       "section": "E05.05 CC",
-      "cite": "E05.05 CC"
+      "cite": "E05.05 CC · R10 ch4 p55"
      }
     ]
    },
@@ -779,7 +779,7 @@
     "id": "L29",
     "seg": "Close",
     "shot": "S22",
-    "text": "So, back to our question. Cells went in through the streak. The first replaced the hypoblast as endoderm, the next became mesoderm, and those left on top became ectoderm.",
+    "text": "So, back to our question. Cells went in through the streak. The first replaced the hypoblast as endoderm, the next, like ours, became mesoderm, and those left on top became ectoderm.",
     "facts": [
      "E05.01.03#f2",
      "E05.01.03#f3",
@@ -787,8 +787,8 @@
     ],
     "hold": 1.0,
     "_start": 276.9,
-    "_words": 29,
-    "_dur": 12.2,
+    "_words": 31,
+    "_dur": 13.0,
     "refs": [
      {
       "ref": "E05.01.03#f2",
@@ -806,7 +806,7 @@
       "ref": "E05.01.03#f5",
       "mark": "✔",
       "section": "E05.01",
-      "cite": "E05.01"
+      "cite": "E05.01 · R10 ch4 p52"
      }
     ]
    },
@@ -819,7 +819,7 @@
      "E05.01.04#f4"
     ],
     "hold": 2.0,
-    "_start": 290.1,
+    "_start": 290.9,
     "_words": 6,
     "_dur": 2.5,
     "refs": [
@@ -827,7 +827,7 @@
       "ref": "E05.01.04#f4",
       "mark": "✔",
       "section": "E05.01, E05.07",
-      "cite": "E05.01, E05.07"
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
      }
     ]
    },
@@ -840,7 +840,7 @@
     "hold": 4.0,
     "kind": "check",
     "check": "spatial: tap Mesoderm on the day-17 cross-section (answer from E05.01.03#f3)",
-    "_start": 294.6,
+    "_start": 295.4,
     "_words": 12,
     "_dur": 5.0,
     "refs": []
@@ -855,7 +855,7 @@
     ],
     "hold": 2.0,
     "kind": "reveal",
-    "_start": 303.6,
+    "_start": 304.4,
     "_words": 4,
     "_dur": 1.7,
     "refs": [
@@ -876,7 +876,7 @@
     "hold": 4.0,
     "kind": "check",
     "check": "E05.01.01 q2 (refutes m1), spoken choices; chips 'Becomes endoderm' / 'Is replaced'",
-    "_start": 307.3,
+    "_start": 308.1,
     "_words": 11,
     "_dur": 4.6,
     "refs": []
@@ -891,7 +891,7 @@
     ],
     "hold": 2.0,
     "kind": "reveal",
-    "_start": 315.9,
+    "_start": 316.7,
     "_words": 13,
     "_dur": 5.5,
     "refs": [
@@ -911,7 +911,7 @@
     "facts": [],
     "hold": 1.0,
     "kind": "teaser",
-    "_start": 323.4,
+    "_start": 324.2,
     "_words": 10,
     "_dur": 4.2,
     "refs": []
@@ -936,7 +936,7 @@
       "ref": "E05.01.04#f4",
       "mark": "✔",
       "section": "E05.01, E05.07",
-      "cite": "E05.01, E05.07"
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
      }
     ]
    },
@@ -974,7 +974,7 @@
       "ref": "E05.01.04#f1",
       "mark": "✔",
       "section": "E04.01",
-      "cite": "E04.01"
+      "cite": "E04.01 · R10 ch3 p41"
      }
     ]
    },
@@ -1031,7 +1031,7 @@
       "ref": "E05.01.02#f3",
       "mark": "✔",
       "section": "E05.01, E05.03",
-      "cite": "E05.01, E05.03"
+      "cite": "E05.01, E05.03 · R10 ch4 p52"
      }
     ]
    },
@@ -1052,7 +1052,7 @@
       "ref": "E05.01.04#f1",
       "mark": "✔",
       "section": "E04.01",
-      "cite": "E04.01"
+      "cite": "E04.01 · R10 ch3 p41"
      }
     ]
    },
@@ -1062,7 +1062,6 @@
     "shot": "S04",
     "text": "In week three a groove appears on that starting layer, at the tail end. This is the primitive streak.",
     "facts": [
-     "E05.01.01#f1",
      "E05.01.01#f2",
      "E05.01.02#f1",
      "E05.01.02#f3"
@@ -1072,12 +1071,6 @@
     "_words": 19,
     "_dur": 8.0,
     "refs": [
-     {
-      "ref": "E05.01.01#f1",
-      "mark": "✔✔",
-      "section": "E05.01",
-      "cite": "E05.01 · R05b"
-     },
      {
       "ref": "E05.01.01#f2",
       "mark": "✔✔",
@@ -1094,7 +1087,7 @@
       "ref": "E05.01.02#f3",
       "mark": "✔",
       "section": "E05.01, E05.03",
-      "cite": "E05.01, E05.03"
+      "cite": "E05.01, E05.03 · R10 ch4 p52"
      }
     ]
    },
@@ -1115,7 +1108,7 @@
       "ref": "E05.01.02#f3",
       "mark": "✔",
       "section": "E05.01, E05.03",
-      "cite": "E05.01, E05.03"
+      "cite": "E05.01, E05.03 · R10 ch4 p52"
      }
     ]
    },
@@ -1235,7 +1228,7 @@
       "ref": "E05.01.03#f5",
       "mark": "✔",
       "section": "E05.01",
-      "cite": "E05.01"
+      "cite": "E05.01 · R10 ch4 p52"
      },
      {
       "ref": "E05.01.01#m3",
@@ -1276,7 +1269,7 @@
       "ref": "E00.01.04#f3",
       "mark": "✔",
       "section": "E05.01",
-      "cite": "E05.01"
+      "cite": "E05.01 · R10 ch4 p66"
      },
      {
       "ref": "E00.01.04#f4",
@@ -1309,7 +1302,7 @@
       "ref": "E05.01.03#f6",
       "mark": "✔",
       "section": "E06.02",
-      "cite": "E06.02"
+      "cite": "E06.02 · R10 ch4 p52"
      }
     ]
    },
@@ -1337,7 +1330,7 @@
       "ref": "E05.01.04#f4",
       "mark": "✔",
       "section": "E05.01, E05.07",
-      "cite": "E05.01, E05.07"
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
      }
     ]
    },
@@ -1409,7 +1402,7 @@
       "ref": "E05.01.04#f4",
       "mark": "✔",
       "section": "E05.01, E05.07",
-      "cite": "E05.01, E05.07"
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
      }
     ]
    },
@@ -1447,7 +1440,7 @@
       "ref": "E05.01.04#f4",
       "mark": "✔",
       "section": "E05.01, E05.07",
-      "cite": "E05.01, E05.07"
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
      }
     ]
    },
@@ -1457,7 +1450,6 @@
     "shot": "SS2",
     "text": "Watch this cell. In week three a groove appears at the tail end: the primitive streak.",
     "facts": [
-     "E05.01.01#f1",
      "E05.01.01#f2",
      "E05.01.02#f1",
      "E05.01.02#f3"
@@ -1471,12 +1463,6 @@
     "_words": 16,
     "_dur": 6.7,
     "refs": [
-     {
-      "ref": "E05.01.01#f1",
-      "mark": "✔✔",
-      "section": "E05.01",
-      "cite": "E05.01 · R05b"
-     },
      {
       "ref": "E05.01.01#f2",
       "mark": "✔✔",
@@ -1493,7 +1479,7 @@
       "ref": "E05.01.02#f3",
       "mark": "✔",
       "section": "E05.01, E05.03",
-      "cite": "E05.01, E05.03"
+      "cite": "E05.01, E05.03 · R10 ch4 p52"
      }
     ]
    },
@@ -1574,13 +1560,13 @@
       "ref": "E05.01.03#f5",
       "mark": "✔",
       "section": "E05.01",
-      "cite": "E05.01"
+      "cite": "E05.01 · R10 ch4 p52"
      },
      {
       "ref": "E05.01.04#f4",
       "mark": "✔",
       "section": "E05.01, E05.07",
-      "cite": "E05.01, E05.07"
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
      },
      {
       "ref": "E05.01.01#f1",
@@ -1616,13 +1602,13 @@
       "ref": "E00.01.04#f3",
       "mark": "✔",
       "section": "E05.01",
-      "cite": "E05.01"
+      "cite": "E05.01 · R10 ch4 p66"
      },
      {
       "ref": "E05.01.03#f6",
       "mark": "✔",
       "section": "E06.02",
-      "cite": "E06.02"
+      "cite": "E06.02 · R10 ch4 p52"
      }
     ]
    },
@@ -1643,7 +1629,7 @@
   ]
  },
  "lengths_s": {
-  "lesson": 328.6,
+  "lesson": 329.4,
   "general": 189.5,
   "short": 52.2
  },
@@ -1749,7 +1735,7 @@
     "check_by": "L31",
     "title": "Back to our question",
     "_start": 276.9,
-    "_dur": 51.7
+    "_dur": 52.5
    }
   ],
   "general": [

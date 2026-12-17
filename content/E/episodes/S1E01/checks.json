@@ -2,18 +2,18 @@
  "errors": [],
  "warnings": [],
  "lengths": {
-  "lesson": 328.6,
+  "lesson": 329.4,
   "general": 189.5,
   "short": 52.2
  },
  "words": {
-  "lesson": 641,
+  "lesson": 643,
   "general": 366,
   "short": 101
  },
  "wpm_speech": 143,
  "wpm_overall": {
-  "lesson": 117.0,
+  "lesson": 117.1,
   "general": 115.9,
   "short": 116.1
  },
@@ -160,7 +160,7 @@
     "S1E01.L.i08",
     "L29",
     "L33",
-    51.7
+    52.5
    ]
   ],
   "general": [

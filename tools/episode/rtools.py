@@ -257,6 +257,8 @@ class Selftest:
     def check(self, label, ok, detail=""):
         self.n += 1; self.bad += (not ok)
         print(("PASS " if ok else "FAIL ") + label + ("" if ok else f"  {detail}"), flush=True)
+        if not ok and os.environ.get("GITHUB_ACTIONS"):      # the run's public notes then name the failed check (the log needs a sign-in)
+            print(f"::error title={self.name} selftest::" + f"{label}  {detail}"[:900].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"), flush=True)
 
     def done(self):
         shutil.rmtree(self.tmp, ignore_errors=True)

@@ -1,10 +1,10 @@
 # S1E01 Gastrulation — cited scripts
 
-*(Purpose: the spoken script per audience profile, every fact line with its card fact id + book section + mark. Updated: 27 Nov 2026 · Bio · Episode · S1E01 primer (P1F: primer + ideas ▸, spec 2, D-107). Before: 22 Nov 2026 · Bio · Episode · S1E01 script (P1 ①). Source of truth: `content/E/episodes/S1E01/script.json` (built by `tools/episode/build.py`).)*
+*(Purpose: the spoken script per audience profile, every fact line with its card fact id + book section + mark. Updated: 18 Dec 2026 · Bio · Fix · S1E01 wording + owner checks (P1.q2: L29 "like ours", one ref dropped on G04 + R02; Moore cites from the cards). Before: 27 Nov 2026 · Bio · Episode · S1E01 primer (P1F: primer + ideas ▸, spec 2, D-107). Before: 22 Nov 2026 · Bio · Episode · S1E01 script (P1 ①). Source of truth: `content/E/episodes/S1E01/script.json` (built by `tools/episode/build.py`).)*
 
 Voice: Kokoro `af_heart` speed 0.66 = **143 wpm** (M1b.q6). Times = speech at 143 wpm + the hold after each line. Marks: ✔✔ book + Tier 1 · ✔ book · ⚑ book answer given (D-029). No ≈, no ✚ in any spoken line.
 
-## MBBS Lesson — 16:9 (1920×1080 master, 1280×720 ship) · 5:29 · 641 words
+## MBBS Lesson — 16:9 (1920×1080 master, 1280×720 ship) · 5:29 · 643 words
 
 Primer (20.7 s): germ layers (L02c, `E05.01.01`, ecto · meso · endo) · primitive node (L02d, `E05.01.02`, ctx + accent ring) · notochord (L02e, `E05.02.01`, meso, outlined)
 
@@ -97,20 +97,20 @@ Primer (20.7 s): germ layers (L02c, `E05.01.01`, ecto · meso · endo) · primit
 
 **Close**
 
-- ▸ **S1E01.L.i08** Back to our question · 51.7 s · objective: Answer the opening question: all three layers come from the epiblast. · check by `L31`
-- **L29** `4:37` · S22 — So, back to our question. Cells went in through the streak. The first replaced the hypoblast as endoderm, the next became mesoderm, and those left on top became ectoderm.  
+- ▸ **S1E01.L.i08** Back to our question · 52.5 s · objective: Answer the opening question: all three layers come from the epiblast. · check by `L31`
+- **L29** `4:37` · S22 — So, back to our question. Cells went in through the streak. The first replaced the hypoblast as endoderm, the next, like ours, became mesoderm, and those left on top became ectoderm.  
   ↳ `E05.01.03#f2` [E05.01] ✔; `E05.01.03#f3` [E05.01] ✔; `E05.01.03#f5` [E05.01] ✔
-- **L30** `4:50` · S22 — Three layers, all from the epiblast.  
+- **L30** `4:51` · S22 — Three layers, all from the epiblast.  
   ↳ `E05.01.04#f4` [E05.01, E05.07] ✔
 - **L31** `4:55` · S23 — Two quick checks. On this section, tap the layer our cell joined.  
   ↳ *(check, no fact)* · Check: spatial: tap Mesoderm on the day-17 cross-section (answer from E05.01.03#f3)
 - **L31a** `5:04` · S23 — The middle layer: mesoderm.  
   ↳ `E05.01.03#f3` [E05.01] ✔
-- **L32** `5:07` · S23 — And the hypoblast: does it become endoderm, or is it replaced?  
+- **L32** `5:08` · S23 — And the hypoblast: does it become endoderm, or is it replaced?  
   ↳ *(check, no fact)* · Check: E05.01.01 q2 (refutes m1), spoken choices; chips 'Becomes endoderm' / 'Is replaced'
-- **L32a** `5:16` · S23 — It is replaced. Epiblast cells take its place; it does not become endoderm.  
+- **L32a** `5:17` · S23 — It is replaced. Epiblast cells take its place; it does not become endoderm.  
   ↳ `E05.01.01#m1` [E05.01] ✔
-- **L33** `5:23` · S24 — Next: how does this flat disc fold into a body?  
+- **L33** `5:24` · S24 — Next: how does this flat disc fold into a body?  
   ↳ *(teaser, no fact)*
 
 ## General Lesson cut — 16:9 (same scenes, same cameras) · 3:10 · 366 words
@@ -137,7 +137,7 @@ Primer (15.9 s): epiblast (G02c, `E05.01.04`, epi) · hypoblast (G02d, `E05.01.0
 - **G03** `0:27` · S03 — This tiny disc is an embryo, about two weeks old. It has two layers. The upper one is the epiblast, our starting layer.  
   ↳ `E05.01.04#f1` [E04.01] ✔
 - **G04** `0:38` · S04 — In week three a groove appears on that starting layer, at the tail end. This is the primitive streak.  
-  ↳ `E05.01.01#f1` [E05.01] ✔✔; `E05.01.01#f2` [E05.01, E06.06 Tbl 6.4] ✔✔; `E05.01.02#f1` [E05.01] ✔✔; `E05.01.02#f3` [E05.01, E05.03] ✔
+  ↳ `E05.01.01#f2` [E05.01, E06.06 Tbl 6.4] ✔✔; `E05.01.02#f1` [E05.01] ✔✔; `E05.01.02#f3` [E05.01, E05.03] ✔
 - **G05** `0:47` · S06 — The head will form at the other end, so the streak marks which way is head and which way is tail.  
   ↳ `E05.01.02#f3` [E05.01, E05.03] ✔
 
@@ -192,7 +192,7 @@ Primer (15.9 s): epiblast (G02c, `E05.01.04`, epi) · hypoblast (G02d, `E05.01.0
 **Ch2**
 
 - **R02** `0:08` · SS2 · title **THE GROOVE** — Watch this cell. In week three a groove appears at the tail end: the primitive streak.  
-  ↳ `E05.01.01#f1` [E05.01] ✔✔; `E05.01.01#f2` [E05.01, E06.06 Tbl 6.4] ✔✔; `E05.01.02#f1` [E05.01] ✔✔; `E05.01.02#f3` [E05.01, E05.03] ✔ · **new:** primitive streak
+  ↳ `E05.01.01#f2` [E05.01, E06.06 Tbl 6.4] ✔✔; `E05.01.02#f1` [E05.01] ✔✔; `E05.01.02#f3` [E05.01, E05.03] ✔ · **new:** primitive streak
 
 **Ch3**
 
