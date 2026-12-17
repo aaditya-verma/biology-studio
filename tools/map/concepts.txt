@@ -1,5 +1,6 @@
 # K1 concept source — E (Langman 14e). Our own words; no book text (RULES G1).
 # Line: key|name|tier|threads|imp(c core,x exam-high,s supporting,d detail)|layer|system|days|prereq keys|definition|misconception
+# Retire a row with "~" before its key: the number stays taken, the concept leaves the map (README § Map data).
 # Sections start with "@ <section id>". Concept nn = order in section. EDIT: add concepts at the END of a section (ids are permanent).
 @ E00.01
 axes|Axes & planes|A|F|c|none|ori||| Cranial–caudal, dorsal–ventral and left–right, shown on a rotating disc.|
@@ -29,7 +30,7 @@ wnt|WNT pathway|D|M|s|none|mol||paracrine| Signals that drive growth and polarit
 tgfb|TGF-β superfamily (BMPs, Nodal)|D|M|s|none|mol||paracrine| A large family of growth factors including BMPs and Nodal, used in axis setting and organ shaping.|
 fgf|FGFs and receptor tyrosine kinases|D|M|s|none|mol||paracrine| Growth factors that act through receptor kinases; drive limb outgrowth and many inductions.|
 notch|Notch signalling|D|M|d|none|mol||paracrine| A contact signal between neighbouring cells, used to make cells choose different fates.|
-ra|Retinoic acid|D|M|s|none|mol||paracrine| A vitamin A derivative that patterns the head–tail axis; too much is teratogenic.|
+~ra|Retinoic acid|D|M|s|none|mol||paracrine| A vitamin A derivative that patterns the head–tail axis; too much is teratogenic.|
 @ E02.01
 pgc|Primordial germ cells|A|T G|x|multi|gam|14-35|epihypo| Germ cells set aside in the epiblast that migrate through the yolk-sac wall and hindgut to the gonads.|Germ cells start in the gonad.
 teratomag|Teratomas from germ cells|C|C|s|multi|defects||pgc| Stray germ or pluripotent cells can form tumours containing tissues of all three layers.|
@@ -38,7 +39,7 @@ mitosis|Mitosis|A||c|none|gam||| One division that makes two identical diploid c
 meiosis|Meiosis|A|T|c|none|gam||mitosis| Two divisions that halve the chromosome number and shuffle genes by crossing over.|Crossing over happens in meiosis II.
 nondisj|Nondisjunction and numerical abnormalities|B|C|x|none|defects||meiosis| Chromosomes fail to separate, giving trisomy (21, 18, 13), Klinefelter (47,XXY) or monosomy (Turner); risk rises with maternal age.|
 structchr|Structural chromosome abnormalities|C|C|s|none|defects||meiosis| Breaks give translocations, deletions and microdeletions; Prader-Willi vs Angelman (15q) depends on the parent of origin; fragile X is a fragile site.|
-mosaic|Mosaicism|B|C|s|none|defects||mitosis| Two or more cell lines with different karyotypes in one person, usually from an error after fertilization.|
+mosaic|Mosaicism|B|C|s|none|defects||mitosis| Two or more cell lines in one person, differing in karyotype or in a gene mutation, usually from an error after fertilization. Also holds the chapter's gene mutations: dominant, recessive, inborn errors of metabolism.|
 karyo|Karyotype and genetic testing|C|C|d|none|defects||nondisj| Ways to look at chromosomes and genes: karyotype, FISH, microarray, sequencing.|
 @ E02.03
 oogen|Oogenesis|A|T|x|none|gam|| meiosis| Oocytes start meiosis before birth and pause; meiosis I finishes just before ovulation, then it pauses again until fertilization completes meiosis II.|Women make new eggs every month.
@@ -155,7 +156,7 @@ bodywall|Body wall defects|C|C|x|multi|defects||folding| Omphalocele (gut in a s
 septtr|Septum transversum|B|F|x|meso|cav|22-28|folding| A thick mesoderm plate between heart and yolk stalk; it gives the liver's connective tissue and the ventral mesentery and is the base the diaphragm forms on.|The septum transversum becomes the central tendon.
 pleurop|Separating pleural from pericardial cavities|B|F|x|meso|cav|28-49|septtr| Pleuropericardial folds close the canals between them, carrying the phrenic nerves.|
 @ E07.05
-diaphragm|Diaphragm from four parts|A|F A|c|meso|cav|28-56|septtr,pleurop| Pleuroperitoneal membranes (central tendon + scaffold) grow over the septum transversum; muscle from C3–C5 somites; oesophageal mesentery gives the crura; nerve C3–C5.|The diaphragm forms where it ends up (it starts high in the neck).
+diaphragm|Diaphragm and its parts|A|F A|c|meso|cav|28-56|septtr,pleurop| Pleuroperitoneal membranes (central tendon + scaffold) grow over the septum transversum; muscle from C3–C5 somites; oesophageal mesentery gives the crura; nerve C3–C5.|The diaphragm forms where it ends up (it starts high in the neck).
 cdh|Congenital diaphragmatic hernia|C|C|x|meso|defects||diaphragm| A posterolateral (usually left) hole lets gut into the chest and stunts the lung.|
 @ E08.01
 fetalgrowth|Fetal period growth|B|T|s|multi|plac|57-266|month2| Months 3–9: length grows most in months 3–5, weight in the last two months.|
@@ -171,7 +172,7 @@ placstruct|Structure of the placenta|A|A|c|extra|plac|120-266|frondosum| Fetal v
 barrier|The placental membrane|A|A|x|extra|plac||placstruct| A thin barrier that passes gases, nutrients, IgG, many drugs and some viruses.|The placenta blocks drugs and microbes.
 placendo|Placenta as an endocrine organ|B||x|extra|plac||placstruct| Makes hCG, progesterone, oestrogens and placental lactogen.|
 rh|Rh disease and fetal hydrops|C|C|x|extra|defects||barrier| Maternal antibodies cross and destroy fetal red cells.|
-placabn|Placenta accreta and previa|C|C|x|extra|defects||placstruct| Villi invade too deep (accreta/increta/percreta) or implant over the cervix (previa).|
+placabn|Placenta previa (and accreta, beyond the book)|C|C|x|extra|defects||placstruct| The placenta implants low and covers the cervix (previa). Beyond the book: villi invade too deep (accreta, increta, percreta).|
 @ E08.05
 cord|Umbilical cord|A|A|x|extra|plac|28-266|chcav| Two arteries and one vein in jelly, covered by amnion; a single artery can flag other defects.|Umbilical arteries carry oxygen-rich blood.
 @ E08.06
@@ -291,7 +292,7 @@ lungdef|Lung anomalies|C|C|s|endo|defects||bronchi| Lung hypoplasia, ectopic lob
 @ E15.01
 gutdiv|Gut divisions and their arteries|A|S A|c|endo|gi|22-28|gutparts| Foregut–coeliac, midgut–superior mesenteric, hindgut–inferior mesenteric.|
 @ E15.02
-gutreg|Molecular regionalisation of the gut|D|M|d|endo|gi||gutparts,ra| Gradients and transcription factors give each gut region its identity.|
+gutreg|Molecular regionalisation of the gut|D|M|d|endo|gi||gutparts| Gradients and transcription factors give each gut region its identity.|
 @ E15.03
 mesent|Dorsal and ventral mesenteries|A|S|c|meso|gi|28-35|serous| The gut hangs from a dorsal mesentery; a ventral one exists only near the stomach and liver.|
 @ E15.04

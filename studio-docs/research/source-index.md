@@ -623,7 +623,7 @@ Nowicki JL, Takimoto R, Burke AC. The lateral somitic frontier: dorso-ventral as
 ### R05df
 Durland JL, Sferlazzo M, Logan M, Burke AC. Visualizing the lateral somitic frontier in the Prx1Cre transgenic mouse. J Anat 2008;212:590–602. — *Mouse lineage map of the frontier: most ribs wholly primaxial; intercostals, latissimus dorsi, spinotrapezius, scapula straddle it*
 - [DOI ↗](https://doi.org/10.1111/j.1469-7580.2008.00879.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/18430087/) · Tier 1 · mouse · © Wiley (author manuscript in PMC) → facts only
-- Dossiers: [ch11-muscular-system](dossiers/ch11-muscular-system.md)
+- Dossiers: [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md), [ch11-muscular-system](dossiers/ch11-muscular-system.md)
 
 ### R05dg
 Shearman RM, Burke AC. The lateral somitic frontier in ontogeny and phylogeny. J Exp Zool B 2009;312:603–12. — *Review: all postcranial striated muscle from somites; connective tissue patterns muscle; epaxial/hypaxial = adult criteria, primaxial/abaxial = embryonic*
@@ -2147,7 +2147,7 @@ Bull JR, Rowland SP, Scherwitzl EB, et al. Real-world menstrual cycle characteri
 ### R05oz
 Scott R, Navot D, Liu HC, Rosenwaks Z. A human in vivo model for the luteoplacental shift. Fertil Steril 1991;56:481–4. — *Human, 9 egg-donation pregnancies with ovarian failure on fixed E2 + P: serum E2 and P rose from ~25 and ~34 days after transfer*
 - [DOI ↗](https://doi.org/10.1016/s0015-0282(16)54544-0) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/1894025/) · Tier 1 · human · © Elsevier → facts only
-- Dossiers: [ch03-first-week](dossiers/ch03-first-week.md)
+- Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
 
 ### R05pa
 Avella MA, Baibakov B, Dean J. A single domain of the ZP2 zona pellucida protein mediates gamete recognition in mice and humans. J Cell Biol 2014;205:801–9. — *Transgenic mouse eggs with human zona proteins, mouse + human sperm: no ZP2 (or ZP2 lacking 51–149) → no sperm binding, sterile*

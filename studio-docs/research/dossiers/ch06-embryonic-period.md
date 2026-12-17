@@ -1,6 +1,6 @@
 # Research dossier — Ch 6 · Weeks 3–8 · the embryonic period (for C1 cards + S1 episodes)
 
-*(Purpose: cited, marked facts, misconceptions and staging for Ch 6 — the source C1 drafts from. Updated: 16 Dec 2026 · Bio · Fix · R10 incorporate (§9 second textbook check against R10, D-122). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (four “AN — none found ≈” headings closed against NMC Vol I). Before: 19 Nov 2026 · Bio · Research · X1 Ch 06. Own words only; no book sentences, figures or tables (RULES §G). Pattern: `ch05-gastrulation.md`.)*
+*(Purpose: cited, marked facts, misconceptions and staging for Ch 6 — the source C1 drafts from. Updated: 17 Dec 2026 · Bio · Content · flag answers (§4 owner picks written in). Before: 16 Dec 2026 · Bio · Fix · R10 incorporate (§9 second textbook check against R10, D-122). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (four “AN — none found ≈” headings closed against NMC Vol I). Before: 19 Nov 2026 · Bio · Research · X1 Ch 06. Own words only; no book sentences, figures or tables (RULES §G). Pattern: `ch05-gastrulation.md`.)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (More / Tier D only, "beyond Langman") · **≈** blocks final.
 **Ages:** days after fertilization (the book's convention). R06/R08 count post-ovulation (≈ same, ±1 day). R02's ages differ by stage — see §1 and D-039 (c).
@@ -123,13 +123,20 @@ Sources: R08 NMHM stage table (lengths, both age columns, features; fetched 19 N
 
 **Clinical correlates confirmed by Tier 1 (to-do 5):** (1) **neural tube defects** — folic acid prevention (R05t, R05u), fortification effect (R05v), VANGL1 (R05w); India burden ✚ (R05x, R05y); (2) **infantile haemangioma** — frequency ⚑ confirmed by Tier 1 (R05s, R05r; D-039 e); "commonest tumour" stays book-only ✔.
 
-## 4. ⚑ Watch items → decision D-039 (owner picks)
+## 4. ⚑ Watch items → decision D-039 (decided 14 Dec 2026, FA)
 - **(a) Total somites** 42–44 (book) vs 38–39 max in human serial sections (R05m, R05n).
 - **(b) Month-2 feature days** — digital rays (book 36–42 d for hand and foot; R08 finger rays CS17 42–44 d, toe rays CS18 44–48 d) and retinal pigment (book 43–49 d; R08 visible at CS16 37–42 d).
 - **(c) R02 ages by stage** — D-030's "R02 runs older" holds only to ~CS13; later R02 ages meet or undercut R08. Wording fix for D-030 / GLOSSARY §7.
 - **(d) Bone-marrow blood formation** — book month 7; human long-bone marrow forms blood from ~10.5–15 gestational weeks (R05p).
 - **(e) Haemangioma frequency (+ sites)** — book ~10 %; prospective cohort 4.5 % (R05s; R05r: older figures unreliable); book: often head and face vs R05s: mostly trunk (small cohort).
-Until decided: cards, Checks and scenes give the **book answer** (exam); More carries "⚑ Newer evidence (D-039)" lines; on-screen days stay book days.
+Decided: cards and Checks follow the picks at the end of this section; the other side of each ⚑ stays in More. On-screen days stay book days, and every age is labelled with its clock.
+
+**Decided 14 Dec 2026 — D-039** (FD → FA; owner Aaditya, 14 Dec 2026 00:49 IST). Build the cards and Checks with these lines. The evidence above is unchanged, and the ⚑ mark and its decision id stay on each fact.
+- **(a) Decided (FA): option 1** — card wording: the book answer, 42–44 pairs · More: at most 38–39 in *human* serial sections (R05m, R05n). E06.02.02 already does this.
+- **(b) Decided (FA): option 3 for cards, 1 for scenes** — card wording: "Finger rays, toe rays and eye pigment appear in weeks 6–7 (after fertilization)" · More: the book days (rays 36–42, pigment 43–49), then finger rays 42–44, toe rays 44–48 and pigment 37–42 days (R08). **SCENE follow-up:** scenes key these features to the book days and stamp the book day (B2).
+- **(c) Decided (FA): option 1** — card wording: "Sources disagree in both directions about stage ages" · More: R02 runs older than R08 at CS6–13 and at or below its lower bound at CS17–21. E00.01.02 already does this.
+- **(d) Decided (FA): option 1** — card wording: the book answer, bone marrow from month 7 · More: blood-forming foci in *human* long bones from ~10.5–15 weeks of pregnancy (R05p).
+- **(e) Decided (FA): option 1** — card wording: the book answer, about 10 % of births, often on the head and face · More: 4.5 % in one cohort, mostly on the trunk in 27 infants (R05s).
 
 ## 5. Top student misconceptions (refute in cards and Checks — craft §3.4)
 1. **"The neural tube closes all at once / from one end."** It starts at the neck and zips both ways; the two ends (neuropores) close last — cranial ~day 25, caudal ~day 28 `[E06.01]` ✔✔.

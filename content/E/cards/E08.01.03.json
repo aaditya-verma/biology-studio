@@ -12,7 +12,7 @@
  },
  "body": {
   "general": "Is a pregnancy 40 weeks long, or 38? Doctors count 280 days, or 40 weeks, from the first day of the last period [f2]. Counted from fertilization, when egg and sperm join, birth comes about 266 days, or 38 weeks, later [f1]. The period date is used because the day of fertilization is rarely known [f4]. Sperm can wait several days for the egg [f4]. The period rule works best when cycles are regular [f5]. Most babies arrive within two weeks of the due date [f7].",
-  "mbbs": "Birth occurs about 266 days (38 weeks) after fertilization [f1]. Obstetricians date pregnancy as 280 days (40 weeks) from the first day of the last normal menstrual period (LNMP) [f2]. The two clocks differ by about 2 weeks [f1,f2]. Fertilization usually follows ovulation within about 12 hours [f3]. Sperm survive up to about 6 days, so the exact date of fertilization is rarely known [f4]. LNMP dating assumes a regular 28-day cycle [f5]. Irregular cycles, or implantation bleeding about 14 days after fertilization, can mislead it [f6]. Most babies arrive within 10–14 days of the due date [f7]. Much earlier is premature; much later is postmature [f8]. Fetal age is also judged from length, weight and external form [f9]. Ultrasound crown–rump length (CRL) is the measure of choice in weeks 7–14 [f9]. The book gives its accuracy as 1–2 days [f12]. From weeks 16–30, biparietal diameter, head and abdominal circumference and femur length are used [f10]."
+  "mbbs": "Birth occurs about 266 days (38 weeks) after fertilization [f1]. Obstetricians date pregnancy as 280 days (40 weeks) from the first day of the last normal menstrual period (LNMP) [f2]. The two clocks differ by about 2 weeks [f1,f2]. Fertilization usually follows ovulation within about 12 hours [f3]. Sperm survive up to about 6 days, so the exact date of fertilization is rarely known [f4]. LNMP dating assumes a regular 28-day cycle [f5]. Irregular cycles, or implantation bleeding about 14 days after fertilization, can mislead it [f6]. Most babies arrive within 10–14 days of the due date [f7]. Much earlier is premature; much later is postmature [f8]. Fetal age is also judged from length, weight and external form [f9]. Ultrasound crown–rump length (CRL) is the measure of choice in weeks 7–14 [f9]. One CRL scan dates the pregnancy to within about 5 days [f12]. From weeks 16–30, biparietal diameter, head and abdominal circumference and femur length are used [f10]."
  },
  "facts": [
   {
@@ -97,21 +97,21 @@
   },
   {
    "id": "f12",
-   "text": "The book gives ultrasound CRL in weeks 7 to 14 as accurate to within 1–2 days.",
-   "cite": "E08.01",
+   "text": "One CRL scan at 6 to 14 weeks, counted from the last period, dates a pregnancy to within about 5 days. This comes from newer studies; the book's figure is in More.",
+   "cite": "E08.01 · R05ar, R05as",
    "mark": "⚑",
    "where": "main",
    "decision": "D-044",
-   "note": "D-044 (b), default until the owner decides: book answer in main"
+   "note": "D-044 (b), option 2 (owner, 14 Dec 2026): newer figure in main, book figure in More. R05ar: ±4.7 d for one scan (95 %), 6–14 wk menstrual age; R05as: −7 to +4 d vs known insemination"
   },
   {
    "id": "f13",
-   "text": "⚑ Newer evidence (D-044): one CRL scan dates a pregnancy to within about ±5 days (95 %); three scans, to about ±3 days.",
-   "cite": "E08.01 · R05ar, R05as",
+   "text": "⚑ The book's figure (D-044): ultrasound CRL in weeks 7 to 14 is accurate to 1 to 2 days. That may be how precisely the length is measured, not how exactly it dates a pregnancy. In a newer study, one scan is good to about 5 days and three scans to about 3 days.",
+   "cite": "E08.01 · R05ar",
    "mark": "⚑",
    "where": "more",
    "decision": "D-044",
-   "note": "D-044 (b). R05ar: ±4.7 d one scan, ±2.7 d three (95 %); R05as: −7 to +4 d vs known insemination; the book's 1–2 d may mean measuring precision, not dating error"
+   "note": "D-044 (b), option 2: the book side. R05ar: ±2.7 d for three scans (95 %). 'Measuring precision' is our reading of the book, so it is worded as a may"
   },
   {
    "id": "f14",
@@ -176,7 +176,7 @@
     "About three weeks after the due date"
    ],
    "answer": 0,
-   "why": "The due date is an estimate; most babies arrive within 10–14 days of it.",
+   "why": "The due date is an estimate; most babies arrive within 10–14 days of it. Even an early ultrasound scan can be about 5 days out when it dates a pregnancy.",
    "tests": "objective"
   }
  ],
@@ -213,8 +213,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "FA G-Learn reviewer agent (round 2)",
+   "date": "17 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -235,14 +235,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 2, batch C)). Pass."
+   "notes": "Changed lines: MBBS sentence 12, f12, f13, q3 answer (D-044 b option 2). Round 1 pass with two wording fixes, applied; round 2 pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "role": "Embryologist reviewer",
+   "agent": "FA G-Sci reviewer agent (round 2)",
+   "date": "17 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -292,14 +292,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 2, batch C)). Pass."
+   "notes": "D-044 (b) option 2 checked against R05ar, R05as and the book: about 5 days in main, the book's 1–2 days in More. All lines signed again."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "FA G-A11y reviewer agent (round 2)",
+   "date": "17 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -307,7 +307,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "Rendered in Chrome at 3 sizes × 100/125 % × light/dark: 0 findings; source chips and the Check work by keyboard. Pass."
   }
  },
  "log": [
@@ -385,6 +385,36 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "17 Dec 2026",
+   "ev": "D-044 (b) option 2 applied: about 5 days in the MBBS body, f12 and the q3 answer; the book's 1–2 days moved to More (f13)",
+   "by": "Content editor · Bio · Content · flag answers"
+  },
+  {
+   "date": "17 Dec 2026",
+   "ev": "card reopened by the edit — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Content editor · Bio · Content · flag answers"
+  },
+  {
+   "date": "17 Dec 2026",
+   "ev": "G-Learn pass (changed lines, round 2)",
+   "by": "Learning designer · FA G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "17 Dec 2026",
+   "ev": "G-Sci pass (every line, round 2)",
+   "by": "Embryologist reviewer · FA G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "17 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Content editor · Bio · Content · flag answers"
+  },
+  {
+   "date": "17 Dec 2026",
+   "ev": "G-A11y pass (rendered, round 2)",
+   "by": "QA & accessibility · FA G-A11y reviewer agent (round 2)"
   }
  ]
 }

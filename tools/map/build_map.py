@@ -51,7 +51,7 @@ def dbin(d1):
     return 'Fetal'
 DBINS = ['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5–8','Fetal','No day']
 
-rows = []; cur = None; errs = []
+rows = []; cur = None; errs = []; RETIRED = []
 for ln, line in enumerate(open(a.src, encoding='utf-8'), 1):
     line = line.rstrip('\n')
     if not line.strip() or line.startswith('#'): continue
@@ -63,6 +63,8 @@ for ln, line in enumerate(open(a.src, encoding='utf-8'), 1):
     if len(p) != 11: errs.append(f'line {ln}: {len(p)} fields'); continue
     n += 1
     key, name, tier, thr, imp, lay, sy, days, pre, de, mis = p
+    if key.startswith('~'):   # retired id (A2): the number stays taken, the concept leaves the map
+        RETIRED.append(dict(id=f'{cur}.{n:02d}', name=name, sec=cur)); continue
     d1 = d2 = None
     if days:
         d1, d2 = (int(x) for x in days.split('-'))
@@ -175,6 +177,10 @@ if os.path.exists(a.research):
     if errs:
         print('\n'.join(errs)); sys.exit(1)
 X1_CH = sorted({k[:3] for k in RES})
+# EDIT: section of record, when the book covers a concept outside its own section (README § Map data); additive field
+SEC_RECORD = {'E08.04.05': 'E04.04'}   # D-044 d: previa is in Ch 4
+for k, s in SEC_RECORD.items():
+    if k not in idx or s not in secs: print(f'SEC_RECORD: bad {k} -> {s}'); sys.exit(1)
 
 out_concepts = []
 for r in rows:
@@ -184,6 +190,7 @@ for r in rows:
              misconception=r['mis'], pages=r['pages'], status='planned', mark='≈')
     if r['id'] in RES:  # EDIT: X1 fields are additive (A1/A4): an, mark, cs (cited); cs_approx kept
         x = RES[r['id']]; o.update(an=x['an'], mark=x['mark'], cs=x['cs'], x1=True)
+    if r['id'] in SEC_RECORD: o['sec_record'] = SEC_RECORD[r['id']]
     out_concepts.append(o)
 
 # K2 (D-071): links + precomputed Embryo-map positions — additive fields only (A1/A4); old fields keep their meaning
@@ -226,7 +233,7 @@ M = dict(schema='biostudio.map/1', book='E', title=T['title'], built='2026-11-17
          chapters=chap_out, sections=secs_out, concepts=out_concepts, crosstabs=cross,
          timeline=TL['days'], xref_edges=X['edges'], shared_terms=X['chapter_shared_terms'],
          terms={t['id']: dict(term=t['term'], primary=t.get('primary_section')) for t in G},
-         layout=LAYOUT_BLOCK)
+         layout=LAYOUT_BLOCK, retired=RETIRED)
 # checks (master plan §11 map check)
 content_secs = [s for s in secs_out if s['kind'] == 'section']
 empty = [s['id'] for s in content_secs if s['id'] not in bysec]
@@ -305,7 +312,7 @@ json.dump(rep, open(f'{a.out}/map-report.json', 'w', encoding='utf-8'), indent=1
 # ---------- concept-map.md ----------
 L = []
 L.append('# Concept map — Langman 14e (E)\n')
-L.append('*(Purpose: every chapter → section → concept, with crosstabs; source for the explorer and `content/E/map.json`. Updated: 19 Nov 2026 · Bio · Research · X1 Ch 06 (AN + marks for E06; E05 on 17 Nov).)*\n')
+L.append('*(Purpose: every chapter → section → concept, with crosstabs; source for the explorer and `content/E/map.json`. Updated: 17 Dec 2026 · Bio · Content · flag answers (two renames, E01.05.06 retired, gene mutations in E02.02.05).)*\n')
 L.append(f"**{len(out_concepts)} concepts** in {len(bysec)} sections (all {len(content_secs)} content sections covered; Summary / Problems sections carry none). "
          "Ids `E<ch>.<sec>.<nn>` (README) — permanent once a card ships (A2). Data: `content/E/map.json`. Builder: `tools/map/` (`concepts.txt` + `research.txt` + `build_map.py`; README there).\n")
 L.append('**Columns:** Imp = core · exam-high (x) · supporting (s) · detail (d). Days = days after fertilization (fetal range = to term ≈ 266). Layer: ecto · meso · endo · crest · extra(embryonic) · multi · none. '
@@ -313,6 +320,8 @@ L.append('**Columns:** Imp = core · exam-high (x) · supporting (s) · detail (
          f"**Every fact is ≈ until its chapter's X1 cites and marks it** (B1, B7; X1 done: {', '.join(X1_CH) or 'none'}) — definitions here are one-line labels in our words, not card text. "
          'Carnegie ranges in map.json: `cs` = cited (X1 chapters, D-030), `cs_approx` = derived from day.\n')
 L.append('**Known I1 locator issues (≈):** E05.01/E05.02 run pp 59–60 (I1: p 59; checked in X1) — concepts are placed by heading subject; E08.08/E08.09 twin vs parturition terms look swapped; E10.03 holds spina bifida/Chiari terms (page shift); E12.02 spans most of the limb chapter. X1 corrects locators per chapter.\n')
+L.append('**Section of record** (the book covers it elsewhere): ' + ' · '.join(f"{k} {idx[k]['name']} → {s}" for k, s in SEC_RECORD.items())
+         + '. **Retired ids** (kept, never reused): ' + (' · '.join(f"{x['id']} {x['name']}" for x in RETIRED) or 'none') + '.\n')
 IMPS = dict(core='core', **{'exam-high': 'x', 'supporting': 's', 'detail': 'd'})
 for c in chap_out:
     cs_ = [o for o in out_concepts if o['ch'] == c['id']]

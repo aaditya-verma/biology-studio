@@ -41,7 +41,7 @@ An engine that takes a book or a biology topic, indexes it, maps its concepts, c
 - `research/dossiers/` — one per chapter, written in X1 before its cards. First: `ch05-gastrulation.md`.
 
 ### Curriculum (what to learn)
-- `curriculum/concept-map.md` — every chapter → section → concept (314), with crosstabs; built by `tools/map/` with `content/E/map.json`. Explorer: https://claude.ai/artifact/Bg2DUqLgdqC3NgroWMEvin.
+- `curriculum/concept-map.md` — every chapter → section → concept (313), with crosstabs; built by `tools/map/` with `content/E/map.json`. Explorer: https://claude.ai/artifact/Bg2DUqLgdqC3NgroWMEvin.
 - `curriculum/roadmap.md` — waves → seasons → episodes covering every core and exam-high concept (built by `tools/map/roadmap.py`).
 - `curriculum/book-index-part1.md` — I1 section index, Part 0 orientation + Chapters 1–9; Ch 5 draft cards.
 - `curriculum/book-index-part2.md` — I1 section index, Chapters 10–21, with dependencies on Part 1.

@@ -1,12 +1,14 @@
 # Concept map — Langman 14e (E)
 
-*(Purpose: every chapter → section → concept, with crosstabs; source for the explorer and `content/E/map.json`. Updated: 19 Nov 2026 · Bio · Research · X1 Ch 06 (AN + marks for E06; E05 on 17 Nov).)*
+*(Purpose: every chapter → section → concept, with crosstabs; source for the explorer and `content/E/map.json`. Updated: 17 Dec 2026 · Bio · Content · flag answers (two renames, E01.05.06 retired, gene mutations in E02.02.05).)*
 
-**314 concepts** in 124 sections (all 116 content sections covered; Summary / Problems sections carry none). Ids `E<ch>.<sec>.<nn>` (README) — permanent once a card ships (A2). Data: `content/E/map.json`. Builder: `tools/map/` (`concepts.txt` + `research.txt` + `build_map.py`; README there).
+**313 concepts** in 124 sections (all 116 content sections covered; Summary / Problems sections carry none). Ids `E<ch>.<sec>.<nn>` (README) — permanent once a card ships (A2). Data: `content/E/map.json`. Builder: `tools/map/` (`concepts.txt` + `research.txt` + `build_map.py`; README there).
 
 **Columns:** Imp = core · exam-high (x) · supporting (s) · detail (d). Days = days after fertilization (fetal range = to term ≈ 266). Layer: ecto · meso · endo · crest · extra(embryonic) · multi · none. Pages = I1 section locator (printed pages; ≈ where I1 used OCR). AN = NMC 2024 competency codes (R30). Mark = weakest fact line in the chapter dossier (B7). **Every fact is ≈ until its chapter's X1 cites and marks it** (B1, B7; X1 done: E00, E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21) — definitions here are one-line labels in our words, not card text. Carnegie ranges in map.json: `cs` = cited (X1 chapters, D-030), `cs_approx` = derived from day.
 
 **Known I1 locator issues (≈):** E05.01/E05.02 run pp 59–60 (I1: p 59; checked in X1) — concepts are placed by heading subject; E08.08/E08.09 twin vs parturition terms look swapped; E10.03 holds spina bifida/Chiari terms (page shift); E12.02 spans most of the limb chapter. X1 corrects locators per chapter.
+
+**Section of record** (the book covers it elsewhere): E08.04.05 Placenta previa (and accreta, beyond the book) → E04.04. **Retired ids** (kept, never reused): E01.05.06 Retinoic acid.
 
 
 ## E00 — Reading an embryo (orientation) · 6 concepts
@@ -22,26 +24,25 @@
 
 *Misconceptions to refute (cited in the chapter dossier):* E00.01.02 — “Gestational age and fertilization age are the same number.”
 
-## E01 — Introduction to Molecular Regulation and Signaling · pp 3–13 · 16 concepts
+## E01 — Introduction to Molecular Regulation and Signaling · pp 3–13 · 15 concepts
 
 | Id | Concept | Tier | Thr | Imp | Days | Layer | System | Needs | Unlocks | AN | Mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| E01.00.01 | Chromatin and nucleosomes | B | M | s |  | none | mol |  | 25 | AN73.1, BI7.1 | ⚑ |
-| E01.01.01 | Gene structure: promoter, exons, introns | B | M | s |  | none | mol | E01.00.01 | 23 | BI7.1, BI7.2 | ⚑ |
-| E01.01.02 | Transcription factors | B | M | x |  | none | mol | E01.01.01 | 21 | BI7.2, BI7.3 | ✔ |
+| E01.00.01 | Chromatin and nucleosomes | B | M | s |  | none | mol |  | 23 | AN73.1, BI7.1 | ⚑ |
+| E01.01.01 | Gene structure: promoter, exons, introns | B | M | s |  | none | mol | E01.00.01 | 21 | BI7.1, BI7.2 | ⚑ |
+| E01.01.02 | Transcription factors | B | M | x |  | none | mol | E01.01.01 | 19 | BI7.2, BI7.3 | ✔ |
 | E01.01.03 | Enhancers | B | M | s |  | none | mol | E01.01.02 |  | BI7.3 | ✔ |
 | E01.02.01 | Alternative splicing | B | M | s |  | none | mol | E01.01.01 |  | BI7.2, BI7.3 | ✔ |
 | E01.02.02 | DNA methylation and imprinting | D | M | s |  | none | mol | E01.00.01 |  | BI7.3, AN75.3 | ⚑ |
-| E01.03.01 | Induction | A | M | core |  | none | mol | E01.01.02 | 17 | PY1.3 | ✔ |
+| E01.03.01 | Induction | A | M | core |  | none | mol | E01.01.02 | 15 | PY1.3 | ✔ |
 | E01.03.02 | Epithelial–mesenchymal interactions | B | M | s |  | none | mol | E01.03.01 |  | PY1.3 | ✔ |
-| E01.04.01 | Paracrine and juxtacrine signalling | B | M | x |  | none | mol | E01.03.01 | 15 | PY1.3, PY1.4 | ✔ |
+| E01.04.01 | Paracrine and juxtacrine signalling | B | M | x |  | none | mol | E01.03.01 | 13 | PY1.3, PY1.4 | ✔ |
 | E01.04.02 | Morphogen gradients | B | M | s |  | none | mol | E01.04.01 |  | PY1.3 | ✔ |
 | E01.05.01 | Sonic hedgehog (SHH) pathway | D | M | x |  | none | mol | E01.04.01 | 4 | PY1.3 | ✔ |
 | E01.05.02 | WNT pathway | D | M | s |  | none | mol | E01.04.01 |  | PY1.3 | ✔ |
 | E01.05.03 | TGF-β superfamily (BMPs, Nodal) | D | M | s |  | none | mol | E01.04.01 |  | PY1.3, PY1.4 | ✔ |
 | E01.05.04 | FGFs and receptor tyrosine kinases | D | M | s |  | none | mol | E01.04.01 | 2 | PY1.3 | ✔ |
 | E01.05.05 | Notch signalling | D | M | d |  | none | mol | E01.04.01 | 1 | PY1.3 | ⚑ |
-| E01.05.06 | Retinoic acid | D | M | s |  | none | mol | E01.04.01 | 1 |  | ≈ |
 
 *Misconceptions to refute (cited in the chapter dossier):* E01.02.02 — “Imprinting changes the DNA sequence.” · E01.03.01 — “Induction is a one-way, one-off signal (most are reciprocal and repeated).”
 
@@ -175,7 +176,7 @@
 | E07.03.02 | Body wall defects | C | C | x |  | multi | defects | E06.03.01 |  | AN52.4, AN79.5, AN79.6 | ⚑ |
 | E07.04.01 | Septum transversum | B | F | x | 22–28 | meso | cav | E06.03.01 | 7 | AN52.5 | ✔ |
 | E07.04.02 | Separating pleural from pericardial cavities | B | F | x | 28–49 | meso | cav | E07.04.01 | 3 | AN25.2 | ✔ |
-| E07.05.01 | Diaphragm from four parts | A | FA | core | 28–56 | meso | cav | E07.04.01, E07.04.02 | 1 | AN52.5 | ✔ |
+| E07.05.01 | Diaphragm and its parts | A | FA | core | 28–56 | meso | cav | E07.04.01, E07.04.02 | 1 | AN52.5 | ✔ |
 | E07.05.02 | Congenital diaphragmatic hernia | C | C | x |  | meso | defects | E07.05.01 |  | AN52.5, AN47.14 | ⚑ |
 
 *Misconceptions to refute (cited in the chapter dossier):* E07.02.02 — “The somatopleure lines the gut.” · E07.03.02 — “Omphalocele and gastroschisis are the same defect.” · E07.04.01 — “The septum transversum becomes the central tendon.” · E07.05.01 — “The diaphragm forms where it ends up (it starts high in the neck).”
@@ -194,7 +195,7 @@
 | E08.04.02 | The placental membrane | A | A | x |  | extra | plac | E08.04.01 | 1 | AN80.3 | ✔ |
 | E08.04.03 | Placenta as an endocrine organ | B |  | x |  | extra | plac | E08.04.01 |  | AN80.5 | ⚑ |
 | E08.04.04 | Rh disease and fetal hydrops | C | C | x |  | extra | defects | E08.04.02 |  | AN80.3 | ✔ |
-| E08.04.05 | Placenta accreta and previa | C | C | x |  | extra | defects | E08.04.01 |  | AN80.3 | ✔ |
+| E08.04.05 | Placenta previa (and accreta, beyond the book) | C | C | x |  | extra | defects | E08.04.01 |  | AN80.3 | ✔ |
 | E08.05.01 | Umbilical cord | A | A | x | 28–266 | extra | plac | E04.04.03 | 2 | AN80.2, AN80.7 | ✔ |
 | E08.06.01 | Placenta at term | B |  | s | 250–266 | extra | plac | E08.04.01 |  | AN80.3 | ✔ |
 | E08.07.01 | Amniotic fluid | B |  | x |  | extra | plac | E04.01.02 | 1 | AN80.1 | ⚑ |
@@ -325,7 +326,7 @@
 | Id | Concept | Tier | Thr | Imp | Days | Layer | System | Needs | Unlocks | AN | Mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | E15.01.01 | Gut divisions and their arteries | A | SA | core | 22–28 | endo | gi | E06.03.02 | 22 | AN52.6, AN47.9 | ⚑ |
-| E15.02.01 | Molecular regionalisation of the gut | D | M | d |  | endo | gi | E06.03.02, E01.05.06 |  | AN52.6 | ✔ |
+| E15.02.01 | Molecular regionalisation of the gut | D | M | d |  | endo | gi | E06.03.02 |  | AN52.6 | ✔ |
 | E15.03.01 | Dorsal and ventral mesenteries | A | S | core | 28–35 | meso | gi | E07.03.01 | 2 | AN52.6, AN47.1, AN47.2, AN79.4 | ✔ |
 | E15.04.01 | Oesophagus | B | S | s | 28–56 | endo | gi | E14.01.01 |  | AN23.1, AN52.6 | ✔ |
 | E15.04.02 | Stomach rotation | A | F | core | 28–49 | endo | gi | E15.01.01 | 6 | AN52.6, AN47.5 | ⚑ |
@@ -482,7 +483,7 @@
 | | Wk 1 | Wk 2 | Wk 3 | Wk 4 | Wk 5–8 | Fetal | No day | Σ |
 |---|---|---|---|---|---|---|---|---|
 | E00 | · | · | · | · | · | · | 6 | 6 |
-| E01 | · | · | · | · | · | · | 16 | 16 |
+| E01 | · | · | · | · | · | · | 15 | 15 |
 | E02 | · | 1 | · | · | · | · | 12 | 13 |
 | E03 | 11 | · | · | · | · | · | 6 | 17 |
 | E04 | · | 11 | · | · | · | · | 2 | 13 |
@@ -509,7 +510,7 @@
 | | ecto | meso | endo | crest | extra | multi | none | Σ |
 |---|---|---|---|---|---|---|---|---|
 | E00 | · | · | · | · | · | · | 6 | 6 |
-| E01 | · | · | · | · | · | · | 16 | 16 |
+| E01 | · | · | · | · | · | · | 15 | 15 |
 | E02 | · | · | · | · | · | 2 | 11 | 13 |
 | E03 | · | · | · | · | 2 | 2 | 13 | 17 |
 | E04 | · | · | · | · | 11 | 1 | 1 | 13 |
@@ -538,14 +539,14 @@
 | A | 6 | 1 | 5 | 7 | 5 | 7 | 13 | 5 | 5 | 1 | 2 | 2 | 2 | 10 | 2 | 9 | 7 | 8 | 4 | 2 | 2 | · | 105 |
 | B | · | 8 | 4 | 7 | 6 | 7 | 6 | 2 | 7 | 5 | 5 | 7 | 2 | 9 | 4 | 5 | 8 | 6 | 12 | 2 | 5 | 6 | 123 |
 | C | · | · | 4 | 2 | 2 | 4 | 2 | 2 | 6 | 1 | 4 | 1 | 2 | 6 | 2 | 5 | 7 | 4 | 3 | 1 | 1 | 1 | 60 |
-| D | · | 7 | · | 1 | · | 2 | 2 | · | · | · | · | 3 | 2 | 1 | · | 2 | 1 | 2 | 2 | · | 1 | · | 26 |
+| D | · | 6 | · | 1 | · | 2 | 2 | · | · | · | · | 3 | 2 | 1 | · | 2 | 1 | 2 | 2 | · | 1 | · | 25 |
 
 ### System × Tier
 
 | | A | B | C | D | Σ |
 |---|---|---|---|---|---|
 | Orientation | 6 | · | · | · | 6 |
-| Molecular basics | 1 | 8 | · | 8 | 17 |
+| Molecular basics | 1 | 8 | · | 7 | 16 |
 | Gametes & fertilization | 8 | 6 | 2 | · | 16 |
 | Early embryo | 17 | 10 | 2 | 3 | 32 |
 | Placenta & membranes | 7 | 15 | · | · | 22 |
@@ -574,7 +575,7 @@
 | Neural crest | · | · | 1 | 1 | 4 | · | 7 | 13 |
 | Extraembryonic | 2 | 9 | 3 | 1 | · | 3 | 13 | 31 |
 | Several layers | 3 | 3 | 9 | 7 | 12 | 5 | 25 | 64 |
-| No layer | 7 | 1 | 1 | · | 1 | 2 | 45 | 57 |
+| No layer | 7 | 1 | 1 | · | 1 | 2 | 44 | 56 |
 
 ### Importance × Chapter
 
@@ -582,7 +583,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | core | 5 | 1 | 2 | 7 | 4 | 8 | 10 | 4 | 2 | 1 | 2 | 2 | 2 | 9 | 2 | 9 | 7 | 8 | 4 | 2 | 2 | · | 93 |
 | exam-high | · | 3 | 5 | 4 | 6 | 8 | 9 | 5 | 11 | 5 | 7 | 3 | 4 | 13 | 4 | 8 | 12 | 6 | 10 | 1 | 4 | 1 | 129 |
-| supporting | 1 | 11 | 4 | 5 | 3 | 3 | 3 | · | 5 | · | 1 | 5 | 2 | 3 | 2 | 2 | 3 | 3 | 7 | 2 | 3 | 3 | 71 |
+| supporting | 1 | 10 | 4 | 5 | 3 | 3 | 3 | · | 5 | · | 1 | 5 | 2 | 3 | 2 | 2 | 3 | 3 | 7 | 2 | 3 | 3 | 70 |
 | detail | · | 1 | 2 | 1 | · | 1 | 1 | · | · | 1 | 1 | 3 | · | 1 | · | 2 | 1 | 3 | · | · | · | 3 | 21 |
 
 ### Concept × Chapter — where it recurs (top 25 by chapters reached)
@@ -623,7 +624,7 @@ Full matrix: `crosstabs.concept_x_chapter` in map.json (explorer → Crosstabs �
 | | 00 | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | E00 | · | · | · | · | · | 2 | 2 | 2 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
-| E01 | · | · | 2 | 3 | · | 5 | 10 | 1 | 3 | 3 | 5 | 6 | 10 | 7 | 4 | 10 | 6 | 5 | 9 | 1 | 9 | 1 |
+| E01 | · | · | 2 | 3 | · | 5 | 10 | 1 | 3 | 3 | 5 | 6 | 10 | 7 | 4 | 9 | 6 | 5 | 9 | 1 | 9 | 1 |
 | E02 | · | · | · | 7 | 6 | 7 | 6 | 6 | 6 | 6 | 5 | 5 | 5 | 6 | 6 | 6 | 8 | 5 | 6 | 5 | 5 | 5 |
 | E03 | · | 1 | 7 | · | 11 | 10 | 10 | 8 | 10 | 9 | 7 | 8 | 7 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 7 | 7 |
 | E04 | · | 1 | 5 | 7 | · | 11 | 7 | 5 | 11 | 5 | 2 | 2 | 2 | 6 | 3 | 6 | 7 | 4 | 3 | 2 | 3 | 2 |

@@ -1,6 +1,6 @@
 # Research dossier — Ch 5 · Week 3 · gastrulation (for C1 cards + S1E01)
 
-*(Purpose: cited, marked facts, misconceptions and staging for Ch 5 — the source C1 drafts from. Updated: 16 Dec 2026 · Bio · Fix · R10 incorporate (§9 second textbook check against R10, D-122). Before: 15 Dec 2026 · Bio · Fix · R1a end duties (§7 notochord fold direction, R05a, from R1a). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (§9 re-checked: nothing closable, reasons given). Before: 17 Nov 2026 · Bio · Research · X1 Ch 05. Started 17 Nov 2026 (D-011). Own words only; no book sentences or figures (RULES §G).)*
+*(Purpose: cited, marked facts, misconceptions and staging for Ch 5 — the source C1 drafts from. Updated: 17 Dec 2026 · Bio · Content · flag answers (§4 X1.05.q1 confirmed). Before: 16 Dec 2026 · Bio · Fix · R10 incorporate (§9 second textbook check against R10, D-122). Before: 15 Dec 2026 · Bio · Fix · R1a end duties (§7 notochord fold direction, R05a, from R1a). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (§9 re-checked: nothing closable, reasons given). Before: 17 Nov 2026 · Bio · Research · X1 Ch 05. Started 17 Nov 2026 (D-011). Own words only; no book sentences or figures (RULES §G).)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (More / Tier D only, "beyond Langman") · **≈** blocks final.
 **Ages:** days after fertilization (the book's convention). R06/R08 count post-ovulation (≈ same, ±1 day). R02's revised ages run older — see D-030.
@@ -80,6 +80,9 @@ Sources: R06 stage pages (via R02/ehd.org and the NMHM copy); R08 NMHM stage tab
 ## 4. ⚑ Watch items → decisions
 - **Notochord order and timing** → **D-029.** Card = book answer (cranial first, exam). More: "⚑ Newer evidence (D-029): in human embryos the finished rod first appears mid-body and grows both ways (de Bree 2018)". Scenes follow the book (B6); a Mystery episode "The rod that grows from the middle" goes to the ideas backlog.
 - **Stage ages (R02 revised)** · **SCT frequency** · **SSRI and heart defects** → **D-030.**
+
+**Decided 14 Dec 2026 — D-030 confirmed (X1.05.q1)** (FD → FA; owner Aaditya, 14 Dec 2026 00:49 IST).
+- **Handling of D-029 and D-030 is confirmed as written.** For stage ages, cards use D-039 c's wording: sources disagree in both directions. E00.01.02 already says this.
 
 ## 5. Top student misconceptions (refute in cards and Checks — craft §3.4)
 1. **"The hypoblast becomes the endoderm."** Epiblast cells move in and replace it `[E05.01]` ✔. Nuance for More only: a few old-layer cells may mix in (mouse, ✚ R05e).

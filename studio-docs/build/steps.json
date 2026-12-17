@@ -501,11 +501,11 @@
    "todo": [
     "I1: E01.01 pp 3–5 (holds chromatin + methylation text), E01.02 pp 5–6, E01.04 pp 6–8, E01.05 pp 8–10, Summary pp 10–13",
     "I1: WNT/TGF-β/FGF + start of SHH text sits in E01.04 pp 7–8; E01.00.01 and E01.02.02 text sits in E01.01; E01.04.02 text in E01.05",
-    "K1: E01.05.06 Retinoic acid has no Ch 1 text (≈) — owner input X1.01.q2"
+    "K1: E01.05.06 Retinoic acid retired-hidden (X1.01.q2, FA 17 Dec; id kept) — done"
    ],
    "inputs": [
-    {"id": "X1.01.q1", "kind": "decide", "ask": "D-092 (a–d) from Ch 1: pick an option per item (how many human genes; what euchromatin is; does methylation inactivate the X; which Delta ligands) — recommended a3, b2, c2, d3; (e)–(n) are notes", "asked_in": "Bio · Research · X1 Ch 01", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-092"},
-    {"id": "X1.01.q2", "kind": "decide", "ask": "E01.05.06 Retinoic acid has no Ch 1 text: retire-hide the row (A2) or re-point it to Ch 5/6?", "asked_in": "Bio · Research · X1 Ch 01", "asked": "2026-11-22", "answer": null, "status": "open"}
+    {"id": "X1.01.q1", "kind": "decide", "ask": "D-092 (a–d) from Ch 1: pick an option per item (how many human genes; what euchromatin is; does methylation inactivate the X; which Delta ligands) — recommended a3, b2, c2, d3; (e)–(n) are notes", "asked_in": "Bio · Research · X1 Ch 01", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a3 b2 c2 d3 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-092"},
+    {"id": "X1.01.q2", "kind": "decide", "ask": "E01.05.06 Retinoic acid has no Ch 1 text: retire-hide the row (A2) or re-point it to Ch 5/6?", "asked_in": "Bio · Research · X1 Ch 01", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: option 1 — retire-hide E01.05.06 (id kept, A2; the map no longer shows it) · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 01", "by": "Aaditya", "start": "2026-11-22 17:30", "end": "2026-11-22 17:47", "outcome": "done", "note": "Cowork, parked in Studio home handoff\\x1-ch01 (clone read-only); G-Sci fresh-eyes reviewer: pass with fixes, 6 MUST + 15 SHOULD (all MUST + 14 SHOULD applied; SHOULD 2, a lens ⚑, declined). Committed by Code (`Bio · Research · X3a commit`, code-queue item 1; gate: lock free, main = origin/main, tree clean, X2c done): R05na–R05oa, D-092; parked; committed by Code queue"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -526,13 +526,13 @@
    "log": "22 Nov 2026 · X1 Research · Ch 2 — gametogenesis (germ cells, meiosis, chromosome and gene abnormalities, oogenesis, spermatogenesis); 90 fact lines ✔✔ 12 · ✔ 68 · ⚑ 8 · ✚ 2; Tier A E02.01.01, E02.02.01, E02.02.02, E02.03.01, E02.03.03; only E02.01.01 gets cs 6-15 (D-030); 22 sources R05ob–R05ow; NMC 2018 Vol I AN77.3 + AN73.1–73.3, AN74.1, AN75.1–75.4, AN79.5, AN81.1 → D-093 a–e, g–i (f withdrawn); links D-092 a/c, D-076 h, D-078 c",
    "todo": [
     "I1: E02.02 pp 15–25 (I1 ends p 24), E02.03 pp 25–32 (abnormal-gametes box p 32), Summary pp 32–33",
-    "K1: gene-mutation text (pp 23–24) has no concept row — owner input X1.02.q2",
+    "K1: gene-mutation text (pp 23–24) folded into E02.02.05 (X1.02.q2, FA 17 Dec) — done",
     "Germ-cell counts ≈ — X3b (22 Nov): peak timing + birth count checked via R05oq full text; 7 million not comparable, puberty count open → Baker 1963 PDF (X3b todo; Hansen 2008 not in PMC)",
     "PWS/AS population rates ≈"
    ],
    "inputs": [
-    {"id": "X1.02.q1", "kind": "decide", "ask": "D-093 (a–e, g–i; f withdrawn) from Ch 2: pick an option per item (crossovers per meiosis; maternal share of trisomy 21; T18/T13 first-year survival; Klinefelter extra X origin; fragile X rate and sex; when spermatogonia form; spermatogenesis length; abnormal sperm share) — recommended a2 b2 c3 d2 e3 g2 h2 i2", "asked_in": "Bio · Research · X1 Ch 02", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-093"},
-    {"id": "X1.02.q2", "kind": "decide", "ask": "The gene-mutation text (Ch 2 pp 23–24) has no concept row: add a row (A1, new id) or fold it into E02.02.05?", "asked_in": "Bio · Research · X1 Ch 02", "asked": "2026-11-22", "answer": null, "status": "open"}
+    {"id": "X1.02.q1", "kind": "decide", "ask": "D-093 (a–e, g–i; f withdrawn) from Ch 2: pick an option per item (crossovers per meiosis; maternal share of trisomy 21; T18/T13 first-year survival; Klinefelter extra X origin; fragile X rate and sex; when spermatogonia form; spermatogenesis length; abnormal sperm share) — recommended a2 b2 c3 d2 e3 g2 h2 i2", "asked_in": "Bio · Research · X1 Ch 02", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c3 d2 e3 g2 h2 i2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-093"},
+    {"id": "X1.02.q2", "kind": "decide", "ask": "The gene-mutation text (Ch 2 pp 23–24) has no concept row: add a row (A1, new id) or fold it into E02.02.05?", "asked_in": "Bio · Research · X1 Ch 02", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: option 2 — fold the gene-mutation text into E02.02.05, no new id · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 02", "by": "Aaditya", "start": "2026-11-22 17:49", "end": "2026-11-22 18:08", "outcome": "done", "note": "Cowork, parked in Studio home handoff\\x1-ch02 (clone read-only); G-Sci fresh-eyes reviewer: pass with fixes, 8 MUST + 9 SHOULD, all applied. Committed by Code (`Bio · Research · X3a commit`, code-queue item 2; gate: lock free, main = origin/main, tree clean, X1.01 committed f2b884f): R05ob–R05ow, D-093; parked; committed by Code queue"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -558,10 +558,10 @@
     "C-step note: E00.01.02 f3 could say 'about day 13–15' for CS6 (R06: 13 d)"
    ],
    "inputs": [
-    {"id": "X1.03.q1", "kind": "decide", "ask": "D-094 (a–f) from Ch 3: pick an option per item (zona sperm receptor; sperm–egg adhesion; cortical granule contents; FGF and the hypoblast; IVF embryos transferred; when inner/outer cells commit) — recommended a2 b2 c2 d2 e2 f2", "asked_in": "Bio · Research · X1 Ch 03", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-094"},
-    {"id": "X1.03.q2", "kind": "decide", "ask": "D-044 (a) revisit: new evidence (placental steroids from ~gestational week 5, Ch 3 source) — keep option (1) or move to (2)?", "asked_in": "Bio · Research · X1 Ch 03", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-044"},
-    {"id": "X1.03.q3", "kind": "decide", "ask": "Colour key: the inner cell mass before it splits has no --g- token (Ch 3 scenes) — use --g-epi, --g-ctx or a new token (D-031 change)? Ch 2's parental chromosome colours also need a non-layer pattern + label", "asked_in": "Bio · Research · X1 Ch 03", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-031"},
-    {"id": "X1.03.q4", "kind": "decide", "ask": "E00.01.06 holds app facts only — keep ✔ in research.txt, or allow an 'ⓘ app' mark (build_map change)?", "asked_in": "Bio · Research · X1 Ch 03", "asked": "2026-11-22", "answer": null, "status": "open"}
+    {"id": "X1.03.q1", "kind": "decide", "ask": "D-094 (a–f) from Ch 3: pick an option per item (zona sperm receptor; sperm–egg adhesion; cortical granule contents; FGF and the hypoblast; IVF embryos transferred; when inner/outer cells commit) — recommended a2 b2 c2 d2 e2 f2", "asked_in": "Bio · Research · X1 Ch 03", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 d2 e2 f2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-094"},
+    {"id": "X1.03.q2", "kind": "decide", "ask": "D-044 (a) revisit: new evidence (placental steroids from ~gestational week 5, Ch 3 source) — keep option (1) or move to (2)?", "asked_in": "Bio · Research · X1 Ch 03", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: keep D-044 a = option 1; R05oz logged in D-044 for the revisit · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-044"},
+    {"id": "X1.03.q3", "kind": "decide", "ask": "Colour key: the inner cell mass before it splits has no --g- token (Ch 3 scenes) — use --g-epi, --g-ctx or a new token (D-031 change)? Ch 2's parental chromosome colours also need a non-layer pattern + label", "asked_in": "Bio · Research · X1 Ch 03", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: option 3 — a segment token --s-bla-icm in segments.json, added when the first Ch 3 scene is built; D-031 unchanged; the chromosome tints are already done · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-031"},
+    {"id": "X1.03.q4", "kind": "decide", "ask": "E00.01.06 holds app facts only — keep ✔ in research.txt, or allow an 'ⓘ app' mark (build_map change)?", "asked_in": "Bio · Research · X1 Ch 03", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: option 1 — keep ✔ on E00.01.06 (ⓘ guide card) · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 03", "by": "Aaditya", "start": "2026-11-22 18:10", "end": "2026-11-22 19:46", "outcome": "done", "note": "Cowork, parked in Studio home handoff\\x1-ch03 (clone read-only; paused 18:40–19:41 IST for the usage limit); covers E00; G-Sci fresh-eyes reviewer: pass with fixes, 8 MUST + 13 SHOULD, all applied. Committed by Code (`Bio · Research · X3a commit`, code-queue item 3; gate: lock free, main = origin/main, tree clean, X1.02 committed e05d595): R05ox–R05pm, D-094; parked; committed by Code queue"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -608,7 +608,7 @@
    "log": "17 Nov 2026 · X1 Research · Ch 5 — 23 Tier A lines, AN codes, CS06–CS10",
    "todo": [],
    "inputs": [
-    {"id": "X1.05.q1", "kind": "decide", "ask": "Skim the ⚑ list: D-029 notochord, D-030 stage ages / SCT frequency / SSRI line — say if you want a different handling", "asked_in": "Bio · Research · X1 Ch 05", "asked": "2026-11-17", "answer": null, "status": "open", "d": "D-030"}
+    {"id": "X1.05.q1", "kind": "decide", "ask": "Skim the ⚑ list: D-029 notochord, D-030 stage ages / SCT frequency / SSRI line — say if you want a different handling", "asked_in": "Bio · Research · X1 Ch 05", "asked": "2026-11-17", "answer": "14 Dec 2026 00:49 IST in the FD chat: confirmed — D-029 and D-030 handling stays, with D-039 c's wording · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-030"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 05", "by": "Aaditya", "start": "2026-11-17", "end": "2026-11-17", "outcome": "done", "note": "backfilled from the log line (W2)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -629,7 +629,7 @@
    "log": "19 Nov 2026 · X1 Research · Ch 6 — 48 Tier A lines, CS11–CS23, 5 ⚑ → D-039",
    "todo": [],
    "inputs": [
-    {"id": "X1.06.q1", "kind": "decide", "ask": "D-039 (a–e) from Ch 6: pick an option per item (somite total, month-2 days, R02 ages, marrow timing, haemangioma) — recommendations given", "asked_in": "Bio · Research · X1 Ch 06", "asked": "2026-11-19", "answer": null, "status": "open", "d": "D-039"}
+    {"id": "X1.06.q1", "kind": "decide", "ask": "D-039 (a–e) from Ch 6: pick an option per item (somite total, month-2 days, R02 ages, marrow timing, haemangioma) — recommendations given", "asked_in": "Bio · Research · X1 Ch 06", "asked": "2026-11-19", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a1, b3 for cards and b1 for scenes, c1, d1, e1 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-039"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 06", "by": "Aaditya", "start": "2026-11-19", "end": "2026-11-19", "outcome": "done", "note": "backfilled from the log line (W2)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -654,7 +654,7 @@
     "Tier 1 day for the pleuroperitoneal and pleuropericardial folds (Wells 1954, Carnegie Contrib. — not in PubMed)"
    ],
    "inputs": [
-    {"id": "X1.07.q1", "kind": "decide", "ask": "D-043 (a–d) from Ch 7: ventral body-wall closure model, CDH frequency, renaming 'Diaphragm from four parts' (septum transversum ≠ central tendon in Langman 14e), gastroschisis associated-defect figures — recommendations given", "asked_in": "Bio · Research · X1 Ch 07", "asked": "2026-11-20", "answer": null, "status": "open", "d": "D-043"}
+    {"id": "X1.07.q1", "kind": "decide", "ask": "D-043 (a–d) from Ch 7: ventral body-wall closure model, CDH frequency, renaming 'Diaphragm from four parts' (septum transversum ≠ central tendon in Langman 14e), gastroschisis associated-defect figures — recommendations given", "asked_in": "Bio · Research · X1 Ch 07", "asked": "2026-11-20", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b1 c2 d2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-043"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 07", "by": "Aaditya", "start": "2026-11-20", "end": "2026-11-20", "outcome": "done", "note": "backfilled from the log line (W2)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -680,7 +680,7 @@
     "AN80 wording confirmed against NMC Vol I in X1 Ch 09 — ≈ resolved to ✔ (D-057 e)"
    ],
    "inputs": [
-    {"id": "X1.08.q1", "kind": "decide", "ask": "D-044 (a–e) from Ch 8: pick an option per item (progesterone hand-over, CRL accuracy, share of DZ twins, accreta/previa concept name, amniotic fluid curve) — recommendations given", "asked_in": "Bio · Research · X1 Ch 08", "asked": "2026-11-20", "answer": null, "status": "open", "d": "D-044"}
+    {"id": "X1.08.q1", "kind": "decide", "ask": "D-044 (a–e) from Ch 8: pick an option per item (progesterone hand-over, CRL accuracy, share of DZ twins, accreta/previa concept name, amniotic fluid curve) — recommendations given", "asked_in": "Bio · Research · X1 Ch 08", "asked": "2026-11-20", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a1 b2 c2 d2 e2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-044"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 08", "by": "Aaditya", "start": "2026-11-20", "end": "2026-11-20", "outcome": "done", "note": "backfilled from the log line (W2)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -708,7 +708,7 @@
     "CC0/CC BY/PD screening images (nuchal translucency, CRL) for the § Media ledger (D-046) — none sourced yet"
    ],
    "inputs": [
-    {"id": "X1.09.q1", "kind": "decide", "ask": "D-057 (a–d) from Ch 9: pick an option per item (FASD rate, Zika risk, pregestational diabetes risk, ondansetron and heart defects) — recommendations given; (e) is a note, no action needed", "asked_in": "Bio · Research · X1 Ch 09", "asked": "2026-11-21", "answer": null, "status": "open", "d": "D-057"},
+    {"id": "X1.09.q1", "kind": "decide", "ask": "D-057 (a–d) from Ch 9: pick an option per item (FASD rate, Zika risk, pregestational diabetes risk, ondansetron and heart defects) — recommendations given; (e) is a note, no action needed", "asked_in": "Bio · Research · X1 Ch 09", "asked": "2026-11-21", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 d2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-057"},
     {"id": "X1.09.q2", "kind": "decide", "ask": "card-check bug found this chat: tools/card-check/citations.py matches R\\d\\d[a-z]? so 56 of 98 registry sources (every R05aa onwards, i.e. all of Ch 7, 8 and 9) are dropped from sources.json and would fail validate_citation. One-char fix to [a-z]{0,2} in SRC_RE + parse_registry + the app parity copy. Fix it as the first item of C2 (it takes the lock), or as a separate Bio · Fix · citations R05 chat first?", "asked_in": "Bio · Research · X1 Ch 09", "asked": "2026-11-21", "answer": "Fixed in C2 (21 Nov 2026): R\\d\\d[a-z]{0,2} in citations.py, 15-cards.js, 16-studio.js; sources.json has all 97 sources; parity green (D-058 (2))", "status": "answered", "d": "D-058"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 09", "by": "Aaditya", "start": "2026-11-21", "end": "2026-11-21", "outcome": "done", "note": "backfilled from the log line (W2)"}],
@@ -735,7 +735,7 @@
     "Human (not chick/mouse) evidence on the exact resegmentation split — only R05cj found"
    ],
    "inputs": [
-    {"id": "X1.10.q1", "kind": "decide", "ask": "D-064 (a, b, d) from Ch 10: pick an option per item (posterior fontanelle timing, craniosynostosis rate, acromegaly cause) — recommendations given; (c) resegmentation is a teaching note — confirm option 1 (book halves in the card, refinement in More); (e) is a curriculum note", "asked_in": "Bio · Research · X1 Ch 10", "asked": "2026-11-21", "answer": null, "status": "open", "d": "D-064"},
+    {"id": "X1.10.q1", "kind": "decide", "ask": "D-064 (a, b, d) from Ch 10: pick an option per item (posterior fontanelle timing, craniosynostosis rate, acromegaly cause) — recommendations given; (c) resegmentation is a teaching note — confirm option 1 (book halves in the card, refinement in More); (e) is a curriculum note", "asked_in": "Bio · Research · X1 Ch 10", "asked": "2026-11-21", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c1 d2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-064"},
     {"id": "X1.10.q2", "kind": "action", "ask": "Allow nmc.org.in in Claude in Chrome's site permissions (it was blocked), or open NMC UG Curriculum Vol I yourself, so the next chat can re-read the axial AN codes there", "asked_in": "Bio · Research · X1 Ch 10", "asked": "2026-11-21", "answer": "Done 21 Nov 2026: owner downloaded UG-Curriculum-Vol-I.pdf from nmc.org.in; every axial code matches (2018 wording differs in a few verbs)", "status": "closed", "d": "D-064"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 10", "by": "Aaditya", "start": "2026-11-21 22:40", "end": "2026-11-21 23:10", "outcome": "done", "note": "route B, written to the laptop clone; G-Sci pass with fixes (4 MUST, 12 SHOULD applied)"}],
@@ -766,7 +766,7 @@
     "Full-text checks before cards: R05df rib-1/straddling muscles, R05de chick sternal ribs, R05dg, R05dm claims"
    ],
    "inputs": [
-    {"id": "X1.11.q1", "kind": "decide", "ask": "D-066 (a–e) from Ch 11: pick an option per item (striation timing, BMP4 role at the VLL lip, primaxial/abaxial muscle + rib lists — (3) also rewords Ch 10's rib line, DMD rate, prune belly triad + cause) — recommendations given; (f) is notes only", "asked_in": "Bio · Research · X1 Ch 11", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-066"}
+    {"id": "X1.11.q1", "kind": "decide", "ask": "D-066 (a–e) from Ch 11: pick an option per item (striation timing, BMP4 role at the VLL lip, primaxial/abaxial muscle + rib lists — (3) also rewords Ch 10's rib line, DMD rate, prune belly triad + cause) — recommendations given; (f) is notes only", "asked_in": "Bio · Research · X1 Ch 11", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c3 d2 e2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-066"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 11", "by": "Aaditya", "start": "2026-11-22 00:00", "end": "2026-11-22 01:00", "outcome": "done", "note": "route A (pushed from the cloud workspace); G-Sci fresh-eyes reviewer agent: pass with fixes (5 MUST, 16 SHOULD applied)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -798,7 +798,7 @@
     "Build the E12.02.04 Check around the chapter's own Problems question (absent radius / digital defect → look for other malformations); R05el answers it"
    ],
    "inputs": [
-    {"id": "X1.12.q1", "kind": "decide", "ask": "D-067 (a–e) from Ch 12: pick an option per item (thalidomide window + which clock, retinoic acid's role, digit identity by time vs concentration, the two quotable rates, whether cards carry the hip-dysplasia prevention line) — recommendations given; (f) is the curriculum note, notes only", "asked_in": "Bio · Research · X1 Ch 12", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-067"}
+    {"id": "X1.12.q1", "kind": "decide", "ask": "D-067 (a–e) from Ch 12: pick an option per item (thalidomide window + which clock, retinoic acid's role, digit identity by time vs concentration, the two quotable rates, whether cards carry the hip-dysplasia prevention line) — recommendations given; (f) is the curriculum note, notes only", "asked_in": "Bio · Research · X1 Ch 12", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 d1 e2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-067"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 12", "by": "Aaditya", "start": "2026-11-22 00:41", "end": "2026-11-22 02:05", "outcome": "done", "note": "route A (pushed from the cloud workspace); G-Sci fresh-eyes reviewer agent: pass with fixes (15 MUST, 15 SHOULD applied)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -828,7 +828,7 @@
     "2024 wording (MGMUHS reprint) of the Ch 13 AN codes — only the 2018 Vol I text was read"
    ],
    "inputs": [
-    {"id": "X1.13.q1", "kind": "decide", "ask": "D-068 (a–e) from Ch 13: pick an option per item (pulmonary-artery origin, probe-patent foramen ovale 20 % vs 27 %, mitral not tricuspid cleft in ostium primum defect, interrupted-arch rate and its 22q11 link, single-lesion rates) — recommendations given; (f) passes limb-rate evidence to D-067 d, (g) is the curriculum note", "asked_in": "Bio · Research · X1 Ch 13", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-068"},
+    {"id": "X1.13.q1", "kind": "decide", "ask": "D-068 (a–e) from Ch 13: pick an option per item (pulmonary-artery origin, probe-patent foramen ovale 20 % vs 27 %, mitral not tricuspid cleft in ostium primum defect, interrupted-arch rate and its 22q11 link, single-lesion rates) — recommendations given; (f) passes limb-rate evidence to D-067 d, (g) is the curriculum note", "asked_in": "Bio · Research · X1 Ch 13", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 d2 e2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-068"},
     {"id": "X1.13.q2", "kind": "action", "ask": "Move the Langman PDF to D:\\Projects\\biology_studio\\references\\book\\langman-14e.pdf and UG-Curriculum-Vol-I–III.pdf to references\\nmc\\ (the README there lists it; D-069) — from X1 Ch 14 on, chats stage from references\\", "asked_in": "Bio · Research · X1 Ch 13", "asked": "2026-11-22", "answer": "22 Nov (X1 Ch 15): NMC Vol I–III now in references\\nmc\\ ✔; the book is in references\\book\\ but still named 'Langmans Medical Embryology 14th Edition 2.pdf' — rename it to langman-14e.pdf to close this; 22 Nov: book renamed to references\\book\\langman-14e.pdf — closed", "status": "answered", "d": "D-069"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 13", "by": "Aaditya", "start": "2026-11-22 01:14", "end": "2026-11-22 01:47", "outcome": "done", "note": "route A (pushed from the cloud workspace; book + NMC staged from Downloads after a first refused grant); G-Sci fresh-eyes reviewer agent: pass with fixes (5 MUST, 11 SHOULD applied)"}],
@@ -858,7 +858,7 @@
     "2024 wording (MGMUHS reprint) of AN24/AN25/AN38 — only the 2018 Vol I text was read; PE/OG volumes not checked for surfactant/RDS"
    ],
    "inputs": [
-    {"id": "X1.14.q1", "kind": "decide", "ask": "D-072 (a–e) from Ch 14: pick an option per item (how trachea and oesophagus part — Tier 1 split; alveoli at birth and until when; preterm survival age; branching after birth; what seals the larynx) — recommendations given; (f)–(i) are notes", "asked_in": "Bio · Research · X1 Ch 14", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-072"}
+    {"id": "X1.14.q1", "kind": "decide", "ask": "D-072 (a–e) from Ch 14: pick an option per item (how trachea and oesophagus part — Tier 1 split; alveoli at birth and until when; preterm survival age; branching after birth; what seals the larynx) — recommendations given; (f)–(i) are notes", "asked_in": "Bio · Research · X1 Ch 14", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a3 b3 c2 d2 e2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-072"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 14", "by": "Aaditya", "start": "2026-11-22 02:20", "end": "2026-11-22 02:50", "outcome": "done", "note": "route B (no repo access from the cloud workspace; worked on a copy of the laptop clone, files written back after the two Fix merge chats had committed); G-Sci fresh-eyes reviewer agent: pass with fixes (8 MUST, 15 SHOULD applied)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -889,7 +889,7 @@
     "K2 links.txt has no Ch 15 rows yet (becomes/defect links can now cite ch15-digestive.md) — a K-step task"
    ],
    "inputs": [
-    {"id": "X1.15.q1", "kind": "decide", "ask": "D-074 (a–j) from Ch 15: pick an option per item (midgut rotation model, why the gut herniates, midgut–hindgut border, stomach's second axis, liver-bud timing, gastroschisis rate — the book contradicts itself, small-bowel atresia rate, Meckel frequency, insulin timing, pyloric stenosis age) — recommendations given; (k)–(n) are notes", "asked_in": "Bio · Research · X1 Ch 15", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-074"}
+    {"id": "X1.15.q1", "kind": "decide", "ask": "D-074 (a–j) from Ch 15: pick an option per item (midgut rotation model, why the gut herniates, midgut–hindgut border, stomach's second axis, liver-bud timing, gastroschisis rate — the book contradicts itself, small-bowel atresia rate, Meckel frequency, insulin timing, pyloric stenosis age) — recommendations given; (k)–(n) are notes", "asked_in": "Bio · Research · X1 Ch 15", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 d2 e2 f1 g2 h2 i2 j2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-074"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 15", "by": "Aaditya", "start": "2026-11-22 11:22", "end": "2026-11-22 11:45", "outcome": "done", "note": "route B (no push access from the cloud workspace: cloned origin/main, worked and checked here, files written to the laptop clone at Studio home repo folder; owner commits with the git add line); G-Sci fresh-eyes reviewer agent: pass with fixes (10 MUST, 12 SHOULD applied)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -920,7 +920,7 @@
     "2024 wording of AN52.7/52.8 (MGMUHS reprint) not in references"
    ],
    "inputs": [
-    {"id": "X1.16.q1", "kind": "decide", "ask": "D-076 (a–i) from Ch 16: pick an option per item (vaginal lining origin, glans urethra, when nephrons stop forming, exstrophy rates, hypospadias rate, Wilms cause, Klinefelter frequency, renal arteries in ascent) — recommendations given; (g) PKD is a note after G-Sci; (j)–(m) are notes", "asked_in": "Bio · Research · X1 Ch 16", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-076"}
+    {"id": "X1.16.q1", "kind": "decide", "ask": "D-076 (a–i) from Ch 16: pick an option per item (vaginal lining origin, glans urethra, when nephrons stop forming, exstrophy rates, hypospadias rate, Wilms cause, Klinefelter frequency, renal arteries in ascent) — recommendations given; (g) PKD is a note after G-Sci; (j)–(m) are notes", "asked_in": "Bio · Research · X1 Ch 16", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 d2 e2 f2 h2 i2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-076"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 16", "by": "Aaditya", "start": "2026-11-22 11:55", "end": "2026-11-22 12:14", "outcome": "done", "note": "route B (no push access from the cloud workspace: cloned origin/main 8fa322b, worked and checked here, files written to the laptop clone; owner commits with the git add line — V3 build chat holds the lock); G-Sci fresh-eyes reviewer agent: pass with fixes (6 MUST, 8 SHOULD applied)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -951,7 +951,7 @@
     "2024 wording of AN43.4 (MGMUHS reprint) not in references"
    ],
    "inputs": [
-    {"id": "X1.17.q1", "kind": "decide", "ask": "D-078 (a–e) from Ch 17: pick an option per item (when the palatal shelves rise, how the septum meets the palate, 22q11.2 rate, hemifacial microsomia rate, cleft palate rate) — recommendations given; (f)–(l) are notes", "asked_in": "Bio · Research · X1 Ch 17", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-078"}
+    {"id": "X1.17.q1", "kind": "decide", "ask": "D-078 (a–e) from Ch 17: pick an option per item (when the palatal shelves rise, how the septum meets the palate, 22q11.2 rate, hemifacial microsomia rate, cleft palate rate) — recommendations given; (f)–(l) are notes", "asked_in": "Bio · Research · X1 Ch 17", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 d2 e1 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-078"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 17", "by": "Aaditya", "start": "2026-11-22 12:33", "outcome": "done", "note": "route A (cloud workspace clone with push access; V3 build chat holds the lock); G-Sci fresh-eyes reviewer agent: pass with fixes (9 MUST, 13 SHOULD applied; ⚑ f downgraded to a note)", "end": "2026-11-22 12:56"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -981,7 +981,7 @@
     "2024 wording of AN64.2/64.3 and AN57.2 (MGMUHS reprint) not in references"
    ],
    "inputs": [
-    {"id": "X1.18.q1", "kind": "decide", "ask": "D-079 (a–d) from Ch 18: pick an option per item (where the cord ends at birth and in adults, where microglia come from and when, when cord myelination starts, which way the forebrain fusion site runs) — recommendations given; (e)–(l) are notes", "asked_in": "Bio · Research · X1 Ch 18", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-079"}
+    {"id": "X1.18.q1", "kind": "decide", "ask": "D-079 (a–d) from Ch 18: pick an option per item (where the cord ends at birth and in adults, where microglia come from and when, when cord myelination starts, which way the forebrain fusion site runs) — recommendations given; (e)–(l) are notes", "asked_in": "Bio · Research · X1 Ch 18", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 d2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-079"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 18", "by": "Aaditya", "start": "2026-11-22 13:05", "outcome": "done", "note": "route B (cloud workspace; push refused, origin read by public clone, files written to the laptop clone; owner commits with the git add line); G-Sci fresh-eyes reviewer agent: pass with fixes (7 MUST, 11 SHOULD applied; ⚑ d commissure → note f, new ⚑ d forebrain fusion direction) + a second agent re-check of D-079 and research.txt (0 MUST, 3 SHOULD applied)", "end": "2026-11-22 13:25"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -1012,7 +1012,7 @@
     "2024 wording of AN40.1–40.3 (MGMUHS reprint)"
    ],
    "inputs": [
-    {"id": "X1.19.q1", "kind": "decide", "ask": "D-082 (a–c) from Ch 19: pick an option per item (when the ear canal opens, the six hillocks, when the organ of Corti forms) — recommendations given; (d)–(k) are notes", "asked_in": "Bio · Research · X1 Ch 19", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-082"}
+    {"id": "X1.19.q1", "kind": "decide", "ask": "D-082 (a–c) from Ch 19: pick an option per item (when the ear canal opens, the six hillocks, when the organ of Corti forms) — recommendations given; (d)–(k) are notes", "asked_in": "Bio · Research · X1 Ch 19", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 c2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-082"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 19", "by": "Aaditya", "start": "2026-11-22 13:45", "outcome": "done", "note": "route B (cloud workspace; origin read by public clone 88dac2a, then rebased on origin 2da9fc2; files written to the laptop clone; owner commits with the git add line); G-Sci fresh-eyes reviewer agent: pass with fixes (7 MUST, 9 SHOULD applied — ossicle order, incus-only ✔✔, two citations, R05jr clock, two lines reworded away from the book); decision renumbered D-080 → D-082 (W3 chats took D-080/D-081 meanwhile)", "end": "2026-11-22 14:10"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -1044,7 +1044,7 @@
     "2024 wording of AN41.1–41.3 and AN43.4 (MGMUHS reprint)"
    ],
    "inputs": [
-    {"id": "X1.20.q1", "kind": "decide", "ask": "D-085 (a–b) from Ch 20: pick an option per item (where a coloboma usually is; does the eye need PAX6 to make its cup) — recommendations given; (c)–(k) are notes", "asked_in": "Bio · Research · X1 Ch 20", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-085"}
+    {"id": "X1.20.q1", "kind": "decide", "ask": "D-085 (a–b) from Ch 20: pick an option per item (where a coloboma usually is; does the eye need PAX6 to make its cup) — recommendations given; (c)–(k) are notes", "asked_in": "Bio · Research · X1 Ch 20", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — a2 b2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-085"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 20", "by": "Aaditya", "start": "2026-11-22 14:15", "end": "2026-11-22 14:35", "outcome": "done", "note": "route B (cloud workspace; origin read by public clone 036ee31 → a4ec2bf; shared docs based on the laptop clone (D-083, D-084 there); files written to the laptop clone; owner commits with the git add line + sync.bat guard, D-083); G-Sci fresh-eyes reviewer agent: pass with fixes (4 MUST, 14 SHOULD applied — thalidomide line narrowed to eye size/shape, SIX3 as a brake, PAX6-and-cup raised to ⚑ b, detachment line ≈, fissure ~CS16–17, PAX6 dose split ✔✔/✚, two lines reworded away from the book)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -1076,7 +1076,7 @@
     "R01 3D Atlas / R04 Kyoto skin and limb-surface models before the layer and milk-line scenes (look only)"
    ],
    "inputs": [
-    {"id": "X1.21.q1", "kind": "decide", "ask": "D-088 (b) from Ch 21: is ichthyosis 'usually' autosomal recessive? pick option 1 (book default), 2 (card: commonest is filaggrin type, semidominant; next X-linked; severe newborn forms like harlequin recessive — book line in More) or 3 ('inherited — several patterns') — recommended 2; (a), (c)–(k) are notes", "asked_in": "Bio · Research · X1 Ch 21", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-088"}
+    {"id": "X1.21.q1", "kind": "decide", "ask": "D-088 (b) from Ch 21: is ichthyosis 'usually' autosomal recessive? pick option 1 (book default), 2 (card: commonest is filaggrin type, semidominant; next X-linked; severe newborn forms like harlequin recessive — book line in More) or 3 ('inherited — several patterns') — recommended 2; (a), (c)–(k) are notes", "asked_in": "Bio · Research · X1 Ch 21", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: recommended — b2 · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-088"}
    ],
    "runs": [{"chat": "Bio · Research · X1 Ch 21", "by": "Aaditya", "start": "2026-11-22 15:03", "end": "2026-11-22 18:20", "outcome": "done", "note": "route B (cloud workspace; started while U2 held the clone — research needs no lock); research + G-Sci fresh-eyes reviewer done (pass with fixes, 6 MUST + 8 SHOULD applied); drafts parked in handoff\\x1-ch21 (not yet in the repo); commit by scheduled task `Bio · Research · X1 Ch 21 commit` (hourly, gate = U2 pushed), which closes this run. Ch 21 decision: next free D (D-087 now U2's). Committed by scheduled task `Bio · Research · X1 Ch 21 commit` (22 Nov 18:20 IST, gate passed: U2 runs ended, lock free, main = origin/main): G-Sci pass with fixes, 6 MUST + 8 SHOULD applied; ⚑ decision is D-088 (D-087 is U2's, renumbered in dossier §5, research rows and the D-row); files written to the laptop clone, owner commits with the git add line + sync.bat."}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -1104,9 +1104,9 @@
     "Ch 9: a guideline (FOGSI / ACOG / RCOG) for 'amniocentesis from 15 weeks'; R05lr full text for the 10-week CVS boundary; Chernobyl; the 15 % minor-anomaly prevalence; CC0/CC BY/PD screening images (media step)"
    ],
    "inputs": [
-    {"id": "X2a.q1", "kind": "decide", "ask": "D-090 (a): birth defects cause ~25 % of infant deaths (book) or 20.6 % in 2017 (Tier 1)? options 1 (book default), 2 (card: about 1 in 5 infant deaths in the US; book figure + falling death rate in More) or 3 (25 % + '20.6 % in 2017' in one line) — recommended 2", "asked_in": "Bio · Research · X2 gaps Part 1", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-090"},
-    {"id": "X2a.q2", "kind": "decide", "ask": "D-090 (b): keep or drop the Hiroshima/Nagasaki 28 % / 25 % / 25 % trio? options 1 (quote as the book does), 2 (drop the three percentages; teach 'worst 8–15 weeks after fertilization' as ✚, no dose claim; book figures in More) or 3 (keep, qualified as the heavily exposed subgroup) — recommended 2", "asked_in": "Bio · Research · X2 gaps Part 1", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-090"},
-    {"id": "X2a.q3", "kind": "decide", "ask": "D-090 (c): amniocentesis 'not usually before 14 weeks' (book) or 'from 15 weeks'? options 1 (book default), 2 (book's ~14 weeks but the reason becomes loss + club foot, fluid reason in More; '15–16 weeks in practice' only once a guideline is cited) or 3 ('14–15 weeks', no reason) — recommended 2", "asked_in": "Bio · Research · X2 gaps Part 1", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-090"}
+    {"id": "X2a.q1", "kind": "decide", "ask": "D-090 (a): birth defects cause ~25 % of infant deaths (book) or 20.6 % in 2017 (Tier 1)? options 1 (book default), 2 (card: about 1 in 5 infant deaths in the US; book figure + falling death rate in More) or 3 (25 % + '20.6 % in 2017' in one line) — recommended 2", "asked_in": "Bio · Research · X2 gaps Part 1", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: option 2 (D-090 a) · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-090"},
+    {"id": "X2a.q2", "kind": "decide", "ask": "D-090 (b): keep or drop the Hiroshima/Nagasaki 28 % / 25 % / 25 % trio? options 1 (quote as the book does), 2 (drop the three percentages; teach 'worst 8–15 weeks after fertilization' as ✚, no dose claim; book figures in More) or 3 (keep, qualified as the heavily exposed subgroup) — recommended 2", "asked_in": "Bio · Research · X2 gaps Part 1", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: option 2 (D-090 b) · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-090"},
+    {"id": "X2a.q3", "kind": "decide", "ask": "D-090 (c): amniocentesis 'not usually before 14 weeks' (book) or 'from 15 weeks'? options 1 (book default), 2 (book's ~14 weeks but the reason becomes loss + club foot, fluid reason in More; '15–16 weeks in practice' only once a guideline is cited) or 3 ('14–15 weeks', no reason) — recommended 2", "asked_in": "Bio · Research · X2 gaps Part 1", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: option 2 (D-090 c) · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-090"}
    ],
    "runs": [{"chat": "Bio · Research · X2 gaps Part 1", "by": "Aaditya", "start": "2026-11-22 17:18", "end": "2026-11-22 17:45", "outcome": "done", "note": "Cowork, parked route (the clone was held by U2, so nothing was written then; staged in Studio home handoff/x2-part1); G-Sci fresh-eyes reviewer: pass with fixes, 16 MUST + 17 SHOULD, all applied; committed into the clone by scheduled task `bio-x2a-commit-when-clear` (gate: lock free, no open runs, main = origin/main, X1.21 done; ids R05lg–R05lv, D-090)"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -1135,7 +1135,7 @@
     "Common blockers: R01/R02 look-only checks (owner); 2024 NMC reprint not in references\\; references\\papers\\ does not exist (no full texts for the 1972–78 O'Rahilly papers)"
    ],
    "inputs": [
-    {"id": "X2b.q1", "kind": "decide", "ask": "D-091 (a) knee centres at birth: book 'epiphyses all cartilage at birth' vs lower femur from ~30 wk (often upper tibia) — recommended 2 (card: '…except at the knee', book line in More); (b) ductus venosus sphincter: book 'a sphincter' vs human 13–17 wk histology, no muscle sphincter but flow still regulated — recommended 2 ('can narrow to limit flow'); (c) how the duodenum closes: book 'cell proliferation' vs human morphometry, cells converge and number falls — recommended 2 ('closes, then reopens', no mechanism on the card). Pick 1 / 2 / 3 for each", "asked_in": "Bio · Research · X2 gaps Part 2a", "asked": "2026-11-22", "answer": null, "status": "open", "d": "D-091"}
+    {"id": "X2b.q1", "kind": "decide", "ask": "D-091 (a) knee centres at birth: book 'epiphyses all cartilage at birth' vs lower femur from ~30 wk (often upper tibia) — recommended 2 (card: '…except at the knee', book line in More); (b) ductus venosus sphincter: book 'a sphincter' vs human 13–17 wk histology, no muscle sphincter but flow still regulated — recommended 2 ('can narrow to limit flow'); (c) how the duodenum closes: book 'cell proliferation' vs human morphometry, cells converge and number falls — recommended 2 ('closes, then reopens', no mechanism on the card). Pick 1 / 2 / 3 for each", "asked_in": "Bio · Research · X2 gaps Part 2a", "asked": "2026-11-22", "answer": "14 Dec 2026 00:49 IST in the FD chat: option 2 for a, b and c (D-091) · by Aaditya (applied by FA, 17 Dec 2026)", "status": "answered", "d": "D-091"}
    ],
    "runs": [{"chat": "Bio · Research · X2 gaps Part 2a", "by": "Aaditya", "start": "2026-11-22 17:14", "end": "2026-11-22 17:40", "outcome": "done", "note": "parked + committed by this scheduled task (`Bio · Research · X2 Part 2a commit`; Cowork, parked in Studio home handoff/x2-part2a; gate: lock free, U2 ended, main = origin/main, X1.21 + X2a done; ids R05lw–R05mp, D-091); gates G-Sci pass with fixes 8 MUST + 11 SHOULD, all applied"}],
    "run": {"on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough", "traits": ["connectors"]}
@@ -2897,9 +2897,9 @@
    "needs": ["FD", "U3"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Sci": "open"},
+   "gates": {"G-Sci": "pass"},
    "check": null,
-   "decisions": [],
+   "decisions": ["D-030", "D-039", "D-043", "D-044", "D-057", "D-064", "D-066", "D-067", "D-068", "D-072", "D-074", "D-076", "D-078", "D-079", "D-082", "D-085", "D-088", "D-090", "D-091", "D-092", "D-093", "D-094"],
    "prompt": "FA flag answers",
    "log": "—",
    "todo": [

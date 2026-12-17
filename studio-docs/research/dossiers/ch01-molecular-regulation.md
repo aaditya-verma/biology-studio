@@ -1,6 +1,6 @@
 # Research dossier — Ch 1 · Introduction to molecular regulation and signalling (for C-step cards + episodes)
 
-*(Purpose: cited, marked facts, misconceptions and clinical links for Ch 1, the first chapter of Part 1 — the toolkit chapter (genes, induction, signals) that later chapters lean on. Short: pp 3–13, 5 content sections, no Clinical Correlates box, 2 problems. Read in one pass with sub-locators per subhead. Cards draft from this file. Updated: 22 Nov 2026 · Bio · Research · X1 Ch 01 · by Aaditya (G-Sci fresh-eyes review: pass with fixes, 6 MUST + 15 SHOULD — 6 MUST + 14 SHOULD applied; SHOULD 2 (lens ⚑) not applied, see note h). Own words only; no book sentences, figures or tables (RULES §G). Lists are regrouped in our own order — **from the gene outward**: how DNA is packed → how a gene is read → how one gene makes many proteins → how cells talk → the four paracrine families plus Notch and PCP, grouped by **how the signal reaches the target** (diffusing ligand · brake-release relay · cell contact) — never the book's page order.)*
+*(Purpose: cited, marked facts, misconceptions and clinical links for Ch 1, the first chapter of Part 1 — the toolkit chapter (genes, induction, signals) that later chapters lean on. Short: pp 3–13, 5 content sections, no Clinical Correlates box, 2 problems. Read in one pass with sub-locators per subhead. Cards draft from this file. Updated: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X1 Ch 01 · by Aaditya (G-Sci fresh-eyes review: pass with fixes, 6 MUST + 15 SHOULD — 6 MUST + 14 SHOULD applied; SHOULD 2 (lens ⚑) not applied, see note h). Own words only; no book sentences, figures or tables (RULES §G). Lists are regrouped in our own order — **from the gene outward**: how DNA is packed → how a gene is read → how one gene makes many proteins → how cells talk → the four paracrine families plus Notch and PCP, grouped by **how the signal reaches the target** (diffusing ligand · brake-release relay · cell contact) — never the book's page order.)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (Tier 1 only; More / Tier D only, "beyond Langman") · **≈** blocks final. **Species tag:** a line from mouse, fly or cell culture says so (*mouse*, *fly*). They confirm a mechanism; they never give a human number. **Rates** are per 10,000 births unless stated. **The book gives no rate in Ch 1** — every rate here is ✚.
 
@@ -16,7 +16,7 @@
 - **E01.04 Cell signalling pp 6–8** — paracrine vs juxtacrine **p 6**; receptor domains + kinase cascade **p 6** (Fig 1.6); juxtacrine three ways (cell-surface ligand · matrix + integrins · gap junctions) **p 7**; redundancy and crosstalk **p 7**; *Paracrine signaling factors*: four families **pp 7–8** — FGF, hedgehog, WNT, TGF-β, then neurotransmitters (5-HT, GABA, adrenaline, noradrenaline) **p 8**. **I1 gap:** I1 ends E01.04 at p 7.
 - **E01.05 Key signalling pathways pp 8–10** — SHH as master morphogen and its receptor relay **pp 8–9** (Fig 1.7); SHH lipids, Dispatched, gradients **p 10**; planar cell polarity / convergent extension **p 10** (Fig 1.8, p 11); Notch, Alagille, TOF **p 10** (Fig 1.9, p 12). **I1 gap:** I1 ends E01.05 at p 9 and starts the Summary at p 10; the Summary actually starts late on **p 10** and runs to **p 13**.
 - **E01.06 Summary pp 10–13 · E01.07 Problems p 13** (two problems: competence; FGF/FGFR and the skull sutures). **I1 gap:** I1 has Summary pp 10–12, Problems p 13 — the Summary runs onto p 13.
-- **Retinoic acid (concept E01.05.06): no Ch 1 text.** The word does not appear in pp 3–13. RA is taught in Ch 5–6, 12, 15 and 18. → row stays **≈** and a K1 to-do (§10, owner input X1.01.q2).
+- **Retinoic acid (concept E01.05.06): no Ch 1 text.** The word does not appear in pp 3–13. RA is taught in Ch 5–6, 12, 15 and 18. → **retired-hidden** in the map (X1.01.q2, FA 17 Dec 2026); the id is kept.
 - **Morphogen gradients (E01.04.02)**: the only text is in the SHH section (**E01.05, pp 8–10**) — locator note for K1.
 
 ---
@@ -130,12 +130,19 @@ None needed — Ch 1 has no embryo, day or stage (see *Ages*). A Ch 1 scene that
 | SHH | Holoprosencephaly; cholesterol defects | — (Ch 17–18) | R05ir; R05nn flags cholesterol | **1.2** (California, R05ir) | ✚ (D-078, D-079) |
 | Imprinting | Disorders of the 15q11–q13 imprinted cluster (Prader–Willi and Angelman live here — X1.02 to source) | — (Ch 2) | neurodevelopmental disorders at the 15q11–q13 and 14q32 clusters (R05ng) | — | ✚ link to X1.02 |
 
-## 5. ⚑ Watch items → decision **D-092** (owner picks; text in `d-row.md`)
+## 5. ⚑ Watch items → decision **D-092** (decided 14 Dec 2026, FA)
 - **(a)** gene count 23,000 vs fewer than 20,000 protein-coding (R05nz; R05na as low as ~19,000). Ch 2 repeats "23,000" — X1.02 links here, no new ⚑.
 - **(b)** euchromatin "unwound off the beads" vs still nucleosomal, less compact (R05nc).
 - **(c)** X inactivation "by methylation" vs started by XIST RNA, methylation keeps it (R05nd, -05).
 - **(d)** Notch ligands "Delta 1–3" vs DLL1, DLL3, DLL4; DLL3 inhibitory (R05ns, -20).
 - **Notes, not ⚑:** (e) protein count: ~5× genes (p 6) vs ~100,000 (Summary) — book-internal; cards say "many more proteins than genes". (f) "40–60 imprinted genes" — the only census read (R05nh, 2005) counts 83 units across human + mouse and doesn't give a human-only figure → not comparable; cards say "a small set of genes". (g) *hedgehog* named after a bristle pattern on the fly **leg** — no Tier 1 abstract found that says how it was named (the usual account is a spiky larval cuticle); keep it **off cards and hooks** until a source is read. (h) lens induced by the optic **cup** (Ch 1) vs optic **vesicle** (Ch 20) — book-internal; follow Ch 20. (i) Summary slip: it ties the *transcription* start site to the first amino acid (p 3–4 correctly says *translation* start) — follow p 3–4. (j) introns "not transcribed into proteins" — loose wording; cards say "copied, then cut out, never translated". (k) Retinoic acid row has no Ch 1 text (§ locators). (l) links, no conflict: D-030 (no clocks), D-064 b (craniosynostosis), D-078/D-079 (SHH, cholesterol, HPE), D-082/D-085 (placodes, lens, PAX6), D-029 (notochord as SHH source). (m) curriculum: no NMC development code for Ch 1 (§7). (n) Rho and Rac are small GTPases, not kinases (book p 10 + Summary) — wording guard only.
+
+**Decided 14 Dec 2026 — D-092** (FD → FA; owner Aaditya, 14 Dec 2026 00:49 IST). Build the cards and Checks with these lines. The evidence above is unchanged, and the ⚑ mark and its decision id stay on each fact.
+- **(a) Decided (FA): option 3** — card wording: "We have far fewer genes than once guessed, and many more proteins than genes" · More: the book's ~23,000 and the newer count, fewer than 20,000 protein-coding genes (R05nz). No gene number in the body or Check of any Ch 1 or Ch 2 card.
+- **(b) Decided (FA): option 2** — card wording: "Open DNA (euchromatin) and packed DNA (heterochromatin) are both still wound on nucleosomes; genes are read where it opens" · More: the book's "beads unwound" picture, then R05nc.
+- **(c) Decided (FA): option 2** — card wording: "An RNA called XIST switches one X off; DNA methylation locks it" · More: the book line (methylation inactivates the X), then R05nd (review, mammals) and R05ne (*mouse*).
+- **(d) Decided (FA): option 3** — card wording: "Notch is switched on by Jagged and Delta-like ligands on the next cell" · More: the book's names, the five current names (JAG1, JAG2, DLL1, DLL3, DLL4; R05ns), and that DLL3 blocks Notch in its own cell (R05nt).
+- **E01.05.06 Retinoic acid is retired-hidden** (X1.01.q2, option 1): the id is kept and never reused, the map no longer shows it, and no card is made. Retinoic acid is taught where the book teaches it, in Ch 5 and Ch 12.
 
 ## 6. Top student misconceptions (refute in cards and Checks — craft §3.4)
 1. **"Induction is a one-way, one-off signal."** Signals pass both ways and repeat (kidney) `[E01.03 · R05nk]` ✔✔.
@@ -160,13 +167,13 @@ None needed — Ch 1 has no embryo, day or stage (see *Ages*). A Ch 1 scene that
 
 ## 8. Scene note — visual references (look, don't copy — RULES G5)
 - No Tier 1 figure is reusable; draw our own (G2). Molecular scenes are diagrams, not "real" views: label **"not to scale · colours illustrative"** (B2).
-- Nucleosome: an octamer core with ~1.7 turns of DNA (R05nb — look only; © Nature). Show the open (euchromatin) fibre **still beaded**, just spaced out (⚑ b default: card = book, More line).
+- Nucleosome: an octamer core with ~1.7 turns of DNA (R05nb — look only; © Nature). Show the open (euchromatin) fibre **still beaded**, just spaced out (D-092 b, option 2: both states stay on nucleosomes; the book's picture is in More).
 - SHH relay as a **two-switch** animation: Patched holding Smoothened down → SHH arrives → brake lifts → GLI to the nucleus. Notch as a **cut-and-carry**: contact → snip → piece walks into the nucleus (no relay runners). The contrast is the teaching point.
 - Convergent extension: a sheet of ~20 cells shuffling in from the sides as it lengthens — loop it beside a neural plate narrowing (borrow Ch 6 stamp).
 - Induction: a two-tissue loop with arrows **both ways** (ureteric bud ↔ mesenchyme), repeating as branches grow.
 
 ## 9. Row marks (weakest fact line; linked ⚑ from other chapters don't set the mark)
-E01.00.01 ⚑ (b) · E01.01.01 ⚑ (a) · E01.01.02 ✔ · E01.01.03 ✔ · E01.02.01 ✔ · E01.02.02 ⚑ (c) · E01.03.01 ✔ · E01.03.02 ✔ · E01.04.01 ✔ · E01.04.02 ✔ · E01.05.01 ✔ · E01.05.02 ✔ · E01.05.03 ✔ · E01.05.04 ✔ · E01.05.05 ⚑ (d) · E01.05.06 ≈ (no Ch 1 text).
+E01.00.01 ⚑ (b) · E01.01.01 ⚑ (a) · E01.01.02 ✔ · E01.01.03 ✔ · E01.02.01 ✔ · E01.02.02 ⚑ (c) · E01.03.01 ✔ · E01.03.02 ✔ · E01.04.01 ✔ · E01.04.02 ✔ · E01.05.01 ✔ · E01.05.02 ✔ · E01.05.03 ✔ · E01.05.04 ✔ · E01.05.05 ⚑ (d) · E01.05.06 retired-hidden (X1.01.q2).
 **Fact-line counts (§2–§3):** ✔✔ 17 · ✔ 37 · ⚑ 4 · ✚ 1 · ≈ 0 (59 lines; recounted after G-Sci) (the only ≈ is the empty RA row). Tier A: 7 lines (✔✔ 2 · ✔ 5).
 
 ## 10. Why learners struggle here (M05) + X1 to-do
@@ -179,7 +186,7 @@ E01.00.01 ⚑ (b) · E01.01.01 ⚑ (a) · E01.01.02 ✔ · E01.01.03 ✔ · E01.
 - [x] Clinical links with rates (✚; NTD 9.1, craniosynostosis 4.3–7.2, HPE 1.2; Alagille/TOF ≈ leads)
 - [x] 16 misconceptions · AN map · scene note
 - [x] G-Sci fresh-eyes review: pass with fixes, 6 MUST + 15 SHOULD; all MUST and 14 SHOULD applied (SHOULD 2 declined: R05oa names the optic cup–ectoderm interaction, so no ⚑)
-- [ ] **K1:** E01.05.06 Retinoic acid has no Ch 1 text — retire-hide (A2) or re-point its locator (owner input X1.01.q2); E01.04.02 locator → E01.05; E01.02.02 / E01.00.01 → E01.01; the text for E01.05.02 WNT, E01.05.03 TGF-β, E01.05.04 FGF and the start of E01.05.01 SHH sits in **E01.04, pp 7–8**
+- [ ] **K1:** ~~E01.05.06 Retinoic acid has no Ch 1 text~~ retired-hidden (X1.01.q2, FA 17 Dec 2026); E01.04.02 locator → E01.05; E01.02.02 / E01.00.01 → E01.01; the text for E01.05.02 WNT, E01.05.03 TGF-β, E01.05.04 FGF and the start of E01.05.01 SHH sits in **E01.04, pp 7–8**
 - [ ] **I1:** page ranges for E01.01–E01.06 as above
 - [ ] Hedgehog name origin (note g) — read a Tier 1 history source before any hook uses it
 - [ ] Alagille and TOF rates — population sources (Ch 13 owns TOF)

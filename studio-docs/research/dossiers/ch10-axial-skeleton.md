@@ -1,6 +1,6 @@
 # Research dossier — Ch 10 · The axial skeleton (for C-step cards + episodes)
 
-*(Purpose: cited, marked facts, staging, misconceptions and clinical correlates for Ch 10, the first chapter of Part 2, systems-based embryology. Cards draft from this file, and it sets the Part 2 dossier pattern. Updated: 22 Nov 2026 · Bio · Research · X2 gaps Part 2a (step X2b — §10 gaps: ossicles, sternum, pectus) · by Aaditya. Before: 21 Nov 2026 · Bio · Research · X1 Ch 10 · by Aaditya. Own words only; no book sentences, figures or tables (RULES §G). Pattern: `ch09-birth-defects-prenatal-dx.md`.)*
+*(Purpose: cited, marked facts, staging, misconceptions and clinical correlates for Ch 10, the first chapter of Part 2, systems-based embryology. Cards draft from this file, and it sets the Part 2 dossier pattern. Updated: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 2a (step X2b — §10 gaps: ossicles, sternum, pectus) · by Aaditya. Before: 21 Nov 2026 · Bio · Research · X1 Ch 10 · by Aaditya. Own words only; no book sentences, figures or tables (RULES §G). Pattern: `ch09-birth-defects-prenatal-dx.md`.)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (More / Tier D only, "beyond Langman") · **≈** blocks final. **Species tag:** a Tier 1 line from chick, mouse or axolotl says so. Those lines can confirm a mechanism, but they never give a human day or number.
 
@@ -105,7 +105,7 @@ Ch 10 gives two embryo times: sclerotome mesenchyme at the **end of week 4**, an
 | Cleft sternum | Sternal bands fail to meet | `[E10.03 CC]` | R05da | ✔✔ |
 | Pectus excavatum / carinatum | Body-wall closure or costal cartilage / sternum formation | `[E10.03 CC]` | R05lx | ✔ · ✚ excavatum 0.5 % of adults (CT); carinatum no rate |
 
-## 5. ⚑ Watch items and the resegmentation question → decision D-064 (owner picks)
+## 5. ⚑ Watch items and the resegmentation question → decision D-064 (decided 14 Dec 2026, FA)
 - **(a) When the posterior fontanelle closes — the book gives two times.**
   - The anterior is consistent: "by 18 months" in the text and "around the middle of the second year" in the newborn-skull legend are the same age, and R05cx (single-centre CT, 464 scans) fits it — 53 % closed at 16 months, 88 % at 20, with wide spread (3–5 % already closed at 5–6 months). **✔✔**
   - The posterior differs inside the book: **1–2 months** after birth in the text, **about 3 months** in the legend. R05cy (CT, NZ) found it open in no NZ European infant scanned, in 17 % of Māori/Pasifika under 1 month and 7 % at 1–3 months — consistent with "within the first 2–3 months".
@@ -139,7 +139,14 @@ Ch 10 gives two embryo times: sclerotome mesenchyme at the **end of week 4**, an
   
   **No competency names craniosynostosis, fontanelles or Klippel–Feil.** See §7.
 
-Until decided: cards, Checks and scenes give the **book answer**; More carries "⚑ Newer evidence (D-064)" lines; on-screen ages are labelled with their clock (after fertilization vs after birth).
+Decided: cards and Checks follow the picks at the end of this section; the other side of each ⚑ stays in More. On-screen days stay book days, and every age is labelled with its clock.
+
+**Decided 14 Dec 2026 — D-064** (FD → FA; owner Aaditya, 14 Dec 2026 00:49 IST). Build the cards and Checks with these lines. The evidence above is unchanged, and the ⚑ mark and its decision id stay on each fact.
+- **(a) Decided (FA): option 2** — card wording: "The posterior fontanelle closes within the first 2–3 months after birth; the anterior usually closes in the second year (about half by 16 months)" · More: the book's two posterior figures (1–2 months, ~3 months), then CT: anterior closed in 53 % at 16 months (R05cx), posterior open in 7 % of Māori and Pasifika infants at 1–3 months (R05cy).
+- **(b) Decided (FA): option 2** — card wording: "Craniosynostosis affects about 1 in 1,500–2,500 births, with higher rates in recent registries; the sagittal suture is the commonest, about half" · More: the book's 1 in 2,500 and 57 % sagittal, then 4.3–7.2 per 10,000 and 39–65 % sagittal (R05cq, R05cr, R05cs).
+- **(c) Decided (FA): option 1** — card wording: the book answer: each vertebra forms from halves of two neighbouring sclerotomes · More: the split varies by region rather than being exactly half (R05cm, *chick*).
+- **(d) Decided (FA): option 2** — card wording: "Excess growth hormone enlarges the face, hands and feet (acromegaly)" · More: the book's "congenital hyperpituitarism", then: usually a pituitary tumour; in children it causes gigantism (R05dc). "Congenital" is dropped from the card.
+- **E10.03.01 rib line (D-066 c, option 3)** — card wording: "The bony rib grows out from the costal process of a thoracic vertebra; the costal cartilage continues it towards the sternum" · More: the book's chick-based map (the cartilage's cells cross the lateral somitic frontier), then: mapped in animals only, and in *mouse* most ribs are wholly primaxial (R05df); no human map exists. No Check sorts rib parts.
 
 ## 6. Top student misconceptions (refute in cards and Checks — craft §3.4)
 1. **"One somite makes one vertebra."** Each vertebra is built from the caudal half of one sclerotome and the cranial half of the next. That is why a muscle can reach across a disc to two vertebrae, and why a single somite's cells end up in two vertebrae `[E10.02 · R05cj, R05ck, R05cl]` ✔✔. (Already in the map row; the hero scene's job.)
@@ -151,7 +158,7 @@ Until decided: cards, Checks and scenes give the **book answer**; More carries "
 7. **"The notochord becomes the vertebral column."** It disappears from the vertebral bodies; what remains is the **nucleus pulposus** of each disc `[E10.02 · R05co]` ✔✔ (also on the E05 notochord row).
 8. **"Spinal nerves run over the vertebral bodies."** After resegmentation the **intersegmental arteries** run over the bodies, and the nerves leave beside the discs through the intervertebral foramina `[E10.02]` ✔.
 9. **"Neural crest only makes nerves and pigment cells."** It makes the face skeleton, the nasal and lacrimal bones, part of the vault (frontal) and the prechordal skull base `[E10.01, E10.04 · R05cp]` ✔✔.
-10. **"The fontanelles close at birth."** They let the bones mould during birth and close afterwards: the posterior within the first couple of months, the anterior usually in the second year `[E10.01 · R05cx]` ✔✔ (timing ⚑ D-064 a).
+10. **"The fontanelles close at birth."** They let the bones mould during birth and close afterwards: the posterior within the first 2–3 months, the anterior usually in the second year `[E10.01 · R05cx, R05cy]` ✔✔ (timing ⚑ D-064 a).
 11. **"Achondroplasia affects every bone equally."** FGFR3 acts on endochondral growth, so long bones and the skull base are short while the membranous vault keeps growing and looks large `[E10.01 CC · R05cv]` ✔✔.
 12. **"A child with achondroplasia has an affected parent."** Most cases are new mutations; older fathers carry more risk `[E10.01 CC · R05cv, R05cu]` ✔✔.
 13. **"The sternum comes from the ribs" (or from somites).** It forms on its own from two bands in lateral plate (parietal) mesoderm that fuse in the midline `[E10.03]` ✔. The costal cartilages come from sclerotome cells that crossed into lateral plate; the bony ribs come from sclerotome that stayed put.
