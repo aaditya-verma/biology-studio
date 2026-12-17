@@ -3,6 +3,7 @@
 # 4b. progress map: build/steps.json — ids, loops, unmet needs, done with open gates (W1, D-040)
 # 4c. episode tools: builder selftest + the R1 render tools' selftests (R1T; + the R1F label overlay compositor; ffmpeg from apt)
 # 4d. Dispatcher: desk.py selftest (W5) + the job queue selftest and its status page at every layout size (W5b, D-116)
+# 4e. Render queue: selftest with a stand-in renderer + its page at every layout size (RQ, D-123)
 # 5. layout-check (+ --selftest, D-087; + the sync.bat lock guard selftest): §2 matrix + real-tablet sizes + 150/200 % text, incl. the 3D viewer, Studio and progress map, in-app tests, rotate, Studio flows, D-031 colour re-check.
 # Reports + contact sheets are uploaded as artifacts (download from the run page). EDIT: Python/Playwright versions here —
 # Playwright is pinned to the version the still baselines were made with (tools/stills; a new Chromium = re-baseline after review).
@@ -68,6 +69,10 @@ jobs:
         run: |
           python tools/dispatch/dispatch.py --selftest
           python tools/dispatch/dispatch.py --page-check
+      - name: Render queue selftest + page on every layout size (RQ, D-123) — stand-in renderer, no Blender, no GPU
+        run: |
+          python tools/render-queue/rq.py --selftest
+          python tools/render-queue/page.py --page-check
       - name: Layout audit selftest (D-087 — each new check fails its v18 case, passes its v19 case)
         run: python tools/layout-check/check.py --selftest
       - name: Layout check (13 sizes × orientations + real tablets × 100/125 % × light/dark + 150/200 % text)

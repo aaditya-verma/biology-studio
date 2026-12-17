@@ -1,6 +1,6 @@
 # tools/episode — episode builder + R1 render tools
 
-*(Purpose: what each episode tool does, the R1 render chain in order, and what R1 still lacks. Updated: 15 Dec 2026 · Bio · Fix · R1 tools 2 (R1F: label overlay compositor `overlay.py`, `bands.json`). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T: render check, mix, chapters, renditions + manifest, timing extractor, voice runner, shot runner, captions, F: copy). Owner docs: `docs/episode-spec.md` (§3 ideas + primer, §5 render outputs), `build/studio-playbook.md` §2 (MM1–MM8) + §6b, RULES H5–H7, D-107, D-108, D-110, D-111.)*
+*(Purpose: what each episode tool does, the R1 render chain in order, and what R1 still lacks. Updated: 17 Dec 2026 · Bio · Build · RQ render queue (step 3 runs through `tools/render-queue/`). Before: 15 Dec 2026 · Bio · Fix · R1 tools 2 (R1F: label overlay compositor `overlay.py`, `bands.json`). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T: render check, mix, chapters, renditions + manifest, timing extractor, voice runner, shot runner, captions, F: copy). Owner docs: `docs/episode-spec.md` (§3 ideas + primer, §5 render outputs), `build/studio-playbook.md` §2 (MM1–MM8) + §6b, RULES H5–H7, D-107, D-108, D-110, D-111.)*
 
 ## Builder (P1, P1F)
 | Tool | Does |
@@ -26,7 +26,7 @@ Every tool takes `--dry-run --debug --only --preview` (RULES I5) and `--selftest
 
 Shared code: `rtools.py` (audio I/O, voice activity, two-pass loudness — the M1b `loud.py` method, versioned paths, selftest runner).
 
-**Order in R1b:** 1 voice → 2 timing → 3 shots (through the render queue, after the final timings; D-123) → 4 mix → 5 captions → 6 chapters → 6b overlay (renditions then takes `--shots-log <render>/shots-ov/shots-log.json`) → 7 renditions → 8 render check → G-Learn sign-off → 9 F: copy.
+**Order in R1b:** 1 voice → 2 timing → 3 shots (through the render queue `tools/render-queue/rq.py`, after the final timings; D-123) → 4 mix → 5 captions → 6 chapters → 6b overlay (renditions then takes `--shots-log <render>/shots-ov/shots-log.json`) → 7 renditions → 8 render check → G-Learn sign-off → 9 F: copy.
 
 ## Label overlay (R1F, 15 Dec 2026)
 - **Route:** the renderer projects the named points (`anchors.json` per shot, written by `tools/look-dev/shots.py`); `overlay.py` draws in 2D on the PNG frames — no second 3D pass, any engine that writes the same anchors works (D-111 a).

@@ -1550,15 +1550,15 @@
    "title": "RQ render queue — one shot after another",
    "type": "Build",
    "chat": "Bio · Build · RQ render queue",
-   "status": "planned",
+   "status": "done",
    "needs": ["LD1", "R1T", "R1a"],
    "unblocks": ["R1b"],
    "lock": true,
-   "gates": {"G-Eng": "open", "G-A11y": "open"},
+   "gates": {"G-Eng": "pass", "G-A11y": "pass"},
    "check": null,
    "decisions": ["D-105", "D-110", "D-116", "D-117", "D-123"],
    "prompt": "RQ render queue",
-   "log": "—",
+   "log": "17 Dec 2026 · RQ render queue — new tools/render-queue/ (rq.py runner + commands, lookkey.py, sensors.py, page.py, standin.py, selftest.py, README): job files in Studio home render-queue\\inbox, the runner the only writer of its state; finals only with a G-Art and a G-Sci pass for the shot's look key (a verdict names the look id of the stills); shots.py direct mode in ranges of about 2 min, checked, then moved in, so a crash loses at most the range in flight; pauses at 84 °C (go on 74 °C, hard stop 88 °C), for other GPU programs, low disk and by hand; two failures → parked; live page + last 24 hours on the hub; manifest, shots-log.json for overlay.py / renditions.py, checked F: copy; D-123 answers RQ.q1–q3 — G-Eng r1 FAIL (1 MUST: a crash after reading the inbox lost jobs) → r2 PASS (3 SHOULD fixed) → r3 PASS (1 SHOULD fixed); G-A11y r1 FAIL (2 MUST: page said Rendering after a crash; text jumped with each picture) → r2 FAIL (1 MUST: old warning stayed) → r3 PASS; selftest 79/79, page check 504 views 0 issues; not tested with real Blender, a hot GPU or a real restart (R1b's smoke test) · by Aaditya",
    "todo": [
     "Lock lane, cloud clone, no GPU (D-105): tools/render-queue/ + its README, tested with a stand-in renderer; the first real GPU run is R1b's first task",
     "Queue folder in Studio home render-queue, outside the repo; the runner is the only writer of its state",
@@ -1569,9 +1569,9 @@
     "Host shots (S01, S24, SS1 cut-in) use the host kit: own job type, or run with the queue paused"
    ],
    "inputs": [
-    {"id": "RQ.q1", "kind": "decide", "ask": "GPU temperature limit for the render queue: pause at which temperature, and go on at which? Recommended: pause 5 °C below the slowdown temperature nvidia-smi reports for your laptop, go on 10 °C below the pause point; both stay editable settings", "asked_in": "Bio · Fix · render queue", "asked": "2026-12-16", "answer": null, "status": "open", "d": "D-123"},
-    {"id": "RQ.q2", "kind": "decide", "ask": "When you use the laptop yourself (Adobe, games): should the render queue pause by itself after the current frame, or only when you press pause? Recommended: both, and it goes on when the GPU is free again", "asked_in": "Bio · Fix · render queue", "asked": "2026-12-16", "answer": null, "status": "open", "d": "D-123"},
-    {"id": "RQ.q3", "kind": "decide", "ask": "D-123 (h): confirm how the two queues fit — the job queue (Dispatcher, queue.json) decides when a step starts; the render queue only orders shots inside the running GPU step. Recommended: yes", "asked_in": "Bio · Fix · render queue", "asked": "2026-12-16", "answer": null, "status": "open", "d": "D-123"}
+    {"id": "RQ.q1", "kind": "decide", "ask": "GPU temperature limit for the render queue: pause at which temperature, and go on at which? Recommended: pause 5 °C below the slowdown temperature nvidia-smi reports for your laptop, go on 10 °C below the pause point; both stay editable settings", "asked_in": "Bio · Fix · render queue", "asked": "2026-12-16", "answer": "Pause at 84 °C (5 °C under this laptop's slowdown point, about 89 °C), go on at 74 °C; both editable (settings.json or SETTINGS) · by Aaditya, 17 Dec 2026 (\"OK, go ahead\", in `Bio · Build · RQ render queue`)", "status": "answered", "d": "D-123"},
+    {"id": "RQ.q2", "kind": "decide", "ask": "When you use the laptop yourself (Adobe, games): should the render queue pause by itself after the current frame, or only when you press pause? Recommended: both, and it goes on when the GPU is free again", "asked_in": "Bio · Fix · render queue", "asked": "2026-12-16", "answer": "Both: it pauses by itself when another program keeps the GPU busy and goes on after about 5 quiet minutes, plus a manual pause; an automatic pause may take about 2 minutes (end of the range), not one frame · by Aaditya, 17 Dec 2026 (\"OK, go ahead\", in `Bio · Build · RQ render queue`)", "status": "answered", "d": "D-123"},
+    {"id": "RQ.q3", "kind": "decide", "ask": "D-123 (h): confirm how the two queues fit — the job queue (Dispatcher, queue.json) decides when a step starts; the render queue only orders shots inside the running GPU step. Recommended: yes", "asked_in": "Bio · Fix · render queue", "asked": "2026-12-16", "answer": "Yes: the job queue decides when a step starts; the render queue only orders shots inside the running GPU step · by Aaditya, 17 Dec 2026 (\"OK, go ahead\", in `Bio · Build · RQ render queue`)", "status": "answered", "d": "D-123"}
    ],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Build · RQ render queue", "by": "Aaditya", "start": "2026-12-17 08:16", "outcome": "partial", "note": "route A (Claude Code, separate clean clone on the new laptop, lock lane, no GPU, no sync.bat); start HEAD a7bb730; checks green on a7bb730; check.py PASS; lock free since 17 Dec 02:02 IST; owner OK on the plan and RQ.q1–q3 before the first push"}],
@@ -1606,7 +1606,9 @@
     "Before the render: the laptop restore in the R1a row to-do (record.mjs + lesson.wav) and the G-Sci day-16/17 pick (R1a row to-do) — or render with R1a's blend and note it",
     "From R1F (15 Dec 2026): after chapters run tools/episode/overlay.py --cut <cut> --render <render> (--stills for G-Art), then renditions.py --shots-log <render>/shots-ov/shots-log.json; read its WARN lines (Short framing SS1/S02c/S05, labels not spoken — opt in via render.json overlay.recall or leave; S03 Hypoblast; S18 has no scale bar → cm bar; Part chip set: render.json overlay.part = \"Gastrulation · Part 1\" (owner 15 Dec 2026)); D-120 (R1b.q3) decided and G-Sci on S14's tag before R1 ships; render.json edits allowed, tools/episode not (lock lane)",
     "Host shots (M1V8, 16 Dec 2026): the kit v8 renders only the M1b test shot; S01, S24 and SS1's cut-in need a lock-lane Fix in tools/m1b-host first (N1: cam_lesson 16:9 + cam_short, book closed in S01, Thoma voice timings, neutral key in SS1) — or R1b ships them as labelled stubs. Host cost on the RTX 5060: 9.6 s/frame at 720p (150 frames = 24 min)",
-    "Render queue (D-123, 16 Dec 2026): starts after RQ; first task = RQ's laptop smoke test; shots go through the queue in the order Short → primer → Lesson → General; each shot: Eevee draft → a few Cycles stills → G-Art + G-Sci → full Cycles final; final voice timings of a cut before its gate stills and finals. R1 has no row left: split 15 Dec 2026 (R1b.q2)"
+    "Render queue (D-123, 16 Dec 2026): starts after RQ; first task = RQ's laptop smoke test; shots go through the queue in the order Short → primer → Lesson → General; each shot: Eevee draft → a few Cycles stills → G-Art + G-Sci → full Cycles final; final voice timings of a cut before its gate stills and finals. R1 has no row left: split 15 Dec 2026 (R1b.q2)",
+    "From RQ (17 Dec 2026): the queue is tools/render-queue/rq.py (README: commands, smoke test). Not tested with real Blender, a hot GPU or a real restart: run the smoke test first, note the highest temperature and what a Blender start per range costs. A verdict names the look id of the stills (--look) and needs stills of 720 px or more",
+    "Before the final voice is timed (lock-lane Fix, found by RQ): tools/episode/timing.py writes no measured_s per line, but tools/look-dev/shots.py --timings reads it and stops with KeyError; the render queue refuses such a file with that reason. Add the line length in timing.py, not in shots.py (an edit there changes every look key)"
    ],
    "inputs": [
     {"id": "R1b.q1", "kind": "decide", "ask": "(Was R1.q1.) LG.q3 (R1 hold): start R1 now, or hold it for the anatomy look-dev?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Hold R1 until LD1 passes G-Art against the references · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},
