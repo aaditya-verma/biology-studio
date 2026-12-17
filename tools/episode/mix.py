@@ -9,7 +9,7 @@
              break only at a segment end (never a cadence mid-segment).
   checks     per idea break (from the mix, not the plan): narration gap ≥ 1.5 s, no speech within ±0.3 s of the pause point
              (pause_at = gap end − 0.3 s, the builder's rule, D-108 d), room tone ≥ 300 ms, music rule above, no word across the
-             pause (timings.json if given). Loudness: two-pass to −14 LUFS, true peak target −1.5 dBTP, pass if ≤ −1 dBTP (H6).
+             pause (timings.json if given; the next word may be timed up to WORD_TOL before its sound). Loudness: two-pass to −14 LUFS, true peak target −1.5 dBTP, pass if ≤ −1 dBTP (H6).
 Usage: python tools/episode/mix.py --voice <render>/voice.json --out <render> [--script content/E/episodes/S1E01/script.json]
          [--timings timings.json] [--music cues.json] [--room-tone room.wav] [--layout layout.json] [--only lesson] [--preview] [--debug] [--dry-run]
        python tools/episode/mix.py --selftest
@@ -20,6 +20,7 @@ import rtools as R
 
 BREAK_HOLD = 1.5      # EDIT: idea break: narration gap ≥ this (s) (D-107)
 QUIET = 0.3           # EDIT: no speech within ± this of the pause point (s)
+WORD_TOL = 0.1        # EDIT: the word after a break may be timed up to this before its measured sound (s; aligners run early; = the C4 drift limit)
 ROOM_MIN_MS = 300     # EDIT: room tone in the gap ≥ this (ms)
 ROOM_DB = -62.0       # EDIT: generated room tone level (dBFS RMS)
 DUCK_DB = 12.0        # EDIT: music duck under speech (dB)
@@ -107,8 +108,8 @@ def mix_cut(script, voice, cut, base, out, music=None, room=None, layout=None, t
         if pause - g0 < QUIET - 1e-3:
             errs.append(f"{I['id']}: speech {pause - g0:.2f} s before the pause (< {QUIET} s)")
         for a, b, li, w in wordspan:
-            if a - QUIET < pause < b + QUIET:
-                errs.append(f"{I['id']}: word '{w}' ({li}) within {QUIET} s of the pause — mid-phrase"); break
+            if a - QUIET + WORD_TOL < pause < b + QUIET:      # after the pause: the sound itself is already QUIET away (pause = gap end − QUIET)
+                errs.append(f"{I['id']}: word '{w}' ({li}) too close to the pause ({a:.2f}–{b:.2f} s, pause {pause:.2f} s) — mid-phrase"); break
         brk.append(rec)
     # music
     M = np.zeros(n, np.float32); mus = []
@@ -221,6 +222,9 @@ def selftest():
     tm = {"lines": {"L1": {"w": [["one", 0.05, 1.2], ["two", 1.3, 4.0]]}}}
     r6, _ = mix_cut(script, voice, "lesson", d, d, timings=tm)
     T.check("a word across the pause (timings) → error", any("mid-phrase" in e for e in r6["errors"]), r6["errors"])
+    near = lambda e: mix_cut(script, voice, "lesson", d, d, timings={"lines": {"L2": {"w": [["one", 0.05 - e, 1.2], ["two", 1.3, 2.0]]}}})[0]["errors"]  # noqa: E731
+    T.check("a word timed 0–80 ms before its sound (aligner) → no error", not near(0.005) and not near(0.02) and not near(0.08), (near(0.005), near(0.08)))
+    T.check("a word timed 150 ms before its sound → error", any("mid-phrase" in e for e in near(0.15)), near(0.15))
     # full run with loudness + dry run
     R.jsave(d / "voice.json", voice); R.jsave(d / "script.json", script)
     out = d / "o"; out.mkdir()

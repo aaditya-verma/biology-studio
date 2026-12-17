@@ -201,7 +201,15 @@ def selftest():
         got = {ln["id"]: (ln["s"], ln["e"]) for s in SH.timeline(cut, tf) for ln in s["lines"]}
         off = max(abs(a - b) for i in want for a, b in zip(want[i], got[i]))
         T.check(f"line length ({method}): picture and sound agree on every line within 5 ms", got.keys() == want.keys() and off < 0.005, f"{off:.4f} s")
-    # 5. compare
+    # 5. whole frames: over every cut the picture stays within half a frame of the sound (shots are cut on the cut's timeline)
+    for cut, ls in sc["scripts"].items():
+        tf = T.tmp / f"{cut}-drift.json"
+        R.jsave(tf, {"lines": {L["id"]: {"w": [], "measured_s": round(2 + (0.7137 * k) % 1.9, 4)} for k, L in enumerate(ls)}})
+        f, off = 0, 0.0
+        for s in SH.timeline(cut, tf):
+            off = max(off, abs(f - s["start"] * SH.FPS)); f += SH.shot_info(cut, s["id"], tf)["frames"]; off = max(off, abs(f - s["end"] * SH.FPS))
+        T.check(f"picture drift ({cut}): every shot starts and ends within half a frame of the sound", off <= 0.5 + 1e-6, f"{off:.2f} frames")
+    # 6. compare
     A = {"method": "tts", "lines": {"L01": {"w": [["a", 0.0, 0.1], ["b", 0.5, 0.6]]}}}
     B = {"method": "ctc", "lines": {"L01": {"w": [["a", 0.02, 0.1], ["b", 0.44, 0.6]]}}}
     c = compare(A, B)

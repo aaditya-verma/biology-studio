@@ -55,7 +55,9 @@ def jload(p):
 
 # ------------------------------------------------------------------------------------------------------------- timing + plan
 def timeline(cut, timings=None):
-    """[{id, start, dur, lines:[{id, s, e, words}]}] for one cut, in edit order, from script.json + word timings"""
+    """[{id, start, end, dur, frames, lines:[{id, s, e, words}]}] for one cut, in edit order, from script.json + word timings.
+    Shots are cut at the whole frames nearest to their start and end on the cut's timeline (not each length rounded on its own),
+    so in the finished cut the picture is never more than half a frame from the sound."""
     sc = jload(EP / "script.json")["scripts"][cut]
     T = jload(timings or TIMINGS)["lines"]
     shots, t = [], 0.0
@@ -66,7 +68,9 @@ def timeline(cut, timings=None):
             shots.append({"id": ln["shot"], "start": t, "lines": []})
         shots[-1]["lines"].append({"id": ln["id"], "s": t, "e": t + d, "words": [[w, t + a, t + b] for w, a, b in (m or {}).get("w", [])], "text": ln["text"]})
         t += d + ln["hold"]
-        shots[-1]["dur"] = t - shots[-1]["start"]
+        shots[-1].update(end=t, dur=t - shots[-1]["start"])
+    for s in shots:
+        s["frames"] = max(1, round(s["end"] * FPS) - round(s["start"] * FPS))
     return shots
 
 
@@ -82,7 +86,7 @@ def shot_info(cut, shot, timings=None):
         rx = re.compile(WORD.get(lb, "$^"), re.I)
         w = next((w for w in words if rx.search(w[0])), None)
         on[lb] = round(w[1] - s["start"], 3) if w else None      # None = not spoken in this shot (named before, or shown by state)
-    s.update(meta=meta, labels=labels, onset=on, frames=max(1, round(s["dur"] * FPS)))
+    s.update(meta=meta, labels=labels, onset=on)
     return s
 
 

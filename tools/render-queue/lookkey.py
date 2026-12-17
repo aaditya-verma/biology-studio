@@ -2,7 +2,9 @@
 The look key is a hash of everything tools/look-dev/shots.py reads for ONE shot that changes its picture: the shot's render.json entry
 (without `overlay`, cameras resolved to the one camera), the shared trace (only if the shot uses it), env_seed, its shots.json entry, its
 scene files, its length, line starts and label onsets, camera, samples, seed, grade, R1A_TUNE and the render code.
-Not in it: frame size, fps, step, preview, and everything that belongs to another shot — so 720p gate stills match a 1080p final.
+Not in it: frame size, fps, step, preview, and what another shot shows — so 720p gate stills match a 1080p final.
+One thing reaches later shots: shots are cut on the cut's timeline, so a line whose length changes can make a later shot one frame
+longer or shorter, and then that shot's key changes too. Earlier shots never change.
 The full shots.py scene_hash() goes into the manifest beside it (H7).
   python tools/render-queue/lookkey.py --shot S13 --cut lesson --cam lesson [--timings FILE] [--debug]     print one key (and its parts)"""
 import contextlib, hashlib, importlib.util, io, json, os, sys

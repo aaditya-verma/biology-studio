@@ -163,6 +163,26 @@ def main():
     d["lines"][ids[0]]["measured_s"] += 0.5
     W.voice.write_text(json.dumps(d), encoding="utf-8")
     T.check("look key: a longer line in the shot changes it", key() != a)
+    old, first = W.voice.read_text(encoding="utf-8"), SW.timeline("lesson", W.voice)[0]["lines"][0]["id"]
+    d = json.loads(old)
+    d["lines"][ids[0]]["measured_s"] += 0.5 / 30      # S13 is now a whole number of frames and a half
+    was = json.dumps(d)
+    W.voice.write_text(was, encoding="utf-8")
+    later, n = key(), []
+    for add in [k / 120 for k in range(5)]:      # steps of a quarter frame in the cut's first line, long before S13
+        d = json.loads(was)
+        d["lines"][first]["measured_s"] += add
+        W.voice.write_text(json.dumps(d), encoding="utf-8")
+        n.append((SW.shot_info("lesson", "S13", W.voice)["frames"], key()))
+    W.voice.write_text(was, encoding="utf-8")
+    T.check("look key: a longer line in an earlier shot moves this one by a frame at most, and then the key changes", max(f for f, _ in n) - min(f for f, _ in n) == 1
+            and n[0][1] == later and all(k != later for f, k in n if f != n[0][0]), [f for f, _ in n])
+    d = json.loads(was)
+    after = key(PLAIN)                                # PLAIN comes after S13
+    d["lines"][SW.shot_info("lesson", PLAIN, W.voice)["lines"][0]["id"]]["measured_s"] += 0.25
+    W.voice.write_text(json.dumps(d), encoding="utf-8")
+    T.check("look key: a longer line never changes an earlier shot", key(PLAIN) != after and key() == later)
+    W.voice.write_text(old, encoding="utf-8")
     real = SW.shot_info
     a, b = key(), []
     for ch in (lambda i: {**i, "onset": {k: (v or 0) + 0.2 for k, v in i["onset"].items()}}, lambda i: {**i, "labels": [*i["labels"], "x"]}):

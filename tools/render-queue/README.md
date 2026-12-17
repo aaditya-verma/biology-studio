@@ -1,6 +1,6 @@
 # tools/render-queue — the render queue (RQ, D-123)
 
-*(Purpose: how the laptop GPU renders S1E01 shots one after another, with gate checks, resume, a temperature pause and a live page. Updated: 17 Dec 2026 · Bio · Build · RQ render queue — new.)*
+*(Purpose: how the laptop GPU renders S1E01 shots one after another, with gate checks, resume, a temperature pause and a live page. Updated: 17 Dec 2026 · Bio · Fix · picture drift + pause check (look key: a line length can move later shots by a frame). Before: 17 Dec 2026 · Bio · Build · RQ render queue — new.)*
 
 **Not tested with real Blender, a real hot GPU or a real crash or restart.** The selftest uses a stand-in renderer and a sensor file (the temperature and program readings themselves were read once on the laptop, 17 Dec 2026). **R1b runs the smoke test below first**; a bug → stop, lock-lane Fix.
 
@@ -31,7 +31,7 @@ Final voice → `timing.py` → `shots.py --check --timings FINAL` → draft →
 2. A **final** starts only with a G-Art **and** a G-Sci pass for the shot's current look. The newest verdict per gate counts. A verdict needs stills of at least 720 px on the shorter side, not preview ones. There is no override.
 3. If the look changes later, the stills render again by themselves, the final goes back to *waiting for a review*, and its old frames move to `old/` when it renders again. A later `fail` verdict also takes a finished final back; its frames stay. In both cases `shots-log.json` gets an error, so `renditions.py` refuses the cut. The runner keeps that error up to date, also for a removed job.
 
-**Look key** (`lookkey.py`; `python tools/render-queue/lookkey.py --help`): everything `shots.py` reads for that shot and camera: its `render.json` entry without `overlay`, the shared `trace` if the shot draws the cell, `env_seed`, its `shots.json` entry, its scene files, length, line starts, label onsets, samples, seed, grade, `R1A_TUNE` and the render code. Frame size is left out, so 720p stills can pass a 1080p final. Any edit of the shot's `shots.json` entry counts, also its text. The Blender version is not in it (it is in the manifest). An edit to another shot changes nothing. **An edit to `shots.py`, `scene.py` or `disc.py` changes every look**: all shots go back to the gate.
+**Look key** (`lookkey.py`; `python tools/render-queue/lookkey.py --help`): everything `shots.py` reads for that shot and camera: its `render.json` entry without `overlay`, the shared `trace` if the shot draws the cell, `env_seed`, its `shots.json` entry, its scene files, length, line starts, label onsets, samples, seed, grade, `R1A_TUNE` and the render code. Frame size is left out, so 720p stills can pass a 1080p final. Any edit of the shot's `shots.json` entry counts, also its text. The Blender version is not in it (it is in the manifest). An edit to another shot changes nothing, with one exception: **a new length of a spoken line can make later shots one frame longer or shorter**, so their look ids change too (about a third of the later shots per changed line, G-Eng simulation 17 Dec 2026; earlier shots never change). So finish the voice of the whole cut before the gate stills. **An edit to `shots.py`, `scene.py` or `disc.py` changes every look**: all shots go back to the gate.
 
 ## Job file
 Drop it into `<Studio home>\render-queue\inbox\` as `*.json`, or use `--add`.

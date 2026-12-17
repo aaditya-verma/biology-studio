@@ -1,6 +1,6 @@
 # tools/look-dev — the Blender look + the S1E01 shot builder
 
-*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
+*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
 
 GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Changes after R1a go through a lock-lane Fix.
 
