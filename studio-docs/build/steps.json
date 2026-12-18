@@ -5,7 +5,7 @@
  "owner": "Aaditya",
  "collaborator": "Professor",
  "calendar": {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "off": [], "note": "Your time for chats per day, Mon…Sun, in minutes (EDIT; W2.q1). Dates are estimates: they move with today, status and runs."},
- "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "L3", "GATE", "K3", "K4", "V5a", "V5b", "V5c", "V5d", "V5e", "W5b"],
+ "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "L3", "GATE", "K3", "K4", "V5a", "V5b", "V5c", "V5d", "V5e", "W5b"],
  "surfaces": {"on": ["Code", "Cowork", "split"], "traits": ["tests", "connectors", "artifacts", "owner"], "rules": [{"if": {"uses": "prof"}, "on": ["Cowork", "Code"], "warn": ["Code"], "why": "the Professor's chats: Cowork by default, Code allowed with a warning (W3.q1)"}, {"if": {"uses": "gpu"}, "on": "Code", "hard": true, "why": "renders on the laptop GPU: desktop app with the laptop shell on"}, {"if": {"trait": "tests"}, "on": "Code", "hard": true, "why": "runs the tests and repo tools"}, {"if": {"files_over": 15}, "on": "Code", "hard": true, "why": "touches more than 15 files"}, {"if": {"lock": true}, "on": "Code", "hard": true, "why": "takes the build lock: changes app or tools, runs the checks, pushes"}, {"if": {"trait": "connectors"}, "on": "Cowork", "split": true, "why": "needs connectors (PubMed, Drive, GitHub web, …)"}, {"if": {"trait": "artifacts"}, "on": "Cowork", "split": true, "why": "makes or reads an artifact or design canvas"}, {"if": {"trait": "owner"}, "on": "Cowork", "split": true, "why": "an owner check or review with you"}, {"if": {"type": ["Build", "Fix", "Content", "Episode"]}, "on": "Code", "why": "edits repo files and runs the validators before the commit (a tie goes to Code — W3 answer 2)"}, {"if": {"type": ["Research", "Ideation", "Review"]}, "on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough (a tie goes to Cowork — W3 answer 2)"}], "note": "Where each chat runs (W3 D-080, W3F). Code · Cowork · split (a Code part + a Cowork part joined by run.handoff). The first matching rule gives the suggestion; a `hard` rule (GPU, tests, > 15 files, the lock) makes Code required — Cowork is then an error; a hard rule + a `split` rule (connectors, artifacts, owner) → split. `warn` = allowed but warned (the Professor on Code). Steps add `traits`/`files` to their `run` so the rules can see them. EDIT here; check.py --write fills a missing `run`."},
  "steps": [
   {
@@ -1578,12 +1578,36 @@
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
+   "id": "HSF",
+   "title": "HSF host shots — kit v8 renders S1E01's S01, S24 and the SS1 cut-in",
+   "type": "Fix",
+   "chat": "Bio · Fix · S1E01 host shots",
+   "status": "in progress",
+   "needs": ["M1V8"],
+   "unblocks": ["R1b"],
+   "lock": true,
+   "gates": {"G-Eng": "open", "G-Art": "open", "G-A11y": "open"},
+   "check": null,
+   "decisions": ["D-110", "D-117", "D-121", "D-123"],
+   "prompt": null,
+   "log": "—",
+   "todo": [
+    "From R1b's to-do 'Host shots (M1V8, 16 Dec 2026)': make tools/m1b-host (kit v8) render the real S01, S24 and SS1's cut-in, not just the M1b test shot — N1 cameras cam_lesson 16:9 + cam_short 9:16, book closed in S01, Thoma voice timings, neutral key in SS1; debug flags + edit hooks (RULES I5–I6)",
+    "Test: one Eevee 360p preview per shot + one Cycles still each; G-Art + G-A11y by a fresh reviewer. No anatomy shots, no voice changes"
+   ],
+   "inputs": [],
+   "uses": ["gpu"],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · S1E01 host shots", "by": "Aaditya", "start": "2026-12-18 08:03", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, laptop clone, build lock + short GPU test); open run; start HEAD c22a1cd (= origin/main, tree clean, stash empty); checks run 50175668059 green on c22a1cd; git fsck clean; GPU idle (P8, 1 %, no Blender)"}],
+   "run": {"on": "Code", "why": "edits the host kit (lock lane) and renders a short test on the laptop GPU"}
+  },
+  {
    "id": "R1b",
    "title": "R1b render — Cycles, voice, mix, captions, renditions",
    "type": "Build",
    "chat": "Bio · Build · R1b render",
    "status": "planned",
-   "needs": ["P1", "M1", "P1F", "R1T", "R1F", "R1a", "RQ"],
+   "needs": ["P1", "M1", "P1F", "R1T", "R1F", "R1a", "RQ", "HSF"],
    "unblocks": ["L3"],
    "lock": false,
    "gates": {"G-Eng": "open", "G-A11y": "open", "G-Learn": "open"},
@@ -2175,7 +2199,7 @@
    "chat": "Bio · Build · M1b v8 install",
    "status": "done",
    "needs": ["M1b", "LD1"],
-   "unblocks": [],
+   "unblocks": ["HSF"],
    "lock": true,
    "gates": {"G-Art": "pass", "G-A11y": "pass", "G-Eng": "pass"},
    "check": null,
