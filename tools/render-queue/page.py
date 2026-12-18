@@ -112,6 +112,12 @@ def render(v, pic=False):
     temp = n.get("temp") if st != "off" else None
     facts = [("GPU temperature", f"{temp} °C" if temp is not None else "Not read"), ("Pauses at", f"{cfg['pause_c']} °C"), ("Starts again at", f"{cfg['resume_c']} °C")]
     now = f'<p class="big" id="state">{STATE.get(st, esc(st))}</p>' + (f"<p>{esc(why)}</p>" if why and st != "rendering" else "")
+    cool = n.get("cool") if st != "off" else None
+    if cool:      # RQC: the cool-down after a heat pause
+        left = ("Starts after the piece in progress ends" if cool["rendering"] else f"At least {cool['left_s']} s more, and until {cool['resume_c']} °C" if cool["left_s"]
+                else f"Waits until {cool['resume_c']} °C")
+        now += f'<p id="cool"><b>Cooling down.</b> {esc(left)}.{line("Heat pause since " + when(cool["since"]) + ", hottest " + str(cool["peak_c"]) + " °C")}</p>'
+        facts += [("Cool-down", f"at least {cool['min_s']:g} s")]
     links = [f'<a id="l-failed" href="#stopped"><b class="bad">{count(fails, "job", "jobs")} failed</b></a>'] if fails else []
     links += [f'<a id="l-blocked" href="#stopped">{count(len(v["blocked"]), "job", "jobs")} can\'t start</a>'] if v["blocked"] else []
     links += [f'<a id="l-gate" href="#gate">{count(len(v["gate"]), "job waits", "jobs wait")} for a review</a>'] if v["gate"] else []
@@ -143,6 +149,11 @@ def render(v, pic=False):
     day = v["finished_day"]
     summ = "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{esc(b)}</dd></div>" for a, b in (
         ("Finished", count(len(day), "job", "jobs")), ("Failed", fails), ("Waiting for a review", len(v["gate"])), ("Rendering time", hm(v["hours"])), ("Not rendering", hm(sum(v["idle"].values()))))) + "</dl>"
+    hd = v.get("heat_day") or []
+    if hd:
+        waits = [r["wait_s"] for r in hd if not r.get("after_restart")]      # a pause that outlasted a stopped runner is not a wait
+        summ += (f'<p id="heat">{count(len(hd), "heat pause", "heat pauses")}, hottest {max(r["peak_c"] for r in hd)} °C' + (f', longest wait {hm(max(waits) / 3600)}' if waits else "") + '.'
+                 f'{line("Last: " + when(hd[-1]["start"]) + " to " + when(hd[-1]["end"]) + ", " + str(hd[-1]["peak_c"]) + " °C at its hottest")}</p>')
     if v["idle"]:
         summ += "<h3>Why it was not rendering</h3><ul>" + "".join(f"<li>{esc(plain(k))}: <b>{hm(h)}</b></li>" for k, h in sorted(v["idle"].items(), key=lambda x: -x[1])) + "</ul>"
     summ += "<h3>Nights left for the finals</h3>"
@@ -193,7 +204,9 @@ def samples():
             "idle": {"GPU too hot (pause at 84 °C, go on at 74 °C)": 0.4, "another program is using the GPU": 1.2}, "cuts": [{"cut": "lesson", "cam": "short", "size": [1080, 1920], "frames_left": 8000, "hours": 9.1,
             "nights": 1.1, "guess": True, "shots_done": 3, "shots": 20, "not_added": 3}], "finished_day": [J(f"S2{i}", status="done", finished="2026-12-17 03:10:00", copied="ok") for i in range(9)], "fake": True, "inbox": 0}
     none = {**full, "now": {}, "current": None, "next": [], "gate": [], "blocked": [], "parked": [], "refused": [], "ready": 0, "hours": 0, "idle": {}, "cuts": [], "finished_day": [], "fake": False}
-    hot = {**none, "now": {"state": "paused", "why": "GPU too hot (pause at 84 °C, go on at 74 °C)", "temp": 86, "newest": {"shot": "SS2", "cut": "short", "kind": "draft", "frame": 9, "t": 2, "size": [1080, 1920]}}, "next": full["next"]}
+    hot = {**none, "heat_day": [{"start": "2026-12-18 19:40:00", "end": "2026-12-18 19:42:05", "peak_c": 89, "wait_s": 125.0}],
+           "now": {"state": "paused", "why": "GPU too hot: cooling down (pause at 84 °C, go on at 74 °C after at least 90 s)", "temp": 86,
+                   "cool": {"since": "2026-12-18 20:01:00", "cause": "kill_c", "peak_c": 88, "left_s": 47, "min_s": 90, "resume_c": 74, "kills": 1, "rendering": False}, "newest": {"shot": "SS2", "cut": "short", "kind": "draft", "frame": 9, "t": 2, "size": [1080, 1920]}}, "next": full["next"]}
     off = {**full, "now": {"state": "off", "why": "the runner ended without saying so: a crash or a restart"}, "current": None, "fake": False}
     return {"full": full, "empty": none, "paused": hot, "off": off}
 

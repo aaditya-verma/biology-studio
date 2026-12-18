@@ -24,9 +24,11 @@ from shots_render import CLIP_CRF  # noqa: E402
 
 # EDIT: settings. A file <Studio home>/render-queue/settings.json with any of these keys wins over this table (no repo edit needed).
 SETTINGS = {
-    "pause_c": 84,            # RQ.q1: GPU at or over this → pause (5 °C under the slowdown point worked out from nvidia-smi, 17 Dec 2026)
-    "resume_c": 74,           # RQ.q1: … go on at or under this
-    "kill_c": 88,             # at or over this the range is stopped at once, not at its end
+    # EDIT: heat. pause_c, resume_c and kill_c are the owner's settings decision (RQ.q1, RQC): change them only with the owner's OK.
+    "pause_c": 84,            # EDIT: RQ.q1: GPU at or over this → heat pause at the end of the range (5 °C under the slowdown point worked out from nvidia-smi, 17 Dec 2026)
+    "resume_c": 74,           # EDIT: RQ.q1: … go on only at or under this, and only after cool_min_s
+    "kill_c": 88,             # EDIT: at or over this the range is stopped at once, not at its end (also a heat pause)
+    "cool_min_s": 90,         # EDIT: RQC: after a heat pause wait at least this long, counted from when Blender stopped, AND until resume_c; 60–120 s (never under COOL_FLOOR_S on the real GPU)
     "busy_pct": 25,           # RQ.q2: another program using this share of the GPU …
     "busy_for_s": 20,         # … for this long → pause
     "quiet_for_s": 300,       # … and go on after this long without it
@@ -53,6 +55,7 @@ GUESS = {"cycles": 4.0, "eevee": 1.0}      # s/frame before anything is measured
 # what the runner adds to a job (everything else in it is the job itself)
 RUN_KEYS = {"status", "added", "fails", "total_fails", "why", "done_frames", "total", "wall_s", "timed", "start_s", "changed", "look_key", "frame_key",
             "finished", "finished_t", "copied", "copy_at", "halve", "wait_t", "waits"}
+COOL_FLOOR_S = 60     # RQC: a run on the real GPU refuses a cool_min_s under this (the queue must never go on seconds after a heat pause)
 GIVE_UP = 60          # turns in a row with a file or drive that can't be used, then --until-empty ends with an error
 DEBUG = False
 
@@ -100,7 +103,9 @@ def find_home(arg):
     raise Refuse("Studio home not found (a folder with handoff/ and repo/): use --home or BIO_STUDIO_HOME")
 
 
-def settings(base):
+def settings(base, fake):
+    """SETTINGS + settings.json. fake=False (the real GPU sensors) also refuses a cool-down under COOL_FLOOR_S; fake=True only for test
+    sensors and for commands that only read (--status, --gate)."""
     s = dict(SETTINGS)
     p = base / "settings.json"
     try:
@@ -121,12 +126,14 @@ def settings(base):
     s["range_max"] = max(1, int(s["range_max"]))
     if not s["resume_c"] < s["pause_c"] <= s["kill_c"]:
         raise Refuse("settings: resume_c must be under pause_c, and kill_c not under pause_c")
+    if not fake and s["cool_min_s"] < COOL_FLOOR_S:
+        raise Refuse(f"settings: cool_min_s {s['cool_min_s']} is under {COOL_FLOOR_S} s: the GPU would go on seconds after a heat pause (RQC)")
     return s
 
 
-def settings_or_old(base, old, warn):
+def settings_or_old(base, old, warn, fake):
     try:
-        s = settings(base)
+        s = settings(base, fake)
         warn.pop("settings", None)
         return s
     except (Refuse, OSError) as e:
@@ -377,6 +384,23 @@ class Store:
         tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         os.replace(tmp, self.inbox / (name + ".json"))
 
+    def heat(self, since):
+        """Heat pauses that ended since a moment (heat.jsonl: start, peak, end, wait; RQC)."""
+        try:
+            with open(self.base / "heat.jsonl", "rb") as f:
+                f.seek(0, 2)
+                f.seek(max(0, f.tell() - 200_000))
+                text = f.read().decode("utf-8", errors="replace")
+        except FileNotFoundError:
+            return []
+        out = []
+        for line in text.splitlines():
+            with contextlib.suppress(ValueError, KeyError, TypeError, AttributeError):
+                r = json.loads(line)
+                if r["t1"] >= since and all(k in r for k in ("start", "end", "peak_c", "wait_s")):
+                    out.append(r)
+        return out
+
     def events(self, since):
         """The time line since a moment (one line a minute, so the last 600 kB hold several days)."""
         out = []
@@ -402,7 +426,7 @@ class Runner:
     def __init__(self, SH, store, sens, blender, only=None, until_empty=False, live_dir=None):
         self.SH, self.st, self.X, self.blender, self.only, self.until_empty = SH, store, sens, blender, only, until_empty
         self.live = Path(live_dir or L.OUT)
-        self.cfg = settings(store.base)
+        self.cfg = settings(store.base, bool(sens.fake))
         self.s = None
         self.good = {}            # (path, mtime, size) → is the PNG whole
         self.kcache = {}
@@ -410,7 +434,7 @@ class Runner:
         self.span = None          # running entry of events.jsonl: [kind, why, job, t0]
         self.copies, self.copied, self.halt_copy = queue.Queue(), queue.Queue(), threading.Event()
         self.busy_since = self.quiet_since = None
-        self.hot = self.busy = False
+        self.busy = False
         self.warn = {}
         self.taken = set()        # inbox files read, not yet safe in state.json
         self.errs = {}            # shots.py --check per voice file: (signature, lines)
@@ -436,7 +460,7 @@ class Runner:
             return
         self.shown, self.page_at = what, t
         self.s["now"] = {"newest": (self.s.get("now") or {}).get("newest"), **cur, "pid": os.getpid(), "at": now(), "t": t, "temp": self.X.temp(),
-                         "warn": list(self.warn.values()), "only": sorted(self.only) if self.only else None}
+                         "warn": list(self.warn.values()), "only": sorted(self.only) if self.only else None, "cool": self.cool_view(t)}
         ok = self.save_state()
         try:
             import page as P
@@ -668,21 +692,68 @@ class Runner:
         return sorted(ready, key=lambda j: rank(j, self.order))
 
     # ---- pausing
-    def hold(self):
-        """Why the queue should not render right now, or None. Temperature and other programs have a gap between stop and go."""
-        c, t = self.cfg, self.X.temp()
+    @property
+    def hot(self):
+        return bool(self.s and self.s.get("heat"))
+
+    def heat_start(self, t, cause, job=""):
+        """A heat pause begins (cause: pause_c or kill_c). Kept in state.json, so a restart keeps the cool-down."""
+        h = self.s.get("heat")
+        if h:
+            h["peak_c"] = max(h["peak_c"], t)
+            if cause == "kill_c":
+                h["cause"], h["kills"] = "kill_c", h.get("kills", 0) + 1
+            return h
+        h = self.s["heat"] = {"t0": time.time(), "start": now(), "cause": cause, "job": job, "start_c": t, "peak_c": t, "stop_t": None, "kills": int(cause == "kill_c")}
+        say(f"HEAT PAUSE at {t} °C ({cause} {self.cfg[cause]} °C{', ' + job if job else ''}) · cools at least {self.cfg['cool_min_s']:g} s and until {self.cfg['resume_c']} °C")
+        return h
+
+    def heat_tick(self, t, rendering=False):
+        """Heat pause bookkeeping. It ends only when Blender has been stopped for cool_min_s AND the GPU reads resume_c or less."""
+        c, h, tt = self.cfg, self.s.get("heat"), time.time()
+        if not h:
+            if t is not None and t >= c["pause_c"]:
+                self.heat_start(t, "pause_c", self.span[2] if self.span and self.span[0] == "render" else "")
+            return
         if t is not None:
-            if t >= c["pause_c"]:
-                self.hot = True
-            elif t <= c["resume_c"]:
-                self.hot = False
+            h["peak_c"] = max(h["peak_c"], t)
+        if rendering:
+            return                      # the range in progress goes on to its end (or kill_c stops it); the cool-down starts after it
+        if h["stop_t"] is None:
+            h["stop_t"] = tt
+        cooled = tt - h["stop_t"]
+        if t is None or t > c["resume_c"] or cooled < c["cool_min_s"]:
+            return
+        row = {"start": h["start"], "cause": h["cause"], "job": h["job"], "start_c": h["start_c"], "peak_c": h["peak_c"], "kills": h.get("kills", 0),
+               "stopped": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(h["stop_t"])), "end": now(), "end_c": t, "wait_s": round(tt - h["t0"], 1),
+               "cool_s": round(cooled, 1), "after_restart": cooled > 10 * max(c["cool_min_s"], COOL_FLOOR_S), "cool_min_s": c["cool_min_s"], "pause_c": c["pause_c"], "resume_c": c["resume_c"], "kill_c": c["kill_c"], "t0": round(h["t0"], 1), "t1": round(tt, 1)}
+        with contextlib.suppress(OSError), open(self.st.base / "heat.jsonl", "a", encoding="utf-8") as f:
+            f.write("\n" + json.dumps(row, ensure_ascii=False) + "\n")      # the first \n closes a line a crash cut short
+        say(f"HEAT END at {t} °C · peak {h['peak_c']} °C · waited {row['wait_s']:.0f} s (cool-down {row['cool_s']:.0f} s, at least {c['cool_min_s']:g} s)")
+        self.s["heat"] = None
+
+    def cool_view(self, t=None):
+        """What the page shows while a heat pause lasts, or None."""
+        h = self.s.get("heat") if self.s else None
+        if not h:
+            return None
+        t = t or time.time()
+        left = None if h["stop_t"] is None else max(0.0, self.cfg["cool_min_s"] - (t - h["stop_t"]))
+        return {"since": h["start"], "cause": h["cause"], "peak_c": h["peak_c"], "left_s": None if left is None else round(left), "min_s": self.cfg["cool_min_s"],
+                "resume_c": self.cfg["resume_c"], "kills": h.get("kills", 0), "rendering": h["stop_t"] is None}
+
+    def hold(self, rendering=False):
+        """Why the queue should not render right now, or None. Temperature and other programs have a gap between stop and go;
+        after a heat pause also a minimum cool-down (RQC)."""
+        c, t = self.cfg, self.X.temp()
+        self.heat_tick(t, rendering)
         self.watch_others()
         if self.st.flag("pause"):
             return "paused by you"
         if t is None:
             return "the GPU temperature can't be read"
         if self.hot:
-            return f"GPU too hot (pause at {c['pause_c']} °C, go on at {c['resume_c']} °C)"
+            return f"GPU too hot: cooling down (pause at {c['pause_c']} °C, go on at {c['resume_c']} °C after at least {c['cool_min_s']:g} s)"
         if self.busy:
             return "another program is using the GPU"
         if shutil.disk_usage(self.st.home).free / 1e9 < c["min_free_gb"]:
@@ -751,14 +822,15 @@ class Runner:
             th.start()
             try:
                 while p.poll() is None and not stop:
-                    self.hold()      # keeps the memory of heat and other programs up to date; acted on after this range
+                    self.hold(rendering=True)      # keeps the memory of heat and other programs up to date; acted on after this range
                     t = self.X.temp()
                     if self.st.flag("now") and (self.st.flag("pause") or self.st.flag("stop")):
                         stop = "stopped"
                         say("Range stopped at once; it renders again later")
                     elif t is not None and t >= self.cfg["kill_c"]:
                         stop = "stopped"
-                        self.hot, j["halve"] = True, (j.get("halve") or 0) + 1
+                        self.heat_start(t, "kill_c", j["id"])
+                        j["halve"] = (j.get("halve") or 0) + 1
                         say(f"GPU at {t} °C (hard limit {self.cfg['kill_c']}): range stopped at once")
                     elif time.time() - got[1] > self.cfg["stall_s"]:
                         stop = f"no new frame for {self.cfg['stall_s']} s"
@@ -979,7 +1051,7 @@ class Runner:
     # ---- main loop
     def step(self):
         """One turn: take new files in, choose, render at most one range. Returns False when the runner should end."""
-        self.cfg = settings_or_old(self.st.base, self.cfg, self.warn)
+        self.cfg = settings_or_old(self.st.base, self.cfg, self.warn, bool(self.X.fake))
         if self.SH.code_hash() != self.SH.loaded_code:
             say("The render code (tools/look-dev) changed. Start the runner again so it reads the new code.")
             return False
@@ -990,7 +1062,7 @@ class Runner:
             return False
         ready = self.look_over()
         self.mark_changed()
-        why = self.hold() if ready else None
+        why = self.hold() if ready else self.heat_tick(self.X.temp())      # the cool-down also counts while nothing can render
         kind = "pause"
         if not ready:
             waits = sum(j["status"] in ("gate", "blocked") for j in self.s["jobs"].values())
@@ -1067,7 +1139,8 @@ class Runner:
                 j["copied"] = None
         th = threading.Thread(target=self.copier, daemon=True)
         th.start()
-        say(f"RUN {self.st.base} · pause at {self.cfg['pause_c']} °C, go on at {self.cfg['resume_c']} °C · {len(self.s['jobs'])} job(s)" + (" · TEST SENSORS" if self.X.fake else ""))
+        say(f"RUN {self.st.base} · pause at {self.cfg['pause_c']} °C, go on at {self.cfg['resume_c']} °C after at least {self.cfg['cool_min_s']:g} s, stop at once at {self.cfg['kill_c']} °C · {len(self.s['jobs'])} job(s)"
+            + (f" · a heat pause since {self.s['heat']['start']} goes on" if self.hot else "") + (" · TEST SENSORS" if self.X.fake else ""))
         why, bad = "stopped", 0
         try:
             while True:
@@ -1192,12 +1265,20 @@ def view(SH, store, s, cfg, runner=None, at=None):
             "blocked": by("blocked"), "parked": by("parked"), "done": sorted(by("done"), key=lambda j: j.get("finished_t", 0), reverse=True), "refused": s.get("refused", []),
             "ready": len({(j["cut"], j["shot"]) for j in by("queued", "running") if j["kind"] == "final"}), "hours": hours, "idle": idle, "cuts": cuts,
             "finished_day": [j for j in by("done") if j.get("finished_t", 0) >= day], "fake": bool(runner and runner.X.fake),
-            "inbox": len(list(store.inbox.glob("*.json"))) if store.inbox.exists() else 0}
+            "inbox": len(list(store.inbox.glob("*.json"))) if store.inbox.exists() else 0, "heat_day": store.heat(day)}
 
 
 def status_text(v):
     n = v["now"]
     out = [f"Render queue: {n.get('state') or 'never started'}" + (f" ({n['why']})" if n.get("why") else "") + (f" · GPU {n['temp']} °C" if n.get("temp") is not None and n.get("state") != "off" else "")]
+    cool = n.get("cool") if n.get("state") != "off" else None
+    if cool:
+        out.append(f"  heat     pause since {cool['since']} · peak {cool['peak_c']} °C · " + ("the range in progress ends first" if cool["rendering"] else
+                   f"at least {cool['left_s']} s more and until {cool['resume_c']} °C" if cool["left_s"] else f"waits for {cool['resume_c']} °C"))
+    if v.get("heat_day"):
+        hd = v["heat_day"]
+        waits = [r["wait_s"] for r in hd if not r.get("after_restart")]      # a pause that outlasted a stopped runner is not a wait
+        out.append(f"  heat     {len(hd)} heat pause(s) in 24 h · hottest {max(r['peak_c'] for r in hd)} °C" + (f" · longest wait {max(waits):.0f} s" if waits else "") + f" · last ended {hd[-1]['end']}")
     if v["current"]:
         c = v["current"]
         out.append(f"  now      {c['id']} · frame {n.get('frame', c['done_frames'])} of {c['total']}" + (f" · {v['s_per_frame']:.2f} s/frame" if v["s_per_frame"] else ""))
@@ -1266,7 +1347,7 @@ def cmd_gate(SH, st, a):
     if not js:
         raise Refuse(f"no finished gate stills for {a.gate} ({a.cut}, cam_{cam}): the gate judges Cycles stills (D-117 b)")
     j = max(js, key=lambda j: j["finished_t"])
-    small = settings(st.base)["gate_min_px"]
+    small = settings(st.base, True)["gate_min_px"]      # reads only
     if min(j["size"]) < small:
         raise Refuse(f"these stills are only {j['size'][0]}x{j['size'][1]}: a verdict needs at least {small} on the shorter side")
     if keys(SH, j)[0] != j["look_key"]:
@@ -1282,7 +1363,7 @@ def cmd_gate(SH, st, a):
 
 
 def cmd_run(SH, st, a, sens, blender):
-    cfg, only = settings(st.base), set(a.only.split(",")) if a.only else None
+    cfg, only = settings(st.base, bool(sens.fake)), set(a.only.split(",")) if a.only else None
     if a.dry_run:
         r = Runner(SH, st, sens, blender, only)
         r.s = st.load()
@@ -1378,7 +1459,7 @@ def main(argv=None):
             return 0
         SH = K.load_shots(a.shots_py or ROOT / "tools" / "look-dev" / "shots.py")
         if a.status:
-            v = view(SH, st, st.load(), settings(st.base))
+            v = view(SH, st, st.load(), settings(st.base, True))      # reads only
             if a.only:
                 for k in ("next", "gate", "blocked", "parked", "done"):
                     v[k] = [j for j in v[k] if {j["id"], j["shot"]} & set(a.only.split(","))]

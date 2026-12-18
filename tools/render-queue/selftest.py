@@ -57,7 +57,8 @@ class World:
 
     def settings(self, **k):
         self.q.mkdir(exist_ok=True)
-        (self.q / "settings.json").write_text(json.dumps({"poll_s": 0.05, "range_max": 10, "min_free_gb": 0, "busy_for_s": 0.3, "quiet_for_s": 0.5, "gate_min_px": 0, "open_file_s": 1, "copy_to": str(self.backup / "renders"), **k}))
+        (self.q / "settings.json").write_text(json.dumps({"poll_s": 0.05, "range_max": 10, "min_free_gb": 0, "busy_for_s": 0.3, "quiet_for_s": 0.5, "gate_min_px": 0, "open_file_s": 1, "copy_to": str(self.backup / "renders"),
+                                                         "cool_min_s": 0, **k}))
 
     def cmd(self, *a):
         r = subprocess.run([sys.executable, str(HERE / "rq.py"), *map(str, a), *self.args], env=self.env, capture_output=True, text=True, encoding="utf-8", timeout=600)
@@ -513,6 +514,94 @@ def main():
     T.check("no temperature reading → pause, not a blind render", none and not any(" S08 " in x for x in W.rendered()))
     T.check("another program on the GPU at the start → the runner refuses", (W.sense(others={"game.exe": 60}), W.cmd("--run"))[1][0] == 3)
 
+    # ---- RQC: cool-down after a heat pause (fake sensor: heat spike, slow cooling, sensor missing)
+    W = World(T.tmp, "cool")
+    W.settings(cool_min_s=3)
+    W.stand(sleep=0.3)
+    W.add("draft", "S13")
+    p = W.start("--until-empty")
+    until(lambda: len(W.rendered()) >= 2)
+    W.sense(temp=90)
+    kill = until(lambda: "HEAT PAUSE" in W.out() and "hard limit 88" in W.out())
+    W.sense(temp=60)      # the R1b case: 2 s after the kill the GPU reads cool again
+    t1 = time.time()
+    until(lambda: W.state()["now"].get("cool") and W.state()["now"]["cool"]["left_s"] is not None, 10)
+    n, c = len(W.rendered()), W.state()["now"].get("cool") or {}
+    time.sleep(max(0, t1 + 2.0 - time.time()))
+    held = len(W.rendered()) == n and "too hot" in (W.state()["now"].get("why") or "")
+    went = until(lambda: len(W.rendered()) > n, 30)
+    gap = time.time() - t1
+    rows = [json.loads(x) for x in (W.q / "heat.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()] if (W.q / "heat.jsonl").exists() else []
+    T.check("heat spike: 88 °C stops the range; at 60 °C a moment later it still waits the minimum cool-down, then goes on", kill and held and went and gap >= 2.9
+            and c.get("cause") == "kill_c" and c.get("peak_c") == 90 and 0 < c.get("left_s", 0) <= 3, (kill, held, went, round(gap, 1), c, W.out()[-500:]))
+    T.check("heat log: one line per pause with start, peak, end and wait", len(rows) == 1 and rows[0]["peak_c"] == 90 and rows[0]["cause"] == "kill_c" and rows[0]["cool_s"] >= 3
+            and rows[0]["wait_s"] >= rows[0]["cool_s"] and rows[0]["end_c"] == 60 and {"start", "stopped", "end"} <= set(rows[0]) and "HEAT END" in W.out(), rows)
+    W.stand(sleep=0.02)
+    until(lambda: W.state()["now"].get("state") == "rendering")
+    W.sense(temp=85)      # slow cooling: over pause_c, then it takes long to come down
+    until(lambda: "too hot" in (W.state()["now"].get("why") or ""))
+    n = len(W.rendered())
+    W.sense(temp=87)
+    time.sleep(1.0)
+    W.sense(temp=80)
+    time.sleep(3.5)      # longer than cool_min_s, but still over resume_c
+    slow = len(W.rendered()) == n and "too hot" in (W.state()["now"].get("why") or "") and W.state()["now"]["cool"]["left_s"] == 0
+    W.sense(temp=75)
+    time.sleep(0.6)
+    slow = slow and len(W.rendered()) == n
+    W.sense(temp=74)
+    went = until(lambda: len(W.rendered()) > n, 20)
+    rows = [json.loads(x) for x in (W.q / "heat.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    T.check("slow cooling: the minimum time alone is not enough, it waits until 74 °C; the peak is the hottest reading", slow and went and len(rows) == 2 and rows[1]["peak_c"] == 87
+            and rows[1]["cause"] == "pause_c" and rows[1]["end_c"] == 74 and rows[1]["cool_s"] >= 4, (slow, went, rows[1:]))
+    W.cmd("--pause")
+    until(lambda: W.state()["now"].get("why") == "paused by you")
+    W.stand(sleep=0.3)
+    W.cmd("--resume")
+    until(lambda: W.state()["now"].get("state") == "rendering")
+    W.sense(temp=90)
+    until(lambda: "too hot" in (W.state()["now"].get("why") or ""))
+    W.sense(temp=None)      # sensor missing in the cool-down
+    gone = until(lambda: "can't be read" in (W.state()["now"].get("why") or ""))
+    n = len(W.rendered())
+    time.sleep(3.5)      # the cool-down time passes while nothing can be read
+    blind = len(W.rendered()) == n and "can't be read" in (W.state()["now"].get("why") or "")
+    W.sense(temp=60)
+    back = until(lambda: len(W.rendered()) > n, 20)
+    rows = [json.loads(x) for x in (W.q / "heat.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    T.check("sensor missing: no render while it can't be read, even after the cool-down; back at 60 °C → goes on and the pause is logged", gone and blind and back and len(rows) == 3
+            and rows[2]["end_c"] == 60, (gone, blind, back, len(rows)))
+    W.stand(sleep=0.3)
+    until(lambda: W.state()["now"].get("state") == "rendering")
+    W.sense(temp=90)
+    until(lambda: "HEAT PAUSE" in W.out()[-2000:] and "too hot" in (W.state()["now"].get("why") or ""))
+    W.cmd("--stop")
+    p.wait(60)
+    W.settings(cool_min_s=20)      # far longer than the runner's own start, also on a slow computer
+    W.sense(temp=60)
+    h = W.state().get("heat") or {}
+    p = W.start("--until-empty")
+    held = until(lambda: "too hot" in (W.state()["now"].get("why") or "") and W.state()["now"]["state"] == "paused" and W.state()["now"]["cool"]["left_s"] > 0, 30)
+    W.stand(sleep=0.02)
+    went = until(lambda: W.state()["now"].get("state") == "rendering", 40)
+    early = time.time() - (h.get("stop_t") or time.time())
+    W.cmd("--stop")
+    p.wait(60)
+    T.check("a restart in the cool-down keeps the heat pause and waits the rest of it, then goes on", h.get("stop_t") and held and went and early >= 19.5 and not W.state().get("heat"), (h, held, went, round(early, 1)))
+    status = W.cmd("--status")[1]
+    T.check("--status tells the heat pauses of the last 24 hours", "4 heat pause(s) in 24 h · hottest 90 °C" in status, status)
+    W.settings(cool_min_s=5)
+    rq_dir = W.q
+    try:
+        rq.settings(rq_dir, fake=False)
+        floor = False
+    except rq.Refuse as e:
+        floor = "cool_min_s" in str(e)
+    T.check("on the real GPU a cool-down under 60 s is refused (never go on within seconds)", floor and rq.settings(rq_dir, True)["cool_min_s"] == 5 and rq.SETTINGS["cool_min_s"] >= rq.COOL_FLOOR_S)
+    import page
+    hot = page.render(page.samples()["paused"])
+    T.check("page: the cool-down and the heat pauses of the last 24 hours are shown", "Cooling down." in hot and "At least 47 s more, and until 74" in hot and "1 heat pause, hottest 89" in hot, hot[:300])
+
     # ---- failures
     W = World(T.tmp, "fail")
     W.stand(fail=["S08"], fail_once=["S10"], black=["S12"], half={"S13": 5}, half_once=True)
@@ -538,7 +627,7 @@ def main():
     W.add("draft", "S11", "lesson", None, "--step", "30")
     W.start("--until-empty").wait(120)
     T.check("a missing backup drive is a warning, not a stop", W.job("S11")["status"] == "done" and any("not found" in w for w in W.state()["now"]["warn"]))
-    T.check("handoff/queue.json is never made", not any((T.tmp / w / "handoff/queue.json").exists() for w in ("main", "crash", "pause", "fail", "edits", "inbox")))
+    T.check("handoff/queue.json is never made", not any((T.tmp / w / "handoff/queue.json").exists() for w in ("main", "crash", "pause", "cool", "fail", "edits", "inbox")))
 
     # ---- summary sums
     st = rq.Store(T.tmp / "sum")

@@ -1,6 +1,6 @@
 # tools/render-queue — the render queue (RQ, D-123)
 
-*(Purpose: how the laptop GPU renders S1E01 shots one after another, with gate checks, resume, a temperature pause and a live page. Updated: 17 Dec 2026 · Bio · Fix · picture drift + pause check (look key: a line length can move later shots by a frame). Before: 17 Dec 2026 · Bio · Build · RQ render queue — new.)*
+*(Purpose: how the laptop GPU renders S1E01 shots one after another, with gate checks, resume, a temperature pause and a live page. Updated: 18 Dec 2026 · Bio · Fix · rq cool-down (RQC: a minimum cool-down after every heat pause, heat log, cool-down on the page). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (look key: a line length can move later shots by a frame). Before: 17 Dec 2026 · Bio · Build · RQ render queue — new.)*
 
 **Not tested with real Blender, a real hot GPU or a real crash or restart.** The selftest uses a stand-in renderer and a sensor file (the temperature and program readings themselves were read once on the laptop, 17 Dec 2026). **R1b runs the smoke test below first**; a bug → stop, lock-lane Fix.
 
@@ -57,16 +57,16 @@ The same id replaces the job and keeps good frames. Unknown keys are refused. On
 
 **Host shots** (S01, S24, SS1's cut-in) and the 2D diagram S21 are not rendered here. Run the host kit with the queue paused (`--pause`, wait for *Paused* on the page, render, `--resume`). A host-shot record added to `shots-log.json` by hand is kept.
 
-## Pauses (RQ.q1, RQ.q2)
+## Pauses (RQ.q1, RQ.q2, RQC)
 | Why | Pause | Go on |
 |---|---|---|
-| GPU temperature | 84 °C | 74 °C |
-| GPU far too hot | 88 °C: the range ends at once and renders again later; that job's ranges become half as long | 74 °C |
+| GPU temperature | 84 °C | 74 °C **and** at least 90 s after Blender stopped |
+| GPU far too hot | 88 °C: the range ends at once and renders again later; that job's ranges become half as long | 74 °C **and** at least 90 s after Blender stopped |
 | Another program | 25 % of the GPU for 20 s; Photoshop, After Effects, Premiere, Illustrator, Lightroom or another Blender from 5 % | 5 quiet minutes |
 | No temperature reading · under 30 GB free | at once | when it is back |
 | You | `--pause` | `--resume` |
 
-A pause starts at the end of the range in progress, so it can take about 2 minutes. This laptop's GPU slows itself down at about 89 °C (worked out from `nvidia-smi`, 17 Dec 2026). At the start the runner refuses if another program uses the GPU, the temperature can't be read, `pause_c` is not under the slowdown point, or under 30 GB is free.
+A pause starts at the end of the range in progress, so it can take about 2 minutes. **Cool-down (RQC, 18 Dec 2026):** after a heat pause the queue waits at least `cool_min_s` (90 s), counted from when Blender stopped, **and** until the GPU reads `resume_c` or less; a reading of 72 °C two seconds after 88 °C is not enough (R1b's SS4: nine stops in 3 min). The heat pause is kept in `state.json`, so a restart does not cut it short; with no temperature reading it never goes on. Each heat pause is one line in `<Studio home>\render-queue\heat.jsonl` (start, why, peak, when Blender stopped, end, wait, cool-down); `--status` and the page's *Last 24 hours* count them, and *Now* shows the cool-down left. A run on the real GPU refuses a `cool_min_s` under 60 s. This laptop's GPU slows itself down at about 89 °C (worked out from `nvidia-smi`, 17 Dec 2026). At the start the runner refuses if another program uses the GPU, the temperature can't be read, `pause_c` is not under the slowdown point, or under 30 GB is free.
 
 **EDIT:** `SETTINGS` at the top of `rq.py`, or without a repo edit `<Studio home>\render-queue\settings.json` with only the keys to change, e.g. `{"pause_c": 82}`. The runner reads it before every range; a bad file is a warning and the last good settings stay.
 
