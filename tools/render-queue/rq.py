@@ -25,9 +25,9 @@ from shots_render import CLIP_CRF  # noqa: E402
 # EDIT: settings. A file <Studio home>/render-queue/settings.json with any of these keys wins over this table (no repo edit needed).
 SETTINGS = {
     # EDIT: heat. pause_c, resume_c and kill_c are the owner's settings decision (RQ.q1, RQC): change them only with the owner's OK.
-    "pause_c": 84,            # EDIT: RQ.q1: GPU at or over this → heat pause at the end of the range (5 °C under the slowdown point worked out from nvidia-smi, 17 Dec 2026)
-    "resume_c": 74,           # EDIT: RQ.q1: … go on only at or under this, and only after cool_min_s
-    "kill_c": 88,             # EDIT: at or over this the range is stopped at once, not at its end (also a heat pause)
+    "pause_c": 82,            # EDIT: RQC.q1 (owner, 18 Dec 2026; was 84, RQ.q1): GPU at or over this → heat pause at the end of the range (7 °C under the ~89 °C slowdown point)
+    "resume_c": 72,           # EDIT: RQC.q1 (was 74): … go on only at or under this, and only after cool_min_s
+    "kill_c": 86,             # EDIT: RQC.q1 (was 88, only 1 °C under the slowdown point, now 3 °C under; R1b's SS4 reached 89): at or over this the range is stopped at once (also a heat pause)
     "cool_min_s": 90,         # EDIT: RQC: after a heat pause wait at least this long, counted from when Blender stopped, AND until resume_c; 60–120 s (never under COOL_FLOOR_S on the real GPU)
     "busy_pct": 25,           # RQ.q2: another program using this share of the GPU …
     "busy_for_s": 20,         # … for this long → pause

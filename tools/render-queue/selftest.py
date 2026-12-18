@@ -58,7 +58,7 @@ class World:
     def settings(self, **k):
         self.q.mkdir(exist_ok=True)
         (self.q / "settings.json").write_text(json.dumps({"poll_s": 0.05, "range_max": 10, "min_free_gb": 0, "busy_for_s": 0.3, "quiet_for_s": 0.5, "gate_min_px": 0, "open_file_s": 1, "copy_to": str(self.backup / "renders"),
-                                                         "cool_min_s": 0, **k}))
+                                                         "pause_c": 84, "resume_c": 74, "kill_c": 88, "cool_min_s": 0, **k}))      # the tests' temperatures were written for 84/74/88
 
     def cmd(self, *a):
         r = subprocess.run([sys.executable, str(HERE / "rq.py"), *map(str, a), *self.args], env=self.env, capture_output=True, text=True, encoding="utf-8", timeout=600)
@@ -598,6 +598,7 @@ def main():
     except rq.Refuse as e:
         floor = "cool_min_s" in str(e)
     T.check("on the real GPU a cool-down under 60 s is refused (never go on within seconds)", floor and rq.settings(rq_dir, True)["cool_min_s"] == 5 and rq.SETTINGS["cool_min_s"] >= rq.COOL_FLOOR_S)
+    T.check("defaults are the owner's RQC.q1 thresholds: pause 82, go on 72, stop at once 86 °C, under the slowdown point", (rq.SETTINGS["pause_c"], rq.SETTINGS["resume_c"], rq.SETTINGS["kill_c"]) == (82, 72, 86))
     import page
     hot = page.render(page.samples()["paused"])
     T.check("page: the cool-down and the heat pauses of the last 24 hours are shown", "Cooling down." in hot and "At least 47 s more, and until 74" in hot and "1 heat pause, hottest 89" in hot, hot[:300])
