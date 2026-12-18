@@ -5,7 +5,7 @@
  "owner": "Aaditya",
  "collaborator": "Professor",
  "calendar": {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "off": [], "note": "Your time for chats per day, Mon…Sun, in minutes (EDIT; W2.q1). Dates are estimates: they move with today, status and runs."},
- "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "L3", "GATE", "K3", "K4", "V5a", "V5b", "V5c", "V5d", "V5e", "W5b"],
+ "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "GATE", "K3", "K4", "V5a", "V5b", "V5c", "V5d", "V5e", "W5b"],
  "surfaces": {"on": ["Code", "Cowork", "split"], "traits": ["tests", "connectors", "artifacts", "owner"], "rules": [{"if": {"uses": "prof"}, "on": ["Cowork", "Code"], "warn": ["Code"], "why": "the Professor's chats: Cowork by default, Code allowed with a warning (W3.q1)"}, {"if": {"uses": "gpu"}, "on": "Code", "hard": true, "why": "renders on the laptop GPU: desktop app with the laptop shell on"}, {"if": {"trait": "tests"}, "on": "Code", "hard": true, "why": "runs the tests and repo tools"}, {"if": {"files_over": 15}, "on": "Code", "hard": true, "why": "touches more than 15 files"}, {"if": {"lock": true}, "on": "Code", "hard": true, "why": "takes the build lock: changes app or tools, runs the checks, pushes"}, {"if": {"trait": "connectors"}, "on": "Cowork", "split": true, "why": "needs connectors (PubMed, Drive, GitHub web, …)"}, {"if": {"trait": "artifacts"}, "on": "Cowork", "split": true, "why": "makes or reads an artifact or design canvas"}, {"if": {"trait": "owner"}, "on": "Cowork", "split": true, "why": "an owner check or review with you"}, {"if": {"type": ["Build", "Fix", "Content", "Episode"]}, "on": "Code", "why": "edits repo files and runs the validators before the commit (a tie goes to Code — W3 answer 2)"}, {"if": {"type": ["Research", "Ideation", "Review"]}, "on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough (a tie goes to Cowork — W3 answer 2)"}], "note": "Where each chat runs (W3 D-080, W3F). Code · Cowork · split (a Code part + a Cowork part joined by run.handoff). The first matching rule gives the suggestion; a `hard` rule (GPU, tests, > 15 files, the lock) makes Code required — Cowork is then an error; a hard rule + a `split` rule (connectors, artifacts, owner) → split. `warn` = allowed but warned (the Professor on Code). Steps add `traits`/`files` to their `run` so the rules can see them. EDIT here; check.py --write fills a missing `run`."},
  "steps": [
   {
@@ -1552,7 +1552,7 @@
    "chat": "Bio · Build · RQ render queue",
    "status": "done",
    "needs": ["LD1", "R1T", "R1a"],
-   "unblocks": ["R1b"],
+   "unblocks": ["RQC", "R1b"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-A11y": "pass"},
    "check": null,
@@ -1602,6 +1602,31 @@
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · S1E01 host shots", "by": "Aaditya", "start": "2026-12-18 08:03", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, laptop clone, build lock + short GPU test); open run; start HEAD c22a1cd (= origin/main, tree clean, stash empty); checks run 50175668059 green on c22a1cd; git fsck clean; GPU idle (P8, 1 %, no Blender); kit episode mode built (episode.py, m1b.py ep), Studio home tools\\m1b-host synced; Eevee 360p previews S01/S24/SS1 + 9:16 S01/S24 PASS, Cycles 720p stills S01/S24/SS1; gates G-Eng r2, G-Art r3, G-A11y r3 pass (fresh reviewer agents); SCRATCH voice only (no voice changes, no anatomy shots); checks run 50216953298 green on 97f6688; lock released", "end": "2026-12-18 08:55", "commit": "97f6688"}],
    "run": {"on": "Code", "why": "edits the host kit (lock lane) and renders a short test on the laptop GPU"}
+  },
+  {
+   "id": "RQC",
+   "title": "RQC rq cool-down — a real cool-down after a heat pause before R1b's finals",
+   "type": "Fix",
+   "chat": "Bio · Fix · rq cool-down",
+   "status": "in progress",
+   "needs": ["RQ"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open"},
+   "check": null,
+   "decisions": ["D-123"],
+   "prompt": null,
+   "log": "—",
+   "todo": [
+    "From R1b's run (18 Dec 2026): Short draft SS4 hit kill_c 88 °C 9 times in 3 min — read 72 °C 2 s later and went on at once each time; ranges shrank 60→7 frames, nvidia-smi peak 89 °C (one thermal slowdown flag). The 84/74 gap gives this laptop almost no cool-down",
+    "tools/render-queue/rq.py only: after a heat pause wait a minimum cool-down (60–120 s, a setting) AND until the GPU is at or under resume_c; log each pause (start, peak, end, wait); show the cool-down on the live page; settings in one table with # EDIT: notes",
+    "Suggest values; kill/pause/resume thresholds change only with the owner's OK (settings decision)",
+    "Selftest with the fake sensor: heat spike, slow cooling, sensor missing; --dry-run --debug; G-Eng by a fresh reviewer. R1b's finals wait for this row (not in R1b's needs: R1b is already in progress, its drafts and stills go on)"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · rq cool-down", "by": "Aaditya", "start": "2026-12-18 20:17", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\bio-rqc, not R1b's laptop clone; lock lane, no GPU); open run; start HEAD d56bf62 (= origin/main, tree clean), git fsck clean; lock free on origin; checks on d56bf62 still running at the start; R1b's open run untouched"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
    "id": "R1b",
