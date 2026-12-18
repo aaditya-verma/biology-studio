@@ -59,7 +59,7 @@
    {"f": [0, 1], "day": [15.5, 15.75], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "dim": {"epi": 0.35}, "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.485, "pan": -0.4}, "cam_short": {"fit": "section", "fill": 0.5}}
   ]},
   "S10": {"segs": [
-   {"f": [0, 1], "day": [[0, 15.75], [0.115, 15.75], [0.2, 15.85], [0.38, 15.93], [0.7, 16], [1, 16]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "squash": [[0.16, 0], [0.3, 1], [0.44, 0]], "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.48, "pan": -0.42, "follow": 1}, "cam_short": {"fit": "section", "fill": 0.48, "pan": 0}}
+   {"f": [0, 1], "day": [[0, 15.75], [0.2, 15.75], [0.261, 15.85], [0.39, 15.93], [0.62, 16], [1, 16]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "squash": [[0.232, 0], [0.333, 1], [0.433, 0]], "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.48, "pan": -0.42, "follow": 1}, "cam_short": {"fit": "section", "fill": 0.48, "pan": 0}}
   ]},
   "S11": {"segs": [
    {"f": [0, 1], "day": [[0, 16], [0.85, 17], [1, 17]], "alpha": {"epi": 0.1}, "cell": 1, "ring": "cell", "mix": 0.5, "cam_lesson": {"az": 180, "el": 66, "fit": "disc", "fill": 0.598}, "cam_short": {"fill": 0.598}}
@@ -114,7 +114,7 @@
   ]},
   "SS4": {"segs": [
    {"f": [0, 0.48], "day": [15.6, 15.75], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "dim": {"epi": 0.35}, "cam_lesson": {"az": -90, "el": 9, "fit": "section"}, "cam_short": {"fill": 0.47}},
-   {"f": [0.48, 1], "day": [[0, 15.75], [0.2, 15.9], [0.5, 16], [1, 16]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "squash": [[0.1, 0], [0.25, 1], [0.42, 0]], "cam_lesson": {"az": -90, "el": 9, "fit": "section"}, "cam_short": {"fit": "cell", "fill": [0.45, 0.5], "follow": 1}}
+   {"f": [0.48, 1], "day": [[0, 15.75], [0.144, 15.9], [0.36, 16], [1, 16]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "squash": [[0.072, 0], [0.18, 1], [0.302, 0]], "cam_lesson": {"az": -90, "el": 9, "fit": "section"}, "cam_short": {"fit": "cell", "fill": [0.45, 0.5], "follow": 1}}
   ]},
   "SS5": {"segs": [
    {"f": [0, 0.22], "day": 17, "cut": ["y", 0.0], "cell": 1, "ring": "cell", "dim": {"meso": 0.6, "endo": 0.6, "hypo": 0.7}, "mix": [0, 1], "cam_lesson": {"az": -62, "el": 9, "fit": "section"}, "cam_short": {"fill": 0.45}},
