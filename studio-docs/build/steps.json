@@ -342,17 +342,16 @@
    "title": "H2b Reviewer guided first session",
    "type": "Build",
    "chat": "Bio · Build · H2b guided session",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["H2"],
    "unblocks": [],
    "lock": true,
    "gates": {"G-Eng": "open", "G-Learn": "open", "G-A11y": "open", "G-Art": "open"},
    "check": null,
    "decisions": ["D-060", "D-061"],
-   "prompt": null,
+   "prompt": "H2b guided session",
    "log": "—",
    "todo": [
-    "Tentative — firm up when its prompt is written",
     "#guide 9 chapters + resume/skip/pause",
     "practice card GUIDE-P1 + reveal",
     "GitHub username check",
@@ -366,6 +365,7 @@
     {"id": "H2b.q1", "kind": "action", "ask": "Run the guided first session at #guide (~25 min) and send the Say hello issue", "for": "prof", "status": "open", "asked_in": "Bio · Fix · H2b row", "asked": "2026-12-16", "answer": null}
    ],
    "est": {"chats": 2, "owner_min": 30, "days": 1},
+   "runs": [{"chat": "Bio · Build · H2b guided session", "by": "Aaditya", "start": "2026-12-18 23:44", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, separate clean clone E:\\Projects\\bio-h2b, lock lane, no GPU); open run; clone HEAD 2230f32 at the start, now 4ee46a5 (= origin/main, tree clean apart from this run's uncommitted work, stash empty); checks run 50343398585 (b159b0b) green on main; ORDER EXCEPTION: check.py --next showed L3 next (L3 waits for R1b) — the owner chose in chat to run H2b ahead of L3 ('recommended'); the build was done while the lock was held by RQC and checks ran (nothing committed before this lock)"}],
    "run": {"on": "Code", "why": "takes the build lock: app JS/CSS + checks"}
   },
   {
