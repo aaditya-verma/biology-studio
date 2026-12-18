@@ -6,7 +6,9 @@ v8 knobs (all in host.json, each falls back to the v7 look when off): quality.la
 quality.face.mouth/body_seg/sculpt, quality.shawl (heavy wool sim, self + floor collision, rounded hem, tassels via tassel.py),
 quality.tex.pattern (paisley), quality.arms.thumb, quality.book.pages_emit/page_light, video.dof_fstop. Mode shawltest = 4 stills.
 Run through m1b.py, or:  blender -b -P blender_host.py -- --mode sheet|shot|shawltest [--preview] [--only A|B|<tile>] [--debug] [--dry-run]
-                          [--engine eevee|cycles] [--no-sim] [--strict] [--palette-pass] [--reduced-motion]
+                          [--engine eevee|cycles] [--no-sim] [--strict] [--palette-pass] [--reduced-motion] [--job out/ep/<tag>/job.json]
+HSF (18 Dec 2026): --job = one S1E01 host shot planned by episode.py (S01, S24 in cam_lesson 16:9 / cam_short 9:16, SS1's cut-in):
+its camera, length, expressions, book state, light key and viseme track replace the M1b test shot's; frames go to the job folder.
 D5 guard rails built in: no organelles, no layers, no internal blobs, never divides; props are blank (no diagrams, pages blank);
 hands are arms that leave the body (never separate pearl spheres — D5 R1). Every part is guarded: a failing part is logged to
 out/build_log_<mode>.json and the render goes on (use --strict to stop on the first failure)."""
@@ -34,8 +36,21 @@ SPEC = json.load(open(os.path.join(KIT, "host.json"), encoding="utf-8"))
 H = SPEC["host"]
 PAL = H["palette"]
 V = SPEC["video"]
+JOB = json.load(open(arg("--job"), encoding="utf-8")) if arg("--job") else None
+if JOB:  # HSF: an episode host shot (episode.py): its own camera, length, expressions, book and key; same Nani, same look
+    V = dict(V, **JOB["video"])
+    if JOB.get("lights"):
+        SPEC["lights"] = JOB["lights"]
+
+    def _merge(d, o):  # HSF: a shot may tune quality knobs (SS1: a cooler lantern core next to the germ-layer colours)
+        for k, v in o.items():
+            d[k] = _merge(dict(d.get(k) or {}), v) if isinstance(v, dict) else v
+        return d
+    SPEC["quality"] = _merge(dict(SPEC.get("quality", {})), JOB.get("quality") or {})
 Q = SPEC.get("quality", {})
 QS, QF, QA, QB, QP, QO = (Q.get(k, {}) for k in ("shawl", "face", "arms", "book", "plate", "outline"))
+BK = (JOB or {}).get("book") or {}   # HSF: episode book state (closed | opens | open) + its own closed pose
+SHOT_DIR = JOB["dir"] if JOB else OUT  # HSF: where visemes are read and frames, stats and the build log go
 QL, QM, QX = Q.get("lantern", {}), QF.get("mouth", {}), Q.get("finish", {})  # v8
 LANTERN = QL.get("on", False) and (ENGINE == "cycles" or not QL.get("cycles_only", True))  # glass + volume need Cycles
 sys.path.insert(0, KIT)
@@ -1076,14 +1091,15 @@ SHEET_TILES = [("front", 0, 0, 3.4, 70, "warm"), ("side", 90, 0, 4.3, 70, "warm"
 def cam_pose(shot, d=None):
     """Camera location + frame axes for a shot dict (same maths as the camera itself)."""
     d = shot["dist"] if d is None else d
-    lens = shot["lens_mm"]; ext = 2 * d * (18.0 / lens)
-    off = (SPEC.get("face_at_pct", 38) / 100 - 0.5)
+    lens = shot["lens_mm"]
+    sc = bpy.context.scene; asp = sc.render.resolution_x / sc.render.resolution_y
+    th = 18.0 / lens if asp <= 1 else 18.0 / lens / asp
+    ext = 2 * d * th  # HSF: the frame's real height (a 16:9 frame is shorter than 18/lens); 9:16 unchanged
+    off = (shot.get("face_at_pct", SPEC.get("face_at_pct", 38)) / 100 - 0.5)  # EDIT: per camera (episode.cams) or host.json face_at_pct
     yaw, pit = math.radians(shot["cam_yaw_deg"]), math.radians(shot["cam_pitch_deg"])
     tgt = Vector((0, -0.22, QF.get("eye_z", 0.11) + off * ext))
     loc = tgt + d * Vector((math.sin(yaw) * math.cos(pit), -math.cos(yaw) * math.cos(pit), math.sin(pit)))
     fwd = (tgt - loc).normalized(); right = fwd.cross(Vector((0, 0, 1))).normalized(); up = right.cross(fwd)
-    sc = bpy.context.scene; asp = sc.render.resolution_x / sc.render.resolution_y
-    th = 18.0 / lens if asp <= 1 else 18.0 / lens / asp
     pan = shot.get("shift_x", 0.0) * d * th * asp  # EDIT: v7c (D-058, M1b.q9) pan the camera right → subject moves left by shift_x screen units
     tgt, loc = tgt + right * pan, loc + right * pan
     return tgt, loc, fwd, right, up, th * asp, th
@@ -1231,19 +1247,19 @@ def build_plate(kind):
         rng = random.Random(H["seed"] + 41)
         for s in V["shots"]:
             for lp in QP.get("lamps", []):
-                if lp["shot"] == s["id"]:
+                if lp["shot"] in (s["id"], s.get("plate_as")):
                     pos, _ = at_screen(s, *lp["at"])
                     guard("lamp_" + s["id"], build_lamp, "lamp_" + s["id"], pos)
             sides = QP.get("bokeh_sides", 8)  # 8-sided: near-round but clearly a lens shape, never round "cells" (owner, 21 Nov)
             for lf in QP.get("shawl_lift", []):  # v7c (D-058, M1b.q9): dim warm glow behind the shawl shoulder only, so the shawl reads
-                if lf["shot"] == s["id"]:
+                if lf["shot"] in (s["id"], s.get("plate_as")):
                     pos, cam = at_screen(s, lf["at"][0], lf["at"][1], lf.get("depth", 6.0))
                     bpy.ops.mesh.primitive_circle_add(vertices=32, radius=lf.get("size", 0.6), fill_type="NGON", location=pos)
                     lo = bpy.context.object; lo.name = f"lift_{s['id']}"
                     lo.data.materials.append(mat("lift", PAL["lamp"], 0.5, emit=PAL["lamp"], emit_s=lf.get("emit", 0.6)))  # EDIT: brightness
                     lo.rotation_mode = "QUATERNION"; lo.rotation_quaternion = (cam - pos).to_track_quat("Z", "Y")
             box = host_screen_box(s, QP.get("bokeh_host_margin", 0.10))  # v7b (D-058): no disc behind the host (shot B crown, light-on-light)
-            for i in range(QP.get("bokeh_per_shot", 6)):  # top corners only, away from the host
+            for i in range(s.get("bokeh_per_shot", QP.get("bokeh_per_shot", 6))):  # top corners only, away from the host (HSF: per camera)
                 for _try in range(25):
                     fx = rng.choice((-1, 1)) * rng.uniform(0.55, 0.95); fy = rng.uniform(0.45, 0.95)
                     dep = rng.uniform(5.2, 6.4); sz = rng.uniform(*QP.get("bokeh_size", [0.05, 0.10]))  # EDIT: R4 smaller
@@ -1412,7 +1428,7 @@ def frame_of(t):
 
 def anim_shot(rig):
     sc = bpy.context.scene
-    vis = json.load(open(os.path.join(OUT, "audio", "visemes.json")))["frames"]
+    vis = json.load(open(os.path.join(SHOT_DIR if JOB else os.path.join(OUT, "audio"), "visemes.json")))["frames"]
     track = V["expression_track"]
     cur = lambda t: [e["expr"] for e in track if e["t"] <= t + 1e-6][-1]
     for e in track:                                   # expressions, eased (Bezier)
@@ -1425,18 +1441,65 @@ def anim_shot(rig):
         f = frame_of(bt); e = cur(bt)
         apply_expr(P, rig, e, f - 2); apply_expr(P, rig, e, f, blink=0.08); apply_expr(P, rig, e, f + 2)
     o0, o1 = V.get("book_open_s", [0, 0])
+    closed_deg, closed_fw = BK.get("closed_deg", QB.get("closed_deg", -84)), BK.get("closed_forward", QB.get("closed_forward", 0.0))
+    shut = BK.get("state") == "closed"  # HSF: S01 keeps the book closed on her lap for the whole shot (also in reduced motion)
+    # HSF (G-Art r2): S24 holds the same closed slab on her lap (cover to camera, clear of the mouth) until the cue, then opens
+    pre = BK.get("slab") and BK.get("state") == "opens" and not RM and o1 > 0
     for side, sx in (("L", -1), ("R", 1)):  # book: closed (pages together) → open (blank pages); reduced motion: open from the start
         h = P.get("book" + side)
         if not h:
             continue
+        if pre:  # closed slab until o0 → the hidden half unfolds from the spine and both settle open by o1
+            for f in (1, frame_of(o0)):
+                if side == "L":
+                    h.scale = (1e-4,) * 3; key(h, "scale", f)
+                else:
+                    h.rotation_euler = (0, 0, sx * math.radians(BK.get("slab_deg", 0.0))); key(h, "rotation_euler", f)
+            if side == "L":
+                h.scale = (1.0,) * 3; key(h, "scale", frame_of(o1))
+            h.rotation_euler = (0, 0, sx * math.radians(QB.get("open_deg", -20))); key(h, "rotation_euler", frame_of(o1))
+            continue
+        if shut and BK.get("slab"):  # HSF (G-Art r1): the halves share one hinge plane, so no fold closes the model (pages stay out).
+            if side == "L":           # A closed book = one half lying flat: cover to camera, the page block behind it, spine at its edge.
+                h.scale = (1e-4,) * 3; key(h, "scale", 1)
+            else:
+                h.rotation_euler = (0, 0, sx * math.radians(BK.get("slab_deg", 0.0))); key(h, "rotation_euler", 1)
+            continue
+        if shut:
+            h.rotation_euler = (0, 0, sx * math.radians(closed_deg)); key(h, "rotation_euler", 1); continue
         if not RM and o1 > 0:
-            h.rotation_euler = (0, 0, sx * math.radians(QB.get("closed_deg", -84))); key(h, "rotation_euler", frame_of(o0))
+            h.rotation_euler = (0, 0, sx * math.radians(closed_deg)); key(h, "rotation_euler", frame_of(o0))
         h.rotation_euler = (0, 0, sx * math.radians(QB.get("open_deg", -20))); key(h, "rotation_euler", frame_of(o1) if not RM else 1)
     sp = P.get("spine")
-    if sp and not RM and o1 > 0:  # v8 (G-Art r2): the closing halves cut through her glassy body → start further out, settle as it opens
+    if sp and (shut or pre):  # HSF (G-Art r1): closed book lies on her lap, cover to camera — turned about its spine, lowered, laid back
+        home, q_home = sp.location.copy(), sp.rotation_euler.to_quaternion()
+        fs = (1,) if shut else (1, frame_of(o0))
+        sp.location = home + Vector((BK.get("dx", 0.0), -closed_fw, BK.get("dz", 0.0)))
+        for f in fs:
+            key(sp, "location", f)
+        if BK.get("spin_deg") or BK.get("tilt_deg") is not None:
+            e = sp.rotation_euler.copy()
+            if BK.get("tilt_deg") is not None:
+                e.x = math.radians(BK["tilt_deg"])
+            sp.rotation_mode = "QUATERNION"
+            sp.rotation_quaternion = e.to_quaternion() @ Quaternion((0, 0, 1), math.radians(BK.get("spin_deg", 0.0)))
+            for f in fs:
+                key(sp, "rotation_quaternion", f)
+            if pre:
+                sp.rotation_quaternion = q_home; key(sp, "rotation_quaternion", frame_of(o1))
+        if pre:
+            sp.location = home; key(sp, "location", frame_of(o1))
+    elif sp and not RM and o1 > 0:  # v8 (G-Art r2): the closing halves cut through her glassy body → start further out, settle as it opens
         home = sp.location.copy()
-        sp.location = home + Vector((0, -QB.get("closed_forward", 0.0), 0)); key(sp, "location", frame_of(o0))
+        sp.location = home + Vector((0, -closed_fw, 0)); key(sp, "location", frame_of(o0))
         sp.location = home; key(sp, "location", frame_of(o1))
+    pl = bpy.data.objects.get("page_light")
+    if pl and JOB and (BK.get("state") == "closed" or (BK.get("state") == "opens" and not RM)):  # RM: open from frame 1, lit  # HSF: closed pages give no light; it rises as the book opens
+        e0 = pl.data.energy
+        pl.data.energy = e0 * BK.get("page_light", 0.0); pl.data.keyframe_insert("energy", frame=1 if shut else frame_of(o0))
+        if not shut and o1 > 0:
+            pl.data.energy = e0; pl.data.keyframe_insert("energy", frame=frame_of(o1))
+    LOG["book"] = {"state": BK.get("state", "opens (M1b)"), "open_s": [o0, o1], "closed_deg": closed_deg}
     rim = bpy.data.objects.get("rim")
     if rim and V.get("rim_flicker_hz"):  # slow warm flicker, far below 3/s (H5)
         e0 = rim.data.energy
@@ -1484,9 +1547,10 @@ def probe(cam, name, sub="sheet", frame=None):
                 reg = next((r for pre, r in REGION if ob.name.startswith(pre)), "plate" if not ob.name.startswith(HOST_PARTS) else None)
             if reg:
                 pts.setdefault(reg, []).append([px, py])
-    os.makedirs(os.path.join(OUT, sub), exist_ok=True)
+    base = SHOT_DIR if JOB else OUT  # HSF: an episode shot keeps its probes in its own folder
+    os.makedirs(os.path.join(base, sub), exist_ok=True)
     json.dump({"w": W, "h": Hh, "step": step, "view": sc.view_settings.view_transform, "frame": frame, "res": RES + ("_rm" if RM else ""),
-               "camera": cam.name, "pts": pts}, open(os.path.join(OUT, sub, f"probe_{name}.json"), "w"))
+               "camera": cam.name, "pts": pts}, open(os.path.join(base, sub, f"probe_{name}.json"), "w"))
 
 
 def probe_shots():
@@ -1496,7 +1560,7 @@ def probe_shots():
     for s_ in V["shots"]:
         if ONLY in ("A", "B") and ONLY != s_["id"]:
             continue
-        f0, f1 = frame_of(s_["start_s"]), min(NF, frame_of(s_["end_s"]) - 1)
+        f0, f1 = max(sc.frame_start, frame_of(s_["start_s"])), min(NF, frame_of(s_["end_s"]) - 1)  # HSF: inside the rendered range
         cam = bpy.data.objects.get("cam_" + s_["id"])
         for tag, f in (("start", f0 + 2), ("mid", (f0 + f1) // 2), ("end", f1 - 2)):  # EDIT: ±2 frames off the cut
             sc.frame_set(f)
@@ -1554,7 +1618,7 @@ def frame_box():
     asp = sc.render.resolution_x / sc.render.resolution_y
     for s in V["shots"]:
         f0, f1 = frame_of(s["start_s"]), min(NF, frame_of(s["end_s"]) - 1); cam = bpy.data.objects["cam_" + s["id"]]
-        th = 18.0 / s["lens_mm"]; tw = th * asp; xs, ys = [], []
+        *_, tw, th = cam_pose(s); xs, ys = [], []  # HSF (G-Eng r1): the same frame extents as at_screen (a 16:9 frame is 18/lens/asp high)
         if cam.matrix_world.translation.z < -0.45 or cam_pose(s)[1].z < -0.45:  # floor = −0.505
             LOG["notes"].append(f"camera {s['id']} is at or under the floor → raise cam_pitch_deg"); raise ValueError(f"camera {s['id']} under the floor")
         for f in list(range(f0, f1, 3)) + [f1]:
@@ -1641,10 +1705,10 @@ def main():
         guard("frame_box", frame_box)
         guard("shot_props", shot_props)
         grade()
-        d = os.path.join(OUT, "frames", RES + ("_rm" if RM else "")); os.makedirs(d, exist_ok=True)
+        d = os.path.join(SHOT_DIR, "frames", RES + ("_rm" if RM else "")); os.makedirs(d, exist_ok=True)
         sc.render.filepath = os.path.join(d, "f_")
         if arg("--frames"):  # EDIT: --frames 39,114 = single test frames (look-dev) → out/frames/test_<res>, never mixed with a real render
-            d = os.path.join(OUT, "frames", "test_" + RES)
+            d = os.path.join(SHOT_DIR, "frames", "test_" + RES)
             for f in (int(x) for x in arg("--frames").split(",")):
                 sc.frame_set(f); sc.camera = bpy.data.objects["cam_" + [s for s in V["shots"] if frame_of(s["start_s"]) <= f][-1]["id"]]
                 sc.render.filepath = os.path.join(d, f"f_{f:04d}.png"); t0 = time.time()
@@ -1652,7 +1716,9 @@ def main():
                     bpy.ops.render.render(write_still=True)
                 print(f"[host] frame {f} {time.time() - t0:.1f} s", flush=True)
             print("[host] test frames →", d, flush=True); return
-        if ONLY in ("A", "B"):
+        if JOB:  # HSF: SS1's cut-in starts inside its shot; frames keep the shot's numbering (m1b.py encodes from render_from)
+            sc.frame_start = JOB.get("render_from", 1)
+        elif ONLY in ("A", "B"):
             s = [x for x in V["shots"] if x["id"] == ONLY][0]
             sc.frame_start, sc.frame_end = frame_of(s["start_s"]), min(NF, frame_of(s["end_s"]) - (0 if s["end_s"] >= V["seconds"] else 1))
         print(f"[host] shot frames {sc.frame_start}-{sc.frame_end} @ {sc.render.resolution_x}x{sc.render.resolution_y} → {d}", flush=True)
@@ -1663,15 +1729,15 @@ def main():
                        "engine": sc.render.engine, "res": [sc.render.resolution_x, sc.render.resolution_y],
                        "blender": bpy.app.version_string, "shawl": LOG.get("shawl"),
                        "grade": GRADE["state"], "view_transform": sc.view_settings.view_transform, "reduced_motion": RM},
-                      open(os.path.join(OUT, f"render_stats_{RES}.json"), "w"), indent=1)
+                      open(os.path.join(SHOT_DIR, f"render_stats_{RES}.json"), "w"), indent=1)
     LOG.update({"mode": MODE, "res": RES, "seconds": round(time.time() - t_all, 1), "blender": bpy.app.version_string,
                 "failed": [k for k, v in LOG["parts"].items() if v.startswith("FAILED")]})
-    json.dump(LOG, open(os.path.join(OUT, f"build_log_{MODE}.json"), "w"), indent=1)
+    json.dump(LOG, open(os.path.join(SHOT_DIR, f"build_log_{MODE}.json"), "w"), indent=1)
     if LOG["failed"]:
         print("[host] PARTS FAILED:", LOG["failed"], "→ see out/build_log_%s.json" % MODE, flush=True)
     if DEBUG or DRY:
         os.makedirs(os.path.join(OUT, "debug"), exist_ok=True)
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "debug", f"host_{MODE}.blend"))
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "debug", f"host_{MODE}{'_' + JOB['tag'] if JOB else ''}.blend"))
         print("[host] saved debug .blend (open it to inspect or nudge # EDIT: values)")
 
 

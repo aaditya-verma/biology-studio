@@ -6,6 +6,8 @@ Run from this folder in an Anaconda Prompt (conda activate bio):
   python m1b.py selftest              # v8: checks host.json, the kit code, swatch ΔE, paisley + tassels — no Blender, writes nothing
   python m1b.py shawltest             # v8 test-first: 4 shawl stills at 1080 + a board → out\\review\\shawl_*.png
   python m1b.py t1b                   # D-051: only what owner check T1b needs, one run at 720×1280 → out\\for_drive\\
+  python m1b.py ep [--only S01] [--cut lesson] [--cam short] [--timings T --voice V] [--over SS1clip.mp4]
+                                      # HSF: the S1E01 host shots (S01, S24, SS1's cut-in) → out\\ep\\<shot>-<cut>-<cam>\\ (README § Episode)
   python m1b.py <step> [--only A|B|<expression>] [--debug] [--dry-run] [--cycles] [--nvenc] [--safe]
 Steps: check | tts | tex | sheet | shot | palette | captions | encode | report | compare (palette after shot: it reads the shot probes).  Output: out\\ (never committed) → out\\for_drive\\.
 Quality pass (v2): tex = generated shawl/leather textures; palette = ΔE00 on RENDERED pixels (probe masks from the front tile);
@@ -132,7 +134,7 @@ def _plain(x):
 
 def render_hash():
     """Everything that changes the rendered pixels: render code, host.json (no notes, captions, audio or credit), visemes, sculpt file."""
-    sp = {k: v for k, v in _plain(jload(os.path.join(KIT, "host.json"))).items() if k not in ("captions", "encode", "credit", "line", "audio", "safe")}
+    sp = {k: v for k, v in _plain(jload(os.path.join(KIT, "host.json"))).items() if k not in ("captions", "encode", "credit", "line", "audio", "safe", "episode")}
     h = hashlib.sha256(json.dumps(sp, sort_keys=True).encode())
     sc = (sp.get("quality", {}).get("face", {}).get("sculpt") or {}).get("file")
     for f in [os.path.join(KIT, x) for x in ("blender_host.py", "tex.py", "tassel.py")] + [os.path.join(OUT, "audio", "visemes.json")] + \
@@ -220,7 +222,7 @@ def chain_check(a):
     return bad
 
 
-def blender(a, mode):
+def blender(a, mode, extra=()):
     b = find_blender()
     if not b and a.dry_run:
         b = "blender"
@@ -232,11 +234,11 @@ def blender(a, mode):
                   ("--palette-pass", getattr(a, "palette_pass", False)), ("--no-sim", getattr(a, "no_sim", False)), ("--strict", getattr(a, "strict", False))):
         if on:
             cmd.append(f)
-    if a.only:
+    if a.only and not extra:
         cmd += ["--only", a.only]
     if getattr(a, "frames", None):
         cmd += ["--frames", a.frames]
-    sh(cmd, dry=a.dry_run, check=True)
+    sh(cmd + list(extra), dry=a.dry_run, check=True)
 
 
 def engine(a):
@@ -795,14 +797,153 @@ def s_report(a):
     print("[m1b] upload the FILES inside out\\for_drive\\ (not the folder) to Drive › renders › bakeoff › host")
 
 
+# ---------------- HSF: S1E01 host shots ----------------
+def ep_hash(job_p):
+    """The render hash of an episode shot: kit code + look (render_hash) + this job (camera, length, book, key, visemes)."""
+    h = hashlib.sha256(render_hash().encode())
+    for f in (job_p, os.path.join(os.path.dirname(job_p), "visemes.json")):
+        h.update(open(f, "rb").read())
+    return h.hexdigest()[:16]
+
+
+def ep_composite(job, clip_in, outp, a):
+    """SS1: the inset over the 3D shot's clip (any 9:16 rung), from job.from_s to the end, with a thin border + a short fade.
+    Box + border + fade: host.json episode.inset (EDIT there). Audio = the shot's line track (review only; R1b's mix carries the real audio)."""
+    I = job["inset"]; W, Hh = (int(x) for x in cap(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                                    "-of", "csv=p=0:s=x", clip_in]).split("x"))
+    iw0, ih0 = SPEC["episode"]["sizes"]["inset"]["design"]
+    w = int(W * I["width_pct"] / 100) // 2 * 2; ih = int(w * ih0 / iw0) // 2 * 2; b = max(1, round(I.get("border_px_1080", 4) * W / 1080))
+    x, y = int(W * (1 - I["right_pct"] / 100)) - w, int(Hh * I["bottom_pct"] / 100) - ih
+    fr = os.path.join(job["dir"], "frames", res(a), "f_%04d.png")
+    k = max(1, round(I.get("stroke_px_1080", 2) * W / 1080))  # G-A11y r1: dark outer stroke so the cream border holds ≥ 3:1 on the pale disc
+    vf = (f"[1:v]scale={w - 2 * b - 2 * k}:{ih - 2 * b - 2 * k},pad={w - 2 * k}:{ih - 2 * k}:{b}:{b}:color={I.get('border', '#F4E9DC')},"
+          f"pad={w}:{ih}:{k}:{k}:color={I.get('stroke', '#1F1A24')},format=rgba,"
+          f"fade=in:st=0:d={I.get('fade_s', 0.2)}:alpha=1,setpts=PTS+{job['from_s']}/TB[ins];[0:v]fps={job['fps']}[base];[base][ins]overlay={x}:{y}:eof_action=pass,format=yuv420p[v]")
+    sh(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-i", clip_in, "-framerate", str(job["fps"]), "-start_number", str(job["render_from"]),
+        "-i", fr, "-i", os.path.join(job["dir"], "line.wav"), "-filter_complex", vf, "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-crf", "18",
+        "-preset", "veryfast", "-c:a", "aac", "-b:a", "128k", "-shortest", outp], dry=a.dry_run, check=True)
+    return {"box_px": [x, y, x + w, y + ih], "frame": [W, Hh], "border_px": b}
+
+
+def ep_separation(job, r):
+    """The kit's host-vs-plate gate (separation(), same thresholds) on an episode shot's probe frames; red/green boards → <job>/review/."""
+    from PIL import Image
+    sys.path.insert(0, KIT); import de
+    out = {}
+    for pj in sorted(glob.glob(os.path.join(job["dir"], "shot", "probe_shot_*.json"))):
+        pr = jload(pj); png = os.path.join(job["dir"], "frames", r, "f_%04d.png" % pr["frame"])
+        if pr.get("res") != r or not os.path.exists(png):
+            continue
+        im = Image.open(png).convert("RGB"); sep = separation(im, pr, de); tag = os.path.basename(pj)[len("probe_shot_"):-len(".json")]
+        if sep:
+            rv = os.path.join(job["dir"], "review"); os.makedirs(rv, exist_ok=True); sep_overlay(im, sep, os.path.join(rv, f"sep_{tag}_{r}.png"))
+            sep.pop("_pts", None); sep.pop("_skip", None); out[tag] = sep
+    return out
+
+
+def sep_cell(x):
+    return " · ".join(f"{t} {v['share_ok']:.0%}" for t, v in (x.get("separation") or {}).items()) or "—"
+
+
+def ep_use(x):
+    """RESULTS 'Use' column: only a real voice, simulated shawl, this kit version is a final (G-Eng r1)."""
+    why = (["SCRATCH voice"] if x.get("scratch", True) else []) + (["no sim"] if x.get("no_sim") else []) + \
+          (["older kit"] if (x.get("meta") or {}).get("settings", {}).get("kit_hash") != x.get("kit_now") else [])
+    return "look-dev: " + ", ".join(why) if why else "final"
+
+
+def s_ep(a):
+    """HSF: every planned host shot (host.json episode; --only / --cut / --cam pick): plan (episode.py) → Blender --job → checks →
+    clip (video only, for R1b's assembly) + review mp4 (with the shot's voice) → shots-log record. --frames N,M = stills only.
+    SS1: --over <its 3D clip> also writes the composite. Stamps: a per-shot ep-result.json (the M1b t1b chain is not used here)."""
+    if a.reduced_motion:  # HSF G-Eng r2: the _rm variant writes frames/probes the ep checks never read → refuse, not a false FAIL
+        sys.exit("ep: --reduced-motion is not supported for episode host shots (the reduced-motion version is R1b's, tools/episode)")
+    sys.path.insert(0, KIT); import episode as EPm
+    repo, SHm = EPm.resolve(a)
+    jobs = list(EPm.jobs_wanted(a.only, a.cut, a.cam))
+    if not jobs:
+        sys.exit("[m1b] ep: no shot matches --only / --cut / --cam (host.json episode.shots)")
+    rows = []
+    for sid, cut, cam in jobs:
+        job = EPm.plan(sid, cut, cam, a, SHm, repo)
+        jp = os.path.join(job["dir"], "job.json"); r = res(a)
+        if a.dry_run:
+            blender(a, "shot", ["--job", jp]); continue
+        fd = os.path.join(job["dir"], "frames", r)
+        if not a.frames:  # start from an empty folder (same rule as the M1b shot)
+            for f in glob.glob(os.path.join(fd, "f_*.png")):
+                os.remove(f)
+        h0 = ep_hash(jp); t0 = time.time()
+        blender(a, "shot", ["--job", jp])
+        if a.frames:
+            print(f"[m1b] ep {job['tag']}: stills → {os.path.relpath(os.path.join(job['dir'], 'frames', 'test_' + r), KIT)}"); continue
+        wall = round(time.time() - t0, 1)
+        st = jload(os.path.join(job["dir"], f"render_stats_{r}.json"), {}) or {}; bl = jload(os.path.join(job["dir"], "build_log_shot.json"), {}) or {}
+        want = job["frames"] - job["render_from"] + 1; size = SPEC["episode"]["sizes"][cam][r]
+        bad = []
+        if ep_hash(jp) != h0: bad.append("the kit or the job changed while it rendered")
+        n = good_frames(fd, size)
+        if n != want: bad.append(f"{n} good frames of {want}")
+        if bl.get("failed"): bad.append(f"failed parts {bl['failed']}")
+        if not a.no_sim and not str(bl.get("shawl")).startswith(("sim ok", "cache ")): bad.append(f"shawl not simulated ({bl.get('shawl')})")
+        fb = (bl.get("frame_box") or {}).get(cam)
+        if job["frame_box_gate"] and (not fb or fb[0] < -1 or fb[1] > 1 or fb[2] < -1 or fb[3] > 1): bad.append(f"shawl/fringe cut by the frame {fb}")
+        if sid == "S01" and (bl.get("book") or {}).get("state") != "closed": bad.append("S01: book is not closed")
+        seps = ep_separation(job, r)  # G-A11y (D-051): host body vs the plate behind it, start / mid / end of the shot
+        bad += [f"host vs plate {t}: {x['share_ok']:.0%} of edge samples ≥ {SEP_RATIO}:1" for t, x in seps.items() if not x["ok"]]
+        if len(seps) < 3: bad.append(f"host vs plate: measured on {len(seps)} of 3 frames (start, mid, end)")
+        clip = os.path.join(job["dir"], f"{job['tag']}_{size[1]}p_{engine(a)}.mp4"); review = clip.replace(".mp4", "_review.mp4")
+        venc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]
+        src = ["-framerate", str(job["fps"]), "-start_number", str(job["render_from"]), "-i", os.path.join(fd, "f_%04d.png")]
+        sh(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning"] + src + venc + ["-an", clip], check=True)
+        sh(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning"] + src + ["-ss", str(job["from_s"]), "-i", os.path.join(job["dir"], "line.wav")]
+           + venc + ["-c:a", "aac", "-b:a", "128k", "-shortest", review], check=True)
+        comp = None
+        if job["inset"] and a.over:
+            comp = ep_composite(job, a.over, clip.replace(".mp4", "_over.mp4"), a)
+        gpu = cap(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"])
+        # SS1's frame_count is the cut-in only (from render_from); shot_frame_count = the whole shot (its 3D clip)
+        rec = {"id": sid, "engine": "host", "engine_version": f"Blender {st.get('blender')} · {st.get('engine')} · tools/m1b-host v{SPEC['version']}",
+               "settings": {"kit_hash": h0, "cam": cam, "key": job["key"], "book": bl.get("book"), "lantern": bl.get("lantern"), "res": size,
+                            "timings": job["timings"], "voice_scratch": job["voice"]["scratch"], "no_sim": bool(a.no_sim), "from_s": job["from_s"]},
+               "seed": SPEC["host"]["seed"], "frames": [round(job["shot_start_s"] * job["fps"]) + job["render_from"] - 1, round(job["shot_start_s"] * job["fps"]) + job["frames"] - 1],
+               "frame_count": want, "shot_frame_count": job["frames"], "clip": clip, "s_per_frame": round(st.get("render_s", wall) / max(1, n), 2), "wall_s": wall, "gpu": gpu,
+               "preview": bool(a.preview), "size": size}
+        res_ = {"tag": job["tag"], "pass": not bad, "problems": bad, "frame_box": fb, "separation": seps, "record": rec, "review": review,
+                "scratch": job["voice"]["scratch"], "no_sim": bool(a.no_sim)}
+        if job["inset"]:  # G-Eng r1: SS1's record is the render queue's 3D one (whole shot, look key); the cut-in is an add-on, never a record
+            res_["cut_in"] = {"shot": sid, "clip": clip, "composite": clip.replace(".mp4", "_over.mp4") if comp else None, "box": comp,
+                              "frames_in_shot": [job["render_from"], job["frames"]], "from_s": job["from_s"], "kit_hash": h0}
+            res_["record"] = None
+        res_["meta"] = rec
+        jsave(os.path.join(job["dir"], f"ep-result_{r}.json"), res_)
+        rows.append(res_)
+        print(f"[m1b] ep {job['tag']}: {'PASS' if not bad else 'FAIL ' + '; '.join(bad)} · {n} frames · {rec['s_per_frame']} s/frame"
+              f"{' · SCRATCH voice' if job['voice']['scratch'] else ''}", flush=True)
+    if rows:  # every shot rendered at this size so far (each run adds its own ep-result file)
+        alls = [jload(f) for f in sorted(glob.glob(os.path.join(OUT, "ep", "*", f"ep-result_{res(a)}.json")))]
+        for x in alls:
+            x["meta"] = x.get("meta") or x["record"]
+            jp_ = os.path.join(OUT, "ep", x["tag"], "job.json")
+            x["kit_now"] = ep_hash(jp_) if os.path.exists(jp_) else None
+        lines = ["# HSF host shots — results", "", f"{datetime.now():%d %b %Y %H:%M} · {res(a)} · this run: {', '.join(x['tag'] for x in rows)}", "",
+                 "| Shot | Pass | Use | Engine | Frames | s/frame | Frame box | Host vs plate (share ≥ 3:1) | Problems | Review |", "|---|---|---|---|---|---|---|---|---|---|"]
+        lines += [f"| {x['tag']} | {'✅' if x['pass'] else '❌'} | {ep_use(x)} | {x['meta']['engine_version']} | {x['meta']['frame_count']} | {x['meta']['s_per_frame']} | {x['frame_box']} | "
+                  f"{sep_cell(x)} | "
+                  f"{'; '.join(x['problems']) or '—'} | {os.path.relpath(x['review'], KIT)} |" for x in alls]
+        open(os.path.join(OUT, "ep", f"RESULTS_{res(a)}.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        if not all(x["pass"] for x in rows):
+            sys.exit("[m1b] ep: QA FAIL — see out\\ep\\RESULTS_*.md")
+
+
 STEPS = {"selftest": s_selftest, "shawltest": s_shawltest, "check": s_check, "tts": s_tts, "tex": s_tex, "sheet": s_sheet, "palette": s_palette, "shot": s_shot, "captions": s_captions,
-         "encode": s_encode, "report": s_report, "compare": s_compare}
+         "encode": s_encode, "report": s_report, "compare": s_compare, "ep": s_ep}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=list(STEPS) + ["all", "t1b"])
-    ap.add_argument("--only", help="shot A|B, or one sheet tile (front, side, warm, curious, …)")
+    ap.add_argument("--only", help="shot A|B, or one sheet tile (front, side, warm, curious, …); ep: S01 | S24 | SS1 (comma list)")
     ap.add_argument("--frames", help="shot only: single test frames, e.g. 39,114 → out\\frames\\test_<res>\\ (look-dev; never shipped)")
     ap.add_argument("--preview", action="store_true", help="360×640 / small tiles, fewer samples")
     ap.add_argument("--debug", action="store_true", help="verbose + save out\\debug\\host_*.blend")
@@ -816,6 +957,9 @@ def main():
     ap.add_argument("--no-sim", action="store_true", help="skip the cloth sim (procedural shawl) — fast look-dev")
     ap.add_argument("--strict", action="store_true", help="stop on the first failing build part (default: log it and go on)")
     ap.add_argument("--onion", action="store_true", help="compare: also write onion boards (ours at 50 %% over the ref, silhouettes aligned)")
+    sys.path.insert(0, KIT); import episode as EPm  # HSF: ep's own options (--timings, --voice, --wav-dir, --cut, --cam, --repo)
+    EPm.add_args(ap)
+    ap.add_argument("--over", help="ep, SS1 only: the shot's 3D clip (9:16) → also write the cut-in composited over it (_over.mp4)")
     a = ap.parse_args()
     if a.step == "all":
         order = ["check"] + (["tts"] if not voice_current() else []) + ["tex", "sheet", "shot", "palette", "captions", "encode", "compare", "report"]
