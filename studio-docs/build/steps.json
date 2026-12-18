@@ -1600,7 +1600,7 @@
    "inputs": [],
    "uses": ["gpu"],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · S1E01 host shots", "by": "Aaditya", "start": "2026-12-18 08:03", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, laptop clone, build lock + short GPU test); open run; start HEAD c22a1cd (= origin/main, tree clean, stash empty); checks run 50175668059 green on c22a1cd; git fsck clean; GPU idle (P8, 1 %, no Blender); kit episode mode built (episode.py, m1b.py ep), Studio home tools\\m1b-host synced; Eevee 360p previews S01/S24/SS1 + 9:16 S01/S24 PASS, Cycles 720p stills S01/S24/SS1; gates G-Eng r2, G-Art r3, G-A11y r3 pass (fresh reviewer agents); SCRATCH voice only (no voice changes, no anatomy shots)", "end": "2026-12-18 08:55"}],
+   "runs": [{"chat": "Bio · Fix · S1E01 host shots", "by": "Aaditya", "start": "2026-12-18 08:03", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, laptop clone, build lock + short GPU test); open run; start HEAD c22a1cd (= origin/main, tree clean, stash empty); checks run 50175668059 green on c22a1cd; git fsck clean; GPU idle (P8, 1 %, no Blender); kit episode mode built (episode.py, m1b.py ep), Studio home tools\\m1b-host synced; Eevee 360p previews S01/S24/SS1 + 9:16 S01/S24 PASS, Cycles 720p stills S01/S24/SS1; gates G-Eng r2, G-Art r3, G-A11y r3 pass (fresh reviewer agents); SCRATCH voice only (no voice changes, no anatomy shots); checks run 50216953298 green on 97f6688; lock released", "end": "2026-12-18 08:55", "commit": "97f6688"}],
    "run": {"on": "Code", "why": "edits the host kit (lock lane) and renders a short test on the laptop GPU"}
   },
   {
