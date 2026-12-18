@@ -185,6 +185,36 @@ function appTests(){
   {const s=stFill({});t('saved shape has review',s.review&&s.review.on===false&&typeof s.review.seen==='object'&&typeof s.review.drafts==='object');
     const m=stMerge({review:{seen:{a:1},drafts:{x:{t:1,note:'old'}},t:1}},{review:{seen:{a:2,b:1},drafts:{x:{t:2,note:'new'}},on:true,t:2}});
     t('merge review: higher seen, newer draft, newer on',m.review.seen.a===2&&m.review.seen.b===1&&m.review.drafts.x.note==='new'&&m.review.on===true,JSON.stringify(m.review));}
+  // H2b guided first session (D-126): chapters + addresses, saved place, practice never counts or sends, first-visit rule, Say hello via rvFormUrl, username results
+  {const C=STR.rv.guide;t('guide: 9 chapters, each 2–5 lines + one do-this with a target',C.length===9&&C.every(c=>c.id&&c.h&&Array.isArray(c.p)&&c.p.length>=2&&c.p.length<=5&&c.do&&GUIDE_DO[c.id]&&GUIDE_DO[c.id].ring.length),C.map(c=>c.id).join());
+    t('guide chapter order',C.map(c=>c.id).join()==='why,home,read,practice,verdict,send,mine,news,help');
+    ['guide=1','guide=4','guide=9','guide','rpractice'].forEach(h=>t('route '+h,hashOf(parseHash('#'+h))===h,hashOf(parseHash('#'+h))));
+    {const b=stFill({review:{guide:{ch:'x',doing:-2,ms:NaN}}}).review.guide;t('guide: bad saved numbers back-filled',b.ch===0&&b.doing===0&&b.ms===0,JSON.stringify(b));}
+    t('guide bad chapter → where she left off',parseHash('#guide=12').ch===0&&parseHash('#guide=x').ch===0&&parseHash('#guide=3').ch===3);
+    t('up guide/rpractice → review',['guide=3','rpractice'].every(h=>upOf(parseHash('#'+h)).name==='review'));
+    const s=stFill({review:{on:true,tour:5}});t('saved guide back-filled on an old save (A1)',s.review.guide&&s.review.guide.ch===0&&Array.isArray(s.review.guide.done)&&s.review.guide.p&&s.review.guide.p.list&&s.review.login==='',JSON.stringify(s.review.guide));
+    const r=stFill(JSON.parse(JSON.stringify(stFill({review:{guide:{ch:6,done:[1,2,3,4,5],paused:true,doing:6,ms:9e5,p:{verdict:'fix',note:'n',revealed:true}}}}))));   // a reload = save → load
+    t('guide place survives a save + load (reload)',r.review.guide.ch===6&&r.review.guide.done.join()==='1,2,3,4,5'&&r.review.guide.paused&&r.review.guide.doing===6&&r.review.guide.p.verdict==='fix'&&r.review.guide.p.revealed&&r.review.guide.p.list,JSON.stringify(r.review.guide));
+    const mg=stMerge({review:{guide:{ch:3,done:[1,2],t:1}}},{review:{guide:{ch:5,done:[1,4],t:2},t:2}});t('merge guide: newer place, chapters done = both',mg.review.guide.ch===5&&mg.review.guide.done.join()==='1,2,4',JSON.stringify(mg.review.guide));
+    t('rotate keeps the chapter: it is in the address',hashOf({name:'guide',ch:7})==='guide=7');
+    const keep=JSON.stringify(state.review.guide),keepD=JSON.stringify(state.review.drafts);
+    try{const d=rvDraft(GD_P);d.verdict='fix';d.note='practice note';
+      t('practice answers stay in the guide, never with real drafts',state.review.guide.p.note==='practice note'&&!(GD_P in state.review.drafts));
+      t('practice: no GitHub link, says nothing is sent',!/href=|github\.com/.test(rvSendHtml(GD_P,1))&&rvSendHtml(GD_P,1).includes(STR.rv.gd.pSend));
+      if(RV.idx){const S=rvSort();t('practice never counts (To review, Waiting, Done, drafts, What’s new)',![...S.todo,...S.wait,...S.done,...S.drafts].some(x=>x.m.id===GD_P)&&!rvNews().some(m=>m.id===GD_P)&&!rvCardsAll().some(m=>m.id===GD_P));}
+    }finally{state.review.guide=JSON.parse(keep);state.review.drafts=JSON.parse(keepD);}
+    const F={fixture:false,tour:false,started:false,mine:0,err:false,busy:false,known:true};
+    t('first visit → #guide only with zero reviews',rvFirstOf(F)==='guide'&&rvFirstOf({...F,mine:23})==='home'&&rvFirstOf({...F,tour:true})==='home'&&rvFirstOf({...F,started:true})==='home');
+    t('first visit: GitHub not answered yet → wait, failed → home (never push her out)',rvFirstOf({...F,known:false})==='wait'&&rvFirstOf({...F,busy:true})==='wait'&&rvFirstOf({...F,err:true,known:false})==='home'&&rvFirstOf({...F,fixture:true})==='home');
+    const hd=gdHelloData('Easy.'),hu=gdHelloUrl('Easy.'),q=new URL(hu).searchParams;
+    t('Say hello is built by rvFormUrl (one builder for every link)',hu===rvFormUrl('',0,hd));
+    t('Say hello: General feedback form, [hello] title, report + her note',q.get('template')===CONFIG.review.formOther&&q.get('labels')===CONFIG.review.label&&q.get('title')==='[hello] guided session'&&/^Chapters done: \d+ of 9\nTime in the tour \(long breaks not counted\): about \d+ min\nDevice: .+\nApp version: v\d+\n\nEasy\.$/.test(q.get(REVIEW_FIELDS.note))&&q.get(REVIEW_FIELDS.where)===STR.rv.gd.rWhere,q.get(REVIEW_FIELDS.note));
+    const ph=rvParseIssue({number:30,title:'[hello] guided session',state:'open',labels:[],created_at:'2026-12-19T06:00:00Z',user:{login:CONFIG.review.login}});
+    t('her hello shows under My feedback (no label needed)',ph&&ph.kind==='other'&&ph.hello&&ph.st==='sent'&&ph.title==='guided session',JSON.stringify(ph));
+    t('general feedback link goes through rvFormUrl too',rvOtherUrl()===rvFormUrl('',0,{kind:'other',title:'[feedback] '})&&new URL(rvOtherUrl()).searchParams.get('template')===CONFIG.review.formOther);
+    t('username check: 200 found, 404 none, 403 rate limit, 403 with calls left / 500 cannot check',rvUserResult(200,'59',0)==='found'&&rvUserResult(404,'58',0)==='none'&&rvUserResult(403,'0',0)==='limited'&&rvUserResult(429,null,0)==='limited'&&rvUserResult(403,'12',60)==='limited'&&rvUserResult(403,'12',0)==='cant'&&rvUserResult(500,'40',0)==='cant');
+    t('username shape',RV_LOGIN_RE.test('komalverma00500-byte')&&!RV_LOGIN_RE.test('-bad')&&!RV_LOGIN_RE.test('a--b')&&!RV_LOGIN_RE.test('a b')&&!RV_LOGIN_RE.test('x'.repeat(40)));
+    t('help sheet: every Review screen named',['review','rcard','updates','guide','rpractice'].every(k=>STR.rv.help.screen[k]&&STR.rv.help.names[k])&&STR.rv.help.gloss.length>=7);}
   // V3 trace a cell (D-075): rules mirror the spec, path stepping, notes, a give-away refused, the engine's path (when loaded)
   t('trace rules + strings',CARD_RULES.types.includes('trace')&&DRILL_TYPES.includes('trace')&&CARD_RULES.traceIn.join()==='epiblast,streak,mesoderm,endoderm'&&LN_LIVE.includes('trace')&&!!STR.ln.dr.names.trace&&!!STR.ln.dr.traceHint);
   {const S={id:'sc-x',days:[{day:15},{day:17}],layers:[{id:'tracer',token:'ctx',ring:true,drill:true,label:'Marked cell'}],views:[],

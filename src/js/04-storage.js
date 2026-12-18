@@ -15,7 +15,9 @@ function stNew(){return {schema:1,rev:0,app:APP.v,created:Date.now(),settings:{t
   deck:{},    // L1: Remember deck {<card id>#<r id>:{step, due (ms, local midnight), n: reviews, lapses, t: last change}}
   lessons:{}, // L2: {<ch>:{done:{<step id>: first time}, skip:{<step id>: time}, last: step id the bar showed, t: last change}} (docs/lesson-spec.md §6)
   mix:{runs:[],t:0},   // L2: Mixed review runs [{t, n, ok, go}] (newest CONFIG.learn.mix.keep) — recall stats only (B4)
-  review:{on:false,tour:0,seen:{},seenAt:0,updKey:'',drafts:{},cache:null,t:0}};}   // H2 Reviewer mode: on (Review tab) · tour (time seen) · seen {card id: version at last visit} · seenAt (last 'Mark all as seen') · updKey (newest update seen) · drafts {card id: form answers not sent yet} · cache {at, items, etag, status} of her GitHub issues · t: last change
+  review:{on:false,tour:0,seen:{},seenAt:0,updKey:'',drafts:{},cache:null,t:0,login:'',guide:gdNew()}};}   // H2 Reviewer mode: on (Review tab) · tour (time seen) · seen {card id: version at last visit} · seenAt (last 'Mark all as seen') · updKey (newest update seen) · drafts {card id: form answers not sent yet} · cache {at, items, etag, status} of her GitHub issues · t: last change
+/* H2b (D-126): the guided tour — ch (where she is, 0 = not started) · done [chapter numbers] · paused · doing (the chapter whose 'do this' screen is open) · t0 (first open) · ms (time in the tour) · tick · dismissed (the New line on Review home) · skipped · p (the practice card's answers, never sent) · hello (when Say hello opened GitHub) · t */
+function gdNew(){return {ch:0,done:[],paused:false,doing:0,t0:0,ms:0,tick:0,dismissed:0,skipped:0,p:{list:{},verdict:'',where:'',sure:'',note:'',t:0,revealed:false},hello:0,t:0};}
 function stFill(s){const d=stNew();s=s&&typeof s==='object'?s:{};
   for(const k of Object.keys(d))if(s[k]===undefined)s[k]=d[k];
   s.settings=Object.assign({},d.settings,s.settings);s.last=Object.assign({},d.last,s.last);
@@ -23,6 +25,10 @@ function stFill(s){const d=stNew();s=s&&typeof s==='object'?s:{};
   if(typeof s.cards!=='object'||!s.cards||Array.isArray(s.cards))s.cards={};if(typeof s.deck!=='object'||!s.deck||Array.isArray(s.deck))s.deck={};   // L1 back-fill (A1, A4)
   if(typeof s.review!=='object'||!s.review||Array.isArray(s.review))s.review={};s.review=Object.assign({},d.review,s.review);   // H2 back-fill
   for(const k of ['seen','drafts'])if(typeof s.review[k]!=='object'||!s.review[k]||Array.isArray(s.review[k]))s.review[k]={};
+  {const g=s.review.guide;s.review.guide=Object.assign(gdNew(),g&&typeof g==='object'&&!Array.isArray(g)?g:{});const G=s.review.guide;   // H2b back-fill (A1, A4)
+    if(!Array.isArray(G.done))G.done=[];G.done=G.done.filter(n=>Number.isInteger(n)&&n>=1);if(!G.p||typeof G.p!=='object')G.p=gdNew().p;G.p=Object.assign(gdNew().p,G.p);if(!G.p.list||typeof G.p.list!=='object')G.p.list={};
+    for(const k of ['ch','doing','ms','t0','tick','dismissed','skipped','hello','t'])if(!Number.isFinite(G[k])||G[k]<0)G[k]=0;G.ch=Math.floor(G.ch);G.doing=Math.floor(G.doing);G.paused=!!G.paused;   // numbers only (G-Eng: a bad chapter looped)
+    if(typeof s.review.login!=='string')s.review.login='';}
   if(typeof s.lessons!=='object'||!s.lessons||Array.isArray(s.lessons))s.lessons={};   // L2 back-fill (A1, A4)
   for(const ch of Object.keys(s.lessons)){const r=s.lessons[ch];if(!r||typeof r!=='object'){delete s.lessons[ch];continue;}for(const k of ['done','skip'])if(typeof r[k]!=='object'||!r[k]||Array.isArray(r[k]))r[k]={};}
   if(typeof s.mix!=='object'||!s.mix||Array.isArray(s.mix))s.mix={};if(!Array.isArray(s.mix.runs))s.mix.runs=[];if(typeof s.mix.t!=='number')s.mix.t=0;
@@ -46,7 +52,9 @@ function stMerge(a,b){a=stFill(a);b=stFill(b);const newer=(b.savedAt||0)>(a.save
     for(const[k,v]of Object.entries(y.seen))m.review.seen[k]=Math.max(m.review.seen[k]||0,v);
     for(const[k,v]of Object.entries(y.drafts)){const o=m.review.drafts[k];if(!o||(v&&v.t||0)>(o.t||0))m.review.drafts[k]=v;}
     m.review.tour=Math.max(x.tour||0,y.tour||0);m.review.seenAt=Math.max(x.seenAt||0,y.seenAt||0);
-    m.review.cache=((y.cache&&y.cache.at)||0)>((x.cache&&x.cache.at)||0)?y.cache:x.cache;}
+    m.review.cache=((y.cache&&y.cache.at)||0)>((x.cache&&x.cache.at)||0)?y.cache:x.cache;
+    /* H2b: the guide from the copy changed last, chapters done = both; login from the newer copy */
+    const gx=x.guide||gdNew(),gy=y.guide||gdNew(),gn=(gy.t||0)>(gx.t||0)?gy:gx;m.review.guide={...gn,done:[...new Set([...(gx.done||[]),...(gy.done||[])])].sort((a,b)=>a-b),t0:Math.min(gx.t0||Infinity,gy.t0||Infinity)===Infinity?0:Math.min(gx.t0||Infinity,gy.t0||Infinity),hello:Math.max(gx.hello||0,gy.hello||0)};}
   m.rev=Math.max(a.rev||0,b.rev||0);m.created=Math.min(a.created||Infinity,b.created||Infinity);return m;}
 
 /* save log (this device only) */

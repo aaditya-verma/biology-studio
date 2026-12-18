@@ -127,5 +127,8 @@ function layoutAudit2(root,ctrls,TAP,clipTo,vis,name){
   // 13. no-scroll-cue: a side panel that scrolls, with content hidden below and no visible "More ↓" cue
   root.querySelectorAll('.vw-panel,[data-cue]').forEach(p=>{if(!vis(p))return;const s=getComputedStyle(p);if(!/(auto|scroll)/.test(s.overflowY))return;
     if(p.scrollHeight-p.clientHeight>8&&p.scrollTop+p.clientHeight<p.scrollHeight-8){const c=p.querySelector(':scope>.cue');if(!(c&&vis(c)))out.push({kind:'no-scroll-cue',what:name(p)+' hides '+Math.round(p.scrollHeight-p.clientHeight-p.scrollTop)+'px below with no cue'});}});
+  // 14. guide-cover (H2b, D-126): the guided tour's strip never covers the target it rings (the strip is in the same box as the target: compare within root)
+  root.querySelectorAll('[data-gd-target]').forEach(t=>{if(!vis(t))return;const box=t.closest('[data-gd-box]')||document;const s=box.querySelector('.gd-strip');if(!s||!vis(s))return;
+    if(ov(s.getBoundingClientRect(),t.getBoundingClientRect(),0.5))out.push({kind:'guide-cover',what:name(t)+' under '+name(s)});});
   return out;
 }

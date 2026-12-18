@@ -1378,3 +1378,50 @@ html.rm .mv-det [data-mvfocus]{scroll-behavior:auto}
 html.dev-p .ln-segs>.seg{display:flex;width:100%} html.dev-p .ln-segs>.seg button{flex:1 1 0;min-width:0}   /* G-Art r1: Level + Facts alike on phone portrait */
 .src-beyond{color:var(--accent-text);font-weight:600;white-space:nowrap}
 .ln-card.src-research .ln-facts li:has(.src-beyond){list-style:none;margin-left:-1.1em;padding-left:calc(1.1em - 3px);border-left:3px solid var(--accent-text)}   /* G-Art r1: the edge takes the bullet's place */
+
+/* ---------- H2b guided first session (#guide · #rpractice · ? help sheet; design plan §2 Review rows + §4.10b; D-126) ---------- */
+.rv-helpb{min-width:var(--tap);padding:0 12px;font-weight:800;font-size:1.05rem}
+.rv-hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .rv-hrow h1{margin:0;flex:1 1 auto}
+.gd-new{margin:10px 0 0;padding:10px 12px;border:2px solid var(--accent-text);border-radius:var(--r);background:var(--surface);max-width:34em} .gd-new p{margin:0 0 6px}
+.gd .gd-top{display:flex;align-items:center;gap:8px} .gd .gd-top p{margin:0}
+.rv-dots span.dn{background:var(--ink);border-color:var(--ink)}   /* done = filled ink, you are here = the long plum pill (shape, not colour alone) */
+.gd-do{margin:12px 0;padding:10px 12px;border-left:4px solid var(--accent-text);background:var(--surface-2);border-radius:var(--r-sm)} .gd-do p{margin:0 0 8px}
+.gd-user,.gd-hello{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}
+.gd-urow{flex-wrap:nowrap} .gd-urow input{flex:1 1 auto;min-width:0;min-height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);padding:0 10px;font:inherit}
+.gd-hello textarea{width:100%;min-height:80px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);padding:8px 10px;font:inherit;resize:vertical}
+.gd-hb{margin-top:8px;width:100%}
+.gd-more{margin:6px 0;flex-wrap:wrap}
+.gd-chs{margin:6px 0 10px} .gd-chs>summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer}
+.gd-chl{margin:4px 0;padding-left:1.6em} .gd-chl a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-height:var(--tap);color:var(--ink)} .gd-chl a[aria-current]{font-weight:700}
+/* the strip on a "do this" screen: in the flow at the top; sticky under the header on tall screens (the target scrolls in below it, never under it) */
+.gd-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 var(--gap);padding:8px 12px;border:2px solid var(--accent-text);border-radius:var(--r);background:var(--L1);box-shadow:var(--e1);z-index:5}
+.gd-strip .gd-stt{margin:0;flex:1 1 16em;min-width:0} .gd-strip .row{flex-wrap:wrap}
+html.dev-p .gd-strip,html.dev-pl .gd-strip,html.dev-tp .gd-strip,html.dev-tl .gd-strip,html.dev-d .gd-strip{position:sticky;top:calc(var(--top-h) + env(safe-area-inset-top) + 6px)}   /* every class, phone landscape too (G-Art: it scrolled away under the header) */
+html.dev-p .gd-strip,html.dev-pl .gd-strip{padding:6px 8px;gap:4px 8px} html.dev-pl .gd-strip{flex-wrap:nowrap} html.dev-p .gd-strip .row{flex-wrap:nowrap;width:100%;gap:8px} html.dev-pl .gd-strip .row{flex-wrap:nowrap;flex:0 0 auto} html.dev-p .gd-strip .btn,html.dev-pl .gd-strip .btn{min-height:var(--tap);flex:1 1 0;min-width:0;padding:4px 8px;font-size:var(--fs-sm);line-height:1.2;white-space:normal;text-align:center}   /* phone: two buttons side by side, the strip stays short (G-Art) */
+.gd-ring{outline:2px solid var(--accent);outline-offset:6px;border-radius:calc(var(--r-sm) + 6px)}   /* "look here" = ring + the strip's words (B3: never a fill) */
+/* practice card */
+.gd-pb{border-color:var(--warn);color:var(--warn);font-weight:700}
+.gd-slip{margin-top:10px;padding:10px 12px;border:2px solid var(--warn);border-radius:var(--r);background:var(--surface);max-width:34em} .gd-slip p{margin:4px 0}
+.gd-slipf{outline:3px solid var(--accent);outline-offset:3px;border-radius:var(--r-sm)} .gd-sl{display:block;color:var(--accent-text);text-transform:uppercase;letter-spacing:.04em}
+[data-theme="dark"] .gd-ring,[data-theme="dark"] .gd-slipf{outline-color:var(--accent-on-dark)}   /* ≥ 3:1 on dark page + cards (G-A11y, as .look) */
+html .gd-strip.gd-flat{position:static}
+.gd-psend{padding:10px 12px;border:2px dashed var(--line-strong);border-radius:var(--r);margin-top:6px} .gd-psend p{margin:0 0 4px}
+/* phone portrait: Back / Next stay in thumb reach (the bottom of the card, sticky above the floating bar + Back dock when the chapter is long) */
+html.dev-p .gd .gd-nav{position:sticky;bottom:calc(var(--bar-h) + 26px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -1px 0 var(--line);padding:8px 0;z-index:4}   /* right after the do-this box, opaque (G-Art) */
+/* phone portrait: the guide has its own Back / Next, so the floating Back dock gives way to the header Back (as when folded, D-087) — nothing floats over the chapter or a do-this screen (G-Art) */
+html.dev-p:has(#view .gd,#gdStrip) .dock,html.dev-p:has(#view .gd,#gdStrip) .dkfold{display:none} html.dev-p:has(#view .gd,#gdStrip) #backb:not(.hidden){display:inline-flex}
+.gd h1+ul{margin-top:8px}
+.gd-shown{display:none} html.dev-p .gd-shown{display:inline-flex}
+html.dev-p .gd .gd-nav{flex-wrap:wrap;gap:8px;padding-inline:0} html.dev-p .gd .gd-nav .sp{display:none} html.dev-p .gd .gd-nav .btn{flex:1 1 auto;min-width:0;padding-inline:10px;white-space:nowrap;justify-content:center}   /* one row on a phone (G-Art r2); big text wraps instead of spilling */
+html.dev-p .gd .gd-do,html.dev-p .gd .gd-user{scroll-margin-bottom:calc(var(--bar-h) + 110px)}
+html.dev-pl .gd-strip .btn{white-space:nowrap;min-height:var(--tap);flex:0 0 auto} html.dev-pl .gd-strip .gd-stt{font-size:var(--fs-xs);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}   /* short landscape: the strip stays small enough to stick */ html.dev-p .gd-do #gdDo{display:none}   /* phone portrait: Show me sits in the bottom bar beside Back / Next (thumb reach; nothing under the bar, G-Art) */
+/* tablet landscape + desktop: the chapter beside the chapter list (G-Art: not a stretched phone column) */
+html.dev-tl .gd,html.dev-d .gd{display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:28px;max-width:960px;margin-inline:auto} html.dev-tl .gd>*,html.dev-d .gd>*{grid-column:1} html.dev-tl .gd>.gd-chs,html.dev-d .gd>.gd-chs{grid-column:2;grid-row:1 / span 12;align-self:start;margin:0;padding-left:20px;border-left:1px solid var(--line)}
+html.dev-pl .gd{display:block;max-width:none} html.dev-pl .gd>*{grid-column:auto}
+/* ? help sheet */
+.rv-hsheet{max-height:min(88dvh,760px);overflow:auto} .rv-hshd{align-items:center;flex-wrap:nowrap} .rv-hshd h2{margin:0}
+.rv-hsheet h3.rv-h{font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-top:18px} .rv-hshd{position:sticky;top:0;background:inherit;z-index:1}
+.rv-gl{margin:4px 0 8px} .rv-gl dt{font-weight:700;margin-top:6px} .rv-gl dd{margin:0 0 0 0}
+.rv-stk{padding-left:1.2em} .rv-stk li{margin:4px 0}
+html.dev-p .rv-hsheet{max-height:92dvh}
+@media (prefers-reduced-motion:reduce){.gd-strip,.gd-ring{transition:none}}

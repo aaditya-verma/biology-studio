@@ -71,8 +71,10 @@ SCREENS = {
     # H2 Reviewer mode — opened with the demo issues (?fixture=review, never GitHub); keep these last (the page reloads once with the fixture)
     "review": "review", "review-news": "review=news", "review-mine": "review=mine", "rcard": "rcard=E05.01.02", "rcard-draft": "rcard=E06.02.01",
     "rtour": "rtour", "rtour-3": "rtour=3", "updates": "updates",
+    # H2b guided first session (D-126): a chapter page, the username chapter, the Say hello chapter, the practice card (same demo reload)
+    "guide": "guide=1", "guide-6": "guide=6", "guide-9": "guide=9", "rpractice": "rpractice",
 }
-REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates")
+REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
 
 
 def expected_class(kind, w, h, sw=None, sh=None):
@@ -273,11 +275,11 @@ async def run(a):
                             path = out / "shots" / f"{cls}_{w}x{h}_{theme}_{sname}.png"
                             await page.screenshot(path=str(path))
                             shots.setdefault(cls, []).append((f"{w}×{h} {sname}", path))
-                        elif text == 125 and theme == "light" and sname in ("concept", "chapter", "settings", "viewer", "viewer-axes", "scenes", "studio-card", "calib", "progress", "progress-plan", "step", "review", "rcard", "rtour"):
+                        elif text == 125 and theme == "light" and sname in ("concept", "chapter", "settings", "viewer", "viewer-axes", "scenes", "studio-card", "calib", "progress", "progress-plan", "step", "review", "rcard", "rtour", "guide", "guide-9", "rpractice"):
                             path = out / "shots" / f"{cls}_{w}x{h}_125_{sname}.png"
                             await page.screenshot(path=str(path))
                             shots.setdefault(cls + " 125", []).append((f"{w}×{h} {sname} 125%", path))
-                        elif text == 100 and theme == "dark" and sname in ("concept", "colours", "today", "crosstab", "viewer", "studio-card", "progress", "progress-board", "progress-plan", "step", "review-mine", "rcard"):
+                        elif text == 100 and theme == "dark" and sname in ("concept", "colours", "today", "crosstab", "viewer", "studio-card", "progress", "progress-board", "progress-plan", "step", "review-mine", "rcard", "guide-6"):
                             path = out / "shots" / f"{cls}_{w}x{h}_{theme}_{sname}.png"
                             await page.screenshot(path=str(path))
                             shots.setdefault(cls + " dark", []).append((f"{w}×{h} {sname}", path))
@@ -326,6 +328,8 @@ async def run(a):
             await drill_flows(browser, base, report, a.preview)
         if not a.only or a.only.startswith(("review", "rcard", "rtour", "updates")):
             await review_flows(browser, base, report)
+        if not a.only or a.only.startswith(("guide", "rpractice", "review")):   # H2b: the guide rule on 13 sizes (portrait + landscape, 125 %) + the guide's flows
+            await guide_flows(browser, base, report, a.preview, out)
         if not a.only or a.only.startswith(("map", "explore", "metro", "concept")):
             await k5_flows(browser, base, report)
         # TBF (T17–T20 tablet run): fold kept across a turn, tablet portrait Mosaic 3 across in book order, no stray " · " before chips
@@ -367,7 +371,7 @@ async def run(a):
         shots.setdefault(cls, []).append((label, Path(path)))
     contact(shots, out)
     report.pop("_out", None)
-    (out / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    (out / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     write_md(report, out, len(vps), themes, texts, screens)
     return report
 
@@ -825,21 +829,21 @@ async def review_flows(browser, base, report):
     await ctx.route("https://api.github.com/**", stub)
     page = await ctx.new_page()
     await page.goto(f"{base}#review")
-    await page.wait_for_function("window.BOOTED && STORE.mode==='idb' && window.RV_READY==='rtour'", timeout=20000)
-    ok("first visit opens the tour", await page.evaluate("location.hash") == "#rtour")
-    for _ in range(3):
-        await page.click("[data-rvt]:not([data-rvt='done']).pri, [data-rvt='done'].pri"); await page.wait_for_timeout(120)
-    await page.wait_for_function("window.RV_READY==='review' && RV.src==='live'", timeout=20000)
+    await page.wait_for_function("window.BOOTED && STORE.mode==='idb' && window.RV_READY==='review' && RV.src==='live'", timeout=20000)
     nav = await page.evaluate("[...document.querySelectorAll('#nav [data-nav]')].map(b=>b.dataset.nav)")
-    ok("tour done → Review, Review tab after Cards, GitHub asked once with her name", nav[:3] == ["today", "cards", "review"] and len(hits) == 1 and "creator=komalverma00500-byte" in hits[0], [nav, hits])
+    newl = await page.evaluate("({h:location.hash, line:!!document.querySelector('.gd-new [data-gd=start]')})")
+    ok("first visit with her reviews (H2b): stays on Review + the one-time guide line, Review tab after Cards, GitHub asked once with her name",
+       newl["h"] == "#review" and newl["line"] and nav[:3] == ["today", "cards", "review"] and len(hits) == 1 and "creator=komalverma00500-byte" in hits[0], [newl, nav, hits])
+    await page.click(".gd-new [data-gd=hide]"); await page.wait_for_timeout(150)
+    ok("the guide line hides for good (H2b)", await page.evaluate("!document.querySelector('.gd-new') && state.review.guide.dismissed>0"))
     await page.evaluate("location.hash='#rcard=E05.01.03'")
     await page.wait_for_function("window.RV_READY==='rcard=E05.01.03'", timeout=20000)
     await page.click("button.rv-vb[value=ask]"); await page.fill("#rvNote", "Is this day 15 or 16?")
     await page.wait_for_timeout(900)   # saves after CONFIG.saveDelayMs
     await page.reload()
     await page.wait_for_function("window.BOOTED && STORE.mode==='idb' && window.RV_READY==='rcard=E05.01.03'", timeout=20000)
-    st = await page.evaluate("({tour:state.review.tour>0, on:state.review.on, note:(document.querySelector('#rvNote')||{}).value, v:(document.querySelector('button.rv-vb[aria-pressed=true]')||{}).value, cache:!!(state.review.cache&&state.review.cache.items.length)})")
-    ok("reload keeps tour, Review tab, draft and the saved list", st["tour"] and st["on"] and st["note"] == "Is this day 15 or 16?" and st["v"] == "ask" and st["cache"], st)
+    st = await page.evaluate("({hide:state.review.guide.dismissed>0, on:state.review.on, note:(document.querySelector('#rvNote')||{}).value, v:(document.querySelector('button.rv-vb[aria-pressed=true]')||{}).value, cache:!!(state.review.cache&&state.review.cache.items.length)})")
+    ok("reload keeps the hidden guide line, Review tab, draft and the saved list", st["hide"] and st["on"] and st["note"] == "Is this day 15 or 16?" and st["v"] == "ask" and st["cache"], st)
     await page.evaluate("location.hash='#review'"); await page.wait_for_timeout(400)
     ok("cached list within 5 min: no second GitHub call", len(hits) == 1, hits)
     await ctx.close()
@@ -871,6 +875,158 @@ async def review_flows(browser, base, report):
         words = {"500": "Could not reach GitHub", "403": "GitHub asks us to wait", "offline": "offline"}[case]
         ok(f"error {case}: ≤ 1 call, no page error, says so", len(calls) <= 1 and not errs and words in txt, [len(calls), errs[:2], txt[:160]])
         await ctx.close()
+
+
+GUIDE_N = 9   # EDIT (H2b): chapters in STR.rv.guide
+# the guide rule (H2b, D-126): on #guide=n Back / Next are in thumb reach on phone portrait (lower half, in view, not covered); after "Show me" the strip
+# never covers the ringed target, which starts in view; the page passes the audit; the ? sheet passes the audit, Close is reachable by Tab, Esc closes it
+# and focus goes back to ? (no trap)
+GUIDE_JS = """(()=>{const H=innerHeight,W=innerWidth,st=document.querySelector('#gdStrip'),tg=document.querySelector('[data-gd-target]');
+  const R=e=>{const r=e.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right};};
+  if(!st||!tg)return {ok:false,why:'strip '+!!st+' target '+!!tg};const a=R(st),b=R(tg);
+  const over=Math.min(a.b,b.b)-Math.max(a.t,b.t)>0.5&&Math.min(a.r,b.r)-Math.max(a.l,b.l)>0.5;
+  const y=Math.min(b.t+Math.min(16,(b.b-b.t)/2),H-1),x=Math.min(Math.max((Math.max(b.l,0)+Math.min(b.r,W))/2,0),W-1),hit=document.elementFromPoint(x,y);
+  const inView=b.t>=0&&b.t<H-20,top=!!hit&&(tg.contains(hit)||hit.contains(tg)),sv=a.t>=0&&a.b<=H&&a.b>a.t;   // the strip itself is on screen too (G-Art: phone landscape lost it)
+  return {ok:!over&&inView&&top&&sv,over,inView,top,sv,hit:hit?hit.tagName+'.'+hit.className:'',id:tg.dataset.gdTarget,b:[Math.round(b.t),Math.round(b.b)],a:[Math.round(a.t),Math.round(a.b)]};})()"""
+THUMB_JS = """(()=>{const H=innerHeight;return [...document.querySelectorAll('.gd-nav [data-gd]')].map(e=>{const r=e.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,h=document.elementFromPoint(cx,Math.min(cy,H-1));
+  return {g:e.dataset.gd,ok:r.top>=0&&r.bottom<=H&&cy>=H*0.5&&!!h&&(e===h||e.contains(h)),cy:Math.round(cy),H};});})()"""
+
+
+async def guide_flows(browser, base, report, preview, out):
+    """H2b guided first session (design plan §4.10b, D-126). (1) the guide rule on the 13 sizes, portrait + landscape, 100 + 125 % text (light);
+    (2) real mode, no reviews: first visit → #guide=1; Next keeps the place over a reload and a rotate; a 'do this' screen keeps its strip over a reload;
+    (3) the practice card never sends or counts; (4) the username check: 200 / 404 / 403 rate limit; (5) Say hello's link (built by rvFormUrl)."""
+    from urllib.parse import urlparse, parse_qs
+    report.setdefault("flows", [])
+    def ok(name, cond, info=""):
+        report["flows"].append({"flow": "H2b " + name, "ok": bool(cond), "seen": str(info)[:300]})
+    # 1. the guide rule
+    sizes = PREVIEW if preview else [(k, w, h) for k, L in MATRIX.items() for (w, h) in L] + [(k, h, w) for k, L in MATRIX.items() if k != "desktop" for (w, h) in L]
+    bad_rule = []
+    for kind, w, h in sizes:
+        for text in ([100] if preview else [100, 125]):
+            touch = kind != "desktop"
+            ctx = await browser.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch, device_scale_factor=1, screen={"width": w, "height": h})
+            if text != 100:
+                await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
+            page = await ctx.new_page()
+            errs = []
+            page.on("pageerror", lambda e: errs.append(str(e)))
+            await page.goto(f"{base}?test=1&debug=0&fixture=guide&ch=1#guide=1")
+            await page.wait_for_function("window.BOOTED && window.RV_READY==='guide=1'", timeout=20000)
+            label = f"{w}x{h} {text}%"
+            cls = await page.evaluate("DEV.cls")
+            for ch in range(1, GUIDE_N + 1):
+                await page.evaluate(f"location.hash='#guide={ch}'")
+                await page.wait_for_function(f"window.RV_READY==='guide={ch}'", timeout=20000)
+                await page.wait_for_timeout(60)
+                if cls == "dev-p":
+                    th = await page.evaluate(THUMB_JS)
+                    if not th or not all(x["ok"] for x in th):
+                        bad_rule.append({"kind": "guide-thumb", "what": f"chapter {ch} Back/Next out of thumb reach {th}", "at": label})
+                bad_rule += [dict(i, at=f"{label} guide={ch}") for i in await page.evaluate("layoutAudit()")]
+                if ch == 1:   # the ? sheet: audit, Close reachable by Tab, Esc closes, focus back on ?
+                    await page.click("#rvHelpBtn"); await page.wait_for_timeout(250)
+                    bad_rule += [dict(i, at=f"{label} help sheet") for i in await page.evaluate("layoutAudit(document.getElementById('rvhelp'))")]
+                    reach = False
+                    for _ in range(40):
+                        await page.keyboard.press("Tab")
+                        if await page.evaluate("(document.activeElement||{}).dataset&&document.activeElement.dataset.rv==='helpx'"):
+                            reach = True; break
+                    await page.keyboard.press("Escape"); await page.wait_for_timeout(150)
+                    hs = await page.evaluate("({open:document.getElementById('rvhelp').open, f:(document.activeElement||{}).id})")
+                    if not (reach and not hs["open"] and hs["f"] == "rvHelpBtn"):
+                        bad_rule.append({"kind": "guide-sheet", "what": f"help sheet traps or loses focus: Close by Tab {reach}, after Esc {hs}", "at": label})
+                if text == 100 and (kind, w, h) in PREVIEW and ch in (1, 6):
+                    p = out / "shots" / f"guide_{w}x{h}_ch{ch}.png"; await page.screenshot(path=str(p)); report.setdefault("_extra", []).append((cls, f"{w}×{h} guide ch {ch}", str(p)))
+                await page.click("[data-gd=do] >> visible=true")
+                await page.wait_for_function("!!document.querySelector('#gdStrip') && !!document.querySelector('[data-gd-target]') && window.RV_READY && window.RV_READY!=='(wait)'", timeout=20000)
+                await page.wait_for_timeout(120)
+                g = await page.evaluate(GUIDE_JS)
+                if not g["ok"]:
+                    bad_rule.append({"kind": "guide-cover", "what": f"chapter {ch}: {json.dumps(g)}", "at": label})
+                bad_rule += [dict(i, at=f"{label} do-this {ch}") for i in await page.evaluate("layoutAudit()")]
+                if text == 100 and (kind, w, h) in PREVIEW and ch in (3, 5, 9):
+                    p = out / "shots" / f"guide_{w}x{h}_do{ch}.png"; await page.screenshot(path=str(p)); report.setdefault("_extra", []).append((cls, f"{w}×{h} guide do-this {ch}", str(p)))
+            for e in errs:
+                bad_rule.append({"kind": "js-error", "what": e, "at": label + " guide"})
+            await ctx.close()
+    report["issues"] += bad_rule
+    ok(f"guide rule on {len(sizes)} sizes × {'1' if preview else '2'} text sizes × {GUIDE_N} chapters: thumb reach, strip never over the target, sheet no trap, audit clean", not bad_rule, bad_rule[:3])
+    # 2. real mode, no reviews yet (GitHub stubbed: an empty list; users API: her login)
+    def stubber(calls, users=None):
+        async def stub(route, *_):
+            u = route.request.url; calls.append(u)
+            hd = {"access-control-allow-origin": "*", "access-control-expose-headers": "etag, x-ratelimit-remaining, x-ratelimit-reset", "x-ratelimit-remaining": "55"}
+            if "/users/" in u:
+                login = u.rsplit("/", 1)[-1]
+                st, body, extra = (users or {}).get(login, (404, {"message": "Not Found"}, {}))
+                await route.fulfill(status=st, content_type="application/json", body=json.dumps(body), headers={**hd, **extra})
+            else:
+                await route.fulfill(status=200, content_type="application/json", body="[]", headers={**hd, "etag": "W/\"h2b\""})
+        return stub
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    calls = []
+    await ctx.route("https://api.github.com/**", stubber(calls, {"komalverma00500-byte": (200, {"login": "komalverma00500-byte"}, {}),
+        "limited-name": (403, {"message": "API rate limit exceeded"}, {"x-ratelimit-remaining": "0", "x-ratelimit-reset": str(int(time.time()) + 1200)})}))
+    page = await ctx.new_page()
+    await page.goto(f"{base}#review")
+    await page.wait_for_function("window.BOOTED && STORE.mode==='idb' && window.RV_READY==='guide=1'", timeout=20000)
+    ok("first visit with no reviews → #guide=1", await page.evaluate("location.hash") == "#guide=1", await page.evaluate("location.hash"))
+    for _ in range(2):
+        await page.click(".gd-nav [data-gd=next]"); await page.wait_for_timeout(150)
+    await page.wait_for_timeout(900)   # saves after CONFIG.saveDelayMs
+    await page.reload(); await page.wait_for_function("window.BOOTED && STORE.mode==='idb' && window.RV_READY==='guide=3'", timeout=20000)
+    st = await page.evaluate("({h:location.hash, ch:state.review.guide.ch, done:state.review.guide.done.join()})")
+    ok("guide place survives a reload", st == {"h": "#guide=3", "ch": 3, "done": "1,2"}, st)
+    for vw, vh in [(844, 390), (390, 844)]:
+        await page.set_viewport_size({"width": vw, "height": vh}); await page.wait_for_timeout(250)
+        r = await page.evaluate("({h:location.hash, cls:DEV.cls, h1:(document.querySelector('#gdH')||{}).textContent||''})")
+        good = r["h"] == "#guide=3" and r["h1"].startswith("Reading a card")
+        report["rotate"].append({"size": f"{vw}x{vh} guide", "ok": good, "h": r["h"], "cls": r["cls"]})
+        if not good:
+            report["issues"].append({"kind": "rotate", "what": "guide " + json.dumps(r), "at": f"{vw}x{vh}"})
+    await page.evaluate("location.hash='#guide=7'"); await page.wait_for_function("window.RV_READY==='guide=7'", timeout=20000)
+    await page.click("[data-gd=do] >> visible=true"); await page.wait_for_function("window.RV_READY==='review=mine' && !!document.querySelector('#gdStrip')", timeout=20000)
+    await page.wait_for_timeout(900); await page.reload()
+    await page.wait_for_function("window.BOOTED && STORE.mode==='idb' && window.RV_READY==='review=mine'", timeout=20000)
+    st = await page.evaluate("({doing:state.review.guide.doing, strip:!!document.querySelector('#gdStrip'), ring:(document.querySelector('[data-gd-target]')||{dataset:{}}).dataset.gdTarget})")
+    ok("a 'do this' screen keeps its strip + ring over a reload", st == {"doing": 7, "strip": True, "ring": "mine"}, st)
+    # 3. practice: never sends, never counts
+    todo0 = await page.evaluate("(document.querySelector('[data-rvtab=todo] .rv-n')||{}).textContent||''")
+    await page.evaluate("location.hash='#rpractice'"); await page.wait_for_function("window.RV_READY==='rpractice'", timeout=20000)
+    await page.click("button.rv-vb[value=fix]"); await page.fill("#rvNote", "Fact 2: notochord, not neural tube."); await page.wait_for_timeout(900)
+    pr = await page.evaluate("({links:[...document.querySelectorAll('#rvForm a[href]')].map(a=>a.href), url:window.RV_LAST_URL||null, draft:'GUIDE-P1' in state.review.drafts, saved:state.review.guide.p.note})")
+    await page.evaluate("location.hash='#review'"); await page.wait_for_function("window.RV_READY==='review'", timeout=20000)
+    todo1 = await page.evaluate("(document.querySelector('[data-rvtab=todo] .rv-n')||{}).textContent||''")
+    ok("practice card: no GitHub link, nothing sent, answers kept apart, counts unchanged", not pr["links"] and pr["url"] is None and not pr["draft"] and pr["saved"].startswith("Fact 2") and todo0 == todo1, [pr, todo0, todo1])
+    # 4. username check: 200 found (saved, nothing else), 404 not found, 403 rate limit
+    async def check(name):
+        await page.fill("#gdUser", name); await page.click("[data-gd=user]")
+        await page.wait_for_function("RV.uc && RV.uc.st!=='checking'", timeout=10000); await page.wait_for_timeout(50)
+        return await page.evaluate("({st:RV.uc.st, http:RV.uc.http, msg:document.querySelector('#gdUserMsg').textContent, login:state.review.login})")
+    await page.evaluate("location.hash='#guide=6'"); await page.wait_for_function("window.RV_READY==='guide=6'", timeout=20000)
+    u404 = await check("nobody-at-all-1"); u200 = await check("komalverma00500-byte"); n_users = len([c for c in calls if "/users/" in c])
+    u403 = await check("limited-name"); u403b = await check("someone-else")
+    ok("username: 404 → not found", u404["st"] == "none" and u404["http"] == 404 and "no account" in u404["msg"] and u404["login"] == "", u404)
+    ok("username: 200 → found, only the login saved", u200["st"] == "found" and u200["login"] == "komalverma00500-byte" and "Found" in u200["msg"], u200)
+    ok("username: 403 rate limit → wait message; the next check asks nothing until then", u403["st"] == "limited" and "wait" in u403["msg"] and u403b["st"] == "limited"
+       and len([c for c in calls if "/users/" in c]) == n_users + 1, [u403, u403b, len(calls)])
+    ok("no token or password anywhere in the guide's calls", not any("token" in c.lower() or "password" in c.lower() for c in calls), calls[:4])
+    await ctx.close()
+    # 5. Say hello (testing mode keeps the app on the page; the URL is read back)
+    ctx = await browser.new_context(viewport={"width": 1440, "height": 900})
+    page = await ctx.new_page()
+    await page.goto(f"{base}?test=1&debug=0&fixture=guide&ch=9#guide=9")
+    await page.wait_for_function("window.BOOTED && window.RV_READY==='guide=9'", timeout=20000)
+    await page.fill("#gdHelloNote", "Easy on the phone.")
+    await page.click("#gdHello"); await page.wait_for_timeout(150)
+    url = await page.evaluate("window.RV_LAST_URL||''")
+    q = {k: v[0] for k, v in parse_qs(urlparse(url).query).items()}
+    ok("Say hello: General feedback form, [hello] title, report + her note, same builder", q.get("template") == "other-feedback.yml" and q.get("labels") == "review"
+       and q.get("title") == "[hello] guided session" and q.get("note", "").startswith("Chapters done: ") and q.get("note", "").endswith("Easy on the phone.")
+       and "App version: v" in q.get("note", "") and await page.evaluate(f"rvFormUrl('',0,gdHelloData('Easy on the phone.'))==={json.dumps(url)}"), q)
+    await ctx.close()
 
 
 async def k5_flows(browser, base, report):
@@ -1080,10 +1236,10 @@ def write_md(r, out, nvp, themes, texts, screens):
              "", "**Issues:** " + (", ".join(f"{k} {v}" for k, v in sorted(kinds.items())) if kinds else "none ✅"), ""]
     for i in r["issues"][:200]:
         lines.append(f"- `{i['kind']}` {i['what']} — {i['at']}")
-    (out / "report.md").write_text("\n".join(lines) + "\n")
+    (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small"]   # EDIT: one case per check in selftest/cases.html
+SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover"]   # EDIT: one case per check in selftest/cases.html
 
 
 async def selftest():

@@ -1,0 +1,58 @@
+{
+ "_about": "H2b (D-126): the guided tour's practice card — made up, NOT a real card. Real card layout (19-review.js rvCardHtml), one deliberate slip (`slip`). Never in content/E/cards/index.json, never under To review or in any count, and its form never builds a GitHub link. Science checked (G-Sci, chat): f1, the mix-up and the question are right (Langman 14e ch 5); f2 is wrong on purpose. EDIT: words here; the slip's explanation is `slip`.",
+ "id": "GUIDE-P1",
+ "version": 1,
+ "status": "practice",
+ "title": "The primitive node (practice)",
+ "objective": {
+  "verb": "describe",
+  "text": "Say where the primitive node is, and what the cells that move in through it become."
+ },
+ "body": {
+  "general": "In week 3 a groove, the primitive streak, appears on the top layer of the embryo's disc. At its head end sits a small raised area: the primitive node [f1]. Cells that move in through the node go on to form the neural tube [f2].",
+  "mbbs": "At the start of week 3 the primitive streak forms in the epiblast. Its cranial end is the primitive node, a slightly raised area around the primitive pit [f1]. Cells that invaginate through the node become the neural tube [f2]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The primitive node is a small raised area at the head (cranial) end of the primitive streak.",
+   "cite": "E05.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Cells that move in through the primitive node go on to form the neural tube.",
+   "cite": "E05.02",
+   "mark": "✔",
+   "where": "main"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The primitive streak is still there at birth.",
+   "right": "The streak shrinks fast at the end of week 4 and soon disappears. A remnant can rarely form a sacrococcygeal teratoma."
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where is the primitive node?",
+   "options": [
+    "At the head end of the primitive streak",
+    "At the tail end of the primitive streak",
+    "In the middle of the neural plate"
+   ],
+   "answer": 0,
+   "why": "The node is the raised area at the head (cranial) end of the streak."
+  }
+ ],
+ "slip": {
+  "fact": "f2",
+  "wrong": "Fact 2 (and the card text) say the cells that move in through the node form the neural tube.",
+  "right": "They form the notochord: these prenotochordal cells move forward in the midline (E05.02). The neural tube comes from the ectoderm above (chapter 6). Section E05.02, which fact 2 cites, does not say this. Opening the cited section is how you catch it.",
+  "why": "Something is wrong, so ✎ Needs a fix fits. Under Which part pick A fact (fact 2); in the note say the card text repeats it, what it should say, and the book section."
+ }
+}

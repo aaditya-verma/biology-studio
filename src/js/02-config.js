@@ -10,7 +10,7 @@ const CONFIG={
   nav:['today','cards','map','scene','res','settings'],   // EDIT: order of the main nav (SR1, D-098: Resources before Settings — in the More sheet on phone portrait)
   navBar:['today','cards','map','scene'],     // EDIT (U2, D-077): the phone-portrait floating bar = these 4 + More; every other item goes in the More sheet
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
-  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','res','explore'],   // first key of the hash; see src/js/05-router.js
+  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore'],   // first key of the hash; see src/js/05-router.js
   home:'today',
   mapv:{tile:{big:24,wide:13},lastWeek:8},   // EDIT (K5, D-114): Mosaic tile sizes by concept count (≥ big → 2×2, ≥ wide → 2×1); River weeks 1–lastWeek, then Fetal
   leaveWindowMs:2000,                         // Android Back at home: a second press within this leaves
@@ -19,7 +19,7 @@ const CONFIG={
   device:{phone:600,tablet:1024,splitW:0.75,splitH:0.7,settleMs:[450,1200]},   // settleMs (TBF, T17): the class is re-read at these times (ms) after a resize / turn, once the window size has settled (some tablets report it late)
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
-  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons'],
+  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide'],
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
   viewer:{
@@ -89,6 +89,10 @@ const CONFIG={
     show:['reviewed','shipped'],              // cards under To review; drafts are listed below, folded
     updatesUrl:'studio-docs/logs/build-log.md',   // #updates reads the plain line <!--plain: …--> of each log entry (else its title)
     updatesShow:6, updatesPage:20,            // updates on What's new; per page on #updates
-    fixture:'tools/layout-check/fixtures/review-issues.json'   // ?test=1&fixture=review: demo issues (every state + a rate-limit case) instead of GitHub
+    fixture:'tools/layout-check/fixtures/review-issues.json',   // ?test=1&fixture=review: demo issues (every state + a rate-limit case) instead of GitHub
+    // EDIT (H2b, D-126): the guided first session #guide — the practice card (made up, never sent or counted) and the username check (public API, no token;
+    // only the login is kept, in state.review.login, and used in place of `login` above). ?test=1&fixture=guide[&ch=n]: a fresh guide at chapter n (demo issues, no GitHub).
+    practice:'content/review/GUIDE-P1.json', userApi:'https://api.github.com/users/',
+    guideStepCapMs:600000, guideDoingMs:6*3600e3                     // time in the tour (Say hello report): each step counts at most 10 min (a long pause is not 'time taken')
   }
 };
