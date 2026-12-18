@@ -93,6 +93,6 @@ const CONFIG={
     // EDIT (H2b, D-126): the guided first session #guide — the practice card (made up, never sent or counted) and the username check (public API, no token;
     // only the login is kept, in state.review.login, and used in place of `login` above). ?test=1&fixture=guide[&ch=n]: a fresh guide at chapter n (demo issues, no GitHub).
     practice:'content/review/GUIDE-P1.json', userApi:'https://api.github.com/users/',
-    guideStepCapMs:600000, guideDoingMs:6*3600e3                     // time in the tour (Say hello report): each step counts at most 10 min (a long pause is not 'time taken')
+    guideStepCapMs:600000, guideDoingMs:6*3600e3, guideSettleMs:3000                     // time in the tour (Say hello report): each step counts at most 10 min (a long pause is not 'time taken'); guideSettleMs: for 3 s after a do-this screen opens, a repaint that covers the target scrolls it back (CI race)
   }
 };

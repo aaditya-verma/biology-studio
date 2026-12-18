@@ -197,6 +197,7 @@ function appTests(){
     t('guide place survives a save + load (reload)',r.review.guide.ch===6&&r.review.guide.done.join()==='1,2,3,4,5'&&r.review.guide.paused&&r.review.guide.doing===6&&r.review.guide.p.verdict==='fix'&&r.review.guide.p.revealed&&r.review.guide.p.list,JSON.stringify(r.review.guide));
     const mg=stMerge({review:{guide:{ch:3,done:[1,2],t:1}}},{review:{guide:{ch:5,done:[1,4],t:2},t:2}});t('merge guide: newer place, chapters done = both',mg.review.guide.ch===5&&mg.review.guide.done.join()==='1,2,4',JSON.stringify(mg.review.guide));
     t('rotate keeps the chapter: it is in the address',hashOf({name:'guide',ch:7})==='guide=7');
+    {const k0=RV._gdScr,t0=RV._gdT0,y0=scrollY;try{RV._gdScr='test|x';RV._gdT0=Date.now()-CONFIG.review.guideSettleMs-1;gdSettle('test|x');gdSettle('other');t('guide settle: only within its window, only for its own screen (never pulls back later)',scrollY===y0&&CONFIG.review.guideSettleMs>0&&CONFIG.review.guideSettleMs<=5000);}finally{RV._gdScr=k0;RV._gdT0=t0;}}
     const keep=JSON.stringify(state.review.guide),keepD=JSON.stringify(state.review.drafts);
     try{const d=rvDraft(GD_P);d.verdict='fix';d.note='practice note';
       t('practice answers stay in the guide, never with real drafts',state.review.guide.p.note==='practice note'&&!(GD_P in state.review.drafts));

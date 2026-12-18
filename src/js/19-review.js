@@ -354,7 +354,11 @@ function gdAfter(){const g=gd();gdDbg();if(!g.doing)return;gdTick();{const st=$(
   const s=STR.rv.guide[g.doing-1],D=s&&GUIDE_DO[s.id];if(!D||!gdOnTarget(D))return;
   const t=D.ring.map(q=>$('#view '+q)).find(el=>el&&el.getClientRects().length);if(!t)return;
   $$('#view [data-gd-target]').forEach(e=>{if(e!==t){e.classList.remove('gd-ring');e.removeAttribute('data-gd-target');}});t.classList.add('gd-ring');t.setAttribute('data-gd-target',s.id);
-  const key=g.doing+'|'+location.hash;if(RV._gdScr!==key){RV._gdScr=key;rvAnnounce(STR.rv.gd.chap(g.doing,gdN())+'. '+s.do);requestAnimationFrame(()=>gdScrollTo(t));}}   // a screen reader hears what to do (G-A11y)
+  const key=g.doing+'|'+location.hash;if(RV._gdScr!==key){RV._gdScr=key;RV._gdT0=Date.now();rvAnnounce(STR.rv.gd.chap(g.doing,gdN())+'. '+s.do);requestAnimationFrame(()=>gdScrollTo(t));   // a screen reader hears what to do (G-A11y)
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAnimationFrame(()=>gdSettle(key)));}
+  else if(Date.now()-(RV._gdT0||0)<CONFIG.review.guideSettleMs)requestAnimationFrame(()=>gdSettle(key));}   // a repaint just after (review list, cache, fonts) can push the target under the strip: put it back (CI race, layout-check guide-cover)
+function gdSettle(key){if(RV._gdScr!==key||Date.now()-(RV._gdT0||0)>CONFIG.review.guideSettleMs)return;const t=$('#view [data-gd-target]'),st=$('#gdStrip');if(!t||!st)return;
+  if(getComputedStyle(st).position==='sticky'&&t.getBoundingClientRect().top<st.getBoundingClientRect().bottom+4)gdScrollTo(t);}   // only while the screen settles, and only if it is covered: never pulls back someone who scrolled
 /* bring the target into view below the header + a sticky strip (it is never under the strip — layout-check guide-cover) */
 function gdScrollTo(t){if(!t.isConnected)return;const hd=$('header.top'),st=$('#gdStrip');let off=(hd?Math.max(0,hd.getBoundingClientRect().bottom):0)+12;
   if(st&&getComputedStyle(st).position==='sticky')off+=st.getBoundingClientRect().height;
