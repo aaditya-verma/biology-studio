@@ -104,9 +104,9 @@
    {"f": [0, 1], "day": 15, "dim": {"hypo": 0.7}, "cam_lesson": {"az": [150, 168], "el": 50, "fit": "disc", "fill": 0.47}, "cam_short": {"fill": 0.46}}
   ]},
   "SS2": {"segs": [
-   {"f": [0, 0.2], "day": 15, "cell": 1, "ring": "cell", "cam_lesson": {"az": 165, "el": 50, "fit": "disc", "fill": 0.47}, "cam_short": {"fill": [0.45, 0.5]}},
-   {"f": [0.2, 0.6], "day": 15, "cell": 1, "ring": "cell", "hl": "streak", "glow": 0.6, "cam_lesson": {"az": 180, "el": 58, "fit": "streak", "fill": 0.5}, "cam_short": {"fill": 0.45, "at": [0.6, 0.50]}},
-   {"f": [0.6, 1], "day": 15, "cell": 1, "ring": "cell", "hl": "streak", "glow": 0.6, "cam_lesson": {"az": 190, "el": 46, "fit": "disc", "fill": 0.47}, "cam_short": {"fill": 0.45}}
+   {"f": [0, 0.27], "day": 15, "cell": 1, "ring": "cell", "cam_lesson": {"az": 165, "el": 50, "fit": "disc", "fill": 0.47}, "cam_short": {"fill": [0.45, 0.5]}},
+   {"f": [0.27, 0.6], "day": 15, "cell": 1, "ring": "cell", "hl": "streak", "glow": 1.0, "cam_lesson": {"az": 180, "el": 58, "fit": "streak", "fill": 0.5}, "cam_short": {"fill": 0.26, "at": [0.6, 0.6], "why": "R1b G-Art 18 Dec 2026: the ring (top >= 39 %) and the streak's caudal tip (<= 74 %) both inside the Short subject band, clear of the top-left block and the caption"}},
+   {"f": [0.6, 1], "day": 15, "cell": 1, "ring": "cell", "hl": "streak", "glow": 1.0, "cam_lesson": {"az": 190, "el": 46, "fit": "disc", "fill": 0.47}, "cam_short": {"fill": 0.45}}
   ]},
   "SS3": {"segs": [
    {"f": [0, 0.25], "day": [15, 15.06], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "cam_lesson": {"az": -90, "el": 9, "fit": "section"}, "cam_short": {"fill": [0.45, 0.49]}},
