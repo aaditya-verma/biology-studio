@@ -1479,7 +1479,7 @@
    "chat": "Bio · Fix · R1 tools 2",
    "status": "done",
    "needs": ["R1T", "LD1"],
-   "unblocks": ["R1b"],
+   "unblocks": ["OSB", "R1b"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Learn": "pass"},
    "check": null,
@@ -1625,6 +1625,30 @@
    ],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · rq cool-down", "by": "Aaditya", "start": "2026-12-18 20:17", "end": "2026-12-18 21:53", "commit": "db3f533", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\bio-rqc, not R1b's laptop clone; lock lane, no GPU); start HEAD d56bf62 (= origin/main, tree clean), git fsck clean; lock free on origin; checks 50315147819 green on d56bf62; R1b's open run untouched; selftest 89/89, page check 504 views 0 issues, --run --dry-run --debug; G-Eng r1 PASS, 3 SHOULD fixed (fresh reviewer agent); checks 50324962955 green on db3f533; lock released"}, {"chat": "Bio · Fix · rq cool-down", "by": "Aaditya", "start": "2026-12-18 22:18", "end": "2026-12-18 23:31", "commit": "b159b0b", "outcome": "done", "note": "same chat, follow-up: owner answered RQC.q1 (82/72/86); lock taken again (933d522); clone E:\\Projects\\bio-rqc at 16285fa (= origin/main, tree clean); rq.py SETTINGS defaults 82/72/86, D-123 (m) amended; selftest 90/90; G-Eng PASS (fresh reviewer); checks 50343398585 green on b159b0b; lock released"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
+  },
+  {
+   "id": "OSB",
+   "title": "OSB overlay scale bar — the Short's scale-bar row kept to 30 % of the width before the Short publishes",
+   "type": "Fix",
+   "chat": "Bio · Fix · overlay scale bar",
+   "status": "in progress",
+   "needs": ["R1F"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open"},
+   "check": null,
+   "decisions": ["D-120"],
+   "prompt": null,
+   "log": null,
+   "todo": [
+    "From R1b's run (19 Dec 2026): G-Art on the Short's overlay stills FAIL (all 7 shots, one MUST): the scale-bar row (bar + mm chip) is 35-46 % of the width vs visual-style §1 / bands.json short.axes_max_w 0.30. overlay.py picks the mm once from the mid frame (6-16 % W) but draws the bar at each frame's px_per_unit, chip to its right",
+    "tools/episode/overlay.py only: (1) pick the mm so that bar + gap + chip stay within axes_max_w at the shot's largest px_per_unit; (2) a row over axes_max_w is an overlay error, with a selftest case; (3) optional: SS3 day stamp runs 1 frame past the cut (t1 13.267 vs 13.233)",
+    "G-Eng by a fresh reviewer; CI green; release the lock. R1b then: overlay.py --cut short --stills → G-Art round 2 → SS1 --over → renditions → render_check → G-Learn → publish"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · overlay scale bar", "by": "Aaditya", "start": "2026-12-19 10:22", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\bio-osb, not R1b's laptop clone; lock lane, no GPU); open run; start HEAD 5f3620f (= origin/main, tree clean), git fsck clean; lock free on origin; R1b's open run untouched"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
