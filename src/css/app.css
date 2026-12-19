@@ -1425,3 +1425,85 @@ html.dev-pl .gd{display:block;max-width:none} html.dev-pl .gd>*{grid-column:auto
 .rv-stk{padding-left:1.2em} .rv-stk li{margin:4px 0}
 html.dev-p .rv-hsheet{max-height:92dvh}
 @media (prefers-reduced-motion:reduce){.gd-strip,.gd-ring{transition:none}}
+
+/* ---------- L3 episode player (#ep=…; src/js/23-player.js; design-plan §2 player rows, D-107, D-127; C13) ----------
+   dev-p: video on top, the idea panel as a sheet in the flow under the controls (over the transcript, never fixed over a control) ·
+   dev-pl: full-bleed video, the panel + Check chips on the right inside the 5 % safe area, primer chips bottom-left ·
+   dev-tp: video keeps its size, the panel sits where the transcript starts · dev-tl / d: video │ transcript, the panel over the held frame's
+   right third. 9:16 Short: never stretched or cropped, no panel / primer / Checks. EDIT: sizes here; words in STR.player. */
+.pl{display:flex;flex-direction:column;gap:var(--gap);max-width:var(--maxw);margin:0 auto}
+.pl-head h1{margin:2px 0 6px}
+.pl-cuts{flex-wrap:wrap;gap:8px}
+.pl-main{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-items:start}
+.pl-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pl-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - var(--top-h) - 140px);background:var(--stage-bg,#14161A);border-radius:var(--r-card);overflow:hidden;color:var(--ink);margin:0 auto}
+.pl-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.pl-short .pl-stage{aspect-ratio:9/16;height:min(70vh,640px);max-height:none;width:auto;max-width:100%}
+.pl-tapping{cursor:crosshair}
+.pl-fake{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:12% 8px 0;text-align:center;color:var(--muted);font-size:var(--fs-sm)}
+.pl-held .pl-fake{visibility:hidden}
+.pl-cc{position:absolute;left:5%;right:5%;bottom:6%;margin:0;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;text-align:center;font-size:var(--fs-sm);line-height:1.35}
+.pl-primer{position:absolute;left:5%;bottom:5%;max-width:min(90%,420px);padding:8px 10px;border-radius:var(--r-in);background:var(--L1);box-shadow:var(--e2);display:flex;flex-direction:column;gap:6px}
+.pl-primer p{margin:0}
+.pl-pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pl-stage:has(.pl-primer:not(.hidden)) .pl-cc{display:none}
+.pl-panel{position:absolute;top:5%;right:5%;bottom:5%;width:min(36%,360px);overflow:auto;padding:12px 14px;border-radius:var(--r-card);background:var(--L1);box-shadow:var(--e2);display:flex;flex-direction:column;gap:6px}
+.pl-panel h2{margin:0;font-size:var(--fs-h2)}
+.pl-chips .btn{white-space:normal;text-align:center;max-width:100%}   /* big text: a chip wraps, never spills */
+.pl-stage.pl-left .pl-panel{right:auto;left:5%}   /* spatial Check: the panel sits on the side away from the tap box */
+.pl-recall{color:var(--ink-2,inherit)}
+.pl-panel p{margin:0}
+.pl-nq{font-style:italic}
+.pl-pacts{flex-wrap:wrap;gap:6px;margin-top:auto}
+.pl-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pl-chips .btn.ok{border:2px solid var(--good);color:var(--good)}
+.pl-chips .btn.bad{border:2px solid var(--bad);color:var(--bad)}
+.pl-chips .btn:disabled{opacity:1;cursor:default}
+.pl-chips .btn.ok::before{content:'✓ '} .pl-chips .btn.bad::before{content:'✗ '}
+.pl-ctl{display:flex;flex-direction:column;gap:6px}
+.pl-bar{display:flex;align-items:center;gap:8px}
+.pl-scrub{position:relative;flex:1 1 auto;min-width:0;height:var(--tap);display:flex;align-items:center}
+.pl-scrub input{width:100%;height:var(--tap);margin:0;accent-color:var(--accent-text)}
+.pl-ticks{position:absolute;left:8px;right:8px;top:calc(50% + 7px);height:8px;pointer-events:none}
+.pl-tick{position:absolute;top:0;width:2px;height:8px;margin-left:-1px;background:var(--line-strong);border-radius:1px}
+.pl-tick.on{background:var(--accent-text)}
+.pl-time{white-space:nowrap}
+.pl-acts{flex-wrap:wrap;gap:6px}
+.pl-fix textarea{width:100%;min-height:72px;margin:6px 0;font:inherit;padding:8px;border-radius:var(--r-input);border:1px solid var(--line-strong);background:var(--L0);color:var(--ink)}
+.pl-side{min-width:0}
+.pl-tr{display:flex;flex-direction:column;gap:2px}
+.pl-gh{position:sticky;top:0;z-index:1;margin:0;background:var(--L0);display:flex;align-items:center;gap:4px}
+.pl-gh .lrow{font-size:var(--fs-sm);font-weight:700}
+.pl-grp.on .pl-gh .nm{color:var(--accent-text)}
+.pl-lines{margin:0 0 8px;padding-left:1.4em;font-size:var(--fs-sm);line-height:1.5}
+.pl-lines li{padding:1px 4px;border-radius:6px}
+.pl-lines li.on{background:var(--L2);box-shadow:inset 3px 0 0 var(--accent-text)}
+.pl-stage:fullscreen{max-height:none;border-radius:0;aspect-ratio:auto}
+/* phone portrait: the panel is a sheet in the flow under the controls (over the transcript) */
+html.dev-p .pl-panel{position:static;width:auto;max-height:none;border-radius:var(--r-card) var(--r-card) var(--r-in) var(--r-in)}
+html.dev-p .pl-panel .grip{display:flex;justify-content:center} html.dev-p .pl-panel .grip span{width:36px;height:4px;border-radius:2px;background:var(--line-strong)}
+html.dev-p .pl-stage{border-radius:var(--r-in)}
+html.dev-p .pl-primer{position:static;max-width:none;box-shadow:var(--e1)}
+html.dev-p .pl-stage:has(.pl-panel:not(.hidden)),html.dev-p .pl-stage:has(.pl-primer:not(.hidden)){overflow:visible;aspect-ratio:auto;max-height:none}   /* the panel is in the flow: the stage grows with it */
+html.dev-p .pl-stage:has(.pl-panel:not(.hidden))::before,html.dev-p .pl-stage:has(.pl-primer:not(.hidden))::before{content:'';display:block;aspect-ratio:16/9}
+html.dev-p .pl-stage:has(.pl-panel:not(.hidden)),html.dev-p .pl-stage:has(.pl-primer:not(.hidden)){background:transparent}
+html.dev-p .pl-stage:has(.pl-panel:not(.hidden))>video,html.dev-p .pl-stage:has(.pl-primer:not(.hidden))>video,
+html.dev-p .pl-stage:has(.pl-panel:not(.hidden))>.pl-fake,html.dev-p .pl-stage:has(.pl-primer:not(.hidden))>.pl-fake{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
+html.dev-p .pl-stage:has(.pl-panel:not(.hidden)) .pl-panel,html.dev-p .pl-stage:has(.pl-primer:not(.hidden)) .pl-primer{margin-top:8px}
+/* phone landscape: full-bleed video, panel on the right inside the safe area */
+html.dev-pl .pl-stage{max-height:calc(100vh - var(--top-h) - 16px);border-radius:var(--r-in)}
+html.dev-pl .pl-panel{width:min(42%,340px)}
+/* tablet portrait: the panel replaces the transcript head (in the flow, under the controls) */
+html.dev-tp .pl-panel{position:static;width:auto;max-height:none}
+html.dev-tp .pl-stage:has(.pl-panel:not(.hidden)){overflow:visible;aspect-ratio:auto;background:transparent;max-height:none}
+html.dev-tp .pl-stage:has(.pl-panel:not(.hidden))::before{content:'';display:block;aspect-ratio:16/9}
+html.dev-tp .pl-stage:has(.pl-panel:not(.hidden))>video,html.dev-tp .pl-stage:has(.pl-panel:not(.hidden))>.pl-fake{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-card)}
+html.dev-tp .pl-stage:has(.pl-panel:not(.hidden)) .pl-panel{margin-top:8px}
+/* tablet landscape + desktop: video │ transcript (+ rail) */
+html.dev-tl .pl-main,html.dev-d .pl-main{grid-template-columns:minmax(0,1fr) minmax(240px,32%)}
+html.dev-tl .pl-side,html.dev-d .pl-side{max-height:calc(100vh - var(--top-h) - 40px);overflow:auto;position:sticky;top:8px}
+html.dev-tl .pl-panel,html.dev-d .pl-panel{width:33.4%;max-width:none;right:2.5%}
+/* Short 9:16: video beside the transcript wherever there is room; never stretched */
+html.dev-pl .pl-short .pl-main,html.dev-tl .pl-short .pl-main,html.dev-d .pl-short .pl-main{grid-template-columns:auto minmax(220px,1fr)}
+html.dev-pl .pl-short .pl-stage{height:calc(100vh - var(--top-h) - 16px)}
+html.rm .pl-lines li{transition:none}

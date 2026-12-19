@@ -73,7 +73,11 @@ SCREENS = {
     "rtour": "rtour", "rtour-3": "rtour=3", "updates": "updates",
     # H2b guided first session (D-126): a chapter page, the username chapter, the Say hello chapter, the practice card (same demo reload)
     "guide": "guide=1", "guide-6": "guide=6", "guide-9": "guide=9", "rpractice": "rpractice",
+    # L3 episode player (D-127) on the testing-only fixtures (?fixture=player: script.json times, a fake media clock — never real video); last, one reload
+    "player-lesson": "ep=S1E01&cut=lesson&t=60", "player-lesson-pause": "ep=S1E01&cut=lesson&idea=i03&at=panel",
+    "player-check": "ep=S1E01&cut=lesson&at=check", "player-short": "ep=S1E01&cut=short&t=20", "player-general": "ep=S1E01&cut=general&t=14",
 }
+PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general")
 REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
 
 
@@ -162,8 +166,13 @@ async def run(a):
                     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
                     first = True
                     in_fx = False
+                    in_pl = False
                     for sname, route in screens.items():
-                        if sname in REVIEW_SCREENS and not in_fx:   # H2: one reload into the demo issues; the next screens change the hash only
+                        if sname in PLAYER_SCREENS and not in_pl:   # L3: one reload into the player fixtures; the next player screens change the hash only
+                            await page.goto(f"{base}?test=1&debug=0&fixture=player#{route}")
+                            await page.wait_for_function("window.BOOTED", timeout=40000)
+                            in_pl, in_fx, first = True, True, False
+                        elif sname in REVIEW_SCREENS and not in_fx:   # H2: one reload into the demo issues; the next screens change the hash only
                             await page.goto(f"{base}?test=1&debug=0&fixture=review#{route}")
                             try:
                                 await page.wait_for_function("window.BOOTED", timeout=20000)
@@ -205,6 +214,9 @@ async def run(a):
                             await page.wait_for_function(f"window.RV_READY==={json.dumps(route)} && (!['review','review=news','review=mine'].includes(window.RV_READY) || (RV.idx && RV.upd && !RV.busy))", timeout=20000)
                             if route.startswith("review"):
                                 await page.evaluate("render()")
+                            await page.wait_for_timeout(80)
+                        if sname in PLAYER_SCREENS:   # L3: the play file loaded + the player (and any panel / Check) drawn
+                            await page.wait_for_function(f"window.PL_READY==={json.dumps(route)}", timeout=20000)
                             await page.wait_for_timeout(80)
                         if route.startswith(("lessons", "lesson=", "mix")):   # L2: lessons + their cards loaded + drawn
                             await page.wait_for_function(f"window.LS_READY==={json.dumps(route.split('=')[0] if route.startswith('mix') else route)}", timeout=20000)

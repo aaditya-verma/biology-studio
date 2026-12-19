@@ -4,7 +4,7 @@
    · #progress · #progress=board · #progress=plan (W2) · #progress=inputs · #progress=desk (W6) · #step=C1 (W1 progress map) · #cards · #card=E05.01.01 · #deck (L1 learning core; later: #ep=…&t=)
    · #lessons · #lesson=E05 · #card=E05.01.01&lesson=E05&step=check · #mix · #mix=go · #deck=go (L2 lessons, Today plans, Mixed review — docs/lesson-spec.md)
    · #res · #res=book|research|curriculum|tools|marks · #res=research&id=R05f · #map=E05&sec=E05.02 (SR1 Resources + book cites, D-098)
-   · #review · #review=news · #review=mine · #rcard=E06.02.01 · #rtour · #rtour=2 · #updates · #updates=2 (H2 Reviewer mode) · #guide · #guide=4 · #rpractice (H2b guided tour + its practice card). Back/Forward = the browser's history; Up = the parent address.
+   · #review · #review=news · #review=mine · #rcard=E06.02.01 · #rtour · #rtour=2 · #updates · #updates=2 (H2 Reviewer mode) · #guide · #guide=4 · #rpractice (H2b guided tour + its practice card) · #ep=S1E01[&cut=lesson|general|short][&idea=S1E01.L.i03|i03][&t=95] (L3 player; testing only &at=panel|check opens the idea panel / a Check, layout-check). Back/Forward = the browser's history; Up = the parent address.
    Android Back stays in the app: the first history entry is a base #today; Back at home asks once, a second press within 2 s leaves.
    U2 (D-084): one in-app history — history.state.n counts the app's steps (1 = the first page above the base); Back shows whenever n > 1
    (canBack), on root tabs and in panels too; closeStack(name) leaves a run of panel steps (concept → linked concept …) in one go.
@@ -38,6 +38,8 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
   if(name==='rtour'){const s=+p.get('rtour');r.step=s>=1&&s<=3?Math.floor(s):1;}
   if(name==='updates'){const n=+p.get('updates');r.page=n>=1?Math.floor(n):1;}
   if(name==='guide'){const n=+p.get('guide');r.ch=Number.isInteger(n)&&n>=1&&n<=STR.rv.guide.length?n:0;}   // H2b: #guide = where she left off · #guide=4 = chapter 4
+  if(name==='ep'){r.id=p.get('ep');if(!r.id||!/^S\d+E\d\d$/.test(r.id))return {name:'lessons',raw:h};const c=p.get('cut');if(CONFIG.player.cuts.includes(c))r.cut=c;   // L3 player (D-127)
+    const i=p.get('idea');if(i&&/^(S\d+E\d\d\.[A-Z]\.)?i\d\d$/.test(i))r.idea=i;const tq=p.get('t');if(tq!=null&&tq!==''&&isFinite(+tq)&&+tq>=0)r.t=+(+tq).toFixed(1);const at=p.get('at');if(FLAGS.test&&(at==='panel'||at==='check'))r.at=at;}
   if(name==='res'){const v=p.get('res');r.view=RES_TABS.includes(v)?v:'book';const i=p.get('id');if(i&&/^R\d\d[a-z]{0,2}$/.test(i)){r.id=i;if(!v)r.view='research';}}   // SR1 Resources (#res=research&id=R05f)
   if(name==='x'){r.x=p.get('x')||CONFIG.xt.x;r.y=p.get('y')||CONFIG.xt.y;if(p.get('cell'))r.cell=p.get('cell');}
   return r;}
@@ -52,13 +54,14 @@ function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&se
   case 'review':return r.view&&r.view!=='todo'?'review='+r.view:'review';case 'rcard':return 'rcard='+r.id;
   case 'rtour':return r.step&&r.step>1?'rtour='+r.step:'rtour';case 'updates':return r.page&&r.page>1?'updates='+r.page:'updates';
   case 'guide':return r.ch?'guide='+r.ch:'guide';
+  case 'ep':return 'ep='+r.id+(r.cut?'&cut='+r.cut:'')+(r.idea?'&idea='+r.idea:'')+(r.t!=null?'&t='+r.t:'')+(r.at?'&at='+r.at:'');
   case 'progress':return r.view&&r.view!=='map'?'progress='+r.view+(r.fx?'&desk='+r.fx:''):'progress';case 'step':return r.id?'step='+r.id:'progress';
   case 'x':return 'x='+r.x+'&y='+r.y+(r.cell?'&cell='+encodeURIComponent(r.cell):'');default:return r.name;}}
 function upOf(r){switch(r.name){case 'res':return r.view!=='book'||r.id?{name:'res',view:'book'}:{name:'today'};   // SR1 (G-Eng r1)
   case 'concept':return {name:'map',ch:r.ch};case 'map':return r.ch||r.v||r.pick?{name:'map'}:{name:'today'};case 'explore':return r.view==='metro'||r.node?{name:'explore'}:{name:'map'};
   case 'x':return {name:'map'};case 'scene':return r.id?{name:'scene'}:{name:'today'};case 'day':return {name:'scene'};case 'colours':return {name:'settings'};
   case 'studio':return r.id?{name:'studio'}:{name:'today'};case 'calib':return {name:'studio'};case 'step':return {name:'progress'};case 'card':return r.lesson?{name:'lesson',ch:r.lesson}:{name:'cards'};case 'deck':return {name:'today'};
-  case 'lesson':return {name:'lessons'};case 'lessons':case 'mix':return {name:'today'};
+  case 'lesson':return {name:'lessons'};case 'ep':return {name:'lessons'};case 'lessons':case 'mix':return {name:'today'};
   case 'rcard':case 'rtour':case 'updates':case 'guide':case 'rpractice':return {name:'review'};default:return r.name===CONFIG.home?null:{name:CONFIG.home};}}
 function go(r,opts={}){const h='#'+(typeof r==='string'?r:hashOf(r));HIST.push=!opts.replace;
   if(opts.replace){history.replaceState(history.state,'',h);routeChanged();}

@@ -395,5 +395,15 @@ What it will cover: tap an Rxx chip on a card → source sheet → Open ↗ / Pu
 > 5. Note below. Stand-in parts are marked STUB or "Host placeholder": don't judge those.
 > - **Result A: PASS** (owner, 17 Dec 2026, 21:33 IST): marked cell easy to follow · its entry clear · labels on time · pace right in all three cuts · Short captions clear · no change to the plan (P1.q1) · P1.q2 all as recommended. Form: ☐ marked cell easy to follow ☐ lost it at (time) · ☐ Short captions clear of axes/scale bar (top-left) · pace ☐ right ☐ fast ☐ slow (say which cut; speeds 0.80 / 0.75 / 0.80) · ☐ each label lands as it is said · ☐ cell going in at 1:45 is clear · anything in **P1.q1** to change? · answer **P1.q2** (wording notes)
 
+> **Part B — in the app (L3 player; written 19 Dec 2026, runs after L3F packs the videos):** ~10 min phone + ~3 min tablet or laptop.
+> 1. **Phone, portrait:** Learn → Lessons → S1E01 → MBBS Lesson. Press ▶. At the first stop: the panel shows the idea, a recall line and Next. Note if it stopped mid-word.
+> 2. **Check:** play on to the quick check (≈ 5:00). Tap the middle layer on the picture. Then Replay and try a chip instead.
+> 3. **Primer:** go back to 0:10; tap a part chip, read the card, press Back: you return to the same idea.
+> 4. **Phone, landscape:** Full screen; one stop and one Check there. Captions on/off.
+> 5. **⚑ Something off here?** once: the feedback form opens with the time and idea filled in (don't send unless something is off).
+> 6. **Tablet or laptop:** General cut, Watch pace (Settings → Study pace): no stops. Then the Short: plays through, 9:16, never stretched.
+> 7. **Card:** open E05.01.01 → Watch it ▸ opens the right idea.
+> - **Result B:** ☐ stops clean ☐ stopped mid-word at (time) · Check tap ☐ easy ☐ missed · resume ☐ right ☐ wrong · first frame on mobile data ___ s · ☐ Fix-it form filled · notes:
+
 Steps written by the L1 build chat. Watch the MBBS cut; a non-medical friend watches the General cut if possible.
 - **Result:** ☐ pass ☐ problems · ☐ biologically right ☐ off at (time) · ☐ watched to the end ☐ drifted at (time) · story ☐ gripping ☐ flat · voice pace ☐ right ☐ fast · 3D ☐ clear ☐ lost track at (time) · General cut understood by a non-medical viewer: ☐ yes ☐ no · Check: __ / __ · 24 h: __ / __ · 7 d: __ / __ · player on tablet/laptop: ☐ good ☐ problems (what?)

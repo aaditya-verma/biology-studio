@@ -10,7 +10,7 @@ const CONFIG={
   nav:['today','cards','map','scene','res','settings'],   // EDIT: order of the main nav (SR1, D-098: Resources before Settings — in the More sheet on phone portrait)
   navBar:['today','cards','map','scene'],     // EDIT (U2, D-077): the phone-portrait floating bar = these 4 + More; every other item goes in the More sheet
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
-  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore'],   // first key of the hash; see src/js/05-router.js
+  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore','ep'],   // first key of the hash; see src/js/05-router.js
   home:'today',
   mapv:{tile:{big:24,wide:13},lastWeek:8},   // EDIT (K5, D-114): Mosaic tile sizes by concept count (≥ big → 2×2, ≥ wide → 2×1); River weeks 1–lastWeek, then Fetal
   leaveWindowMs:2000,                         // Android Back at home: a second press within this leaves
@@ -19,7 +19,7 @@ const CONFIG={
   device:{phone:600,tablet:1024,splitW:0.75,splitH:0.7,settleMs:[450,1200]},   // settleMs (TBF, T17): the class is re-read at these times (ms) after a resize / turn, once the window size has settled (some tablets report it late)
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
-  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide'],
+  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player'],
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
   viewer:{
@@ -36,6 +36,17 @@ const CONFIG={
     tweenMs:450,                              // view preset camera move (0 with reduced motion)
     measure:{phaseMs:4000,warmFrames:10,orbitDegPerS:20,stress:[50000,150000,300000]},   // ?debug=viewer › Measure fps
     seeThrough:0.35, sheetDrag:40              // EDIT (V4): See-through for a layer the scene draws solid; px a drag on the sheet's grip must go to fold / open it
+  },
+  // EDIT (L3, D-107, D-127): the episode player. Play files are written by tools/episode/play_pack.py from a published render version;
+  // the video is a GitHub Release asset: host + tag + '/' + file (720p everywhere until 1080p is Measured, L3.q6). ?test=1&fixture=player plays
+  // the fixtures (script.json `_break` times, a fake media clock) — never shown as real.
+  player:{
+    dir:'content/E/episodes/', eps:['S1E01'], cuts:['lesson','general','short'],
+    host:'https://github.com/aaditya-verma/biology-studio/releases/download/',   // EDIT: video host base URL (D-127 a)
+    fixture:'tools/layout-check/fixtures/play-%e-%c.json',
+    pace:{lesson:'ideas',general:'ideas',short:'watch'},   // EDIT: default pace per cut — Study pace (ideas) for Lessons, Watch for Shorts (D-107); Settings › Study overrides
+    cutForLevel:{mbbs:'lesson',general:'general'},          // EDIT: the cut a Level opens first
+    fps:30, seekS:5, fakeRate:1                             // EDIT: frame rate for the 1-frame pause rule · ←/→ seek step (s) · fixture clock speed
   },
   // EDIT (SR1, D-098): Resources + source sheet — repo links for dossiers and THIRD_PARTY (read on GitHub)
   src:{repo:'https://github.com/aaditya-verma/biology-studio/blob/main/',dossiers:'studio-docs/research/dossiers/',index:'studio-docs/research/source-index.md'},

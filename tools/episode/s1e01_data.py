@@ -231,3 +231,30 @@ IDEAS = {
 }
 RETIRED = ["L02", "G02"]         # terms-strip lines, replaced by the primer (A2: never reused)
 SHOTS_RETIRED = ["S02"]          # terms-strip shot
+# In-video Checks (L3, D-127 d; docs/episode-spec.md §3 `checks{}`): the tap data for every kind="check" line. The words are the card's
+# (its Check question's `why`, or the fact the reveal cites) and the script's spoken chips — no new text to review. `region` (spatial) = the
+# GLOSSARY term of the overlay label to tap; play_pack.py turns it into that label's box at the pause. Built by video_checks.py (build.py calls it).
+VCHECKS = {
+  "L31": {"kind": "spatial", "card": "E05.01.03", "fact": "f3", "options": ["Ectoderm", "Mesoderm", "Endoderm"], "answer": 1, "region": "mesoderm",
+          "panel": "Which layer did our cell join? Tap it on the picture."},
+  "L32": {"kind": "mcq", "card": "E05.01.01", "q": "q2", "options": ["Becomes endoderm", "Is replaced"], "answer": 1,
+          "panel": "The hypoblast: does it become endoderm, or is it replaced?",
+          "why": "The first epiblast cells in push into the hypoblast and replace it as endoderm; the hypoblast does not turn into it."},  # card f4 wording (G-Learn L3 #7; card q2 why → L3F)
+  "G15": {"kind": "spatial", "card": "E05.01.03", "fact": "f3", "options": ["Ectoderm", "Mesoderm", "Endoderm"], "answer": 1, "region": "mesoderm",
+          "panel": "Which layer did our cell join? Tap it on the picture.",
+          "why": "Cells that came in later settled in the middle, between the top and bottom layers. That middle layer is the mesoderm."},  # General words (G-Learn #6)
+  "G16": {"kind": "mcq", "card": "E05.01.01", "q": "q1", "options": ["Top layer (epiblast)", "Old bottom layer", "One each"], "answer": 0,
+          "panel": "Which layer did all three come from?",
+          "why": "All three layers come from the top layer, the epiblast: some cells move in, and those left on top become ectoderm."},  # General words (G-Learn r2)
+}
+# L3 (G-Learn): idea fixes the player uses until script.json is next rebuilt (it is a hashed render input; D-127 k) — check_by + next_q only.
+# EDIT here; move them into the ideas above at the next script change (L3F todo), then delete this block.
+VIDEAS = {
+  "S1E01.L.i02": {"next_q": "Which cells go through the groove first?"},
+  "S1E01.L.i04": {"next_q": "What grows forward from the node?"},
+  "S1E01.L.i05": {"next_q": "What does the rod do?"},
+  "S1E01.L.i06": {"next_q": "What if streak cells stay behind?"},
+  "S1E01.L.i07": {"next_q": "So where did all three layers come from?"},
+  "S1E01.L.i08": {"check_by": "E05.01.01"},  # objective = all from the epiblast (was L31, which tests which layer)
+  "S1E01.G.i03": {"next_q": "Where did all three come from?"},
+}

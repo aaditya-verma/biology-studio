@@ -2,7 +2,7 @@
    Owner docs: docs/card-spec.md §7 (how the reader uses a card), build/design-plan.md §2 (Card row) + §4.8, master plan §9; RULES B4, A1, C13, H1, H5.
    Statuses (B4): Read (card open CONFIG.learn.readMs) → Understood (its Check passed: every question right in one run) → Can explain (self-check after Understood).
    Remember deck: each card's remember[] prompts join on Read; spacing CONFIG.learn.deckDays (1 · 3 · 7 days). Saved in IndexedDB `biostudio` (state.cards, state.deck — add-only, A1).
-   Try it = the card's scene in the V1 viewer, inline (13-viewer.js scViewer(…,{inline:true})); a card with no scene yet shows "Coming soon" (D-058). Watch it = "Coming soon" until L3.
+   Try it = the card's scene in the V1 viewer, inline (13-viewer.js scViewer(…,{inline:true})); a card with no scene yet shows "Coming soon" (D-058). Watch it = "Coming soon" until a play file links the card (L3, 23-player.js plWatchHtml: a primer part or an idea's check_by opens that idea).
    Layout per class (C13): phone = 3D on top, text below · phone landscape = 3D │ text · tablet portrait = 3D on top, text at reading width ·
    tablet landscape = 3D │ text · desktop = 3D │ text │ card rail. Partial repaints (check, level, explain) keep the 3D, scroll and focus.
    V2 drills (card-spec §2a, D-054): a Check question may be a 3D drill driven by the card's scene — rotate · day · label use the live inline
@@ -167,7 +167,7 @@ SCREENS.card=function(v){
   <div class="ln-media">
     ${sc?`<section class="ln-try" id="lnTry" aria-labelledby="lnTryT"><div class="row"><h2 id="lnTryT" class="ln-h">${esc(STR.ln.tryT)}</h2><span class="xs mut">${esc(STR.ln.tryLead)}</span></div><div id="lnVw"></div></section>`
       :`<section class="ln-try ln-try-none" id="lnTry" aria-labelledby="lnTryT"><h2 id="lnTryT" class="ln-h">${esc(STR.ln.tryT)}</h2><span class="badge">${esc(STR.ln.soon)}</span><span class="xs mut">${esc(STR.ln.trySoon)}</span></section>`}
-    <section class="ln-watch" aria-labelledby="lnWatchT"><h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><span class="badge">${esc(STR.ln.soon)}</span><span class="xs mut">${esc(STR.ln.watchSoon)}</span></section>
+    <section class="ln-watch" id="lnWatch" data-id="${esc(id)}" aria-labelledby="lnWatchT">${plWatchHtml(id)}</section>
   </div>
   <article class="ln-text" aria-labelledby="cpT">
     <div class="ln-hid" id="lnHid"><p class="sm"><b id="lnHidT">${esc(STR.ln.hidT)}</b> <span class="xs mut">${esc(STR.ln.lblOffRun)}</span></p><div class="row"><button type="button" class="btn sm" data-ln="reread" data-fk="ln-reread" aria-describedby="lnHidH">${esc(STR.ln.readAgain)}</button><span class="xs mut" id="lnHidH">${esc(STR.ln.readAgainHelp)}</span></div></div>
@@ -200,6 +200,7 @@ SCREENS.card=function(v){
     .catch(e=>{const h=$('#lnVw');if(h)h.innerHTML=`<p class="mut sm">${esc(e.message)}</p>`;});}
   if(!MAPD.M)mvConstFill(id);   // K5 (D-114): Needs · Unlocks once map.json is in
   lsBarPaint();
+  plWatchFill(id);   // L3: Watch it ▸ once the play files say which idea this card belongs to
   window.LN_READY='card='+id;
   if(dbgOn('learn'))DBG.learn=`learn ${id} · ${lnStatus(id)} · level ${lv} · deck ${lnDeckAll().length} (${lnDeckDue().length} due)${run?' · run open (text folded)':''}`;
 };

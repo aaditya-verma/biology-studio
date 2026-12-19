@@ -1,11 +1,12 @@
 # tools/episode — episode builder + R1 render tools
 
-*(Purpose: what each episode tool does, the R1 render chain in order, and what R1 still lacks. Updated: 17 Dec 2026 · Bio · Fix · picture drift + pause check (`mix.py`: next word may be timed 0.1 s early). Before: 17 Dec 2026 · Bio · Fix · timing line length (`timing.py` writes `measured_s`). Before: 17 Dec 2026 · Bio · Build · RQ render queue (step 3 runs through `tools/render-queue/`). Before: 15 Dec 2026 · Bio · Fix · R1 tools 2 (R1F: label overlay compositor `overlay.py`, `bands.json`). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T: render check, mix, chapters, renditions + manifest, timing extractor, voice runner, shot runner, captions, F: copy). Owner docs: `docs/episode-spec.md` (§3 ideas + primer, §5 render outputs), `build/studio-playbook.md` §2 (MM1–MM8) + §6b, RULES H5–H7, D-107, D-108, D-110, D-111.)*
+*(Purpose: what each episode tool does, the R1 render chain in order, and what R1 still lacks. Updated: 19 Dec 2026 · Bio · Build · L3 player (video_checks, play_pack). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (`mix.py`: next word may be timed 0.1 s early). Before: 17 Dec 2026 · Bio · Fix · timing line length (`timing.py` writes `measured_s`). Before: 17 Dec 2026 · Bio · Build · RQ render queue (step 3 runs through `tools/render-queue/`). Before: 15 Dec 2026 · Bio · Fix · R1 tools 2 (R1F: label overlay compositor `overlay.py`, `bands.json`). Before: 9 Dec 2026 · Bio · Build · R1T render tools (R1T: render check, mix, chapters, renditions + manifest, timing extractor, voice runner, shot runner, captions, F: copy). Owner docs: `docs/episode-spec.md` (§3 ideas + primer, §5 render outputs), `build/studio-playbook.md` §2 (MM1–MM8) + §6b, RULES H5–H7, D-107, D-108, D-110, D-111.)*
 
 ## Builder (P1, P1F)
 | Tool | Does |
 |---|---|
 | `build.py` + `s1e01_data.py` + `render_docs.py` | the S1E01 script data → `content/E/episodes/S1E01/` JSON + docs; spec 2 checks (ideas, primer, terms) |
+| `video_checks.py` (L3) | script + cards + `VCHECKS` → `video-checks.json` (in-video Checks: line, kind, options, answer, cite); run by `build.py`; `--selftest` |
 | `selftest.py` | mutation tests for the builder (`python tools/episode/selftest.py`) |
 
 ## R1 render chain (R1T, 9 Dec 2026)
@@ -23,6 +24,7 @@ Every tool takes `--dry-run --debug --only --preview` (RULES I5) and `--selftest
 | 7 | `renditions.py` | clips (or one picture) + mix → `<cut>-master-v<NN>.mp4`, `<cut>-v<NN>-720p.mp4` (Short `720x1280`, burned captions) + `manifest-<cut>-v<NN>.json` (H7); x264 E1 default, `--encoder nvenc` E2 (D-045); never overwrites | laptop |
 | 8 | `render_check.py` | final render + mix + overlay track → MM1–MM8 auto items, pace, frames, loudness → into the manifest; the learning designer signs the human items | laptop |
 | 9 | `publish_copy.py` | manifest → copy to F: + size/sha256 verify, then `published: true` (D-110 d) | laptop |
+| 10 | `play_pack.py` (L3) | signed-off + published manifest + timings + mix + chapters + video-checks → `play/<cut>-vNN.json` + `play/index.json`; prints the `gh release create` line, never uploads (owner asks first); refuses a changed input sha or an overwrite | laptop, no GPU |
 
 Shared code: `rtools.py` (audio I/O, voice activity, two-pass loudness — the M1b `loud.py` method, versioned paths, selftest runner).
 

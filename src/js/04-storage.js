@@ -10,13 +10,16 @@
 let state=null;
 const STORE={mode:'mem',db:null,rev:0,timer:0,busy:false,again:false,err:null,merged:0};
 /* EDIT: the saved shape. Add a field here AND a default in stFill (never rename or remove — A1). */
-function stNew(){return {schema:1,rev:0,app:APP.v,created:Date.now(),settings:{theme:'system',motion:'system',level:CONFIG.learn.level,src:CONFIG.learn.srcView,t:0},last:{route:'today',card:null},visited:{},answers:{},
+function stNew(){return {schema:1,rev:0,app:APP.v,created:Date.now(),settings:{theme:'system',motion:'system',level:CONFIG.learn.level,src:CONFIG.learn.srcView,pace:'',cc:true,t:0},last:{route:'today',card:null},visited:{},answers:{},
   cards:{},   // L1: {<card id>:{read,und,exp: first time (ms) each status was reached · checks: runs · best: best score · t: last change}} (B4)
   deck:{},    // L1: Remember deck {<card id>#<r id>:{step, due (ms, local midnight), n: reviews, lapses, t: last change}}
   lessons:{}, // L2: {<ch>:{done:{<step id>: first time}, skip:{<step id>: time}, last: step id the bar showed, t: last change}} (docs/lesson-spec.md §6)
   mix:{runs:[],t:0},   // L2: Mixed review runs [{t, n, ok, go}] (newest CONFIG.learn.mix.keep) — recall stats only (B4)
+  player:{},  // L3 (D-127): {<ep>:{cut, idea (resume at its start), t, v (play-file version), replays{idea id: n}, skippedPrimer (time), checks{line id: {n, ok, last, pick, t}}, reach{idea id: breaks reached}, opens, t0, tt: last change}} — on-device stats only
   review:{on:false,tour:0,seen:{},seenAt:0,updKey:'',drafts:{},cache:null,t:0,login:'',guide:gdNew()}};}   // H2 Reviewer mode: on (Review tab) · tour (time seen) · seen {card id: version at last visit} · seenAt (last 'Mark all as seen') · updKey (newest update seen) · drafts {card id: form answers not sent yet} · cache {at, items, etag, status} of her GitHub issues · t: last change
 /* H2b (D-126): the guided tour — ch (where she is, 0 = not started) · done [chapter numbers] · paused · doing (the chapter whose 'do this' screen is open) · t0 (first open) · ms (time in the tour) · tick · dismissed (the New line on Review home) · skipped · p (the practice card's answers, never sent) · hello (when Say hello opened GitHub) · t */
+/* L3: a fresh per-episode player record (used by stFill's back-fill and 23-player.js) */
+function plNewEp(){return {cut:'',idea:'',t:0,v:null,replays:{},skippedPrimer:0,checks:{},reach:{},opens:0,t0:0,tt:0};}
 function gdNew(){return {ch:0,done:[],paused:false,doing:0,t0:0,ms:0,tick:0,dismissed:0,skipped:0,p:{list:{},verdict:'',where:'',sure:'',note:'',t:0,revealed:false},hello:0,t:0};}
 function stFill(s){const d=stNew();s=s&&typeof s==='object'?s:{};
   for(const k of Object.keys(d))if(s[k]===undefined)s[k]=d[k];
@@ -31,6 +34,9 @@ function stFill(s){const d=stNew();s=s&&typeof s==='object'?s:{};
     if(typeof s.review.login!=='string')s.review.login='';}
   if(typeof s.lessons!=='object'||!s.lessons||Array.isArray(s.lessons))s.lessons={};   // L2 back-fill (A1, A4)
   for(const ch of Object.keys(s.lessons)){const r=s.lessons[ch];if(!r||typeof r!=='object'){delete s.lessons[ch];continue;}for(const k of ['done','skip'])if(typeof r[k]!=='object'||!r[k]||Array.isArray(r[k]))r[k]={};}
+  if(typeof s.player!=='object'||!s.player||Array.isArray(s.player))s.player={};   // L3 back-fill (A1, A4)
+  for(const ep of Object.keys(s.player)){const r=s.player[ep];if(!r||typeof r!=='object'||Array.isArray(r)){delete s.player[ep];continue;}const n=plNewEp();for(const k of Object.keys(n))if(r[k]===undefined||(typeof n[k]==='object'&&n[k]!==null&&(typeof r[k]!=='object'||!r[k]||Array.isArray(r[k]))))r[k]=n[k];}
+  if(typeof s.settings.pace!=='string')s.settings.pace='';if(typeof s.settings.cc!=='boolean')s.settings.cc=true;
   if(typeof s.mix!=='object'||!s.mix||Array.isArray(s.mix))s.mix={};if(!Array.isArray(s.mix.runs))s.mix.runs=[];if(typeof s.mix.t!=='number')s.mix.t=0;
   return s;}
 /* merge two saves: visited = newest time per id; answers = union by key, newer wins; settings = newer save wins; rev = max */
@@ -46,6 +52,11 @@ function stMerge(a,b){a=stFill(a);b=stFill(b);const newer=(b.savedAt||0)>(a.save
   /* L2: lessons — done/skip keep the earliest time per step (union); last from the copy changed last · mix runs = union by time */
   m.lessons={};for(const ch of new Set([...Object.keys(a.lessons),...Object.keys(b.lessons)])){const x=a.lessons[ch]||{done:{},skip:{},t:0},y=b.lessons[ch]||{done:{},skip:{},t:0},o={done:{},skip:{},last:((y.t||0)>(x.t||0)?y:x).last||null,t:Math.max(x.t||0,y.t||0)};
     for(const k of ['done','skip'])for(const src of [x[k]||{},y[k]||{}])for(const[id,t]of Object.entries(src))o[k][id]=o[k][id]?Math.min(o[k][id],t):t;m.lessons[ch]=o;}
+  /* L3: player — per episode the copy changed last; checks / replays / reach: every key from both, the larger count kept */
+  m.player={};for(const ep of new Set([...Object.keys(a.player),...Object.keys(b.player)])){const x=a.player[ep],y=b.player[ep],o=JSON.parse(JSON.stringify(!x?y:!y?x:(y.tt||0)>(x.tt||0)?y:x));
+    if(x&&y){const big=(f,n)=>{o[f]=o[f]||{};for(const k of new Set([...Object.keys(x[f]||{}),...Object.keys(y[f]||{})])){const p1=(x[f]||{})[k],p2=(y[f]||{})[k],c=[p1,p2].filter(v=>v!=null);o[f][k]=JSON.parse(JSON.stringify(c.reduce((a,b)=>n(b)>n(a)?b:a)));}};
+      big('checks',v=>v.n||0);big('replays',v=>+v||0);big('reach',v=>+v||0);}
+    m.player[ep]=o;}
   {const seen=new Set();m.mix={runs:[...a.mix.runs,...b.mix.runs].filter(r=>r&&typeof r.t==='number'&&!seen.has(r.t)&&seen.add(r.t)).sort((p,q)=>p.t-q.t).slice(-CONFIG.learn.mix.keep),t:Math.max(a.mix.t||0,b.mix.t||0)};}
   /* H2: reviewer — on/tour from the copy changed last; seen = the higher version per card; drafts = newer per card; cache = the newer check */
   {const x=a.review,y=b.review,n=(y.t||0)>(x.t||0)?y:x;m.review={...n,seen:{...x.seen},drafts:{...x.drafts}};

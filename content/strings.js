@@ -230,7 +230,7 @@ const STR={
     srcV:'Facts from', srcVs:{book:'Book',research:'Research'}, srcVHelp:{book:'Book sections; research facts folded under More',research:'Sources on every fact; research facts open'}, lvHelp:{general:'Plain words',mbbs:'Exam terms'},   // SR2 (D-115)
     beyond:'beyond the book', srcVSetT:'Card facts', srcVSetHint:'Book shows the card’s answer with its book sections; Research adds the research sources and opens the facts under More.',
     objT:'You will be able to', adultT:'This becomes…', clinicalT:'Clinical link', misT:'Don’t confuse', wrongL:'Not this:', rightL:'But this:',
-    tryT:'Try it', tryLead:'Turn it and scrub the days. Open full 3D to slice it.', openFull:'Open full 3D', watchT:'Watch it', soon:'Coming soon', watchSoon:'Episodes come in a later build (L3).', trySoon:'No 3D for this card yet — it comes with a later 3D build.',
+    tryT:'Try it', tryLead:'Turn it and scrub the days. Open full 3D to slice it.', openFull:'Open full 3D', watchT:'Watch it', soon:'Coming soon', watchSoon:'No finished episode shows this card yet.', trySoon:'No 3D for this card yet — it comes with a later 3D build.',
     checkT:'Check', checkLead:n=>n+' questions on this card’s objective. Get them all right to mark it Understood.', checkStart:'Start the Check', checkAgain:'Try the Check again',
     qOf:(i,n)=>'Question '+i+' of '+n, right:'Right.', wrong:'Not quite.', rightWas:t=>'The right answer: '+t, next:'Next question', finish:'See result',
     dr:{names:{rotate:'Rotate to match',day:'Which day is this?',frames:'Order the frames',label:'Label it',folded:'Folded or not?',trace:'Trace a cell'},
@@ -420,6 +420,26 @@ const STR={
     noNeeds:'Needs nothing first', noUnlocks:'Unlocks nothing yet', constKey:(a,b)=>'Faint dots: '+a+' further back, '+b+' further on.'},
   // edit hook dialog
   editT:'Edit this', editChat:'Paste into a new chat named', copy:'Copy prompt', copied:'Copied.', copyFail:'Select the text and copy it by hand.',
+  // L3 episode player (D-107, D-127; src/js/23-player.js) — EDIT: words only
+  player:{title:'Lessons', loading:'Loading the episode…', soonT:'This episode is still being made.', soonLead:'The video is being rendered and checked. It shows here once it is published.', toLessons:'Back to Lessons',
+    cuts:{lesson:'MBBS Lesson',general:'General',short:'Short'}, cutL:'Version', paceL:'Pace', pace:{ideas:'Study pace',watch:'Watch'},
+    paceHint:{ideas:'Pauses after each idea so you can think.',watch:'Plays straight through.'},
+    paceSetT:'Episode pace', paceSet:{def:'Default',ideas:'Study pace',watch:'Watch'}, paceSetHint:'Default: Study pace for Lessons (it pauses after each idea), Watch for Shorts.',
+    play:'Play', pause:'Pause', seekL:'Position in the video', replay:'Replay idea ↺', cc:'Captions', fs:'Full screen ⤢', fsNo:'Full screen is not available here.',
+    next:'Next idea ▸', toEnd:'Play to the end ▸', checkY:'Check yourself', done:(n,N)=>`Idea ${n} of ${N} done`, ideaN:(n,N)=>`Idea ${n} of ${N}`,
+    liveDone:(n,N,t)=>`Paused. Idea ${n} of ${N} done: ${t}. Next idea is ready.`, liveCheck:p=>`Paused for a quick check: ${p}`, liveReplay:t=>`Replaying: ${t}`, liveSkip:'Skipped the parts intro.',
+    checkT:'Quick check', tapHint:'Tap the layer on the picture, or pick an answer below.', tapFs:'Tap on a bigger picture ⤢', showMe:'Skip, show me ▸', recall:'Before you go on: say this idea in one line.', seeReveal:'See the answer ▸',
+    right:'Right.', notQuite:'Not quite.', before:(ok,n)=>`Before: ${ok} of ${n} right.`,
+    primerT:'Meet the parts — tap one to open its card', skip:'Know these? Skip ▸',
+    trT:'Transcript', ready:p=>`Ready to watch ${p}%`, readyHint:'Share of this episode’s cards you have Understood (core cards count double). It never blocks you.',
+    watchIt:'Watch it ▸', watchLead:(ep,c)=>`${ep} · ${c}: opens the idea that teaches this card.`,
+    fixB:'⚑ Something off here?', fixLead:'What looks wrong at this moment? We save the episode, version, time and idea with your note.', fixSend:'Open the feedback form ▸', fixCancel:'Cancel',
+    fixNone:'(no note)', fixSent:'Opened the feedback form on GitHub. Send it there.',
+    noAuto:'Episodes never start by themselves.', rmNote:'Reduce motion is on: episodes never start by themselves. This episode has no reduced-motion version yet.',
+    vidErr:'The video did not load. Check your connection and try again.',
+    statsT:'Episodes (on this device only)', statsNone:'No episodes watched yet.', replaysL:'Replays:',
+    statsLine:(o,r,rp,ok,n,sk)=>`opened ${o}× · ${r} idea ${r===1?'break':'breaks'} reached · ${rp} ${rp===1?'replay':'replays'} · quick checks ${ok} of ${n} right${sk?' · parts intro skipped':''}`,
+    fxBadge:'Test media', fxHint:'Testing only: times from the script, a fake clock, no real video.', fxStage:'Test media — no video (fixture)'},
   // errors
   loadFail:'Could not load the book map', drawFail:'Something went wrong drawing this page.'
 };

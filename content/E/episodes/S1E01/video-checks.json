@@ -1,0 +1,95 @@
+{
+ "spec": 1,
+ "episode": "S1E01",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "L31": {
+   "cut": "lesson",
+   "kind": "spatial",
+   "prompt": "Two quick checks. On this section, tap the layer our cell joined.",
+   "panel": "Which layer did our cell join? Tap it on the picture.",
+   "options": [
+    "Ectoderm",
+    "Mesoderm",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "why": "Later cells settle between the epiblast and the new endoderm as mesoderm.",
+   "cite": "E05.01",
+   "card": "E05.01.03",
+   "reveal": "L31a",
+   "region": "mesoderm"
+  },
+  "L32": {
+   "cut": "lesson",
+   "kind": "mcq",
+   "prompt": "And the hypoblast: does it become endoderm, or is it replaced?",
+   "panel": "The hypoblast: does it become endoderm, or is it replaced?",
+   "options": [
+    "Becomes endoderm",
+    "Is replaced"
+   ],
+   "answer": 1,
+   "why": "The first epiblast cells in push into the hypoblast and replace it as endoderm; the hypoblast does not turn into it.",
+   "cite": "E05.01",
+   "card": "E05.01.01",
+   "reveal": "L32a"
+  },
+  "G15": {
+   "cut": "general",
+   "kind": "spatial",
+   "prompt": "Quick check. On this section, tap the layer our cell joined.",
+   "panel": "Which layer did our cell join? Tap it on the picture.",
+   "options": [
+    "Ectoderm",
+    "Mesoderm",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "why": "Cells that came in later settled in the middle, between the top and bottom layers. That middle layer is the mesoderm.",
+   "cite": "E05.01",
+   "card": "E05.01.03",
+   "reveal": "G15a",
+   "region": "mesoderm"
+  },
+  "G16": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And which layer did all three come from: the epiblast, the old bottom layer, or a different one for each?",
+   "panel": "Which layer did all three come from?",
+   "options": [
+    "Top layer (epiblast)",
+    "Old bottom layer",
+    "One each"
+   ],
+   "answer": 0,
+   "why": "All three layers come from the top layer, the epiblast: some cells move in, and those left on top become ectoderm.",
+   "cite": "E05.01",
+   "card": "E05.01.01",
+   "reveal": "G16a"
+  }
+ },
+ "ideas": {
+  "S1E01.L.i02": {
+   "next_q": "Which cells go through the groove first?"
+  },
+  "S1E01.L.i04": {
+   "next_q": "What grows forward from the node?"
+  },
+  "S1E01.L.i05": {
+   "next_q": "What does the rod do?"
+  },
+  "S1E01.L.i06": {
+   "next_q": "What if streak cells stay behind?"
+  },
+  "S1E01.L.i07": {
+   "next_q": "So where did all three layers come from?"
+  },
+  "S1E01.L.i08": {
+   "check_by": "E05.01.01"
+  },
+  "S1E01.G.i03": {
+   "next_q": "Where did all three come from?"
+  }
+ }
+}

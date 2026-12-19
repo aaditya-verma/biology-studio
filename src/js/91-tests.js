@@ -234,5 +234,33 @@ function appTests(){
     t('traceAt: epiblast → streak → endoderm, deeper at the end',A.in==='epiblast'&&M.in==='streak'&&B.in==='endoderm'&&B.z<M.z&&M.z<A.z&&B.end==='endoderm',JSON.stringify([A.in,M.in,B.in]));}
   if(typeof lsTests==='function')lsTests(t);   // L2 lessons, Today plans, Mixed review (20-lessons.js)
   if(typeof srcTests==='function')srcTests(t);   // SR1 sources + Resources (21-sources.js)
+  // L3 player (D-107, D-127): a small play file — 3 ideas, a primer, one spatial Check; the fake clock steps frames like a video
+  { const PF={episode:'S1E01',cut:'lesson',version:'01',duration:60,ideas:[{id:'S1E01.L.i01',start:0,pause_at:19.3,title:'A'},{id:'S1E01.L.i02',start:19.6,pause_at:39.7,title:'B',check_by:'E05.01.02'},{id:'S1E01.L.i03',start:40,pause_at:null,title:'C'}],
+      primer:{start:3,end:9,parts:[{term:'germ layers',card:'E05.01.01'},{term:'notochord',card:'E05.02.01'}]},checks:[{line:'L31',kind:'spatial',at:47.3,options:['a','b'],answer:1,region:{box:[0.4,0.4,0.6,0.6]}}],cards:{core:['E05.01.01'],support:['E05.02.01']}};
+    const keepS=JSON.stringify(state.settings),keepC=state.cards,keepP=state.player;
+    try{state.settings.pace='';
+      const fps=CONFIG.player.fps,st=plStops(PF,'ideas');let worst=0,okAll=true;
+      for(const dt of [1/60,1/30,1/24,0.04]){const m=new PlFake(60);let from=0,hits=[];m.currentTime=0;   // pause lands within 1 frame of pause_at, at any frame rate up to 25 fps
+        for(let i=0;i<5000&&m.currentTime<60;i++){m.step(dt);const h=plHit(st,from,m.currentTime,fps);if(h){worst=Math.max(worst,m.currentTime-h.at);if(m.currentTime-h.at>Math.max(dt,1/fps)+1e-9||m.currentTime<h.at-0.5/fps-1e-9)okAll=false;hits.push(h.id);from=h.at;m.currentTime=h.at;}}
+        if(hits.join()!=='S1E01.L.i01,S1E01.L.i02,L31')okAll=false;}
+      t('player: Study pace pauses at every break + Check, within 1 frame (fake clock)',okAll,'worst Δ '+worst.toFixed(3)+' s');
+      t('player: the stop after Next is not hit again (from = pause_at)',plHit(st,19.3,19.31,fps)===null&&plHit(st,19.3,39.7,fps).id==='S1E01.L.i02');
+      t('player: a seek back re-arms the stops after it',plHit(st,10-0.002,19.3,fps).id==='S1E01.L.i01');
+      t('player: Watch never pauses; a Short never pauses',plStops(PF,'watch').length===0&&plPace({...PF,cut:'short'})==='watch'&&plStops({...PF,cut:'short'},plPace({...PF,cut:'short'})).length===0);
+      t('player: Study pace is the Lesson default, Watch the Short default; spec 1 (no ideas) → Watch (C1)',plPace(PF)==='ideas'&&plPace({...PF,ideas:[]})==='watch'&&CONFIG.player.pace.short==='watch');
+      state.settings.pace='watch';t('player: the pace setting wins over the default',plPace(PF)==='watch');state.settings.pace='';
+      t('player: resume at the start of the saved idea; a new version resumes at the same idea id',plResumeT(PF,{idea:'S1E01.L.i02',t:33,v:'01'})===19.6&&plResumeT({...PF,version:'02'},{idea:'S1E01.L.i02',t:33,v:'01'})===19.6&&plResumeT(PF,null)===0&&plResumeT({...PF,version:'02'},{t:33,v:'01'})===0);
+      state.cards={'E05.01.01':{read:1,und:2}};t('player: Skip offer only when every primer card is Understood (B4)',!plCanSkip(PF));
+      state.cards={'E05.01.01':{read:1,und:2},'E05.02.01':{read:1,und:3}};t('player: … and offered once they all are',plCanSkip(PF)&&!plCanSkip({...PF,primer:null}));
+      state.cards={'E05.01.01':{und:2}};t('player: Ready to watch = weighted share Understood, core ×2 (B5)',plReady(PF)===67&&plReady({...PF,cards:{}})===null);
+      state.player={};const o=plSaveCheck('S1E01','L31',0,false),o2=plSaveCheck('S1E01','L31',1,true);t('player: in-video Check saved for stats only (B4)',o2.n===2&&o2.ok===1&&o2.last===1&&!state.cards['E05.02.01']);
+      const f=stFill({settings:{theme:'dark'},player:{S1E01:{idea:'x',checks:null}}});t('player: state back-fill (A1) — player{}, pace, captions, checks{}',f.player.S1E01.idea==='x'&&typeof f.player.S1E01.checks==='object'&&f.player.S1E01.checks&&f.settings.pace===''&&f.settings.cc===true&&typeof stFill({}).player==='object');
+      const mg=stMerge({player:{S1E01:{...plNewEp(),idea:'a',tt:1,checks:{L31:{n:3,ok:1}}}}},{player:{S1E01:{...plNewEp(),idea:'b',tt:2,checks:{L31:{n:1,ok:1}}}}});t('player: merge keeps the newer copy and the larger Check count',mg.player.S1E01.idea==='b'&&mg.player.S1E01.checks.L31.n===3);
+      const mg2=stMerge({player:{S1E01:{...plNewEp(),tt:1,checks:{L32:{n:2}},replays:{i1:4},reach:{i1:2}}}},{player:{S1E01:{...plNewEp(),tt:2,checks:{L31:{n:1}},replays:{i1:1,i2:1}}}});
+      t('player: merge keeps keys from the older copy too (G-Eng)',mg2.player.S1E01.checks.L32.n===2&&mg2.player.S1E01.checks.L31.n===1&&mg2.player.S1E01.replays.i1===4&&mg2.player.S1E01.replays.i2===1&&mg2.player.S1E01.reach.i1===2,JSON.stringify(mg2.player.S1E01));
+      ['ep=S1E01','ep=S1E01&cut=lesson','ep=S1E01&cut=general&idea=S1E01.G.i02','ep=S1E01&cut=lesson&idea=i03&t=95'].forEach(h=>t('route '+h,hashOf(parseHash('#'+h))===h,hashOf(parseHash('#'+h))));
+      t('player: bad episode → Lessons; bad cut / idea / t dropped; Up → Lessons',parseHash('#ep=x').name==='lessons'&&hashOf(parseHash('#ep=S1E01&cut=nope&idea=<b>&t=-3'))==='ep=S1E01'&&JSON.stringify(upOf(parseHash('#ep=S1E01')))==='{"name":"lessons"}');
+      t('player: words for every cut, pace and panel line',CONFIG.player.cuts.every(c=>STR.player.cuts[c])&&['ideas','watch'].every(k=>STR.player.pace[k]&&STR.player.paceHint[k])&&STR.player.done(3,8)==='Idea 3 of 8 done'&&STR.player.next&&STR.player.replay&&STR.player.checkY);
+    }finally{state.settings=JSON.parse(keepS);state.cards=keepC;state.player=keepP;} }
   dlog('test',out.filter(x=>!x.ok).length+' failed of '+out.length);return out;
 }

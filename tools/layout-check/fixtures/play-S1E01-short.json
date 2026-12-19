@@ -1,0 +1,92 @@
+{
+ "spec": 1,
+ "episode": "S1E01",
+ "title": "Gastrulation",
+ "cut": "short",
+ "version": null,
+ "fixture": true,
+ "question": "How does this one sheet of cells become three?",
+ "frame": "9:16",
+ "duration": 52.2,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 7.1,
+   "text": "How does this one sheet of cells become three? Every tissue in your body comes from it.",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 7.9,
+   "end": 14.6,
+   "text": "Watch this cell. In week three a groove appears at the tail end: the primitive streak.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 16.1,
+   "end": 22.8,
+   "text": "Cells move to the groove, let go of their neighbours and slip underneath. Ours is next.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 24.4,
+   "end": 31.5,
+   "text": "The first cells in replace the old layer underneath. Later ones, like ours, settle in between: mesoderm.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 33.0,
+   "end": 39.3,
+   "text": "Cells left on top form the new top layer. Three layers from one sheet: gastrulation.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 40.8,
+   "end": 47.1,
+   "text": "Three layers. Ours is in the middle one. Mesoderm builds muscle, bone, heart and blood.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 49.1,
+   "end": 51.2,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [
+  {
+   "term": "primitive streak",
+   "t": 7.9
+  },
+  {
+   "term": "mesoderm",
+   "t": 24.4
+  },
+  {
+   "term": "gastrulation",
+   "t": 33.0
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

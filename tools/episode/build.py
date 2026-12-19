@@ -10,6 +10,7 @@
           its card carries the term, length = target +- 3 s, end hold = primer.hold · ideas: contiguous, 20-60 s, check_by + objective,
           title <= 4 words, next_q <= 6 words; breaks on a hold >= 1.5 s, never between a Check and its reveal, never < 10 s after a
           Check's reveal, never inside or at the end of the cold open / primer · retired ids never reused. A spec 1 module builds as before.
+  checks  in-video Check data (L3, D-127 d) → video-checks.json beside script.json (video_checks.py rules)
 Usage: python build.py --repo <clone> [--out <dir>] [--dry-run] [--debug] [--only lesson|general|short]
 """
 import argparse, json, re, sys, importlib.util
@@ -192,6 +193,12 @@ if a.debug: print("8-gram overlaps with card bodies (our own words — info):", 
 
 # ---------- outputs ----------
 def mmss(s): s = round(s); return f"{s//60}:{s%60:02d}"
+# L3 (D-127 d): in-video Check data — same rules as tools/episode/video_checks.py; written beside script.json (never inside: a hashed render input)
+sys.path.insert(0, str(Path(__file__).parent)); import video_checks as VC
+vchecks, vc_errs = VC.build({"scripts": {p: [dict(L, refs=L["_rows"]) for L in tl] for p, (tl, _) in timelines.items()}}, cards, getattr(D, "VCHECKS", {})) if hasattr(D, "VCHECKS") else ({}, [])
+errors += vc_errs
+videas, vi_errs = VC.ideas_fix({"ideas": ideas_out if SPEC >= 2 else {}, "scripts": {p: [dict(L) for L in tl] for p, (tl, _) in timelines.items()}}, cards, getattr(D, "VIDEAS", {}))
+errors += vi_errs
 report = {"errors": errors, "warnings": warns, "lengths": {p: v[1] for p, v in timelines.items()},
           "words": {p: sum(L["_words"] for L in v[0]) for p, v in timelines.items()},
           "wpm_speech": D.WPM,
@@ -210,6 +217,7 @@ data = {"spec": SPEC, "episode": "S1E01", "title": "Gastrulation", "wpm": D.WPM,
 if SPEC >= 2: data |= {"ideas": ideas_out, "primer": primer_out, "retired": RETIRED}
 (OUT / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 (OUT / "shots.json").write_text(json.dumps({"spec": SPEC, "episode": "S1E01", "shots": D.SHOTS, "needs": D.NEEDS} | ({"retired": SHOTS_RETIRED} if SPEC >= 2 else {}), ensure_ascii=False, indent=1), encoding="utf-8")
+if vchecks: (OUT / "video-checks.json").write_text(json.dumps({"spec": 1, "episode": "S1E01", "tool": "tools/episode/video_checks.py", "checks": vchecks, "ideas": videas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 (OUT / "checks.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # script.md
