@@ -1658,7 +1658,7 @@
    "title": "SPM Short pace + MM2 dot — a voice pause marker for R02 and SS4 lb3's dot inside the subject box, before the Short finals",
    "type": "Fix",
    "chat": "Bio · Fix · Short pace + MM2 dot",
-   "status": "in progress",
+   "status": "done",
    "needs": ["R1F", "OSB"],
    "unblocks": [],
    "lock": true,
@@ -1674,7 +1674,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · Short pace + MM2 dot", "by": "Aaditya", "start": "2026-12-19 17:30", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-spm, not R1b's or L3's folder; lock lane, no GPU); open run; start HEAD da63b4b (= origin/main, tree clean); lock free on origin (released by L3); L3 run ended; checks run 277 green on da63b4b; R1b's open run untouched; render queue and out/render untouched; fixes + G-Eng r1/r2 (fresh reviewer agents) + G-Art r1 (fresh reviewer agent, PASS with conditions); all episode tool selftests green locally (venv-pw)"}],
+   "runs": [{"chat": "Bio · Fix · Short pace + MM2 dot", "by": "Aaditya", "start": "2026-12-19 17:30", "end": "2026-12-19 19:05", "commit": "e1201d0", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-spm, not R1b's or L3's folder; lock lane, no GPU); open run; start HEAD da63b4b (= origin/main, tree clean); lock free on origin (released by L3); L3 run ended; checks run 277 green on da63b4b; R1b's open run untouched; render queue and out/render untouched; fixes + G-Eng r1/r2 (fresh reviewer agents) + G-Art r1 (fresh reviewer agent, PASS with conditions); all episode tool selftests green locally (venv-pw); checks run 279 green on e1201d0; lock released"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
