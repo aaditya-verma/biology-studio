@@ -1636,15 +1636,17 @@
    "needs": ["R1F"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open"},
+   "gates": {"G-Eng": "pass"},
    "check": null,
    "decisions": ["D-120"],
    "prompt": null,
-   "log": null,
+   "log": "19 Dec 2026 · overlay scale bar — tools/episode/overlay.py: Short scale-bar row ≤ bands.json short.axes_max_w (30 % of the width, from the frame edge as G-Art measures): the mm chip now sits above the bar in the axes band (the chip alone is ~21.6 % at cap 32, so beside the bar it could never fit); the mm is picked so the row fits at the shot's largest px_per_unit (push-ins); a frame over the limit is an overlay error, no fitting length is an error; a 1-frame day/stage stamp at a shot start that repeats the previous shot's stamp folds into the next run (SS3 now changes at the cut 13.233). Real S1E01 Short dry run: 0 errors, same mm picks, rows 25.0–25.5 % on every frame (were 35–46 %); Lesson picks unchanged on 22 shots. Selftest 51/51 (5 new); G-Eng r1 PASS (2 SHOULD fixed: stamp fold only when it repeats the last shot's stamp, error test through run()), r2 PASS; fresh reviewer · by Aaditya",
    "todo": [
     "From R1b's run (19 Dec 2026): G-Art on the Short's overlay stills FAIL (all 7 shots, one MUST): the scale-bar row (bar + mm chip) is 35-46 % of the width vs visual-style §1 / bands.json short.axes_max_w 0.30. overlay.py picks the mm once from the mid frame (6-16 % W) but draws the bar at each frame's px_per_unit, chip to its right",
     "tools/episode/overlay.py only: (1) pick the mm so that bar + gap + chip stay within axes_max_w at the shot's largest px_per_unit; (2) a row over axes_max_w is an overlay error, with a selftest case; (3) optional: SS3 day stamp runs 1 frame past the cut (t1 13.267 vs 13.233)",
-    "G-Eng by a fresh reviewer; CI green; release the lock. R1b then: overlay.py --cut short --stills → G-Art round 2 → SS1 --over → renditions → render_check → G-Learn → publish"
+    "G-Eng by a fresh reviewer; CI green; release the lock. R1b then: overlay.py --cut short --stills → G-Art round 2 → SS1 --over → renditions → render_check → G-Learn → publish",
+    "For R1b's G-Art round 2: the Short's mm chip is now ABOVE the bar (28–32 % of the height), no longer beside it — a look change to judge on the stills; every clip re-composites once (overlay.py is in the hash)",
+    "Open (G-Eng NITs): Lesson has no per-frame row check (bar + chip + tag can pass the stack block's 40 %, as before); the over-width test runs in preview, so not via a clip's stored frame_errors (covered by the r3 test)"
    ],
    "inputs": [],
    "est": {"chats": 1},

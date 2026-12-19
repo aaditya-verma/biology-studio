@@ -53,6 +53,7 @@ DIST = 0.12                     # near edge ≤ 12 % of the short side from the 
 TAG_ORDER = ["Not to scale", "Exaggerated for clarity", "Time compressed", "Simplified", "Colours illustrative"]   # §15
 MEDIA = {"diagram": "Diagram"}  # EDIT: shot kind → media tag (§13); 3D and host need none
 BARS_MM = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50]
+STAMP_EDGE_S = 0.25             # EDIT: a day/stage stamp run this short at a shot's first/last frames folds into its neighbour (the cut's state)
 LESSON = ("lesson", "general")
 
 
@@ -177,8 +178,43 @@ def draw_leader(dr, ink, pts, dot, alpha):
 
 
 def draw_bar(dr, ink, x, y, px, alpha):
-    w = max(3, round(4 * ink.sc)); a = round(255 * alpha)
+    w = bar_h(ink); a = round(255 * alpha)
     dr.rectangle([x - 1, y - 1, x + px + 1, y + w + 1], fill=STYLE["edge"][:3] + (a,)); dr.rectangle([x, y, x + px, y + w], fill=STYLE["text"][:3] + (a,))
+
+
+def bar_h(ink):
+    return max(3, round(4 * ink.sc))
+
+
+def bar_geom(ink, cut, text, px):
+    """scale-bar row at one frame (px = bar length): → (bar x, bar y, chip box, row right edge). One place for compose, the mm pick and the
+    row check. Short (visual-style §1): mm chip ABOVE the bar, both in the axes band at the 4 % inset — the chip alone is ~21 % of the width
+    at cap 32, so bar + chip on one line can't stay ≤ axes_max_w (30 %, R1b G-Art 19 Dec 2026: 35–46 %). Lesson (§10 (a)): bar, then the
+    chip, then the tag on one row above the 84 % line."""
+    W, H = ink.W, ink.H; w, h = ink.text_box(text, STYLE["stamp_cap"])
+    if cut == "short":
+        sh = BANDS["short"]; x = sh["safe"]["left"] * W; y0 = sh["axes"][0] * H
+        by = y0 + h + 0.12 * h
+        return x, by, [x, y0, x + w, y0 + h], x + max(w, px + 1)
+    ls = BANDS["lesson"]; x = ls["safe"] * W; y = ls["stack_bottom"] * H - h
+    return x + 0.4 * h, y + h * 0.5, [x + 0.6 * h + px, y, x + 0.6 * h + px + w, y + h], x + 0.6 * h + px + w
+
+
+def bar_limit(ink, cut):
+    """right edge (px from the frame's left edge) the scale-bar row may reach: Short = bands.json short.axes_max_w (§1, measured from the
+    frame edge, as G-Art measures it); Lesson = the bottom-left stack block's right edge"""
+    return BANDS["short"]["axes_max_w"] * ink.W if cut == "short" else BANDS["lesson"]["stack_block"][2] * ink.W
+
+
+def pick_bar_mm(ink, cut, ppm_mid, ppm_max):
+    """the bar's mm: it must fit the row limit at the shot's LARGEST px per mm (a push-in grows the bar every frame; R1b SS4: 0.01 mm grew
+    5 → 17 % of the width). Of the lengths that fit, the first that is 6–16 % of the width at the mid frame, else the one nearest 10 %.
+    → mm or None (none fits)."""
+    W = ink.W; lim = bar_limit(ink, cut)
+    fit = [m for m in BARS_MM if bar_geom(ink, cut, f"{m:g} mm", m * ppm_max)[3] <= lim + 0.5]
+    if not fit:
+        return None
+    return next((m for m in fit if 0.06 * W <= m * ppm_mid <= 0.16 * W), None) or min(fit, key=lambda m: abs(m * ppm_mid - 0.1 * W))
 
 
 # ----------------------------------------------------------------------------------------------------------------- the track
@@ -248,6 +284,7 @@ def build(cut, render, shots_dir, epdir, only=None):
     ink = Ink(W, H, cut); plan = {}
     capL = STYLE["label_cap"]["short" if cut == "short" else "lesson"]
     n_id = 0; prev = {}   # label text → last entry (for Lesson carry)
+    last_stamp = None     # the previous shot's last day/stage stamp (stamp fold at the cut)
     for c in clips:
         sid = c["id"]; meta = metas.get(sid, {}); sov = (rshots.get(f"{sid}_{cut}") or rshots.get(sid) or {}).get("overlay", {})
         an = R.jload(shots_dir / "frames" / sid / "anchors.json", {}) if (shots_dir / "frames" / sid / "anchors.json").exists() else {}
@@ -392,21 +429,34 @@ def build(cut, render, shots_dir, epdir, only=None):
                 warns.append(f"{sid}: '{text}' sits on the subject (no place outside it within {DIST:.0%}) — ctx_ok; G-Art checks the dimming")
             ov["labels"].append(lb); sp["labels"].append(lb); prev[text] = lb
         # strings: stamp (+ scale bar), tag, media, title, part, legend
+        if not fkeys:
+            last_stamp = None
         if fkeys:
-            run_t, run_s = None, None
-            for k in fkeys + [None]:
+            runs, run_t, run_s = [], None, None
+            for i, k in enumerate(fkeys + [None]):
                 txt = stamp_text(frames[k]) if k is not None else None
-                tt = c["t0"] + (fkeys.index(k) if k is not None else len(fkeys)) / fps
                 if txt != run_s:
                     if run_s:
-                        sp["strings"].append({"text": run_s, "kind": "stamp", "t0": round(run_t, 3), "t1": round(tt, 3), "slot": "stamp"})
-                    run_t, run_s = tt, txt
+                        runs.append([run_s, run_t, i])
+                    run_t, run_s = i, txt
+            # a stamp run at the shot's first frames shorter than STAMP_EDGE_S that repeats the previous shot's last stamp is the renderer's
+            # state at the cut (R1b SS3: frame 1 still 'CS06', then 'CS06–07'): fold it into the next run, so the stamp changes at the cut,
+            # never a frame after it. A short first run with new text (a fast count) is kept.
+            edge = max(1, round(STAMP_EDGE_S * fps))
+            if len(runs) > 1 and runs[0][1] == 0 and runs[0][2] - runs[0][1] < edge and runs[0][0] == last_stamp and runs[1][1] == runs[0][2]:
+                runs[1][1] = 0; runs.pop(0)
+            for txt, i0, i1 in runs:
+                sp["strings"].append({"text": txt, "kind": "stamp", "t0": round(c["t0"] + i0 / fps, 3), "t1": round(c["t0"] + i1 / fps, 3), "slot": "stamp"})
+            last_stamp = runs[-1][0] if runs and runs[-1][2] == len(fkeys) else None
             mid = frames[fkeys[len(fkeys) // 2]]; mpu = an.get("mm_per_unit"); ppu = mid.get("px_per_unit")
+            ppu_max = max((frames[k].get("px_per_unit") or 0 for k in fkeys), default=0)
             if mpu and ppu:
-                ppm = ppu / mpu; lo, hi = 0.06 * W, 0.16 * W
-                mm = next((m for m in BARS_MM if lo <= m * ppm <= hi), None) or min(BARS_MM, key=lambda m: abs(m * ppm - 0.1 * W))
-                txt = f"{mm:g} mm"
-                sp["strings"].append({"text": txt, "kind": "stamp", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "bar", "_mm": mm, "_mpu": mpu})
+                mm = pick_bar_mm(ink, cut, ppu / mpu, max(ppu, ppu_max) / mpu)
+                if mm is None:
+                    errs.append(f"{sid}: no scale-bar length fits {bar_limit(ink, cut) / W:.0%} of the width at the shot's largest scale "
+                                f"({max(ppu, ppu_max) / mpu:.0f} px/mm) — bands.json {'short.axes_max_w' if cut == 'short' else 'lesson.stack_block'}")
+                else:
+                    sp["strings"].append({"text": f"{mm:g} mm", "kind": "stamp", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "bar", "_mm": mm, "_mpu": mpu})
             elif meta.get("kind", "").startswith("3D"):
                 warns.append(f"{sid}: no scale bar (anchors.json has no mm_per_unit) — needs a cm bar by hand (shot sheet)")
         tag = pick_tag(meta, sov)
@@ -526,14 +576,17 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
             px = s["_mm"] / s["_mpu"] * (frame or {}).get("px_per_unit", 0)
             if px <= 0:
                 continue
-            bx = x; draw_bar(dr, ink, bx + 0.4 * h, y + h * 0.5, px, a)
-            draw_text_box(layer, ink, [bx + 0.6 * h + px, y, bx + 0.6 * h + px + w, y + h], s["text"], cap, a)
+            bx, by, cb, right = bar_geom(ink, cut, s["text"], px)
+            if cut == "short" and right > bar_limit(ink, cut) + 0.5:   # visual-style §1: the top-left block ≤ axes_max_w of the width
+                checks.append(f"{sid}: scale-bar row reaches {right / W:.1%} of the width at {t:.2f} s > {BANDS['short']['axes_max_w']:.0%} (bands.json short.axes_max_w)")
+            draw_bar(dr, ink, bx, by, px, a)
+            draw_text_box(layer, ink, cb, s["text"], cap, a)
             continue
         if slot == "tag":
             bar = next((q for q in sp["strings"] if q["slot"] == "bar" and q["t0"] - 1e-6 <= t < q["t1"] + 1e-6), None)
             if bar and cut in LESSON:   # tag beside the scale bar on one row (§10 (a), §15)
-                px = bar["_mm"] / bar["_mpu"] * (frame or {}).get("px_per_unit", 0); bw, _ = ink.text_box(bar["text"], STYLE["stamp_cap"])
-                x += 0.6 * h + px + bw + 0.4 * h
+                px = bar["_mm"] / bar["_mpu"] * (frame or {}).get("px_per_unit", 0)
+                x = bar_geom(ink, cut, bar["text"], px)[3] + 0.4 * h
         if s["kind"] == "stamp" and slot == "stamp" and cut in LESSON:
             y = bot - 2 * h - 0.01 * H
         draw_text_box(layer, ink, [x, y, x + w, y + h], s["text"], cap, a)
@@ -657,7 +710,8 @@ def selftest():
     T = R.Selftest("overlay"); d = T.tmp
     import render_check as RC
 
-    def world(cut, W, H, labels_by_shot, day=(15, 15), lines_by_shot=None, n=(45, 60), tag="Not to scale", tag2=None, rov=None, sov=None, anchors_missing=False):
+    def world(cut, W, H, labels_by_shot, day=(15, 15), lines_by_shot=None, n=(45, 60), tag="Not to scale", tag2=None, rov=None, sov=None, anchors_missing=False,
+              ppu=lambda u: 0.2):
         ep = d / f"ep-{cut}-{W}"; rd = d / f"render-{cut}-{W}"; sd = rd / "shots"
         for p in (ep, sd):
             p.mkdir(parents=True, exist_ok=True)
@@ -680,7 +734,7 @@ def selftest():
                 A = {"mesoderm": [0.33 + 0.02 * u, 0.5], "epiblast": [0.5, 0.40], "endoderm": [0.66, 0.58], "streak": [0.5, 0.5], "node": [0.5, 0.45], "cell": [0.46, 0.52]}
                 if anchors_missing:
                     A = {}
-                fr[str(i + 1)] = {"anchors": A, "bbox": [0.3, 0.38, 0.7, 0.62], "day": dd, "stage": None, "size_mm": 0.4, "px_per_unit": 0.2 * W, "share": 0.24}
+                fr[str(i + 1)] = {"anchors": A, "bbox": [0.3, 0.38, 0.7, 0.62], "day": dd, "stage": None, "size_mm": 0.4, "px_per_unit": ppu(u) * W, "share": 0.24}
             (fd / "anchors.json").write_text(json.dumps({"shot": s, "fps": fps, "size": [W, H], "mm_per_unit": 0.1, "frames": fr}))
             log["shots"].append({"id": s, "engine": "fake", "frames": [1, n[k]], "frame_count": n[k], "clip": f"clips/{s}.mp4", "size": [W, H], "plan_hash": "x", "preview": False})
             t += dur
@@ -803,6 +857,42 @@ def selftest():
     an = R.jload(sd / "frames/B1/anchors.json"); [f.update(bbox=[0.2, 0.3, 0.95, 0.8]) for f in an["frames"].values()]; (sd / "frames/B1/anchors.json").write_text(json.dumps(an))
     w = run("short", rd, sd, ep, dry=True)["overlay"]["warnings"]
     T.check("Short framing: action rail + subject past the caption band → warnings", any("action rail" in x for x in w) and any("outside the" in x for x in w), w)
+    # 2b. Short scale-bar row ≤ bands.json short.axes_max_w on every frame (OSB, R1b G-Art 19 Dec 2026: 35–46 % through push-ins)
+    push = lambda u: 0.07 + 0.23 * max(0.0, (u - 0.9) / 0.1)   # noqa: E731  — mid frame 0.7 W/mm, last frame 3 W/mm (mm_per_unit 0.1)
+    ep, rd, sd = world("short", 360, 640, {"P1": ["Mesoderm"]}, lines_by_shot={"P1": ["the mesoderm forms here and spreads now"]}, n=(90,), ppu=push)
+    ink = Ink(360, 640, "short"); lim = bar_limit(ink, "short")
+    T.check("(the old pick: 0.1 mm, 6–16 % at the mid frame, would reach past 30 % at the last frame)", bar_geom(ink, "short", "0.1 mm", 0.1 * 3 * 360)[3] > lim)
+    r = run("short", rd, sd, ep, stills=True); o = R.jload(rd / "overlay.json")
+    bars = [s for s in o["strings"] if s["text"].endswith(" mm")]
+    T.check("push-in: the bar's mm fits at the shot's largest scale (0.05 mm), no errors", [s["text"] for s in bars] == ["0.05 mm"] and not r["errors"], (bars, r["errors"]))
+    fr = R.jload(sd / "frames/P1/anchors.json")["frames"]
+    rows = [bar_geom(ink, "short", "0.05 mm", 0.05 / 0.1 * f["px_per_unit"])[3] / 360 for f in fr.values()]
+    T.check("every frame: scale-bar row (chip above the bar) ≤ 30 % of the width, inside the axes band", max(rows) <= BANDS["short"]["axes_max_w"] + 1e-9
+            and bar_geom(ink, "short", "0.05 mm", 108)[1] + bar_h(ink) + 1 <= BANDS["short"]["axes"][1] * 640, max(rows))
+    g = globals(); pick0 = g["pick_bar_mm"]; g["pick_bar_mm"] = lambda *a: 1   # force a too-long bar (0.7 W at the mid frame) past the pick
+    try:
+        r = run("short", rd, sd, ep, stills=True, preview=True)
+    finally:
+        g["pick_bar_mm"] = pick0
+    T.check("a scale-bar row over axes_max_w on a frame → overlay error (run() errors)", any("frame:" in e and "scale-bar row" in e and "axes_max_w" in e for e in r["errors"]), r["errors"])
+    ep, rd, sd = world("short", 360, 640, {"P2": ["Mesoderm"]}, lines_by_shot={"P2": ["the mesoderm forms here and spreads now"]}, n=(60,), ppu=lambda u: 0.1 + 4.9 * u)
+    r = run("short", rd, sd, ep, dry=True)
+    T.check("no mm fits the row at the largest scale → error", any("no scale-bar length fits" in e for e in r["errors"]), r["errors"])
+    # 2c. the stamp changes at the cut, not a frame after it (R1b SS3: frame 1 still the last shot's stage)
+    ep, rd, sd = world("short", 360, 640, {"Q1": [], "Q2": []}, n=(45, 60))
+    an = R.jload(sd / "frames/Q2/anchors.json")
+    for k, f in an["frames"].items():
+        f["day"] = 15 if k == "1" else 16
+    (sd / "frames/Q2/anchors.json").write_text(json.dumps(an))
+    st = [s for s in run("short", rd, sd, ep, dry=True)["overlay"]["strings"] if s["text"].startswith("Day")]
+    T.check("a 1-frame stamp run at the shot start folds into the next: Day 15 ends at the cut, Day 16 starts there",
+            [(s["text"], s["t0"], s["t1"]) for s in st] == [("Day 15", 0.0, 1.5), ("Day 16", 1.5, 3.5)], st)
+    for k, f in an["frames"].items():
+        f["day"] = 14 if k == "1" else 16
+    (sd / "frames/Q2/anchors.json").write_text(json.dumps(an))
+    st = [s for s in run("short", rd, sd, ep, dry=True)["overlay"]["strings"] if s["text"].startswith("Day")]
+    T.check("a short first run with NEW text (not the last shot's stamp) is kept",
+            [s["text"] for s in st] == ["Day 15", "Day 14", "Day 16"] and abs(st[1]["t1"] - st[1]["t0"] - 1 / 30) < 2e-3, st)
     # 3. render.json overlay.tag overrides the order (S14: Time compressed while the day counts back)
     ep, rd, sd = world("lesson", 640, 360, {"C1": ["Mesoderm"]}, tag="Exaggerated for clarity", tag2="Time compressed", sov={"tag": "Time compressed", "lead": True})
     o = run("lesson", rd, sd, ep, dry=True)["overlay"]
