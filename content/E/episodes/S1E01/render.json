@@ -22,7 +22,7 @@
   ]},
   "S02d": {"note": "Primer 3: the rod alone, then all three parts in place (hold)", "overlay": {"recall": ["Germ layers"], "why": "the end hold shows all three primer parts in place (shot sheet); Germ layers was named in S02b (D-120 a)"}, "segs": [
    {"f": [0, 0.6], "day": 18, "scene": "sc-E05.02.01", "cut": ["x", 0.2], "sacs": false, "mix": 1, "dim": {"epi": 0.55, "meso": 0.6, "endo": 0.55, "hypo": 0.6}, "cam_lesson": {"az": 0, "el": 10, "fit": "mid", "fill": 0.48}, "cam_short": {"fill": 0.45}},
-   {"f": [0.6, 1], "day": 18, "scene": "sc-E05.02.01", "pitch": 0.34, "mix": 1, "alpha": {"epi": 0.12}, "glow": 0.9, "hl": "node", "cam_lesson": {"az": 180, "el": 60, "fit": "disc", "fill": 0.58}, "cam_short": {"fill": 0.5}, "noto_look": [1.6, 1, 1], "dim": {"meso": 0.45, "endo": 0.5}}
+   {"f": [0.6, 1], "day": 18, "scene": "sc-E05.02.01", "pitch": 0.34, "mix": 1, "alpha": {"epi": 0.35}, "glow": 0.9, "hl": "node", "cam_lesson": {"az": 180, "el": 60, "fit": "disc", "fill": 0.58, "why": "R1b G-Art + G-Sci 19 Dec 2026: at epi alpha 0.12 the end hold read as one mesoderm sheet (still 00159) - ectoderm ghosted in (0.35) so all three parts show"}, "cam_short": {"fill": 0.5}, "noto_look": [1.6, 1, 1], "dim": {"meso": 0.45, "endo": 0.5}}
   ]},
   "S02e": {"note": "Primer (General) 1-2: top layer lit, then bottom layer", "segs": [
    {"f": [0, 1], "day": 15, "cut": ["y", 0.0], "dim": {"epi": [[0, 0], [0.6, 0], [0.68, 0.8]], "hypo": [[0, 0.8], [0.6, 0.8], [0.68, 0]]}, "cam_lesson": {"az": [-96, -82], "el": 9, "fit": "section", "fill": 0.55}, "cam_short": {"fill": 0.46}}
@@ -71,7 +71,7 @@
    {"f": [0, 1], "day": 17, "cut": ["x", -0.3], "mix": 1, "cell": 1, "ring": "cell", "cam_lesson": {"az": 0, "el": 16, "fit": "layers", "fill": [0.46, 0.55]}, "cam_short": {"fill": [0.45, 0.5], "fit": "section"}}
   ]},
   "S14": {"note": "One take: the stamp counts 17 back to 16 (N11, overlay) while the framing holds the disc's size; then the node lights up and the midline stream starts", "overlay": {"tag": "Time compressed", "lead": true, "why": "R1a notes (d): Time compressed on screen while the day counts back (the marked-cell exaggeration goes in the description); the label lands early - the stream is short and easy to miss on a phone"}, "segs": [
-   {"f": [0, 1], "day": [[0, 17], [0.13, 17], [0.27, 16], [1, 16]], "scene": "sc-E05.02.01", "alpha": {"epi": 0.13}, "mix": [[0, 1], [0.13, 1], [0.27, 0]], "cell": [[0, 1], [0.12, 1], [0.14, 0]], "hl": "node", "glow": [[0, 0], [0.2, 0], [0.32, 0.8]], "stream": 0.3, "cam_lesson": {"az": 180, "el": 62, "fit": "disc", "fill": [0.5, 0.6], "follow": 1}, "cam_short": {"fill": [0.45, 0.52]}}
+   {"f": [0, 1], "day": [[0, 17], [0.13, 17], [0.27, 16], [1, 16]], "scene": "sc-E05.02.01", "alpha": {"epi": 0.13}, "mix": [[0, 1], [0.13, 1], [0.27, 0]], "cell": [[0, 1], [0.12, 1], [0.14, 0]], "hl": "node", "glow": [[0, 0], [0.2, 0], [0.32, 0.8]], "stream": 0.3, "cam_lesson": {"az": 180, "el": 62, "fit": "disc", "fill": [0.5, 0.6], "follow": 1, "fstop": 0.12, "why": "R1b G-Art 19 Dec 2026: the node and forward stream went soft once the camera follows the disc (stills 00245, 00439; visual-style §6) - deeper focus, as S18"}, "cam_short": {"fill": [0.45, 0.52]}}
   ]},
   "S15": {"segs": [
    {"f": [0, 1], "day": [[0, 16.56], [0.42, 16.59], [0.73, 17.1], [1, 17.22]], "scene": "sc-E05.02.01", "cut": ["x", 0.5], "sacs": false, "mix": 1, "dim": {"epi": 0.25, "meso": 0.25}, "cam_lesson": {"az": 0, "el": 10, "fit": "layers", "fill": 0.6, "at": [0.5, 0.54]}, "cam_short": {"fill": 0.6, "fit": "mid"}}
@@ -89,7 +89,7 @@
    {"f": [0, 1], "day": 17, "alpha": {"epi": 0.1}, "dim": {"endo": 0.85, "hypo": 0.85}, "cell": 1, "ring": "cell", "mix": 1, "cam_lesson": {"az": 180, "el": 64, "fit": "disc", "fill": [0.55, 0.59]}, "cam_short": {"fill": [0.47, 0.5]}}
   ]},
   "S20": {"segs": [
-   {"f": [0, 1], "day": 17, "mix": 1, "hl": "streak", "glow": 0.2, "ring": [[0, "entry"], [0.4, "caudal"]], "cam_lesson": {"az": 180, "el": 60, "fit": "disc", "fill": [0.5, 0.6]}, "cam_short": {"fill": [0.45, 0.52]}}
+   {"f": [0, 1], "day": 17, "mix": 1, "hl": "streak", "glow": 0.2, "ring": [[0, "entry"], [0.4, "caudal"]], "cam_lesson": {"az": 180, "el": 60, "fit": "disc", "fill": [0.5, 0.6], "fstop": 0.12, "why": "R1b G-Art 19 Dec 2026: the ringed caudal streak went soft through the push-in (stills 00176, 00316; visual-style §6) - deeper focus, as S18"}, "cam_short": {"fill": [0.45, 0.52]}}
   ]},
   "S22": {"overlay": {"recall": true, "why": "payoff: back to the S13 section, the three layers shown by state (shot sheet; General names them in S13) (D-120 a)"}, "segs": [
    {"f": [0, 1], "day": 17, "cut": ["x", -0.3], "mix": 1, "cell": 1, "ring": "cell", "cam_lesson": {"az": 0, "el": 16, "fit": "layers", "fill": [0.46, 0.5]}, "cam_short": {"fill": [0.45, 0.5], "fit": "section"}}
