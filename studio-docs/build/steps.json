@@ -1479,7 +1479,7 @@
    "chat": "Bio · Fix · R1 tools 2",
    "status": "done",
    "needs": ["R1T", "LD1"],
-   "unblocks": ["OSB", "R1b"],
+   "unblocks": ["OSB", "SPM", "R1b"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Learn": "pass"},
    "check": null,
@@ -1634,7 +1634,7 @@
    "chat": "Bio · Fix · overlay scale bar",
    "status": "done",
    "needs": ["R1F"],
-   "unblocks": [],
+   "unblocks": ["SPM"],
    "lock": true,
    "gates": {"G-Eng": "pass"},
    "check": null,
@@ -1651,6 +1651,30 @@
    "inputs": [],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · overlay scale bar", "by": "Aaditya", "start": "2026-12-19 10:22", "end": "2026-12-19 11:45", "commit": "c096a2a", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\bio-osb, not R1b's laptop clone; lock lane, no GPU); open run; start HEAD 5f3620f (= origin/main, tree clean), git fsck clean; lock free on origin; R1b's open run untouched; G-Eng pass (fresh reviewer, 2 rounds); checks 50447245056 green on c096a2a; lock released"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
+  },
+  {
+   "id": "SPM",
+   "title": "SPM Short pace + MM2 dot — a voice pause marker for R02 and SS4 lb3's dot inside the subject box, before the Short finals",
+   "type": "Fix",
+   "chat": "Bio · Fix · Short pace + MM2 dot",
+   "status": "in progress",
+   "needs": ["R1F", "OSB"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open", "G-Art": "open"},
+   "check": null,
+   "decisions": ["D-120"],
+   "prompt": null,
+   "log": null,
+   "todo": [
+    "From R1b's todo 'Open after 19 Dec part 2' (1): render_check pace FAIL - R02 202 wpm on a term line > 165; Parler ignores punctuation pauses (10 seeds, 2 respellings stay 185-192) → tools/episode/voice_parler.py: a voice pause marker in the spoken text only (script + captions unchanged)",
+    "MM2 FAIL - SS4 lb3 'Mesoderm' dot on a mesoderm cell outside the shot's subject box (the ringed cell) → tools/episode/overlay.py: dot inside the subject box",
+    "Debug flags + edit hooks (RULES §I), selftests; G-Eng + G-Art by fresh reviewers; CI green; release the lock. R1b then re-voices R02 → re-time → Short stills → finals"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · Short pace + MM2 dot", "by": "Aaditya", "start": "2026-12-19 17:30", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-spm, not R1b's or L3's folder; lock lane, no GPU); open run; start HEAD da63b4b (= origin/main, tree clean); lock free on origin (released by L3); L3 run ended; checks run 277 green on da63b4b; R1b's open run untouched; render queue and out/render untouched"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
