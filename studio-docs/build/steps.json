@@ -1662,11 +1662,11 @@
    "needs": ["R1F", "OSB"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open", "G-Art": "open"},
+   "gates": {"G-Eng": "pass", "G-Art": "pass"},
    "check": null,
-   "decisions": ["D-120"],
+   "decisions": ["D-120", "D-128"],
    "prompt": null,
-   "log": null,
+   "log": "19 Dec 2026: voice_parler.py [pause]/[pause N] markers (parts + exact silences, joins trimmed on RMS windows, per-part pace warning, --no-pauses); respell.json R02 500 + 800 ms; overlay.py overlay.anchor hook + rim anchors A>B, inside-box preference opt-in only, outside-dot warning; render.json SS4 Mesoderm -> cell>mesoderm (no re-render). Selftests voice 23/23, overlay 61/61. G-Eng r1+r2 PASS, G-Art PASS with conditions (still checks -> R1b todo). D-128.",
    "todo": [
     "From R1b's todo 'Open after 19 Dec part 2' (1): render_check pace FAIL - R02 202 wpm on a term line > 165; Parler ignores punctuation pauses (10 seeds, 2 respellings stay 185-192) → tools/episode/voice_parler.py: a voice pause marker in the spoken text only (script + captions unchanged)",
     "MM2 FAIL - SS4 lb3 'Mesoderm' dot on a mesoderm cell outside the shot's subject box (the ringed cell) → tools/episode/overlay.py: dot inside the subject box",
@@ -1674,7 +1674,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · Short pace + MM2 dot", "by": "Aaditya", "start": "2026-12-19 17:30", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-spm, not R1b's or L3's folder; lock lane, no GPU); open run; start HEAD da63b4b (= origin/main, tree clean); lock free on origin (released by L3); L3 run ended; checks run 277 green on da63b4b; R1b's open run untouched; render queue and out/render untouched"}],
+   "runs": [{"chat": "Bio · Fix · Short pace + MM2 dot", "by": "Aaditya", "start": "2026-12-19 17:30", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-spm, not R1b's or L3's folder; lock lane, no GPU); open run; start HEAD da63b4b (= origin/main, tree clean); lock free on origin (released by L3); L3 run ended; checks run 277 green on da63b4b; R1b's open run untouched; render queue and out/render untouched; fixes + G-Eng r1/r2 (fresh reviewer agents) + G-Art r1 (fresh reviewer agent, PASS with conditions); all episode tool selftests green locally (venv-pw)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -1712,7 +1712,8 @@
     "Picture drift ✅ fixed 17 Dec 2026: tools/look-dev/shots.py cuts shots on the cut's timeline, so the picture stays within half a frame of the sound. Side effect: a new length of one spoken line changes the frame count and look id of about a third of the later shots (G-Eng simulation: Lesson about 7 shots, 2,200 frames) — finish the voice of the whole cut before its gate stills",
     "Pause check ✅ fixed 17 Dec 2026: tools/episode/mix.py lets the first word after an idea break be timed up to 0.1 s before its sound (WORD_TOL). Try it on the real ctc timings: a soft first f, s or h longer than 0.1 s can still give a false 'mid-phrase' error",
     "timing.py --only / --preview replace the whole timings.json (voice_parler.py merges): time all lines for the final file. After timing run shots.py --check --timings FINAL: with a test voice S10 (lesson, general) and SS4 gave 'camera moves in a label's first 0.5 s'; if the real voice does too, move the segment in render.json",
-    "Open after 19 Dec part 2: (1) OSB done 19 Dec; now lock-lane Fix `Bio · Fix · Short pace + MM2 dot` (voice pause marker for R02; overlay dot inside the subject box for SS4 lb3), then re-voice R02 → re-time → Short stills + G-Art/G-Sci → Short finals → mix → captions → overlay → renditions v02 → render_check → G-Learn --sign → publish_copy; (2) S15 G-Sci fail = the day-16/17 mesoderm data in content/E/scenes (R1a's open G-Sci day-16/17 pick) — needs that pick or a lock-lane/content Fix, then S15 stills again; (3) G-Art + G-Sci on the new S02d/S14/S20 stills; (4) S01/S24 host finals (≈ 4.4 h, queue paused); (5) Lesson + General gates on the final cut"
+    "Open after 19 Dec part 2: (1) OSB done 19 Dec; SPM done 19 Dec (D-128: respell.json R02 carries [pause 500] + [pause 800]; render.json SS4 Mesoderm -> cell>mesoderm rim anchor) → git pull, restart the queue runner, then re-voice R02 (voice_parler.py --only R02; check its per-part LISTEN warnings), re-measure pace (≤ 165 wpm; tune the ms in respell.json if not); the new R02 length moves later Short line starts, so later Short shots get new keys and re-render → re-time → Short stills + G-Art/G-Sci → Short finals → mix → captions → overlay → renditions v02 → render_check → G-Learn --sign → publish_copy; (2) S15 G-Sci fail = the day-16/17 mesoderm data in content/E/scenes (R1a's open G-Sci day-16/17 pick) — needs that pick or a lock-lane/content Fix, then S15 stills again; (3) G-Art + G-Sci on the new S02d/S14/S20 stills; (4) S01/S24 host finals (≈ 4.4 h, queue paused); (5) Lesson + General gates on the final cut",
+    "SPM G-Art conditions for the SS4 stills at R04 (1080×1920 + a phone thumbnail): our cell's fill is the meso token (D-031) beside the sheet in the same colour, so the label reads 'a mesoderm cell', not 'the mesoderm'; dot on the cell's rim, inside the subject box; text clear of the plum ring and the cell's centre (if ctx_ok: hero still reads, contrast ≥ 4.5:1); clear of the caption/title/stamp bands; ≤ 3 labels; fade-in −0.3…+0.5 s of 'mesoderm'; dwell ≥ 1.0 s; no 'outside the subject' warning in the overlay log. If the cell isn't meso-coloured by R04, move the dot or raise it with G-Sci"
    ],
    "inputs": [
     {"id": "R1b.q1", "kind": "decide", "ask": "(Was R1.q1.) LG.q3 (R1 hold): start R1 now, or hold it for the anatomy look-dev?", "asked_in": "Bio · Review · look gap S1E01", "asked": "2026-11-28", "answer": "Hold R1 until LD1 passes G-Art against the references · by Aaditya, 9 Dec 2026 (\"all recommended\")", "status": "answered", "d": "D-111"},

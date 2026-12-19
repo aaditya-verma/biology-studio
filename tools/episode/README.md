@@ -14,7 +14,7 @@ Every tool takes `--dry-run --debug --only --preview` (RULES I5) and `--selftest
 
 | # | Tool | In → out | Runs on |
 |---|---|---|---|
-| 1 | `voice_parler.py` | script.json → `voice/<line>.wav` + `voice.json` (Indic Parler-TTS **Thoma**, fixed description + seed, respellings from `content/E/episodes/<ep>/respell.json`; D-045) | laptop, `apps\venv-parler` |
+| 1 | `voice_parler.py` | script.json → `voice/<line>.wav` + `voice.json` (Indic Parler-TTS **Thoma**, fixed description + seed, respellings from `content/E/episodes/<ep>/respell.json`, which may carry `[pause N]` ms markers — spoken in parts with exact silences, D-128; D-045) | laptop, `apps\venv-parler` |
 | 2 | `timing.py` | voice.json → `timings.json` (word onsets + each line's length `measured_s`, which the picture is cut by: `ctc` = torchaudio wav2vec2 forced aligner · `tts` = engine timings · `energy` = approximate fallback); `--compare A B` = the drift Measure (C4) | laptop (`ctc` needs torchaudio in `apps\venv-parler`) |
 | 3 | `shots_render.py` | shot plan → `shots/clips/<shot>.mp4` + `shots-log.json` (engine per shot, version, settings, seed, s/frame; resumable) | laptop GPU (the engine commands come from LD1/R1a) |
 | 4 | `mix.py` | voice + room tone + music → `<cut>-mix.wav` + `<cut>-mix.json` (idea-break rules: hold ≥ 1.5 s, ±0.3 s quiet, room tone ≥ 300 ms, music ducked or sustained, never a cadence mid-segment; −14 LUFS / TP ≤ −1 dBTP) | laptop (ffmpeg) |

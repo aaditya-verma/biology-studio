@@ -9,6 +9,11 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             whole shot as a recall (`carry_of` + `recall`, no new onset); ≤ 3 at once (Short) / ≤ 6 (Lesson), the oldest leaves. Placed outside the subject's box, near edge ≤ 12 %
             of the short side from the dot, inside the label band (bands.json), clear of the other labels + leaders; when no place is
             outside the subject, it sits on it with `ctx_ok` and a warning (playbook §6b.2).
+            Dot (SPM, 19 Dec 2026): a dot left outside the subject's box is a warning (MM2 fails it); in a shot whose render.json sets
+            overlay.anchor for the label, an anchor inside the box wins over one outside it (opt-in, so passed shots keep their places).
+            render.json shots.<id>.overlay.anchor {"Mesoderm": ["cell>mesoderm"]} sets a label's anchors for that shot; "A>B" is a rim
+            anchor: on A's side of the subject box edge, toward B (RIM_AT). SS4: the dot on our ringed cell's rim toward the meso sheet
+            (our cell is a mesoderm cell by then), so the text stays off the cell (G-Art r1).
   strings   day/stage stamp (from the anchors, so a count-back shows; "Adult" on the adult shot), scale bar ("0.1 mm"), one honesty
             tag per shot (render.json overlay.tag, else the shot sheet's tag/tag_also by the §15 order), media tag on non-3D shots,
             Lesson idea title (top-left; "Clinical link" on clinical shots; none on host shots), Part chip (render.json overlay.part),
@@ -49,6 +54,7 @@ STYLE = {"label_cap": {"lesson": 32, "short": 40}, "title_cap": 48, "part_cap": 
 # EDIT: timing (s) — D-107 / visual-style §12
 TIMING = {"fade": 0.3, "lead": 0.1, "lead_early": 0.3, "dwell": {"lesson": 1.5, "general": 1.5, "short": 1.0}, "after_line": 0.3,
           "max_on": {"lesson": 6, "general": 6, "short": 3}}
+RIM_AT = 0.8                    # EDIT: a rim anchor "A>B" sits this share of the way from A to where A→B leaves the subject box (SPM, G-Art r1)
 DIST = 0.12                     # near edge ≤ 12 % of the short side from the dot (MM2; render_check.DIST)
 TAG_ORDER = ["Not to scale", "Exaggerated for clarity", "Time compressed", "Simplified", "Colours illustrative"]   # §15
 MEDIA = {"diagram": "Diagram"}  # EDIT: shot kind → media tag (§13); 3D and host need none
@@ -61,6 +67,33 @@ LESSON = ("lesson", "general")
 def box_dist(pt, b):
     dx = max(b[0] - pt[0], 0, pt[0] - b[2]); dy = max(b[1] - pt[1], 0, pt[1] - b[3])
     return math.hypot(dx, dy)
+
+
+def rim_point(a, b, box, at=RIM_AT):
+    """Rim anchor 'A>B' (0–1 frame space): from A toward B, `at` of the way to where that ray leaves the subject box. A outside the
+    box, or B on A → None (the label then has no such anchor: an error, never a silent fallback)."""
+    if box is None or not (box[0] <= a[0] <= box[2] and box[1] <= a[1] <= box[3]):
+        return None
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    ts = [(box[2] - a[0]) / dx if dx > 0 else (box[0] - a[0]) / dx if dx < 0 else math.inf,
+          (box[3] - a[1]) / dy if dy > 0 else (box[1] - a[1]) / dy if dy < 0 else math.inf]
+    t = min(ts)
+    if not math.isfinite(t):
+        return None
+    return [round(a[0] + dx * t * at, 4), round(a[1] + dy * t * at, 4)]
+
+
+def derive_anchors(frames, keys):
+    """Add rim anchors ('cell>mesoderm') named in render.json overlay.anchor to every frame, in place."""
+    for k in {k for k in keys if ">" in k}:
+        a_, b_ = k.split(">", 1)
+        for fr in frames.values():
+            A = fr.get("anchors") or {}
+            if a_ in A and b_ in A:
+                p = rim_point(A[a_], A[b_], fr.get("bbox"))
+                if p:
+                    A[k] = p
+    return frames
 
 
 def overlap(a, b, m=0.0):
@@ -289,6 +322,7 @@ def build(cut, render, shots_dir, epdir, only=None):
         sid = c["id"]; meta = metas.get(sid, {}); sov = (rshots.get(f"{sid}_{cut}") or rshots.get(sid) or {}).get("overlay", {})
         an = R.jload(shots_dir / "frames" / sid / "anchors.json", {}) if (shots_dir / "frames" / sid / "anchors.json").exists() else {}
         frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
+        derive_anchors(frames, [k for v in (sov.get("anchor") or {}).values() for k in v])
         fkeys = sorted(frames)
         fr_at = lambda tt, c=c, fkeys=fkeys, frames=frames: frames[fkeys[min(len(fkeys) - 1, max(0, int(round((tt - c["t0"]) * fps))))]] if fkeys else None  # noqa: E731
         sp = {"labels": [], "strings": []}; plan[sid] = sp
@@ -372,9 +406,11 @@ def build(cut, render, shots_dir, epdir, only=None):
                 old["t_out"] = round(min(old["t_out"], max(old["t_full"], t_in - TIMING["fade"])), 3); old["_shot_end"] = False; old["_evicted"] = True
             # place at t_full
             fr = fr_at(t_full); A = (fr or {}).get("anchors", {})
-            keys = [k for k in LABELS[text][0] if k in A]
+            want_keys = (sov.get("anchor") or {}).get(text) or LABELS[text][0]   # EDIT hook: render.json overlay.anchor per shot
+            keys = [k for k in want_keys if k in A]
+            R.log("overlay", f"{sid} '{text}': anchors {want_keys} → have {keys}" + (" (render.json overlay.anchor)" if want_keys is not LABELS[text][0] else ""))
             if not keys:
-                errs.append(f"{sid}: '{text}' — no anchor {LABELS[text][0]} at {t_full:.2f} s"); n_id -= 1; continue
+                errs.append(f"{sid}: '{text}' — no anchor {want_keys} at {t_full:.2f} s"); n_id -= 1; continue
             bb = fr.get("bbox"); subj = [bb[0] * W, bb[1] * H, bb[2] * W, bb[3] * H] if bb else None
             bw, bh = ink.text_box(text, capL, chip=True)
             # labels on screen with this one; a label that cut out hard at the end of another shot does not count
@@ -383,6 +419,8 @@ def build(cut, render, shots_dir, epdir, only=None):
             best = None
             for key in keys:
                 dot = [A[key][0] * W, A[key][1] * H]
+                dot_out = bool(subj) and box_dist(dot, subj) > 0     # MM2: the dot must sit inside the subject's box
+                rank_out = dot_out and text in (sov.get("anchor") or {})  # preference only where render.json opts in (passed shots keep their places; G-Eng r2, G-Art r1)
                 ctr = [(subj[0] + subj[2]) / 2, (subj[1] + subj[3]) / 2] if subj else [W / 2, H / 2]
                 away = [dot[0] - ctr[0], dot[1] - ctr[1]]; na = math.hypot(*away) or 1
                 for ang in range(0, 360, 30):
@@ -414,19 +452,23 @@ def build(cut, render, shots_dir, epdir, only=None):
                         if bad:
                             continue
                         on_subj = bool(subj) and overlap(b, subj)
-                        score = (on_subj, round(d / S, 3), -(u[0] * away[0] + u[1] * away[1]) / na)
+                        score = (rank_out, on_subj, round(d / S, 3), -(u[0] * away[0] + u[1] * away[1]) / na)
                         if best is None or score < best[0]:
                             best = (score, key, dot, b, ld, on_subj)
             if not best:
                 errs.append(f"{sid}: no place for '{text}' at {t_full:.2f} s (band, distance ≤ {DIST:.0%} over the label's time, other labels)"); n_id -= 1; continue
-            _, key, dot, b, ld, on_subj = best
+            sc_, key, dot, b, ld, on_subj = best
+            if subj and box_dist(dot, subj) > 0:
+                warns.append(f"{sid}: '{text}' dot ({key}) outside the subject's box at {t_full:.2f} s — MM2 fails; give it an anchor inside "
+                             f"(render.json shots.{sid}.overlay.anchor)")
             lb.update(anchor=key, dot=[round(v, 1) for v in dot], box=[round(v, 1) for v in b], leader=[[round(v, 1) for v in p] for p in ld],
                       _off=[b[0] - dot[0], b[1] - dot[1]], _region=region)
             if subj:
                 lb["subject"] = [round(v, 1) for v in subj]
             if on_subj:
                 lb["ctx_ok"] = True
-                warns.append(f"{sid}: '{text}' sits on the subject (no place outside it within {DIST:.0%}) — ctx_ok; G-Art checks the dimming")
+                warns.append(f"{sid}: '{text}' sits on the subject (" + ("its dot is inside the subject box, MM2" if subj and box_dist(dot, subj) == 0 and text in (sov.get("anchor") or {})
+                             else f"no place outside it within {DIST:.0%}") + ") — ctx_ok; G-Art checks the dimming")
             ov["labels"].append(lb); sp["labels"].append(lb); prev[text] = lb
         # strings: stamp (+ scale bar), tag, media, title, part, legend
         if not fkeys:
@@ -648,6 +690,7 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
     for c in clips:
         sid = c["id"]; anp = shots_dir / "frames" / sid / "anchors.json"
         an = R.jload(anp) if anp.exists() else {}; frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
+        derive_anchors(frames, [lb["anchor"] for lb in plan.get(sid, {}).get("labels", [])])
         pngs = frames_of(shots_dir, sid)
         h = R.sha_text(json.dumps({k: v for k, v in plan.get(sid, {}).items()}, default=str, sort_keys=True), json.dumps(c["rec"], sort_keys=True, default=str),
                        anp.read_bytes() if anp.exists() else b"", fixed,
@@ -898,6 +941,41 @@ def selftest():
     o = run("lesson", rd, sd, ep, dry=True)["overlay"]
     T.check("render.json overlay.tag wins", [s["text"] for s in o["strings"] if s["kind"] == "tag"] == ["Time compressed"], o["strings"])
     T.check("lead: fade-in 0.3 s before the word", abs(o["labels"][0]["t_full"] - o["labels"][0]["t_in"] - 0.3) < 1e-6 and o["labels"][0]["t_in"] < 0.4, o["labels"][0])
+    # SPM: dot inside the subject's box (MM2) — SS4 lb3 'Mesoderm' sat on a sheet point outside the ringed cell's box
+    def subj_world(sov=None):
+        ep, rd, sd = world("short", 360, 640, {"M1": ["Mesoderm"]}, n=(90,), sov=sov)
+        af = sd / "frames/M1/anchors.json"; aj = json.loads(af.read_text())
+        for fr_ in aj["frames"].values():
+            fr_["bbox"] = [0.40, 0.45, 0.55, 0.60]; fr_["anchors"]["mesoderm"] = [0.25, 0.52]; fr_["anchors"]["cell"] = [0.47, 0.52]
+        af.write_text(json.dumps(aj)); return ep, rd, sd
+    ep, rd, sd = subj_world()
+    def mm2(ep, rd, o):
+        return RC.check("short", R.jload(ep / "script.json"), o, R.jload(rd / "timings.json"), R.jload(rd / "short-mix.json"), only={"MM2"})["items"]["MM2"]
+    o = run("short", rd, sd, ep, dry=True)["overlay"]
+    T.check("anchor outside the subject box → MM2 warning (names the render.json hook)", any("outside the subject" in w and "overlay.anchor" in w for w in o["warnings"]), o["warnings"])
+    T.check("… and render_check MM2 fails it (the R1b failure, reproduced)", any("outside its structure" in x for x in mm2(ep, rd, o)["fails"]), mm2(ep, rd, o))
+    ep, rd, sd = subj_world(sov={"anchor": {"Mesoderm": ["cell"]}})
+    o = run("short", rd, sd, ep, dry=True)["overlay"]; lb_ = o["labels"][0]
+    T.check("render.json overlay.anchor → dot on our cell, inside the box, no warning", lb_["anchor"] == "cell" and box_dist(lb_["dot"], lb_["subject"]) == 0
+            and not any("outside the subject" in w for w in o["warnings"]), (lb_, o["warnings"]))
+    T.check("… and render_check MM2 has no fail", not mm2(ep, rd, o)["fails"], mm2(ep, rd, o))
+    ep, rd, sd = subj_world(sov={"anchor": {"Mesoderm": ["mesoderm", "cell"]}})
+    lb_ = run("short", rd, sd, ep, dry=True)["overlay"]["labels"][0]
+    T.check("two anchors: the one inside the subject box wins", lb_["anchor"] == "cell", lb_)
+    ep, rd, sd = subj_world(sov={"anchor": {"Mesoderm": ["cell>mesoderm"]}})
+    o = run("short", rd, sd, ep, dry=True)["overlay"]; lb_ = o["labels"][0]
+    T.check("rim anchor 'cell>mesoderm': dot inside the box, on the rim side toward the sheet, MM2 clean", lb_["anchor"] == "cell>mesoderm"
+            and box_dist(lb_["dot"], lb_["subject"]) == 0 and lb_["dot"][0] < 0.47 * 360 and not mm2(ep, rd, o)["fails"], (lb_, mm2(ep, rd, o)))
+    T.check("rim_point: 80 % of the way to the box edge; A outside the box → None", rim_point([0.5, 0.5], [0.0, 0.5], [0.4, 0.4, 0.6, 0.6]) == [0.42, 0.5]
+            and rim_point([0.3, 0.5], [0.0, 0.5], [0.4, 0.4, 0.6, 0.6]) is None)
+    T.check("rim_point edges: vertical ray, A on the edge (stays A), B = A → None", rim_point([0.5, 0.5], [0.5, 0.9], [0.4, 0.4, 0.6, 0.6]) == [0.5, 0.58]
+            and rim_point([0.6, 0.5], [0.9, 0.5], [0.4, 0.4, 0.6, 0.6]) == [0.6, 0.5] and rim_point([0.5, 0.5], [0.5, 0.5], [0.4, 0.4, 0.6, 0.6]) is None)
+    ep, rd, sd = subj_world(sov={"lead": True})
+    o = run("short", rd, sd, ep, dry=True)["overlay"]
+    T.check("no overlay.anchor → placement as before (opt-in), the outside dot still warned", o["labels"][0]["anchor"] == "mesoderm"
+            and any("outside the subject" in w for w in o["warnings"]), o["labels"][0])
+    ep, rd, sd = subj_world(sov={"anchor": {"Mesoderm": ["nucleus"]}})
+    T.check("overlay.anchor naming a missing anchor → error", any("no anchor ['nucleus']" in e for e in run("short", rd, sd, ep, dry=True)["errors"]))
     # 4. errors: dwell under the limit, no anchors, unknown label
     ep, rd, sd = world("lesson", 640, 360, {"D1": ["Mesoderm"]}, lines_by_shot={"D1": ["one two three four five six seven mesoderm"]}, n=(45,))
     r = run("lesson", rd, sd, ep, dry=True)
