@@ -1632,7 +1632,7 @@
    "title": "OSB overlay scale bar — the Short's scale-bar row kept to 30 % of the width before the Short publishes",
    "type": "Fix",
    "chat": "Bio · Fix · overlay scale bar",
-   "status": "in progress",
+   "status": "done",
    "needs": ["R1F"],
    "unblocks": [],
    "lock": true,
@@ -1650,7 +1650,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · overlay scale bar", "by": "Aaditya", "start": "2026-12-19 10:22", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\bio-osb, not R1b's laptop clone; lock lane, no GPU); open run; start HEAD 5f3620f (= origin/main, tree clean), git fsck clean; lock free on origin; R1b's open run untouched"}],
+   "runs": [{"chat": "Bio · Fix · overlay scale bar", "by": "Aaditya", "start": "2026-12-19 10:22", "end": "2026-12-19 11:45", "commit": "c096a2a", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\bio-osb, not R1b's laptop clone; lock lane, no GPU); open run; start HEAD 5f3620f (= origin/main, tree clean), git fsck clean; lock free on origin; R1b's open run untouched; G-Eng pass (fresh reviewer, 2 rounds); checks 50447245056 green on c096a2a; lock released"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
