@@ -332,7 +332,7 @@
    "inputs": [
     {"id": "H2.q1", "kind": "action", "ask": "Copy the 3 GitHub forms in before syncing: xcopy /I /Y \"D:\\Projects\\biology_studio\\handoff\\h2-issue-forms\\*.yml\" \"D:\\Projects\\biology_studio\\repo\\biology-studio\\.github\\ISSUE_TEMPLATE\\\" (the chat can't write inside .github); then repo settings (chats can't): Issues ticked; Labels › New label `review` and `fixing`; a milestone `v12` when a fix ships (T10 Before)", "asked_in": "Bio · Build · H2 reviewer mode", "asked": "2026-11-21", "answer": null, "status": "open", "d": "D-061"},
     {"id": "H2.q2", "kind": "decide", "ask": "D-061: confirm Reviewer mode as built (addresses, 8-line checklist, ✓/✎/? + note rule, the issue → words mapping, 5-min GitHub check, updates from the build log) — or say what to change (T10 step 8)", "asked_in": "Bio · Build · H2 reviewer mode", "asked": "2026-11-21", "answer": null, "status": "open", "d": "D-061"},
-    {"id": "H2.q3", "kind": "action", "ask": "After T10 part A: send the Professor the welcome message (links + 3 lines; text in the build log H2 line / chat) — then T10 part B is hers — wait for H2b (T-H2b first)", "asked_in": "Bio · Build · H2 reviewer mode", "asked": "2026-11-21", "answer": null, "status": "open", "d": "D-060"}
+    {"id": "H2.q3", "kind": "action", "ask": "After PRI (not just H2b): send the Professor the welcome message — text under T23 in build/owner-test-checklist.md (written by H2b, 18 Dec): the guided tour is there and her 23 reviews are in. Then T10 part B (now from #guide) and H2b.q1 are hers", "asked_in": "Bio · Build · H2 reviewer mode", "asked": "2026-11-21", "answer": null, "status": "open", "d": "D-060"}
    ],
    "runs": [{"chat": "Bio · Build · H2 reviewer mode", "by": "Aaditya", "start": "2026-11-21", "end": "2026-11-21", "outcome": "done", "note": "backfilled from the log line (W2)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
@@ -342,30 +342,25 @@
    "title": "H2b Reviewer guided first session",
    "type": "Build",
    "chat": "Bio · Build · H2b guided session",
-   "status": "in progress",
+   "status": "owner check",
    "needs": ["H2"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open", "G-Learn": "open", "G-A11y": "open", "G-Art": "open"},
-   "check": null,
-   "decisions": ["D-060", "D-061"],
+   "gates": {"G-Eng": "pass", "G-Learn": "pass", "G-A11y": "pass", "G-Art": "pass"},
+   "check": {"id": "T23", "state": "open", "since": "2026-12-18"},
+   "decisions": ["D-060", "D-061", "D-126"],
    "prompt": "H2b guided session",
-   "log": "—",
+   "log": "18 Dec 2026 · H2b guided first session (app v35, D-126 proposed) — #guide 9 chapters with saved place, Resume / Skip / Pause; practice card GUIDE-P1 (never sent or counted); GitHub username check (public API, login only); Say hello issue via rvFormUrl; ? help sheet on every Review screen; first visit → #guide only with zero reviews, else a one-time New line; layout-check guide-cover; G-Eng, G-Learn, G-A11y, G-Art pass; owner check T23 · by Aaditya",
    "todo": [
-    "#guide 9 chapters + resume/skip/pause",
-    "practice card GUIDE-P1 + reveal",
-    "GitHub username check",
-    "Say hello issue + session report",
-    "? help sheet, glossary, Stuck?",
-    "first visit #review → #guide",
-    "layout-check guide rule",
-    "T-H2b + T10 part B + setup-guide §0 + welcome message"
+    "H2b.q1 waits for PRI (`Bio · Fix · Prof review intake`): the Professor runs #guide only after PRI has taken in her 23 Card reviews (#3–#25); then Aaditya sends the welcome message (H2.q3, text under T23 in the owner checklist)",
+    "PRI dependency: PRI's prompt is to be written by Desk (stub in master plan §13). Its form fix (missing fields, no `review` label) also covers H2b's Say hello link, which uses rvFormUrl(); its 3D tour line goes into STR.rv.guide[] (content/strings.js)",
+    "Not tested: the v34 → v35 update on a real phone, and the real GitHub username check from her login (T23 step 7)"
    ],
    "inputs": [
-    {"id": "H2b.q1", "kind": "action", "ask": "Run the guided first session at #guide (~25 min) and send the Say hello issue", "for": "prof", "status": "open", "asked_in": "Bio · Fix · H2b row", "asked": "2026-12-16", "answer": null}
+    {"id": "H2b.q1", "kind": "action", "ask": "After PRI: run the guided first session at #guide (~25 min) and send the Say hello issue", "for": "prof", "status": "open", "asked_in": "Bio · Fix · H2b row", "asked": "2026-12-16", "answer": null}
    ],
    "est": {"chats": 2, "owner_min": 30, "days": 1},
-   "runs": [{"chat": "Bio · Build · H2b guided session", "by": "Aaditya", "start": "2026-12-18 23:44", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, separate clean clone E:\\Projects\\bio-h2b, lock lane, no GPU); open run; clone HEAD 2230f32 at the start, now 4ee46a5 (= origin/main, tree clean apart from this run's uncommitted work, stash empty); checks run 50343398585 (b159b0b) green on main; ORDER EXCEPTION: check.py --next showed L3 next (L3 waits for R1b) — the owner chose in chat to run H2b ahead of L3 ('recommended'); the build was done while the lock was held by RQC and checks ran (nothing committed before this lock)"}],
+   "runs": [{"chat": "Bio · Build · H2b guided session", "by": "Aaditya", "start": "2026-12-18 23:44", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, separate clean clone E:\\Projects\\bio-h2b, lock lane, no GPU); open run; clone HEAD 2230f32 at the start, now 4ee46a5 (= origin/main, tree clean apart from this run's uncommitted work, stash empty); checks run 50343398585 (b159b0b) green on main; ORDER EXCEPTION: check.py --next showed L3 next (L3 waits for R1b) — the owner chose in chat to run H2b ahead of L3 ('recommended'); the build was done while the lock was held by RQC and checks ran (nothing committed before this lock); lock taken 48e55e7, work 2189fd6 (app v35; checks 50358494612 red: sources.json stale after the D-126 row, rebuilt in 47affc4; checks 50359486902 red: CI layout check — a guide target could stay under the sticky strip after a repaint, timing race seen locally with a wide font, fixed in ea9499a with a 3 s settle), checks 50394123672 red: CI layout check — the guide Check button squeezed to 82 of 87 px at 390x844 with 200 % text, fixed in 7cbfd66 (button keeps its width); checks run 50433894251 green on 7cbfd66; ea9499a changes JS inside v35 without a bump (no one had been sent v35 yet); gates G-Eng, G-Learn, G-A11y, G-Art pass (fresh reviewer agents, rounds in the build log); full layout-check 0 issues after fixes; end duties + lock release in the next commit", "end": "2026-12-19 09:18", "commit": "2189fd6, 47affc4, ea9499a, 7cbfd66"}],
    "run": {"on": "Code", "why": "takes the build lock: app JS/CSS + checks"}
   },
   {

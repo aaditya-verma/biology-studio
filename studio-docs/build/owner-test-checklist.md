@@ -22,6 +22,8 @@ The guide the Professor will see. Hard-refresh first so **v35** loads (Settings 
 6. Chapter 9 → write a note → **Say hello**: in testing mode nothing opens; Debug (`&debug=guide`) shows the link. Title `[hello] guided session`, body = chapters done, time, device, version, your note.
 7. **Laptop:** https://aaditya-verma.github.io/biology-studio/#review in a private window. Review home shows *New: a guided tour of everything here (~25 min)* (her login has reviews, so the guide does not open by itself). **Start** → chapter 1; **Hide** removes the line for good. On chapter 6, check your own GitHub name (a real call): *Found*.
 8. Decide **D-126** (chapters + order, first-visit rule, practice rules, username check, Say hello format): as built, or say what to change.
+- **Welcome message (H2.q3) — send after PRI, not before** (by you, to the Professor; one message):
+  > Hello Professor, all 23 of your card reviews are in. Thank you! The app now has a short guided tour for reviewers: https://aaditya-verma.github.io/biology-studio/#guide (about 25 minutes; you can pause and come back to the same place). It shows one practice card, how a review is sent and where my answers appear. At the end, **Say hello** opens a short note on GitHub: press **Create** and I will know you are set. If anything is unclear, the **?** at the top right of every Review screen has help.
 - **Result T23:** ☐ pass ☐ notes · thumb reach + rotate/reload ☐ · strip + ring ☐ · practice never sends/counts ☐ · username ☐ · ? sheet ☐ · Say hello link ☐ · laptop line ☐ · D-126 ☐ · devices: phone P/L ☐ laptop ☐
 
 ## T22. R1a S1E01 scene build — stills and rough previews *(~10 min: laptop, then phone)* — PASS 17 Dec 2026 (R1a, 15 Dec 2026; D-111, D-117, D-118, D-119)
