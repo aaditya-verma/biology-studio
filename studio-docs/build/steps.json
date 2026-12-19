@@ -5,7 +5,7 @@
  "owner": "Aaditya",
  "collaborator": "Professor",
  "calendar": {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "off": [], "note": "Your time for chats per day, Mon…Sun, in minutes (EDIT; W2.q1). Dates are estimates: they move with today, status and runs."},
- "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "GATE", "K3", "K4", "V5a", "V5b", "V5c", "V5d", "V5e", "W5b"],
+ "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "L3F", "GATE", "K3", "K4", "V5a", "V5b", "V5c", "V5d", "V5e", "W5b"],
  "surfaces": {"on": ["Code", "Cowork", "split"], "traits": ["tests", "connectors", "artifacts", "owner"], "rules": [{"if": {"uses": "prof"}, "on": ["Cowork", "Code"], "warn": ["Code"], "why": "the Professor's chats: Cowork by default, Code allowed with a warning (W3.q1)"}, {"if": {"uses": "gpu"}, "on": "Code", "hard": true, "why": "renders on the laptop GPU: desktop app with the laptop shell on"}, {"if": {"trait": "tests"}, "on": "Code", "hard": true, "why": "runs the tests and repo tools"}, {"if": {"files_over": 15}, "on": "Code", "hard": true, "why": "touches more than 15 files"}, {"if": {"lock": true}, "on": "Code", "hard": true, "why": "takes the build lock: changes app or tools, runs the checks, pushes"}, {"if": {"trait": "connectors"}, "on": "Cowork", "split": true, "why": "needs connectors (PubMed, Drive, GitHub web, …)"}, {"if": {"trait": "artifacts"}, "on": "Cowork", "split": true, "why": "makes or reads an artifact or design canvas"}, {"if": {"trait": "owner"}, "on": "Cowork", "split": true, "why": "an owner check or review with you"}, {"if": {"type": ["Build", "Fix", "Content", "Episode"]}, "on": "Code", "why": "edits repo files and runs the validators before the commit (a tie goes to Code — W3 answer 2)"}, {"if": {"type": ["Research", "Ideation", "Review"]}, "on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough (a tie goes to Cowork — W3 answer 2)"}], "note": "Where each chat runs (W3 D-080, W3F). Code · Cowork · split (a Code part + a Cowork part joined by run.handoff). The first matching rule gives the suggestion; a `hard` rule (GPU, tests, > 15 files, the lock) makes Code required — Cowork is then an error; a hard rule + a `split` rule (connectors, artifacts, owner) → split. `warn` = allowed but warned (the Professor on Code). Steps add `traits`/`files` to their `run` so the rules can see them. EDIT here; check.py --write fills a missing `run`."},
  "steps": [
   {
@@ -2293,17 +2293,18 @@
    "title": "L3 player — episode player, quiz, fix-it",
    "type": "Build",
    "chat": "Bio · Build · L3 player",
-   "status": "in progress",
+   "status": "done",
    "needs": ["L1"],
    "unblocks": ["L3F"],
    "lock": true,
-   "gates": {"G-Eng": "open", "G-A11y": "open", "G-Art": "open", "G-Learn": "open"},
-   "check": {"id": "T4", "state": "open"},
+   "gates": {"G-Eng": "pass", "G-A11y": "pass", "G-Art": "pass", "G-Learn": "pass"},
+   "check": null,
    "decisions": ["D-010", "D-047", "D-107", "D-108", "D-123"],
    "prompt": "L3 player",
-   "log": "—",
+   "log": "build-log 19 Dec 2026 · L3 player (app v36)",
    "todo": [
     "AT RISK (owner override of gate 3, 19 Dec 2026 11:58 IST, typed in chat `Bio · Build · L3 player`: \"start L3 at risk\" now, before the Short is published): build everything on ?test=1&fixture=player; wire + pack + upload the Short only once its manifest is signed off and published (R1b part 2); if not ready when the build is done, L3 ends partial and 'Short wiring' goes into L3F with Lesson + General (D-127)",
+    "DONE 19 Dec (partial): player 23-player.js, play_pack.py, video_checks.py, Study pace, idea panel + recall line, in-video Checks, primer Skip, Watch it, Fix-it, ?debug=player, layout-check player screens, 255 in-app tests; gates G-Eng/G-Learn/G-A11y pass (2–3 rounds). Left for L3F: pack + upload + wire real cuts, T4 part B",
     "needs: R1b moved to L3F for this at-risk run (owner override, D-127): L3 builds on the fixture; L3F does everything that needs R1b's published manifests",
     "Was the player half of old L1 (D-047)",
     "Card Watch it links to clips once R1 ships",
@@ -2330,7 +2331,7 @@
     {"id": "L3.q9", "kind": "decide", "ask": "Start at risk: see L3 draft §9 (Studio home handoff\\l3\\l3-player-draft.md)", "asked_in": "Bio · Ideation · L3 player", "asked": "2026-12-19", "answer": "confirmed (Short signed off + published + owner words); owner override 19 Dec 2026 11:58 IST: start before the Short is published (recommended, 19 Dec 2026 08:30 IST)", "status": "answered", "d": "D-127"}
    ],
    "est": {"chats": 2},
-   "runs": [{"chat": "Bio · Build · L3 player", "by": "Aaditya", "start": "2026-12-19 12:00", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone Studio home repo\\bio-l3, lock lane, no GPU); clone HEAD 12520d0 = origin/main (≥ 4cd6ee5), tree clean, stash empty, git fsck clean; last checks 50447245056 green on c096a2a (12520d0 docs only; API rate-limited, not re-read); check.py PASS, --next shows L3 next; gate (1) lock free, (2) H2b run ended 19 Dec 09:18 + lock released, (4) L1 owner check; gate (3) NOT met (Short manifest-short-v01: render_check.signed_off false, published false) — OWNER OVERRIDE 19 Dec 2026 11:58 IST \"start L3 at risk\" now, before the Short is published (D-127)"}],
+   "runs": [{"chat": "Bio · Build · L3 player", "by": "Aaditya", "start": "2026-12-19 12:00", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone Studio home repo\\bio-l3, lock lane, no GPU); clone HEAD 12520d0 = origin/main (≥ 4cd6ee5), tree clean, stash empty, git fsck clean; last checks 50447245056 green on c096a2a (12520d0 docs only; API rate-limited, not re-read); check.py PASS, --next shows L3 next; gate (1) lock free, (2) H2b run ended 19 Dec 09:18 + lock released, (4) L1 owner check; gate (3) NOT met (Short manifest-short-v01: render_check.signed_off false, published false) — OWNER OVERRIDE 19 Dec 2026 11:58 IST \"start L3 at risk\" now, before the Short is published (D-127) · Ended partial: everything built + gated on ?test=1&fixture=player; the Short manifest was not signed off / published by the end (checked, not waited) → Short wiring with Lesson + General in L3F. Short v01 also fails play_pack: timings.json changed after v01 was built (input sha) — L3F asks the owner.", "end": "2026-12-19 15:07"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -2343,16 +2344,23 @@
    "unblocks": [],
    "lock": true,
    "gates": {"G-Eng": "open", "G-A11y": "open"},
-   "check": null,
+   "check": {"id": "T4", "state": "open"},
    "decisions": ["D-107", "D-127"],
-   "prompt": null,
+   "prompt": "L3F Lesson wiring",
    "log": "—",
    "todo": [
-    "Tentative (D-099 a): added 19 Dec 2026 by `Bio · Build · L3 player` (L3 started at risk, owner override of gate 3, D-127); prompt to be written by L3's end duties",
+    "Prompt in master plan §13 (written 19 Dec 2026 by `Bio · Build · L3 player`, which ended partial)",
     "After R1b publishes each cut (manifest errors [], render_check.signed_off true, published true): tools/episode/play_pack.py --only <cut> → content/E/episodes/S1E01/play/<cut>-vNN.json + VTTs; ask the owner, then upload the 720p rendition to the GitHub Release media-S1E01-vNN",
-    "Re-run the T4 flows on real media; Measure time to first frame + seeking (pipeline reference stream rows); then open owner check T4 part B"
+    "Re-run the T4 flows on real media; Measure time to first frame + seeking (pipeline reference stream rows); then open owner check T4 part B",
+    "Short wiring (moved from L3, at-risk override): pack + upload + wire the Short too; Short v01 needs the owner's call — timings.json changed after v01 was built, so play_pack refuses it (re-render/re-sign in R1b, or accept as built)",
+    "Move VIDEAS (i08 check_by → E05.01.01, next_q lines) into s1e01_data ideas + card E05.01.01 q2 why → f4 wording at the next script change (script.json is a hashed render input, D-127 k)",
+    "Real tap boxes: one per layer label from overlay.json; score only taps inside a layer box (G-Learn NIT); panel_warn clear",
+    "Parked from L3: Settings switch for single-key shortcuts (G-A11y), Back to the episode on cards opened from the player (G-Learn NIT); G-Art r2 SHOULDs: dev-pl panel beside the video unless big text, pace switch under the video on phones, Ready pill wrap at 360–390 (NIT)"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "L3F.q1", "kind": "decide", "ask": "Short v01: re-render/re-sign in R1b (timings.json changed after it was built), or accept v01 as built?", "asked_in": "Bio · Build · L3 player", "asked": "2026-12-19", "status": "open"},
+    {"id": "L3F.q2", "kind": "decide", "ask": "Upload each packed 720p cut to its GitHub Release (public by link) — yes per cut, in the chat", "asked_in": "Bio · Build · L3 player", "asked": "2026-12-19", "status": "open"}
+   ],
    "est": {"chats": 1},
    "run": {"on": "Code", "why": "takes the build lock: packs play files, uploads (owner go-ahead), runs the checks, pushes"}
   },

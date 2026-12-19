@@ -428,7 +428,7 @@ const STR={
     play:'Play', pause:'Pause', seekL:'Position in the video', replay:'Replay idea ↺', cc:'Captions', fs:'Full screen ⤢', fsNo:'Full screen is not available here.',
     next:'Next idea ▸', toEnd:'Play to the end ▸', checkY:'Check yourself', done:(n,N)=>`Idea ${n} of ${N} done`, ideaN:(n,N)=>`Idea ${n} of ${N}`,
     liveDone:(n,N,t)=>`Paused. Idea ${n} of ${N} done: ${t}. Next idea is ready.`, liveCheck:p=>`Paused for a quick check: ${p}`, liveReplay:t=>`Replaying: ${t}`, liveSkip:'Skipped the parts intro.',
-    checkT:'Quick check', tapHint:'Tap the layer on the picture, or pick an answer below.', tapFs:'Tap on a bigger picture ⤢', showMe:'Skip, show me ▸', recall:'Before you go on: say this idea in one line.', seeReveal:'See the answer ▸',
+    checkT:'Quick check', tapHint:'Tap or click the layer on the picture, or pick an answer below.', srYours:', your answer', srRight:', right answer', tapFs:'Tap on a bigger picture ⤢', showMe:'Skip, show me ▸', recall:'Before you go on: say this idea in one line.', seeReveal:'See the answer ▸',
     right:'Right.', notQuite:'Not quite.', before:(ok,n)=>`Before: ${ok} of ${n} right.`,
     primerT:'Meet the parts — tap one to open its card', skip:'Know these? Skip ▸',
     trT:'Transcript', ready:p=>`Ready to watch ${p}%`, readyHint:'Share of this episode’s cards you have Understood (core cards count double). It never blocks you.',

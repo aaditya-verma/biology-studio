@@ -1435,13 +1435,14 @@ html.dev-p .rv-hsheet{max-height:92dvh}
 .pl-head h1{margin:2px 0 6px}
 .pl-cuts{flex-wrap:wrap;gap:8px}
 .pl-main{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-items:start}
-.pl-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pl-col{display:flex;flex-direction:column;gap:8px;min-width:0;container:plcol/inline-size}
 .pl-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - var(--top-h) - 140px);background:var(--stage-bg,#14161A);border-radius:var(--r-card);overflow:hidden;color:var(--ink);margin:0 auto}
 .pl-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.pl-short .pl-stage{aspect-ratio:9/16;height:min(70vh,640px);max-height:none;width:auto;max-width:100%}
+.pl-short .pl-stage{aspect-ratio:9/16;height:auto;max-height:none;width:min(calc(100vw - 32px),calc(min(70vh,640px)*9/16))}   /* width from the height, no % (an auto grid track would make it 0) */
 .pl-tapping{cursor:crosshair}
-.pl-fake{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:12% 8px 0;text-align:center;color:var(--muted);font-size:var(--fs-sm)}
+.pl-fake{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:3% 8px 0;text-align:center;color:var(--muted);font-size:var(--fs-sm)}
 .pl-held .pl-fake{visibility:hidden}
+.pl-stage:has(.pl-cc:not(.hidden)) .pl-fake>*{visibility:hidden}   /* fixture only: the test labels give way to a caption (time + idea are in the controls) */
 .pl-cc{position:absolute;left:5%;right:5%;bottom:6%;margin:0;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;text-align:center;font-size:var(--fs-sm);line-height:1.35}
 .pl-primer{position:absolute;left:5%;bottom:5%;max-width:min(90%,420px);padding:8px 10px;border-radius:var(--r-in);background:var(--L1);box-shadow:var(--e2);display:flex;flex-direction:column;gap:6px}
 .pl-primer p{margin:0}
@@ -1458,17 +1459,19 @@ html.dev-p .rv-hsheet{max-height:92dvh}
 .pl-chips{display:flex;flex-wrap:wrap;gap:6px}
 .pl-chips .btn.ok{border:2px solid var(--good);color:var(--good)}
 .pl-chips .btn.bad{border:2px solid var(--bad);color:var(--bad)}
-.pl-chips .btn:disabled{opacity:1;cursor:default}
+.pl-chips .btn:disabled,.pl-chips .btn[aria-disabled=true]{opacity:1;cursor:default}
 .pl-chips .btn.ok::before{content:'✓ '} .pl-chips .btn.bad::before{content:'✗ '}
 .pl-ctl{display:flex;flex-direction:column;gap:6px}
-.pl-bar{display:flex;align-items:center;gap:8px}
-.pl-scrub{position:relative;flex:1 1 auto;min-width:0;height:var(--tap);display:flex;align-items:center}
+.pl-bar{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}   /* ≥ the range's tap growth ((--tap − thumb)/2): Play and the scrubber never share a tap area */
+.pl-scrub{position:relative;flex:1 1 auto;min-width:min(140px,100%);height:var(--tap);display:flex;align-items:center}
 .pl-scrub input{width:100%;height:var(--tap);margin:0;accent-color:var(--accent-text)}
-.pl-ticks{position:absolute;left:8px;right:8px;top:calc(50% + 7px);height:8px;pointer-events:none}
-.pl-tick{position:absolute;top:0;width:2px;height:8px;margin-left:-1px;background:var(--line-strong);border-radius:1px}
+.pl-ticks{position:absolute;left:8px;right:8px;top:calc(50% + 4px);height:6px;pointer-events:none}
+.pl-tick{position:absolute;top:0;width:2px;height:6px;margin-left:-1px;background:var(--line-strong);border-radius:1px}
 .pl-tick.on{background:var(--accent-text)}
 .pl-time{white-space:nowrap}
 .pl-acts{flex-wrap:wrap;gap:6px}
+.pl-acts .btn{flex:0 0 auto;max-width:100%}
+.pl-short .pl-col{min-width:min(260px,calc(100vw - 32px))}   /* a 9:16 stage is narrow in landscape: the controls keep room */
 .pl-fix textarea{width:100%;min-height:72px;margin:6px 0;font:inherit;padding:8px;border-radius:var(--r-input);border:1px solid var(--line-strong);background:var(--L0);color:var(--ink)}
 .pl-side{min-width:0}
 .pl-tr{display:flex;flex-direction:column;gap:2px}
@@ -1505,5 +1508,31 @@ html.dev-tl .pl-side,html.dev-d .pl-side{max-height:calc(100vh - var(--top-h) - 
 html.dev-tl .pl-panel,html.dev-d .pl-panel{width:33.4%;max-width:none;right:2.5%}
 /* Short 9:16: video beside the transcript wherever there is room; never stretched */
 html.dev-pl .pl-short .pl-main,html.dev-tl .pl-short .pl-main,html.dev-d .pl-short .pl-main{grid-template-columns:auto minmax(220px,1fr)}
-html.dev-pl .pl-short .pl-stage{height:calc(100vh - var(--top-h) - 16px)}
+html.dev-pl .pl-short .pl-stage{height:auto;width:calc((100vh - var(--top-h) - 16px)*9/16)}
 html.rm .pl-lines li{transition:none}
+
+/* L3 G-A11y: a narrow player column (big text on tablet landscape / desktop: 34rem grows with the text size) → the in-flow sheet, as on phones */
+@container plcol (max-width:40rem){
+ .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden)){overflow:visible;aspect-ratio:auto;background:transparent;max-height:none}
+ .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))::before{content:'';display:block;aspect-ratio:16/9}
+ .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))>video,.pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))>.pl-fake{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
+ .pl-stage:not(:fullscreen) .pl-panel{position:static;width:auto;max-height:none;margin-top:8px}
+}
+
+/* L3 G-Art round 1 — the Short sized from the height that is left; panels' actions always reachable; edges in dark */
+/* a narrow column (≤ 40rem, grows with text) uses the in-flow sheet above, so a Check never sits in a cramped overlay */
+.pl-short{--plw:min(calc(100vw - 32px),calc(min(100dvh - var(--top-h) - 240px,640px)*9/16))}
+html.dev-p .pl-short{--plw:min(calc(100vw - 24px),calc((100dvh - var(--top-h) - var(--bar-h) - 200px)*9/16))}
+html.dev-pl .pl-short{--plw:calc((100dvh - var(--top-h) - 16px)*9/16)}
+.pl-short .pl-stage,html.dev-pl .pl-short .pl-stage{width:var(--plw);height:auto}
+.pl-short .pl-col{min-width:0}
+html.dev-pl .pl-short .pl-main,html.dev-tl .pl-short .pl-main,html.dev-d .pl-short .pl-main{grid-template-columns:max(var(--plw),min(260px,100vw - 32px)) minmax(220px,1fr)}
+.pl-panel,.pl-primer{border:1px solid var(--line)}
+.pl-panel{bottom:auto;max-height:90%}
+/* (no sticky action row: it covered the last chip — layout-check fixed-over, L3) */
+.pl-stage:has(.pl-panel:not(.hidden))::before{background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
+html.dev-p .pl-panel{scroll-margin-bottom:calc(var(--bar-h) + 72px)}   /* clear of the bar and the Back dock */
+html.dev-p #plPaceH{display:none}   /* the hint is in Settings › Study; a short head lets the video + panel fit */
+html.dev-p .pl-cuts{gap:6px}
+html.dev-p .pl-cuts .seg button{font-size:var(--fs-sm);padding-inline:10px}
+html.dev-pl .pl-stage{max-height:calc(100dvh - 16px);scroll-margin-top:calc(var(--top-h) + 8px)}

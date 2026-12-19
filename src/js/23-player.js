@@ -102,27 +102,27 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
   el.className='pl'+(short?' pl-short':'')+(fx?' pl-fx':'');
   el.innerHTML=`<header class="pl-head"><div class="row"><span class="mono mut">${esc(ep)} · ${esc(E.cuts[cut])}${play.version?' · v'+esc(play.version):''}</span>${fx?`<span class="badge" title="${esc(E.fxHint)}">${esc(E.fxBadge)}</span>`:''}<span class="sp"></span>${rd!=null?`<span class="badge" title="${esc(E.readyHint)}">${esc(E.ready(rd))}</span>`:''}</div>
       <h1 id="plT" tabindex="-1">${esc(play.title||ep)}</h1>
-      <div class="row pl-cuts">${cuts.length>1?`<div class="seg" role="group" aria-label="${esc(E.cutL)}">${cuts.map(c=>`<button type="button" data-pl="cut" data-c="${c}" aria-current="${c===cut}">${esc(E.cuts[c])}</button>`).join('')}</div>`:''}
+      <div class="row pl-cuts">${cuts.length>1?`<div class="seg" role="group" aria-label="${esc(E.cutL)}">${cuts.map(c=>`<button type="button" data-pl="cut" data-c="${c}" aria-pressed="${c===cut}">${esc(E.cuts[c])}</button>`).join('')}</div>`:''}
       ${short?'':`<div class="seg" role="group" aria-label="${esc(E.paceL)}" aria-describedby="plPaceH">${['ideas','watch'].map(k=>`<button type="button" data-pl="pace" data-p="${k}" aria-pressed="${pace===k}">${esc(E.pace[k])}</button>`).join('')}</div><span class="xs mut" id="plPaceH">${esc(E.paceHint[pace])}</span>`}</div></header>
     <div class="pl-main">
      <div class="pl-col">
       <div class="pl-stage stage-dark" id="plStage" data-frame="${esc(play.frame)}">
         ${fx?`<div class="pl-fake" id="plFake" aria-hidden="true"><b>${esc(E.fxStage)}</b><span id="plFakeT"></span><span id="plFakeI" class="xs"></span></div>`
-          :`<video id="plVid" playsinline preload="metadata" src="${esc(src)}"${short?'':' aria-describedby="plTrT"'}>${vttSrc?`<track kind="captions" srclang="en" label="English" src="${esc(vttSrc)}"${PL.cc?' default':''}>`:''}</video>`}
+          :`<video id="plVid" playsinline preload="metadata" src="${esc(src)}"${short?'':' aria-describedby="plTr"'}>${vttSrc?`<track kind="captions" srclang="en" label="English" src="${esc(vttSrc)}"${PL.cc?' default':''}>`:''}</video>`}
         <p class="pl-cc hidden" id="plCC" aria-hidden="true"></p>
         <div class="pl-primer hidden" id="plPrimer"></div>
         <section class="pl-panel hidden" id="plPanel" aria-labelledby="plPanT"></section>
       </div>
       <div class="pl-ctl" id="plCtl">
         <div class="pl-bar"><button type="button" class="btn pri icon" data-pl="play" id="plPlay" aria-label="${esc(E.play)}">▶</button>
-          <div class="pl-scrub"><input type="range" id="plRange" min="0" max="${play.duration}" step="0.1" value="0" aria-label="${esc(E.seekL)}" aria-valuetext="0:00"><span class="pl-ticks" aria-hidden="true">${ticks}</span></div>
+          <div class="pl-scrub"><input type="range" id="plRange" min="0" max="${play.duration}" step="1" value="0" aria-label="${esc(E.seekL)}" aria-valuetext="0:00"><span class="pl-ticks" aria-hidden="true">${ticks}</span></div>
           <span class="mono sm pl-time" id="plTime">0:00 / ${plFmt(play.duration)}</span></div>
         <div class="row pl-acts">${N?`<button type="button" class="btn" data-pl="replay" aria-keyshortcuts="Shift+ArrowLeft">${esc(E.replay)}</button>`:''}
           ${short||!(vttSrc||fx)?'':`<button type="button" class="btn" data-pl="cc" aria-pressed="${PL.cc}" aria-keyshortcuts="C">${esc(E.cc)}</button>`}
           <button type="button" class="btn" data-pl="fs" aria-keyshortcuts="F">${esc(E.fs)}</button>
           <button type="button" class="btn" data-pl="fix" aria-expanded="false" aria-controls="plFix">${esc(E.fixB)}</button>
           ${editBtn('play file',ep+' '+cut,fx?CONFIG.player.fixture.replace('%e',ep).replace('%c',cut):CONFIG.player.dir+ep+'/play/'+cut+'-v'+play.version+'.json')}</div>
-        <form class="card pl-fix hidden" id="plFix"><label class="sm" for="plFixN">${esc(E.fixLead)}</label><textarea id="plFixN" rows="3" maxlength="1500"></textarea>
+        <form class="card pl-fix hidden" id="plFix"><label class="sm" for="plFixN">${esc(E.fixLead)}</label><textarea id="plFixN" rows="3" maxlength="1500" aria-describedby="plFixW"></textarea>
           <p class="xs mut" id="plFixW"></p><div class="row"><button type="submit" class="btn pri">${esc(E.fixSend)}</button><button type="button" class="btn" data-pl="fixx">${esc(E.fixCancel)}</button></div></form>
       </div>
      </div>
@@ -131,7 +131,8 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
     </div><p class="sr" id="plLive" role="status" aria-live="polite"></p>`;
   const m=fx?new PlFake(play.duration):$('#plVid');PL.media=m;
   ['play','pause','ended'].forEach(n=>m.addEventListener(n,()=>{plUi(true);if(n==='play'){PL.from=m.currentTime;plWatch();}if(n==='pause')plSave();}));
-  m.addEventListener('timeupdate',()=>{plUi(false);if(document.hidden&&!m.paused)plFrame(m.currentTime);});   // frame callbacks stop in a hidden tab: timeupdate still stops at an idea breakm.addEventListener('seeked',()=>plUi(true));
+  m.addEventListener('timeupdate',()=>{plUi(false);if(document.hidden&&!m.paused)plFrame(m.currentTime);});   // frame callbacks stop in a hidden tab: timeupdate still stops at an idea break
+  m.addEventListener('seeked',()=>plUi(true));
   if(!fx){m.addEventListener('loadedmetadata',()=>plCcApply());m.addEventListener('error',()=>{PL.err='video: '+(m.error&&m.error.code);plLive(E.vidErr);});}
   /* where to start: &t= · &idea= · the saved idea (resume at the start of the idea) */
   let t0=plResumeT(play,prevCut===cut?S:null);if(ROUTE.idea){const d=(play.ideas||[]).find(x=>x.id===ROUTE.idea||x.id.endsWith('.'+ROUTE.idea));if(d)t0=d.start;}
@@ -190,16 +191,21 @@ function plPanel(s){const p=$('#plPanel'),E=STR.player;PL.open=s;if(!p)return;co
     plLive(E.liveCheck(c.panel||c.prompt));}
   p.innerHTML=h;p.classList.remove('hidden');plCcApply();
   const bx=s.kind==='check'&&s.c.region&&s.c.region.box;st&&st.classList.toggle('pl-left',!!bx&&bx[0]+bx[2]>1);   // the panel moves to the side away from the tap box
-  if(!(FLAGS.test&&ROUTE.at)){const n=s.kind==='check'?$('#plPanel [data-pl=ans]'):$('#plNext');n&&n.focus({preventScroll:DEV.cls==='dev-d'});if(DEV.cls==='dev-p'||DEV.cls==='dev-tp')p.scrollIntoView({block:'nearest',behavior:motionReduced()?'auto':'smooth'});}}
-function plAnswer(i,how){const s=PL.open;if(!s||s.kind!=='check')return;const c=s.c,ok=i===c.answer,E=STR.player;
+  const inflow=getComputedStyle(p).position==='static',sm=motionReduced()||(FLAGS.test&&ROUTE.at)?'auto':'smooth';   // G-Art: the panel's actions on screen (in-flow sheet) or the stage at the top (phone landscape)
+  if(inflow)p.scrollIntoView({block:'nearest',behavior:sm});else if(DEV.cls==='dev-pl'&&st)st.scrollIntoView({block:'start',behavior:sm});
+  if(!(FLAGS.test&&ROUTE.at)){const n=s.kind==='check'?$('#plPanel [data-pl=ans]'):$('#plNext');n&&n.focus({preventScroll:true});}}
+function plAnswer(i,how){const s=PL.open;if(!s||s.kind!=='check'||$('#plPanel [data-pl=ans][aria-disabled=true]'))return;   // answered once
+  const c=s.c,ok=i===c.answer,E=STR.player;
   plSaveCheck(PL.ep,c.line,i,ok);
-  $$('#plPanel [data-pl=ans]').forEach(b=>{const k=+b.dataset.i;b.disabled=true;b.classList.toggle('ok',k===c.answer);b.classList.toggle('bad',k===i&&!ok);if(k===i)b.setAttribute('aria-pressed','true');});
+  $$('#plPanel [data-pl=ans]').forEach(b=>{const k=+b.dataset.i;b.setAttribute('aria-disabled','true');b.classList.toggle('ok',k===c.answer);b.classList.toggle('bad',k===i&&!ok);if(k===i)b.setAttribute('aria-pressed','true');
+    const sr=[k===i?E.srYours:'',k===c.answer?E.srRight:''].filter(Boolean).join('');if(sr)b.insertAdjacentHTML('beforeend',`<span class="sr">${esc(sr)}</span>`);});
   const w=$('#plWhy');if(w)w.innerHTML=`<p class="sm"><b>${esc(ok?E.right:E.notQuite)}</b> ${esc(c.why)} <span class="mono xs mut">[${esc(c.cite)}]</span></p>`;
   const n=$('#plNext');if(n){n.textContent=E.seeReveal;n.focus();}dlog('player','check',c.line,how,i,ok);}
-function plNext(){const s=PL.open,m=PL.media;if(!s||!m)return;plPanel(null);PL.from=s.at;m.play();}
+function plNext(){const s=PL.open,m=PL.media;if(!s||!m)return;plPanel(null);plFocusPlay();PL.from=s.at;m.play();}
+function plFocusPlay(){const b=$('#plPlay');b&&b.focus({preventScroll:true});}   // a closing panel takes its focused button with it (G-A11y)
 function plReplay(){const m=PL.media,play=PL.play;if(!m||!play||!(play.ideas||[]).length)return;
   const k=PL.open&&PL.open.kind==='break'?PL.open.k:Math.max(0,plIdeaAt(play,m.currentTime));const d=play.ideas[k];
-  const S=plSv(PL.ep);S.replays[d.id]=(S.replays[d.id]||0)+1;stSave();plPanel(null);plSeek(d.start);m.play();plLive(STR.player.liveReplay(d.title));}
+  const S=plSv(PL.ep);S.replays[d.id]=(S.replays[d.id]||0)+1;stSave();const had=!!PL.open;plPanel(null);if(had)plFocusPlay();plSeek(d.start);m.play();plLive(STR.player.liveReplay(d.title));}
 
 /* ---------- UI updates ---------- */
 function plUi(force){const m=PL.media,play=PL.play;if(!m||!play||!plAlive())return;const now=performance.now();if(!force&&now-PL.lastUi<200)return;PL.lastUi=now;
@@ -209,7 +215,8 @@ function plUi(force){const m=PL.media,play=PL.play;if(!m||!play||!plAlive())retu
   const tm=$('#plTime');if(tm)tm.textContent=plFmt(t)+' / '+plFmt(play.duration);
   const k=plIdeaAt(play,t),line=(play.lines||[]).find(l=>t>=l.start&&t<l.end+0.4);
   $$('#plTr [data-l]').forEach(li=>li.classList.toggle('on',!!line&&li.dataset.l===line.id));
-  $$('#plTr .pl-grp').forEach(g=>g.classList.toggle('on',+g.dataset.k===k));$$('#plStage ~ .pl-ctl .pl-tick,#plCtl .pl-tick').forEach(x=>x.classList.toggle('on',+x.dataset.k<=k));
+  if(k!==PL.lastK){PL.lastK=k;const sd=$('.pl-side'),g0=$('#plTr .pl-grp[data-k="'+k+'"]');if(sd&&g0&&getComputedStyle(sd).overflowY!=='visible')sd.scrollTo({top:Math.max(0,g0.offsetTop-8),behavior:'auto'});}   // the rail keeps the current idea in view (G-Art NIT)
+  $$('#plTr .pl-grp').forEach(g=>{const on=+g.dataset.k===k;g.classList.toggle('on',on);const jb=g.querySelector('[data-pl=jump]');if(jb){if(on)jb.setAttribute('aria-current','true');else jb.removeAttribute('aria-current');}});$$('#plStage ~ .pl-ctl .pl-tick,#plCtl .pl-tick').forEach(x=>x.classList.toggle('on',+x.dataset.k<=k));
   if(PL.fake){const ft=$('#plFakeT'),fi=$('#plFakeI');if(ft)ft.textContent=plFmt(t)+' / '+plFmt(play.duration);if(fi)fi.textContent=k>=0?E.ideaN(k+1,play.ideas.length)+' · '+play.ideas[k].title:'';}
   const cc=$('#plCC');if(cc){const on=PL.fake&&PL.cc&&!PL.open&&!!line&&play.cut!=='short';cc.classList.toggle('hidden',!on);cc.textContent=on?line.text:'';}
   plPrimerUi(t);
@@ -219,7 +226,7 @@ function plPrimerUi(t){const P=PL.play&&PL.play.primer,box=$('#plPrimer');if(!bo
   if(!on){if(!box.classList.contains('hidden')){box.classList.add('hidden');box.innerHTML='';}return;}
   if(!box.classList.contains('hidden'))return;const E=STR.player;
   box.innerHTML=`<p class="xs">${esc(E.primerT)}</p><div class="pl-pchips">${P.parts.map(q=>`<a class="btn sm" href="#card=${esc(q.card)}">${esc(q.term)}</a>`).join('')}</div>${plCanSkip(PL.play)?`<button type="button" class="btn pri sm" data-pl="skip">${esc(E.skip)}</button>`:''}`;
-  box.classList.remove('hidden');}
+  box.classList.remove('hidden');plLive(E.primerT+(plCanSkip(PL.play)?' '+E.skip:''));}
 function plCcApply(){const m=PL.media;if(!m||PL.fake)return;const on=PL.cc&&!PL.open;for(const tr of m.textTracks||[])tr.mode=on?'showing':'hidden';}
 function plLive(s){const l=$('#plLive');if(l){l.textContent='';setTimeout(()=>{l.textContent=s;},30);}}
 function plDbgLine(){const m=PL.media,p=PL.play;if(!m||!p)return '';let buf=0;try{const b=m.buffered;for(let i=0;i<b.length;i++)if(b.start(i)<=m.currentTime&&m.currentTime<=b.end(i))buf=b.end(i)-m.currentTime;}catch(_){}
@@ -233,7 +240,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');
   if(!b){const st=e.target.closest('#plStage');if(st&&PL.open&&PL.open.kind==='check'&&PL.open.c.kind==='spatial'&&!e.target.closest('#plPanel,#plPrimer')){   // spatial Check: a tap on the held frame
       const c=PL.open.c,q=plPic(),bx=c.region&&c.region.box;if(!q||!bx)return;const x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height;
       if(x<0||x>1||y<0||y>1){dlog('player','tap off the picture',x.toFixed(3),y.toFixed(3));return;}   // a stray tap (letterbox, panel edge) is not an answer
-      if(!$('#plPanel [data-pl=ans][disabled]'))plAnswer(x>=bx[0]&&x<=bx[2]&&y>=bx[1]&&y<=bx[3]?c.answer:-1,'tap '+x.toFixed(3)+','+y.toFixed(3));}
+      plAnswer(x>=bx[0]&&x<=bx[2]&&y>=bx[1]&&y<=bx[3]?c.answer:-1,'tap '+x.toFixed(3)+','+y.toFixed(3));}
     return;}
   if(!PL.play)return;const a=b.dataset.pl,m=PL.media,E=STR.player;
   if(a==='play'){if(!m)return;if(m.paused){if(PL.open)plNext();else m.play();}else m.pause();return;}
@@ -247,11 +254,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');
   if(a==='cut'){go({name:'ep',id:PL.ep,cut:b.dataset.c},{replace:true});return;}
   if(a==='pace'){state.settings.pace=b.dataset.p;state.settings.t=Date.now();stSave();const t=m?m.currentTime:0;go({name:'ep',id:PL.ep,cut:PL.cut,t:+t.toFixed(1)},{replace:true});return;}
   if(a==='fix'){const f=$('#plFix');if(!f)return;const on=f.classList.toggle('hidden');b.setAttribute('aria-expanded',!on);if(!on){if(m)m.pause();$('#plFixW').textContent=plWhere();$('#plFixN').focus();}return;}
-  if(a==='fixx'){const f=$('#plFix');f&&f.classList.add('hidden');const fb=$('[data-pl=fix]');fb&&fb.setAttribute('aria-expanded','false');return;}
+  if(a==='fixx'){const f=$('#plFix');f&&f.classList.add('hidden');const fb=$('[data-pl=fix]');if(fb){fb.setAttribute('aria-expanded','false');fb.focus();}return;}
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='plFix')return;e.preventDefault();if(!PL.play)return;
   const note=$('#plFixN').value.trim(),where=plWhere(),u=rvFormUrl(null,null,{kind:'other',title:'[player] '+where,note:(note||STR.player.fixNone)+'\n\n'+where,where});   // H2 General feedback form: the same builder as every review link (PRI fixes cover it)
-  window.open(u,'_blank','noopener');toast(STR.player.fixSent);$('#plFix').classList.add('hidden');dlog('player','fix-it',where);});
+  window.open(u,'_blank','noopener');toast(STR.player.fixSent);$('#plFix').classList.add('hidden');const fb=$('[data-pl=fix]');if(fb){fb.setAttribute('aria-expanded','false');fb.focus();}dlog('player','fix-it',where);});
 function plWhere(){const p=PL.play,m=PL.media;if(!p||!m)return '';const k=plIdeaAt(p,m.currentTime);
   return `${p.episode} · ${STR.player.cuts[p.cut]} · v${p.version||'fixture'} · ${plFmt(m.currentTime)} (${m.currentTime.toFixed(1)} s)${k>=0?' · '+p.ideas[k].id+' '+p.ideas[k].title:''} · app v${APP.v}`;}
 document.addEventListener('input',e=>{if(e.target.id!=='plRange'||!PL.media)return;plSeek(+e.target.value);});
@@ -259,14 +266,20 @@ document.addEventListener('pointermove',e=>{const r=e.target.id==='plRange'?e.ta
   const q=r.getBoundingClientRect(),t=(e.clientX-q.left)/q.width*PL.play.duration,k=plIdeaAt(PL.play,t);r.title=k>=0?STR.player.ideaN(k+1,PL.play.ideas.length)+' · '+PL.play.ideas[k].title:'';},{passive:true});
 document.addEventListener('keydown',e=>{if(ROUTE.name!=='ep'||!PL.media||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;
   if(tg&&tg.matches&&tg.matches('input:not([type=range]),textarea,select')||$('dialog[open]'))return;
-  const m=PL.media,k=e.key,brk=PL.open&&PL.open.kind==='break',btn=tg&&tg.matches&&tg.matches('button,a');
+  if(tg&&tg!==document.body&&!(tg.closest&&tg.closest('#pl')))return;   // single keys act only inside the player (WCAG 2.1.4)
+  const m=PL.media,k=e.key,brk=PL.open&&PL.open.kind==='break',chk=PL.open&&PL.open.kind==='check',btn=tg&&tg.matches&&tg.matches('button,a');
+  if(chk&&(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown')&&tg.closest&&tg.closest('#plPanel .pl-chips')){e.preventDefault();   // arrows move between the chips; a Check never closes by itself
+    const cs=[...$$('#plPanel [data-pl=ans]')],i=cs.indexOf(tg),d=k==='ArrowLeft'||k==='ArrowUp'?-1:1;if(i>=0)cs[(i+d+cs.length)%cs.length].focus();return;}
+  if(chk&&(k==='ArrowLeft'||k==='ArrowRight'))return;
+  if(tg.id==='plRange'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();plSeek(m.currentTime+(k==='ArrowLeft'?-1:1)*CONFIG.player.seekS);return;}
+  if(tg.id==='plRange'&&(k==='PageUp'||k==='PageDown')&&(PL.play.ideas||[]).length){e.preventDefault();const I=PL.play.ideas,j=Math.max(0,plIdeaAt(PL.play,m.currentTime))+(k==='PageUp'?-1:1);if(I[j])plSeek(I[j].start);return;}
   if((k===' '&&!btn)||k==='k'||k==='K'){e.preventDefault();$('#plPlay').click();return;}
   if((k==='n'||k==='N'||(k==='ArrowRight'&&!e.shiftKey))&&PL.open){e.preventDefault();plNext();return;}
   if(k==='ArrowLeft'&&e.shiftKey){e.preventDefault();plReplay();return;}
   if((k==='ArrowLeft'||k==='ArrowRight')&&!brk&&tg.id!=='plRange'){e.preventDefault();plSeek(m.currentTime+(k==='ArrowLeft'?-1:1)*CONFIG.player.seekS);return;}
   if(k==='c'||k==='C'){const b=$('[data-pl=cc]');b&&b.click();return;}
   if(k==='f'||k==='F'){plFull();return;}
-  if(k==='Escape'&&PL.open){e.preventDefault();plPanel(null);$('#plPlay').focus();}});
+  if(k==='Escape'&&PL.open){e.preventDefault();plPanel(null);plFocusPlay();}});
 function plFull(){const st=$('#plStage');if(!st)return;if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return;}
   (st.requestFullscreen?st.requestFullscreen():Promise.reject()).then(()=>{try{if(PL.cut!=='short')screen.orientation.lock('landscape').catch(()=>{});}catch(_){}}).catch(()=>toast(STR.player.fsNo));}
 addEventListener('hashchange',()=>{if(PL.media&&!/^#?ep=/.test(location.hash))plSave(),plStop();});   // leaving the player: no clock or frame chain left running

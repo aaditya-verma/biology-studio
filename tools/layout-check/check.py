@@ -117,7 +117,9 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 def serve():
     handler = functools.partial(Quiet, directory=str(ROOT))
-    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
+    class Srv(socketserver.ThreadingTCPServer):
+        request_queue_size = 128   # L3, 19 Dec: the default listen queue (5) refuses some of the ~30 parallel script loads on Windows → a missing script → random READY timeouts (the W3/SR1 "local load flake")
+    srv = Srv(("127.0.0.1", 0), handler)
     srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
@@ -183,7 +185,12 @@ async def run(a):
                             in_fx, first = True, False
                         elif first:
                             await page.goto(f"{base}?test=1&debug=0#{route}")
-                            await page.wait_for_function("window.BOOTED && MAPD && (MAPD.M || MAPD.err)", timeout=20000)
+                            try:
+                                await page.wait_for_function("window.BOOTED && MAPD && (MAPD.M || MAPD.err)", timeout=20000)
+                            except Exception:   # the same local load flake (L3 full runs, 19 Dec) — reload once, wait longer; a real failure still fails
+                                print(f"[retry] first load at {w}x{h} {theme} {text}%", flush=True)
+                                await page.goto(f"{base}?test=1&debug=0#{route}")
+                                await page.wait_for_function("window.BOOTED && MAPD && (MAPD.M || MAPD.err)", timeout=40000)
                             first = False
                         else:
                             await page.evaluate(f"location.hash='#{route}'")
@@ -216,7 +223,12 @@ async def run(a):
                                 await page.evaluate("render()")
                             await page.wait_for_timeout(80)
                         if sname in PLAYER_SCREENS:   # L3: the play file loaded + the player (and any panel / Check) drawn
-                            await page.wait_for_function(f"window.PL_READY==={json.dumps(route)}", timeout=20000)
+                            try:
+                                await page.wait_for_function(f"window.PL_READY==={json.dumps(route)}", timeout=20000)
+                            except Exception:   # L3: the same local load flake as Studio / Review (one in a full local run, 19 Dec) — reload once, wait longer; a real failure still fails
+                                print(f"[retry] player {sname} reload at {w}x{h} {theme} {text}%", flush=True)
+                                await page.goto(f"{base}?test=1&debug=0&fixture=player#{route}")
+                                await page.wait_for_function(f"window.BOOTED && window.PL_READY==={json.dumps(route)}", timeout=40000)
                             await page.wait_for_timeout(80)
                         if route.startswith(("lessons", "lesson=", "mix")):   # L2: lessons + their cards loaded + drawn
                             await page.wait_for_function(f"window.LS_READY==={json.dumps(route.split('=')[0] if route.startswith('mix') else route)}", timeout=20000)

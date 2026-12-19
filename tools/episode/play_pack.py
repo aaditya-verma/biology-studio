@@ -261,7 +261,7 @@ def write(out_dir, res, dry):
     for w in panel_warn(play):
         print("WARN", w)
     idx0 = R.jload(out / "index.json", {"cuts": {}}).get("cuts", {}).get(play["cut"])
-    if idx0 and str(idx0.get("v") or "") > str(play["version"] or ""):
+    if idx0 and int(idx0.get("v") or 0) > int(play["version"] or 0):
         raise SystemExit(f"refusing: index.json already lists {play['cut']} v{idx0['v']}, newer than v{play['version']}")
     sides = [(out / play["captions"]["vtt"], res.get("vtt")) if play["captions"]["vtt"] else None, (out / play["chapters"], res.get("chap")) if play["chapters"] else None]
     for sp in [x for x in sides if x]:
