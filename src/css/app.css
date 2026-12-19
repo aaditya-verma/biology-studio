@@ -1387,7 +1387,7 @@ html.dev-p .ln-segs>.seg{display:flex;width:100%} html.dev-p .ln-segs>.seg butto
 .rv-dots span.dn{background:var(--ink);border-color:var(--ink)}   /* done = filled ink, you are here = the long plum pill (shape, not colour alone) */
 .gd-do{margin:12px 0;padding:10px 12px;border-left:4px solid var(--accent-text);background:var(--surface-2);border-radius:var(--r-sm)} .gd-do p{margin:0 0 8px}
 .gd-user,.gd-hello{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}
-.gd-urow{flex-wrap:nowrap} .gd-urow input{flex:1 1 auto;min-width:0;min-height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);padding:0 10px;font:inherit}
+.gd-urow{flex-wrap:nowrap} .gd-urow .btn{flex:0 0 auto} .gd-urow input{flex:1 1 auto;min-width:0;min-height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);padding:0 10px;font:inherit}
 .gd-hello textarea{width:100%;min-height:80px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);padding:8px 10px;font:inherit;resize:vertical}
 .gd-hb{margin-top:8px;width:100%}
 .gd-more{margin:6px 0;flex-wrap:wrap}
