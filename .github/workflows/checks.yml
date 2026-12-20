@@ -13,6 +13,10 @@ on:
   push: {branches: [main]}
   pull_request: {branches: [main]}
   workflow_dispatch: {}
+# V5LF: a newer push to the same branch cancels the older run still going (CI takes ~1 h; runs were queuing behind each other)
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -82,7 +86,11 @@ jobs:
       - name: Layout audit selftest (D-087 — each new check fails its v18 case, passes its v19 case)
         run: python tools/layout-check/check.py --selftest
       - name: Layout check (13 sizes × orientations + real tablets × 100/125 % × light/dark + 150/200 % text)
+        id: layout
         run: python tools/layout-check/check.py
+      - name: Layout issues as annotations (V5LF — readable on the run page and the public API without a sign-in)
+        if: failure() && steps.layout.outcome == 'failure'
+        run: python tools/layout-check/ci_annotate.py
       - name: Upload report + contact sheets
         if: always()
         uses: actions/upload-artifact@v4
