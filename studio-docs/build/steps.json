@@ -1777,6 +1777,26 @@
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
+   "id": "V5LF",
+   "title": "V5LF V5a layout CI — make the red Layout check on main green (red since 8acf237), CI concurrency, local-checks rule",
+   "type": "Fix",
+   "chat": "Bio · Fix · V5a layout CI",
+   "status": "in progress",
+   "needs": [],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open", "G-A11y": "open"},
+   "check": null,
+   "decisions": [],
+   "prompt": null,
+   "log": null,
+   "todo": [],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · V5a layout CI", "by": "Aaditya", "start": "2026-12-20 23:01", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-v5lf, not repo\\biology-studio; lock lane, no GPU: browser checks --disable-gpu, no Blender, R1b renders); open run; start HEAD e8b1cc6 (= origin/main, tree clean); lock free on origin (released by LTT); CI: owner override — running checks accepted; I11: tools/look-dev, episodes/*/render.json, tools/render-queue untouched"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes app/tools/CI, runs the full checks, pushes"}
+  },
+  {
    "id": "S15P",
    "title": "S15P plate-stage notochord geometry — S15's day-16.6 cross-cut reads as cells, not wedges (D16 carry, G-Art MUST)",
    "type": "Fix",
