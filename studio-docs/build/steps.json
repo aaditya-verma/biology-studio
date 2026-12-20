@@ -1754,14 +1754,14 @@
   },
   {
    "id": "LTT",
-   "title": "LTT ticker timeline",
+   "title": "LTT ticker timeline — an \"On the app — by day\" panel on the live status page",
    "type": "Fix",
    "chat": "Bio · Fix · ticker app timeline",
-   "status": "planned",
+   "status": "in progress",
    "needs": [],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open"},
+   "gates": {"G-Eng": "open", "G-Art": "open"},
    "check": null,
    "decisions": [],
    "prompt": null,
@@ -1771,7 +1771,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Fix · ticker app timeline", "by": "Aaditya", "start": "2026-12-20 22:20", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-ltt, not repo\\biology-studio; lock lane, no GPU: browser checks --disable-gpu, no Blender, R1b queue renders); open run; start HEAD 0e90f96 (= origin/main, tree clean); lock free on origin (released by S15P); CI: owner override — running/red Layout check accepted (known V5a issue, fix queued next); I11: tools/look-dev, episodes/*/render.json, tools/render-queue untouched; first try 20 Dec ~20:00 stopped (lock held by V5a), queued as Studio home handoff\\ltt + queue row LTT"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
