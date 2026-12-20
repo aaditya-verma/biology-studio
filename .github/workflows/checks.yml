@@ -85,7 +85,7 @@ jobs:
           python tools/live/timeline.py --page-check
       - name: Layout audit selftest (D-087 — each new check fails its v18 case, passes its v19 case)
         run: python tools/layout-check/check.py --selftest
-      - name: Layout check (13 sizes × orientations + real tablets × 100/125 % × light/dark + 150/200 % text)
+      - name: Layout check (21 sizes × orientations + real tablets × 100/125 % × light/dark + 150/200 % text)
         id: layout
         run: python tools/layout-check/check.py
       - name: Layout issues as annotations (V5LF — readable on the run page and the public API without a sign-in)

@@ -345,6 +345,25 @@ async def run(a):
             if not ok:
                 report["issues"].append({"kind": "rotate", "what": "viewer " + json.dumps(st), "at": f"{vw}x{vh}"})
         await ctx.close()
+        # V5LF: an open at another day of the same scene (address day 20 → day 28, as the full run's screen order does) frames that day — the model
+        # shrinks as the trunk folds, so a kept day-20 fit left day 28 at 40 % × 44 % (frame-small on CI only; --only runs open each day fresh)
+        if not a.only or a.only.startswith("viewer"):
+            for vw, vh, txt in [(360, 640, 100), (844, 390, 200)]:   # the CI failures: phone portrait, and phone landscape at 200 % text (G-A11y)
+                ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=True, is_mobile=True)
+                if txt != 100:
+                    await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % txt)
+                page = await ctx.new_page()
+                await page.goto(f"{base}?debug=0#scene=sc-E07.01.01&day=20"); await page.wait_for_function("window.VW_READY===true && ROUTE.id==='sc-E07.01.01'", timeout=30000)
+                await page.evaluate("location.hash='#scene=sc-E07.01.01&day=28'"); await page.wait_for_function("window.VW_READY===true && SC.eng && SC.eng.state().day===28", timeout=30000); await page.wait_for_timeout(300)
+                fs = await page.evaluate("layoutAudit().filter(i=>i.kind==='frame-small').map(i=>i.what)")
+                report.setdefault("flows", []).append({"flow": f"V5LF an open at another day frames that day (day 20 → 28, {vw}x{vh} {txt}%)", "ok": not fs, "seen": fs})
+                if txt == 100:   # and the opposite: a scrub keeps the zoom, also through a re-render (theme change) — the model never jumps under the finger
+                    z0 = await page.evaluate("SC.eng.state().zoom")
+                    await page.evaluate("scDay(22)"); await page.wait_for_timeout(200)
+                    await page.evaluate("setTheme(state.settings.theme==='dark'?'light':'dark')"); await page.wait_for_function("window.VW_READY===true", timeout=30000); await page.wait_for_timeout(300)
+                    z1 = await page.evaluate("({z:SC.eng.state().zoom,d:SC.eng.state().day})")
+                    report["flows"].append({"flow": "V5LF a scrub then a re-render (theme) keeps the zoom", "ok": abs(z1["z"] - z0) < 1e-6 and z1["d"] == 22, "seen": [z0, z1]})
+                await ctx.close()
         # Studio (S1): rotate keeps the card, gate and draft edits; a review round trip in the UI (draft → reviewed); reviewer = maker is blocked; an edit reopens
         if not a.only or a.only.startswith(("studio", "calib")):
             await studio_flows(browser, base, report)
@@ -568,8 +587,9 @@ async def learn_flows(browser, base, report):
     g = await page.evaluate("({sw:!!document.querySelector('.ln-sv'),s:state.settings.src})")
     ok("SR2 guide cards have no switch; Book is back", g == {"sw": False, "s": "book"}, g)
     # 3. an old (v6) save opens and is back-filled (A1, A4)
-    await page.evaluate("""(async()=>{const tx=STORE.db.transaction('state','readwrite');tx.objectStore('state').put({schema:1,rev:STORE.rev,app:6,visited:{'E05.01.01':5},answers:{},settings:{theme:'light',motion:'system',t:1},last:{route:'today'}},'main');await new Promise(r=>tx.oncomplete=r);})()""")
-    await page.goto(f"{base}#card=E05.01.01"); await page.reload(); await page.wait_for_function("window.LN_READY==='card=E05.01.01'", timeout=30000)
+    # V5LF: freeze the app's own saves first (a pending debounced save, or one fired by a hash change, overwrote the old save on slow CPUs → CI red)
+    await page.evaluate("""(async()=>{STORE.mode='frozen-test';clearTimeout(STORE.timer);localStorage.removeItem(CONFIG.keys.stash);while(STORE.busy)await new Promise(r=>setTimeout(r,50));const tx=STORE.db.transaction('state','readwrite');tx.objectStore('state').put({schema:1,rev:STORE.rev,app:6,visited:{'E05.01.01':5},answers:{},settings:{theme:'light',motion:'system',t:1},last:{route:'today'}},'main');await new Promise(r=>tx.oncomplete=r);})()""")
+    await page.evaluate("history.replaceState(history.state,'','#card=E05.01.01')"); await page.reload(); await page.wait_for_function("window.LN_READY==='card=E05.01.01'", timeout=30000)   # V5LF: no hashchange → no save before the reload
     st = await page.evaluate("({c:typeof state.cards,d:typeof state.deck,l:state.settings.level,v:state.visited['E05.01.01']})")
     ok("Old save (v6) opens with cards + deck back-filled", st == {"c": "object", "d": "object", "l": "general", "v": 5}, st)
     av = await page.evaluate("({app:state.app,v:APP.v})")

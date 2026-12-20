@@ -165,7 +165,8 @@ function scMount(S,st){
     if(dbgOn('viewer')&&S.debug!==true)E.setDebug(!!SC.dbgBoxes);
     if(SC.ro)SC.ro.disconnect();SC.ro=new ResizeObserver(()=>{const r=host.getBoundingClientRect();E.resize(r.width,r.height);if(SC.ready&&scFitOk(S))scFit(S);});SC.ro.observe(host);   // rotate / resize: a new stage size refits (G-Eng r1 #1)
     const r=host.getBoundingClientRect();E.resize(r.width,r.height);
-    if(scFitOk(S))scFit(S);   // U3b: a fresh start view frames the model (≥ 50 % of the stage's width or height, every class); stills keep the scene's own camera (C11 compares geometry, not framing)
+    const opened=SC.mountNav!==HIST.seq;SC.mountNav=HIST.seq;   // V5LF: the first mount after a route change is an open; a re-render (theme, OS dark mode, settings, measure) is not
+    if(scFitOk(S))scFit(S,opened);   // U3b: a fresh start view frames the model (≥ 50 % of the stage's width or height, every class); stills keep the scene's own camera (C11 compares geometry, not framing)
     $('#vwMsg').classList.add('hidden');const tech=$('#vwTech');if(tech)tech.textContent=STR.vw.tech(mod.REVISION,E.gpu());   // the inline viewer (L1) has no About tab
     scLabelsDom(S);SC.ready=true;if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(SC.ready)scOverlay();});   // L1F (G-Art): labels measured before the web font loads would grow afterwards — place them again
     scDay(SC.st[S.id].day,true);setTimeout(vwKeysFit,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(SC.drill&&SC.drill.frame)scFrameDrill();scOverlay();requestAnimationFrame(()=>{scOverlay();window.VW_READY=true;});}));
@@ -175,14 +176,18 @@ function scMount(S,st){
    width or height: zoom in (never out) about the stage centre, keeping the model inside the stage, below the stamp + notes line as drawn and
    F.bottom px off the bottom edge (the gizmo + scale bar sit in the corners). Kept per scene + class + stage size in SC.fit; the learner's own zoom always wins (st.zoom); Reset view returns to it. */
 /* the learner's own zoom (pinch, wheel, ＋/− buttons and keys) sets st.zoomed — only that stops the fit; a tap, orbit or layer toggle does not (G-Eng r1 #1). Reset view clears it.
-   The fit is measured at the day first shown and kept while the day scrubs (a zoom jump on every day would move the model under the learner's finger). */
+   The fit is measured at the day first shown and kept while the day scrubs (a zoom jump on every day would move the model under the learner's finger).
+   V5LF: an open at another day (a link or address to day 28 after day 20 was framed) measures again at that day — `fresh` = the first scMount after an
+   route change (HIST.seq, counted in routeChanged: links, replace-go, Back/Forward); the kept fit remembers its day. A re-render after a scrub
+   (theme, dark mode, settings) keeps the zoom. Cold load: no fit yet, so it measures anyway.
+   A rotate or a new text size is a new stage size → a new key, measured at the day shown (as before V5LF). */
 const scFitOk=S=>!SC.drill&&!(SC.st[S.id]&&SC.st[S.id].zoomed)&&!document.documentElement.classList.contains('still');
 const scZoomed=()=>{const S=scCur();if(S&&SC.st[S.id])SC.st[S.id].zoomed=true;};
 const scFitKey=S=>{const st=$('#vwStage');return S.id+'|'+DEV.cls+'|'+(st?Math.round(st.clientWidth)+'x'+Math.round(st.clientHeight):'')+'|'+getComputedStyle(document.documentElement).fontSize;};   // + text size: the notes plate wraps more at 200 %   // per stage size: the full viewer and a card's Try it differ, rotate refits
 function scZoom0(S){const f=SC.fit&&SC.fit[scFitKey(S)];return f?f.zoom:scStart(S).zoom;}
 function scShift0(S){const f=SC.fit&&SC.fit[scFitKey(S)];return f?f.shift:scStart(S).shift;}
-function scFit(S){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!stage)return;const key=scFitKey(S),F=CONFIG.viewer.fit,fit=SC.fit||(SC.fit={});{const ks=Object.keys(fit);if(ks.length>40)delete fit[ks[0]];}
-  if(fit[key]){E.setShift(fit[key].shift);E.view(null,null,fit[key].zoom);return;}
+function scFit(S,fresh){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!stage)return;const key=scFitKey(S),F=CONFIG.viewer.fit,fit=SC.fit||(SC.fit={});{const ks=Object.keys(fit);if(ks.length>40)delete fit[ks[0]];}
+  if(fit[key]&&!(fresh&&Math.abs(fit[key].day-E.state().day)>1e-6)){E.setShift(fit[key].shift);E.view(null,null,fit[key].zoom);return;}
   const W=stage.clientWidth,H=stage.clientHeight,c=S.camera,ss=scStart(S),was=E.state(),z0=ss.zoom,s0=ss.shift,box=()=>{const P=E.outline();if(!P||P.length<3)return null;const xs=P.map(p=>p.x),ys=P.map(p=>p.y);return {l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};};
   E.view(c.azimuth_deg,c.elevation_deg,z0);E.setShift(s0);   // measure at the scene's own start view, whatever the learner turned it to
   const b=box();if(!b||!W||!H){E.view(was.az,was.el,was.zoom);E.setShift(scShift0(S));return;}const fw=(b.r-b.l)/W,fh=(b.b-b.t)/H,goal=F.min*1.1;   // aim at 55 %: the audit's 50 % is a floor, not a target (sub-pixel borders)
@@ -190,7 +195,7 @@ function scFit(S){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!stage)r
   const m=Math.max(fw,fh),kIn=Math.max(1,Math.min(goal/m,F.maxW/fw,F.maxH/fh,(W-16)/(b.r-b.l))),k=Math.max(Math.min(kIn,(bot-top)/(b.b-b.t)),F.min*1.02/m),z=Math.min(F.maxZoom,z0*k);   // zoom in to ~55 %, never past the free band; zoom OUT only to fit the band (a 4-line notes plate at 200 % text, G-A11y r1 #2), never below the 50 % floor
   E.view(null,null,z);const b2=box();let sh=s0;   // then move the model to the middle of the free band (orthographic: shift moves everything by shift × H)
   if(b2){const mid=(b2.t+b2.b)/2,want=(b2.b-b2.t)<=bot-top?(top+bot)/2:mid;sh=Math.max(-0.45,Math.min(0.45,s0+(want-mid)/H));E.setShift(sh);}
-  fit[key]={zoom:z,shift:sh};E.view(was.az,was.el,z);
+  fit[key]={zoom:z,shift:sh,day:E.state().day};E.view(was.az,was.el,z);
   dlog('viewer','start framing',key,'zoom',z0.toFixed(2),'→',z.toFixed(2),'shift',s0.toFixed(2),'→',sh.toFixed(2),'model',Math.round(fw*100)+'%×'+Math.round(fh*100)+'%');}
 /* U3b: true while the stage shows the scene's own start view (no drill, camera angles + zoom untouched) — the layout audit's frame-small check */
 function scAtStart(){const S=scCur(),E=SC.eng;if(!S||!E||SC.drill)return false;const s=E.state();
