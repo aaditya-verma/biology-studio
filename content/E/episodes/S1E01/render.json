@@ -5,7 +5,7 @@
  "fps": 30, "overlay": {"part": "Gastrulation · Part 1", "why": "Lesson Part chip (visual-style §10, §15) — owner, 15 Dec 2026"},
  "env_seed": 0,
  "trace": {
-  "t-meso": [{"day": 15, "x": -0.2, "y": 0.3, "in": "epiblast"}, {"day": 15.5, "x": -0.6, "y": 0.1, "in": "epiblast"}, {"day": 15.85, "x": -0.8, "y": 0, "in": "epiblast"}, {"day": 15.93, "x": -0.82, "y": 0, "in": "streak"}, {"day": 16, "x": -0.68, "y": 0.03, "in": "mesoderm"}, {"day": 17, "x": -0.27, "y": 0.42, "in": "mesoderm"}],
+  "t-meso": [{"day": 15, "x": -0.2, "y": 0.3, "in": "epiblast"}, {"day": 15.5, "x": -0.6, "y": 0.1, "in": "epiblast"}, {"day": 15.7, "x": -0.8, "y": 0, "in": "epiblast"}, {"day": 15.76, "x": -0.82, "y": 0, "in": "streak"}, {"day": 15.82, "x": -0.68, "y": 0.03, "in": "mesoderm"}, {"day": 17, "x": -0.27, "y": 0.42, "in": "mesoderm"}],
   "ghosts": [
    [{"day": 15, "x": -0.42, "y": 0, "in": "epiblast"}, {"day": 15.05, "x": -0.455, "y": 0, "in": "epiblast"}, {"day": 15.08, "x": -0.455, "y": 0, "in": "streak"}, {"day": 15.17, "x": -0.455, "y": 0, "in": "endoderm"}, {"day": 15.35, "x": -0.33, "y": 0, "in": "endoderm"}, {"day": 15.5, "x": -0.24, "y": 0, "in": "endoderm"}, {"day": 16, "x": 0.05, "y": 0, "in": "endoderm"}, {"day": 17, "x": 0.62, "y": 0, "in": "endoderm"}],
    [{"day": 15, "x": -0.565, "y": 0, "in": "epiblast"}, {"day": 15.05, "x": -0.605, "y": 0, "in": "epiblast"}, {"day": 15.09, "x": -0.605, "y": 0, "in": "epiblast"}, {"day": 15.12, "x": -0.605, "y": 0, "in": "streak"}, {"day": 15.21, "x": -0.605, "y": 0, "in": "endoderm"}, {"day": 15.36, "x": -0.49, "y": 0, "in": "endoderm"}, {"day": 15.5, "x": -0.41, "y": 0, "in": "endoderm"}, {"day": 16, "x": -0.22, "y": 0, "in": "endoderm"}, {"day": 17, "x": 0.2, "y": 0, "in": "endoderm"}],
@@ -55,14 +55,14 @@
   "S08_general": {"segs": [
    {"f": [0, 1], "day": [[0, 15], [0.1, 15.05], [0.2, 15.08], [0.3, 15.2], [0.49, 15.42], [0.7, 15.5], [1, 15.55]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.465}, "cam_short": {"fit": "section", "fill": 0.51}}
   ]},
-  "S09": {"segs": [
-   {"f": [0, 1], "day": [15.5, 15.75], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "dim": {"epi": 0.35}, "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.485, "pan": -0.4}, "cam_short": {"fit": "section", "fill": 0.5}}
+  "S09": {"note": "R1b.q7 (A) 20 Dec 2026: ends at day 15.6 (was 15.75) so S10 can show our cell going in before the mesoderm spread", "segs": [
+   {"f": [0, 1], "day": [15.5, 15.6], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "dim": {"epi": 0.35}, "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.485, "pan": -0.4}, "cam_short": {"fit": "section", "fill": 0.5}}
   ]},
-  "S10": {"segs": [
-   {"f": [0, 1], "day": [[0, 15.75], [0.2, 15.75], [0.261, 15.85], [0.39, 15.93], [0.62, 16], [1, 16]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "squash": [[0.232, 0], [0.333, 1], [0.433, 0]], "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.48, "pan": -0.42, "follow": 1}, "cam_short": {"fit": "section", "fill": 0.48, "pan": 0}}
+  "S10": {"note": "R1b.q7 (A) 20 Dec 2026 (D16.q1 re-time): trace t-meso settles earlier (epiblast 15.7, streak 15.76, mesoderm 15.82, the first day the sheet holds it, disc.py N4; was 15.85/15.93/16), so S10 runs 15.6-15.82 and our cell goes in and turns orange on L13/G09; the spread (15.75-16) now plays in S11. Same f keys and squash as before", "segs": [
+   {"f": [0, 1], "day": [[0, 15.6], [0.2, 15.6], [0.261, 15.7], [0.39, 15.76], [0.62, 15.82], [1, 15.82]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "squash": [[0.232, 0], [0.333, 1], [0.433, 0]], "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.48, "pan": -0.42, "follow": 1}, "cam_short": {"fit": "section", "fill": 0.48, "pan": 0}}
   ]},
-  "S11": {"segs": [
-   {"f": [0, 1], "day": [[0, 16], [0.85, 17], [1, 17]], "alpha": {"epi": 0.1}, "cell": 1, "ring": "cell", "mix": 0.5, "cam_lesson": {"az": 180, "el": 66, "fit": "disc", "fill": 0.598}, "cam_short": {"fill": 0.598}}
+  "S11": {"note": "R1b.q7 (A) 20 Dec 2026 (D16.q1): starts at day 15.82 so the mesoderm spread (15.75-16) shows under L14/G10", "segs": [
+   {"f": [0, 1], "day": [[0, 15.82], [0.85, 17], [1, 17]], "alpha": {"epi": 0.1}, "cell": 1, "ring": "cell", "mix": 0.5, "cam_lesson": {"az": 180, "el": 66, "fit": "disc", "fill": 0.598}, "cam_short": {"fill": 0.598}}
   ]},
   "S12": {"note": "N6: one layer changes colour on screen as its name changes, Epiblast to Ectoderm", "segs": [
    {"f": [0, 1], "day": 17, "cut": ["y", 0.0], "cell": 1, "ring": "cell", "dim": {"meso": 0.6, "endo": 0.6, "hypo": 0.7}, "mix": [[0, 0], [0.43, 0], [0.55, 1]], "glow": 0.1, "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": [0.45, 0.48]}, "cam_short": {"az": -62, "fill": 0.47, "fit": "section"}}
@@ -113,8 +113,8 @@
    {"f": [0.25, 1], "day": [[0, 15.06], [0.25, 15.08], [0.52, 15.25], [1, 15.6]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "cam_lesson": {"az": -76, "el": 9, "fit": "section"}, "cam_short": {"fill": 0.51}}
   ]},
   "SS4": {"overlay": {"anchor": {"Mesoderm": ["cell>mesoderm_b"]}, "why": "SS4A 20 Dec 2026: back to cell>mesoderm_b - overlay.py now puts a cell rim anchor on the cell's own rim (MARKED_R x px_per_unit, RIM_ON 0.95), turns the dot along the rim only as far as a place needs (here 15 deg, text above the cell, off it), and keeps the text off the cell. R1b 19 Dec 2026: the SS4 final frames carry no mesoderm point (mesoderm_b only, outside the box) - cell>mesoderm errored, cell>mesoderm_b put the chip on the cell (G-Art FAIL); cell>endoderm_b keeps the chip off the cell but RIM_AT 0.8 puts the dot on the ring, not the cell rim (G-Art FAIL) - needs a lock-lane fix (dot on the cell rim). SPM 19 Dec 2026: R1b render_check MM2 - lb3 Mesoderm dot sat on a sheet point outside the subject box (our ringed cell); by R04 mesoderm our cell has settled in between and is a mesoderm cell, so the dot goes on its rim toward the meso sheet (text off the cell, G-Art r1)"}, "segs": [
-   {"f": [0, 0.48], "day": [15.6, 15.75], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "dim": {"epi": 0.35}, "cam_lesson": {"az": -90, "el": 9, "fit": "section"}, "cam_short": {"fill": 0.47}},
-   {"f": [0.48, 1], "day": [[0, 15.75], [0.104, 15.9], [0.26, 16], [1, 16]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "squash": [[0.052, 0], [0.13, 1], [0.22, 0]], "cam_lesson": {"az": -90, "el": 9, "fit": "section"}, "cam_short": {"fit": "cell", "fill": [0.45, 0.5], "follow": 1, "why": "R1b 19 Dec 2026: R04 re-voiced slower (pace, term line <= 165 wpm) puts Mesoderm at 0.27 of this seg - day + squash keys finish by 0.26 so the following camera is still in the label's first 0.5 s (was 0.36, R1b.q5)"}}
+   {"f": [0, 0.48], "day": [15.6, 15.65], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "dim": {"epi": 0.35}, "cam_lesson": {"az": -90, "el": 9, "fit": "section"}, "cam_short": {"fill": 0.47}},
+   {"f": [0.48, 1], "day": [[0, 15.65], [0.104, 15.72], [0.26, 15.82], [1, 15.82]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "squash": [[0.1, 0], [0.18, 1], [0.25, 0]], "cam_lesson": {"az": -90, "el": 9, "fit": "section"}, "cam_short": {"fit": "cell", "fill": [0.45, 0.5], "follow": 1, "why": "R1b 19 Dec 2026: R04 re-voiced slower (pace, term line <= 165 wpm) puts Mesoderm at 0.27 of this seg - day + squash keys finish by 0.26 so the following camera is still in the label's first 0.5 s (was 0.36, R1b.q5)"}}
   ]},
   "SS5": {"segs": [
    {"f": [0, 0.22], "day": 17, "cut": ["y", 0.0], "cell": 1, "ring": "cell", "dim": {"meso": 0.6, "endo": 0.6, "hypo": 0.7}, "mix": [0, 1], "cam_lesson": {"az": -62, "el": 9, "fit": "section"}, "cam_short": {"fill": 0.45}},
