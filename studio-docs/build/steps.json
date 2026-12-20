@@ -1753,7 +1753,7 @@
    "id": "LTT",
    "title": "LTT ticker timeline",
    "type": "Fix",
-   "chat": "Bio · Fix · ticker timeline",
+   "chat": "Bio · Fix · ticker app timeline",
    "status": "planned",
    "needs": [],
    "unblocks": [],
@@ -1764,7 +1764,7 @@
    "prompt": null,
    "log": "—",
    "todo": [
-    "Row added 20 Dec 2026 by `Bio · Build · V5a trunk scene` on the owner's word; scope, chat name, gates and ready prompt to be set by Desk/the owner before it runs (chat name here is a placeholder). Lock order (owner, 20 Dec): OWA → L3F → LTT → V5a part 2 → V5b"
+    "Row added 20 Dec 2026 by `Bio · Build · V5a trunk scene` on the owner's word; scope, gates and ready prompt to be set by Desk/the owner before it runs. Lock order (owner, 20 Dec): OWA → L3F → LTT → V5a part 2 → V5b"
    ],
    "inputs": [],
    "est": {"chats": 1},
