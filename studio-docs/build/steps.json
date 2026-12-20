@@ -1779,23 +1779,23 @@
    "title": "S15P plate-stage notochord geometry — S15's day-16.6 cross-cut reads as cells, not wedges (D16 carry, G-Art MUST)",
    "type": "Fix",
    "chat": "Bio · Fix · S15P notochord plate",
-   "status": "in progress",
+   "status": "done",
    "needs": ["D16"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Sci": "open", "G-Art": "open", "G-Eng": "open"},
+   "gates": {"G-Sci": "pass", "G-Art": "pass", "G-Eng": "pass"},
    "check": null,
    "decisions": ["D-129"],
    "prompt": null,
-   "log": "—",
+   "log": "20 Dec 2026 · S15P — tools/look-dev/disc.py, cross cuts only (plate_fill = 0 in every other view): the flat notochordal plate is one row of tall cells from the ectoderm to the endoderm's base, the mesoderm keeps its depth beside it (no wedges), and as it rolls up the endoderm closes and rises in a narrow slot to touch it (arch_depth, arch_half) until the rod forms; S15 changes days 16.56–17.19; every other segment's geometry identical (selftest + old-vs-new build); every look key changes (code hash, owner option A); G-Sci pass (✔✔, E05.02 · R05a), G-Art pass with SHOULDs (r3), G-Eng pass with fixes (fixed); I11-ok R1b · by Aaditya",
    "todo": [
-    "From D16 (20 Dec 2026, owner pick D16.q2): with the day-16 sheet at 0.85, S15 (sc-E05.02.01, cut x 0.5) at days 16.56–16.7 shows the full mesoderm sheet thinning to 0.02 over ~0.9 units beside a thin notochordal plate, so the endoderm dips → orange wedges + splayed endoderm at the edges (G-Art MUST). tools/look-dev/disc.py meso_t: `want` is thin at plate stage (0.02 × plate), thick only with the rod. Tried in D16: thin_to 0.66 → 0.25 makes a deep notch (reverted). Likely fix: plate-stage axial cells span the sheet's thickness (or the endoderm stays level under the plate), keeping disc.py's G-Sci r2 test (no mesoderm between plate and ectoderm). Previews: Studio home _lookgap-tmp\\d16-previews (S15_S16_v4.png, S15_S14_S02c_v3.png)",
-    "Also from D16 G-Art: S15's last frame cuts the disc's right edge (render.json cam fit, R1b lane). G-Sci SHOULD: a small mesoderm-free oropharyngeal (cranial) gap at day 17 (now a README simplification)",
-    "Checks: disc.py selftest, scene-check, shots.py --check; preview stills of S15, S16, S17, S02d, S14 (plate/rod shots) only — never out/render or the render queue; G-Art + G-Sci + G-Eng fresh; then R1b re-stills those shots and restarts its runner (tools/look-dev changes)"
+    "Done 20 Dec 2026. For R1b (its lane, its timing): git pull when ready; restart the runner (tools/look-dev changed: every look key changes, only S15's geometry); re-still S15 (both cams) and confirm on the first real stills — no pale glow or stripes under the plate at frames ~183/191, the arch lumen at 210–229 reads as tissue, the endoderm seam (176) and plate–mesoderm slivers (180–183) don't light up; then re-queue S15. Stills of other shots: pixel-identical → carry their gates (D16 practice).",
+    "SHOULDs carried (not blocking): G-Art — plate cells read saturated orange at frames 1–172 (tint toward the notochord salmon: a material change, all shots — own Fix if wanted), the 172→183 shape/colour pop, base step at 172, short-camera framing of S15 (R1b, render.json); G-Sci — a thin visible gap between rod and endoderm by f278; the last frame cuts the disc's right edge (R1b, render.json cam fit); small mesoderm-free oropharyngeal gap at day 17 (README simplification)",
+    "Proof files: Studio home _lookgap-tmp\\s15p\\ (geometry plots, stills old vs new, pixdiff, lookids.txt — 83 keys old → new with default timings; the harness scripts)"
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · S15P notochord plate", "by": "Aaditya", "start": "2026-12-20 21:36", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-s15p, not R1b's folder; lock lane); open run; requested by R1b for the Lesson cut; start HEAD 17a5a81 (= origin/main, tree clean); lock free on origin (released by V5a part 2); CI: owner override — running checks accepted, stop only on a real red (9741e61 RQ selftest red = known flaky race, R1b fixing); I11: R1b asked for this change → commit carries I11-ok R1b"}],
+   "runs": [{"chat": "Bio · Fix · S15P notochord plate", "by": "Aaditya", "start": "2026-12-20 21:36", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-s15p, not R1b's folder; lock lane); open run; requested by R1b for the Lesson cut; start HEAD 17a5a81 (= origin/main, tree clean); lock free on origin (released by V5a part 2); CI: owner override — running checks accepted, stop only on a real red (9741e61 RQ selftest red = known flaky race, R1b fixing); I11: R1b asked for this change → commit carries I11-ok R1b; owner picked option A (every look key changes; only S15's pictures may change); fix in tools/look-dev/disc.py only (README note); proofs CPU-only after the owner's GPU stop (my Cycles preview stills had paused R1b's Short finals; rule saved: no GPU while the queue renders): disc.py selftest PASS (~16 s; every other render.json cross-cut segment's plate fill exactly 0 at 121+ days, built as shots.py builds it; S15 level, plate-spans-sheet and endoderm-meets-notochord checks), shots.py --check PASS, old-vs-new build of all 52 segments × 10+ days (vertices + nuclei): only lesson S15 changes (days 16.56–17.15 sampled), round-1 preview stills S14/S16/S17/S02d/S13/SS6 max diff ≤ 2/255; 83 look keys (default timings) all change, listed in _lookgap-tmp\\s15p\\lookids.txt; G-Sci r1 PASS WITH SHOULDs + r2 PASS (✔✔); G-Art r1 FAIL (MUST 183–229 pale void) → r2 FAIL (183) → r3 PASS WITH SHOULDs (geometry plots, real stills to R1b); G-Eng r1 + r2 PASS WITH FIXES → fixed (selftest mirrors shots.py, contact bound both ways, harness checks nuclei + key sets)", "end": "2026-12-20 22:10"}],
    "run": {"on": "Code", "why": "takes the build lock: changes tools, runs the checks, pushes"}
   },
   {
@@ -1813,6 +1813,7 @@
    "prompt": "R1b render + voice + mix",
    "log": "—",
    "todo": [
+    "S15P (20 Dec 2026, `Bio · Fix · S15P notochord plate`): tools/look-dev/disc.py changed — when you choose: git pull, restart the runner (every look key changes; geometry changes only in S15, days 16.56–17.19; other stills pixel-identical → carry gates), re-still S15 and confirm the G-Art items in the S15P row, then re-queue S15. Proof files: Studio home _lookgap-tmp\\s15p\\.",
     "Owner check T4 moved to L3 (player) — R1 QC is G-Eng + G-A11y (D-047)",
     "S1E01 voice = V-d Indic Parler-TTS speaker Thoma (owner pick 27 Nov 2026, D-045): run from apps/venv-parler on the fp16 copy, fixed description + seed; listen for dropped words and respell any wrong term in the voice text",
     "Word timings + label onsets: run R1T's timing extractor (TTS timings or a free local forced aligner) and Measure it (C4)",

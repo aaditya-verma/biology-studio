@@ -20,6 +20,9 @@ AMNION_H, YOLK_D = 0.62, 0.80           # membrane height / depth as a share of 
 ENTRY = -0.55                           # where the first cells go in: share of the half-length, along the streak (E05.04)
 RIM = 0.50                              # layer thickness at the margin, share of full
 MARKED_R, GHOST_R = 0.115, 0.068
+PLATE_FILL_FOLD = 0.125                 # S15P: by this much folding (rod 0..1) the plate's cells are no longer tall (cross cuts only)
+PLATE_FILL_SLOT = 0.10                  # S15P: width of the slope where the endoderm rises to the rolling plate (the wide one made the wedges)
+PLATE_FILL_WIDE = 0.45                  # S15P: the tall plate cells are this much wider, so the plate reads as one sheet of cells, not a comb
 
 
 def smooth(t):
@@ -159,6 +162,15 @@ class Disc:
             plate = rod = reach
         return reach, plate, rod
 
+    def plate_fill(self, y, cells=False):
+        """S15P, cross cuts only (0 in every other view, so they keep their geometry): 0..1, how much the notochordal plate holds the sheet's depth.
+        Default: the sheet beside it stays deep until the rod has formed (endoderm level, no wedges). cells=True: the plate's own cells are tall
+        (ectoderm to the endoderm's base) only while it is flat; they let go as it starts to roll (notochord(): roll done by rod 0.125)."""
+        if self.face_y is None or not self.noto:
+            return np.zeros_like(np.asarray(y, float))
+        _, plate, rod = self.noto_stage(y)
+        return plate * (1 - smooth(rod / PLATE_FILL_FOLD)) if cells else plate * (1 - rod)
+
     def taper(self, y):
         y = y if self.face_y is None else self.face_y
         return self.plate_w * (0.35 + 0.65 * smooth((y - self.tip) / max(1e-6, (2 * PRECHORDAL_AT - 1) * self.L - self.tip) / 0.35))
@@ -178,9 +190,33 @@ class Disc:
             want = reach * (0.11 * (1 - plate) + 0.02 * plate * (1 - rod) + (2 * NOTO_R + 0.03) * rod) + (1 - reach) * 0.02
             cran = smooth((y - self.tip) / 0.12)
             w = cran * (1 - smooth((np.abs(x) - self.midgap(y) * 0.9) / (0.24 + self.thin_to * (1 - rod ** 2))))      # gentle slope down to the plate, steep beside the rod
+            ws = 0.0
+            if self.face_y is not None:          # S15P: in a cross cut the sheet keeps its depth beside the plate (endoderm level, no wedges); the plate cells fill the midline (notochord())
+                fs, fc = self.plate_fill(y), self.plate_fill(y, cells=True)
+                w = w * (1 - smooth(fs / 0.1))
+                ws = cran * (1 - smooth((np.abs(x) - np.maximum(self.midgap(y) * 0.9, self.arch_half(rod) - 0.06)) / PLATE_FILL_SLOT)) * smooth(fs / 0.1) * (1 - fc)   # while it rolls up: a narrow slot
             thin = cran * (1 - smooth((np.abs(x) - 0.12) / 0.14))      # ahead of the mesoderm only the strand itself makes room, not a wide block
             m = np.maximum(m * (1 - w) + want * w * smooth(m / 0.10), want * thin)
+            if self.face_y is not None:          # S15P: in the slot the endoderm meets the rolling plate's lowest cell (no hole under it, never into it)
+                m = m * (1 - ws) + (self.arch_depth(rod) - 0.006) * ws
         return m
+
+    def arch_half(self, rod):
+        """S15P: half-width of the rolling plate in a cross cut (Embryo.axial_half without the shut rod): the endoderm rises under all of it"""
+        k, bend = self.pitch / PITCH, np.maximum(np.pi * 0.86 * np.clip(rod, 0, 1), 1e-3)
+        return np.where(bend < np.pi / 2, np.sin(bend), 1.0) / bend * 0.105 * k * (NOTO_CELLS - 1) / 2 + 0.07 * k
+
+    def arch_depth(self, rod):
+        """S15P: depth below the ectoderm's base of the rolling plate's lowest point (its end cells), as notochord() draws it once the cells are short"""
+        k, n = self.pitch / PITCH, NOTO_CELLS
+        bend = np.clip(rod, 0, 1)
+        arc = np.pi * bend * 0.86
+        R = 0.105 * k * (n - 1) / 2 / np.maximum(arc, 1e-3)
+        lift = -0.085 * k + 0.01 * k * smooth(bend * 1.6)
+        f = smooth((bend - 0.75) / 0.25)
+        ring = -NOTO_R * k - 0.02 - NOTO_R * 0.64 * k * 1.12 * np.abs(np.sin(np.pi / 2 - 3 * 2 * np.pi / n))
+        z = (lift + R * np.cos(arc) - R) * (1 - f) + ring * f
+        return -z + (0.052 + 0.03 * (1 - bend) + 0.012 * bend) * k + 0.01
 
     def low_top(self, x, y):
         return self.epi_bot(x, y) - 0.006 - self.meso_t(x, y)
@@ -682,7 +718,9 @@ class Embryo:
         _, pl, ro = d.noto_stage(y)
         bend = np.maximum(np.pi * 0.86 * ro, 1e-3)
         half = 0.105 * self.pitch / PITCH * (NOTO_CELLS - 1) / 2 * np.sin(bend) / bend + 0.055
-        return half * smooth(pl) * (1 - smooth((ro - 0.70) / 0.25))
+        sheet = d.plate_fill(y)                      # S15P: in a cross cut the endoderm closes below the plate as soon as its cells let go (1 = old opening elsewhere)
+        keep = np.where(sheet > 0, smooth((d.plate_fill(y, cells=True) - 0.5) / 0.5), 1.0)   # shut before the shortening cells leave it empty
+        return half * smooth(pl) * (1 - smooth((ro - 0.70) / 0.25)) * keep
 
     def notochord(self, d):
         """Rows of 7 cells along the midline: a thin strand -> a flat plate within the endoderm -> a solid rod lifted off it."""
@@ -713,6 +751,9 @@ class Embryo:
         narrow = (0.45 + 0.55 * smooth(plate)) * d.taper(Y)
         pos = pos * narrow                           # the plate tapers into the strand
         px, pz = pos, np.maximum(zlow, zb - 0.085 * k)                     # seated against the ectoderm
+        pf = d.plate_fill(Y, cells=True)             # S15P (cross cuts): the flat plate is part of the endoderm's roof - tall cells, ectoderm to endoderm base
+        span = np.maximum(0.0, (zb - 0.004) - (d.low_bot(x0, Y) + 0.004))
+        pz = pz + pf * ((zb - 0.004) - span / 2 - pz)       # as it starts to roll it takes the old path, up under the ectoderm
         a2 = np.pi / 2 - (order - (n - 1) / 2) * (2 * np.pi / n)
         rx, rz = r_in * 1.12 * np.cos(a2), zb - NOTO_R * k - 0.02 + r_in * 1.12 * np.sin(a2)
         x = sx + (px - sx) * plate
@@ -729,7 +770,9 @@ class Embryo:
         x = x * (1 - smooth(bend * 8)) + roll_x * smooth(bend * 8)
         z = z * (1 - smooth(bend * 8)) + roll_z * smooth(bend * 8)
         sc = np.sqrt(np.clip(reach, 0, 1))
-        rad = np.stack([0.062 * k * sc * (1 + 0.02 * plate), 0.078 * k * sc, (0.052 + 0.03 * plate * (1 - bend) + 0.012 * bend) * k * sc], -1).reshape(-1, 3)
+        hz = (0.052 + 0.03 * plate * (1 - bend) + 0.012 * bend) * k * sc
+        hz = hz + pf * np.maximum(0.0, 0.5 * span - hz)                     # S15P: 0 outside a cross cut's flat plate
+        rad = np.stack([0.062 * k * sc * (1 + 0.02 * plate) * (1 + PLATE_FILL_WIDE * pf), 0.078 * k * sc, hz], -1).reshape(-1, 3)
         # one more cell in the rod's centre: the rod is solid
         x = x * self.noto_look[0]
         rad = rad * np.array([self.noto_look[0], self.noto_look[0], 1.0])
@@ -833,6 +876,46 @@ def selftest():
             p, _ = d.trace(tm)
             q = float(d.q(np.array(p[0]), np.array(p[1])))
             ok(f"N4 marked cell inside the mesoderm sheet, day {day:.2f}", q < d.s_meso * 1.34 - 0.1, f"q {q:.2f} < {d.s_meso * 1.34 - 0.1:.2f}")
+    if R:                                                            # S15P: the plate fill is the only new input; at 0 the arithmetic is the old one exactly
+        live, s15, seen = [], [], set()
+        for sid, sp in R["shots"].items():
+            for g in sp.get("segs", []):
+                if g.get("adult") or "day" not in g:
+                    continue
+                if not g.get("cut") or g["cut"][0] != "x":           # top views + lengthwise cuts: face_y is None, so the fill is 0 by construction (plate_fill)
+                    continue
+                key = json.dumps([g.get(k_) for k_ in ("scene", "cut", "day", "pitch", "noto_look")])
+                if key in seen:
+                    continue
+                seen.add(key)
+                v = g["day"]                                         # built as shots.py embryo_seg() builds it (pitch, noto_look)
+                ds = [float(v)] if isinstance(v, (int, float)) else [float(k_[1]) for k_ in v] if isinstance(v[0], list) else [float(k_) for k_ in v]
+                Pg = Params(S4) if g.get("scene", "sc-E00.01.04") == "sc-E00.01.04" else Params(json.loads((root / f"{g['scene']}.json").read_text(encoding="utf-8")), base=Params(S4))
+                Eg = Embryo(Pg, ds, cut=tuple(g["cut"]), sacs=False, pitch=g.get("pitch", PITCH))
+                Eg.noto_look = tuple(g.get("noto_look", (1.0, 1.0)))
+                for day in sorted(set(np.linspace(min(ds), max(ds), 121).tolist()) | set(ds)):   # eased day tracks stay inside their keys
+                    dg = Eg.disc(day)
+                    yy = np.linspace(-dg.L, dg.L, 81)
+                    f = max(float(dg.plate_fill(yy).max()), float(dg.plate_fill(yy, cells=True).max()))
+                    (s15 if sid.split("_")[0] == "S15" else live).append((f, sid, round(day, 3)))
+        ok("S15P: every other shot's geometry is untouched (plate fill exactly 0 at every day)", all(f == 0 for f, *_ in live), [x for x in live if x[0]][:3])
+        on = [d_ for f, _, d_ in s15 if f > 0]
+        ok("S15P: S15 changes only from the plate stage until the rod has formed (days 16.5-17.22)", bool(on) and min(on) >= 16.5 and max(on) < 17.22, (min(on), max(on)) if on else None)
+    E = Embryo(S5p, [16.56, 17.22], cut=("x", 0.5), sacs=False)                                # S15P G-Art MUST (D16): no wedges, no hole under the rolling plate
+    for x_ in (16.56, 16.6, 16.62, 16.65, 16.68, 16.72, 16.8, 16.9, 17.0, 17.1, 17.22):
+        d = E.disc(x_)
+        fy = np.full(1, d.face_y)
+        x0_ = max(0.35, float(d.arch_half(d.noto_stage(fy)[2])[0]) + PLATE_FILL_SLOT + 0.05)
+        xs = np.linspace(x0_, x0_ + 0.25, 6)                          # beside the plate and its slot, inside the sheet's own thinning towards the disc edge
+        drop = d.epi_bot(xs, np.full_like(xs, d.face_y)) - d.low_top(xs, np.full_like(xs, d.face_y))
+        ok(f"S15P day {x_}: endoderm level beside the plate (depth >= 90 % of the side)", float(drop.min()) >= 0.9 * float(drop.max()), f"{drop.min():.3f} vs {drop.max():.3f}")
+        if d.plate_fill(fy, cells=True)[0] > 0.9:
+            mid = float(d.epi_bot(np.zeros(1), fy)[0] - d.low_top(np.zeros(1), fy)[0])
+            ok(f"S15P day {x_}: flat plate spans the sheet (midline depth >= 90 %)", mid >= 0.9 * float(drop.max()), f"{mid:.3f}")
+        v_ = E.build(x_)["NotoCells"][0]
+        bot = float(v_[np.abs(v_[:, 1] - d.face_y) < 0.1, 2].min())
+        gap_ = float(d.low_top(np.zeros(1), fy)[0]) - bot
+        ok(f"S15P day {x_}: endoderm meets the notochord's base, never cuts into it (once the opening has shut)", -0.02 <= gap_ <= 0.035 if d.plate_fill(fy, cells=True)[0] < 0.3 else True, f"overlap {gap_:.3f}")
     P5 = Params(S5)
     for day, what in ((16, "strand"), (17, "plate + rod"), (18, "rod")):
         d = Disc(P5, day)
