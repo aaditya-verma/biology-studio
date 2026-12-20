@@ -115,7 +115,10 @@ def alive(pid):
     if os.name == "nt":
         return str(pid) in subprocess.run(["tasklist", "/fi", f"PID eq {pid}", "/fo", "csv", "/nh"], capture_output=True, text=True).stdout
     p = Path(f"/proc/{pid}/stat")
-    return p.exists() and p.read_text().rsplit(")", 1)[1].split()[0] != "Z"
+    try:      # R1b 20 Dec 2026: the pid can exit between exists() and read_text() (CI race) — gone = not alive
+        return p.exists() and p.read_text().rsplit(")", 1)[1].split()[0] != "Z"
+    except (ProcessLookupError, FileNotFoundError, OSError):
+        return False
 
 
 def main():
