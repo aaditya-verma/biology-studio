@@ -1778,8 +1778,8 @@
    "id": "S15P",
    "title": "S15P plate-stage notochord geometry — S15's day-16.6 cross-cut reads as cells, not wedges (D16 carry, G-Art MUST)",
    "type": "Fix",
-   "chat": "Bio · Fix · S15 plate geometry",
-   "status": "planned",
+   "chat": "Bio · Fix · S15P notochord plate",
+   "status": "in progress",
    "needs": ["D16"],
    "unblocks": [],
    "lock": true,
@@ -1795,7 +1795,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Fix · S15P notochord plate", "by": "Aaditya", "start": "2026-12-20 21:36", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-s15p, not R1b's folder; lock lane); open run; requested by R1b for the Lesson cut; start HEAD 17a5a81 (= origin/main, tree clean); lock free on origin (released by V5a part 2); CI: owner override — running checks accepted, stop only on a real red (9741e61 RQ selftest red = known flaky race, R1b fixing); I11: R1b asked for this change → commit carries I11-ok R1b"}],
    "run": {"on": "Code", "why": "takes the build lock: changes tools, runs the checks, pushes"}
   },
   {
