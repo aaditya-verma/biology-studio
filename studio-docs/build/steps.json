@@ -1660,7 +1660,7 @@
    "chat": "Bio · Fix · Short pace + MM2 dot",
    "status": "done",
    "needs": ["R1F", "OSB"],
-   "unblocks": [],
+   "unblocks": ["SS4A"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Art": "pass"},
    "check": null,
@@ -1676,6 +1676,29 @@
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · Short pace + MM2 dot", "by": "Aaditya", "start": "2026-12-19 17:30", "end": "2026-12-19 19:05", "commit": "e1201d0", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-spm, not R1b's or L3's folder; lock lane, no GPU); open run; start HEAD da63b4b (= origin/main, tree clean); lock free on origin (released by L3); L3 run ended; checks run 277 green on da63b4b; R1b's open run untouched; render queue and out/render untouched; fixes + G-Eng r1/r2 (fresh reviewer agents) + G-Art r1 (fresh reviewer agent, PASS with conditions); all episode tool selftests green locally (venv-pw); checks run 279 green on e1201d0; lock released"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
+  },
+  {
+   "id": "SS4A",
+   "title": "SS4A SS4 overlay anchor — the Mesoderm dot on our cell’s own rim (D-128), so R1b’s Short passes G-Art",
+   "type": "Fix",
+   "chat": "Bio · Fix · SS4 overlay anchor",
+   "status": "in progress",
+   "needs": ["SPM"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open", "G-Art": "open"},
+   "check": null,
+   "decisions": ["D-128"],
+   "prompt": null,
+   "log": "—",
+   "todo": [
+    "From R1b's run note at bfafa14: SS4 'Mesoderm' rim anchor — cell>mesoderm errors (the final frames have mesoderm_b only), cell>mesoderm_b put the chip on the cell, cell>endoderm_b put the dot on the ring (RIM_AT 0.8 = box-edge share, not the cell rim): G-Art FAIL x2 → tools/episode/overlay.py: dot on the cell's own rim, text off the cell",
+    "Selftest + overlay --stills preview on SS4 (scratch render folder; never out/render or the render queue); G-Art + G-Eng by fresh reviewers; CI green; release the lock. R1b then pulls and re-runs the SS4 overlay"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · SS4 overlay anchor", "by": "Aaditya", "start": "2026-12-20 09:59", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-ss4, not R1b's folder; lock lane, no GPU); open run; start HEAD 475bba7 (= origin/main, tree clean); bfafa14 + 475bba7 on origin; lock free (released by SPM); checks on 475bba7 green (04:29 UTC); no other lock-lane run open"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes tools, runs the checks, pushes"}
   },
   {
    "id": "R1b",
