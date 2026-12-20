@@ -2542,7 +2542,8 @@
     {"id": "L3F.q2", "kind": "decide", "ask": "Upload each packed 720p cut to its GitHub Release (public by link) — yes per cut, in the chat", "asked_in": "Bio · Build · L3 player", "asked": "2026-12-19", "status": "closed", "answer": "Yes (owner, 20 Dec 2026): upload each packed 720p cut to its GitHub Release (public by link); the L3F chat still confirms each upload by name"}
    ],
    "est": {"chats": 1},
-   "run": {"on": "Code", "why": "takes the build lock: packs play files, uploads (owner go-ahead), runs the checks, pushes"}
+   "runs": [{"chat": "Bio · Build · L3F play files", "by": "Aaditya", "start": "2026-12-21 03:40", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-l3f2, not repo\\biology-studio; lock lane, no GPU: browser checks --disable-gpu); overnight owner mode; scope Short only (owner, 20 Dec) — Lesson + General stay open; status stays `planned` while R1b (a need) is in progress (tracker rule), the open run marks the lock"}],
+  "run": {"on": "Code", "why": "takes the build lock: packs play files, uploads (owner go-ahead), runs the checks, pushes"}
   },
   {
    "id": "MBL",
