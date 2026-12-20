@@ -1,6 +1,6 @@
 # tools/live — live progress page for every build job (D-089, RULES I9)
 
-*(Purpose: how a chat shows the owner a long job as it runs. Updated: 17 Dec 2026 · Bio · Build · RQ render queue (hub link). Before: 22 Nov 2026 · Bio · Fix · split-screen test badge (U2F) — new; G-Eng round 2 fixes.)*
+*(Purpose: how a chat shows the owner a long job as it runs. Updated: 20 Dec 2026 · Bio · Fix · ticker app timeline (LTT: the *On the app — by day* panel). Before: 17 Dec 2026 · Bio · Build · RQ render queue (hub link). Before: 22 Nov 2026 · Bio · Fix · split-screen test badge (U2F) — new; G-Eng round 2 fixes.)*
 
 Every build job that takes more than about a minute runs through `live.py`: layout-check (full, `--preview`, `--only`, the selftest), stills, renders, `sync.bat --check`, and any long script. The chat opens the hub in the Claude app's browser pane **before** it waits, so the owner can watch the job instead of a silent terminal.
 
@@ -22,5 +22,12 @@ python tools/live/live.py --selftest
 - In the Claude desktop app, the local (gitignored) `.claude/launch.json` holds a config named **`live`**: `python tools/live/live.py --serve --port 8799`. The chat opens it with `preview_start {name: "live"}`, and adds the config first if it is missing.
 - RULES I5's `--debug` / `--dry-run` / `--only` / `--preview` don't apply: this tool only wraps other jobs.
 
+## On the app — by day (LTT)
+The hub opens with a panel: one row per day — the date, what you will see in the app, the steps that bring it, and its state: ✅ shipped · 🟡 in progress · ⏳ planned · 🔴 slipped (with the new date). The same panel is its own page, `out/live/app-timeline.html` (phone-first; one card per row on a phone, four columns from 720 px).
+- **Rows** are hand-edited in `studio-docs/build/app-timeline.json` (Desk-owned): `date`, optional `until` (a range) and `label` (a rough date such as *~early Jan*), `what` (plain words), `steps` (step ids; `[]` = nothing new). For a row that is one part of a bigger step (the Short is published while R1b still renders the Lesson), Desk adds `"shipped": "<date>"`.
+- **States are never stored.** `tools/live/timeline.py` works them out from `steps.json` (done or owner check = shipped) and the W2 scheduler (`tools/tracker/check.py --next --json`): a step dated later than its row, a step the scheduler marks slipped, or a past day that has not shipped → 🔴. The hub works them out again at most once a minute (`--serve` redraws the hub every 60 s, so it stays current with no run going). If the scheduler can't be read, the panel says so and states come from status alone.
+- `python tools/live/timeline.py` (writes the page and prints the rows) · `--dry-run` · `--debug` · `--only <step or date>` · `--today YYYY-MM-DD` · `--check` (the data file; CI) · `--selftest` · `--page-check [--shots DIR]` (every layout-check size, light + dark, 100/125/200 % text, debug on and off; Chromium with `--disable-gpu`). Page debug: `?debug=timeline` (or `?debug=1`) shows why each row has its state and logs the data as `[timeline]`.
+- The whole-studio status ticker (`out/live/status-ticker.html`, a local file outside the repo) can show the same panel: `import` `tools/live/timeline.py` from origin/main's docs root and put `timeline.hub_panel()` in its page.
+
 ## EDIT
-`REFRESH`, `TAIL`, `SHOTS`, `TICK` and `IDLE` at the top of `live.py`.
+`REFRESH`, `TAIL`, `SHOTS`, `TICK` and `IDLE` at the top of `live.py`; `SHIPPED`, `CACHE_S` and `STATES` at the top of `timeline.py`; the rows in `studio-docs/build/app-timeline.json`.

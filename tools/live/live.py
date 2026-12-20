@@ -12,7 +12,7 @@ with state, elapsed time, the output tail and the newest screenshots, refreshing
   python tools/live/live.py --serve [--port 8799]                       serve out/live (hub: http://localhost:8799/index.html)
   python tools/live/live.py --selftest
 
-Pages: out/live/index.html (hub) and out/live/run-<slug>.html (gitignored, RULES I8). The same NAME again replaces that run.
+Pages: out/live/index.html (hub, with the LTT panel "On the app — by day" from timeline.py) and out/live/run-<slug>.html (gitignored, RULES I8). The same NAME again replaces that run.
 Screenshots (--shots, any folder) are copied (newest 12) into out/live/shots/<slug>/. Relative --shots/--attach paths are
 read from the folder you start the tool in; the command itself runs in the repo root.
 Windows: a .bat runs directly (`-- sync.bat --check`); never `cmd /c` from Git Bash (it rewrites /c to C:/).
@@ -217,17 +217,40 @@ def hub(out=OUT):
     live = any(m["state"] == "running" for m in rows)
     tr = "".join(f'<tr><td><a href="run-{html.escape(quote(m["slug"]))}.html">{html.escape(m["name"])}</a></td><td>{BADGE.get(m["state"], "")}</td><td>{m["start"]}</td><td>{m["elapsed"]}</td><td>{m["shots"] or ""}</td></tr>' for m in rows)
     page = (f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live runs</title>'
-            + (f'<meta http-equiv="refresh" content="{REFRESH}">' if live else "") + CSS
+            + (f'<meta http-equiv="refresh" content="{REFRESH}">' if live else '<meta http-equiv="refresh" content="60">' if Path(out) == OUT else "") + CSS
             + f'<h1>Live runs</h1><p>updated {time.strftime("%H:%M:%S")}{" · refreshes every %d s" % REFRESH if live else ""} · open a run for its output and screenshots</p>'
             + ('<p><a href="dispatch.html">Dispatcher queue</a> — the job queue, written each Dispatcher tick (W5b; buttons: dispatch.py --serve)</p>' if (Path(out) / "dispatch.html").exists() else "")
             + ('<p><a href="render-queue.html">Render queue</a> — the shots on the laptop GPU and the <a href="render-queue.html#summary">morning summary</a> (RQ, D-123)</p>' if (Path(out) / "render-queue.html").exists() else "")
+            + (timeline_panel() if Path(out) == OUT else "")      # LTT: "On the app — by day" (only on the real hub, not selftest folders)
             + f'<table><tr><th>Run</th><th>State</th><th>Started</th><th>Elapsed</th><th>Shots</th></tr>{tr}</table>')
     write_atomic(Path(out) / "index.html", page)
+
+
+def timeline_panel():
+    """LTT: tools/live/timeline.py's panel (cached there; never raises — the hub must always draw)."""
+    try:
+        import importlib.util
+        m = sys.modules.get("bio_timeline")
+        if m is None:
+            spec = importlib.util.spec_from_file_location("bio_timeline", Path(__file__).with_name("timeline.py"))
+            m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); sys.modules["bio_timeline"] = m
+        return m.hub_panel()
+    except Exception as e:   # noqa: BLE001
+        return f"<p>On the app — by day: not drawn ({html.escape(type(e).__name__)})</p>"
 
 
 def serve(port):
     import functools, http.server
     OUT.mkdir(parents=True, exist_ok=True); hub()
+
+    def keep_fresh():   # LTT: the timeline panel stays current while no run is writing the hub
+        while True:
+            time.sleep(60)
+            try:
+                hub()
+            except Exception:  # noqa: BLE001
+                pass
+    threading.Thread(target=keep_fresh, daemon=True).start()
 
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
@@ -301,6 +324,10 @@ def selftest():
         h = (live / "index.html").read_text(encoding="utf-8")
         chk("hub lists every run", all(s in h for s in ("self pass", "self fail", "self attach", "self missing")))
         chk("hub: no queue link until the Dispatcher wrote dispatch.html (W5b)", 'href="dispatch.html"' not in h)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("tl_selftest", Path(__file__).with_name("timeline.py")); tl = importlib.util.module_from_spec(spec); spec.loader.exec_module(tl)
+        st, dts = tl.fx()
+        chk("hub: the app timeline panel draws (LTT, fixtures)", "On the app — by day" in tl.panel(tl.build(data={"schema": 1, "rows": [{"date": "2026-12-21", "what": "x", "steps": ["B"]}]}, steps=st, dates=dts)))
         (live / "dispatch.html").write_text("x", encoding="utf-8"); hub(live)
         chk("hub links the queue page once it exists (W5b)", 'href="dispatch.html"' in (live / "index.html").read_text(encoding="utf-8"))
     print(("PASS" if ok else "FAIL") + ": live selftest")
