@@ -201,7 +201,7 @@ CSS = """<style>
 .tl .tl-dbg{grid-area:auto/1/auto/-1;font:.8125rem/1.4 ui-monospace,Consolas,monospace;color:var(--tl-mut);overflow-wrap:anywhere}
 .tl .tl-err{color:var(--tl-red);font-size:.875rem}
 @media(min-width:720px){.tl li{grid-template-columns:9.5rem minmax(0,44rem) minmax(8rem,1fr);grid-template-areas:"date what state" "date steps state"}
-  .tl .tl-state{text-align:left;white-space:normal}.tl .tl-new{display:inline;margin-left:.35rem}}
+  .tl .tl-state{text-align:left;white-space:normal}.tl .tl-new{margin-top:.1rem}}
 </style>"""
 
 DEBUG_JS = """<script>(function(){var m=/[?&]debug=([^&#]*)/.exec(location.search),v=m?decodeURIComponent(m[1]).split(','):[];
