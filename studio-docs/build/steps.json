@@ -1684,7 +1684,7 @@
    "chat": "Bio · Fix · SS4 overlay anchor",
    "status": "done",
    "needs": ["SPM"],
-   "unblocks": [],
+   "unblocks": ["D16"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Art": "pass"},
    "check": null,
@@ -1699,6 +1699,30 @@
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · SS4 overlay anchor", "by": "Aaditya", "start": "2026-12-20 09:59", "end": "2026-12-20 10:05", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-ss4, not R1b's folder; lock lane, no GPU); open run; start HEAD 475bba7 (= origin/main, tree clean); bfafa14 + 475bba7 on origin; lock free (released by SPM); checks on 475bba7 green (04:29 UTC); no other lock-lane run open. Fix applied, selftests + SS4 stills preview (scratch render folder, R1b final frames read only), G-Art + G-Eng fresh reviewers pass; lock released after CI; checks 156075585698 green on 0eb2ecb → lock released"}],
    "run": {"on": "Code", "why": "takes the build lock: changes tools, runs the checks, pushes"}
+  },
+  {
+   "id": "D16",
+   "title": "D16 day-16/17 scene values — sc-E00.01.04 and sc-E05.02.01 agree (owner pick: day-16 mesoderm 0.85, the sc-E05.02.01 values), HANDOVER blend gone",
+   "type": "Fix",
+   "chat": "Bio · Fix · S15 day-16 scene",
+   "status": "in progress",
+   "needs": ["SS4A"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Sci": "open", "G-Art": "open", "G-Eng": "open"},
+   "check": null,
+   "decisions": [],
+   "prompt": null,
+   "log": "—",
+   "todo": [
+    "From the R1a row to-do + the owner pick of 20 Dec (R1b run note, c5d85f2): content/E/scenes sc-E00.01.04 takes sc-E05.02.01's day-16 and day-17 values (size 0.4 mm, mesoderm 0.85 / 0.97, endoderm 0.92 / 0.99, pear 0.30 / 0.35); owner chose the full align in this chat (every shot after day ~15.2 changes, not only S15 + S11)",
+    "tools/look-dev/disc.py: drop the HANDOVER blend once the files agree; optional (S14 SHOULD): focus follows the disc through the push-in",
+    "scene-check + selftests; preview stills of S15 + S11 (scratch folder, never out/render or the render queue; no finals); G-Sci + G-Art + G-Eng by fresh reviewers; D-entry; CI green; release the lock; R1b line (shots needing new stills + gates, runner restart)"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · S15 day-16 scene", "by": "Aaditya", "start": "2026-12-20 12:21", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-d16, not R1b's folder; lock lane, no GPU beyond preview stills); open run; start HEAD f43d7f5 (= origin/main, tree clean; includes 5187d40 + c5d85f2); lock free on origin (released by SS4A); CI: newest finished checks run green on 0eb2ecb, every newer commit docs-only (R1b run notes steps.json / render.json, SS4A lock release, owner pick) — owner gate tweak, in-progress runs not awaited; no other lock-lane run open; render queue and out/render untouched"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes content and tools, runs the checks, pushes"}
   },
   {
    "id": "R1b",
