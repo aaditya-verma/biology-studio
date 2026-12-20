@@ -1697,7 +1697,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · SS4 overlay anchor", "by": "Aaditya", "start": "2026-12-20 09:59", "end": "2026-12-20 10:05", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-ss4, not R1b's folder; lock lane, no GPU); open run; start HEAD 475bba7 (= origin/main, tree clean); bfafa14 + 475bba7 on origin; lock free (released by SPM); checks on 475bba7 green (04:29 UTC); no other lock-lane run open. Fix applied, selftests + SS4 stills preview (scratch render folder, R1b final frames read only), G-Art + G-Eng fresh reviewers pass; lock released after CI"}],
+   "runs": [{"chat": "Bio · Fix · SS4 overlay anchor", "by": "Aaditya", "start": "2026-12-20 09:59", "end": "2026-12-20 10:05", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-ss4, not R1b's folder; lock lane, no GPU); open run; start HEAD 475bba7 (= origin/main, tree clean); bfafa14 + 475bba7 on origin; lock free (released by SPM); checks on 475bba7 green (04:29 UTC); no other lock-lane run open. Fix applied, selftests + SS4 stills preview (scratch render folder, R1b final frames read only), G-Art + G-Eng fresh reviewers pass; lock released after CI; checks 156075585698 green on 0eb2ecb → lock released"}],
    "run": {"on": "Code", "why": "takes the build lock: changes tools, runs the checks, pushes"}
   },
   {
