@@ -1,6 +1,6 @@
 # Setup guide — run Biology Studio on a second laptop
 
-*(Purpose: §0 = the reviewer's zero-setup start; §0a–§8 = full setup for a collaborator's Windows + NVIDIA laptop, and how two people share the project. Updated: 15 Dec 2026 · Bio · Fix · R1a end duties (§5 step 6: Playwright's browser not installed on the new laptop; Edge used). Before: 14 Dec 2026 · Bio · Fix · laptop move (§5: new laptop E: Studio home, Python 3.12, Blender 4.5 LTS, PyTorch cu128, conda terms, FFmpeg from a normal window, PowerShell vs Anaconda Prompt). Before: 22 Nov 2026 · Bio · Build · U2 part 2 — §6a: sync.bat lock guard (`--lock-ok`, staged-only commit, D-087) + trouble row. Before: 22 Nov 2026 · Bio · Fix · CI guard — §6a: sync.bat pre-push guard, ci.bat CI status (D-083). Before: 22 Nov 2026 · Bio · Research · X1 Ch 13 — §3 + §5 step 2: private `references\` folder in Studio home that chats stage from (D-069). Before: 21 Nov 2026 · Bio · Build · H2 reviewer mode — §0 Reviewer: start here (D-060, D-061). Before: 17 Nov 2026 · Bio · Build · H1 shared repo — repo live, §6a commit route (D-027).)*
+*(Purpose: §0 = the reviewer's zero-setup start; §0a–§8 = full setup for a collaborator's Windows + NVIDIA laptop, and how two people share the project. Updated: 20 Dec 2026 · Bio · Fix · owner answers 19 Dec (§0 + §0a: Drive is view-only for now — renders/ Commenter, research/ Viewer, the rest by link; H1.q4). Before: 15 Dec 2026 · Bio · Fix · R1a end duties (§5 step 6: Playwright's browser not installed on the new laptop; Edge used). Before: 14 Dec 2026 · Bio · Fix · laptop move (§5: new laptop E: Studio home, Python 3.12, Blender 4.5 LTS, PyTorch cu128, conda terms, FFmpeg from a normal window, PowerShell vs Anaconda Prompt). Before: 22 Nov 2026 · Bio · Build · U2 part 2 — §6a: sync.bat lock guard (`--lock-ok`, staged-only commit, D-087) + trouble row. Before: 22 Nov 2026 · Bio · Fix · CI guard — §6a: sync.bat pre-push guard, ci.bat CI status (D-083). Before: 22 Nov 2026 · Bio · Research · X1 Ch 13 — §3 + §5 step 2: private `references\` folder in Studio home that chats stage from (D-069). Before: 21 Nov 2026 · Bio · Build · H2 reviewer mode — §0 Reviewer: start here (D-060, D-061). Before: 17 Nov 2026 · Bio · Build · H1 shared repo — repo live, §6a commit route (D-027).)*
 
 **Reviewing only?** Read **§0** and stop there — nothing to install.
 
@@ -25,6 +25,8 @@
 - Feedback on GitHub is **public**. Write as you would on a public page: no patient details, and **don't paste book text or figures** — a chapter and page number is enough (RULES §G).
 - Your email address is not in the app or the repo.
 - Something general (the app, a screen, an idea)? Review → My feedback → **Send general feedback**.
+- **Your devices:** phone, tablet and laptop all work — the same address, no install needed.
+- **Drive (links in Aaditya's email):** **renders/** — you can comment (shared with your name); **research/** — you can view (shared with your name); **audio/, assets/, index/, backup/** — anyone with the link can view. The book folder is private (copyright). You can't change files in Drive; that is on purpose for now.
 
 **If something looks wrong**
 | You see | Do this |
@@ -44,7 +46,7 @@
 | **Project docs** (plans, rules, status…) | One copy in the private GitHub repo `aaditya-verma/biology-studio`, folder `studio-docs/`; each person's Claude Project reads it via **GitHub → Sync now** | Chats change docs only by a git commit (§6a). |
 | **Claude Project** | Each person has their **own** Project "Biology Studio" with the same custom instructions | Sharing one Project needs a Claude Team plan (paid option in D-025). |
 | **Code + tool kits** | GitHub repo `biology-studio` (`tools/`, later the app) | Owner adds you as a collaborator. |
-| **Media** (renders, audio, research files, index data) | Owner's Google Drive folders shared with you as **Editor** | Folder name today: *Embryo Studio* (may be renamed *Biology Studio*). |
+| **Media** (renders, audio, research files, index data) | Owner's Google Drive folders: today renders/ **Commenter**, research/ **Viewer**, audio/ assets/ index/ backup/ view by link (owner's choice, 19 Dec 2026, H1.q4). **Before any laptop render setup (§5), the owner upgrades renders/ + backup/ to Editor** | Folder name today: *Embryo Studio* (may be renamed *Biology Studio*). |
 | **The book (Langman 14e PDF)** | **Not shared.** Use your own licensed copy, kept private in your own Drive | Copyright (D-005). Only derived data (index, maps) is shared. |
 | **Heavy apps + model weights** | Installed on each laptop; never in the repo | Blender, ComfyUI, TTS voices (RULES F4). |
 | **Who decides** | The owner logs decisions (DECISIONS) and passes G-Owner | You propose; your chats end with a handoff the owner can act on. |

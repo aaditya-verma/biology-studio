@@ -30,6 +30,11 @@ Checks steps.json against the rules the app's #progress page also uses (src/js/1
                         / . _ + \\ : @ = or a camelCase hump) may split mid-word on #progress=plan/board at 640×360 with 125–200 % text;
                         GLOSSARY terms (bold or backticked) and numbers are exempt (warning — approximates layout-check midword, §7);
                         --todo-tokens also checks to-do lines (step page only), one warning per step
+  render safety ....... (I11, D-132, DSK.q-LOOK) while a GPU-lane step (uses gpu, no build lock) has an open run, a lock-lane change to
+                        tools/look-dev/, content/E/episodes/*/render.json or tools/render-queue/: in the last commit when its message names
+                        a lock step's chat (not the render chat, not starting with the render step's id) and it was made after the run opened
+                        = error (`I11-ok <step>` in the message, for a change the render chat asked for = warning); in the working tree while
+                        STATUS's lock is held = warning. The GPU-lane render chat passes --gpu-lane (or BIO_LANE=gpu) to skip it
 Warnings never fail the run unless --strict. Exit 1 on any error.
 
 Run from the repo root:
@@ -47,7 +52,7 @@ Run from the repo root:
   python tools/tracker/check.py --queue D:/Studio/handoff/queue.json   # W5b: also check the job queue (found by itself in a laptop clone)
 EDIT: vocabularies below (keep src/js/17-tracker.js TR_RULES in step — the in-app test compares them).
 """
-import argparse, copy, datetime as dt, json, math, re, shutil, subprocess, sys
+import argparse, copy, datetime as dt, json, math, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -188,6 +193,80 @@ def parse_lock(t):
     if d:
         when = dt.datetime.strptime(f"{d.group(1)} {d.group(2)}:{d.group(3)}", "%d %b %Y %H:%M").replace(tzinfo=dt.timezone(dt.timedelta(hours=5, minutes=30)))
     return m.group(1), when
+
+
+# EDIT (I11, D-132): the render's files that lock-lane chats leave alone while a render run is open
+RENDER_DIRS = ("tools/look-dev/", "tools/render-queue/")
+RENDER_JSON = re.compile(r"^content/E/episodes/[^/]+/render\.json$")
+
+
+def render_paths(files):
+    """Paths among `files` (repo-relative, / separators) that I11 guards."""
+    return [f for f in files if f.startswith(RENDER_DIRS) or RENDER_JSON.match(f)]
+
+
+def open_render_runs(doc):
+    """GPU-lane steps (uses gpu, no build lock) with an open run → [(id, chat, start text)]."""
+    out = []
+    for s in doc.get("steps", []):
+        if "gpu" not in (s.get("uses") or []) or s.get("lock"):
+            continue
+        for r in s.get("runs") or []:
+            if isinstance(r, dict) and r.get("start") and not r.get("end"):
+                out.append((s.get("id"), s.get("chat") or "", str(r["start"])))
+    return out
+
+
+def _git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=30)
+    if r.returncode:
+        raise OSError(r.stderr.strip())
+    return r.stdout
+
+
+RENDER_OK = re.compile(r"\bI11-ok\b")   # EDIT (D-132 c): a lock-lane commit the render chat asked for carries `I11-ok <render step id>` — a warning, not an error
+
+
+def render_guard(doc, lock=(None, None), git=_git):
+    """I11 / D-132 → (errors, warnings) for lock-lane changes to the render's files while a render run is open. git = injectable for the selftest.
+    Working tree = warning (the render chat may share the clone); last commit of a lock-lane chat = error, or a warning with `I11-ok`."""
+    runs = open_render_runs(doc)
+    if not runs:
+        return [], []
+    E, W = [], []
+    ids = ", ".join(f"{i} ({st})" for i, _, st in runs)
+    rids = [i for i, _, _ in runs if i]
+    rchats = [c for _, c, _ in runs if c]
+    lchats = [s.get("chat") for s in doc.get("steps", []) if s.get("lock") and s.get("chat")]
+    holder = lock[0] or ""
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    z = lambda t: [f for f in t.split("\0") if f]
+    try:
+        if holder and not any(c in holder for c in rchats):
+            files = z(git("diff", "--name-only", "-z", "HEAD")) + z(git("ls-files", "-o", "--exclude-standard", "-z"))
+            bad = render_paths(files)
+            dbg("render guard: working tree", files)
+            if bad:
+                W.append(f"render safety (I11): the build lock is held and the working tree changes {', '.join(sorted(set(bad)))} while render run {ids} is open — "
+                         "commit only if the GPU-lane render chat made these (D-132)")
+        msg = git("log", "-1", "--format=%B")
+        when = git("log", "-1", "--format=%cI").strip()
+        files = z(git("diff-tree", "--no-commit-id", "--name-only", "-r", "-z", "HEAD"))
+        bad = render_paths(files)
+        render_lane = any(c in msg for c in rchats) or any(re.match(rf"\s*{re.escape(i)}\b", msg) for i in rids)
+        lane = any(c in msg for c in lchats) and not render_lane
+        first = min(dt.datetime.strptime(st[:16], "%Y-%m-%d %H:%M").replace(tzinfo=ist) for _, _, st in runs)
+        after = dt.datetime.fromisoformat(when).astimezone(ist) >= first if when else True
+        dbg("render guard: last commit", files, "lock-lane" if lane else "other lane", when, first.isoformat())
+        if bad and lane and after:
+            t = f"render safety (I11): the last commit (a lock-lane chat) changes {', '.join(sorted(set(bad)))} while render run {ids} is open — only the GPU-lane render chat may edit these (D-132)"
+            if RENDER_OK.search(msg):
+                W.append(t + " · tagged I11-ok (asked for by the render chat)")
+            else:
+                E.append(t + "; if the render chat asked for it, the commit message carries `I11-ok <render step id>`")
+    except (OSError, subprocess.SubprocessError, ValueError) as ex:
+        dbg("render guard: git not available —", ex)
+    return E, W
 
 
 def derive_unblocks(steps):
@@ -1357,6 +1436,39 @@ def selftest(refs):
         n += 1
         ok += hit
         print(("PASS " if hit else "FAIL ") + name)
+    # I11 / D-132 render guard (git injected)
+    rdoc = {"steps": [
+        {"id": "R9", "chat": "Bio · Build · R9 render", "lock": False, "uses": ["gpu"], "runs": [{"start": "2026-12-18 10:25"}]},
+        {"id": "F9", "chat": "Bio · Fix · F9", "lock": True, "runs": []}]}
+
+    def fake(tree, msg, files, when="2026-12-20T10:00:00+05:30"):
+        def g(*a):
+            if a[0] == "diff":
+                return "\0".join(tree)
+            if a[0] == "ls-files":
+                return ""
+            if a[0] == "log":
+                return when if "%cI" in a[-1] else msg
+            return "\0".join(files)
+        return g
+    held = ("Aaditya · `Bio · Fix · F9` · 20 Dec 2026, 10:00 IST", None)
+    rj = "content/E/episodes/S1E01/render.json"
+    for name, d_, lk, g, want in (
+            ("render guard: lock-lane tree edit = warning only", rdoc, held, fake([rj], "x", []), "W"),
+            ("render guard: lock-lane commit tagged I11-ok = warning", rdoc, (None, None), fake([], "SS9: x I11-ok R9 (Bio · Fix · F9)", [rj]), "W"),
+            ("render guard: render step id first = render lane", rdoc, (None, None), fake([], "R9 part 2: re-key for Bio · Fix · F9", [rj]), False),
+            ("render guard: UTC commit after the run = error", rdoc, (None, None), fake([], "Bio · Fix · F9", [rj], "2026-12-18T05:00:00+00:00"), True),
+            ("render guard: lock-lane commit = error", rdoc, (None, None), fake([], "F9 (Bio · Fix · F9)", ["tools/look-dev/a.py"]), True),
+            ("render guard: render chat's commit = ok", rdoc, (None, None), fake([], "R9 (Bio · Build · R9 render)", [rj]), False),
+            ("render guard: commit before the run opened = ok", rdoc, (None, None), fake([], "Bio · Fix · F9", [rj], "2026-12-17T09:00:00+05:30"), False),
+            ("render guard: other paths = ok", rdoc, held, fake(["src/js/a.js"], "Bio · Fix · F9", ["src/js/a.js"]), False),
+            ("render guard: no open render run = ok", {"steps": [dict(rdoc["steps"][0], runs=[{"start": "2026-12-18 10:25", "end": "2026-12-19"}]), rdoc["steps"][1]]}, held, fake([rj], "Bio · Fix · F9", [rj]), False),
+            ("render guard: lock held by the render chat = ok", rdoc, ("Aaditya · `Bio · Build · R9 render` · 20 Dec 2026, 10:00 IST", None), fake([rj], "x", []), False)):
+        E3, W3 = render_guard(d_, lk, g)
+        hit = (bool(W3) and not E3) if want == "W" else (bool(E3) == want)
+        n += 1
+        ok += hit
+        print(("PASS " if hit else "FAIL ") + name)
     print(f"selftest {ok}/{n}")
     return ok == n
 
@@ -1378,6 +1490,7 @@ def main():
     ap.add_argument("--next", action="store_true", help="W2: print the schedule (rows, critical path, ranked inputs); with --write also STATUS § Next auto block")
     ap.add_argument("--todo-tokens", action="store_true", help="TTG: also warn on to-do words that may break mid-word (one warning per step)")
     ap.add_argument("--today", help="W2: plan from this date (YYYY-MM-DD, default today IST)")
+    ap.add_argument("--gpu-lane", action="store_true", help="I11: this is the GPU-lane render chat — skip the render-safety guard (also BIO_LANE=gpu)")
     ap.add_argument("--queue", help="W5b: path of Studio home handoff/queue.json (default: found from this clone's folder, or none)")
     a = ap.parse_args()
     DBG = a.debug
@@ -1419,6 +1532,10 @@ def main():
     E, W = check(doc, refs, a.only, lock, todo_tokens=a.todo_tokens)
     E += parity()
     W += check_queue(doc, find_queue(a.queue))[0]
+    if not (a.gpu_lane or os.environ.get("BIO_LANE", "").lower() == "gpu"):
+        E2, W2 = render_guard(doc, lock)
+        E += E2
+        W += W2
     if a.preview and not E:
         preview(doc, lock)
     if a.json:
