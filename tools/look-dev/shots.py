@@ -15,7 +15,7 @@ try:
 except ImportError:
     IN_BLENDER = False
 
-VERSION = "1.1"      # 1.1 (D16): cam_*.dof_track
+VERSION = "1.2"      # 1.1 (D16): cam_*.dof_track · 1.2: marked cell tinted to the meso token as it settles (R1b.q6)
 HERE = Path(__file__).resolve()
 REPO = HERE.parents[2]
 STUDIO_HOME = HERE.parents[4]
@@ -43,6 +43,7 @@ WORD = {"Germ layers": "germ", "Epiblast": "epiblast", "Hypoblast": "hypoblast",
         "Endoderm": "endoderm", "Mesoderm": "mesoderm", "Ectoderm": "ectoderm", "Primitive node": "node", "Notochord": "notochord",
         "Nucleus pulposus": "nucleus"}
 LAYERS = {"epi": ["EpiCells", "Epi"], "meso": ["MesoCells", "Meso", "MesoR"], "endo": ["EndoCells", "Endo", "EndoR"], "hypo": ["HypoCells", "Hypo", "HypoB"], "noto": ["NotoCells"]}
+MARKED_TINT, MARKED_TINT_IN = "meso", "mesoderm"      # EDIT (R1b.q6, D-129 e): the marked cell turns to this token as it settles in this layer; None = stays grey (ctx)
 
 
 # Blender directions of the body axes (adult segment: standing upright, its back toward -y)
@@ -722,8 +723,8 @@ def embryo_seg(scene, coll, seg, R, D, info, span, seed):
         obs[name] = ob
     cells = {}
 
-    def free_cell(name, token, r, glow=0.0, outlined=False):
-        m = S.glass_cells(name, token, None, None, sss=0.6, outlined=outlined)
+    def free_cell(name, token, r, glow=0.0, outlined=False, token_b=None):
+        m = S.glass_cells(name, token, token_b, None, sss=0.6, outlined=outlined)
         S.set_values(m, dim=0.0)
         lift = m.node_tree.nodes["Principled BSDF"]
         if not outlined:
@@ -736,7 +737,7 @@ def embryo_seg(scene, coll, seg, R, D, info, span, seed):
         cells[name] = (ob, r)
         return ob
     if seg.get("cell") is not None:
-        free_cell("MarkedCell", "ctx", D.MARKED_R)
+        free_cell("MarkedCell", "ctx", D.MARKED_R, token_b=MARKED_TINT)      # grey while it is an epiblast cell, the layer it joins once it settles (R1b.q6)
     ghosts = R["trace"]["ghosts"] if seg.get("ghosts") else []
     for i, _g in enumerate(ghosts):
         free_cell(f"EarlyCell{i}", "ctx", D.GHOST_R)
@@ -783,6 +784,15 @@ def embryo_seg(scene, coll, seg, R, D, info, span, seed):
         sx = 1 - 0.34 * squash
         ob.scale = (sx, sx, 1 + 0.55 * squash)
 
+    def marked_tint(day):
+        """0 -> 1 as the marked cell settles: from the trace key before its first `in: mesoderm` key to that key (t-meso: 15.93 -> 16)"""
+        K = R["trace"]["t-meso"]
+        i = next((k for k, q in enumerate(K) if q["in"] == MARKED_TINT_IN), None)
+        if i is None or MARKED_TINT is None:
+            return 0.0
+        a, b = K[max(0, i - 1)]["day"], K[i]["day"]
+        return float(D.smooth((day - a) / max(1e-6, b - a)))
+
     def cell_at(f, t):
         """(position, shown 0..1, day) of the marked cell at segment share f, shot time t"""
         day = track(day_v, f)
@@ -828,9 +838,10 @@ def embryo_seg(scene, coll, seg, R, D, info, span, seed):
             put("MarkedCell", p, sq)
             for o in (cells["MarkedCell"][0],):
                 o.hide_render = show < 0.5
-            S.set_values(cells["MarkedCell"][0].data.materials[0], dim=1 - show if show < 1 else 0)
+            S.set_values(cells["MarkedCell"][0].data.materials[0], dim=1 - show if show < 1 else 0, mix=marked_tint(seg.get("cell_day", track(day_v, f))))
             st["cells"]["cell"] = p
             st["cell_show"] = show
+            st["cell_tint"] = round(marked_tint(seg.get("cell_day", track(day_v, f))), 3)      # debug: 0 grey .. 1 meso (R1b.q6)
         for i, g in enumerate(ghosts):
             p, where = d.trace(g, day)
             p = on_cut(p, D.GHOST_R)
