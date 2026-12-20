@@ -150,6 +150,38 @@
    "answer": 0,
    "why": "Parietal-layer cells line the cavity walls; visceral-layer cells cover the organs; the gut's inner lining is endoderm.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "Label the sheets that line the body cavity and hang the gut on this slice across the trunk.",
+   "show": {
+    "day": 28,
+    "view": "slice"
+   },
+   "pins": [
+    {
+     "at": "mesentery",
+     "answer": 0
+    },
+    {
+     "at": "parietal",
+     "answer": 1
+    },
+    {
+     "at": "visceral",
+     "answer": 2
+    }
+   ],
+   "options": [
+    "Dorsal mesentery",
+    "Parietal layer",
+    "Visceral layer",
+    "Ventral mesentery"
+   ],
+   "alt": "Day 28 slice across the trunk. Pin 1 is a double sheet running from the back wall down to the gut tube, pin 2 the sheet lining the body wall, pin 3 the sheet wrapped round the gut.",
+   "why": "The parietal layer lines the body wall and the visceral layer covers the gut; where they meet at the back, a double sheet of visceral layer, the dorsal mesentery, hangs the gut. This slice is mid-trunk, further toward the tail than the stomach and upper duodenum, so there is no ventral mesentery here.",
+   "tests": "objective"
   }
  ],
  "adult": "These become the adult peritoneum, pleura and pericardium, and the mesenteries that carry the gut's vessels and nerves [f1,f2,f6].",
@@ -180,41 +212,12 @@
   "date": "21 Nov 2026"
  },
  "review": {
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "m1": "ok",
-    "m2": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 1, batch C)). Pass."
-  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5a2 G-Sci reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -255,14 +258,44 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 1, batch C)). Pass."
+   "notes": "V5a part 2 (Try it + 3D drill on sc-E07.01.01): body, facts, misconceptions, adult and Remember byte-identical to before and re-checked vs Langman E06.02, E07.01–E07.03, E07.06; every pin, tracer end and drill answer checked against the scene geometry on its show day. Delta rounds 2–3 re-checked the reworded drill lines."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "V5a2 G-Learn reviewer agents (rounds 1–3)",
+   "date": "20 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "V5a part 2: the new drill can only be answered by looking at the 3D slice (D-065: right option not in prompt/alt, no earlier why settles a later check, array order). Round 1 failed E07.01.01 q5 + E07.02.02 trace/q2, round 2 E07.02.02 q2; fixed and re-read in round 3."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "role": "QA",
+   "agent": "V5a2 G-A11y reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -270,7 +303,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "V5a part 2: drill alts / item texts describe what is on screen in plain words (alt ≤ 40 words, items ≤ 25), never name the right option; pins + label list read by screen reader; keyboard drills as V2/V3; viewer loft Labels tab + header band verified."
   }
  },
  "log": [
@@ -333,6 +366,20 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2: Try it = sc-E07.01.01 (day 28) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, every line ok); status draft → reviewed",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E07.01.01",
+  "day": 28
+ }
 }

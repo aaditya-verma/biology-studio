@@ -1353,6 +1353,103 @@
     "facts.0.mark": "✔✔"
    },
    "expect": "E-mark"
+  },
+  {
+   "name": "loft label: pin not drawn that day (V5a)",
+   "set": {
+    "scene": {
+     "id": "sc-E07.01.01",
+     "day": 21
+    },
+    "checks.2": {
+     "id": "q3",
+     "type": "label",
+     "prompt": "Label it.",
+     "why": "Because.",
+     "tests": "objective",
+     "show": {
+      "day": 21,
+      "view": "slice"
+     },
+     "pins": [
+      {
+       "at": "mesentery",
+       "answer": 0
+      },
+      {
+       "at": "parietal",
+       "answer": 1
+      }
+     ],
+     "options": [
+      "Dorsal mesentery",
+      "Parietal layer",
+      "Visceral layer"
+     ],
+     "alt": "A slice across the trunk with two pins."
+    }
+   },
+   "expect": "E-drill"
+  },
+  {
+   "name": "loft trace: ends not a loft outline (V5a)",
+   "set": {
+    "scene": {
+     "id": "sc-E07.01.01",
+     "day": 21
+    },
+    "checks.2": {
+     "id": "q3",
+     "type": "trace",
+     "prompt": "Follow the marked cell. Where does it end up?",
+     "why": "Because.",
+     "tests": "objective",
+     "tracer": "t-visceral",
+     "show": {
+      "day": 18,
+      "view": "slice"
+     },
+     "options": [
+      "Body wall",
+      "Gut wall",
+      "Somite"
+     ],
+     "answer": 1,
+     "alt": "A cell in the lower half of the outer strip moves toward the midline as the sides fold.",
+     "ends": "mesoderm"
+    }
+   },
+   "expect": "E-check"
+  },
+  {
+   "name": "loft trace: ends ≠ the path's end (V5a)",
+   "set": {
+    "scene": {
+     "id": "sc-E07.01.01",
+     "day": 21
+    },
+    "checks.2": {
+     "id": "q3",
+     "type": "trace",
+     "prompt": "Follow the marked cell. Where does it end up?",
+     "why": "Because.",
+     "tests": "objective",
+     "tracer": "t-visceral",
+     "show": {
+      "day": 18,
+      "view": "slice"
+     },
+     "options": [
+      "Body wall",
+      "Gut wall",
+      "Somite"
+     ],
+     "answer": 1,
+     "alt": "A cell in the lower half of the outer strip moves toward the midline as the sides fold.",
+     "ends": "parietal"
+    }
+   },
+   "expect": "E-drill"
   }
  ]
 }

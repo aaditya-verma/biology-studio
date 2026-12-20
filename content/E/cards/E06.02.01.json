@@ -140,6 +140,38 @@
    "why": "The outer layer of the lateral plate makes limb bones and connective tissue; somites add only the limb muscles.",
    "tests": "objective",
    "refutes": "m1"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "Label the three strips of mesoderm on this slice across the trunk.",
+   "show": {
+    "day": 18,
+    "view": "slice"
+   },
+   "pins": [
+    {
+     "at": "intermediate",
+     "answer": 1
+    },
+    {
+     "at": "parietal",
+     "answer": 2
+    },
+    {
+     "at": "paraxial",
+     "answer": 0
+    }
+   ],
+   "options": [
+    "Paraxial mesoderm",
+    "Intermediate mesoderm",
+    "Lateral plate",
+    "Notochord"
+   ],
+   "alt": "Day 18 slice across the trunk. From a midline rod outward, between top and bottom layers: a thick block, a narrow strip, a thin outer sheet. Pin 1 the strip, pin 2 the sheet, pin 3 the block.",
+   "why": "Beside the midline the mesoderm is thick (paraxial mesoderm); further out it is thin (the lateral plate); the narrow intermediate strip links the two. The midline rod is the notochord, not one of the strips.",
+   "tests": "objective"
   }
  ],
  "adult": "These strips become the kidneys and gonads [f5], the limb skeleton and sternum [f7], and the gut wall [f8].",
@@ -174,41 +206,12 @@
   "date": "21 Nov 2026"
  },
  "review": {
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "m1": "ok",
-    "m2": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 4, batch A)). Pass."
-  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5a2 G-Sci reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -249,14 +252,44 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 4, batch A)). Pass."
+   "notes": "V5a part 2 (Try it + 3D drill on sc-E07.01.01): body, facts, misconceptions, adult and Remember byte-identical to before and re-checked vs Langman E06.02, E07.01–E07.03, E07.06; every pin, tracer end and drill answer checked against the scene geometry on its show day. Delta rounds 2–3 re-checked the reworded drill lines."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "V5a2 G-Learn reviewer agents (rounds 1–3)",
+   "date": "20 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "V5a part 2: the new drill can only be answered by looking at the 3D slice (D-065: right option not in prompt/alt, no earlier why settles a later check, array order). Round 1 failed E07.01.01 q5 + E07.02.02 trace/q2, round 2 E07.02.02 q2; fixed and re-read in round 3."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "role": "QA",
+   "agent": "V5a2 G-A11y reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -264,7 +297,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "V5a part 2: drill alts / item texts describe what is on screen in plain words (alt ≤ 40 words, items ≤ 25), never name the right option; pins + label list read by screen reader; keyboard drills as V2/V3; viewer loft Labels tab + header band verified."
   }
  },
  "log": [
@@ -382,6 +415,20 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2: Try it = sc-E07.01.01 (day 18) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, every line ok); status draft → reviewed",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E07.01.01",
+  "day": 18
+ }
 }

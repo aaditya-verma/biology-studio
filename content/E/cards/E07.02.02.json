@@ -87,6 +87,28 @@
  ],
  "checks": [
   {
+   "id": "q4",
+   "type": "trace",
+   "prompt": "Follow the marked cell from day 18 to day 28. Where does it end up?",
+   "tracer": "t-visceral",
+   "show": {
+    "day": 18,
+    "view": "slice"
+   },
+   "options": [
+    "Body wall",
+    "Gut wall",
+    "Somite",
+    "Neural tube"
+   ],
+   "answer": 1,
+   "ends": "visceral",
+   "alt": "A cell in the lower half of the outer mesoderm strip, at one side. From day 18 to day 28 the sides fold under the body and the cell moves toward the midline.",
+   "why": "The cell is in the visceral (splanchnic) layer. With the endoderm it forms the splanchnopleure, which rolls in with the gut and builds the gut wall.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
    "id": "q3",
    "type": "mcq",
    "prompt": "Which forms the lateral body-wall folds during folding?",
@@ -118,15 +140,15 @@
   {
    "id": "q2",
    "type": "mcq",
-   "prompt": "A mesoderm layer lies against the endoderm and runs on over the yolk sac. With the endoderm, what does it build?",
+   "prompt": "A mesoderm layer runs on over the amnion. What does it help build?",
    "options": [
     "The body wall",
     "The gut wall",
     "The somites",
     "The neural tube"
    ],
-   "answer": 1,
-   "why": "That is the visceral layer; with the endoderm it is the splanchnopleure, the gut wall.",
+   "answer": 0,
+   "why": "That is the parietal layer, which runs on over the amnion; it helps build the body wall, not the gut wall.",
    "tests": "objective",
    "refutes": "m2"
   }
@@ -145,7 +167,7 @@
   },
   {
    "id": "r3",
-   "q": "Over which sac does each layer run on?",
+   "q": "Over which sac does each layer run?",
    "a": "Parietal layer over the amnion (the fluid sac round the embryo); visceral layer over the yolk sac [f1,f3]."
   }
  ],
@@ -161,41 +183,12 @@
   "date": "21 Nov 2026"
  },
  "review": {
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 6, batch A)",
-   "date": "21 Nov 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q3": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "m1": "ok",
-    "m2": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Round-5 fix landed: m1 says 'future spinal cord', no neural tube. Fresh pass: General 90/90, mesoderm/ectoderm/endoderm glossed, somatopleure and splanchnopleure taught; run order q3,q1,q2 has no give-away; r3 glosses amnion. Pass."
-  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 6, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "V5a2 G-Sci reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -231,14 +224,44 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Round-3 m1 edit ('future spinal cord') correct. f1–f4 ✔✔ R06 CS9, f5 ✔ match dossier E07.02.02; body, adult, r1–r3 carried. Nothing left."
+   "notes": "V5a part 2 (Try it + 3D drill on sc-E07.01.01): body, facts, misconceptions, adult and Remember byte-identical to before and re-checked vs Langman E06.02, E07.01–E07.03, E07.06; every pin, tracer end and drill answer checked against the scene geometry on its show day. Delta rounds 2–3 re-checked the reworded drill lines."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "V5a2 G-Learn reviewer agents (rounds 1–3)",
+   "date": "20 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q4": "ok",
+    "q3": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "V5a part 2: the new drill can only be answered by looking at the 3D slice (D-065: right option not in prompt/alt, no earlier why settles a later check, array order). Round 1 failed E07.01.01 q5 + E07.02.02 trace/q2, round 2 E07.02.02 q2; fixed and re-read in round 3."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "agent": "V5a2 G-A11y reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -246,7 +269,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon; no unlabelled visual. Checks mcq/order only. No colour-only cues. Audit: no findings."
+   "notes": "V5a part 2: drill alts / item texts describe what is on screen in plain words (alt ≤ 40 words, items ≤ 25), never name the right option; pins + label list read by screen reader; keyboard drills as V2/V3; viewer loft Labels tab + header band verified."
   }
  },
  "log": [
@@ -374,6 +397,20 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2: Try it = sc-E07.01.01 (day 24) + 3D drill q4 trace; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, every line ok); status draft → reviewed",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E07.01.01",
+  "day": 24
+ }
 }

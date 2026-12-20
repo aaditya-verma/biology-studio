@@ -111,6 +111,13 @@ function layoutAudit2(root,ctrls,TAP,clipTo,vis,name){
   // 11. slider-label: a slider's tick labels stay inside the slider's own box
   root.querySelectorAll('.vw-keys,[data-slider-ticks]').forEach(k=>{if(!vis(k))return;const rg=k.closest('.vw-range,[data-slider]')||k.parentElement;const inp=rg&&rg.querySelector('input[type=range]');if(!inp||!vis(inp))return;
     const q=inp.getBoundingClientRect();[...k.children].filter(vis).forEach(sp=>{const r=sp.getBoundingClientRect();if(r.left<q.left-1||r.right>q.right+1)out.push({kind:'slider-label',what:name(sp)+' sits '+Math.round(Math.max(q.left-r.left,r.right-q.right))+'px outside '+name(inp)});});});
+  // 11b. slider-crowd (V5a part 2, owner phone test): two shown day-tick labels closer than CONFIG.viewer.keyGap − 2 px (d18–d22 crowded on a phone)
+  root.querySelectorAll('.vw-keys').forEach(k=>{if(!vis(k))return;const G=((window.CONFIG&&CONFIG.viewer&&CONFIG.viewer.keyGap)||12)-2;
+    const R=[...k.children].filter(sp=>vis(sp)&&!sp.classList.contains('kh')).map(sp=>({sp,r:sp.getBoundingClientRect()})).sort((a,b)=>a.r.left-b.r.left);
+    for(let i=1;i<R.length;i++){const g=R[i].r.left-R[i-1].r.right;if(g<G)out.push({kind:'slider-crowd',what:name(R[i-1].sp)+' and '+name(R[i].sp)+' are '+Math.round(g)+'px apart (< '+G+')'});}});
+  // 11c. label-clip (V5a part 2): a shown 3D label lies under the sticky header (the page scrolled the stage's top under it)
+  {const hd=document.querySelector('header.top');if(hd&&vis(hd)){const hr=hd.getBoundingClientRect();root.querySelectorAll('.vw-stage .vw-lb:not(.hidden),.vw-stage .vw-pin:not(.hidden)').forEach(el=>{if(!vis(el))return;const r=el.getBoundingClientRect();
+    if(r.bottom>0&&r.top<hr.bottom-1&&r.right>hr.left&&r.left<hr.right)out.push({kind:'label-clip',what:name(el)+' sits under the header ('+Math.round(hr.bottom-r.top)+'px)'});});}}
   // 12. stage-collide: on a 3D stage, a shown label touches another label, the stamp, the notes line, the axis gizmo or the scale bar
   root.querySelectorAll('.vw-stage').forEach(st=>{if(!vis(st))return;const shown=el=>vis(el)&&!el.classList.contains('hidden');
     const L=[...st.querySelectorAll('.vw-lb,.vw-pin')].filter(shown).map(el=>({el,r:el.getBoundingClientRect()}));

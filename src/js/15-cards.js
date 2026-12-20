@@ -209,8 +209,18 @@ function sceneAnchors(S){const out=new Set();
     else if(k==='axes')['cranial','caudal','left','right','dorsal','ventral'].forEach(a=>out.add('axis-'+a));
     else if(k==='planes')(p.planes||[]).forEach(pl=>out.add('plane-'+pl.id));
     else if(k==='ruler')out.add('ruler');
-    else if(k==='tracer')out.add('tracer-'+p.id);}
+    else if(k==='tracer')out.add('tracer-'+p.id);
+    else if(k==='loft')(p.outlines||[]).forEach(o=>out.add(String(o.id)));}   // V5a part 2: loft outline ids (pieces + spaces), scene-spec §7
   return out;}
+/* loftPresent: does loft outline `id` have a shape on `day`? (= loftShapeAt() in 14-scene3d.mjs; = loft_present() in card-check) — null: not a loft outline */
+function loftPresent(S,id,day){for(const p of S.parts||[]){if(p.kind!=='loft')continue;const ol=(p.outlines||[]).find(o=>o.id===id);if(!ol)continue;
+    const K=ol.keys||{},days=(S.days||[]).map(k=>k.day).filter(cdNum);if(!days.length||!cdNum(day))return null;
+    const at=d=>{let v;for(const kd of days){if(kd>d+1e-9)break;if(Object.prototype.hasOwnProperty.call(K,String(kd)))v=K[String(kd)];}return v||null;};
+    const lo=days.filter(kd=>kd<=day+1e-9),hi=days.filter(kd=>kd>day+1e-9),a=lo.length?lo[lo.length-1]:days[0],b=hi.length?hi[0]:days[days.length-1];
+    let u=b===a?0:(day-a)/(b-a);u=u*u*(3-2*u);const A=at(a),B=at(b);if(A&&B)return true;const k=A?1-u:u;return !!(A||B)&&k>=0.02;}
+  return null;}
+/* loftIds: the loft's outline ids when the scene has no disc (a tracer rides a loft outline, scene-spec §6) — else null */
+function loftIds(S){const P=S?S.parts||[]:[];if(P.some(p=>p.kind==='disc'))return null;const L=P.find(p=>p.kind==='loft');return L?(L.outlines||[]).map(o=>String(o.id)):null;}
 /* same maths as viewAngle() in 14-scene3d.mjs (the engine may not be loaded in Studio) */
 function cdViewAngle(a1,e1,a2,e2){const B=(az,el)=>{const a=az*Math.PI/180,e=el*Math.PI/180,b=[Math.cos(e)*Math.cos(a),Math.cos(e)*Math.sin(a),Math.sin(e)],n=Math.hypot(b[1],b[0])||1,r=[-b[1]/n,b[0]/n,0];
   return [r,[b[1]*r[2]-b[2]*r[1],b[2]*r[0]-b[0]*r[2],b[0]*r[1]-b[1]*r[0]],b];};const A=B(a1,e1),C=B(a2,e2);let tr=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)tr+=A[i][j]*C[i][j];
@@ -242,7 +252,7 @@ function drillRules(q,qid,ty,opts,S,E){const D=CARD_RULES.drill,[lo,hi]=CARD_RUL
     else if(new Set(opts).size!==opts.length)E('E-check',qid,'options repeat — exactly one right answer');
     else if(S){for(const o of opts)if(!(S.days[0].day<=o&&o<=S.days[S.days.length-1].day))E('E-drill',qid,`day option ${o} outside the scene's days`);
       const a=q.answer,sd=obj(q.show)?q.show.day:null;if(isInt(a)&&a>=0&&a<opts.length&&cdNum(sd)&&opts[a]!==sd)E('E-drill',qid,`the right option (day ${opts[a]}) is not the day shown (${sd})`);}}
-  else if(ty==='trace'){showRules(q.show,S,qid,E);alt();const TI=CARD_RULES.traceIn,tid=q.tracer;   // V3 (D-075): where does the marked cell end up?
+  else if(ty==='trace'){showRules(q.show,S,qid,E);alt();const LI=loftIds(S),TI=LI||CARD_RULES.traceIn,tid=q.tracer;   // a loft scene: ends in one of its outlines (D-125 f)   // V3 (D-075): where does the marked cell end up?
     const T=S?(S.parts||[]).find(p=>p.kind==='tracer'&&p.id===tid)||null:null;
     if(!(typeof tid==='string'&&tid.trim()))E('E-check',qid,'tracer must be the id of a scene tracer part');else if(S&&!T)E('E-drill',qid,`tracer ${tid} is not a tracer part of ${S.id}`);
     if(!TI.includes(q.ends))E('E-check',qid,`ends must be where the path ends: ${TI.join(' · ')}`);
@@ -250,7 +260,7 @@ function drillRules(q,qid,ty,opts,S,E){const D=CARD_RULES.drill,[lo,hi]=CARD_RUL
     const P=T&&Array.isArray(T.path)?T.path:[],sd=obj(q.show)?q.show.day:null;
     if(P.length&&P.every(k=>cdNum(k.day))&&cdNum(sd)){
       if(!(P[0].day<=sd&&sd<=P[P.length-1].day))E('E-drill',qid,`show.day ${sd} outside the path's days`);
-      else{const at=P.filter(k=>k.day<=sd+1e-9).pop();if(at.in!=='epiblast')E('E-drill',qid,`on show.day ${sd} the cell has already left the epiblast`);}
+      else{const at=P.filter(k=>k.day<=sd+1e-9).pop();if(!LI&&at.in!=='epiblast')E('E-drill',qid,`on show.day ${sd} the cell has already left the epiblast`);}
       if(TI.includes(q.ends)&&P[P.length-1].in!==q.ends)E('E-drill',qid,`ends ${q.ends} but the path ends in ${P[P.length-1].in}`);}
     const a=q.answer;if(isInt(a)&&a>=0&&a<opts.length&&typeof opts[a]==='string'&&opts[a].trim()){const w=opts[a].trim().toLowerCase();
       for(const f of ['prompt','alt'])if(String(q[f]||'').toLowerCase().includes(w))E('E-drill',qid,`the right option '${opts[a]}' is in the ${f} — answerable from the words (D-065)`);}}
@@ -267,6 +277,7 @@ function drillRules(q,qid,ty,opts,S,E){const D=CARD_RULES.drill,[lo,hi]=CARD_RUL
     if(!(Array.isArray(pins)&&pins.length>=D.pins[0]&&pins.length<=D.pins[1]&&pins.every(obj)))E('E-check',qid,`${D.pins[0]}–${D.pins[1]} pins {at, answer}`);
     else{const an=S?sceneAnchors(S):null,ans=[];pins.forEach((p,i)=>{
         if(an&&!an.has(p.at))E('E-drill',qid,`pin ${i+1}: anchor ${p.at} is not drawn by ${S.id}`);
+        else if(S&&obj(q.show)&&loftPresent(S,p.at,q.show.day)===false)E('E-drill',qid,`pin ${i+1}: ${p.at} is not drawn on day ${q.show.day}`);
         if(!(isInt(p.answer)&&p.answer>=0&&p.answer<opts.length))E('E-check',qid,`pin ${i+1}: answer must be an option index`);else ans.push(p.answer);});
       if(new Set(ans).size!==ans.length)E('E-drill',qid,'two pins share a label — each pin needs its own');}}
   else if(ty==='folded'){

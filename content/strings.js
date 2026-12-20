@@ -44,7 +44,8 @@ const STR={
     play:'Play the days', pause:'Pause',
     dayShort:d=>'d'+d, dayLong:d=>'Day '+d, weekLong:w=>'Week '+w, lmpLine:w=>'= week '+w+' from the last period',   // EDIT (V5a, D-125 b): fetal stamp
     daysRange:d=>'Days '+d[0]+'–'+d[1],
-    tabs:{layers:'Layers',cut:'Cut',view:'View',about:'About',debug:'Debug'},
+    tabs:{layers:'Layers',cut:'Cut',view:'View',about:'About',debug:'Debug'}, tabsLoftCut:'Labels', headsLoftCut:'Labels',   // V5a part 2: a loft scene has no cut controls
+    cutLoft:'This view is already a cross-section, so there is no cut to move.',   // EDIT (V5a part 2, owner phone test)
     heads:{layers:'Layers',cut:'Labels & cut',view:'View',about:'About this scene',debug:'Debug'},
     op:{hide:'Hidden',see:'See-through',solid:'Solid'}, opGroup:l=>l+': how it shows', opHint:'See-through lets you see the layers under it. Labels behind a layer hide only when it is Solid.',   // V4 (V4.q2)
     guides:'Guides', sheet:'Controls', sheetShow:'Show controls', sheetHide:'Hide controls',   // V4 (V4.q1): the controls sheet on phone + tablet portrait
@@ -52,6 +53,7 @@ const STR={
     views:{three:'3/4 view',top:'From the back',side:'From the side',cut:'Face the cut',reset:'Reset'},
     zoom:'Zoom', zoomIn:'Zoom in', zoomOut:'Zoom out',
     hintMouse:'Drag to turn · scroll to zoom · hover to name a structure · keys: [ ] day, Space play, arrows turn, + − zoom, 0 reset, L labels, C cut.',
+    hintMouseLoft:'Drag to turn · scroll to zoom · hover to name a structure · keys: [ ] day, Space play, arrows turn, + − zoom, 0 reset, L labels.',   // V5a part 2: a loft scene has no cut (G-A11y)
     hintTouch:'Drag to turn · pinch to zoom · double-tap to reset.',
     gizmo:'Axis key: Cr cranial (head), Cd caudal (tail), D dorsal (back), V ventral (belly), L left, R right of the embryo.',
     axes:{cranial:'Cranial',caudal:'Caudal',dorsal:'Dorsal',ventral:'Ventral',left:'Left',right:'Right'},

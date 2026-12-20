@@ -56,8 +56,10 @@ function scViewer(v,S,o={}){
   const K=S.days,d0=K[0].day,d1=K[K.length-1].day,lay=S.layers;
   const tok=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)?'L-'+t:t==='accent'?'L-acc':'L-none';
   const on=id=>st.layersOn?st.layersOn[id]!==false:(lay.find(l=>l.id===id)||{}).on!==false;
+  const lofty=scLofty(S);if(lofty&&st.cut&&st.cut.on)st.cut={...st.cut,on:false};   // V5a part 2: a loft scene already is a cross-section — the scene cut does nothing there (spec §6), so no cut controls
   const cut=st.cut||S.cut,dbg=dbgOn('viewer'),tr=scTr(),disc=scDiscs(S),R0=tr?tr.d0:d0,R1=tr?tr.d1:d1;   // V3: a trace drill scrubs its path's days
   const facts=S.facts.map(f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${esc(f.cite)}]</span> <b class="mark" title="${esc(STR.marks[f.mark]||'')}">${esc(f.mark)}</b></li>`).join('');
+  $$('.vw-keys').forEach(k=>k._ro&&k._ro.disconnect());   // G-Eng: old day rows' observers go with them
   v.innerHTML=`<div class="vw${o.inline?' inl':''}${o.drill?' drill dt-'+esc(o.drill.type):''}${!o.inline&&!o.drill&&SC.fold?' fold':''}" id="vw" data-id="${esc(S.id)}" data-tab="${esc(SC.tab)}">
   <section class="vw-stage stage-dark" id="vwStage" tabindex="0" aria-label="${esc(STR.vw.stageLabel(S.title))}" aria-describedby="${o.drill?'lnQ ':''}vwLblList">
     <div class="vw-cv" id="vwCv"></div>
@@ -85,20 +87,20 @@ function scViewer(v,S,o={}){
     </div>
     `}
     ${o.drill?'':o.inline?`<div class="row vw-inl-act"><button type="button" class="btn sm" data-go="scene=${esc(S.id)}&day=${esc(fmtDay(st.day))}" id="vwFull" title="${esc(STR.ln.openFull)}">${icon('scene',18)} <span class="vf-t">${esc(STR.ln.openFull)}</span></button><span class="xs mut">${esc(DEV.input==='in-mouse'?STR.vw.hintMouse:STR.vw.hintTouch)}</span></div>`:`<div class="vw-sb" id="vwSheetB">
-    <div class="seg vw-tabs" role="group" aria-label="${esc(STR.vw.sections)}">${['layers','cut','view','about'].concat(dbg?['debug']:[]).map(t=>`<button type="button" data-vw="tab" data-t="${t}" aria-current="${SC.tab===t}">${esc(STR.vw.tabs[t])}</button>`).join('')}</div>
+    <div class="seg vw-tabs" role="group" aria-label="${esc(STR.vw.sections)}">${['layers','cut','view','about'].concat(dbg?['debug']:[]).map(t=>`<button type="button" data-vw="tab" data-t="${t}" aria-current="${SC.tab===t}">${esc(lofty&&t==='cut'?STR.vw.tabsLoftCut:STR.vw.tabs[t])}</button>`).join('')}</div>
     <div class="vw-sec" data-sec="layers"><h2 class="vw-h">${esc(STR.vw.heads.layers)}</h2>
       <div class="vw-ops">${lay.filter(l=>!l.drill&&scTissue(l)).map(l=>{const lv=!on(l.id)?'hide':scOpNow(S,st,l.id)<SC_SOLID?'see':'solid';return `<div class="vw-lr${lv==='hide'?' off':''}" role="group" aria-label="${esc(STR.vw.opGroup(l.label))}"><span class="vw-ln"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></span>
         <div class="seg vw-op">${['hide','see','solid'].map(k=>`<button type="button" data-vw="lop" data-l="${esc(l.id)}" data-v="${k}" aria-pressed="${lv===k}">${esc(STR.vw.op[k])}</button>`).join('')}</div></div>`;}).join('')}</div>
       <p class="xs mut vw-hint">${esc(STR.vw.opHint)}</p>
       ${lay.some(l=>!l.drill&&!scTissue(l))?`<h3 class="vw-sub">${esc(STR.vw.guides)}</h3><div class="vw-tg">${lay.filter(l=>!l.drill&&!scTissue(l)).map(l=>`<button type="button" class="vw-t" data-vw="layer" data-l="${esc(l.id)}" role="switch" aria-checked="${on(l.id)}"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></button>`).join('')}</div>`:''}</div>
-    <div class="vw-sec" data-sec="cut"><h2 class="vw-h">${esc(STR.vw.heads.cut)}</h2>
+    <div class="vw-sec" data-sec="cut"><h2 class="vw-h">${esc(lofty?STR.vw.headsLoftCut:STR.vw.heads.cut)}</h2>
       <div class="vw-tg"><button type="button" class="vw-t" data-vw="labels" role="switch" aria-checked="${SC.labels}"><span>${esc(STR.vw.labels)}</span></button>
-      <button type="button" class="vw-t" data-vw="cut" role="switch" aria-checked="${!!cut.on}"><span>${esc(STR.vw.cut)}</span></button></div>
+      ${lofty?'':`<button type="button" class="vw-t" data-vw="cut" role="switch" aria-checked="${!!cut.on}"><span>${esc(STR.vw.cut)}</span></button>`}</div>${lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(STR.vw.cutLoft)}</p>`:`
       <div class="seg" role="group" aria-label="${esc(STR.vw.cutAxis)}">${['x','y'].map(a=>`<button type="button" data-vw="axis" data-a="${a}" aria-current="${cut.axis===a}">${esc(STR.vw.cutAxes[a])}</button>`).join('')}</div>
-      <label class="vw-range wide"><span class="sm">${esc(STR.vw.cutAt)}</span><input type="range" id="vwCut" min="-0.9" max="0.9" step="0.05" value="${cut.at}" aria-valuetext="${esc(STR.vw.cutText(cut.axis,cut.at))}" ${cut.on?'':'disabled'}></label></div>
-    <div class="vw-sec" data-sec="view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc(STR.vw.views[k])}</span></button>`).join('')}
+      <label class="vw-range wide"><span class="sm">${esc(STR.vw.cutAt)}</span><input type="range" id="vwCut" min="-0.9" max="0.9" step="0.05" value="${cut.at}" aria-valuetext="${esc(STR.vw.cutText(cut.axis,cut.at))}" ${cut.on?'':'disabled'}></label>`}</div>
+    <div class="vw-sec" data-sec="view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc(STR.vw.views[k])}</span></button>`).join('')}
       <button type="button" class="vw-t" data-vw="zin" aria-label="${esc(STR.vw.zoomIn)}"><span>＋ ${esc(STR.vw.zoom)}</span></button><button type="button" class="vw-t" data-vw="zout" aria-label="${esc(STR.vw.zoomOut)}"><span>－ ${esc(STR.vw.zoom)}</span></button></div>
-      <p class="xs mut vw-hint">${esc(DEV.input==='in-mouse'?STR.vw.hintMouse:STR.vw.hintTouch)}</p></div>
+      <p class="xs mut vw-hint">${esc(DEV.input==='in-mouse'?(lofty?STR.vw.hintMouseLoft:STR.vw.hintMouse):STR.vw.hintTouch)}</p></div>
     <div class="vw-sec" data-sec="about"><h2 class="vw-h">${esc(STR.vw.heads.about)}</h2><p class="sm">${esc(S.summary)}</p><ul class="vw-facts sm">${facts}</ul>
       ${S.terms&&S.terms.length?`<h3 class="sm">${esc(STR.vw.termsT)}</h3><dl class="vw-terms sm">${S.terms.map(t=>`<dt>${esc(t.term)}</dt><dd>${esc(t.text)}</dd>`).join('')}</dl>`:''}
       <h3 class="sm">${esc(STR.vw.discT)}</h3><ul class="vw-facts xs mut">${S.disclaimers.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
@@ -203,10 +205,11 @@ function scFrameDrill(){const E=SC.eng,d=SC.drill,stage=$('#vwStage');if(!E||!d|
   if(!atHome){if(memo){d.shift=memo.shift;d.home={...h,zoom:memo.zoom};E.setShift(memo.shift);}return;}
   E.setShift(0);E.view(null,null,d.zoom0);let b=E.screenBox();
   if(d.trace&&b){const d0=st.day,P=[];for(const k of d.steps){E.setDay(k);const a=E.anchors(false)['tracer-'+d.trace];if(a)P.push(a.s);}E.setDay(d0);   // V3 (G-Art): frame the cell's whole path (every key day) + room around it, so its layers read
-    const m=Math.max(CONFIG.viewer.frame.trace,0.14*Math.min(b.W,b.H));   /* margin from the short side (phone landscape is ~190 px tall) */if(P.length)b={...b,l:Math.min(...P.map(q=>q.x))-m,r:Math.max(...P.map(q=>q.x))+m,t:Math.min(...P.map(q=>q.y))-m,b:Math.max(...P.map(q=>q.y))+m};}
+    const m=Math.max(CONFIG.viewer.frame.trace,0.14*Math.min(b.W,b.H));   /* margin from the short side (phone landscape is ~190 px tall) */if(P.length)b={...b,l:Math.min(...P.map(q=>q.x))-m,r:Math.max(...P.map(q=>q.x))+m,t:Math.min(...P.map(q=>q.y))-m,b:Math.max(...P.map(q=>q.y))+m};
+    {const cx=b.W/2,hw=Math.max(cx-b.l,b.r-cx);b={...b,l:cx-hw,r:cx+hw};}}   // V5a part 2 (G-Art MUST): drills don't pan, so zoom keeps the stage centre — fit the path's far side about it (a loft cell rides out at the plate's edge)
   if(!b||!b.W||!b.H)return;
   if(d.pins){const A=E.anchors(false),P=d.pins.map(p=>A[p.at]).filter(Boolean).map(a=>a.s),m=CONFIG.viewer.frame.pin;   // label drills: frame the pinned structures (+ room for their pins), not the whole cut face
-    if(P.length)b={...b,l:Math.min(...P.map(q=>q.x))-m,r:Math.max(...P.map(q=>q.x))+m,t:Math.min(...P.map(q=>q.y))-m+CONFIG.viewer.frame.padTop,b:Math.max(...P.map(q=>q.y))+m-CONFIG.viewer.frame.pad};}
+    if(P.length)b={...b,l:Math.min(...P.map(q=>q.x))-m,r:Math.max(...P.map(q=>q.x))+m,t:Math.min(...P.map(q=>q.y))-m+CONFIG.viewer.frame.padTop,b:Math.max(...P.map(q=>q.y))+m-CONFIG.viewer.frame.pad};if(P.length){const cx=b.W/2,hw=Math.max(cx-b.l,b.r-cx);b={...b,l:cx-hw,r:cx+hw};}}
   const sr=stage.getBoundingClientRect(),rel=el=>{if(!el||el.offsetParent===null)return null;const a=el.getBoundingClientRect();return {t:a.top-sr.top-6,b:a.bottom-sr.top+6};};
   const ov=(d.trace?['#vwStamp','#vwDisc']:['#vwStamp','#vwDisc','#vwGiz','#vwScale']).map(x=>rel($(x))).filter(Boolean),H=b.H,W=b.W;   // V3 (G-Art): a trace frames by the full-width bands only — the gizmo and scale bar are corner boxes (phone landscape had a 40 px band); layout-check checks the cell stays clear of them
   const up=r=>(r.t+r.b)/2<H/2,top=Math.max(8,...ov.filter(up).map(r=>r.b)),bot=Math.min(H-8,...ov.filter(r=>!up(r)).map(r=>r.t));   // an overlay belongs to the band its middle is in
@@ -266,6 +269,10 @@ function scOverlay(){
   const W=stage.clientWidth,H=stage.clientHeight,A=E.anchors(!SC.drill||SC.drill.labels),st=E.state(),day=st.day;   // occlusion raycasts only when labels can show (G-Eng)
   const rel=el=>{if(!el||el.offsetParent===null)return null;const a=el.getBoundingClientRect(),b=stage.getBoundingClientRect();return {l:a.left-b.left-4,t:a.top-b.top-4,r:a.right-b.left+4,b:a.bottom-b.top+4};};
   const blocked=['#vwStamp','#vwDisc','#vwGiz','#vwScale'].map(s=>rel($(s))).filter(Boolean),placed=[],lines=[],seen=[];
+  /* V5a part 2 (owner phone test): when the page scrolls, the sticky header covers the stage's top — that band is an obstacle, and a structure
+     under it gets no label (no label clipped by the header). EDIT: the header selector */
+  const hdr=$('header.top'),cov=hdr&&hdr.getClientRects().length?Math.max(0,Math.min(H,hdr.getBoundingClientRect().bottom-stage.getBoundingClientRect().top)):0;
+  if(cov>0)blocked.push({l:-1e4,t:-1e4,r:1e4,b:cov+4});SC.cov=cov;
   const ov=(r,o)=>r.l<o.r&&r.r>o.l&&r.t<o.b&&r.b>o.t,hit=r=>blocked.some(o=>ov(r,o))||placed.some(o=>ov(r,o));
   const lblOn=SC.drill?SC.drill.labels:SC.labels&&!(SC.runOff&&ROUTE.name==='card'),segs=[];   // L1F (G-Learn): no Try it labels while a Check run is open — they would answer it
   /* leader lines never cross each other or another label (V1 note: phone landscape at 125 %) */
@@ -286,10 +293,10 @@ function scOverlay(){
     /* nearest free spot: pin centres on a 10 px grid around the structure (never on it), nearest first; the label goes right of the pin, or left of it */
     const grid=scPinGrid(W,H,o+PZ/2);   // nearest first, over the whole stage (cached per stage size — G-Eng)
     const free=(bw,bh)=>{let first=null;for(const[dx,dy]of grid){const cx=x+dx,cy=y+dy;for(const side of bw>PZ?['r','l']:['r']){const l=side==='r'?cx-PZ/2:cx-bw+PZ/2,t=cy-bh/2,r={l,t,r:l+bw,b:t+bh,side};
-        if(r.l<4||r.t<4||r.r>W-4||r.b>H-4)continue;if(!first)first=r;if(hit(r)||onArrow(r))continue;const c={x:cx,y:cy};
+        if(r.l<4||r.t<Math.max(4,cov+4)||r.r>W-4||r.b>H-4)continue;if(!first)first=r;if(hit(r)||onArrow(r))continue;const c={x:cx,y:cy};
         if(segs.some(([q0,q1])=>cross({x,y},c,q0,q1))||placed.some(q=>segHitsRect({x,y},c,q)))continue;return {r,first};}}return {r:null,first};};
     let f=free(BW,BH),both=!!(lab&&f.r);if(lab&&!f.r)f=free(PZ,PZ);   // no room for pin + label: the pin alone (its label then goes with the others)
-    const bw=both?BW:PZ,bh=both?BH:PZ,ok=f.r||f.first||{l:Math.max(4,Math.min(W-bw-4,x+o)),t:Math.max(4,Math.min(H-bh-4,y-o-bh)),side:'r'};ok.r=ok.l+bw;ok.b=ok.t+bh;   // a pin always shows (it is the question)
+    const bw=both?BW:PZ,bh=both?BH:PZ,ok=f.r||f.first||{l:Math.max(4,Math.min(W-bw-4,x+o)),t:Math.max(cov+4,Math.min(H-bh-4,y-o-bh)),side:'r'};ok.r=ok.l+bw;ok.b=ok.t+bh;   // a pin always shows (it is the question)
     if(dbgOn('viewer')&&!f.r)dlog('viewer','pin',i+1,'had no free spot');
     const pl=ok.side==='l'?ok.r-PZ:ok.l,pt=ok.t+(bh-PZ)/2;placed.push({l:ok.l-3,t:ok.t-3,r:ok.r+3,b:ok.b+3});pinAt[p.at]={l:pl,t:pt,r:pl+PZ,b:pt+PZ};const c={x:pl+PZ/2,y:pt+PZ/2};segs.push([{x,y},c]);
     el.style.transform=`translate(${Math.round(pl)}px,${Math.round(pt)}px)`;lines.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${c.y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`);
@@ -311,7 +318,7 @@ function scOverlay(){
   const items=SC.lbl.slice().sort((a,b)=>(pinned(b)?1:0)-(pinned(a)?1:0)||(a.pri||5)-(b.pri||5)||((A[a.at]&&A[b.at])?A[a.at].s.y-A[b.at].s.y:0));   // pinned structures first (answered label drill), then subject first: small screens drop context labels (G-Art)
   for(const it of items){const el=it.el;if(!el)continue;if(SC.drill&&it.done===SC.drill.key)continue;const a=A[it.at],pr=pinned(it);
     const guideLbl=(SC.drill||SC.runOff)&&(it.at==='ruler'||(!!a&&!!a.tracer));   // the ruler keeps its length label in a drill (G-Art: "1 mm" must read); the marked cell keeps "Marked cell" (V3, B3)
-    const off=a&&(a.s.x<2||a.s.y<2||a.s.x>W-2||a.s.y>H-2);   // a structure off the stage gets no label (G-Art: no leader running off the edge)
+    const off=a&&(a.s.x<2||a.s.y<Math.max(2,cov+2)||a.s.x>W-2||a.s.y>H-2);   // a structure off the stage gets no label (G-Art: no leader running off the edge)
     const inDays=!it.days||(day>=it.days[0]-1e-6&&day<=it.days[1]+1e-6);
     const show=pr?inDays:(lblOn||guideLbl)&&a&&!a.hid&&!off&&st.layersOn[it.layer]!==false&&inDays;   // a pinned structure's label shows beside its pin (its pin already points at it)
     if(!show){el.classList.add('hidden');continue;}el.classList.remove('hidden');
@@ -334,7 +341,7 @@ function scOverlay(){
     if(led){const [p0,p1]=lead(ok),ex=p1.x,ey=p1.y;segs.push([p0,p1]);const cell=!!(a&&a.tracer),dl=Math.hypot(ex-x,ey-y)||1,sx=cell?x+(ex-x)*Math.min(1,CONFIG.viewer.frame.cellGap/dl):x,sy=cell?y+(ey-y)*Math.min(1,CONFIG.viewer.frame.cellGap/dl):y;   // V3: the leader stops at the marked cell's ring (no dot on it — G-Art)
       const ln=`x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"`;lines.push(`<line class="hl" ${ln}/><line ${ln}/>`+(cell?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`));}}
   const svg=$('#vwLead');if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=lines.join('');}
-  const ll=$('#vwLblList');if(ll){const t=STR.vw.viewText(st.az,st.el,st.cut)+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
+  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=STR.vw.viewText(st.az,st.el,lofty?null:st.cut)+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
   /* scale bar: a round length ~ 60–130 px (B2) */
   const dp=$('#vwDisc'),dr=dp&&dp.offsetParent!==null?dp.getBoundingClientRect():null,sr0=stage.getBoundingClientRect(),room=dr&&dr.bottom>sr0.bottom-60?Math.max(30,sr0.right-dr.right-40):130;   // L1F: a notes plate at the bottom leaves the bar this much room
   const ppm=E.pxPerMm(),nice=CONFIG.viewer.scaleSteps.filter(m=>m*ppm<=Math.min(130,room)).pop()||CONFIG.viewer.scaleSteps[0],sb=$('#vwScale');
@@ -414,7 +421,7 @@ document.addEventListener('click',e=>{
     b.parentElement.querySelectorAll('[data-vw=lop]').forEach(x=>x.setAttribute('aria-pressed',x===b));b.closest('.vw-lr').classList.toggle('off',k==='hide');scSave();scOverlay();scOpShow();return;}
   if(a==='layer'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setLayer(b.dataset.l,on);scSave();return;}
   if(a==='labels'){SC.labels=!SC.labels;b.setAttribute('aria-checked',SC.labels);scOverlay();return;}
-  if(a==='cut'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setCut({on});$('#vwCut').disabled=!on;scSave();return;}
+  if(a==='cut'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setCut({on});const cs=$('#vwCut');if(cs)cs.disabled=!on;scSave();return;}
   if(a==='axis'){E.setCut({axis:b.dataset.a});const cs=$('#vwCut');if(cs)cs.setAttribute('aria-valuetext',STR.vw.cutText(b.dataset.a,+cs.value));$$('[data-vw=axis]').forEach(x=>x.setAttribute('aria-current',x===b));scSave();return;}
   if(a==='view'){scView(b.dataset.v);return;} if(a==='zin'){E.zoomBy(1.25);scZoomed();scSave();return;} if(a==='zout'){E.zoomBy(0.8);scZoomed();scSave();return;}
   if(a==='turn'){const d=b.dataset.d,T=CONFIG.viewer.turn;E.orbitBy(d==='l'?-T.az:d==='r'?T.az:0,d==='u'?T.el:d==='d'?-T.el:0);scSave();return;}
@@ -461,8 +468,14 @@ async function scMeasure(){
     else{SC.cur=null;if(scCur())render();}}   // moved on mid-run: the next mount rebuilds its own scene (G-Eng)
 }
 /* D-087: day labels never touch — big text or a narrow slider hides the ones that would (the current day and the ends first) */
-function vwKeysFit(){$$('.vw-keys').forEach(k=>{const sp=[...k.children];if(!sp.length||!k.getClientRects().length||!k.offsetWidth)return;sp.forEach(x=>x.classList.remove('kh'));
+/* V5a part 2 (G-Eng): one test for 'a loft scene with no disc or notochord' — it already is a cross-section, so no cut (a saved cut is switched off) */
+function scLofty(S){const P=(S&&S.parts)||[];return P.some(p=>p.kind==='loft')&&!P.some(p=>p.kind==='disc'||p.kind==='notochord');}
+function vwKeysFit(){$$('.vw-keys').forEach(k=>{if(!k._ro&&typeof ResizeObserver==='function'){let w=k.offsetWidth;k._ro=new ResizeObserver(()=>{if(k.offsetWidth&&k.offsetWidth!==w){w=k.offsetWidth;requestAnimationFrame(vwKeysFit);}});k._ro.observe(k);}   // V5a part 2: re-fit when the slider's width changes (sheet opens, panel reflows) - set before the hidden-row return (G-A11y)
+  const sp=[...k.children];if(!sp.length||!k.getClientRects().length||!k.offsetWidth)return;sp.forEach(x=>x.classList.remove('kh'));
   const r=x=>x.getBoundingClientRect(),keep=[];const pri=sp.slice().sort((a,b)=>(b.classList.contains('on')-a.classList.contains('on'))||((b===sp[0]||b===sp[sp.length-1])-(a===sp[0]||a===sp[sp.length-1])));
-  pri.forEach(x=>{const q=r(x);if(keep.some(o=>q.left<o.right+6&&q.right>o.left-6))x.classList.add('kh');else keep.push(q);});});}
-addEventListener('resize',()=>setTimeout(vwKeysFit,120));try{document.fonts&&document.fonts.ready.then(()=>vwKeysFit());}catch(_){}
+  const G=CONFIG.viewer.keyGap||12;pri.forEach(x=>{const q=r(x);if(keep.some(o=>q.left<o.right+G&&q.right>o.left-G))x.classList.add('kh');else keep.push(q);});});}   // EDIT: CONFIG.viewer.keyGap
+addEventListener('resize',()=>setTimeout(vwKeysFit,120));
+let vwScrollRaf=0;addEventListener('scroll',()=>{if(vwScrollRaf||!SC.ready||!$('#vwStage'))return;vwScrollRaf=setTimeout(()=>{vwScrollRaf=0;const st=$('#vwStage'),h=$('header.top');if(!st||!h)return;
+  const c=Math.min(st.clientHeight,Math.max(0,h.getBoundingClientRect().bottom-st.getBoundingClientRect().top));if(Math.abs(c-(SC.cov||0))>=1)scOverlay();},40);},{passive:true});   // a timer, not rAF: rAF stalls in a background tab and lagged one scroll behind   // V5a part 2: labels move out from under the header as the page scrolls
+try{document.fonts&&document.fonts.ready.then(()=>vwKeysFit());}catch(_){}
 if(typeof onDevice==='function')onDevice(()=>setTimeout(()=>{vwKeysFit();scSheetSync();if(SC.fold){scFoldH();scSheetFocus();}scOpShow();},120));   // V4 (G-Eng): a class change (rotation) re-measures the folded stage

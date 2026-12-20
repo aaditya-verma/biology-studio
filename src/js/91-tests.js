@@ -232,6 +232,11 @@ function appTests(){
   if(SC.mod&&SC.mod.TRACE_IN)t('trace layers: engine = card rules',SC.mod.TRACE_IN.join()===CARD_RULES.traceIn.join());
   if(SC.mod&&SC.mod.traceAt&&SC.loaded['sc-E00.01.04']){const S=SC.loaded['sc-E00.01.04'],A=SC.mod.traceAt(S,'t-endo',15),B=SC.mod.traceAt(S,'t-endo',17),M=SC.mod.traceAt(S,'t-endo',15.5);
     t('traceAt: epiblast → streak → endoderm, deeper at the end',A.in==='epiblast'&&M.in==='streak'&&B.in==='endoderm'&&B.z<M.z&&M.z<A.z&&B.end==='endoderm',JSON.stringify([A.in,M.in,B.in]));}
+  if(SC.mod&&SC.mod.traceAt){const S={units:{mm_per_unit:0.1},camera:{fit_mm:1},days:[{day:18,params:{}},{day:20,params:{}}],parts:[{kind:'loft',path:{kind:'straight',length_mm:0.1},outlines:[{id:'a',layer:'x',mirror:true,keys:{'18':[[1,0],[2,0],[2,1]],'20':[[3,0],[4,0],[4,1]]}},{id:'b',layer:'x',keys:{'18':null,'20':[[1,0],[2,0],[2,1]]}}]},{kind:'tracer',id:'t-a',path:[{day:18,x:0,y:1,in:'a'},{day:20,x:0,y:-1,in:'a'}]},{kind:'tracer',id:'t-m',path:[{day:18,x:0,y:1,in:'a'},{day:20,x:0,y:1,in:'a'}]},{kind:'tracer',id:'t-b',path:[{day:18,x:0,y:1,in:'b'},{day:20,x:0,y:1,in:'a'}]}]};   // V5a part 2 (D-125 f)
+    const A=SC.mod.traceAt(S,'t-a',18),B=SC.mod.traceAt(S,'t-a',20);
+    t('traceAt on a loft: rides the outline anchor, y < 0 = mirrored side',!!A&&!!B&&A.loft&&Math.abs(A.y-5/3)<1e-6&&Math.abs(B.y+11/3)<1e-6&&B.end==='a',JSON.stringify([A&&A.y,B&&B.y]));
+    const M=SC.mod.traceAt(S,'t-m',19),N=SC.mod.traceAt(S,'t-b',18);   // G-Eng: the shape eases between keys; an outline not drawn yet falls back to the other key's
+    t('traceAt on a loft: eased midpoint; absent outline → the other key',!!M&&Math.abs(M.y-8/3)<1e-6&&!!N&&Math.abs(N.y-5/3)<1e-6,JSON.stringify([M&&M.y,N&&N.y]));}
   if(typeof lsTests==='function')lsTests(t);   // L2 lessons, Today plans, Mixed review (20-lessons.js)
   if(typeof srcTests==='function')srcTests(t);   // SR1 sources + Resources (21-sources.js)
   // L3 player (D-107, D-127): a small play file — 3 ideas, a primer, one spatial Check; the fake clock steps frames like a video

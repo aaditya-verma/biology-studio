@@ -60,7 +60,9 @@
   ],
   "known": [
    "E.t.mesoderm",
-   "E.t.lateral-plate-mesoderm"
+   "E.t.lateral-plate-mesoderm",
+   "E.t.parietal",
+   "E.t.visceral"
   ]
  },
  "misconceptions": [
@@ -113,6 +115,38 @@
    "answer": 1,
    "why": "It starts as one continuous cavity; the walls that divide it come later.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "Label the new body cavity and the two layers around it on this slice across the trunk.",
+   "show": {
+    "day": 21,
+    "view": "slice"
+   },
+   "pins": [
+    {
+     "at": "cavity",
+     "answer": 0
+    },
+    {
+     "at": "parietal",
+     "answer": 1
+    },
+    {
+     "at": "visceral",
+     "answer": 2
+    }
+   ],
+   "options": [
+    "Intraembryonic cavity",
+    "Parietal layer",
+    "Visceral layer",
+    "Yolk sac"
+   ],
+   "alt": "A slice across the trunk on day 21. At each side, the outer mesoderm strip is two sheets with a space between them. Pin 1 is the space, pin 2 the upper sheet, pin 3 the lower sheet.",
+   "why": "The cavity opens inside the lateral plate mesoderm: the parietal layer lies above it, the visceral layer below. It is not between the ectoderm and the endoderm.",
+   "tests": "objective"
   }
  ],
  "adult": "This one cavity is later divided into the heart, lung and belly cavities [f3].",
@@ -149,8 +183,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 5, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "V5a2 G-Sci reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -185,14 +219,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Round-4 fix landed: f1 names paraxial, intermediate and outermost lateral plate (carries mbbs.1, general.3). ✔✔ f2/f4 (R06) and ✚ f5 right vs dossier. Nothing left."
+   "notes": "V5a part 2 (Try it + 3D drill on sc-E07.01.01): body, facts, misconceptions, adult and Remember byte-identical to before and re-checked vs Langman E06.02, E07.01–E07.03, E07.06; every pin, tracer end and drill answer checked against the scene geometry on its show day. Delta rounds 2–3 re-checked the reworded drill lines."
   },
   "G-Learn": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 5, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "V5a2 G-Learn reviewer agents (rounds 1–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -207,20 +241,21 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
     "m1": "ok",
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round-4 fixes landed: q1 why no longer gives q2's order; q2 steps have no back-references. Fresh read: no new problems."
+   "notes": "V5a part 2: the new drill can only be answered by looking at the 3D slice (D-065: right option not in prompt/alt, no earlier why settles a later check, array order). Round 1 failed E07.01.01 q5 + E07.02.02 trace/q2, round 2 E07.02.02 q2; fixed and re-read in round 3."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "agent": "V5a2 G-A11y reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -228,7 +263,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon; no unlabelled visual. Checks mcq/order only. No colour-only cues. Audit: no findings."
+   "notes": "V5a part 2: drill alts / item texts describe what is on screen in plain words (alt ≤ 40 words, items ≤ 25), never name the right option; pins + label list read by screen reader; keyboard drills as V2/V3; viewer loft Labels tab + header band verified."
   }
  },
  "log": [
@@ -336,6 +371,20 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2: Try it = sc-E07.01.01 (day 21) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, every line ok); status draft → reviewed",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E07.01.01",
+  "day": 21
+ }
 }

@@ -389,7 +389,52 @@ def scene_anchors(S):
             out.add("ruler")
         elif k == "tracer":
             out.add("tracer-" + str(p.get("id")))
+        elif k == "loft":   # V5a part 2: each outline id (pieces and spaces) is an anchor (scene-spec §7)
+            out |= {str(o.get("id")) for o in p.get("outlines", []) if isinstance(o, dict)}
     return out
+
+
+def loft_present(S, oid, day):
+    """True if loft outline `oid` has a shape at `day` — mirror of loftShapeAt() (14-scene3d.mjs) / loftPresent() (15-cards.js):
+    the shapes in force at the two keys around the day; next to null the shape shrinks and is gone below 2 % of the step. None = not a loft outline."""
+    for p in S.get("parts", []):
+        if p.get("kind") != "loft":
+            continue
+        for ol in p.get("outlines", []):
+            if ol.get("id") != oid:
+                continue
+            K = ol.get("keys") or {}
+            days = [k.get("day") for k in S.get("days", []) if num(k.get("day"))]
+            if not days or not num(day):
+                return None
+            def at(d):
+                v = None
+                for kd in days:
+                    if kd > d + 1e-9:
+                        break
+                    js = str(int(kd)) if float(kd).is_integer() else repr(kd)
+                    if js in K:
+                        v = K[js]
+                return v
+            a = max([kd for kd in days if kd <= day + 1e-9] or [days[0]])
+            b = min([kd for kd in days if kd > day + 1e-9] or [days[-1]])
+            u = 0 if b == a else (day - a) / (b - a)
+            u = u * u * (3 - 2 * u)
+            A, B = at(a), at(b)
+            if A and B:
+                return True
+            k = 1 - u if A else u
+            return bool(A or B) and k >= 0.02
+    return None
+
+
+def loft_ids(S):
+    """Outline ids of the scene's loft, when it has no disc (a tracer then rides a loft outline, scene-spec §6) — else None."""
+    parts = S.get("parts", []) if S else []
+    if any(p.get("kind") == "disc" for p in parts):
+        return None
+    L = next((p for p in parts if p.get("kind") == "loft"), None)
+    return [str(o.get("id")) for o in L.get("outlines", []) if isinstance(o, dict)] if L else None
 
 
 def view_angle(a1, e1, a2, e2):
@@ -525,6 +570,8 @@ def drill_rules(q, qid, ty, opts, S, E):
             for i, p in enumerate(pins):
                 if an is not None and p.get("at") not in an:
                     E("E-drill", qid, f"pin {i + 1}: anchor {p.get('at')} is not drawn by {S['id']}")
+                elif S and isinstance(q.get("show"), dict) and loft_present(S, p.get("at"), q["show"].get("day")) is False:
+                    E("E-drill", qid, f"pin {i + 1}: {p.get('at')} is not drawn on day {q['show'].get('day')}")
                 a = p.get("answer")
                 if not (is_int(a) and 0 <= a < len(opts)):
                     E("E-check", qid, f"pin {i + 1}: answer must be an option index")
@@ -541,8 +588,10 @@ def drill_rules(q, qid, ty, opts, S, E):
             E("E-check", qid, "tracer must be the id of a scene tracer part")
         elif S and T is None:
             E("E-drill", qid, f"tracer {tid} is not a tracer part of {S['id']}")
-        if q.get("ends") not in TRACE_IN:
-            E("E-check", qid, f"ends must be where the path ends: {' · '.join(TRACE_IN)}")
+        LI = loft_ids(S)   # a loft scene: the cell ends in one of its outlines (scene-spec §6 tracer, D-125 f)
+        ends_ok = TRACE_IN if LI is None else LI
+        if q.get("ends") not in ends_ok:
+            E("E-check", qid, f"ends must be where the path ends: {' · '.join(ends_ok)}")
         if "mask_day" in q and not isinstance(q["mask_day"], bool):
             E("E-check", qid, "mask_day must be true/false")
         P = (T.get("path") or []) if T else []
@@ -552,9 +601,9 @@ def drill_rules(q, qid, ty, opts, S, E):
                 E("E-drill", qid, f"show.day {sd} outside the path's days {P[0]['day']}–{P[-1]['day']}")
             else:
                 at = [k for k in P if k["day"] <= sd + 1e-9][-1]
-                if at.get("in") != "epiblast":
+                if LI is None and at.get("in") != "epiblast":
                     E("E-drill", qid, f"on show.day {sd} the cell has already left the epiblast — start where the path is still in it")
-            if q.get("ends") in TRACE_IN and P[-1].get("in") != q["ends"]:
+            if q.get("ends") in ends_ok and P[-1].get("in") != q["ends"]:
                 E("E-drill", qid, f"ends {q['ends']} but the path ends in {P[-1].get('in')}")
         a = q.get("answer")
         if is_int(a) and 0 <= a < len(opts) and isinstance(opts[a], str) and opts[a].strip():

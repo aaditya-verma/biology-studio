@@ -1,7 +1,7 @@
 {
  "spec": 1,
  "id": "sc-E07.01.01",
- "version": 1,
+ "version": 2,
  "book": "E",
  "cards": [
   "E07.01.01",
@@ -113,6 +113,13 @@
    "token": "ctx",
    "opacity": 0.45,
    "label": "Amnion + yolk sac"
+  },
+  {
+   "id": "tracer",
+   "token": "ctx",
+   "ring": true,
+   "label": "Marked cell",
+   "drill": true
   }
  ],
  "parts": [
@@ -329,6 +336,51 @@
       "24": [[2.457,-3.77],[2.442,-3.733],[2.405,-3.718],[2.368,-3.733],[2.353,-3.77],[2.368,-3.807],[2.405,-3.822],[2.442,-3.807]],
       "28": null
      }
+    }
+   ]
+  },
+  {
+   "kind": "tracer",
+   "id": "t-visceral",
+   "layer": "tracer",
+   "radius_mm": 0.006,
+   "min_px": 7,
+   "disclaimer": "marked cell drawn larger",
+   "path": [
+    {
+     "day": 18,
+     "x": 0,
+     "y": 1,
+     "in": "visceral",
+     "at": 0.3
+    },
+    {
+     "day": 20,
+     "x": 0,
+     "y": 1,
+     "in": "visceral",
+     "at": 0.3
+    },
+    {
+     "day": 22,
+     "x": 0,
+     "y": 1,
+     "in": "visceral",
+     "at": 0.3
+    },
+    {
+     "day": 24,
+     "x": 0,
+     "y": 1,
+     "in": "visceral",
+     "at": 0.3
+    },
+    {
+     "day": 28,
+     "x": 0,
+     "y": 1,
+     "in": "visceral",
+     "at": 0.3
     }
    ]
   }

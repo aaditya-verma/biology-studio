@@ -240,6 +240,10 @@ OUTLINES = [   # id, layer, mirror, draw, anchor (spec §6) — EDIT
 ]
 
 
+TRACE_DAYS = [18, 20, 22, 24, 28]   # the trace drill's ◀ ▶ steps (spec §6 tracer: path keys)
+TRACE_AT = 0.3                      # where along the visceral band the cell sits (0–1, spec §6 loft anchor) — EDIT
+
+
 def r2(P):
     return None if P is None else [[round(y, 3), round(z, 3)] for y, z in P]
 
@@ -254,7 +258,7 @@ def scene():
         outlines.append(o)
     cite18 = "E06.01, E06.02 · R06 CS8, R08 (1–1.5 mm)"   # G-Sci MUST 2: Tbl 6.4 puts 16–18 d at CS7
     return {
-        "spec": 1, "id": "sc-E07.01.01", "version": 1, "book": "E",
+        "spec": 1, "id": "sc-E07.01.01", "version": 2, "book": "E",
         "cards": ["E07.01.01", "E06.02.01", "E06.02.05", "E06.02.06", "E07.02.01", "E07.02.02", "E07.03.01"],
         "title": "A tube on a tube",
         "summary": "A slice across the trunk, days 18–28: mesoderm in three strips, the lateral plate splits around a new cavity, and the side folds close the body around the gut.",
@@ -277,9 +281,14 @@ def scene():
             {"id": "lateral", "token": "meso", "ring": True, "label": "Lateral plate mesoderm"},
             {"id": "endoderm", "token": "endo", "label": "Endoderm"},
             {"id": "sacs", "token": "ctx", "opacity": 0.45, "label": "Amnion + yolk sac"},
+            {"id": "tracer", "token": "ctx", "ring": True, "label": "Marked cell", "drill": True},   # V5a part 2: drill-only (spec §5) — the E07.02.02 trace
         ],
         "parts": [
             {"kind": "loft", "path": {"kind": "straight", "length_mm": 0.1}, "outlines": outlines},   # no ruler: it lies along x, end-on in a cross-section; the scale bar is always on (spec §8)
+            # V5a part 2 (D-125 f): a cell of the lateral plate's lower (yolk-sac-facing) sheet, followed as the sides fold — it rides the
+            # visceral layer's anchor (TRACE below), so it ends in the gut wall: the E07.02.02 trace drill. EDIT: TRACE
+            {"kind": "tracer", "id": "t-visceral", "layer": "tracer", "radius_mm": 0.006, "min_px": 7, "disclaimer": "marked cell drawn larger",
+             "path": [{"day": d, "x": 0, "y": 1, "in": "visceral", "at": TRACE_AT} for d in TRACE_DAYS]},
         ],
         "labels": [
             {"layer": "lateral", "at": "cavity", "text": "Clefts", "days": [19, 19.6], "priority": 1},

@@ -10,6 +10,7 @@
    a trace drill names it (state.trace), over the tissue, ctx fill + accent ring (B3), at least min_px on screen.
    V5a (D-125 d, D-130): `loft` part — closed section outlines keyed by day, eased point by point, extruded along a straight path into a slab
    (loftShapes(), shared with the tests; scene-check mirrors it); spaces (draw:false) are anchors only. stampOf() reads fetal keys (stage null + week, D-125 b).
+   V5a part 2 (D-125 f): a `tracer` in a loft scene (no disc) rides a loft outline's anchor — traceLoftPos(); scene-check + card-check mirror it.
    EDIT: lights + materials in makeRenderer(); pattern drawings in PATTERNS; budgets in CONFIG.viewer (02-config.js). */
 import * as THREE from '../../lib/three-r170/three.module.min.js';
 
@@ -301,12 +302,25 @@ export function traceDepth(disc, inLayer) {   // z (units) of the middle of a la
   const te = disc.epiblast_thick, g = disc.gap, th = disc.hypoblast_thick;
   return { epiblast: te / 2, streak: -0.4 * g, mesoderm: (-g + 0.035 - 0.02) / 2, endoderm: -g - th / 2 }[inLayer] ?? te / 2;   // streak: just out of the epiblast's underside, below the groove (the dive shows — G-Art)
 }
+/* In a scene with no disc but a `loft` (V5a part 2, D-125 f): `in` = one of the loft's outline ids (pieces or spaces) and the cell sits at that
+   outline's anchor at the day (optional key `at` 0–1 overrides the outline's own anchor); `y` < 0 = on the mirrored (right) side; `x` = share of
+   the slab's half-thickness. Between keys it eases from the one place to the other, each read at the current day (so it rides the folding). */
+export function traceLoftPos(scene, loft, k, day) {   // → [y, z] (units) or null when that outline is absent at the day
+  const ol = (loft.outlines || []).find(o => o.id === k.in), pts = ol && loftShapeAt(scene, ol, day); if (!pts) return null;
+  const [y, z] = loftAnchor(pts, typeof k.at === 'number' ? k.at : (ol.anchor ?? 'centroid')); return [k.y < 0 ? -y : y, z];
+}
 export function traceAt(scene, id, day) {
   const part = scene.parts.find(p => p.kind === 'tracer' && p.id === id), disc = scene.parts.find(p => p.kind === 'disc');
-  if (!part || !disc || !(part.path || []).length) return null;
+  const loft = disc ? null : scene.parts.find(p => p.kind === 'loft');
+  if (!part || !(disc || loft) || !(part.path || []).length) return null;
   const P = part.path, d = Math.max(P[0].day, Math.min(P[P.length - 1].day, day));
   let i = 0; while (i < P.length - 2 && d > P[i + 1].day) i++;
   const a = P[i], b = P[Math.min(i + 1, P.length - 1)], span = b.day - a.day, t = span > 0 ? smooth((d - a.day) / span) : 0;
+  if (loft) {
+    const A = traceLoftPos(scene, loft, a, day), B = traceLoftPos(scene, loft, b, day), Q = A || B, R = B || A; if (!Q) return null;
+    const half = (loft.path && loft.path.length_mm || 0.1) / scene.units.mm_per_unit / 2, fx = lerp(a.x, b.x, t);
+    return { x: fx * half, y: lerp(Q[0], R[0], t), z: lerp(Q[1], R[1], t), fx, fy: lerp(a.y, b.y, t), in: t < 0.5 ? a.in : b.in, a: a.in, b: b.in, t, end: P[P.length - 1].in, loft: true };
+  }
   const p = delayed(scene, day, disc), L = p.length_units, W = p.width_ratio * L;
   const fx = lerp(a.x, b.x, t), fy = lerp(a.y, b.y, t), z = lerp(traceDepth(disc, a.in), traceDepth(disc, b.in), t);
   return { x: fx * L / 2, y: fy * W / 2, z, fx, fy, in: t < 0.5 ? a.in : b.in, a: a.in, b: b.in, t, end: P[P.length - 1].in };
@@ -401,7 +415,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
           }
         }
       } else if (part.kind === 'tracer') {
-        if (!V.disc || V.trace !== part.id) continue;   // drill-only (spec §5 drill layers): the path is the answer, so never in Try it or stills
+        if (V.trace !== part.id) continue;   // drill-only (spec §5 drill layers): the path is the answer, so never in Try it or stills
         const at = traceAt(S, part.id, V.day); if (!at) continue;
         const r = (part.radius_mm || 0.006) / u, g = new THREE.Group(); g.position.set(at.x, at.y, at.z);
         const fillM = mat(part.layer).clone(); Object.assign(fillM, { transparent: true, opacity: 1, depthTest: false, depthWrite: false, side: THREE.FrontSide });   // over the tissue: it never hides inside a layer; transparent pass, so it draws after the translucent epiblast (G-Art)

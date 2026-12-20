@@ -11,7 +11,7 @@ L1F: + D-053 fold (Check hides the card text; Read again ends the run unscored),
     rotate mid-drill keeps the day.
     U2 part 2 (D-087): + real-tablet sizes where the window is smaller than the screen (system bars, page zoom, split screen; `screen` emulated, so
     the class must come from the screen's short side), + 150 % / 200 % text, + the six new in-app audit checks (ctrl-overlap, ring-touch, pill-wrap,
-    slider-label, stage-collide, no-scroll-cue); --selftest runs each against its v18 case (must fail) and its v19 case (must pass).
+    slider-label, stage-collide, no-scroll-cue; V5a part 2: slider-crowd, label-clip (viewer screens re-audited with the stage top scrolled under the header)); --selftest runs each against its v18 case (must fail) and its v19 case (must pass).
 
 Serves the repo, opens every screen at every size of the §8a matrix (phones + tablets in portrait AND landscape,
 desktop sizes), at 100 % and 125 % text, light and dark, and runs the in-app audit (src/js/90-layout-audit.js):
@@ -243,6 +243,12 @@ async def run(a):
                         await page.wait_for_timeout(60)
                         iss2 = [i for i in await page.evaluate("layoutAudit()") if i["kind"] == "fixed-over"]
                         await page.evaluate("scrollTo(0,0)")
+                        if sname.startswith("viewer"):   # V5a part 2 (owner phone test): scroll the stage's top under the header — no label may sit there
+                            if await page.evaluate("(()=>{const s=document.querySelector('#vwStage'),h=document.querySelector('header.top');if(!s||!h)return false;const y=s.getBoundingClientRect().top+scrollY-h.getBoundingClientRect().bottom+70;if(y<=0||document.scrollingElement.scrollHeight-innerHeight<y)return false;scrollTo(0,y);return true;})()"):
+                                await page.wait_for_timeout(160)
+                                iss2 += [i for i in await page.evaluate("layoutAudit()") if i["kind"] == "label-clip"]
+                                await page.evaluate("scrollTo(0,0)")
+                                await page.wait_for_timeout(60)
                         if sname in ("res-src", "chapter-sec"):   # SR1 (G-Art r1): the shot shows the ringed row / section, not the page top
                             await page.evaluate("(()=>{const h=document.querySelector('.hit');if(h)h.scrollIntoView({block:'center'});})()")
                             await page.wait_for_timeout(60)
@@ -1263,7 +1269,7 @@ def write_md(r, out, nvp, themes, texts, screens):
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover"]   # EDIT: one case per check in selftest/cases.html
+SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover", "slider-crowd", "label-clip"]   # EDIT: one case per check in selftest/cases.html
 
 
 async def selftest():

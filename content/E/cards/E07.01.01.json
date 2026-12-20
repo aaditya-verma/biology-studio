@@ -135,6 +135,62 @@
    "answer": 0,
    "why": "The neural tube lies dorsally and the gut tube ventrally: a tube on a tube.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "day",
+   "prompt": "Which day is this slice across the trunk from?",
+   "show": {
+    "day": 28,
+    "view": "slice"
+   },
+   "options": [
+    18,
+    21,
+    24,
+    28
+   ],
+   "answer": 3,
+   "alt": "A slice across the trunk: the neural tube along the back, a closed round gut tube below it, and the body wall closed underneath the gut. The day stamp is hidden.",
+   "why": "By the end of week 4, about day 28, the side walls have met below and the gut is a closed tube: a tube on a tube.",
+   "tests": "objective"
+  },
+  {
+   "id": "q5",
+   "type": "folded",
+   "prompt": "Has the body finished folding in each slice?",
+   "options": [
+    "Folded",
+    "Not yet folded"
+   ],
+   "items": [
+    {
+     "show": {
+      "day": 18,
+      "view": "slice"
+     },
+     "answer": 1,
+     "text": "A flat slice: the layers spread out sideways, with the yolk sac hanging below."
+    },
+    {
+     "show": {
+      "day": 28,
+      "view": "slice"
+     },
+     "answer": 0,
+     "text": "A round slice: the neural tube on the back, a round gut tube in the middle, the body wall all round."
+    },
+    {
+     "show": {
+      "day": 24,
+      "view": "slice"
+     },
+     "answer": 1,
+     "text": "The side walls have swung down beside the gut, but a wide gap below it still opens into the yolk sac."
+    }
+   ],
+   "why": "Folding is done when the side walls have swung down and met below a closed gut tube (end of week 4). Before that the walls are still apart and the gut opens into the yolk sac.",
+   "tests": "objective"
   }
  ],
  "adult": "The connecting stalk becomes the umbilical cord, and the vitelline duct normally disappears in months 2–3 [f4,f5].",
@@ -167,40 +223,12 @@
   "date": "21 Nov 2026"
  },
  "review": {
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 1, batch C)",
-   "date": "21 Nov 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "m1": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Pass. Objective gives nothing away; q1 refutes m1; General explains the duct and neural tube in plain words, shape before names."
-  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 1, batch C)",
-   "date": "21 Nov 2026",
+   "agent": "V5a2 G-Sci reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -239,14 +267,44 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Pass. D-043 (a) handled per recommended option (2): book answer in f2, R05z as a ✚ More line (f7) labelled beyond Langman (prefix dropped 12 Dec 2026, TBF/D-115: the app marks it ✚ beyond the book)."
+   "notes": "V5a part 2 (Try it + 3D drill on sc-E07.01.01): body, facts, misconceptions, adult and Remember byte-identical to before and re-checked vs Langman E06.02, E07.01–E07.03, E07.06; every pin, tracer end and drill answer checked against the scene geometry on its show day. Delta rounds 2–3 re-checked the reworded drill lines."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "V5a2 G-Learn reviewer agents (rounds 1–3)",
+   "date": "20 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "q5": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "V5a part 2: the new drill can only be answered by looking at the 3D slice (D-065: right option not in prompt/alt, no earlier why settles a later check, array order). Round 1 failed E07.01.01 q5 + E07.02.02 trace/q2, round 2 E07.02.02 q2; fixed and re-read in round 3."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "agent": "V5a2 G-A11y reviewer agents (round 1 + delta rounds 2–3)",
+   "date": "20 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -254,7 +312,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon; no unlabelled visual. Checks mcq/order only. No colour-only cues. Audit: no findings."
+   "notes": "V5a part 2: drill alts / item texts describe what is on screen in plain words (alt ≤ 40 words, items ≤ 25), never name the right option; pins + label list read by screen reader; keyboard drills as V2/V3; viewer loft Labels tab + header band verified."
   }
  },
  "log": [
@@ -282,6 +340,20 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2: Try it = sc-E07.01.01 (day 28) + 3D drill q4 day, q5 folded; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
+  },
+  {
+   "date": "20 Dec 2026",
+   "ev": "V5a part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, every line ok); status draft → reviewed",
+   "by": "Lead engineer · Bio · Build · V5a cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E07.01.01",
+  "day": 28
+ }
 }

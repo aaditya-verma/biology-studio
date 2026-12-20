@@ -6,7 +6,8 @@ ids + file names + index, required fields, day keys (ascending; stage + size + c
 (no colour values anywhere — B3), parts/labels point at real layers, labels <= 3 words (D8), facts cited + marked (B1, B7),
 disclaimers present (B2), cards exist in the K1 map, stamp size vs geometry (scale bar honesty, +-15 %), debug off (I5),
 stills days inside the range (C11). V5a (D-125, D-130): `loft` parts (outline keys, equal point counts, simple polygons at every key and halfway,
-section width vs stamp in a scene with no disc), fetal keys (stage null + week), at most 8 toggle layers. V3 (D-075): `tracer` parts — a marked cell's path keyed by day; the path must sit inside the disc and
+section width vs stamp in a scene with no disc), fetal keys (stage null + week), at most 8 toggle layers; V5a part 2 (D-125 f): a tracer in a loft scene rides a loft outline (present on every
+sampled day). V3 (D-075): `tracer` parts — a marked cell's path keyed by day; the path must sit inside the disc and
 never run ahead of the tissue (sampled every 0.05 day against the same geometry as src/js/14-scene3d.mjs: outline, delays, sheet spread).
 
 Run from the repo root:  python tools/scene-check/check.py [--only sc-E00.01.04] [--preview] [--debug] [--dry-run] [--book E] [--selftest]
@@ -241,7 +242,65 @@ def tracer_where(S, disc, day, fx, fy):
     return fx * L / 2, fy * wr * L / 2, disc_poly, meso, endo, st, disc.get("meso_midline_gap", 0)
 
 
-def check_tracer(S, p, disc, layer_by_id, lo, hi, err, say):
+def loft_shape_at(S, ol, day):
+    """Mirror of loftShapeAt() (14-scene3d.mjs): the eased outline [[y, z] …] at a day, or None when absent."""
+    a, b, u, _ = key_state(S, day)
+    K = ol.get("keys") or {}
+    def at(d):
+        v = None
+        for k in S["days"]:
+            if k["day"] > d + 1e-9: break
+            if js_day(k["day"]) in K: v = K[js_day(k["day"])]
+        return v
+    A, B = at(a["day"]), at(b["day"])
+    if A and B and len(A) == len(B):
+        return [[_lerp(q[0], r[0], u), _lerp(q[1], r[1], u)] for q, r in zip(A, B)]
+    P = A or B
+    k = (1 - u) if A else u
+    if not P or k < 0.02:
+        return None
+    cy, cz = sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P)
+    return [[cy + k * (q[0] - cy), cz + k * (q[1] - cz)] for q in P]
+
+
+def check_tracer_loft(S, p, loft, lo, hi, err, say):
+    """V5a part 2 (D-125 f): a tracer in a scene with no disc rides a loft outline (scene-spec §6): every key's `in` names one of the loft's
+    outlines (pieces or spaces), present that day; an optional `at` 0–1; `y` < 0 (the right side) only on a mirrored outline; and — sampled
+    every 0.05 day — the outlines of the two keys around the day are drawn (the cell never sits in a structure that is not there yet)."""
+    tid = str(p.get("id", ""))
+    P = p.get("path") or []
+    O = {str(o.get("id")): o for o in loft.get("outlines", []) if isinstance(o, dict)}
+    for q in P:
+        d = q["day"]
+        ol = O.get(str(q.get("in")))
+        if ol is None:
+            err(f"tracer {tid}: day {d}: in `{q.get('in')}` is not an outline of the loft (a loft scene's cell rides one of its outlines)")
+            continue
+        if "at" in q and not (isinstance(q["at"], (int, float)) and not isinstance(q["at"], bool) and 0 <= q["at"] <= 1):
+            err(f"tracer {tid}: day {d}: at must be 0–1")
+        if isinstance(q.get("y"), (int, float)) and q["y"] < 0 and not ol.get("mirror"):
+            err(f"tracer {tid}: day {d}: y < 0 puts the cell on the right side, but `{q['in']}` is not mirrored")
+        if loft_shape_at(S, ol, d) is None:
+            err(f"tracer {tid}: day {d}: `{q['in']}` is not drawn that day")
+    if any(str(q.get("in")) not in O for q in P):
+        return
+    d, n = P[0]["day"], 0
+    while d <= P[-1]["day"] + 1e-9:
+        i = 0
+        while i < len(P) - 2 and d > P[i + 1]["day"]:
+            i += 1
+        for q in (P[i], P[i + 1]):
+            if loft_shape_at(S, O[str(q["in"])], d) is None:
+                err(f"tracer {tid}: day {round(d, 2)}: `{q['in']}` is not drawn yet (the path runs ahead of the tissue)")
+                d = P[-1]["day"] + 1
+                break
+        else:
+            n += 1
+        d += TRACE_STEP
+    say(f"tracer {tid}: {len(P)} keys on the loft, {n} samples inside")
+
+
+def check_tracer(S, p, disc, layer_by_id, lo, hi, err, say, loft=None):
     tid = str(p.get("id", ""))
     if not re.match(r"^t-[a-z0-9-]+$", tid):
         err(f"tracer {tid}: id must be t-<lower-case letters, digits, dashes>")
@@ -273,12 +332,18 @@ def check_tracer(S, p, disc, layer_by_id, lo, hi, err, say):
         prev = d
         if not lo - 1e-9 <= d <= hi + 1e-9:
             err(f"tracer {tid}: path day {d} outside the scene's days {lo}–{hi}")
-        if q.get("in") not in TRACE_IN:
+        if loft is None and q.get("in") not in TRACE_IN:
             err(f"tracer {tid}: day {d}: in `{q.get('in')}` not one of {' '.join(sorted(TRACE_IN))}")
         for ax in ("x", "y"):
             if not (isinstance(q.get(ax), (int, float)) and -1 <= q[ax] <= 1):
                 err(f"tracer {tid}: day {d}: {ax} must be −1…1 (share of the half-length / half-width)")
-    if any(not isinstance(q.get(ax), (int, float)) for q in P for ax in ("x", "y")) or any(q.get("in") not in TRACE_IN for q in P) or not disc:
+    if any(not isinstance(q.get(ax), (int, float)) for q in P for ax in ("x", "y")):
+        return
+    if loft is not None and not disc:
+        if all(P[i + 1]["day"] > P[i]["day"] for i in range(len(P) - 1)):
+            check_tracer_loft(S, p, loft, lo, hi, err, say)
+        return
+    if any(q.get("in") not in TRACE_IN for q in P) or not disc:
         return
     if any(P[i + 1]["day"] <= P[i]["day"] for i in range(len(P) - 1)):
         return
@@ -459,11 +524,15 @@ def check_scene(path, S, concepts, dbg):
                     err(f"day {kk.get('day')}: noto_rod > noto_plate (a rod only forms from the plate, spec §6)")
         elif k == "tracer":
             before = [q for q in S["parts"][:S["parts"].index(p)] if q.get("kind") == "disc"]
-            if not before:
-                err("tracer: needs a disc part before it (it reads the outline, layer depths and streak)")
+            lofts = [q for q in S["parts"][:S["parts"].index(p)] if q.get("kind") == "loft"]
+            any_disc = any(q.get("kind") == "disc" for q in S["parts"])
+            if any_disc and not before:
+                err("tracer: needs a disc part before it (a scene with a disc traces on the disc)")
+            elif not before and not lofts:
+                err("tracer: needs a disc or a loft part before it (it reads the outline, layer depths and streak — or the loft's outlines)")
             tracer_ids.append(p.get("id"))
             anchors.add("tracer-" + str(p.get("id")))
-            check_tracer(S, p, before[0] if before else None, layer_by_id, lo, hi, err, say)
+            check_tracer(S, p, before[0] if before else None, layer_by_id, lo, hi, err, say, loft=None if any_disc else (lofts[0] if lofts else None))
         elif k == "loft":
             new = check_loft(S, p, layer_ids, drill_layers, anchors, err, say)
             anchors |= new
@@ -634,6 +703,12 @@ def selftest(book):
         ("fetal key day ≠ week × 7", lambda S: S["days"][-1].update(stage=None, week=12), "week × 7"),
         ("loft key written 18.0", lambda S: ol(S, "paraxial")["keys"].__setitem__("18.0", ol(S, "paraxial")["keys"].pop("18")), "must be written"),
         ("mirrored outline past the midline", lambda S: ol(S, "paraxial")["keys"]["20"][0].__setitem__(0, -0.5), "y ≥ 0"),
+        # V5a part 2 (D-125 f): the trace rides a loft outline
+        ("loft tracer on an unknown outline", lambda S: tr(S)["path"][1].__setitem__("in", "nowhere"), "not an outline of the loft"),
+        ("loft tracer in a space not drawn yet", lambda S: tr(S)["path"][0].__setitem__("in", "mesentery"), "not drawn that day"),
+        ("loft tracer runs ahead (mesentery from day 24)", lambda S: tr(S)["path"][3].__setitem__("in", "mesentery"), "not drawn"),
+        ("loft tracer right side of an unmirrored outline", lambda S: tr(S)["path"][0].update({"in": "notochord", "y": -1}), "not mirrored"),
+        ("loft tracer at outside 0–1", lambda S: tr(S)["path"][0].__setitem__("at", 1.5), "at must be 0–1"),
         ("crossing only off halfway", lambda S: lo(S)["outlines"].append({"id": "tst", "layer": ol(S, "notochord")["layer"], "mirror": False, "draw": True, "anchor": "centroid",
             "keys": {"18": [[1.3, 1.8], [3.1, 2.1], [3.2, 1.9], [3.3, 1.4], [2.4, 1.5]], "19": [[1.7, 0.7], [3.4, 1.4], [3.8, 2.6], [0.4, 3.6], [3.4, 2.4]], "20": None}}), "crosses itself between"),
     ]
