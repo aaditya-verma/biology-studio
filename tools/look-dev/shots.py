@@ -15,7 +15,7 @@ try:
 except ImportError:
     IN_BLENDER = False
 
-VERSION = "1.0"
+VERSION = "1.1"      # 1.1 (D16): cam_*.dof_track
 HERE = Path(__file__).resolve()
 REPO = HERE.parents[2]
 STUDIO_HOME = HERE.parents[4]
@@ -577,7 +577,9 @@ def blender_main(a):
         bg.inputs["Strength"].default_value = 0.35
         dust(scene, env, ctr, rot, dist / 13.0, a.seed)
         cd.dof.use_dof = True
-        cd.dof.aperture_fstop = c.get("fstop", FSTOP if seg.get("cut") else FSTOP * max(0.8, 2.6 * math.cos(math.radians(min(el))))) / (dist / 13.0)      # seen at a slant the disc is deep: stop down; close up too
+        fstop0 = c.get("fstop", FSTOP if seg.get("cut") else FSTOP * max(0.8, 2.6 * math.cos(math.radians(min(el)))))      # seen at a slant the disc is deep: stop down; close up too
+        cd.dof.aperture_fstop = fstop0 / (dist / 13.0)      # set once from the mid-shot distance ...
+        dof_track = bool(c.get("dof_track"))      # EDIT: ... or, with cam_*.dof_track (D16, S14 SHOULD), every frame from that frame's distance, so a push-in stays as sharp at its end as in its middle
         foc = bpy.data.objects.new("Focus", None)
         scene.collection.objects.link(foc)
         cd.dof.focus_object = foc
@@ -615,6 +617,8 @@ def blender_main(a):
             state = upd(f, (fr - 1) / FPS, place, q)
             ctr, d, dist = place(q, state.get("day"), slide)
             foc.location = focus_of(state, ctr)
+            if dof_track:
+                cd.dof.aperture_fstop = fstop0 / (dist / 13.0)
             if "ring" in state:
                 state["ring"](cam)
             scene.frame_set(fr)

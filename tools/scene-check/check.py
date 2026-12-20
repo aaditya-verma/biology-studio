@@ -438,7 +438,7 @@ def selftest(book):
         ("original passes", lambda S: None, None),
         ("path starts outside the epiblast", path(0, **{"in": "mesoderm"}), "must start in the epiblast"),
         ("unknown in", path(2, **{"in": "notochord"}), "not one of"),
-        ("path ahead of the tissue (endoderm far cranial on day 15.9)", path(3, x=0.7), "runs ahead of the tissue"),
+        ("path ahead of the tissue (endoderm far cranial on day 15.51)", path(3, day=15.51, x=0.9), "runs ahead of the tissue"),   # D16: from day 16 the endoderm covers the disc, so the test key moves earlier
         ("streak key off the streak", path(2, y=0.6), "must sit on the streak"),
         ("path days not ascending", path(2, day=15.2), "not ascending"),
         ("path day outside the scene", path(-1, day=18), "outside the scene's days"),

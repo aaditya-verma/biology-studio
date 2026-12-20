@@ -82,6 +82,13 @@ function draw() {
 const termsOf = id => { const m = META[id] || { labels: [] }, gen = st.cut === 'general'; let a = ((gen && m.labels_general) || m.labels || []).filter(x => !(LATE[id] || []).includes(x)); if (id === 'S12') a = ['Epiblast', ...a]; if (id === 'S23') a = ['Mesoderm', ...(gen ? ['Epiblast', 'Old bottom layer', 'One each'] : ['Becomes endoderm', 'Is replaced'])]; return [...new Set(a)]; };
 const extraTags = id => [META[id].tag, META[id].tag_also].flat().concat(st.cut !== 'short' && CLARITY.test(id) ? 'Exaggerated for clarity' : [], st.cut !== 'short' && COMPRESSED.test(id) ? 'Time compressed' : [], id === 'S16' ? 'Book version' : [], META[id].clinical ? 'Clinical link' : []).filter(Boolean).filter((x, i, A) => A.indexOf(x) === i);
 const PAD = 'rgb(10 11 13/.82)';
+function mesoAt(S, day, disc) {   // the mesoderm spread the viewer draws that day (14-scene3d.mjs delayed(): linear from the last key that set it, after meso_delay) — read from the scene, never hard-coded (D16)
+  const s = E.keyState(S, day), dly = disc.meso_delay || 0;
+  let from = 0; for (const k of S.days) { if (k.day > s.a.day) break; if (k.params && k.params.meso !== undefined) from = k.params.meso; }
+  const to = (s.b.params || {}).meso ?? from;
+  return from + (to - from) * Math.max(0, Math.min(1, (s.u - dly) / (1 - dly)));
+}
+
 function overlay(o) {
   const { C, t, shot, m, seg, f, cap, lines, S, day, is3 } = o, sh = isShort(), b = B(), px = (n, min = 0) => Math.max(min, n) + 'px', Y = p => p / 100 * H, X = p => p / 100 * W;
   const fsCap = Math.max(MIN_PX.caption, sh ? W * 0.058 : H * 0.05), fsTag = Math.max(MIN_PX.tag, sh ? Math.min(W * 0.045, 99) : H * 0.045), fsLab = Math.max(MIN_PX.label, sh ? W * 0.058 : H * 0.047), fsSt = Math.max(sh ? 9 : MIN_PX.tag, sh ? W * 0.032 : H * 0.032);
@@ -93,7 +100,7 @@ function overlay(o) {
     if (an.mesoderm && !seg.cut.on) { const c = cellAt(S, seg.cellDay || day); an2.mesoderm = proj([c.x, -c.y, an.mesoderm.p[2]]); }   // the mirror of the marked cell: always inside the sheet
     const hl = dL / 2, te = disc.epiblast_thick, g0 = disc.gap, th = disc.hypoblast_thick, side = seg.cut.on && seg.cut.axis === 'y', head = seg.cut.on && seg.cut.axis === 'x';
     const x0 = head ? seg.cut.at * hl : -hl, x1 = seg.cut.slab_mm ? x0 + seg.cut.slab_mm / u : hl, y0 = side ? seg.cut.at * dW / 2 : -dW / 2, onCut = p => side ? [p[0], y0, p[2]] : head ? [x0, p[1], p[2]] : p;   // on a section the marked cells are drawn on the cut face, in their layer
-    const hwid = x => { const c = Math.max(-1, Math.min(1, x / hl)); return dW / 2 * Math.sqrt(1 - c * c) * (1 + 0.5 * (Pm.pear || 0) * c); }, U = E.keyState(S, day).u, mK = (disc.meso_delay ? (Pm.meso ?? 0, 0.75 * Math.max(0, (U - 0.3) / 0.7)) : Pm.meso || 0) * 0.97, eK = (Pm.endo || 0) * 0.97, anc = -0.47 * dL, inner = (k, x) => k > 0.02 ? hwid(anc + (x - anc) / k) * k : 0;
+    const hwid = x => { const c = Math.max(-1, Math.min(1, x / hl)); return dW / 2 * Math.sqrt(1 - c * c) * (1 + 0.5 * (Pm.pear || 0) * c); }, mK = mesoAt(S, day, disc) * 0.97, eK = (Pm.endo || 0) * 0.97, anc = -0.47 * dL, inner = (k, x) => k > 0.02 ? hwid(anc + (x - anc) / k) * k : 0;
     const corners = []; { const N = 24; for (let i = 0; i <= N; i++) { const x = head ? x0 + (x1 - x0) * i / N : -hl + dL * i / N, w = hwid(x); for (const z of [-g0 - th, te]) { corners.push([x, side ? y0 : w, z], [x, side ? w : -w, z]); } } }
     const bx = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }; for (const c of corners) { const q = proj(c); bx.l = Math.min(bx.l, q.x); bx.r = Math.max(bx.r, q.x); bx.t = Math.min(bx.t, q.y); bx.b = Math.max(bx.b, q.y); } bx.t -= camNow.zoom * H * 0.006;
     const path = cellAt(S, seg.cellDay || day), cp = path && proj(onCut(pt(path))), gr0 = Math.max(4, H * 0.011) * (sh ? 0.62 : 1);
@@ -214,7 +221,7 @@ window.info = () => ({ dur: TL[st.cut].dur, shots: TL[st.cut].shots, lines: TL[s
 window.craft = () => ({ bx: window._bx, ld: [...ov.querySelectorAll('[data-ld]')].map(e => +e.dataset.ld) });
 window.boxes = () => { const s = stage.getBoundingClientRect(); return [...ov.querySelectorAll('[data-k]')].map(e => { const r = e.getBoundingClientRect(); return { k: e.dataset.k, l: (r.left - s.left) / s.width * 100, r: (r.right - s.left) / s.width * 100, t: (r.top - s.top) / s.height * 100, b: (r.bottom - s.top) / s.height * 100, txt: e.textContent.slice(0, 40), fs: parseFloat(getComputedStyle(e).fontSize), vis: r.left >= 0 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5 }; }); };
 window.cellCheck = () => {   // scene-check's tracer rule on the stub: inside the mesoderm sheet whenever both keys around it say so
-  const out = []; for (let d = 15; d <= 17.001; d += 0.01) { const a = E.traceAt(s4, 't-meso', d), ks = E.keyState(s4, d), p = ks.params, L = p.length_units, W2 = p.width_ratio * L / 2, m = 0.75 * Math.max(0, (ks.u - 0.3) / 0.7);
+  const out = []; for (let d = 15; d <= 17.001; d += 0.01) { const a = E.traceAt(s4, 't-meso', d), ks = E.keyState(s4, d), p = ks.params, L = p.length_units, W2 = p.width_ratio * L / 2, m = mesoAt(s4, d, s4.parts.find(q => q.kind === 'disc'));
     const inside = (x, y) => { const c = x / (L / 2); return Math.abs(c) <= 1 && Math.abs(y) <= W2 * Math.sqrt(1 - c * c) * (1 + 0.5 * p.pear * c); }, anc = -0.47 * L, k = m * 0.97; let bad = !inside(a.x, a.y); if (a.in === 'mesoderm' || a.z < -0.03) bad ||= !(k > 0 && inside(anc + (a.x - anc) / k, a.y / k)); out.push({ day: +d.toFixed(2), in: a.in, bad }); }
   return out; };
 window.ready = true;

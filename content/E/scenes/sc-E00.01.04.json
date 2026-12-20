@@ -1,7 +1,7 @@
 {
  "spec": 1,
  "id": "sc-E00.01.04",
- "version": 2,
+ "version": 3,
  "book": "E",
  "cards": [
   "E00.01.04",
@@ -34,6 +34,21 @@
    }
   },
   {
+   "day": 16,
+   "stage": "CS07",
+   "size_mm": 0.4,
+   "cite": "E06.06 Tbl 6.4 · R06 CS7, R08",
+   "mark": "✔✔",
+   "params": {
+    "length_units": 4.0,
+    "width_ratio": 0.72,
+    "pear": 0.3,
+    "tip_frac": 0.5,
+    "meso": 0.85,
+    "endo": 0.92
+   }
+  },
+  {
    "day": 17,
    "stage": "CS07",
    "size_mm": 0.4,
@@ -44,8 +59,8 @@
     "width_ratio": 0.72,
     "pear": 0.35,
     "tip_frac": 0.5,
-    "meso": 0.75,
-    "endo": 0.85
+    "meso": 0.97,
+    "endo": 0.99
    }
   }
  ],
@@ -111,8 +126,8 @@
     "radius": 0.09,
     "height": 0.06
    },
-   "meso_delay": 0.3,
-   "endo_delay": 0.0
+   "meso_delay": 0.75,
+   "endo_delay": 0.45
   },
   {
    "kind": "tracer",

@@ -32,8 +32,6 @@ def to_bl(x, y):
     return -y, x
 
 
-HANDOVER = 0.25          # days over which a scene that continues another one drifts from the first file's day-17 state to its own
-
 
 class Params:
     """The scene file's day keys, eased as in scene spec §2 (smoothstep between keys)."""
@@ -69,14 +67,6 @@ class Params:
         if self.base and not raw and self.base.days[0]["day"] <= day <= self.base.days[-1]["day"]:
             b_ = self.base.at(day)
             out.update({k: v for k, v in b_.items() if not k.startswith("noto")})
-        elif self.base and day > self.base.days[-1]["day"] and not raw:      # the two files differ a little where they meet (day 17): blend, never snap
-            last = self.base.days[-1]["day"]
-            w = 1 - float(smooth((day - last) / HANDOVER))
-            if w > 0:
-                b_, o_ = self.base.at(last), self.at(last, raw=True)
-                for k, v in b_.items():
-                    if not k.startswith("noto") and k not in ("day", "stage") and k in o_ and not isinstance(v, str):
-                        out[k] += (v - o_[k]) * w
         return out
 
 
@@ -806,6 +796,10 @@ def selftest():
         over = max([min(b1, b2) - max(a1, a2) for a1, b1 in spans("EndoCells") for a2, b2 in spans("HypoCells")] or [0])
         ok(f"day {day}: endoderm and hypoblast cells share no volume", over < 0.12 * p_, f"overlap {over:.3f}")
     S5p = Params(S5, base=P)
+    for k_ in (k_ for k_ in S5["days"] if S4["days"][0]["day"] <= k_["day"] <= S4["days"][-1]["day"]):   # D16: the files agree on every shared day (no blend at day 17)
+        a_, b_ = P.at(k_["day"]), Params(S5).at(k_["day"], raw=True)
+        diff_ = [q_ for q_ in a_ if q_ != "day" and q_ in b_ and a_[q_] != b_[q_]]
+        ok(f"day {k_['day']}: sc-E00.01.04 and sc-E05.02.01 agree", not diff_, diff_)
     ok("day 16 is one state in every shot (N12)", all(S5p.at(16)[q_] == P.at(16)[q_] for q_ in ("stage", "size_mm", "meso", "endo", "tip_frac", "length_units")))
     E = Embryo(S5p, [16.5, 18], cut=("x", 0.5), sacs=False)
     st_ = np.array([[float(q_[0]) for q_ in E.disc(x_).noto_stage(np.zeros(1))] for x_ in np.linspace(16.5, 18, 61)])
