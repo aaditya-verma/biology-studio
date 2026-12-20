@@ -5,7 +5,7 @@
  "owner": "Aaditya",
  "collaborator": "Professor",
  "calendar": {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "off": [], "note": "Your time for chats per day, Mon…Sun, in minutes (EDIT; W2.q1). Dates are estimates: they move with today, status and runs."},
- "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "L3F", "GATE", "K3", "K4", "V5a", "V5b", "V5c", "V5d", "V5e", "W5b"],
+ "queue": ["W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "OWA", "L3F", "LTT", "GATE", "K3", "K4", "V5a", "V5b", "V5c", "V5d", "V5e", "W5b"],
  "surfaces": {"on": ["Code", "Cowork", "split"], "traits": ["tests", "connectors", "artifacts", "owner"], "rules": [{"if": {"uses": "prof"}, "on": ["Cowork", "Code"], "warn": ["Code"], "why": "the Professor's chats: Cowork by default, Code allowed with a warning (W3.q1)"}, {"if": {"uses": "gpu"}, "on": "Code", "hard": true, "why": "renders on the laptop GPU: desktop app with the laptop shell on"}, {"if": {"trait": "tests"}, "on": "Code", "hard": true, "why": "runs the tests and repo tools"}, {"if": {"files_over": 15}, "on": "Code", "hard": true, "why": "touches more than 15 files"}, {"if": {"lock": true}, "on": "Code", "hard": true, "why": "takes the build lock: changes app or tools, runs the checks, pushes"}, {"if": {"trait": "connectors"}, "on": "Cowork", "split": true, "why": "needs connectors (PubMed, Drive, GitHub web, …)"}, {"if": {"trait": "artifacts"}, "on": "Cowork", "split": true, "why": "makes or reads an artifact or design canvas"}, {"if": {"trait": "owner"}, "on": "Cowork", "split": true, "why": "an owner check or review with you"}, {"if": {"type": ["Build", "Fix", "Content", "Episode"]}, "on": "Code", "why": "edits repo files and runs the validators before the commit (a tie goes to Code — W3 answer 2)"}, {"if": {"type": ["Research", "Ideation", "Review"]}, "on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough (a tie goes to Cowork — W3 answer 2)"}], "note": "Where each chat runs (W3 D-080, W3F). Code · Cowork · split (a Code part + a Cowork part joined by run.handoff). The first matching rule gives the suggestion; a `hard` rule (GPU, tests, > 15 files, the lock) makes Code required — Cowork is then an error; a hard rule + a `split` rule (connectors, artifacts, owner) → split. `warn` = allowed but warned (the Professor on Code). Steps add `traits`/`files` to their `run` so the rules can see them. EDIT here; check.py --write fills a missing `run`."},
  "steps": [
   {
@@ -1726,6 +1726,50 @@
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · S15 day-16 scene", "by": "Aaditya", "start": "2026-12-20 12:21", "end": "2026-12-20 13:05", "commit": "bbd659c", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-d16, not R1b's folder; lock lane, no GPU beyond preview stills); open run; start HEAD f43d7f5 (= origin/main, tree clean; includes 5187d40 + c5d85f2); lock free on origin (released by SS4A); CI: newest finished checks run green on 0eb2ecb, every newer commit docs-only (R1b run notes steps.json / render.json, SS4A lock release, owner pick) — owner gate tweak, in-progress runs not awaited; no other lock-lane run open; render queue and out/render untouched; owner chose the full align (all shots after day ~15.2 change); scene-check 0 errors + selftest 15/15 (fixture moved: from day 16 the endoderm covers the disc); disc.py selftest PASS (new: the two files agree on days 16 + 17); shots.py --check PASS (3 cuts); episode tool selftests 13/13 (episode selftest.py 15/16 = pre-existing Windows encoding crash, same on HEAD); rq.py selftest PASS; stills C11: day 16 + 17 changed as intended, re-baselined; preview stills (Cycles 360p, scratch _lookgap-tmp\\d16-previews, GPU shared with R1b host finals): S09, S10, S11, S14, S15, S16, S02c old vs new; G-Sci (fresh): data + S15 lateral mesoderm pass, MUST S11; G-Art (fresh): MUST S11, MUST S15 16.56–16.7 wedges, SHOULD S09/S10 framing, S15 end frame cut-off; G-Eng r1 PASS WITH FIXES (animatic hard-coded curve, VERSION, docs) → fixed, r2 pass; a narrower plate-side slope (thin_to 0.25) tried and reverted (deep notch) → S15P; owner picks D16.q1 + D16.q2 = recommended; owner added R1b.q6 mid-run (f43d7f5 answer a): marked cell ctx → meso as it settles, shots.py 1.2 (MARKED_TINT EDIT constant, st[cell_tint] debug); ΔE00 orange cell vs epi/endo/hypo/ecto/accent ≥ 16.2 in normal/deutan/protan/tritan (recheck.py de00/seen), halo 3.55:1; previews SS4 (short cam) + S10 + S12 old vs new (q6_marked_cell.png); G-Art + G-Sci (fresh, one reviewer for both): PASS / PASS WITH SHOULDs (change lands on or after the word mesoderm in R04/L13 — check with the final voice, shift the key 15.93 → ~15.96 if early; hero cell brighter than the dim day-17 sheet in S12; ring size at phone width); G-Eng (fresh): PASS WITH FIXES → debug field + constant moved, re-checked; checks run 50597363052 green on bbd659c; lock released"}],
    "run": {"on": "Code", "why": "takes the build lock: changes content and tools, runs the checks, pushes"}
+  },
+  {
+   "id": "OWA",
+   "title": "OWA owner answers 19 Dec — apply the owner's 19 Dec answers",
+   "type": "Fix",
+   "chat": "Bio · Fix · owner answers 19 Dec",
+   "status": "planned",
+   "needs": [],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open"},
+   "check": null,
+   "decisions": [],
+   "prompt": null,
+   "log": "—",
+   "todo": [
+    "Row added 20 Dec 2026 by `Bio · Build · V5a trunk scene` on the owner's word (the chat already exists, waiting on the lock); scope, gates and ready prompt live in that chat / Desk — fill them in here when it runs. Lock order (owner, 20 Dec): OWA → L3F → LTT → V5a part 2 → V5b"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [],
+   "run": {"on": "Code", "why": "takes the build lock: changes repo files, runs the checks, pushes"}
+  },
+  {
+   "id": "LTT",
+   "title": "LTT ticker timeline",
+   "type": "Fix",
+   "chat": "Bio · Fix · ticker timeline",
+   "status": "planned",
+   "needs": [],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open"},
+   "check": null,
+   "decisions": [],
+   "prompt": null,
+   "log": "—",
+   "todo": [
+    "Row added 20 Dec 2026 by `Bio · Build · V5a trunk scene` on the owner's word; scope, chat name, gates and ready prompt to be set by Desk/the owner before it runs (chat name here is a placeholder). Lock order (owner, 20 Dec): OWA → L3F → LTT → V5a part 2 → V5b"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [],
+   "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
    "id": "S15P",
