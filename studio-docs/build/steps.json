@@ -1732,7 +1732,7 @@
    "title": "OWA owner answers 19 Dec — apply the owner's 19 Dec answers",
    "type": "Fix",
    "chat": "Bio · Fix · owner answers 19 Dec",
-   "status": "planned",
+   "status": "in progress",
    "needs": [],
    "unblocks": [],
    "lock": true,
@@ -1746,7 +1746,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Fix · owner answers 19 Dec", "by": "Aaditya", "start": "2026-12-20 21:10", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, clone repo\\biology-studio, lock lane, docs + steps.json only); open run; start HEAD 9786325 (= origin/main, tree clean); lock free on origin (released by V5a before CI green); CI: newest finished green accepted, V5a run 50640602966 still queued (owner OK, queue backlog)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes repo files, runs the checks, pushes"}
   },
   {
