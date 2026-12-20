@@ -8,6 +8,8 @@
    U3b: outline() — the model's convex outline on screen (labels sit off it; the layout audit checks labels + start framing against it).
    V3 (D-075): `tracer` part — one marked cell on a path keyed by day (traceAt, shared with the viewer + tests; scene-check mirrors it); drawn only while
    a trace drill names it (state.trace), over the tissue, ctx fill + accent ring (B3), at least min_px on screen.
+   V5a (D-125 d, D-130): `loft` part — closed section outlines keyed by day, eased point by point, extruded along a straight path into a slab
+   (loftShapes(), shared with the tests; scene-check mirrors it); spaces (draw:false) are anchors only. stampOf() reads fetal keys (stage null + week, D-125 b).
    EDIT: lights + materials in makeRenderer(); pattern drawings in PATTERNS; budgets in CONFIG.viewer (02-config.js). */
 import * as THREE from '../../lib/three-r170/three.module.min.js';
 
@@ -119,6 +121,12 @@ export function viewAngle(az1, el1, az2, el2) {
 export function stampOf(scene, day) {
   const s = keyState(scene, day), d = s.day, at = scene.days.find(k => Math.abs(k.day - d) < 0.05);
   const fmt = mm => mm >= 1 ? mm.toFixed(2).replace(/0$/, '') : mm.toFixed(mm < 0.3 ? 2 : 1);
+  const fet = k => k && k.stage == null && k.week != null;   // D-125 b: a fetal key — no Carnegie stage; week + CRL (cm from 10 mm up)
+  if (fet(at) || (!at && (fet(s.a) || fet(s.b)))) {   // either side fetal (G-Eng: CS23 → fetal must not throw): the week comes from the day
+    const wk = at ? at.week : d / 7, mm = at ? at.size_mm : s.size_mm, k = at || (s.a.clock === 'LMP' && s.b.clock === 'LMP' ? s.b : {});
+    const crl = mm >= 10 ? '≈' + (mm / 10).toFixed(mm >= 100 ? 0 : 1).replace(/\.0$/, '') + ' cm' : '≈' + fmt(mm) + ' mm';
+    return { day: String(Math.round(wk)), week: true, stage: '', size: 'CRL ' + crl, mark: at ? at.mark : '', onKey: !!at, lmp: k.clock === 'LMP' ? Math.round(wk) + 2 : null };   // EDIT: LMP = fertilization + 2 weeks (D-030)
+  }
   if (at) return { day: String(at.day), stage: at.stage, size: '≈' + fmt(at.size_mm) + ' mm', mark: at.mark, onKey: true };
   const whole = Math.abs(d - Math.round(d)) < 0.05, dayTxt = whole ? String(Math.round(d)) : Math.floor(d) + '–' + Math.ceil(d);
   const pad = c => c.replace(/^CS0?/, '').padStart(2, '0');
@@ -239,6 +247,51 @@ function delayed(scene, day, part) {
   return p;
 }
 
+/* ---------- loft (spec §6, V5a — D-125 d): section outlines [[y, z] …] keyed by day, eased point by point; a shape next to `null` shrinks to /
+   grows from its centre; extruded along x (straight path) into a slab whose two end faces are cut faces (cap material). ---------- */
+const centroid = P => { let y = 0, z = 0; for (const q of P) { y += q[0]; z += q[1]; } return [y / P.length, z / P.length]; };
+function loftShapeAt(scene, ol, day) {   // → [[y, z] …] or null (absent)
+  const s = keyState(scene, day), K = ol.keys || {};
+  const shapeAt = d => { let v; for (const k of scene.days) { if (k.day > d + 1e-9) break; if (Object.prototype.hasOwnProperty.call(K, String(k.day))) v = K[String(k.day)]; } return v || null; };
+  const A = shapeAt(s.a.day), B = shapeAt(s.b.day), u = s.u;
+  if (A && B) return A.map((q, i) => [lerp(q[0], B[i][0], u), lerp(q[1], B[i][1], u)]);
+  const P = A || B, k = A ? 1 - u : u; if (!P || k < 0.02) return null;
+  const [cy, cz] = centroid(P); return P.map(([y, z]) => [cy + k * (y - cy), cz + k * (z - cz)]);
+}
+export function loftShapes(scene, part, day) {   // every drawn piece + space at a day: [{id, layer, pts, mirror, draw, anchor}]
+  const out = [];
+  for (const ol of part.outlines || []) {
+    const pts = loftShapeAt(scene, ol, day); if (!pts) continue;
+    out.push({ id: ol.id, layer: ol.layer, pts, draw: ol.draw !== false, mirror: !!ol.mirror, anchor: ol.anchor ?? 'centroid' });
+  }
+  return out;
+}
+export function loftAnchor(pts, a) {   // spec §6: centroid, or midway between vertex ⌊a·(n−1)⌋ and its opposite (the middle of a there-and-back band)
+  if (a === 'centroid' || typeof a !== 'number') return centroid(pts);
+  const n = pts.length, i = Math.floor(Math.max(0, Math.min(1, a)) * (n - 1)), j = n - 1 - i;
+  return [(pts[i][0] + pts[j][0]) / 2, (pts[i][1] + pts[j][1]) / 2];
+}
+function loftSlab(pts, x0, x1) {   // pts [[y, z] …] (any winding) → slab from x0 to x1; groups: 0 = sides, 1 = the two cut faces
+  let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; }
+  const P = a > 0 ? pts : pts.slice().reverse(), n = P.length;
+  const tri = THREE.ShapeUtils.triangulateShape(P.map(([y, z]) => new THREE.Vector2(y, z)), []);
+  const pos = [], uv = [], cap = [], capUv = [];
+  const V3 = (A, B, x, y, z, u, v) => { A.push(x, y, z); B.push(u / PW, v / PW); };
+  for (const [i, j, k] of tri) {
+    for (const m of [i, j, k]) V3(cap, capUv, x1, P[m][0], P[m][1], P[m][0], P[m][1]);   // +x face (ccw in y-z → normal +x)
+    for (const m of [i, k, j]) V3(cap, capUv, x0, P[m][0], P[m][1], P[m][0], P[m][1]);   // −x face
+  }
+  let run = 0;
+  for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n], L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    V3(pos, uv, x0, p[0], p[1], run, x0); V3(pos, uv, x0, q[0], q[1], run + L, x0); V3(pos, uv, x1, q[0], q[1], run + L, x1);
+    V3(pos, uv, x0, p[0], p[1], run, x0); V3(pos, uv, x1, q[0], q[1], run + L, x1); V3(pos, uv, x1, p[0], p[1], run, x1); run += L; }
+  const g = new THREE.BufferGeometry(), nMain = pos.length / 3;
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos.concat(cap), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv.concat(capUv), 2));
+  g.addGroup(0, nMain, 0); g.addGroup(nMain, cap.length / 3, 1);
+  g.computeVertexNormals();
+  return g;
+}
+
 /* ---------- tracer (spec §6, V3): where the marked cell is at a day. Path keys {day, x, y, in}: x, y = shares of the disc's half-length /
    half-width at that day (so it keeps its place as the disc grows), in = the layer it sits in (depth = that slab's middle; streak = just below the
    epiblast under the groove — going in).
@@ -335,6 +388,17 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
             if (ringOn(L)) { const h = new THREE.Mesh(pc.hull, new THREE.MeshBasicMaterial({ color: new THREE.Color(V.T.accent.edge), side: THREE.BackSide })); h.userData.ownMat = true; h.renderOrder = m.renderOrder; h.visible = m.visible; addObj(h, pc.layer); }   // inverted hull = a silhouette ring in the accent (B3: outline, never a fill)
             else pc.hull.dispose(); }
           if (pc.anchor) V.anchors[pc.name] = { layer: pc.layer, p: pc.anchor };
+        }
+      } else if (part.kind === 'loft') {
+        const half = (part.path && part.path.length_mm || 0.1) / u / 2, xf = Math.cos(THREE.MathUtils.degToRad(V.az)) >= 0 ? half + 0.004 : -half - 0.004;   // anchors on the face toward the camera
+        for (const pc of loftShapes(S, part, V.day)) {
+          const [ay, az] = loftAnchor(pc.pts, pc.anchor); V.anchors[pc.id] = { layer: pc.layer, p: [xf, ay, az] };
+          if (!pc.draw) continue;
+          for (const P of pc.mirror ? [pc.pts, pc.pts.map(([y, z]) => [-y, z])] : [pc.pts]) {
+            const geo = loftSlab(P, -half, half), m = new THREE.Mesh(geo, [mat(pc.layer), capMat(pc.layer)]);
+            m.renderOrder = ORDER[pc.id] ?? 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer); V.hoverables.push(m);
+            const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
+          }
         }
       } else if (part.kind === 'tracer') {
         if (!V.disc || V.trace !== part.id) continue;   // drill-only (spec §5 drill layers): the path is the answer, so never in Try it or stills

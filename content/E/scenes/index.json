@@ -57,6 +57,24 @@
     16,
     18
    ]
+  },
+  {
+   "id": "sc-E07.01.01",
+   "title": "A tube on a tube",
+   "summary": "A slice across the trunk, days 18–28: three mesoderm strips, the lateral plate splits around a new cavity, and the side folds close the body around the gut.",
+   "cards": [
+    "E07.01.01",
+    "E06.02.01",
+    "E06.02.05",
+    "E06.02.06",
+    "E07.02.01",
+    "E07.02.02",
+    "E07.03.01"
+   ],
+   "days": [
+    18,
+    28
+   ]
   }
  ]
 }

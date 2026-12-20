@@ -52,7 +52,7 @@ SCREENS = {
     "today": "today", "map": "map", "chapter": "map=E05", "concept": "concept=E05.02.01",
     "crosstab": "x=layer&y=day", "cell": "x=layer&y=day&cell=meso%7CWk%203", "settings": "settings", "colours": "colours",
     "scenes": "scene", "viewer": "scene=sc-E00.01.04&day=16", "viewer-axes": "scene=sc-E00.01.01&day=17",
-    "viewer-2": "scene=sc-E00.01.02", "viewer-noto": "scene=sc-E05.02.01&day=17",   # U3b: every scene at its start view (framing, labels off the model)
+    "viewer-2": "scene=sc-E00.01.02", "viewer-noto": "scene=sc-E05.02.01&day=17", "viewer-tube": "scene=sc-E07.01.01&day=20", "viewer-tube-28": "scene=sc-E07.01.01&day=28",   # V5a: the loft scene (cross-section) at its split day and closed day   # U3b: every scene at its start view (framing, labels off the model)
     "studio": "studio", "studio-card": "studio=E05.01.01", "studio-learn": "studio=E05.01.01&gate=G-Learn", "calib": "calib",
     "progress": "progress", "progress-board": "progress=board", "progress-plan": "progress=plan", "progress-inputs": "progress=inputs",
     "progress-desk": "progress=desk&desk=fresh", "progress-desk-stale": "progress=desk&desk=stale", "progress-desk-empty": "progress=desk&desk=empty",   # W6 Desk tab on the demo snapshots (tools/layout-check/fixtures/desk-*.json; never the network)

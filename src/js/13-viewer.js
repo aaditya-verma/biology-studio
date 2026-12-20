@@ -224,9 +224,10 @@ function scDay(d,quiet){const S=scCur();if(!S)return;const K=S.days,tr=scTr();d=
   SC.st[S.id].day=d;const sl=$('#vwDay');if(sl&&+sl.value!==d)sl.value=d;
   const p=(SC.mod||{}).stampOf?SC.mod.stampOf(S,d):null,stp=$('#vwStamp');
   if(SC.drill&&SC.drill.mask&&stp){const html=`<b>${esc(STR.vw.masked)}</b>`;if(stp.innerHTML!==html)stp.innerHTML=html;}   // day drill: the day is the question (D-054); scale bar stays
-  else if(p&&stp){const html=`<b>${esc(STR.vw.dayLong(p.day))}</b> · ${esc(p.stage)} · ${esc(p.size)}${p.mark==='≈'?' <span class="xs">'+esc(STR.approx)+'</span>':''}`;
+  else if(p&&stp){const dl=p.week?STR.vw.weekLong(p.day):STR.vw.dayLong(p.day),parts=[dl,p.stage,p.size].filter(Boolean);   // V5a (D-125 b): a fetal key has no stage — Week n · CRL ≈ …
+    const html=`<b>${esc(parts[0])}</b> · ${parts.slice(1).map(esc).join(' · ')}${p.mark==='≈'?' <span class="xs">'+esc(STR.approx)+'</span>':''}${p.lmp?'<br><span class="xs">'+esc(STR.vw.lmpLine(p.lmp))+'</span>':''}`;
     if(stp.innerHTML!==html)stp.innerHTML=html;   // write only on change: the live region speaks once per real change (G-A11y)
-    if(sl)sl.setAttribute('aria-valuetext',STR.vw.dayLong(p.day)+', '+p.stage+', '+p.size);}
+    if(sl)sl.setAttribute('aria-valuetext',parts.join(', ')+(p.lmp?', '+STR.vw.lmpLine(p.lmp):''));}
   else if(stp&&!p){stp.textContent=STR.vw.dayLong(Math.round(d));}
   let kc=false;$$('.vw-keys span').forEach(b=>{const o=Math.abs(+b.dataset.d-d)<0.05;if(o!==b.classList.contains('on')){b.classList.toggle('on',o);kc=true;}});if(kc)vwKeysFit();   // re-fit only when the current label changes (Play calls this every frame)
   const fl=$('#vwFull');if(fl)fl.dataset.go='scene='+S.id+'&day='+fmtDay(d);   // Try it › Open full 3D keeps the day

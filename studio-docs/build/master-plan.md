@@ -342,6 +342,18 @@ After the gate: roadmap waves (X1 + C1 + episodes per chapter), D1 Drive sync, G
 
 **Bio · Fix · Prof review intake (PRI) — prompt to be written by Desk**
 
+**Ready prompt — V5a part 2** (step **V5a** part 2, Build; chat `Bio · Build · V5a cards + drills`; written 20 Dec 2026 by `Bio · Build · V5a trunk scene`; part 1 shipped app v37):
+> Run step V5a part 2. First: git fetch in a fresh clean clone (never R1b's folder); gate: STATUS § Lock free → take it; newest finished CI "checks" run green (R1b GPU-lane commits may be newer). Take lock + open run + push first. No GPU. Read: docs/scene-spec.md (loft), card-spec, steps.json V5a todo (part-1 SHOULD carries), D-125, D-130.
+> 1. **Spec first (C2):** D-125 (f) `tracer.in` may name a loft outline — spec + scene-check + engine.
+> 2. **Cards:** set `scene: sc-E07.01.01` (+ day) on E06.02.01, E06.02.05, E06.02.06, E07.01.01, E07.02.01, E07.02.02, E07.03.01; drills label, day, frames, folded, trace. Every edited card goes back to draft → G-Sci + G-Learn again (card-spec §5).
+> 3. Phone fps (C4) before G-Art; card-check, scene-check, stills, layout-check through tools/live; gates by a different role; new owner check (next free T-id) → `check`. Ship (bump app), release the lock after CI, end duties + the next prompt.
+
+**Ready prompt — V5b placenta scenes** (step **V5b**, Build; chat `Bio · Build · V5b placenta scenes`; written 20 Dec 2026 by `Bio · Build · V5a trunk scene`; runs after V5a is done):
+> Run step V5b. First: git fetch in a fresh clean clone (never R1b's folder); gate: V5a done on main; STATUS § Lock free → take it; newest finished CI green. Take lock + open run + push first. No GPU beyond a few test stills. Source: claude/drafts/ch6-8-scenes-draft.md §1 S-F, S-G, S-H (+ facts draft rows if the owner adds them; if missing, stop and ask). Every fact cites a Langman section; no book text or figures.
+> 1. **Spec first (C2):** D-125 (e) segment mode; new `sac` and `villi` parts; `placenta` organ in content/E/segments.json, colours re-checked like D-086.
+> 2. Scenes sc-E08.03.01 (→ E08.03.01, E08.05.01), sc-E08.04.01 (→ E08.04.01; heaviest, Measure early, cap 150k tris H8), sc-E08.04.02 (µm scale → E08.04.02). Author lofts/scenes by script in tools/scenes/ like sc_E07_01_01.py.
+> 3. Playbook gates (different role), phone/tablet/desktop portrait + landscape, debug flags; ship, release the lock, end duties + next prompt.
+
 **Ready prompt — V5a trunk scene** (step **V5a**, Build; chat `Bio · Build · V5a trunk scene`; written 20 Dec 2026 by the owner, run the same day as an **owner override: V5a before GATE** (D-130); drafts `claude/drafts/ch6-8-scenes-draft.md` + `claude/drafts/v5-scene-facts-draft.md` (S-A excerpt), saved to the repo by this chat; owner Q5 = start S-A at day 18):
 > Build step V5a (first Ch 6–8 3D scene) as an owner override: V5a before GATE ends (log a D-entry). Gate first, stop if any fail: STATUS § Lock is free → take it; fresh clone at `repo\bio-v5a`, origin/main ≥ b641d0f; CI: newest finished "checks" run is green, and any newer commits are R1b GPU-lane notes only; R1b's render runner is live in `repo\biology-studio`: never touch that folder, `tools/render-queue` or the queue; no GPU beyond a few test stills. Source: the two drafts above; every fact cites a Langman section; no book text or figures. Follow the playbook gates (a different role reviews), with phone/tablet/desktop layouts in portrait + landscape and debug flags. Ship to the app, release the lock, and end with steps.json, STATUS, changelog, DECISIONS, the gates passed, and the V5b prompt + chat name.
 

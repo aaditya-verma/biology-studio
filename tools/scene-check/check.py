@@ -5,7 +5,8 @@ Checks content/<book>/scenes/*.json against docs/scene-spec.md (the only definit
 ids + file names + index, required fields, day keys (ascending; stage + size + cite + mark on each), layer tokens only
 (no colour values anywhere — B3), parts/labels point at real layers, labels <= 3 words (D8), facts cited + marked (B1, B7),
 disclaimers present (B2), cards exist in the K1 map, stamp size vs geometry (scale bar honesty, +-15 %), debug off (I5),
-stills days inside the range (C11). V3 (D-075): `tracer` parts — a marked cell's path keyed by day; the path must sit inside the disc and
+stills days inside the range (C11). V5a (D-125, D-130): `loft` parts (outline keys, equal point counts, simple polygons at every key and halfway,
+section width vs stamp in a scene with no disc), fetal keys (stage null + week), at most 8 toggle layers. V3 (D-075): `tracer` parts — a marked cell's path keyed by day; the path must sit inside the disc and
 never run ahead of the tissue (sampled every 0.05 day against the same geometry as src/js/14-scene3d.mjs: outline, delays, sheet spread).
 
 Run from the repo root:  python tools/scene-check/check.py [--only sc-E00.01.04] [--preview] [--debug] [--dry-run] [--book E] [--selftest]
@@ -22,7 +23,10 @@ ROOT = Path(__file__).resolve().parents[2]
 # EDIT: allowed values (keep in step with docs/scene-spec.md)
 TOKENS = {"epi", "hypo", "ecto", "meso", "endo", "crest", "ctx", "guide"}   # no "accent": never a fill (B3) — use "ring": true (D-036)
 MARKS = {"✔✔", "✔", "⚑", "✚", "≈"}
-KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer"}
+KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft"}
+LOFT_PATHS = {"straight"}   # EDIT (V5a): "curved" (fold_head / fold_tail) comes with V5d
+MAX_TOGGLE_LAYERS = 8   # D-125 g (D-113 Layers sheet on a phone)
+LOFT_SECTION = (0.15, 1.15)   # section width / stamp size allowed in a scene with no disc (spec §9)
 TRACE_IN = {"epiblast", "streak", "mesoderm", "endoderm"}   # EDIT (V3): where a marked cell can be (spec §6 tracer)
 TRACE_STEP = 0.05   # days between path samples
 DISC_PIECES = {"epiblast", "hypoblast", "mesoderm", "endoderm", "streak", "node"}
@@ -43,6 +47,122 @@ def _smooth(t):
 
 def _lerp(a, b, t):
     return a + (b - a) * t
+
+
+def _segs_cross(a, b, c, d):
+    def o(p, q, r):
+        v = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+        return 0 if abs(v) < 1e-12 else (1 if v > 0 else -1)
+    return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+
+
+def simple_polygon(P):
+    """True if no two non-neighbouring edges of the closed polygon cross (the loft cap triangulation needs it)."""
+    n = len(P)
+    for i in range(n):
+        a, b = P[i], P[(i + 1) % n]
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue
+            if _segs_cross(a, b, P[j], P[(j + 1) % n]):
+                return False
+    return True
+
+
+def js_day(x):
+    """The day as the engine writes it with String(k.day): 18 → "18", 15.5 → "15.5" (G-Eng: one key format for the check and the engine)."""
+    return str(int(x)) if float(x) == int(x) else repr(float(x))
+
+
+def check_loft(S, p, layer_ids, drill_layers, other_anchors, err, say):
+    """V5a loft part (spec §6): returns its anchor ids."""
+    K = S["days"]
+    kdays = [k["day"] for k in K if isinstance(k.get("day"), (int, float))]
+    path = p.get("path") or {}
+    if path.get("kind") not in LOFT_PATHS:
+        err(f"loft: path kind `{path.get('kind')}` not one of {sorted(LOFT_PATHS)} (curved comes with V5d)")
+    if not (isinstance(path.get("length_mm"), (int, float)) and path["length_mm"] > 0):
+        err("loft: path.length_mm must be > 0")
+    ids = []
+    for ol in p.get("outlines") or []:
+        oid = ol.get("id")
+        ids.append(oid)
+        if not re.match(r"^[a-z][a-z0-9-]*$", str(oid)):
+            err(f"loft outline `{oid}`: id must be lower-case letters, digits, dashes")
+        if oid in other_anchors:
+            err(f"loft outline `{oid}`: id clashes with another anchor")
+        if ol.get("layer") not in layer_ids:
+            err(f"loft outline `{oid}`: layer `{ol.get('layer')}` not in layers")
+        if ol.get("layer") in drill_layers:
+            err(f"loft outline `{oid}`: drill-only layer `{ol.get('layer')}`")
+        for f in ("mirror", "draw"):
+            if f in ol and not isinstance(ol[f], bool):
+                err(f"loft outline `{oid}`: {f} must be true/false")
+        an = ol.get("anchor", "centroid")
+        if not (an == "centroid" or (isinstance(an, (int, float)) and 0 <= an <= 1)):
+            err(f"loft outline `{oid}`: anchor must be \"centroid\" or 0–1")
+        keys = ol.get("keys")
+        if not isinstance(keys, dict) or not keys:
+            err(f"loft outline `{oid}`: keys {{day: points|null}} needed")
+            continue
+        counts = set()
+        for d, P in keys.items():
+            try:
+                dv = float(d)
+            except ValueError:
+                err(f"loft outline `{oid}`: key `{d}` is not a day"); continue
+            if not any(abs(dv - k) < 1e-9 for k in kdays):
+                err(f"loft outline `{oid}`: key day {d} is not a scene key day")
+            elif d != js_day(dv):
+                err(f"loft outline `{oid}`: key `{d}` must be written `{js_day(dv)}` (as the engine reads it)")
+            if P is None:
+                continue
+            if not (isinstance(P, list) and len(P) >= 3 and all(isinstance(q, list) and len(q) == 2 and all(isinstance(v, (int, float)) for v in q) for q in P)):
+                err(f"loft outline `{oid}` day {d}: points must be ≥ 3 [y, z] numbers"); continue
+            counts.add(len(P))
+            if not simple_polygon(P):
+                err(f"loft outline `{oid}` day {d}: outline crosses itself")
+            if ol.get("mirror") and any(q[0] < -1e-9 for q in P):
+                err(f"loft outline `{oid}` day {d}: a mirrored outline must keep y ≥ 0 (its copy draws the other side)")
+        if len(counts) > 1:
+            err(f"loft outline `{oid}`: point counts differ between keys {sorted(counts)} (spec §6: same count, eased point by point)")
+        if not counts:
+            err(f"loft outline `{oid}`: never present")
+            continue
+        # between neighbouring key days, sampled every 0.05 of the step: the eased shape must stay simple too (G-Eng: halfway alone missed one)
+        seq, cur = [], None
+        for kd in kdays:
+            if js_day(kd) in keys:
+                cur = keys[js_day(kd)]
+            seq.append((kd, cur))
+        for (d0, A), (d1, B) in zip(seq, seq[1:]):
+            if A and B and len(A) == len(B) and A is not B:
+                for i in range(1, 20):
+                    u = i / 20
+                    M = [[a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u] for a, b in zip(A, B)]
+                    if not simple_polygon(M):
+                        err(f"loft outline `{oid}`: crosses itself between day {d0} and {d1} (at {u:.2f} of the step)")
+                        break
+    if len(ids) != len(set(ids)):
+        err("loft: outline ids repeat")
+    say(f"loft: {len(ids)} outlines")
+    return set(i for i in ids if i)
+
+
+def loft_section_mm(S, p, day_key, mm, layer_by_id):
+    """Width (mm) of the embryo in the section at a key: every drawn outline outside ctx layers, mirrored ones counted both sides."""
+    ys = []
+    for ol in p.get("outlines") or []:
+        if ol.get("draw") is False or (layer_by_id.get(ol.get("layer")) or {}).get("token") == "ctx":
+            continue
+        cur = None
+        for k in S["days"]:
+            if k["day"] > day_key + 1e-9: break
+            if js_day(k["day"]) in ol.get("keys", {}): cur = ol["keys"][js_day(k["day"])]
+        for y, z in cur or []:
+            ys.append(y)
+            if ol.get("mirror"): ys.append(-y)
+    return (max(ys) - min(ys)) * mm if ys else 0
 
 
 def key_state(S, day):
@@ -214,8 +334,8 @@ def check_scene(path, S, concepts, dbg):
                 err(f"card {c} is not in map.json")
     say(f"cards {S['cards']}")
     mm = S["units"].get("mm_per_unit")
-    if not (isinstance(mm, (int, float)) and mm > 0):
-        err("units.mm_per_unit must be > 0")
+    if not (isinstance(mm, (int, float)) and 0.0005 <= mm <= 10):
+        err("units.mm_per_unit must be 0.0005–10 (spec §2)")
         mm = 0.1
     # day keys (B2, B7)
     K = S["days"]
@@ -230,8 +350,16 @@ def check_scene(path, S, concepts, dbg):
         if prev is not None and d <= prev:
             err(f"day keys not ascending at {d}")
         prev = d
-        if not re.match(r"^CS(0[1-9]|1\d|2[0-3])$", str(k.get("stage", ""))):
-            err(f"day {d}: stage must be CS01–CS23")
+        if k.get("stage") is None and "stage" in k:   # D-125 b: a fetal key — no Carnegie stage; week + CRL
+            wk = k.get("week")
+            if not (isinstance(wk, int) and 9 <= wk <= 40):
+                err(f"day {d}: a fetal key (stage null) needs week 9–40")
+            elif abs(d - wk * 7) > 3:
+                err(f"day {d}: fetal key day must be week × 7 (± 3) — week {wk}")
+            if k.get("clock") not in (None, "LMP"):
+                err(f"day {d}: clock must be \"LMP\" or absent")
+        elif not re.match(r"^CS(0[1-9]|1\d|2[0-3])$", str(k.get("stage", ""))):
+            err(f"day {d}: stage must be CS01–CS23 (or null on a fetal key, with week)")
         if not (isinstance(k.get("size_mm"), (int, float)) and k["size_mm"] > 0):
             err(f"day {d}: size_mm missing (B2)")
         if not str(k.get("cite", "")).strip():
@@ -266,6 +394,8 @@ def check_scene(path, S, concepts, dbg):
         op = l.get("opacity", 1)
         if not (isinstance(op, (int, float)) and 0.2 <= op <= 1):
             err(f"layer {l.get('id')}: opacity {op} outside 0.2–1")
+    if len([l for l in S["layers"] if l.get("drill") is not True]) > MAX_TOGGLE_LAYERS:
+        err(f"more than {MAX_TOGGLE_LAYERS} toggle layers (D-125 g: the Layers sheet on a phone)")
     layer_ids = set(ids)
     layer_by_id = {l.get("id"): l for l in S["layers"]}
     drill_layers = {l.get("id") for l in S["layers"] if l.get("drill") is True}
@@ -334,6 +464,18 @@ def check_scene(path, S, concepts, dbg):
             tracer_ids.append(p.get("id"))
             anchors.add("tracer-" + str(p.get("id")))
             check_tracer(S, p, before[0] if before else None, layer_by_id, lo, hi, err, say)
+        elif k == "loft":
+            new = check_loft(S, p, layer_ids, drill_layers, anchors, err, say)
+            anchors |= new
+            if not any(q.get("kind") == "disc" for q in S["parts"]):   # the stamp names the embryo's length; the slice shows its width (spec §9)
+                for kk in K:
+                    if not isinstance(kk.get("size_mm"), (int, float)) or not isinstance(kk.get("day"), (int, float)):
+                        continue
+                    w = loft_section_mm(S, p, kk["day"], mm, layer_by_id)
+                    r = w / kk["size_mm"]
+                    if not LOFT_SECTION[0] <= r <= LOFT_SECTION[1]:
+                        err(f"day {kk['day']}: section width {w:.2f} mm is {r:.0%} of the stamp {kk['size_mm']} mm (allowed {LOFT_SECTION[0]:.0%}–{LOFT_SECTION[1]:.0%})")
+                    say(f"day {kk['day']}: section {w:.2f} mm · stamp {kk['size_mm']} mm")
         elif k == "axes":
             if p.get("layer") not in layer_ids:
                 err("axes: layer missing")
@@ -352,6 +494,9 @@ def check_scene(path, S, concepts, dbg):
                 if f not in p:
                     err(f"ruler: missing `{f}`")
             anchors.add("ruler")
+    loft_ids = {o.get("id") for q in S["parts"] if q.get("kind") == "loft" for o in q.get("outlines") or []}
+    if any(q.get("kind") == "ruler" for q in S["parts"]) and "ruler" in loft_ids:   # G-Eng: parts after the loft too
+        err("loft outline id `ruler` clashes with the ruler's anchor")
     if len(tracer_ids) != len(set(tracer_ids)):
         err("tracer ids repeat")
     # labels (D8)
@@ -462,8 +607,49 @@ def selftest(book):
         good = (not E) if want is None else any(want in e for e in E)
         ok += good
         print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
-    print(f"selftest: {ok}/{len(cases)}")
-    return 0 if ok == len(cases) else 1
+    # V5a: the loft scene (spec §6, §9)
+    src2 = ROOT / "content" / book / "scenes" / "sc-E07.01.01.json"
+    S1 = json.loads(src2.read_text(encoding="utf-8"))
+
+    def lo(S):
+        return next(p for p in S["parts"] if p.get("kind") == "loft")
+
+    def ol(S, oid):
+        return next(o for o in lo(S)["outlines"] if o["id"] == oid)
+
+    def bowtie(S):   # swap two points of a convex blob → the outline crosses itself
+        P = ol(S, "notochord")["keys"]["18"]; P[2], P[8] = P[8], P[2]
+    loft_cases = [
+        ("loft original passes", lambda S: None, None),
+        ("loft curved path (V5d)", lambda S: lo(S)["path"].__setitem__("kind", "curved"), "path kind"),
+        ("loft point counts differ", lambda S: ol(S, "paraxial")["keys"]["20"].pop(), "point counts differ"),
+        ("loft key day not a scene key", lambda S: ol(S, "paraxial")["keys"].__setitem__("23", ol(S, "paraxial")["keys"]["20"]), "not a scene key day"),
+        ("loft outline crosses itself", bowtie, "crosses itself"),
+        ("loft unknown layer", lambda S: ol(S, "intermediate").__setitem__("layer", "nope"), "not in layers"),
+        ("loft repeated outline id", lambda S: ol(S, "yolk").__setitem__("id", "amnion"), "outline ids repeat"),
+        ("loft section far smaller than the stamp", lambda S: S["days"][-1].__setitem__("size_mm", 40), "section width"),
+        ("loft label on a missing anchor", lambda S: S["labels"][0].__setitem__("at", "nowhere"), "drawn by no part"),
+        ("nine toggle layers", lambda S: S["layers"].extend([{"id": "x1", "token": "ctx", "label": "X"}, {"id": "x2", "token": "ctx", "label": "Y"}]), "toggle layers"),
+        ("fetal key without week", lambda S: S["days"][-1].__setitem__("stage", None), "needs week"),
+        ("fetal key day ≠ week × 7", lambda S: S["days"][-1].update(stage=None, week=12), "week × 7"),
+        ("loft key written 18.0", lambda S: ol(S, "paraxial")["keys"].__setitem__("18.0", ol(S, "paraxial")["keys"].pop("18")), "must be written"),
+        ("mirrored outline past the midline", lambda S: ol(S, "paraxial")["keys"]["20"][0].__setitem__(0, -0.5), "y ≥ 0"),
+        ("crossing only off halfway", lambda S: lo(S)["outlines"].append({"id": "tst", "layer": ol(S, "notochord")["layer"], "mirror": False, "draw": True, "anchor": "centroid",
+            "keys": {"18": [[1.3, 1.8], [3.1, 2.1], [3.2, 1.9], [3.3, 1.4], [2.4, 1.5]], "19": [[1.7, 0.7], [3.4, 1.4], [3.8, 2.6], [0.4, 3.6], [3.4, 2.4]], "20": None}}), "crosses itself between"),
+    ]
+    for name, f, want in loft_cases:
+        S = copy.deepcopy(S1)
+        f(S)
+        try:
+            E, _ = check_scene(src2, S, None, False)
+        except Exception as ex:
+            E = [f"crash {type(ex).__name__}: {ex}"]
+        good = (not E) if want is None else any(want in e for e in E)
+        ok += good
+        print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
+    n = len(cases) + len(loft_cases)
+    print(f"selftest: {ok}/{n}")
+    return 0 if ok == n else 1
 
 
 def main():
