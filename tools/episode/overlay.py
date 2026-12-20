@@ -13,7 +13,9 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             overlay.anchor for the label, an anchor inside the box wins over one outside it (opt-in, so passed shots keep their places).
             render.json shots.<id>.overlay.anchor {"Mesoderm": ["cell>mesoderm"]} sets a label's anchors for that shot; "A>B" is a rim
             anchor: on A's side of the subject box edge, toward B (RIM_AT). SS4: the dot on our ringed cell's rim toward the meso sheet
-            (our cell is a mesoderm cell by then), so the text stays off the cell (G-Art r1).
+            (our cell is a mesoderm cell by then), so the text stays off the cell (G-Art r1). SS4A (20 Dec 2026): an A with a RIM_R
+            radius (the marked cell) puts the dot on A's OWN rim (RIM_ON × radius × px_per_unit, per frame), not a share of the box;
+            the text never covers A's disc (placement, and a per-frame check) and covers as little of its accent ring as it can.
   strings   day/stage stamp (from the anchors, so a count-back shows; "Adult" on the adult shot), scale bar ("0.1 mm"), one honesty
             tag per shot (render.json overlay.tag, else the shot sheet's tag/tag_also by the §15 order), media tag on non-3D shots,
             Lesson idea title (top-left; "Clinical link" on clinical shots; none on host shots), Part chip (render.json overlay.part),
@@ -35,6 +37,7 @@ import rtools as R
 
 sys.path.insert(0, str(R.REPO / "tools/look-dev"))
 import shots as SH  # noqa: E402  (WORD: label → spoken word; PATTERN; scene tokens — one source with the renderer)
+import disc as D  # noqa: E402  (MARKED_R: the marked cell's radius, for its rim anchor — SS4A)
 
 BANDS = R.jload(R.HERE / "bands.json")
 TOK = {**SH.S.TOKENS_ALL}
@@ -54,7 +57,14 @@ STYLE = {"label_cap": {"lesson": 32, "short": 40}, "title_cap": 48, "part_cap": 
 # EDIT: timing (s) — D-107 / visual-style §12
 TIMING = {"fade": 0.3, "lead": 0.1, "lead_early": 0.3, "dwell": {"lesson": 1.5, "general": 1.5, "short": 1.0}, "after_line": 0.3,
           "max_on": {"lesson": 6, "general": 6, "short": 3}}
-RIM_AT = 0.8                    # EDIT: a rim anchor "A>B" sits this share of the way from A to where A→B leaves the subject box (SPM, G-Art r1)
+RIM_AT = 0.8                    # EDIT: a rim anchor "A>B" whose A has no RIM_R entry sits this share of the way from A to where A→B leaves the subject box (SPM, G-Art r1)
+# EDIT (SS4A, 20 Dec 2026): anchor → its own radius in scene units. A sphere shows as a circle of radius r × px_per_unit (anchors.json, per
+# frame), so "A>B" sits ON A's own rim toward B, not a share of the subject box (RIM_AT put SS4's dot on the ring: R1b G-Art FAIL x2).
+RIM_R = {"cell": D.MARKED_R}    # the marked cell (tools/look-dev/disc.py; shots.py free_cell)
+RIM_ON = 0.95                   # EDIT: share of that radius for the dot — just inside A's edge, so it reads as on the cell, not on the ring
+RIM_TURN = (0, 15, -15, 30, -30, 45, -45, 60, -60, 75, -75, 90, -90)   # EDIT: degrees the rim dot may turn off the A→B line when no place
+#   fits at 0 (key "A>B@-15"); the smallest turn with a place wins. SS4: toward the sheet the 397 px text has no room before the action rail
+RING_OUT = 1.84                 # EDIT: outer edge of the accent ring around A, in A's radii (shots.py ring 1.62 × MARKED_R + halo; frame 181 of SS4)
 DIST = 0.12                     # near edge ≤ 12 % of the short side from the dot (MM2; render_check.DIST)
 TAG_ORDER = ["Not to scale", "Exaggerated for clarity", "Time compressed", "Simplified", "Colours illustrative"]   # §15
 MEDIA = {"diagram": "Diagram"}  # EDIT: shot kind → media tag (§13); 3D and host need none
@@ -69,12 +79,20 @@ def box_dist(pt, b):
     return math.hypot(dx, dy)
 
 
-def rim_point(a, b, box, at=RIM_AT):
-    """Rim anchor 'A>B' (0–1 frame space): from A toward B, `at` of the way to where that ray leaves the subject box. A outside the
-    box, or B on A → None (the label then has no such anchor: an error, never a silent fallback)."""
+def rim_point(a, b, box, at=RIM_AT, r_px=None, size=None, turn=0):
+    """Rim anchor 'A>B' (0–1 frame space): from A toward B, `at` of the way to where that ray leaves the subject box; with r_px (A's
+    radius on screen, px) and size (W, H): on A's own rim instead, RIM_ON × r_px from A, the A→B direction turned `turn` degrees on
+    screen (SS4A). A outside the box, or B on A → None (the label then has no such anchor: an error, never a silent fallback)."""
     if box is None or not (box[0] <= a[0] <= box[2] and box[1] <= a[1] <= box[3]):
         return None
     dx, dy = b[0] - a[0], b[1] - a[1]
+    if r_px and size:
+        vx, vy = dx * size[0], dy * size[1]; n = math.hypot(vx, vy)
+        if n == 0:
+            return None
+        c, s_ = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        k = r_px * RIM_ON / n
+        return [round(a[0] + (vx * c - vy * s_) * k / size[0], 4), round(a[1] + (vx * s_ + vy * c) * k / size[1], 4)]
     ts = [(box[2] - a[0]) / dx if dx > 0 else (box[0] - a[0]) / dx if dx < 0 else math.inf,
           (box[3] - a[1]) / dy if dy > 0 else (box[1] - a[1]) / dy if dy < 0 else math.inf]
     t = min(ts)
@@ -83,17 +101,43 @@ def rim_point(a, b, box, at=RIM_AT):
     return [round(a[0] + dx * t * at, 4), round(a[1] + dy * t * at, 4)]
 
 
-def derive_anchors(frames, keys):
-    """Add rim anchors ('cell>mesoderm') named in render.json overlay.anchor to every frame, in place."""
-    for k in {k for k in keys if ">" in k}:
+def rim_disc(key, fr, W, H):
+    """A rim anchor's own disc on one frame → (centre px, radius px), or None (no RIM_R entry, no px_per_unit, A missing)."""
+    if not key or ">" not in key:
+        return None
+    a_ = key.split(">", 1)[0]; p = ((fr or {}).get("anchors") or {}).get(a_); ppu = (fr or {}).get("px_per_unit")
+    if a_ not in RIM_R or not p or not ppu:
+        return None
+    return [p[0] * W, p[1] * H], RIM_R[a_] * ppu
+
+
+def ring_cover(b, disc):
+    """share of box b inside the accent ring's outer edge around a rim anchor's disc (sampled 8 × 4; the cell itself is kept out)"""
+    (cx, cy), r = disc; R_ = r * RING_OUT
+    pts = [(b[0] + (b[2] - b[0]) * (i + 0.5) / 8, b[1] + (b[3] - b[1]) * (j + 0.5) / 4) for i in range(8) for j in range(4)]
+    return round(sum(math.hypot(x - cx, y - cy) <= R_ for x, y in pts) / len(pts), 2)
+
+
+def derive_anchors(frames, keys, size=None):
+    """Add rim anchors ('cell>mesoderm') named in render.json overlay.anchor to every frame, in place. size = anchors.json size [W, H]:
+    an A with a RIM_R radius then gets its dot on its own rim (SS4A), plus one key per RIM_TURN ("A>B@-15"); else (or no size) the
+    RIM_AT box share."""
+    for k in {k.split("@", 1)[0] for k in keys if ">" in k}:
         a_, b_ = k.split(">", 1)
         for fr in frames.values():
             A = fr.get("anchors") or {}
             if a_ in A and b_ in A:
-                p = rim_point(A[a_], A[b_], fr.get("bbox"))
-                if p:
-                    A[k] = p
+                r_px = RIM_R[a_] * fr["px_per_unit"] if size and a_ in RIM_R and fr.get("px_per_unit") else None
+                for t in (RIM_TURN if r_px else (0,)):
+                    p = rim_point(A[a_], A[b_], fr.get("bbox"), r_px=r_px, size=size, turn=t)
+                    if p:
+                        A[k + (f"@{t}" if t else "")] = p
     return frames
+
+
+def rim_turn(key):
+    """degrees a rim key's dot is turned off its A→B line ("cell>mesoderm_b@-15" → 15); 0 for every other key"""
+    return abs(int(key.rsplit("@", 1)[1])) if ">" in key and "@" in key else 0
 
 
 def overlap(a, b, m=0.0):
@@ -322,7 +366,11 @@ def build(cut, render, shots_dir, epdir, only=None):
         sid = c["id"]; meta = metas.get(sid, {}); sov = (rshots.get(f"{sid}_{cut}") or rshots.get(sid) or {}).get("overlay", {})
         an = R.jload(shots_dir / "frames" / sid / "anchors.json", {}) if (shots_dir / "frames" / sid / "anchors.json").exists() else {}
         frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
-        derive_anchors(frames, [k for v in (sov.get("anchor") or {}).values() for k in v])
+        rk = [k for v in (sov.get("anchor") or {}).values() for k in v]
+        derive_anchors(frames, rk, an.get("size") or [W, H])
+        for k in {k.split("@", 1)[0] for k in rk if ">" in k and k.split(">", 1)[0] in RIM_R}:     # G-Eng SS4A: rim and box-share dots must not mix in a shot
+            if frames and 0 < sum(1 for f in frames.values() if f.get("px_per_unit")) < len(frames):
+                warns.append(f"{sid}: rim anchor '{k}' — some frames have no px_per_unit, so the dot falls back to the box share there (it jumps); re-render the anchors")
         fkeys = sorted(frames)
         fr_at = lambda tt, c=c, fkeys=fkeys, frames=frames: frames[fkeys[min(len(fkeys) - 1, max(0, int(round((tt - c["t0"]) * fps))))]] if fkeys else None  # noqa: E731
         sp = {"labels": [], "strings": []}; plan[sid] = sp
@@ -408,6 +456,7 @@ def build(cut, render, shots_dir, epdir, only=None):
             fr = fr_at(t_full); A = (fr or {}).get("anchors", {})
             want_keys = (sov.get("anchor") or {}).get(text) or LABELS[text][0]   # EDIT hook: render.json overlay.anchor per shot
             keys = [k for k in want_keys if k in A]
+            keys += [f"{k}@{t}" for k in keys if ">" in k for t in RIM_TURN if t and f"{k}@{t}" in A]   # the rim dot may turn (SS4A)
             R.log("overlay", f"{sid} '{text}': anchors {want_keys} → have {keys}" + (" (render.json overlay.anchor)" if want_keys is not LABELS[text][0] else ""))
             if not keys:
                 errs.append(f"{sid}: '{text}' — no anchor {want_keys} at {t_full:.2f} s"); n_id -= 1; continue
@@ -440,6 +489,9 @@ def build(cut, render, shots_dir, epdir, only=None):
                             if not (region[0] <= bb_[0] and bb_[2] <= region[2] and region[1] <= bb_[1] and bb_[3] <= region[3]) or any(overlap(bb_, r) for r in reserved) \
                                     or not 0 < box_dist(dd, bb_) <= (DIST - 0.005) * S:
                                 ok = False; break
+                            dk = rim_disc(key, tf, W, H)     # a rim anchor's own disc (our cell): the text never covers it (R1b G-Art FAIL, SS4A)
+                            if dk and box_dist(dk[0], bb_) < dk[1]:
+                                ok = False; break
                         if not ok:
                             continue
                         d = box_dist(dot, b)
@@ -452,7 +504,8 @@ def build(cut, render, shots_dir, epdir, only=None):
                         if bad:
                             continue
                         on_subj = bool(subj) and overlap(b, subj)
-                        score = (rank_out, on_subj, round(d / S, 3), -(u[0] * away[0] + u[1] * away[1]) / na)
+                        dk = rim_disc(key, fr, W, H); cover = ring_cover(b, dk) if dk else 0.0   # less of the accent ring under the text first (SS4A)
+                        score = (rank_out, on_subj, rim_turn(key), cover, round(d / S, 3), -(u[0] * away[0] + u[1] * away[1]) / na)
                         if best is None or score < best[0]:
                             best = (score, key, dot, b, ld, on_subj)
             if not best:
@@ -582,6 +635,9 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
         d = box_dist(dot, b)
         if d > DIST * min(W, H) + 0.5:
             checks.append(f"{sid} {lb['id']}: text {d:.0f} px from its dot at {t:.2f} s > {DIST:.0%} (the anchor moved toward the frame edge)")
+        dk = rim_disc(lb["anchor"], frame, W, H)
+        if dk and box_dist(dk[0], b) < dk[1] - 0.5:     # 0.5 px slack on purpose (placement keeps the full radius): rounding only, never "fix" to match
+            checks.append(f"{sid} {lb['id']}: text on its anchor's own disc ({lb['anchor'].split('>')[0]}) at {t:.2f} s (SS4A: the text stays off our cell)")
         live.append((lb, dot, b, a))
     for i, (x, _, bx, _) in enumerate(live):
         for y, _, by, _ in live[i + 1:]:
@@ -690,7 +746,7 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
     for c in clips:
         sid = c["id"]; anp = shots_dir / "frames" / sid / "anchors.json"
         an = R.jload(anp) if anp.exists() else {}; frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
-        derive_anchors(frames, [lb["anchor"] for lb in plan.get(sid, {}).get("labels", [])])
+        derive_anchors(frames, [lb["anchor"] for lb in plan.get(sid, {}).get("labels", [])], an.get("size") or [W, H])
         pngs = frames_of(shots_dir, sid)
         h = R.sha_text(json.dumps({k: v for k, v in plan.get(sid, {}).items()}, default=str, sort_keys=True), json.dumps(c["rec"], sort_keys=True, default=str),
                        anp.read_bytes() if anp.exists() else b"", fixed,
@@ -970,6 +1026,55 @@ def selftest():
             and rim_point([0.3, 0.5], [0.0, 0.5], [0.4, 0.4, 0.6, 0.6]) is None)
     T.check("rim_point edges: vertical ray, A on the edge (stays A), B = A → None", rim_point([0.5, 0.5], [0.5, 0.9], [0.4, 0.4, 0.6, 0.6]) == [0.5, 0.58]
             and rim_point([0.6, 0.5], [0.9, 0.5], [0.4, 0.4, 0.6, 0.6]) == [0.6, 0.5] and rim_point([0.5, 0.5], [0.5, 0.5], [0.4, 0.4, 0.6, 0.6]) is None)
+    # SS4A: a RIM_R anchor's dot on A's own rim (R1b G-Art FAIL x2: RIM_AT put SS4's dot on the ring; the chip sat on the cell)
+    T.check("rim_point with A's radius: RIM_ON × r px from A toward B, in px (W ≠ H)",
+            rim_point([0.5, 0.5], [0.0, 0.5], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) == [round(0.5 - 9.5 / 100, 4), 0.5]
+            and rim_point([0.5, 0.5], [0.5, 0.9], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) == [0.5, round(0.5 + 9.5 / 200, 4)]
+            and rim_point([0.5, 0.5], [0.5, 0.5], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) is None
+            and rim_point([0.3, 0.5], [0.0, 0.5], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) is None)
+
+    def cell_world(r_px=45.0, meso=(0.9, 0.54)):
+        """the SS4 close-up in small: a big ringed cell mid-frame, the meso sheet to its right, a wide subject box"""
+        ep, rd, sd = world("short", 360, 640, {"M1": ["Mesoderm"]}, n=(90,), sov={"anchor": {"Mesoderm": ["cell>mesoderm_b"]}})
+        af = sd / "frames/M1/anchors.json"; aj = json.loads(af.read_text())
+        for fr_ in aj["frames"].values():
+            fr_["bbox"] = [0.2, 0.38, 0.8, 0.75]; fr_["anchors"] = {"cell": [0.5, 0.55], "mesoderm_b": list(meso)}; fr_["px_per_unit"] = r_px / D.MARKED_R
+        af.write_text(json.dumps(aj)); return ep, rd, sd
+    ep, rd, sd = cell_world()
+    r = run("short", rd, sd, ep, stills=True); o = R.jload(rd / "overlay.json"); lb_ = o["labels"][0]
+    c_ = [0.5 * 360, 0.55 * 640]; rr = math.hypot(lb_["dot"][0] - c_[0], lb_["dot"][1] - c_[1])
+    T.check("rim anchor on the cell's own rim: dot RIM_ON × r from the centre (not RIM_AT of the box: that lands on the ring)",
+            abs(rr - RIM_ON * 45) < 1.0 and lb_["dot"][0] > c_[0] and box_dist(lb_["dot"], lb_["subject"]) == 0, (rr, lb_))
+    T.check("… the text never covers the cell, ≤ 12 %, no errors (stills + clip)", box_dist(c_, lb_["box"]) >= 45 and box_dist(lb_["dot"], lb_["box"]) <= 0.12 * 360
+            and not r["errors"], (lb_, r["errors"]))
+    T.check("… toward the sheet the text has no room (action rail), so the dot turns the least that finds a place", rim_turn(lb_["anchor"]) == 15
+            and lb_["anchor"].startswith("cell>mesoderm_b@"), lb_["anchor"])
+    T.check("… render_check MM2 clean", not mm2(ep, rd, o)["fails"], mm2(ep, rd, o))
+    T.check("… the turned dot tracks in the clip render (run() derives the @ key, no missing-anchor checks)", not any("missing" in w for w in r.get("checks", [])), r.get("checks"))
+    ep, rd, sd = cell_world(r_px=20, meso=(0.5, 0.40))
+    lb_ = run("short", rd, sd, ep, dry=True)["overlay"]["labels"][0]
+    T.check("room toward B → no turn (dot on the A→B line)", lb_["anchor"] == "cell>mesoderm_b" and abs(lb_["dot"][1] - (0.55 * 640 - RIM_ON * 20)) < 0.6, lb_)
+    c_ = [0.5 * 360, 0.55 * 640]; ro0 = globals()["RING_OUT"]; globals()["RING_OUT"] = 1e-9      # ring preference off: the nearest place, as before SS4A
+    try:
+        lbn = run("short", rd, sd, ep, dry=True)["overlay"]["labels"][0]
+    finally:
+        globals()["RING_OUT"] = ro0
+    T.check("… of the places left, the one over less of the accent ring than the nearest place", ring_cover(lb_["box"], (c_, 20)) < ring_cover(lbn["box"], (c_, 20))
+            and box_dist(lb_["dot"], lb_["box"]) <= 0.12 * 360, (ring_cover(lb_["box"], (c_, 20)), ring_cover(lbn["box"], (c_, 20))))
+    fr1 = {1: {"anchors": {"cell": [0.5, 0.55], "mesoderm_b": [0.9, 0.54]}, "bbox": [0.2, 0.38, 0.8, 0.75], "px_per_unit": 45 / D.MARKED_R}}
+    T.check("derive_anchors without a size keeps the box share, no turned keys (old callers)",
+            derive_anchors(fr1, ["cell>mesoderm_b"])[1]["anchors"]["cell>mesoderm_b"][0] > 0.7 and not any("@" in k for k in fr1[1]["anchors"]))
+    rim0 = globals()["RIM_R"]; globals()["RIM_R"] = {}
+    try:
+        fr1[1]["anchors"] = {"cell": [0.5, 0.55], "mesoderm_b": [0.9, 0.54]}; derive_anchors(fr1, ["cell>mesoderm_b"], [360, 640])
+    finally:
+        globals()["RIM_R"] = rim0
+    T.check("an A with no RIM_R entry → the old RIM_AT box share (other anchors unchanged)", fr1[1]["anchors"]["cell>mesoderm_b"][0] == round(0.5 + 0.4 * 0.75 * 0.8, 4), fr1)
+    chk = []; _, pl, _, ink_ = build("short", rd, sd, ep); L_ = pl["M1"]["labels"][0]
+    L_["_off"] = [c_[0] - 10 - L_["dot"][0], c_[1] - 10 - L_["dot"][1]]      # the text moved onto the cell
+    ff = R.jload(sd / "frames/M1/anchors.json")["frames"]["45"]; derive_anchors({1: ff}, ["cell>mesoderm_b"], [360, 640])
+    compose(Image.new("RGBA", (360, 640)), L_["t_full"], "M1", pl, ink_, "short", ff, chk)
+    T.check("a label box moved onto the cell → a per-frame check (an error in the shots-ov log)", any("own disc (cell)" in x for x in chk), chk)
     ep, rd, sd = subj_world(sov={"lead": True})
     o = run("short", rd, sd, ep, dry=True)["overlay"]
     T.check("no overlay.anchor → placement as before (opt-in), the outside dot still warned", o["labels"][0]["anchor"] == "mesoderm"
