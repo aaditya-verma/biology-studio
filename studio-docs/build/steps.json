@@ -1826,6 +1826,28 @@
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
+   "id": "PCH",
+   "title": "PCH pre-commit hook — rebuild sources.json and check the progress map before every commit that needs it",
+   "type": "Fix",
+   "chat": "Bio · Fix · pre-commit hook",
+   "status": "in progress",
+   "needs": [],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open"},
+   "check": null,
+   "decisions": [],
+   "prompt": null,
+   "log": "",
+   "todo": [
+    "tools/hooks/pre-commit (installed by sync.bat, noted in the setup guide): when DECISIONS.md, cards or steps.json are staged, run card-check --write-sources + the tracker check, re-stage sources.json, block the commit on failure; selftest (DSK.q-SRC)"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · pre-commit hook", "by": "Aaditya", "start": "2026-12-21 19:00", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-pch, not repo\\biology-studio; lock lane, no GPU: browser checks --disable-gpu, no Blender; R1b renders); open run; start HEAD 35c5055 (= origin/main, tree clean); checks 50756067822 green on 35c5055; lock free on origin (released by VPZ 13:32); I11: tools/look-dev, episodes/*/render.json, tools/render-queue untouched"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes tools and CI, runs the checks, pushes"}
+  },
+  {
    "id": "S15P",
    "title": "S15P plate-stage notochord geometry — S15's day-16.6 cross-cut reads as cells, not wedges (D16 carry, G-Art MUST)",
    "type": "Fix",
