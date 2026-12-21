@@ -1,0 +1,388 @@
+{
+ "spec": 1,
+ "episode": "S1E01",
+ "title": "Gastrulation",
+ "cut": "general",
+ "version": "01",
+ "fixture": false,
+ "question": "So how does one sheet make three different layers?",
+ "frame": "16:9",
+ "duration": 161.882,
+ "ideas": [
+  {
+   "id": "S1E01.G.i01",
+   "title": "The groove",
+   "next_q": "How does one sheet make three?",
+   "objective": "Point to the primitive streak and say it marks head and tail.",
+   "check_by": "E05.01.02",
+   "from": "G01",
+   "to": "G05",
+   "start": 0.0,
+   "pause_at": 49.04,
+   "end": 49.231
+  },
+  {
+   "id": "S1E01.G.i02",
+   "title": "Who goes first?",
+   "next_q": "Where does our cell go?",
+   "objective": "Say that the first cells in replace the old bottom layer.",
+   "check_by": "E05.01.03",
+   "from": "G06",
+   "to": "G08",
+   "start": 49.231,
+   "pause_at": 81.91,
+   "end": 82.174
+  },
+  {
+   "id": "S1E01.G.i03",
+   "title": "Three layers",
+   "next_q": "Where did all three come from?",
+   "objective": "Say which of the three layers our cell ended up in.",
+   "check_by": "G15",
+   "from": "G09",
+   "to": "G12",
+   "start": 82.174,
+   "pause_at": 113.65,
+   "end": 113.663
+  },
+  {
+   "id": "S1E01.G.i04",
+   "title": "Back to our question",
+   "next_q": "",
+   "objective": "Say that all three layers come from the one starting layer.",
+   "check_by": "G16",
+   "from": "G13",
+   "to": "G17",
+   "start": 113.663,
+   "pause_at": null,
+   "end": 161.882
+  }
+ ],
+ "primer": {
+  "start": 9.437,
+  "end": 24.057,
+  "parts": [
+   {
+    "term": "epiblast",
+    "card": "E05.01.04",
+    "line": "G02c",
+    "start": 12.586
+   },
+   {
+    "term": "hypoblast",
+    "card": "E05.01.01",
+    "line": "G02d",
+    "start": 16.107
+   },
+   {
+    "term": "primitive streak",
+    "card": "E05.01.01",
+    "line": "G02e",
+    "start": 19.256
+   }
+  ]
+ },
+ "checks": [
+  {
+   "line": "G15",
+   "kind": "spatial",
+   "prompt": "Quick check. On this section, tap the layer our cell joined.",
+   "options": [
+    "Ectoderm",
+    "Mesoderm",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "why": "Cells that came in later settled in the middle, between the top and bottom layers. That middle layer is the mesoderm.",
+   "cite": "E05.01",
+   "card": "E05.01.03",
+   "panel": "Which layer did our cell join? Tap it on the picture.",
+   "at": 134.396,
+   "reveal_at": 138.01,
+   "region": {
+    "term": "mesoderm",
+    "box": [
+     0.3381,
+     0.4031,
+     0.6619,
+     0.4711
+    ],
+    "label": null,
+    "layers": [
+     {
+      "option": 0,
+      "term": "ectoderm",
+      "box": [
+       0.3381,
+       0.2892,
+       0.6619,
+       0.3841
+      ]
+     },
+     {
+      "option": 1,
+      "term": "mesoderm",
+      "box": [
+       0.3381,
+       0.4031,
+       0.6619,
+       0.4711
+      ]
+     },
+     {
+      "option": 2,
+      "term": "endoderm",
+      "box": [
+       0.3381,
+       0.4861,
+       0.6619,
+       0.5614
+      ]
+     }
+    ],
+    "shot": "S23",
+    "anchors_sha": "1cef31921ee123255debbcae13d850e9684d290eb8f4cb89be46572b8b35b0f6"
+   }
+  },
+  {
+   "line": "G16",
+   "kind": "mcq",
+   "prompt": "And which layer did all three come from: the epiblast, the old bottom layer, or a different one for each?",
+   "options": [
+    "Top layer (epiblast)",
+    "Old bottom layer",
+    "One each"
+   ],
+   "answer": 0,
+   "why": "All three layers come from the top layer, the epiblast: some cells move in, and those left on top become ectoderm.",
+   "cite": "E05.01",
+   "card": "E05.01.01",
+   "panel": "Which layer did all three come from?",
+   "at": 149.5,
+   "reveal_at": 152.735,
+   "region": null
+  }
+ ],
+ "lines": [
+  {
+   "id": "G01",
+   "start": 0.0,
+   "end": 7.523,
+   "text": "Every tissue in your body traces back to one thin sheet of cells. So how does one sheet make three different layers?",
+   "idea": "S1E01.G.i01"
+  },
+  {
+   "id": "G02b",
+   "start": 9.437,
+   "end": 12.376,
+   "text": "To answer that, meet three parts first.",
+   "idea": "S1E01.G.i01"
+  },
+  {
+   "id": "G02c",
+   "start": 12.586,
+   "end": 15.897,
+   "text": "The epiblast: the top layer, where we start.",
+   "idea": "S1E01.G.i01"
+  },
+  {
+   "id": "G02d",
+   "start": 16.107,
+   "end": 19.046,
+   "text": "The hypoblast: the bottom layer, under it.",
+   "idea": "S1E01.G.i01"
+  },
+  {
+   "id": "G02e",
+   "start": 19.256,
+   "end": 22.968,
+   "text": "The primitive streak: a groove at the tail end.",
+   "idea": "S1E01.G.i01"
+  },
+  {
+   "id": "G03",
+   "start": 24.057,
+   "end": 32.044,
+   "text": "This tiny disc is an embryo, about two weeks old. It has two layers. The upper one is the epiblast, our starting layer.",
+   "idea": "S1E01.G.i01"
+  },
+  {
+   "id": "G04",
+   "start": 32.471,
+   "end": 39.281,
+   "text": "In week three a groove appears on that starting layer, at the tail end. This is the primitive streak.",
+   "idea": "S1E01.G.i01"
+  },
+  {
+   "id": "G05",
+   "start": 40.159,
+   "end": 47.672,
+   "text": "The head will form at the other end, so the streak marks which way is head and which way is tail.",
+   "idea": "S1E01.G.i01"
+  },
+  {
+   "id": "G06",
+   "start": 49.231,
+   "end": 55.045,
+   "text": "Let's go back a day and follow one cell from the starting layer. We have marked it.",
+   "idea": "S1E01.G.i02"
+  },
+  {
+   "id": "G07",
+   "start": 55.495,
+   "end": 72.051,
+   "text": "Cells move toward the groove, let go of their neighbours and slip underneath. Think of a crowd filing down a narrow ramp, then spreading out in the thin gap between two floors. Unlike a ramp, the groove is made of the cells themselves.",
+   "idea": "S1E01.G.i02"
+  },
+  {
+   "id": "G08",
+   "start": 72.437,
+   "end": 80.614,
+   "text": "The first cells in push the old bottom layer, the hypoblast, aside and take its place. They become the new bottom layer.",
+   "idea": "S1E01.G.i02"
+  },
+  {
+   "id": "G09",
+   "start": 82.174,
+   "end": 87.277,
+   "text": "Our cell goes in later. It settles in between, in a new middle layer.",
+   "idea": "S1E01.G.i03"
+  },
+  {
+   "id": "G10",
+   "start": 88.201,
+   "end": 92.424,
+   "text": "The middle layer spreads out to the sides and toward the head.",
+   "idea": "S1E01.G.i03"
+  },
+  {
+   "id": "G11",
+   "start": 92.834,
+   "end": 100.666,
+   "text": "Cells that stay behind on top become the new top layer. This new top layer is only part of the starting layer.",
+   "idea": "S1E01.G.i03"
+  },
+  {
+   "id": "G12",
+   "start": 101.076,
+   "end": 112.213,
+   "text": "Cut across the disc, and there they are: ectoderm on top, mesoderm in the middle, endoderm at the bottom. These are the three layers, and making them is gastrulation.",
+   "idea": "S1E01.G.i03"
+  },
+  {
+   "id": "G13",
+   "start": 113.663,
+   "end": 119.851,
+   "text": "The middle layer our cell joined goes on to build muscle, bone, the heart, vessels and blood.",
+   "idea": "S1E01.G.i04"
+  },
+  {
+   "id": "G14",
+   "start": 121.468,
+   "end": 129.142,
+   "text": "So, one sheet became three, because cells dived in through the streak. All three layers come from that one starting layer.",
+   "idea": "S1E01.G.i04"
+  },
+  {
+   "id": "G15",
+   "start": 130.295,
+   "end": 134.579,
+   "text": "Quick check. On this section, tap the layer our cell joined.",
+   "idea": "S1E01.G.i04"
+  },
+  {
+   "id": "G15a",
+   "start": 138.01,
+   "end": 140.462,
+   "text": "The middle layer, the mesoderm.",
+   "idea": "S1E01.G.i04"
+  },
+  {
+   "id": "G16",
+   "start": 142.146,
+   "end": 149.721,
+   "text": "And which layer did all three come from: the epiblast, the old bottom layer, or a different one for each?",
+   "idea": "S1E01.G.i04"
+  },
+  {
+   "id": "G16a",
+   "start": 152.735,
+   "end": 155.249,
+   "text": "The epiblast. All three came from it.",
+   "idea": "S1E01.G.i04"
+  },
+  {
+   "id": "G17",
+   "start": 157.167,
+   "end": 160.882,
+   "text": "Next: how does this flat disc fold into a body?",
+   "idea": "S1E01.G.i04"
+  }
+ ],
+ "labels": [
+  {
+   "term": "epiblast",
+   "t": 13.107
+  },
+  {
+   "term": "hypoblast",
+   "t": 16.589
+  },
+  {
+   "term": "primitive streak",
+   "t": 20.279
+  },
+  {
+   "term": "primitive streak",
+   "t": 39.02
+  },
+  {
+   "term": "marked cell",
+   "t": 51.716
+  },
+  {
+   "term": "ectoderm",
+   "t": 104.241
+  },
+  {
+   "term": "mesoderm",
+   "t": 105.483
+  },
+  {
+   "term": "endoderm",
+   "t": 107.386
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [
+   "E05.01.01",
+   "E05.01.02",
+   "E05.01.03",
+   "E05.01.04"
+  ],
+  "support": []
+ },
+ "media": {
+  "host": "github-release",
+  "tag": "media-S1E01-general-v01",
+  "rungs": [
+   {
+    "rung": "720p",
+    "file": "general-v01-720p.mp4",
+    "bytes": 9929856,
+    "sha256": "763baf01bf1648357f69d205b4c2a06a9a0733b39863218597aa31333b4a0f88",
+    "size": [
+     1280,
+     720
+    ]
+   }
+  ]
+ },
+ "captions": {
+  "vtt": "general-v01.vtt",
+  "burned": false
+ },
+ "chapters": "general-v01.chapters.vtt",
+ "manifest_sha": "188c2d00c34fa4dd1285e85b7c300bd237b0401ffbe6dba66ac97fe94eea4566"
+}

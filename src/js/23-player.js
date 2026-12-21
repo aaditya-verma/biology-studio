@@ -13,7 +13,7 @@
    EDIT: settings in CONFIG.player · words in STR.player · data in the play files (never in code). */
 'use strict';
 const PL={idx:{},files:{},play:null,ep:null,cut:null,media:null,fake:false,stops:[],from:0,open:null,stopAt:null,delta:null,watch:null,watchP:null,
-  raf:0,vfc:0,tick:0,el:null,err:null,cardMap:null,cardMapP:null,lastUi:0,cc:true,host:''};
+  raf:0,vfc:0,tick:0,el:null,err:null,cardMap:null,cardMapP:null,lastUi:0,cc:true,host:'',shown:new Set()};
 const plFx=()=>FLAGS.test&&FLAGS.fixture==='player';
 const plFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
 const plCardId=s=>/^E\d\d\.\d\d\.\d\d$/.test(s||'');
@@ -112,7 +112,7 @@ SCREENS.ep=function(v){const E=STR.player,ep=ROUTE.id;plStop();window.PL_READY=n
   .catch(e=>{if(ROUTE.name!=='ep')return;PL.err=e.message;const el=$('#pl');if(el)el.innerHTML=`<h1 tabindex="-1">${esc(ep)}</h1><section class="card"><p><b>${esc(E.soonT)}</b></p><p class="sm mut">${esc(E.soonLead)}</p><a class="btn" href="#lessons">${esc(E.toLessons)}</a></section>`;window.PL_READY=ROUTE.raw;});
 };
 function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=plSv(ep),pace=plPace(play),fx=!!play.fixture,short=cut==='short';
-  Object.assign(PL,{play,ep,cut,fake:fx,stops:plStops(play,pace),open:null,stopAt:null,delta:null,err:null,z:{s:1,x:0,y:0},zMoved:false,cc:state.settings.cc!==false,host:fx?'fixture':CONFIG.player.host});
+  Object.assign(PL,{play,ep,cut,fake:fx,stops:plStops(play,pace),open:null,stopAt:null,delta:null,err:null,z:{s:1,x:0,y:0},zMoved:false,shown:new Set(),cc:state.settings.cc!==false,host:fx?'fixture':CONFIG.player.host});
   const prevCut=S.cut;S.cut=cut;S.opens=(S.opens||0)+1;if(!S.t0)S.t0=Date.now();S.tt=Date.now();stSave();
   const N=(play.ideas||[]).length,rd=plReady(play),rung=play.media&&play.media.rungs&&play.media.rungs[0];
   const src=rung?CONFIG.player.host+play.media.tag+'/'+rung.file:'';
@@ -166,14 +166,19 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
   plUi(true);window.PL_READY=ROUTE.raw;
 }
 const plIdeaOf=q=>(PL.play&&PL.play.ideas||[]).find(x=>x.id===q||x.id.endsWith('.'+q));
+function plLineHtml(play,l){if(plHidden(play,l))return `<i class="mut">${esc(STR.player.trHidden)}</i>`;const raw=l.text,rg=[];(play.labels||[]).filter(x=>x.t>=l.start-0.5&&x.t<=l.end+0.5).forEach(x=>{const mm=new RegExp('\\b'+x.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').exec(raw);if(mm&&!rg.some(r=>mm.index<r[1]&&r[0]<mm.index+mm[0].length))rg.push([mm.index,mm.index+mm[0].length]);});
+    rg.sort((p,q)=>p[0]-q[0]);let h='',i=0;for(const [a,b] of rg){h+=esc(raw.slice(i,a))+'<b>'+esc(raw.slice(a,b))+'</b>';i=b;}return h+esc(raw.slice(i));}   // match on the raw words, escape the pieces   // visual-style §10: a label's term bold at its time
 function plTranscript(play){const E=STR.player,I=play.ideas||[],L=play.lines||[];
-  const bold=(l)=>{const raw=l.text,rg=[];(play.labels||[]).filter(x=>x.t>=l.start-0.5&&x.t<=l.end+0.5).forEach(x=>{const mm=new RegExp('\\b'+x.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').exec(raw);if(mm&&!rg.some(r=>mm.index<r[1]&&r[0]<mm.index+mm[0].length))rg.push([mm.index,mm.index+mm[0].length]);});
-    rg.sort((p,q)=>p[0]-q[0]);let h='',i=0;for(const [a,b] of rg){h+=esc(raw.slice(i,a))+'<b>'+esc(raw.slice(a,b))+'</b>';i=b;}return h+esc(raw.slice(i));};   // match on the raw words, escape the pieces   // visual-style §10: a label's term bold at its time
+  const bold=l=>plLineHtml(play,l);
   if(!I.length)return `<ol class="pl-lines">${L.map(l=>`<li data-l="${esc(l.id)}">${bold(l)}</li>`).join('')}</ol>`;
   return I.map((d,k)=>`<section class="pl-grp" data-k="${k}"><h3 class="pl-gh"><button type="button" class="lrow" data-pl="jump" data-k="${k}"><span class="mono xs mut">${plFmt(d.start)}</span> <span class="nm">${esc(E.ideaN(k+1,I.length))} · ${esc(d.title)}</span></button>${editBtn('idea',d.id,'content/E/episodes/'+play.episode+'/script.json (ideas) → play file')}</h3>
     <ol class="pl-lines">${L.filter(l=>l.idea===d.id).map(l=>`<li data-l="${esc(l.id)}">${bold(l)}</li>`).join('')}</ol></section>`).join('');}
 
 /* ---------- clock + stops ---------- */
+/* L3F (G-Learn): the transcript never shows a Check's answer line before you answer, skip or play past it (it sits right under the question on a tablet) */
+const plHidden=(play,l)=>(play.checks||[]).some(c=>c.reveal_at===l.start&&!PL.shown.has(c.line));
+function plReveal(f){const play=PL.play;(play&&play.checks||[]).forEach(c=>{if(PL.shown.has(c.line)||!f(c))return;PL.shown.add(c.line);
+  const l=(play.lines||[]).find(x=>x.start===c.reveal_at),li=l&&[...$$('#plTr [data-l]')].find(x=>x.dataset.l===l.id);if(li)li.innerHTML=plLineHtml(play,l);});}
 function plAlive(){return !!(PL.el&&document.contains(PL.el)&&ROUTE.name==='ep');}
 function plStop(){const m=PL.media;if(m){try{m.pause();}catch(_){}if(m.cancelVideoFrameCallback&&PL.vfc)try{m.cancelVideoFrameCallback(PL.vfc);}catch(_){}}
   cancelAnimationFrame(PL.raf);PL.media=null;PL.el=null;PL.open=null;}
@@ -215,16 +220,19 @@ function plPanel(s){const p=$('#plPanel'),E=STR.player;PL.open=s;if(!p)return;co
   p.innerHTML=h;p.classList.remove('hidden');plCcApply();
   const bx=s.kind==='check'&&s.c.region&&s.c.region.box;st&&st.classList.toggle('pl-left',!!bx&&bx[0]+bx[2]>1);   // the panel moves to the side away from the tap box
   const inflow=getComputedStyle(p).position==='static',sm=motionReduced()||(FLAGS.test&&ROUTE.at)?'auto':'smooth';   // G-Art: the panel's actions on screen (in-flow sheet) or the stage at the top (phone landscape)
-  if(inflow)p.scrollIntoView({block:'nearest',behavior:sm});else if(DEV.cls==='dev-pl'&&st)st.scrollIntoView({block:'start',behavior:sm});
+  if(inflow&&bx&&st)st.scrollIntoView({block:'start',behavior:sm});   // L3F: a tap Check needs the whole picture on screen, the panel follows under it
+  else if(inflow)p.scrollIntoView({block:'nearest',behavior:sm});else if(DEV.cls==='dev-pl'&&st)st.scrollIntoView({block:'start',behavior:sm});
   if(!(FLAGS.test&&ROUTE.at)){const n=s.kind==='check'?$('#plPanel [data-pl=ans]'):$('#plNext');n&&n.focus({preventScroll:true});}}
+/* a spatial Check's tap in picture units → the option tapped; -1 = a miss (one box only); null = not on any layer, so not an answer (region.layers) */
+function plTapOpt(c,x,y){const inb=b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3],L=c.region.layers;if(!L)return inb(c.region.box)?c.answer:-1;const h=L.find(l=>inb(l.box));return h?h.option:null;}
 function plAnswer(i,how){const s=PL.open;if(!s||s.kind!=='check'||$('#plPanel [data-pl=ans][aria-disabled=true]'))return;   // answered once
   const c=s.c,ok=i===c.answer,E=STR.player;
-  plSaveCheck(PL.ep,c.line,i,ok);
+  plSaveCheck(PL.ep,c.line,i,ok);plReveal(x=>x.line===c.line);
   $$('#plPanel [data-pl=ans]').forEach(b=>{const k=+b.dataset.i;b.setAttribute('aria-disabled','true');b.classList.toggle('ok',k===c.answer);b.classList.toggle('bad',k===i&&!ok);if(k===i)b.setAttribute('aria-pressed','true');
     const sr=[k===i?E.srYours:'',k===c.answer?E.srRight:''].filter(Boolean).join('');if(sr)b.insertAdjacentHTML('beforeend',`<span class="sr">${esc(sr)}</span>`);});
   const w=$('#plWhy');if(w)w.innerHTML=`<p class="sm"><b>${esc(ok?E.right:E.notQuite)}</b> ${esc(c.why)} <span class="mono xs mut">[${esc(c.cite)}]</span></p>`;
   const n=$('#plNext');if(n){n.textContent=E.seeReveal;n.focus();}dlog('player','check',c.line,how,i,ok);}
-function plNext(){const s=PL.open,m=PL.media;if(!s||!m)return;plPanel(null);plFocusPlay();PL.from=s.at;m.play();}
+function plNext(){const s=PL.open,m=PL.media;if(!s||!m)return;if(s.kind==='check')plReveal(c=>c.line===s.c.line);plPanel(null);plFocusPlay();PL.from=s.at;m.play();}
 function plFocusPlay(){const b=$('#plPlay');b&&b.focus({preventScroll:true});}   // a closing panel takes its focused button with it (G-A11y)
 function plReplay(){const m=PL.media,play=PL.play;if(!m||!play||!(play.ideas||[]).length)return;
   const k=PL.open&&PL.open.kind==='break'?PL.open.k:Math.max(0,plIdeaAt(play,m.currentTime));const d=play.ideas[k];
@@ -236,6 +244,7 @@ function plUi(force){const m=PL.media,play=PL.play;if(!m||!play||!plAlive())retu
   if(b){b.textContent=m.paused?'▶':'❚❚';b.setAttribute('aria-label',m.paused?E.play:E.pause);}
   if(r&&document.activeElement!==r){r.value=t;}if(r)r.setAttribute('aria-valuetext',plFmt(t)+' / '+plFmt(play.duration));
   const tm=$('#plTime');if(tm)tm.textContent=plFmt(t)+' / '+plFmt(play.duration);
+  plReveal(c=>!m.paused&&t>=c.reveal_at);
   const k=plIdeaAt(play,t),line=(play.lines||[]).find(l=>t>=l.start&&t<l.end+0.4);
   $$('#plTr [data-l]').forEach(li=>li.classList.toggle('on',!!line&&li.dataset.l===line.id));
   if(k!==PL.lastK){PL.lastK=k;const sd=$('.pl-side'),g0=$('#plTr .pl-grp[data-k="'+k+'"]');if(sd&&g0&&getComputedStyle(sd).overflowY!=='visible')sd.scrollTo({top:Math.max(0,g0.offsetTop-8),behavior:'auto'});}   // the rail keeps the current idea in view (G-Art NIT)
@@ -263,7 +272,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');
   if(!b){const st=e.target.closest('#plStage');if(st&&PL.open&&PL.open.kind==='check'&&PL.open.c.kind==='spatial'&&!e.target.closest('#plPanel,#plPrimer')){   // spatial Check: a tap on the held frame
       const c=PL.open.c,q=plPic(),bx=c.region&&c.region.box;if(!q||!bx)return;const {x,y}=plZTap(PL.z,q,(e.clientX-q.fr.left)/q.fr.width,(e.clientY-q.fr.top)/q.fr.height);   // VPZ: through the zoom
       if(x<0||x>1||y<0||y>1){dlog('player','tap off the picture',x.toFixed(3),y.toFixed(3));return;}   // a stray tap (letterbox, panel edge) is not an answer
-      plAnswer(x>=bx[0]&&x<=bx[2]&&y>=bx[1]&&y<=bx[3]?c.answer:-1,'tap '+x.toFixed(3)+','+y.toFixed(3));}
+      const o=plTapOpt(c,x,y);if(o===null){dlog('player','tap on no layer',x.toFixed(3),y.toFixed(3));const w=$('#plWhy');if(w&&!$('#plPanel [data-pl=ans][aria-disabled=true]'))w.innerHTML=`<p class="sm">${esc(STR.player.tapMiss)}</p>`;return;}   // in the panel, not a toast: a toast is outside the full-screen stage
+      plAnswer(o,'tap '+x.toFixed(3)+','+y.toFixed(3));}
     return;}
   if(!PL.play)return;const a=b.dataset.pl,m=PL.media,E=STR.player;
   if(a==='play'){if(!m)return;if(m.paused){if(PL.open)plNext();else m.play();}else m.pause();return;}

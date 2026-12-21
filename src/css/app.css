@@ -1545,6 +1545,7 @@ html.dev-pl .pl-short .pl-main,html.dev-tl .pl-short .pl-main,html.dev-d .pl-sho
 .pl-panel{bottom:auto;max-height:90%}
 /* (no sticky action row: it covered the last chip — layout-check fixed-over, L3) */
 .pl-stage:has(.pl-panel:not(.hidden))::before{background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
+html .pl-stage{scroll-margin-top:calc(var(--top-h) + 8px)}   /* L3F: scrolled into view (a tap Check), the picture stays clear of the top bar */
 html.dev-p .pl-panel{scroll-margin-bottom:calc(var(--bar-h) + 72px)}   /* clear of the bar and the Back dock */
 html.dev-p #plPaceH{display:none}   /* the hint is in Settings › Study; a short head lets the video + panel fit */
 html.dev-p .pl-cuts{gap:6px}

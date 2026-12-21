@@ -4,8 +4,12 @@
  "title": "Gastrulation",
  "cuts": {
   "short": {
-   "v": "02",
-   "file": "short-v02.json"
+   "v": "03",
+   "file": "short-v03.json"
+  },
+  "general": {
+   "v": "01",
+   "file": "general-v01.json"
   }
  }
 }

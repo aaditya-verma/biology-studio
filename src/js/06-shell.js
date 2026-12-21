@@ -114,7 +114,7 @@ function shellEvents(){
   document.addEventListener('keydown',e=>{
     if(e.target.matches('input,textarea,select')){if(e.key==='Escape')e.target.blur();return;}
     if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('dialog[open]')&&!e.target.closest('[contenteditable]')){e.preventDefault();searchGo();}
-    else if(e.key==='Escape'&&!$('dialog[open]')&&(canBack()||upOf(ROUTE))){goBack();}
+    else if(e.key==='Escape'&&!$('dialog[open]')&&!e.defaultPrevented&&(canBack()||upOf(ROUTE))){goBack();}
   });
   barScroll();sheetDrag();
   document.addEventListener('focusin',e=>{const b=e.target;if(b&&b.closest&&b.closest('.seg'))b.scrollIntoView({block:'nearest',inline:'nearest'});});   // G-A11y: a focused tab in a scrolled pill comes into view

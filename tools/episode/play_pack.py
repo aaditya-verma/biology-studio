@@ -11,7 +11,8 @@ It never writes to the render folder and never uploads: it prints the GitHub Rel
 
 Refuses (exit 1, nothing written): a manifest with errors, not signed off (render_check.signed_off) or not published; an input, video or side file
 whose sha256 is not the manifest's; a `pause_at` with a word within PAUSE_GAP s (the word after may be timed WORD_TOL early, as mix.py);
-chapters ≠ ideas; a Check with no measured line or (spatial) no label box for its region; a play file of that version that already differs (H7).
+chapters ≠ ideas; a Check with no measured line or (spatial) neither a label box for its region nor
+layer points in the shot's anchors.json (labels off during the tap); a play file of that version that already differs (H7).
 
 Usage: python tools/episode/play_pack.py --manifest <render>/publish/manifest-short-v01.json [--render <render>] [--out content/E/episodes/S1E01/play]
          [--dry-run] [--debug] [--preview (print the play file, write nothing)] [--only ideas,checks,lines (report only)]
@@ -31,6 +32,8 @@ WORD_TOL = 0.1      # EDIT: the word after a break may be timed this early (= mi
 CHECK_PAD = 0.3     # EDIT: an in-video Check pauses this long after the Check line's last word
 HOST = "github-release"   # EDIT (D-127 a): where the video lives; tag media-<ep>-<cut>-v<NN>, one 720p rendition per cut
 EP = "S1E01"
+TAP_MIN_GAP = 0.02   # EDIT: two layers closer than this (share of the frame height) can't be told apart by a tap
+TAP_SLACK = 0.25   # EDIT: the layers curve but the areas are flat: a wrong layer's area stops this share of the gap short of the border with the right one; a tap in that strip is not an answer (G-Learn)
 FIX_REGION = [0.44, 0.44, 0.62, 0.60]   # EDIT: fixture only — a made-up tap box for the spatial Check (there is no Lesson overlay yet)
 
 
@@ -53,7 +56,49 @@ def question_of(tl):
     return next((p for p in reversed(parts) if p.endswith("?")), q)
 
 
-def pack(script, vchecks, man, mix, timings, overlay, chapters_vtt, cut=None, ideas_fix=None):
+def layer_region(c, t, overlay, slog, anchors_of):
+    """Tap areas for a spatial Check whose labels are off at the pause (the label would give the answer away): one band per answer option, from the
+    points the shot's own renderer wrote (frames/<shot>/anchors.json, 0–1 of the frame). A layer's anchor name = the one its label uses elsewhere in
+    the cut (overlay.json). Bands meet halfway between neighbours, the outer two reach one full gap out; the sides are the subject's box. A wrong layer
+    next to the right one stops TAP_SLACK of the gap short of the border: the strip between them is no answer.
+    → (region, None) or (None, why not)."""
+    if not slog:
+        return None, "shots-log.json is missing or changed since the version was built"
+    fps, t0, sid = (slog or {}).get("fps") or 30, 0.0, None
+    for s in (slog or {}).get("shots", []):
+        n = s.get("frame_count") or (s["frames"][1] - s["frames"][0] + 1)
+        if t0 <= t < t0 + n / fps:
+            sid = s["id"]; break
+        t0 += n / fps
+    an = (anchors_of(sid) if sid and anchors_of else None) or {}
+    fr = (an.get("frames") or {}).get(str(int((t - t0) * fps + 1e-6) + 1))
+    if not fr or not fr.get("bbox"):
+        return None, f"no anchors.json frame for shot {sid} at {t} s"
+    pts = []
+    for i, o in enumerate(c.get("options") or []):
+        names = [l["anchor"] for l in (overlay or {}).get("labels", []) if (l.get("term") or "").lower() == o.lower() and l.get("anchor") in fr["anchors"]]
+        if not names:
+            return None, f"option '{o}' has no labelled anchor in shot {sid}"
+        pts.append((fr["anchors"][names[0]][1], i, o.lower()))
+    pts.sort(); gaps = [b[0] - a[0] for a, b in zip(pts, pts[1:])]
+    if not gaps or min(gaps) < TAP_MIN_GAP:
+        return None, f"layers too close to tap apart in shot {sid}"
+    cuts = [pts[0][0] - gaps[0], *[(a[0] + b[0]) / 2 for a, b in zip(pts, pts[1:])], pts[-1][0] + gaps[-1]]
+    x0, x1 = fr["bbox"][0], fr["bbox"][2]
+    right = next((k for k, p in enumerate(pts) if p[2] == c.get("region")), None)
+    layers = []
+    for k, (_, i, o) in enumerate(pts):
+        top, bot = cuts[k], cuts[k + 1]
+        if right is not None and k == right - 1:
+            bot -= TAP_SLACK * gaps[k]
+        elif right is not None and k == right + 1:
+            top += TAP_SLACK * gaps[k - 1]
+        layers.append({"option": i, "term": o, "box": [round(v, 4) for v in (x0, max(0, top), x1, min(1, bot))]})
+    hit = next((l for l in layers if l["term"] == c.get("region")), None)
+    return ({"term": c.get("region"), "box": hit["box"], "label": None, "layers": layers, "shot": sid, **({"anchors_sha": an["_sha"]} if an.get("_sha") else {})}, None) if hit else (None, f"no option names '{c.get('region')}'")
+
+
+def pack(script, vchecks, man, mix, timings, overlay, chapters_vtt, cut=None, ideas_fix=None, slog=None, anchors_of=None):
     """Pure: build the play dict from parsed inputs → (play, errors[]). man=None + mix=None = fixture mode (script `_start`/`_break`)."""
     errs = []
     fixture = man is None
@@ -136,7 +181,9 @@ def pack(script, vchecks, man, mix, timings, overlay, chapters_vtt, cut=None, id
                 W, H = (overlay or {}).get("size") or [1, 1]
                 hit = [l for l in (overlay or {}).get("labels", []) if (l.get("term") or "").lower() == c.get("region") and l.get("box") and l.get("t_in", 1e9) <= t <= l.get("t_out", -1)]
                 if not hit:
-                    errs.append(f"{lid}: no '{c.get('region')}' label on screen at {t} s (overlay.json) — a spatial Check needs its tap box")
+                    e["region"], why = layer_region(c, t, overlay, slog, anchors_of)
+                    if why:
+                        errs.append(f"{lid}: no '{c.get('region')}' label on screen at {t} s (overlay.json) and no layer areas ({why}) — a spatial Check needs its tap box")
                 else:
                     x0, y0, x1, y1 = hit[0]["box"]
                     e["region"] = {"term": c.get("region"), "box": [round(x0 / W, 4), round(y0 / H, 4), round(x1 / W, 4), round(y1 / H, 4)], "label": hit[0].get("id")}
@@ -232,12 +279,19 @@ def run(a):
     vcf = R.jload(a.checks, {"checks": {}}) or {}; vc = vcf.get("checks", {})
     mix_p, e1 = find_input(man, f"{man['cut']}-mix.json", a.render); tim_p, e2 = find_input(man, "timings.json", a.render); ov_p, e3 = find_input(man, "overlay.json", a.render)
     errs += e1 + e2 + e3
+    lp, lsha = next(((Path(p), h) for p, h in (man.get("inputs") or {}).items() if Path(p).name == "shots-log.json"), (None, None))   # only for a tap Check with labels off
+    log_p = next((q for q in ([lp] + ([Path(a.render) / "shots-ov" / lp.name, Path(a.render) / "shots" / lp.name] if a.render else []) if lp else []) if q.exists() and R.sha256(q) == lsha), None)
+
+    def anchors_of(sid):   # the manifest does not list this file, so its sha256 goes into the play file (region.anchors_sha)
+        f = Path(a.render or mix_p.parent) / "shots" / "frames" / sid / "anchors.json"
+        return {**R.jload(f, {}), "_sha": R.sha256(f)} if f.exists() else {}
     vtt_p, e4 = side(man, "vtt", folder); chap_p, e5 = side(man, "chapters.vtt", folder)
     errs += e4 + e5
     media, e6 = media_of(man, folder); errs += e6
     if errs and not (mix_p and tim_p):
         return None, errs
-    play, e7 = pack(script, vc, man, R.jload(mix_p), R.jload(tim_p), R.jload(ov_p) if ov_p else {}, chap_p.read_text(encoding="utf-8") if chap_p else "", ideas_fix=vcf.get("ideas"))
+    play, e7 = pack(script, vc, man, R.jload(mix_p), R.jload(tim_p), R.jload(ov_p) if ov_p else {}, chap_p.read_text(encoding="utf-8") if chap_p else "", ideas_fix=vcf.get("ideas"),
+                    slog=R.jload(log_p) if log_p else None, anchors_of=anchors_of)
     errs += e7
     v = man["version"]; stem = f"{man['cut']}-v{v}"
     play["media"] = media
@@ -340,6 +394,21 @@ def selftest():
     T.check("refuse: no measured pause_at (never _break)", any("no measured pause_at" in e for e in pack(script, vc, {"cut": "lesson", "version": "01"}, nob, tim, ov, chap)[1]))
     T.check("refuse: chapters ≠ ideas", any("chapters ≠ ideas" in e for e in pack(script, vc, {"cut": "lesson", "version": "01"}, mix, tim, ov, chap.replace("S1E01.L.i02", "X"))[1]))
     T.check("refuse: spatial Check with no label on screen", any("tap box" in e for e in pack(script, vc, {"cut": "lesson", "version": "01"}, mix, tim, {"size": [1, 1], "labels": []}, chap)[1]))
+    # labels off at the tap (the General's G15): areas per layer from the shot's own anchor points
+    vc3 = {"L31": {**vc["L31"], "options": ["Ectoderm", "Mesoderm", "Endoderm"]}}
+    ov3 = {"size": [1000, 500], "labels": [{"term": n, "anchor": a, "t_in": 0, "t_out": 5} for n, a in (("ectoderm", "epiblast"), ("mesoderm", "mesoderm"), ("endoderm", "endoderm_b"))]}
+    log3 = {"fps": 30, "shots": [{"id": "A", "frame_count": 600}, {"id": "B", "frame_count": 360}]}
+    an3 = lambda ys: (lambda sid: {"frames": {str(k): {"anchors": dict(zip(("epiblast", "mesoderm", "endoderm_b"), [[0.4, y] for y in ys])), "bbox": [0.3, 0.1, 0.7, 0.8]} for k in range(1, 361)}} if sid == "B" else {})  # noqa: E731
+    p3, e3 = pack(script, vc3, {"cut": "lesson", "version": "01"}, mix, tim, ov3, chap, slog=log3, anchors_of=an3([0.4, 0.5, 0.6]))
+    rg = p3["checks"][0]["region"] or {}
+    T.check("labels off: one area per layer; box = the right layer; a wrong neighbour stops short of the border", not e3 and [l["option"] for l in rg.get("layers", [])] == [0, 1, 2] and rg["box"] == [0.3, 0.45, 0.7, 0.55]
+            and rg["layers"][0]["box"] == [0.3, 0.3, 0.7, 0.425] and rg["layers"][2]["box"] == [0.3, 0.575, 0.7, 0.7] and rg["shot"] == "B", e3 or rg)
+    vc4 = {"L31": {**vc3["L31"], "options": ["Endoderm", "Ectoderm", "Mesoderm"], "answer": 2}}
+    r4 = pack(script, vc4, {"cut": "lesson", "version": "01"}, mix, tim, ov3, chap, slog=log3, anchors_of=an3([0.4, 0.5, 0.6]))[0]["checks"][0]["region"]["layers"]
+    T.check("options in another order keep their own layer", {l["option"]: l["term"] for l in r4} == {0: "endoderm", 1: "ectoderm", 2: "mesoderm"} and r4[0]["term"] == "ectoderm", r4)
+    T.check("refuse: no shots-log for a tap with labels off", any("shots-log" in e for e in pack(script, vc3, {"cut": "lesson", "version": "01"}, mix, tim, ov3, chap, anchors_of=an3([0.4, 0.5, 0.6]))[1]))
+    T.check("refuse: layers too close to tap apart", any("too close" in e for e in pack(script, vc3, {"cut": "lesson", "version": "01"}, mix, tim, ov3, chap, slog=log3, anchors_of=an3([0.4, 0.41, 0.6]))[1]))
+    T.check("refuse: labels off and no anchor points", any("tap box" in e for e in pack(script, vc3, {"cut": "lesson", "version": "01"}, mix, tim, ov3, chap, slog=log3, anchors_of=lambda s: {})[1]))
     T.check("gate: unsigned / unpublished / errors refused", len(gate({"errors": ["x"], "render_check": {"signed_off": False}, "published": False})) == 3 and not gate({"errors": [], "render_check": {"signed_off": True}, "published": True}))
     T.check("panel warn: a box across the middle", panel_warn({"frame": "16:9", "checks": [{"line": "L31", "region": {"box": [0.40, 0.4, 0.62, 0.6]}}]}) and
             not panel_warn({"frame": "16:9", "checks": [{"line": "L31", "region": {"box": FIX_REGION}}]}))

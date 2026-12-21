@@ -17,7 +17,7 @@ const STR={
   continueT:'Continue', continueNone:'Nothing opened yet. Start with Part 0, then gastrulation.',
   startT:'Start here', startPart0:'Part 0 · Reading an embryo', startGastr:'Ch 5 · Gastrulation (researched ✔)', start3d:'3D · Two layers become three',
   mapStatsT:'The book, mapped', concepts:'concepts', bmDone:(d,n)=>d+' of '+n+' done', chapters:'chapters', researched:'researched (X1)',
-  comingT:'Coming next', coming:['Trace a cell in 3D (V3)','S1E01 · Gastrulation: the longer General and Lesson videos','More chapters after the 7-day use gate'],
+  comingT:'Coming next', coming:['Trace a cell in 3D (V3)','S1E01 · Gastrulation: the full Lesson video','More chapters after the 7-day use gate'],
   // Book map
   mapTitle:'Book map', tree:'Chapters', chapterView:'Chapter', crosstab:'Crosstab', unlocks:'Unlocks most',
   searchPh:'Search…', searchLabel:'Search concepts, terms, ids', filters:'Filters', clearFilters:'Clear filters',
@@ -432,7 +432,7 @@ const STR={
     play:'Play', pause:'Pause', seekL:'Position in the video', replay:'Replay idea ↺', cc:'Captions', fs:'Full screen ⤢', fsNo:'Full screen is not available here.', viewL:'Video picture — pinch, Ctrl+scroll or double-tap to zoom; drag to move when zoomed; keys + − 0, arrows move', z1L:'Back to 1× zoom', zoomed:s=>'Zoom '+(Math.round(s*10)/10)+'×', zoomOff:'Zoom 1×',
     next:'Next idea ▸', toEnd:'Play to the end ▸', checkY:'Check yourself', done:(n,N)=>`Idea ${n} of ${N} done`, ideaN:(n,N)=>`Idea ${n} of ${N}`,
     liveDone:(n,N,t)=>`Paused. Idea ${n} of ${N} done: ${t}. Next idea is ready.`, liveCheck:p=>`Paused for a quick check: ${p}`, liveReplay:t=>`Replaying: ${t}`, liveSkip:'Skipped the parts intro.',
-    checkT:'Quick check', tapHint:'Tap or click the layer on the picture, or pick an answer below.', srYours:', your answer', srRight:', right answer', tapFs:'Tap on a bigger picture ⤢', showMe:'Skip, show me ▸', recall:'Before you go on: say this idea in one line.', seeReveal:'See the answer ▸',
+    checkT:'Quick check', tapHint:'Tap or click the layer on the picture, or pick an answer below.', srYours:', your answer', srRight:', right answer', tapMiss:'That was not on one layer. Tap the middle of a coloured layer, or pick an answer.', trHidden:'(The answer shows here once you have tried the question.)', tapFs:'Tap on a bigger picture ⤢', showMe:'Skip, show me ▸', recall:'Before you go on: say this idea in one line.', seeReveal:'See the answer ▸',
     right:'Right.', notQuite:'Not quite.', before:(ok,n)=>`Before: ${ok} of ${n} right.`,
     primerT:'Meet the parts — tap one to open its card', skip:'Know these? Skip ▸',
     trT:'Transcript', ready:p=>`Ready to watch ${p}%`, readyHint:'Share of this episode’s cards you have Understood (core cards count double). It never blocks you.',

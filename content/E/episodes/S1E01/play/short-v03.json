@@ -1,0 +1,110 @@
+{
+ "spec": 1,
+ "episode": "S1E01",
+ "title": "Gastrulation",
+ "cut": "short",
+ "version": "03",
+ "fixture": false,
+ "question": "How does this one sheet of cells become three?",
+ "frame": "9:16",
+ "duration": 50.973,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 5.468,
+   "text": "How does this one sheet of cells become three? Every tissue in your body comes from it.",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 6.268,
+   "end": 14.36,
+   "text": "Watch this cell. In week three a groove appears at the tail end: the primitive streak.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 15.516,
+   "end": 21.542,
+   "text": "Cells move to the groove, let go of their neighbours and slip underneath. Ours is next.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 22.647,
+   "end": 30.844,
+   "text": "The first cells in replace the old layer underneath. Later ones, like ours, settle in between: mesoderm.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 32.344,
+   "end": 38.625,
+   "text": "Cells left on top form the new top layer. Three layers from one sheet: gastrulation.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 40.113,
+   "end": 46.835,
+   "text": "Three layers. Ours is in the middle one. Mesoderm builds muscle, bone, heart and blood.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 47.79,
+   "end": 49.973,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [
+  {
+   "term": "marked cell",
+   "t": 7.269
+  },
+  {
+   "term": "primitive streak",
+   "t": 13.799
+  },
+  {
+   "term": "mesoderm",
+   "t": 29.701
+  },
+  {
+   "term": "mesoderm",
+   "t": 43.463
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": {
+  "host": "github-release",
+  "tag": "media-S1E01-short-v03",
+  "rungs": [
+   {
+    "rung": "720x1280",
+    "file": "short-v03-720x1280.mp4",
+    "bytes": 3260969,
+    "sha256": "036bdc0fe32914037c3e0a36afa5ba5c9b942bca8d89ff1cedd583e7ae5b0f78",
+    "size": [
+     720,
+     1280
+    ]
+   }
+  ]
+ },
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": "14e6f0acab4b1dca65d8993c9af6becd0543c81cc3fe62dcdbb354d789aff3e6"
+}
