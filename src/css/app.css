@@ -889,6 +889,11 @@ html.dev-tp .ln-dr{grid-template-columns:minmax(0,1fr) minmax(0,220px);align-ite
 .ln-bar-key{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11em),1fr));gap:6px}   /* one column when two don't fit (CI fonts at 125 %, V2) */
 .ln-bar-key li{display:flex;align-items:center;gap:6px}
 .ln-bar-key .ln-ic{color:var(--muted)}
+/* WEN: Watch entry — Today's card and the row on top of the episode's chapter on Learn; the buttons drop under the title when they don't fit */
+.td-ep+.td-ep{margin-top:12px} .td-ep .pl-ebtns{margin-top:10px}
+.ln-vid{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0;padding:6px 8px;border-radius:var(--r-in);background:var(--L2)}
+.ln-vid .ln-rt{flex:1 1 9em;min-width:0;display:flex;flex-direction:column;gap:1px} .ln-vid .nm{font-weight:600}
+.ln-vid+.ln-vid{margin-top:6px} .ln-vids{margin-bottom:6px}
 /* U3 (D-087, P3): compact row — bare status icon · title one line + mono id below · chevron (no pill per row). Own class (not .lrow.c):
    that one already means something else for Book map's wide single-line rows (hides .id on phone — wrong here, the id costs no width). */
 .ln-rowc{flex-wrap:nowrap;gap:10px}

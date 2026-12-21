@@ -286,5 +286,16 @@ function appTests(){
       t('player: bad episode → Lessons; bad cut / idea / t dropped; Up → Lessons',parseHash('#ep=x').name==='lessons'&&hashOf(parseHash('#ep=S1E01&cut=nope&idea=<b>&t=-3'))==='ep=S1E01'&&JSON.stringify(upOf(parseHash('#ep=S1E01')))==='{"name":"lessons"}');
       t('player: words for every cut, pace and panel line',CONFIG.player.cuts.every(c=>STR.player.cuts[c])&&['ideas','watch'].every(k=>STR.player.pace[k]&&STR.player.paceHint[k])&&STR.player.done(3,8)==='Idea 3 of 8 done'&&STR.player.next&&STR.player.replay&&STR.player.checkY);
     }finally{state.settings=JSON.parse(keepS);state.cards=keepC;state.player=keepP;} }
+  // WEN: Watch entry — buttons follow the play index, never a list in code
+  { const keepW=PL.watch,E=STR.player.entry,box=document.createElement('div'),links=()=>[...box.querySelectorAll('a')].map(a=>a.getAttribute('href')+'|'+a.textContent.trim());
+    try{PL.watch=[{ep:'S1E01',title:'G <b>',ch:'E05',cuts:plCuts({cuts:{short:{}}})}];box.innerHTML=plEntryHost('today');
+      t('watch entry: one published cut = one button on Today',links().join()==='#ep=S1E01&cut=short|Short ▶'&&!box.querySelector('.hidden')&&!box.querySelector('b b'),links().join());
+      box.innerHTML=plEntryHost('learn','E05')+plEntryHost('learn','E06');t('watch entry: the row only in the episode’s chapter on Learn',links().length===1&&box.children[1].classList.contains('hidden')&&/S1E01 · Watch ▶/.test(box.textContent));
+      PL.watch[0].cuts=plCuts({cuts:{short:{},lesson:{},general:{},nope:{}}});box.innerHTML=plEntryHost('today');
+      t('watch entry: a new cut in the play index adds its button; an unknown cut adds none',links().join()==='#ep=S1E01&cut=lesson|Lesson ▶,#ep=S1E01&cut=general|General ▶,#ep=S1E01&cut=short|Short ▶',links().join());
+      t('watch entry: each button’s name starts with its label and says the episode',[...box.querySelectorAll('a')].every(a=>/^(Lesson|General|Short): watch S1E01/.test(a.getAttribute('aria-label'))));
+      PL.watch=[];box.innerHTML=plEntryHost('today')+plEntryHost('learn','E05');t('watch entry: nothing published = nothing shown',box.querySelectorAll('.hidden').length===2&&!links().length);
+      t('watch entry: words for every cut, a chapter for every episode',CONFIG.player.cuts.every(c=>E.cuts[c])&&CONFIG.player.eps.every(e=>CONFIG.learn.groups.includes(CONFIG.player.chapter[e])));
+    }finally{PL.watch=keepW;} }
   dlog('test',out.filter(x=>!x.ok).length+' failed of '+out.length);return out;
 }

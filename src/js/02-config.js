@@ -44,6 +44,8 @@ const CONFIG={
   // the fixtures (script.json `_break` times, a fake media clock) — never shown as real.
   player:{
     dir:'content/E/episodes/', eps:['S1E01'], cuts:['lesson','general','short'],
+    chapter:{S1E01:'E05'},                    // EDIT (WEN): the Learn chapter that shows an episode's Watch row; which cuts show = its play/index.json
+    fixtureTitle:'Gastrulation',              // testing only: the title in ?fixture=player (the real one is in play/index.json)
     host:'https://github.com/aaditya-verma/biology-studio/releases/download/',   // EDIT: video host base URL (D-127 a)
     fixture:'tools/layout-check/fixtures/play-%e-%c.json',
     zoom:{max:4, dbl:2, keyStep:0.1, tapMs:320, tapPx:24, dragPx:6},   // EDIT (VPZ, D-136): picture zoom 1×–max · double-tap ×dbl · arrows move keyStep of the frame · double-tap window · a move under dragPx is still a tap

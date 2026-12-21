@@ -17,7 +17,7 @@ const STR={
   continueT:'Continue', continueNone:'Nothing opened yet. Start with Part 0, then gastrulation.',
   startT:'Start here', startPart0:'Part 0 · Reading an embryo', startGastr:'Ch 5 · Gastrulation (researched ✔)', start3d:'3D · Two layers become three',
   mapStatsT:'The book, mapped', concepts:'concepts', bmDone:(d,n)=>d+' of '+n+' done', chapters:'chapters', researched:'researched (X1)',
-  comingT:'Coming next', coming:['Trace a cell in 3D (V3)','Episode S1E01 · Gastrulation (P1 → R1 → L3)','More chapters after the 7-day use gate'],
+  comingT:'Coming next', coming:['Trace a cell in 3D (V3)','S1E01 · Gastrulation: the longer General and Lesson videos','More chapters after the 7-day use gate'],
   // Book map
   mapTitle:'Book map', tree:'Chapters', chapterView:'Chapter', crosstab:'Crosstab', unlocks:'Unlocks most',
   searchPh:'Search…', searchLabel:'Search concepts, terms, ids', filters:'Filters', clearFilters:'Clear filters',
@@ -443,6 +443,8 @@ const STR={
     vidErr:'The video did not load. Check your connection and try again.',
     statsT:'Episodes (on this device only)', statsNone:'No episodes watched yet.', replaysL:'Replays:',
     statsLine:(o,r,rp,ok,n,sk)=>`opened ${o}× · ${r} idea ${r===1?'break':'breaks'} reached · ${rp} ${rp===1?'replay':'replays'} · quick checks ${ok} of ${n} right${sk?' · parts intro skipped':''}`,
+    // Watch entry on Today + Learn (WEN)
+    entry:{t:'Watch', cuts:{lesson:'Lesson',general:'General',short:'Short'}, row:ep=>`${ep} · Watch`, group:(ep,t)=>`Watch ${ep}${t?': '+t:''}`, btnL:(c,ep,t)=>`${c}: watch ${ep}${t?' '+t:''}`},
     fxBadge:'Test media', fxHint:'Testing only: times from the script, a fake clock, no real video.', fxStage:'Test media — no video (fixture)'},
   // errors
   loadFail:'Could not load the book map', drawFail:'Something went wrong drawing this page.'

@@ -16,7 +16,7 @@ function dlog(area,...a){if(dbgOn(area))console.log('['+area+']',...a);}
 function setFlags(o){Object.assign(FLAGS,o);try{sessionStorage.setItem('biostudio.flags',JSON.stringify({test:FLAGS.test,debug:[...FLAGS.debug].join(',')}));}catch(_){}}
 
 /* overlay: version, route + ids, fps, state size, device class, viewport, dpr, pointer */
-const DBG={el:null,fps:0,frames:0,t0:0,timer:0,extra:'',viewer:'',studio:'',tracker:'',learn:'',review:'',guide:'',lessons:'',player:'',ladder:''};
+const DBG={el:null,fps:0,frames:0,t0:0,timer:0,extra:'',viewer:'',studio:'',tracker:'',learn:'',review:'',guide:'',lessons:'',player:'',watch:'',ladder:''};
 function dbgStart(){
   if(!FLAGS.debug.size)return;
   if(!DBG.el){DBG.el=document.createElement('div');DBG.el.id='dbg';DBG.el.setAttribute('aria-hidden','true');document.body.appendChild(DBG.el);
@@ -60,6 +60,7 @@ function dbgPaint(){
     dbgOn('review')&&typeof ROUTE!=='undefined'&&['review','rcard','rtour','updates'].includes(ROUTE.name)?DBG.review:'',
     dbgOn('guide')&&typeof ROUTE!=='undefined'&&['guide','rpractice','review','rcard','updates'].includes(ROUTE.name)?DBG.guide:'',
     dbgOn('player')&&typeof ROUTE!=='undefined'&&ROUTE.name==='ep'?DBG.player:'',
+    dbgOn('player')&&typeof ROUTE!=='undefined'&&['today','cards'].includes(ROUTE.name)?DBG.watch:'',
     dbgOn('layout')&&DBG.ladder?'ladder '+DBG.ladder:'',
     DBG.extra].filter(Boolean).join('\n');
 }

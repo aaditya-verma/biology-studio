@@ -76,8 +76,11 @@ SCREENS = {
     # L3 episode player (D-127) on the testing-only fixtures (?fixture=player: script.json times, a fake media clock — never real video); last, one reload
     "player-lesson": "ep=S1E01&cut=lesson&t=60", "player-lesson-pause": "ep=S1E01&cut=lesson&idea=i03&at=panel",
     "player-check": "ep=S1E01&cut=lesson&at=check", "player-short": "ep=S1E01&cut=short&t=20", "player-general": "ep=S1E01&cut=general&t=14",
+    # WEN: the Watch entry with every cut published (the fixtures); today + cards above show what is published now
+    "today-watch": "today", "cards-watch": "cards",
 }
 PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general")
+WATCH_SCREENS = ("today-watch", "cards-watch")   # only with --only until the CI limit is raised (90 min, last green run 82: DL2 → 120, then drop the filter in run())
 REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
 
 
@@ -132,7 +135,7 @@ async def run(a):
     vps = viewports(a.preview)
     themes = ["light"] if a.preview else ["light", "dark"]
     texts = [100] if a.preview else [100, 125]
-    screens = {k: v for k, v in SCREENS.items() if not a.only or k == a.only}
+    screens = {k: v for k, v in SCREENS.items() if (not a.only and k not in WATCH_SCREENS) or k == a.only}
     out = Path(a.out); (out / "shots").mkdir(parents=True, exist_ok=True)
     report = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "base": base, "runs": [], "issues": [], "tests": None, "colours": [], "rotate": [], "_out": str(out)}
     shots = {}  # class -> list of (label, path)
@@ -170,7 +173,7 @@ async def run(a):
                     in_fx = False
                     in_pl = False
                     for sname, route in screens.items():
-                        if sname in PLAYER_SCREENS and not in_pl:   # L3: one reload into the player fixtures; the next player screens change the hash only
+                        if sname in PLAYER_SCREENS + WATCH_SCREENS and not in_pl:   # L3: one reload into the player fixtures; the next player screens change the hash only
                             await page.goto(f"{base}?test=1&debug=0&fixture=player#{route}")
                             await page.wait_for_function("window.BOOTED", timeout=40000)
                             in_pl, in_fx, first = True, True, False
@@ -214,6 +217,15 @@ async def run(a):
                             if "lesson=" in route:   # L2: the lesson bar is drawn
                                 await page.wait_for_function("!!document.querySelector('#lsBar .ls-acts')", timeout=20000)
                                 await page.wait_for_timeout(80)
+                        if route in ("today", "cards"):   # WEN: the play index read, the Watch card / row drawn
+                            drawn = f"window.PL_WATCH===true && ROUTE.name==='{route}' && !!document.querySelector('[data-entry] .pl-ebtns')"
+                            try:
+                                await page.wait_for_function(drawn, timeout=20000)
+                            except Exception:   # the same local load flake as above — reload once, wait longer; a real failure still fails
+                                print(f"[retry] watch entry on {sname} at {w}x{h} {theme} {text}%", flush=True)
+                                await page.goto(f"{base}?test=1&debug=0{'&fixture=player' if in_pl else '&fixture=review' if in_fx else ''}#{route}")
+                                await page.reload()
+                                await page.wait_for_function(f"window.BOOTED && {drawn}", timeout=40000)
                         if route.startswith("res="):   # SR1: sources (and, for Curriculum, the map) loaded + the tab drawn
                             await page.wait_for_function("!!CD.src && !!document.querySelector('.res .res-h2') && (ROUTE.view!=='curriculum' || !!MAPD.M)", timeout=20000)
                             await page.wait_for_timeout(80)

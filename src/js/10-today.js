@@ -1,6 +1,6 @@
 /* Biology Studio — Today (§8a: 1 column phone · 2 columns phone landscape / tablet · 2–3 columns tablet landscape · 3 columns desktop).
    Owner doc: build/design-plan.md §4.1. U3 (D-087, P2/P4/P5): a progress hero (due · cards started · recall · one Start) first, then the
-   plan card (On the go / Study as a switch, 20-lessons.js lsTodayHtml), then "Next up" (Continue + the Cards module, one snap row),
+   plan card (On the go / Study as a switch, 20-lessons.js lsTodayHtml), then Watch (WEN: the published episode videos), "Next up" (Continue + the Cards module, one snap row),
    then start here, map stats, what's coming. EDIT: words in STR; plan sizes in CONFIG.today. */
 'use strict';
 SCREENS.today=function(v){
@@ -31,7 +31,7 @@ SCREENS.today=function(v){
       <p class="row" style="margin-top:10px"><span class="sm mut">${esc(LN.idx?STR.ln.today.compact(done,L.length):STR.ln.loading)}</span><span class="sp"></span><button type="button" class="btn sm" data-go="lessons">${esc(STR.ls.pathT)}</button><button type="button" class="btn sm" data-go="cards">${esc(STR.ln.today.all)}</button></p></section>`;
 
   v.innerHTML=`<h1>${esc(STR.todayTitle)}</h1>
-  <div class="today">${hero}${lsTodayHtml()}${nextUpHtml}
+  <div class="today">${hero}${lsTodayHtml()}${plEntryHost('today')}${nextUpHtml}
     <section class="card"><h2>${esc(STR.startT)}</h2>
       <button type="button" class="lrow" data-go="map=E00"><span class="sw L-none" aria-hidden="true"></span><span class="nm">${esc(STR.startPart0)}</span><span class="id">E00</span></button>
       <button type="button" class="lrow" data-go="map=E05"><span class="sw L-meso" aria-hidden="true"></span><span class="nm">${esc(STR.startGastr)}</span><span class="id">E05</span></button>
@@ -43,4 +43,5 @@ SCREENS.today=function(v){
       <p style="margin-top:12px"><button type="button" class="btn pri" data-go="map">${esc(STR.nav.map)}</button></p></section>
     <section class="card wide"><h2>${esc(STR.comingT)}</h2><ul class="sm">${STR.coming.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${editBtn('screen','today','src/js/10-today.js + content/strings.js')}</section>
   </div>`;
+  plEntryLoad();   // WEN: fills the Watch card once the play files are read (23-player.js)
 };

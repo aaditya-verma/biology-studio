@@ -118,7 +118,7 @@ function lnCardsBodyHtml(){
     <span class="sp"></span><button type="button" class="btn${activeF?' pri':''}" data-ln="filtopen" aria-haspopup="dialog">${esc(STR.ln.filtBtn(activeF))}</button>
   </div>
   <div class="ln-list">${FL.length?order.map(g=>{const label=view==='status'?STR.ln.st[g]:(STR.ln.groups[g]||STR.ln.groupOf(g));
-      return `<section class="card ln-grp" aria-labelledby="lnG-${esc(g)}"><h2 id="lnG-${esc(g)}">${esc(label)}</h2>${groups[g].map(lnRowC).join('')}</section>`;}).join('')
+      return `<section class="card ln-grp" aria-labelledby="lnG-${esc(g)}"><h2 id="lnG-${esc(g)}">${esc(label)}</h2>${view==='chapter'?plEntryHost('learn',g):''}${groups[g].map(lnRowC).join('')}</section>`;}).join('')
     :`<section class="card"><p class="mut">${esc(STR.ln.filtNone)}</p><button type="button" class="btn" data-ln="filtclear">${esc(STR.ln.filtClear)}</button></section>`}
   </div>${editBtn('screen','cards','src/js/18-learn.js + content/strings.js')}`;}
 function lnCardsRepaint(){const h=$('#lnCardsBody');if(h)h.innerHTML=lnCardsBodyHtml();}
@@ -140,6 +140,7 @@ SCREENS.cards=function(v){
   if(!MAPD.M&&!MAPD.err)mapLoad().then(()=>{if(ROUTE.name==='cards')render();});   // tier filter
   if(!SC.idx&&!SC.err)scIndexLoad().then(()=>{if(ROUTE.name==='cards')render();});   // has-3D filter + snap-row swatches
   v.innerHTML=`<h1>${esc(STR.ln.cardsT)}</h1><div id="lnCardsBody">${lnCardsBodyHtml()}</div>${lnFiltShHtml()}`;
+  plEntryLoad();   // WEN: the Watch row in an episode's chapter (23-player.js)
   window.LN_READY='cards';   // tools/layout-check waits for this
 };
 

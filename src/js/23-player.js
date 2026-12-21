@@ -8,11 +8,11 @@
    Check yourself); pauses at the end of each in-video Check line for its answer chips (a spatial Check: tap the region on the held frame).
    Watch pace plays straight through; Shorts and spec 1 episodes always play as Watch (C1). Primer chips link the parts' cards; *Know these?
    Skip ▸* only when every part card is Understood (B4), never automatic. Scrubber idea ticks · transcript grouped by idea · captions ·
-   keys · ⚑ fix-it → Review feedback (H2 General feedback form) · Watch it on cards · state.player[ep] (add only, A1) · stats on the device.
+   keys · ⚑ fix-it → Review feedback (H2 General feedback form) · Watch it on cards · Watch entry on Today + Learn (WEN) · state.player[ep] (add only, A1) · stats on the device.
    No end-of-episode quiz (L3.q2 → RC2). Reduced motion: never autoplays (L3.q8; S1E01 has no reduced-motion rendering).
    EDIT: settings in CONFIG.player · words in STR.player · data in the play files (never in code). */
 'use strict';
-const PL={idx:{},files:{},play:null,ep:null,cut:null,media:null,fake:false,stops:[],from:0,open:null,stopAt:null,delta:null,
+const PL={idx:{},files:{},play:null,ep:null,cut:null,media:null,fake:false,stops:[],from:0,open:null,stopAt:null,delta:null,watch:null,watchP:null,
   raf:0,vfc:0,tick:0,el:null,err:null,cardMap:null,cardMapP:null,lastUi:0,cc:true,host:''};
 const plFx=()=>FLAGS.test&&FLAGS.fixture==='player';
 const plFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
@@ -22,10 +22,11 @@ const plCardId=s=>/^E\d\d\.\d\d\.\d\d$/.test(s||'');
 function plIndex(ep){
   if(PL.idx[ep])return PL.idx[ep];
   const C=CONFIG.player;
-  PL.idx[ep]=plFx()?Promise.resolve({spec:1,episode:ep,fixture:true,cuts:Object.fromEntries(C.cuts.map(c=>[c,{v:null,file:C.fixture.replace('%e',ep).replace('%c',c)}]))})
+  PL.idx[ep]=plFx()?Promise.resolve({spec:1,episode:ep,title:C.fixtureTitle,fixture:true,cuts:Object.fromEntries(C.cuts.map(c=>[c,{v:null,file:C.fixture.replace('%e',ep).replace('%c',c)}]))})
     :cdJson(C.dir+ep+'/play/index.json').then(j=>{for(const c of Object.keys(j.cuts||{}))j.cuts[c].file=C.dir+ep+'/play/'+j.cuts[c].file;return j;});
   PL.idx[ep].catch(()=>{delete PL.idx[ep];});
   return PL.idx[ep];}
+const plCuts=ix=>CONFIG.player.cuts.filter(c=>((ix&&ix.cuts)||{})[c]);   // the published cuts, in the player's order
 function plFile(ep,cut){const k=ep+'|'+cut;if(!PL.files[k])PL.files[k]=plIndex(ep).then(ix=>{const c=(ix.cuts||{})[cut];if(!c)throw new Error('no '+cut);return cdJson(c.file);});
   PL.files[k].catch(()=>{delete PL.files[k];});return PL.files[k];}
 /* Watch it (cards): card id → [{ep, cut, idea}] — a primer part opens the idea that holds the primer, a check_by card opens its idea */
@@ -46,6 +47,21 @@ function plWatchHtml(id){const w=plWatchFor(id);
   if(!w)return `<h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><span class="badge">${esc(STR.ln.soon)}</span><span class="xs mut">${esc(STR.ln.watchSoon)}</span>`;
   return `<h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><a class="btn" href="#${esc(hashOf({name:'ep',id:w.ep,cut:w.cut,idea:w.idea}))}">${esc(STR.player.watchIt)}</a><span class="xs mut">${esc(STR.player.watchLead(w.ep,STR.player.cuts[w.cut]))}</span>${FLAGS.test&&plFx()?`<span class="badge">${esc(STR.player.fxBadge)}</span>`:''}`;}
 function plWatchFill(id){plCardMap().then(()=>{const s=$('#lnWatch');if(s&&s.dataset.id===id)s.innerHTML=plWatchHtml(id);});}
+
+/* Watch entry (WEN): the Watch card on Today + the Watch row in the episode's chapter on Learn. One button per cut in play/index.json, so a
+   new cut shows by itself when its play file lands; no published cut (or no connection) = nothing shown. The hosts are drawn empty and filled
+   in place when the index has loaded (no re-render: focus and scroll stay). EDIT: words in STR.player.entry · chapter in CONFIG.player.chapter */
+function plEntryLoad(){if(!PL.watchP){let bad=false;
+    PL.watchP=Promise.all(CONFIG.player.eps.map(ep=>plIndex(ep).then(ix=>({ep,title:ix.title||'',ch:CONFIG.player.chapter[ep]||'',cuts:plCuts(ix)}),e=>{bad=true;dlog('player','watch',ep,'no play index:',e.message);return null;}))).then(a=>{
+      PL.watch=a.filter(w=>w&&w.cuts.length);if(bad)PL.watchP=null;   // a failed load tries again on the next visit
+      DBG.watch='watch '+(PL.watch.map(w=>w.ep+' ['+w.cuts.join(' ')+'] → '+(w.ch||'no chapter')).join(' · ')||'no published cut')+(bad?' · load failed':'');dlog('player',DBG.watch);});}
+  return PL.watchP.then(()=>{$$('[data-entry]').forEach(h=>{const x=plEntryHtml(h.dataset.entry,h.dataset.ch);if(!h.innerHTML)h.innerHTML=x;h.classList.toggle('hidden',!x);});window.PL_WATCH=true;});}   // PL_WATCH: tools/layout-check waits for it
+const plEntryHost=(kind,ch)=>{const x=plEntryHtml(kind,ch),cls=x?'':' hidden';return kind==='today'?`<section class="card td-watch${cls}" data-entry="today" aria-labelledby="tdWatchT">${x}</section>`:`<div class="ln-vids${cls}" data-entry="learn" data-ch="${esc(ch)}">${x}</div>`;};
+function plEntryHtml(kind,ch){const E=STR.player,W=E.entry,L=(PL.watch||[]).filter(w=>kind==='today'||w.ch===ch);if(!L.length)return '';
+  const btns=w=>`<div class="row pl-ebtns" role="group" aria-label="${esc(W.group(w.ep,w.title))}">${w.cuts.map(c=>`<a class="btn" href="#${esc(hashOf({name:'ep',id:w.ep,cut:c}))}" aria-label="${esc(W.btnL(W.cuts[c],w.ep,w.title))}">${esc(W.cuts[c])} <span aria-hidden="true">▶</span></a>`).join('')}</div>`;
+  const tail=w=>(plFx()?`<span class="badge" title="${esc(E.fxHint)}">${esc(E.fxBadge)}</span>`:'')+editBtn('episode',w.ep,CONFIG.player.dir+w.ep+'/play/index.json');
+  return kind==='today'?`<h2 id="tdWatchT">${esc(W.t)}</h2>${L.map(w=>`<div class="td-ep"><p><b>${esc(w.title||w.ep)}</b> <span class="mono sm mut">${esc(w.ep)}</span> ${tail(w)}</p>${btns(w)}</div>`).join('')}`
+    :L.map(w=>`<div class="ln-vid"><span class="ln-rt"><span class="nm">${esc(W.row(w.ep))} <span aria-hidden="true">▶</span></span><span class="sm mut">${esc(w.title)}</span></span>${tail(w)}${btns(w)}</div>`).join('');}
 
 /* ---------- pure rules (tested in 91-tests.js) ---------- */
 /* VPZ (D-136): video zoom z = {s, x, y} in frame units (the frame is 1 × 1): translate(x, y) then scale(s) about the top-left. 1×–max; never shows past the picture's edge */
@@ -90,7 +106,7 @@ class PlFake{
 SCREENS.ep=function(v){const E=STR.player,ep=ROUTE.id;plStop();window.PL_READY=null;
   ROUTE.crumbs=[{label:E.title,hash:'lessons'},{label:ep}];
   v.innerHTML=`<div class="pl" id="pl" data-ep="${esc(ep)}"><p class="mut sm" role="status">${esc(E.loading)}</p></div>`;
-  plIndex(ep).then(ix=>{const cuts=CONFIG.player.cuts.filter(c=>(ix.cuts||{})[c]);if(!cuts.length)throw new Error('no cuts');
+  plIndex(ep).then(ix=>{const cuts=plCuts(ix);if(!cuts.length)throw new Error('no cuts');
     const S=plSv(ep),want=ROUTE.cut||S.cut||CONFIG.player.cutForLevel[state.settings.level]||cuts[0],cut=cuts.includes(want)?want:cuts[0];
     return plFile(ep,cut).then(play=>{if(ROUTE.name!=='ep'||ROUTE.id!==ep)return;plMount(play,cuts);});})
   .catch(e=>{if(ROUTE.name!=='ep')return;PL.err=e.message;const el=$('#pl');if(el)el.innerHTML=`<h1 tabindex="-1">${esc(ep)}</h1><section class="card"><p><b>${esc(E.soonT)}</b></p><p class="sm mut">${esc(E.soonLead)}</p><a class="btn" href="#lessons">${esc(E.toLessons)}</a></section>`;window.PL_READY=ROUTE.raw;});
@@ -146,6 +162,7 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
   if(FLAGS.test&&ROUTE.at){const st=PL.stops.find(s=>s.kind===(ROUTE.at==='check'?'check':'break')&&(ROUTE.at==='check'||!ROUTE.idea||s.id===(plIdeaOf(ROUTE.idea)||{}).id))||PL.stops.find(s=>s.kind===(ROUTE.at==='check'?'check':'break'));
     if(st){plSeek(st.at);plStopHere(st,st.at);}}   // layout-check: open the panel / a Check without playing
   plZInput($('#plView'));plZApply();
+  if(document.activeElement===document.body&&!PL.open){const h=$('#plT');scrollTo(0,0);if(h)h.focus({preventScroll:true});}   // WEN (G-A11y): the page is drawn after render() placed the focus: start at its top, on the title (the old page's scroll put the video off a phone screen); never takes focus from a control
   plUi(true);window.PL_READY=ROUTE.raw;
 }
 const plIdeaOf=q=>(PL.play&&PL.play.ideas||[]).find(x=>x.id===q||x.id.endsWith('.'+q));
