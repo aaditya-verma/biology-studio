@@ -1,9 +1,9 @@
 # Status — updated 21 Dec 2026
 
-*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 21 Dec 2026 · Bio · Fix · Watch entry (WEN → owner check T26, app v41; STATUS cut to one screen).)*
+*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 21 Dec 2026 · Bio · Build · DL2 desktop shell (lock taken, DL2 run opened — owner order: after WEN, before V5b).)*
 
 ## Lock
-- Build lock: free (released 21 Dec 2026, 22:47 IST by `Bio · Fix · Watch entry` with the WEN push, before CI green — owner override; the next chat checks that CI run first; next on the lock: DL2, then V5b)
+- Build lock: Aaditya · `Bio · Build · DL2 desktop shell` · 21 Dec 2026, 22:58 IST
 
 ## Now
 - **App v41 — the S1E01 videos are easy to find (WEN)** (21 Dec): Today has a **Watch** card and Learn › Ch 5 has an **S1E01 · Watch** row. Only the Short is out; General and Lesson get their button by themselves. G-Eng + G-A11y pass. **Your turn: T26** (~3 min).
