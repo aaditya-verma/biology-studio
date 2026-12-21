@@ -289,8 +289,8 @@ def upload_hint(media, folder):
     r = media["rungs"][0] if media["rungs"] else None
     if r:
         print(f"\nUpload (only after the owner's go-ahead in the chat — public by link, D-127 a):\n"
-              f"  gh release create {media['tag']} \"{Path(folder) / r['file']}\" --repo aaditya-verma/biology-studio --title \"{media['tag']}\" "
-              f"--notes \"S1E01 {media['tag']} · 720p · sha256 {r['sha256'][:12]}… (play file: content/E/episodes/S1E01/play/)\"")
+              f"  gh release create {media['tag']} \"{Path(folder) / r['file']}\" --repo aaditya-verma/biology-studio --title \"{media['tag']}\" --latest=false "
+              f"--notes \"S1E01 {media['tag']} · {r.get('rung') or '720p'} · sha256 {r['sha256'][:12]}… (play file: content/E/episodes/S1E01/play/)\"")
 
 
 def fixture(cut, repo=R.REPO):

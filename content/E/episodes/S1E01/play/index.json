@@ -2,5 +2,10 @@
  "spec": 1,
  "episode": "S1E01",
  "title": "Gastrulation",
- "cuts": {}
+ "cuts": {
+  "short": {
+   "v": "02",
+   "file": "short-v02.json"
+  }
+ }
 }

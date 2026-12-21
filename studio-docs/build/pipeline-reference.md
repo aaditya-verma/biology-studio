@@ -58,7 +58,7 @@ Numbers measured on one laptop are labelled with it; a step built on Measured nu
 | Laptop browser (Chrome) fps at 150k / 400k triangles, 1080p window | ≥ 60 / ≥ 30 fps | | |
 | Drive stream: seconds to first frame, 720p (phone, mobile data) | 2–4 s | | |
 | Drive stream: seconds to first frame, 1080p (tablet/laptop, Wi-Fi) | 2–5 s | | |
-| App video host = GitHub Release (D-127): seconds to first frame, 720p, phone on mobile data | 2–4 s | pending — measured in L3F on the first upload | |
+| App video host = GitHub Release (D-127): seconds to first frame, 720p, phone on mobile data | 2–4 s | pending on a phone — laptop, headless Chromium, Short v02 (720x1280, 3.3 MB): 3.6 s cold, ≤ 0.2 s warm, seek ≈ 0.3 s (L3F, 21 Dec) | |
 | Player pause at an idea break: frames past the stop | ≤ 1 frame | ✅ fixture test at 24/30/60 fps (appTests, L3) | |
 | Episode file size per minute, 720p H.264 | ~8–12 MB | | |
 | Episode file size per minute, 1080p H.264 (proposed rung) | ~15–25 MB | | |
