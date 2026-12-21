@@ -1801,6 +1801,29 @@
    "run": {"on": "Code", "why": "takes the build lock: changes app/tools/CI, runs the full checks, pushes"}
   },
   {
+   "id": "VPZ",
+   "title": "VPZ viewer pan + zoom-to-point — move the 3D view and zoom where you point (viewer + episode player)",
+   "type": "Fix",
+   "chat": "Bio · Fix · VPZ viewer pan + zoom",
+   "status": "in progress",
+   "needs": [],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open", "G-A11y": "open", "G-Art": "open"},
+   "check": null,
+   "decisions": [],
+   "prompt": null,
+   "log": "",
+   "todo": [
+    "Draft: claude/drafts/viewer-pan-zoom-draft.md (20 Dec, VPZ.q1 both, VPZ.q2 one finger stays turn).",
+    "End: owner check T25 (next free; = T-VPZ) and D-136 (next free; = D-VPZ)."
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · VPZ viewer pan + zoom", "by": "Aaditya", "start": "2026-12-21 07:35", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-vpz, not repo\\biology-studio; lock lane, no GPU: browser checks --disable-gpu, no Blender; R1b renders); open run; start HEAD 962fb97 (= origin/main, tree clean, stash empty); check.py PASS; lock free on origin (released by L3F 07:25) — owner overnight order: VPZ after L3F, before V5b; I11: tools/look-dev, episodes/*/render.json, tools/render-queue untouched"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
+  },
+  {
    "id": "S15P",
    "title": "S15P plate-stage notochord geometry — S15's day-16.6 cross-cut reads as cells, not wedges (D16 carry, G-Art MUST)",
    "type": "Fix",
@@ -2533,11 +2556,11 @@
     "After R1b publishes each cut (manifest errors [], render_check.signed_off true, published true): tools/episode/play_pack.py --only <cut> → content/E/episodes/S1E01/play/<cut>-vNN.json + VTTs; ask the owner, then upload the 720p rendition to the GitHub Release media-S1E01-vNN",
     "Re-run the T4 flows on real media; Measure time to first frame + seeking (pipeline reference stream rows); then open owner check T4 part B",
     "✅ Short wired (21 Dec, `Bio · Build · L3F play files`): play/short-v02.json from R1b's v02; the video was already on Release media-S1E01-short-v02 (R1b, eacee94), sha checked",
-   "Next L3F chat (Lesson + General): when R1b publishes each, `play_pack.py --manifest <publish>/manifest-<cut>-vNN.json --render out/render/S1E01` (dry run, preview, write); check the Release tag first — R1b may upload it itself; if not, gh release create (pre-approved, DSK.q-REL); `gh` is not installed on the new laptop: install it or use the GitHub web page",
+    "Next L3F chat (Lesson + General): when R1b publishes each, `play_pack.py --manifest <publish>/manifest-<cut>-vNN.json --render out/render/S1E01` (dry run, preview, write); check the Release tag first — R1b may upload it itself; if not, gh release create (pre-approved, DSK.q-REL); `gh` is not installed on the new laptop: install it or use the GitHub web page",
     "Move VIDEAS (i08 check_by → E05.01.01, next_q lines) into s1e01_data ideas + card E05.01.01 q2 why → f4 wording at the next script change (script.json is a hashed render input, D-127 k)",
     "Real tap boxes: one per layer label from overlay.json; score only taps inside a layer box (G-Learn NIT); panel_warn clear",
     "From L3F G-A11y (Short, SHOULD): the video needs an accessible name + aria-describedby the transcript for a Short (23-player.js:111); burned on-screen text (day stamp, scale bar, honesty tag) is not in the transcript (WCAG 1.2.3); a failed video load shows only a black stage (vidErr is screen-reader only); phone landscape puts Play + scrubber below the fold (app.css:1526). G-Eng SHOULD: play_pack does not sha-check script.json against the manifest input; NITs: a Short case in the selftest, scrubber max 50.974 vs MP4 51.000 s",
-   "Parked from L3: Settings switch for single-key shortcuts (G-A11y), Back to the episode on cards opened from the player (G-Learn NIT); G-Art r2 SHOULDs: dev-pl panel beside the video unless big text, pace switch under the video on phones, Ready pill wrap at 360–390 (NIT)"
+    "Parked from L3: Settings switch for single-key shortcuts (G-A11y), Back to the episode on cards opened from the player (G-Learn NIT); G-Art r2 SHOULDs: dev-pl panel beside the video unless big text, pace switch under the video on phones, Ready pill wrap at 360–390 (NIT)"
    ],
    "inputs": [
     {"id": "L3F.q1", "kind": "decide", "ask": "Short v01: re-render/re-sign in R1b (timings.json changed after it was built), or accept v01 as built?", "asked_in": "Bio · Build · L3 player", "asked": "2026-12-19", "status": "closed", "answer": "Re-render (owner, 20 Dec 2026, `Bio · Check · owner queue`): the Short is v02 from R1b (R02 re-voiced, SS4 fix); v01 is superseded, not accepted as built"},
@@ -2545,7 +2568,7 @@
    ],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Build · L3F play files", "by": "Aaditya", "start": "2026-12-21 03:40", "end": "2026-12-21 04:50", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-l3f2, not repo\\biology-studio; lock lane, no GPU: browser checks --disable-gpu); overnight owner mode; scope Short only (owner, 20 Dec) — Lesson + General stay open; status stays `planned` while R1b (a need) is in progress (tracker rule), the open run marks the lock. Done: Short v02 packed (content/E/episodes/S1E01/play/short-v02.json + index.json; 7 lines, 4 labels, 50.974 s, captions burned, no ideas/Checks); upload not needed — R1b had already uploaded media-S1E01-short-v02 (eacee94), hosted file sha256 = manifest (d59544bc…), no re-upload (H7); real media in headless Chromium --disable-gpu at 375x812 / 812x375 / 768x1024 / 1280x800: plays from the Release, 720x1280 never stretched (contain), 0 text tracks, no page errors; first frame 3.6 s cold (laptop network, not phone mobile data), 0.1–0.2 s warm; seek 0.28–0.31 s. G-Eng PASS (0 MUST), G-A11y PASS (0 MUST), fresh reviewers. Checks: scene, card (+parity), tracker, lesson, episode + video_checks + play_pack selftests, lock guard, desk selftest; layout-check full matrix PASS 0 issues (2nd run, --disable-gpu; the 1st stopped on a Review page wait timeout under load, those screens re-run clean); stills PASS. play_pack.py upload hint: rung name + --latest=false (G-Eng NITs)."}],
-  "run": {"on": "Code", "why": "takes the build lock: packs play files, uploads (owner go-ahead), runs the checks, pushes"}
+   "run": {"on": "Code", "why": "takes the build lock: packs play files, uploads (owner go-ahead), runs the checks, pushes"}
   },
   {
    "id": "MBL",
