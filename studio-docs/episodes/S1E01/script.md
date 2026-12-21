@@ -41,7 +41,7 @@ Primer (20.7 s): germ layers (L02c, `E05.01.01`, ecto · meso · endo) · primit
 
 **2 The dive**
 
-- ▸ **S1E01.L.i03** The first cells in · 31.5 s · objective: Explain that the first cells through the streak replace the hypoblast as endoderm. · check by `L32` · next: *Where does our cell go?*
+- ▸ **S1E01.L.i03** Who goes first? · 31.5 s · objective: Explain that the first cells through the streak replace the hypoblast as endoderm. · check by `L32` · next: *Where does our cell go?*
 - **L09** `1:29` · S07 — Back to day fifteen. Let's follow one epiblast cell. We have marked it.  
   ↳ *(frame, no fact)*
 - **L10** `1:35` · S08 — Epiblast cells move toward the streak, change shape, let go of their neighbours and slip underneath. This inward move is called invagination.  
@@ -143,7 +143,7 @@ Primer (15.9 s): epiblast (G02c, `E05.01.04`, epi) · hypoblast (G02d, `E05.01.0
 
 **2 The dive**
 
-- ▸ **S1E01.G.i02** The first cells in · 38.4 s · objective: Say that the first cells in replace the old bottom layer. · check by `E05.01.03` · next: *Where does our cell go?*
+- ▸ **S1E01.G.i02** Who goes first? · 38.4 s · objective: Say that the first cells in replace the old bottom layer. · check by `E05.01.03` · next: *Where does our cell go?*
 - **G06** `0:58` · S07 — Let's go back a day and follow one cell from the starting layer. We have marked it.  
   ↳ *(frame, no fact)*
 - **G07** `1:06` · S08 — Cells move toward the groove, let go of their neighbours and slip underneath. Think of a crowd filing down a narrow ramp, then spreading out in the thin gap between two floors. Unlike a ramp, the groove is made of the cells themselves.  

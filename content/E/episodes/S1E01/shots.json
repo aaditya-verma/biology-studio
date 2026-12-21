@@ -244,9 +244,7 @@
   },
   {
    "id": "S10",
-   "labels_general": [
-    "Marked cell"
-   ],
+   "labels_general": [],
    "kind": "3D",
    "scene": "sc-E00.01.04",
    "day": "16",

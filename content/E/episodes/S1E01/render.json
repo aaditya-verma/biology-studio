@@ -27,7 +27,7 @@
   "S02e": {"note": "Primer (General) 1-2: top layer lit, then bottom layer", "segs": [
    {"f": [0, 1], "day": 15, "cut": ["y", 0.0], "dim": {"epi": [[0, 0], [0.6, 0], [0.68, 0.8]], "hypo": [[0, 0.8], [0.6, 0.8], [0.68, 0]]}, "cam_lesson": {"az": [-96, -82], "el": 9, "fit": "section", "fill": 0.55}, "cam_short": {"fill": 0.46}}
   ]},
-  "S02f": {"note": "Primer (General) 3: the streak glows, then all parts; still", "segs": [
+  "S02f": {"overlay": {"anchor": {"Primitive streak": ["streak_tail", "streak"], "Hypoblast": ["hypoblast_rim"]}, "why": "G-Learn 21 Dec 2026: the text covered the groove tail and the Hypoblast dot sat on the blue epiblast; both points are added by R1b to its anchors.json"}, "note": "Primer (General) 3: the streak glows, then all parts; still", "segs": [
    {"f": [0, 1], "day": 15, "hl": "streak", "glow": [[0, 0.6], [0.64, 0.6], [0.72, 0.15]], "dim": {"epi": [[0, 0.45], [0.6, 0.45], [0.7, 0]], "hypo": [[0, 0.6], [0.6, 0.6], [0.7, 0]]}, "cam_lesson": {"az": 180, "el": 42, "fit": "disc", "fill": 0.5}, "cam_short": {"fill": 0.45, "el": 48}}
   ]},
   "S03": {"note": "General: one orbit from above to three-quarter, so both layers show", "segs": [
@@ -43,16 +43,16 @@
   "S05": {"segs": [
    {"f": [0, 1], "day": [15, 16], "hl": "node", "glow": 0.15, "ring": "node", "cam_lesson": {"az": 180, "el": 56, "fit": "node", "fill": [0.45, 0.55]}, "cam_short": {"fill": [0.45, 0.5]}}
   ]},
-  "S06": {"segs": [
+  "S06": {"overlay": {"anchor": {"Primitive streak": ["streak_tail", "streak"]}, "why": "G-Learn 21 Dec 2026: the text covered the groove tail"}, "segs": [
    {"f": [0, 1], "day": 16, "hl": "streak", "glow": 0.35, "cam_lesson": {"az": 180, "el": 70, "fit": "disc", "fill": [0.6, 0.48]}, "cam_short": {"fill": [0.56, 0.46]}}
   ]},
-  "S07": {"segs": [
+  "S07": {"overlay": {"anchor": {"Marked cell": ["cell>epiblast"]}, "why": "G-Learn 21 Dec 2026: the text clipped the cell; dot on its rim, text off it"}, "segs": [
    {"f": [0, 1], "day": 15, "cut": ["y", 0.0], "cell": 1, "ring": "cell", "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": [0.45, 0.5]}, "cam_short": {"fit": "section", "fill": [0.45, 0.5]}}
   ]},
   "S08": {"note": "The earlier cells go in; the marked cell moves toward the streak and waits (it goes in at S10)", "segs": [
    {"f": [0, 1], "day": [[0, 15], [0.23, 15.05], [0.44, 15.08], [0.6, 15.22], [1, 15.45]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.46}, "cam_short": {"fit": "section", "fill": 0.49}}
   ]},
-  "S08_general": {"segs": [
+  "S08_general": {"overlay": {"anchor": {"Marked cell": ["cell>rim"]}, "why": "G-Learn 21 Dec 2026: the text covered the cell for 18 s; dot on its rim (cell>rim, added by R1b to its anchors.json), text off it"}, "segs": [
    {"f": [0, 1], "day": [[0, 15], [0.1, 15.05], [0.2, 15.08], [0.3, 15.2], [0.49, 15.42], [0.7, 15.5], [1, 15.55]], "cut": ["y", 0.0], "cell": 1, "ring": "cell", "ghosts": 1, "cam_lesson": {"az": -90, "el": 9, "fit": "stack", "fill": 0.465}, "cam_short": {"fit": "section", "fill": 0.51}}
   ]},
   "S09": {"note": "R1b.q7 (A) 20 Dec 2026: ends at day 15.6 (was 15.75) so S10 can show our cell going in before the mesoderm spread", "segs": [

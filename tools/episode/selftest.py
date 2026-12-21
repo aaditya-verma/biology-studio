@@ -17,7 +17,7 @@ CASES = [
   ('spec 1 file still builds', lambda s: spec1, None),
   ('idea over 60 s', lambda s: s.replace('to="L04"', 'to="L08"').replace('frm="L05", to="L08"', 'frm="L09", to="L09"').replace('frm="L09", to="L12"', 'frm="L10", to="L12"'), '20-60 s'),
   ('gap between ideas', lambda s: s.replace('frm="L09", to="L12"', 'frm="L10", to="L12"'), 'contiguous'),
-  ('missing check_by', lambda s: s.replace('check_by="L32", title="The first cells in"', 'check_by="", title="The first cells in"'), 'no check_by'),
+  ('missing check_by', lambda s: s.replace('check_by="L32", title="Who goes first?"', 'check_by="", title="Who goes first?"'), 'no check_by'),
   ('check_by not a check', lambda s: s.replace('check_by="L32"', 'check_by="L30"'), 'not a Check line'),
   ('break on a short hold', lambda s: s.replace('frm="L18", to="L22"', 'frm="L18", to="L21"').replace('frm="L23"', 'frm="L22"'), '>= 1.5 s'),
   ('break between Check and reveal', lambda s: s.replace('frm="G13", to="G17", ', 'frm="G13", to="G15", objective="x", check_by="G16", title="x"), dict(id="S1E01.G.i05", frm="G16", to="G17", '), 'between a Check'),

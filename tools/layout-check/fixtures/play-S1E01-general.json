@@ -23,7 +23,7 @@
   },
   {
    "id": "S1E01.G.i02",
-   "title": "The first cells in",
+   "title": "Who goes first?",
    "next_q": "Where does our cell go?",
    "objective": "Say that the first cells in replace the old bottom layer.",
    "check_by": "E05.01.03",
@@ -299,11 +299,11 @@
    "t": 21.4
   },
   {
-   "term": "ectoderm",
+   "term": "endoderm",
    "t": 120.1
   },
   {
-   "term": "endoderm",
+   "term": "ectoderm",
    "t": 120.1
   },
   {

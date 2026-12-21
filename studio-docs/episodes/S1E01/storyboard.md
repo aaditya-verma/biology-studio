@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|
 | S1E01.L.i01 | Three layers, week three | L01–L04 | S01–S03 | 49.6 s | 0:49 | Name the three germ layers and the process that makes them in week three. | `E05.01.01` |
 | S1E01.L.i02 | The groove | L05–L08 | S04–S06 | 39.0 s | 1:28 | Say where and when the primitive streak forms and how it marks the head–tail axis. | `E05.01.02` |
-| S1E01.L.i03 | The first cells in | L09–L12 | S07–S09 | 31.5 s | 2:00 | Explain that the first cells through the streak replace the hypoblast as endoderm. | `L32` |
+| S1E01.L.i03 | Who goes first? | L09–L12 | S07–S09 | 31.5 s | 2:00 | Explain that the first cells through the streak replace the hypoblast as endoderm. | `L32` |
 | S1E01.L.i04 | All from the epiblast | L13–L17 | S10–S13 | 40.8 s | 2:41 | Place ectoderm, mesoderm and endoderm on a section, all from the epiblast. | `L31` |
 | S1E01.L.i05 | From node to rod | L18–L22 | S14–S16 | 52.0 s | 3:33 | Describe how cells from the primitive node form the notochordal plate, then the rod. | `E05.02.01` |
 | S1E01.L.i06 | This becomes | L23–L25 | S17–S19 | 32.4 s | 4:05 | State what the notochord does and what is left of it in adults. | `E05.02.01` |
@@ -48,7 +48,7 @@
 | Idea | Title | Lines | Shots | Length | Pause at | Objective | Check by |
 |---|---|---|---|---|---|---|---|
 | S1E01.G.i01 | The groove | G01–G05 | S01–S06 | 57.6 s | 0:57 | Point to the primitive streak and say it marks head and tail. | `E05.01.02` |
-| S1E01.G.i02 | The first cells in | G06–G08 | S07–S09 | 38.4 s | 1:36 | Say that the first cells in replace the old bottom layer. | `E05.01.03` |
+| S1E01.G.i02 | Who goes first? | G06–G08 | S07–S09 | 38.4 s | 1:36 | Say that the first cells in replace the old bottom layer. | `E05.01.03` |
 | S1E01.G.i03 | Three layers | G09–G12 | S10–S13 | 38.3 s | 2:14 | Say which of the three layers our cell ended up in. | `G15` |
 | S1E01.G.i04 | Back to our question | G13–G17 | S19–S24 | 55.2 s | end | Say that all three layers come from the one starting layer. | `G16` |
 
@@ -67,7 +67,7 @@
 - **S07** (3D) `sc-E00.01.04` day 15 · view: side (From the right), lengthwise cut — Rewind to day 15; marked cell appears in the epiblast (accent ring is the cell's alone). Labels: Marked cell, Epiblast · General labels: Marked cell · tag: Exaggerated for clarity · cams: cam_lesson + cam_short · needs: N3, N4 · lines: L09, G06
 - **S08** (3D) `sc-E00.01.04` day 15→15.5 · view: side, lengthwise cut — Cell moves to the streak, briefly changes shape and slips under (invagination; no sheet stretch). General G07: camera stays on the marked cell through the whole analogy (no cut ahead to S10, keeps time order). Labels: Marked cell, Primitive streak · tag: Exaggerated for clarity · cams: cam_lesson + cam_short · needs: N3, N4 · lines: L10, G07
 - **S09** (3D) `sc-E00.01.04` day 15.5→16 · view: side, lengthwise cut — Earlier cells (ghost tracer t-endo) replace the hypoblast; endoderm label as the sheet forms. Labels: Endoderm, Hypoblast · General labels: none · tag: Exaggerated for clarity · cams: cam_lesson + cam_short · needs: N3 · lines: L11, L12, G08
-- **S10** (3D) `sc-E00.01.04` day 16 · view: side, lengthwise cut — Our cell settles between the layers; mesoderm label. Labels: Marked cell, Mesoderm · General labels: Marked cell · tag: Exaggerated for clarity · cams: cam_lesson + cam_short · needs: N3, N4, N12 · lines: L13, G09
+- **S10** (3D) `sc-E00.01.04` day 16 · view: side, lengthwise cut — Our cell settles between the layers; mesoderm label. Labels: Marked cell, Mesoderm · General labels: none · tag: Exaggerated for clarity · cams: cam_lesson + cam_short · needs: N3, N4, N12 · lines: L13, G09
 - **S11** (3D) `sc-E00.01.04` day 16→17 · view: top, semi-transparent epiblast — Mesoderm sheet spreads sideways + cranially; marked cell ringed, riding the sheet. Labels: Mesoderm, Marked cell · General labels: none · tag: Exaggerated for clarity · cams: cam_lesson + cam_short · needs: N3 · lines: L14, G10
 - **S12** (3D) `sc-E00.01.04` day 17 · view: side, lengthwise cut — Cells left on top lit; marked cell ringed below them; label Epiblast → Ectoderm swap. Labels: Ectoderm · General labels: none · tag: Exaggerated for clarity · cams: cam_lesson + cam_short · needs: N3, N6 · lines: L15, G11
 - **S13** (3D) `sc-E00.01.04` day 17 · view: front (From the head), transverse cut through the streak + slab — D9 section: ectoderm / mesoderm / endoderm, yolk-sac side ventral; marked cell ringed in the mesoderm; hold. Labels: Ectoderm, Mesoderm, Endoderm · tag: Not to scale · cams: cam_lesson + cam_short · needs: N3, N7 · lines: L16, L17, G12
