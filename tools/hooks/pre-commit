@@ -1,0 +1,11 @@
+#!/bin/sh
+# Biology Studio — git pre-commit hook (PCH, DSK.q-SRC). Owner doc: studio-docs/build/setup-guide.md §6a.
+# Turn on in a clone: git config core.hooksPath tools/hooks   (sync.bat does it by itself)
+# The work is in pre_commit.py; this only finds Python. Keep LF line endings (.gitattributes).
+for py in python python3; do
+  if "$py" -c "" >/dev/null 2>&1; then
+    exec "$py" -X utf8 tools/hooks/pre_commit.py
+  fi
+done
+echo "[pre-commit] Python not found - commit stopped. Install it (setup guide section 5) or ask a chat." >&2
+exit 1

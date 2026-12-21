@@ -31,18 +31,18 @@ set "ONLYSTAGED="
 findstr /x "MODE=staged" out\lock-guard.txt >nul && set "ONLYSTAGED=1"
 rem Staged only: set every unstaged change aside (git stash keeps the staged files in place), so the guard checks and rebuilds
 rem sources.json from exactly what is committed; the left-out files come back at the end (:unstash).
-rem sources.json is generated (the guard rebuilds it), so it never goes into the stash - a stashed copy would clash on the way back (G-Eng r2).
-rem sync.bat itself never goes in either: cmd reads this file from disk while it runs, so stashing it would swap the script mid-run
-rem (22 Nov 16:22 - a staged-only sync ran the old script from that point and never put the files back).
-if defined ONLYSTAGED (git stash push --keep-index --include-untracked -m "sync.bat lock guard: left-out files" -- . ":(exclude)content/E/sources.json" ":(exclude)sync.bat" || goto lockstop)
+rem sources.json + source-index.md are generated (the guard rebuilds both): never stashed, always committed with the staged files.
+rem sync.bat never goes in either: cmd reads it from disk while it runs, so stashing it swaps the script mid-run (22 Nov 16:22).
+rem ------------------------------
+if defined ONLYSTAGED (git stash push --keep-index --include-untracked -m "sync.bat lock guard: left-out files" -- . ":(exclude)content/E/sources.json" ":(exclude)studio-docs/research/source-index.md" ":(exclude)sync.bat" || goto lockstop)
 call :guard write || goto guardfail
-if defined ONLYSTAGED (git add -- content\E\sources.json) else (git add -A)
-git commit -m "%MSG%" || echo [sync] Nothing new to commit.
+if defined ONLYSTAGED (git add -- content\E\sources.json studio-docs\research\source-index.md) else (git add -A)
+git commit -m "%MSG%" || call :commitfail || goto guardfail
 git pull --rebase || goto pullfail
 rem Re-check what will actually be pushed: the pull may have brought the other person's changes.
-rem The other side's DECISIONS/registry lines make sources.json stale, so rebuild it and commit it if it changed.
+rem The other side's DECISIONS/registry/card/dossier lines make sources.json and source-index.md stale, so rebuild both and commit them if they changed (:recommit). ------------------------------------------
 call :guard write || goto guardfail2
-git diff --quiet -- content\E\sources.json || git commit -m "%MSG% (sources.json rebuilt after pull)" -- content\E\sources.json
+call :recommit || goto guardfail2
 git push || goto pushfail
 call :unstash
 echo [sync] Checks passed and pushed. Now press Sync now in your Claude Project.
@@ -57,6 +57,7 @@ goto :eof
 
 :pullonly
 git pull --rebase --autostash || goto pullfail
+call :hooks
 echo [sync] Up to date.
 pause
 goto :eof
@@ -73,7 +74,7 @@ if not defined ONLYSTAGED exit /b 0
 set "ONLYSTAGED="
 if exist .git\rebase-merge goto unstashlater
 if exist .git\rebase-apply goto unstashlater
-git checkout -- content\E\sources.json
+git checkout -- content\E\sources.json studio-docs\research\source-index.md
 git stash pop || goto unstashclash
 git reset -q
 python -X utf8 tools\card-check\check.py --write-sources >nul 2>&1
@@ -88,10 +89,32 @@ exit /b 0
 echo [sync] A rebase is still in progress. Your left-out files are safe in git stash - ask a chat (route B) to finish the merge and restore them.
 exit /b 0
 
+rem ---- PCH: turn on the pre-commit hook (tools\hooks) in this clone; safe to repeat ----
+rem It rebuilds sources.json and checks the progress map in every commit that touches DECISIONS, cards or steps.json.
+rem Called after the pull and from the guard, never above a "git pull" line: cmd reads this file from disk while it runs, so a pull
+rem that brings a longer sync.bat would make the old run go on at the wrong place.
+rem The dashes in the rem lines above the pulls are padding: both "git pull" lines must keep their byte position in the file.
+:hooks
+if not exist tools\hooks\pre-commit exit /b 0
+git config core.hooksPath tools/hooks || echo [sync] Could not turn on the pre-commit hook - ask a chat.
+exit /b 0
+
+rem ---- git commit said no: nothing staged = fine, go on; the pre-commit hook stopped it = stop ----
+:commitfail
+git diff --cached --quiet && (echo [sync] Nothing new to commit. & exit /b 0)
+exit /b 1
+
+rem ---- after the pull: commit the rebuilt files, or stop before the push (the hook checks this commit too) ----
+:recommit
+git diff --quiet -- content\E\sources.json studio-docs\research\source-index.md && exit /b 0
+git commit -m "%MSG% (sources.json rebuilt after pull)" -- content\E\sources.json studio-docs\research\source-index.md || exit /b 1
+exit /b 0
+
 rem ---- the guard: exit code 1 on the first failing check ----
 :guard
 where python >nul 2>nul || (echo [sync] Python not found - install it ^(setup guide section 5^) or ask a chat. & exit /b 1)
 if not exist out mkdir out
+call :hooks
 if "%~1"=="write" (
   echo [sync] Guard: rebuilding content\E\sources.json ...
   python -X utf8 tools\card-check\check.py --write-sources || (echo [sync] FAILED: card-check --write-sources & exit /b 1)

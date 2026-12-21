@@ -1,0 +1,2 @@
+# The hook is a shell script: Windows line endings would break it (PCH).
+tools/hooks/pre-commit text eol=lf

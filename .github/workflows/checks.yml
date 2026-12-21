@@ -5,7 +5,7 @@
 # 4d. Dispatcher: desk.py selftest (W5) + the job queue selftest and its status page at every layout size (W5b, D-116)
 # 4e. Render queue: selftest with a stand-in renderer + its page at every layout size (RQ, D-123)
 # 4f. App timeline: build/app-timeline.json check + selftest + its page at every layout size (LTT)
-# 5. layout-check (+ --selftest, D-087; + the sync.bat lock guard selftest): §2 matrix + real-tablet sizes + 150/200 % text, incl. the 3D viewer, Studio and progress map, in-app tests, rotate, Studio flows, D-031 colour re-check.
+# 5. layout-check (+ --selftest, D-087; + the sync.bat lock guard and pre-commit hook (PCH) selftests): §2 matrix + real-tablet sizes + 150/200 % text, incl. the 3D viewer, Studio and progress map, in-app tests, rotate, Studio flows, D-031 colour re-check.
 # Reports + contact sheets are uploaded as artifacts (download from the run page). EDIT: Python/Playwright versions here —
 # Playwright is pinned to the version the still baselines were made with (tools/stills; a new Chromium = re-baseline after review).
 name: checks
@@ -68,6 +68,8 @@ jobs:
         run: python tools/stills/stills.py
       - name: Lock guard selftest (sync.bat, D-087)
         run: python tools/ci/lock_guard.py --selftest
+      - name: Pre-commit hook selftest (PCH) — real commits in a throw-away copy of the repo
+        run: python tools/hooks/pre_commit.py --selftest
       - name: Dispatcher selftest (W5, D-101; + the W5b job queue, D-116)
         run: python tools/dispatch/desk.py --selftest
       - name: Job queue selftest + status page on every layout size (W5b, D-116)
