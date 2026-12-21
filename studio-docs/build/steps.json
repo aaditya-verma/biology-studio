@@ -1878,7 +1878,7 @@
    "title": "DL2 desktop shell + screens",
    "type": "Build",
    "chat": "Bio · Build · DL2 desktop shell",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["DL1"],
    "unblocks": [],
    "lock": true,
@@ -1895,7 +1895,7 @@
    ],
    "inputs": [],
    "est": {"chats": 2},
-   "runs": [{"chat": "Bio · Build · DL2 desktop shell", "by": "Aaditya", "start": "2026-12-21 22:58", "end": "2026-12-21 22:59", "outcome": "stopped", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-dl2, not repo\\biology-studio; lock lane, no GPU: browser checks --disable-gpu, no Blender; R1b renders); overnight run; start HEAD 7d71d0b (= origin/main, tree clean); check.py PASS; pre-commit hook on; checks 50856161894 on 7d71d0b still running at the start (owner override: not waited for); lock free on origin (released by WEN 22:47); I11: tools/look-dev, episodes/*/render.json, tools/render-queue untouched. Stopped before any build work: owner order, L3F part 2 goes first; lock released; only the CI limit 90 -> 120 min is in"}],
+   "runs": [{"chat": "Bio · Build · DL2 desktop shell", "by": "Aaditya", "start": "2026-12-21 22:58", "end": "2026-12-21 22:59", "outcome": "stopped", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-dl2, not repo\\biology-studio; lock lane, no GPU: browser checks --disable-gpu, no Blender; R1b renders); overnight run; start HEAD 7d71d0b (= origin/main, tree clean); check.py PASS; pre-commit hook on; checks 50856161894 on 7d71d0b still running at the start (owner override: not waited for); lock free on origin (released by WEN 22:47); I11: tools/look-dev, episodes/*/render.json, tools/render-queue untouched. Stopped before any build work: owner order, L3F part 2 goes first; lock released; only the CI limit 90 -> 120 min is in"}, {"chat": "Bio · Build · DL2 desktop shell", "by": "Aaditya", "start": "2026-12-22 00:41", "outcome": "partial", "note": "route A, clone repo\\bio-dl2 (hook on), lock lane, no GPU (R1b renders); overnight, after L3F part 2 (owner order); start HEAD 32358b0 (= origin/main, tree clean); check.py PASS; checks 50858609434 green on c6d1f66 (covers WEN); L3F's own run still going (its full layout-check is DL2's tonight); I11 paths untouched"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {

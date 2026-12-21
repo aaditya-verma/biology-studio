@@ -1,9 +1,9 @@
 # Status — updated 21 Dec 2026
 
-*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Build · L3F play files (part 2) (General v01 + Short v03 in the app, v42; T28).)*
+*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Build · DL2 desktop shell (lock taken, DL2 run opened).)*
 
 ## Lock
-- Build lock: free (released 22 Dec 2026, 00:31 IST by `Bio · Build · L3F play files (part 2)` with the L3F push, before CI green — owner override; **DL2 goes next**, and its full layout-check tonight also covers L3F; then V5b → L3F3 → XR11b-1 → XR11b-2)
+- Build lock: Aaditya · `Bio · Build · DL2 desktop shell` · 22 Dec 2026, 00:41 IST
 
 ## Now
 - **App v42 — the General and the new Short play in the app (L3F part 2)** (22 Dec): Today › Watch shows **General ▶** (2:41, stops after each idea, two questions) and **Short ▶** (v03, voice Mary). The tap question scores the layer you touch; border taps ask again; the transcript hides the answers until you try. G-Eng + G-Learn pass. Layout checked on the player, Today and Learn only (your override); DL2 runs the full check tonight. **Your turn: T28** (~5 min).
@@ -26,7 +26,7 @@ Schedule (auto · check.py --next · est. from 22 Dec; order fixed, dates move):
 - Your inputs first: T2 (unblocks 41) · T5 (unblocks 41) · T28 (unblocks 5)
 - Professor (optional, 3): H2b.q1 · K1.q1 · XR11B1.q4
 - Run in: DL2 → Code (takes the build lock: changes app or tools, runs the checks, pushes)
-- Lock: free
+- Lock: Aaditya · `Bio · Build · DL2 desktop shell` · 22 Dec 2026, 00:41 IST
 <!-- /next:auto -->
 1. Lock lane: **DL2** `Bio · Build · DL2 desktop shell` (prompt: `claude/drafts/desktop-layout-draft.md` §10; its chat is waiting for this release) → **V5b** `Bio · Build · V5b placenta scenes`. **L3F3** `Bio · Build · L3F play files (part 3)` (the Lesson; needs R1b to publish it) → **XR11b-1** → **XR11b-2** (Larsen 4e cites, E00–E05 then E06–E08; owner, DSK.q-R11).
 2. GPU lane: **R1b** `Bio · Build · R1b render`; never two GPU steps at once.
