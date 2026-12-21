@@ -131,6 +131,20 @@ function appTests(){
      &&scTissue(S.layers[0])&&!scTissue(S.layers[3])&&scOpNow(S,{opac:{a:1}},'a')===1&&scOpNow(S,{},'b')===0.9);
    t('V4 keeps opac on remount',(()=>{const fn=String(scMount);return /setScene\(S,\{[^}]*opac:st\.opac/.test(fn);})());
    t('V4 strings',['hide','see','solid'].every(k=>typeof STR.vw.op[k]==='string')&&typeof STR.vw.opGroup==='function'&&STR.vw.sheet&&STR.vw.sheetShow&&STR.vw.sheetHide);}
+  // VPZ (D-136): pan + zoom-to-point math — a point under the finger stays put (±1 px), a drag moves the model with it, the clamp keeps ≥ 20 % on the stage
+  {const fr={l:-4,r:4,t:2.25,b:-2.25,W:800,H:450},pt=(f,tg,sx,sy)=>[tg[0]+f.l+sx/f.W*(f.r-f.l),tg[1]+f.t-sy/f.H*(f.t-f.b)],sc=(f,k)=>({...f,l:f.l*k,r:f.r*k,t:f.t*k,b:f.b*k});
+   let worst=0;for(const [z0,z1,sx,sy] of [[1,2,100,80],[1,4,790,440],[2,1.2,0,0],[3,0.5,400,225],[1,10,650,30]]){const d=vzPivot(fr,z0,z1,sx,sy),f1=sc(fr,z0/z1),w0=pt(fr,[0,0],sx,sy),w1=pt(f1,d,sx,sy),ppu=f1.W/(f1.r-f1.l);worst=Math.max(worst,Math.hypot(w1[0]-w0[0],w1[1]-w0[1])*ppu);}
+   t('VPZ zoom to point keeps the point (±1 px)',worst<1,'worst '+worst.toExponential(2)+' px');
+   const [du,dv]=vzPx(fr,30,-20);t('VPZ drag moves the model with the finger',Math.abs(du+30*0.01)<1e-12&&Math.abs(dv+20*0.01)<1e-12,du+','+dv);
+   const c1=vzClamp({l:780,r:980,t:100,b:300},800,450,0.2),c2=vzClamp({l:-500,r:-300,t:-400,b:-100},800,450,0.2),c3=vzClamp({l:100,r:300,t:100,b:300},800,450,0.2);
+   t('VPZ clamp: ≥ 20 % of the box stays on the stage',c1[0]===-20&&c1[1]===0&&c2[0]===340&&c2[1]===160&&c3[0]===0&&c3[1]===0,JSON.stringify([c1,c2,c3]));}
+  // VPZ: video zoom — about the point, clamped to the picture, taps mapped through it (spatial Check)
+  {const z1=plZAt({s:1,x:0,y:0},2,0.25,0.75,4),pt=z=>[(0.25-z.x)/z.s,(0.75-z.y)/z.s];
+   t('VPZ video zoom keeps the point',Math.abs(pt(z1)[0]-0.25)<1e-12&&Math.abs(pt(z1)[1]-0.75)<1e-12&&z1.s===2,JSON.stringify(z1));
+   const zc=plZClamp({s:2,x:0.3,y:-1.7});t('VPZ video never shows past its edge, 1×–max',zc.x===0&&zc.y===-1&&plZAt({s:3,x:-1,y:-1},4,0.5,0.5,4).s===4&&plZAt({s:1.2,x:0,y:0},0.1,0.5,0.5,4).s===1,JSON.stringify(zc));
+   const q={left:0.125,top:0,width:0.75,height:1},a=plZTap({s:1,x:0,y:0},q,0.5,0.5),b=plZTap({s:2,x:-0.5,y:-0.5},q,0.5,0.5),c=plZTap({s:2,x:0,y:0},q,0.5,0.5);
+   t('VPZ spatial-Check tap through the zoom (1× and 2×)',Math.abs(a.x-0.5)<1e-12&&Math.abs(b.x-0.5)<1e-12&&Math.abs(b.y-0.5)<1e-12&&Math.abs(c.x-(0.25-0.125)/0.75)<1e-12&&Math.abs(c.y-0.25)<1e-12,JSON.stringify([a,b,c]));
+   t('VPZ words + settings',typeof STR.player.zoomed==='function'&&STR.player.z1L&&STR.vw.resetChip&&STR.vw.moved&&CONFIG.viewer.pan.minIn===0.2&&CONFIG.player.zoom.max===4);}
   t('L1F viewer strings intact',typeof STR.vw.discT==='string'&&typeof STR.vw.termsT==='string'&&typeof STR.vw.discShort==='function');
   t('L1F backup name = local date',stLocalDate(new Date(2026,10,21,0,30))==='2026-11-21'&&stLocalDate(new Date(2026,0,5,23,59))==='2026-01-05');
   t('L1F due line + fold strings (D-053)',STR.ln.dueOn(STR.ln.tomorrow)==='Due tomorrow'&&!!STR.ln.hidT&&!!STR.ln.readAgain&&typeof STR.ln.srcBook==='function'&&lnRun('none-such')===false);

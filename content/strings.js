@@ -39,7 +39,7 @@ const STR={
   vw:{title:'3D scene', listTitle:'3D scenes', listLead:'Turn the embryo, scrub through the days and slice it. Each scene says its day, stage and size, and where every fact comes from.',
     open:'Open in 3D', all:'All 3D scenes', loading:'Loading…', loading3d:'Starting 3D…', loadFail:'Could not load the 3D scenes',
     noScene:id=>'No scene '+id+'.', noGL:'3D needs WebGL, which this browser has turned off. The facts are still under About.',
-    stageLabel:t=>'3D view: '+t+'. Drag to turn, pinch or scroll to zoom.', controls:'3D controls', sections:'Control sections',
+    stageLabel:t=>'3D view: '+t+'. Drag to turn, pinch or scroll to zoom, two fingers or right-drag to move. Keys: arrows turn, Shift+arrows move.', controls:'3D controls', sections:'Control sections',
     dayGroup:'Day', day:'Day', dayPrev:'One day back', dayNext:'One day on', trPrev:'Back one step of the path', trNext:'On one step of the path',   // trace drill (V3)
     play:'Play the days', pause:'Pause',
     dayShort:d=>'d'+d, dayLong:d=>'Day '+d, weekLong:w=>'Week '+w, lmpLine:w=>'= week '+w+' from the last period',   // EDIT (V5a, D-125 b): fetal stamp
@@ -52,9 +52,10 @@ const STR={
     labels:'Labels', cut:'Cut', cutAxis:'Cut direction', cutAxes:{x:'Cross-section',y:'Lengthwise'}, cutAt:'Cut position',
     views:{three:'3/4 view',top:'From the back',side:'From the side',cut:'Face the cut',reset:'Reset'},
     zoom:'Zoom', zoomIn:'Zoom in', zoomOut:'Zoom out',
-    hintMouse:'Drag to turn · scroll to zoom · hover to name a structure · keys: [ ] day, Space play, arrows turn, + − zoom, 0 reset, L labels, C cut.',
-    hintMouseLoft:'Drag to turn · scroll to zoom · hover to name a structure · keys: [ ] day, Space play, arrows turn, + − zoom, 0 reset, L labels.',   // V5a part 2: a loft scene has no cut (G-A11y)
-    hintTouch:'Drag to turn · pinch to zoom · double-tap to reset.',
+    resetChip:'Reset view', resetT:'Back to the start view (0)', moved:'View moved', resetDone:'View reset',   // VPZ (D-136)
+    hintMouse:'Drag to turn · right-drag or Shift+drag to move · scroll to zoom where you point · double-click to zoom in · hover to name a structure · keys: [ ] day, Space play, arrows turn, Shift+arrows move, + − zoom, 0 reset, L labels, C cut.',
+    hintMouseLoft:'Drag to turn · right-drag or Shift+drag to move · scroll to zoom where you point · double-click to zoom in · hover to name a structure · keys: [ ] day, Space play, arrows turn, Shift+arrows move, + − zoom, 0 reset, L labels.',   // V5a part 2: a loft scene has no cut (G-A11y)
+    hintTouch:'Drag to turn · pinch to zoom · two fingers to move · double-tap to zoom in (on empty space: reset).',
     gizmo:'Axis key: Cr cranial (head), Cd caudal (tail), D dorsal (back), V ventral (belly), L left, R right of the embryo.',
     axes:{cranial:'Cranial',caudal:'Caudal',dorsal:'Dorsal',ventral:'Ventral',left:'Left',right:'Right'},
     drillT:'Turn it to look closer', turnGroup:'Turn the view', turnShort:'Turn', turn:{l:'Turn left',r:'Turn right',u:'Tilt up',d:'Tilt down'}, dReset:'Start view',
@@ -428,7 +429,7 @@ const STR={
     cuts:{lesson:'MBBS Lesson',general:'General',short:'Short'}, cutL:'Version', paceL:'Pace', pace:{ideas:'Study pace',watch:'Watch'},
     paceHint:{ideas:'Pauses after each idea so you can think.',watch:'Plays straight through.'},
     paceSetT:'Episode pace', paceSet:{def:'Default',ideas:'Study pace',watch:'Watch'}, paceSetHint:'Default: Study pace for Lessons (it pauses after each idea), Watch for Shorts.',
-    play:'Play', pause:'Pause', seekL:'Position in the video', replay:'Replay idea ↺', cc:'Captions', fs:'Full screen ⤢', fsNo:'Full screen is not available here.',
+    play:'Play', pause:'Pause', seekL:'Position in the video', replay:'Replay idea ↺', cc:'Captions', fs:'Full screen ⤢', fsNo:'Full screen is not available here.', viewL:'Video picture — pinch, Ctrl+scroll or double-tap to zoom; drag to move when zoomed; keys + − 0, arrows move', z1L:'Back to 1× zoom', zoomed:s=>'Zoom '+(Math.round(s*10)/10)+'×', zoomOff:'Zoom 1×',
     next:'Next idea ▸', toEnd:'Play to the end ▸', checkY:'Check yourself', done:(n,N)=>`Idea ${n} of ${N} done`, ideaN:(n,N)=>`Idea ${n} of ${N}`,
     liveDone:(n,N,t)=>`Paused. Idea ${n} of ${N} done: ${t}. Next idea is ready.`, liveCheck:p=>`Paused for a quick check: ${p}`, liveReplay:t=>`Replaying: ${t}`, liveSkip:'Skipped the parts intro.',
     checkT:'Quick check', tapHint:'Tap or click the layer on the picture, or pick an answer below.', srYours:', your answer', srRight:', right answer', tapFs:'Tap on a bigger picture ⤢', showMe:'Skip, show me ▸', recall:'Before you go on: say this idea in one line.', seeReveal:'See the answer ▸',

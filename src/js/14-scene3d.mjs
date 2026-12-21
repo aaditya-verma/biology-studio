@@ -327,6 +327,7 @@ export function traceAt(scene, id, day) {
 }
 
 /* ---------- 3. the viewer ---------- */
+const tgtOf = t => Array.isArray(t) && t.length === 3 && t.every(Number.isFinite) ? t.slice() : [0, 0, 0];   // VPZ: a saved target, or the scene origin
 export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CURRENT stage element (re-renders replace it)
   const dprCap = opt.dprCap || 2;
   let renderer;
@@ -342,7 +343,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(-3, -4, 8); scene3.add(key);
   const fill = new THREE.DirectionalLight(0xdfe8ff, 0.6); fill.position.set(4, 5, 2); scene3.add(fill);
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 400); cam.up.set(0, 0, 1);
-  const V = { scene: null, day: 0, layersOn: {}, cut: { on: false, axis: 'y', at: -0.3 }, az: -90, el: 55, zoom: 1, fitU: 6,
+  const V = { scene: null, day: 0, layersOn: {}, cut: { on: false, axis: 'y', at: -0.3 }, az: -90, el: 55, zoom: 1, tgt: [0, 0, 0], fitU: 6,
     T: null, mats: {}, edgeMats: {}, objs: [], anchors: {}, dirty: true, w: 1, h: 1, cont: false, raf: 0, onFrame: null,
     ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], front: new Set(), trace: null, tracer: null, opac: {} };
 
@@ -490,7 +491,8 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
 
   function placeCamera() {
     const a = THREE.MathUtils.degToRad(V.az), e = THREE.MathUtils.degToRad(V.el), R = 60;
-    cam.position.set(R * Math.cos(e) * Math.cos(a), R * Math.cos(e) * Math.sin(a), R * Math.sin(e)); cam.lookAt(0, 0, 0);
+    const T = V.tgt;   // VPZ (D-136): the camera turns about its target — the scene origin until the learner moves the view
+    cam.position.set(T[0] + R * Math.cos(e) * Math.cos(a), T[1] + R * Math.cos(e) * Math.sin(a), T[2] + R * Math.sin(e)); cam.lookAt(T[0], T[1], T[2]);
     const view = V.fitU / V.zoom, asp = V.w / V.h;
     let hh, hw; if (asp >= 1) { hh = view / 2; hw = hh * asp; } else { hw = view / 2; hh = hw / asp; }
     const sh = (V.shift || 0) * 2 * hh;   // drills: move the subject down, below the stamp + notes plate
@@ -526,11 +528,11 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     setScene(S, st = {}) {
       V.scene = S; V.front = new Set(S.parts.filter(p => p.kind === 'notochord').flatMap(p => Object.values(p.layers || {}))); V.day = st.day ?? S.start_day ?? S.days[0].day; V.fitU = keyState(S, V.day).fit_mm / S.units.mm_per_unit;
       V.layersOn = { ...(st.layersOn || Object.fromEntries(S.layers.map(l => [l.id, l.on !== false]))) };
-      V.cut = { ...(st.cut || S.cut) }; V.opac = { ...(st.opac || {}) }; V.trace = st.trace || null; V.az = st.az ?? S.camera.azimuth_deg; V.el = st.el ?? S.camera.elevation_deg; V.zoom = st.zoom ?? 1;
+      V.cut = { ...(st.cut || S.cut) }; V.opac = { ...(st.opac || {}) }; V.trace = st.trace || null; V.az = st.az ?? S.camera.azimuth_deg; V.el = st.el ?? S.camera.elevation_deg; V.zoom = st.zoom ?? 1; V.tgt = tgtOf(st.tgt);
       disposeMats();
       if (!V.T) api.setTokens(); else build(); kick();
     },
-    state() { return { day: V.day, layersOn: { ...V.layersOn }, opac: { ...V.opac }, cut: { ...V.cut }, az: V.az, el: V.el, zoom: V.zoom, trace: V.trace }; },
+    state() { return { day: V.day, layersOn: { ...V.layersOn }, opac: { ...V.opac }, cut: { ...V.cut }, az: V.az, el: V.el, zoom: V.zoom, tgt: V.tgt.slice(), trace: V.trace }; },
     setTrace(id) { V.trace = id || null; build(); kick(); },   // V3: draw this tracer (a trace drill) or none
     setDay(d) { const K = V.scene.days; V.day = Math.max(K[0].day, Math.min(K[K.length - 1].day, d)); build(); kick(); },
     setOpacity(id, op) { const v = op == null ? null : Math.max(0.05, Math.min(1, +op)); if ((V.opac[id] ?? null) === v) return;   // unchanged: no rebuild (G-Eng r2)
@@ -541,6 +543,14 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     orbitBy(dAz, dEl) { V.az += dAz; V.el = Math.max(-89, Math.min(89, V.el + dEl)); kick(); api.rebuildSoon(); },
     rebuildSoon() { clearTimeout(V.rb); V.rb = setTimeout(() => { build(); kick(); }, 120); },   // rim-facing anchors follow the camera
     zoomBy(f) { V.zoom = Math.max(0.35, Math.min(10, V.zoom * f)); kick(); },
+    zoomLimits: [0.35, 10],   // VPZ: the viewer's zoom-to-point clamps to the same range as zoomBy
+    /* VPZ (D-136): move the view. The frustum (camera-plane units, relative to the target) + stage size: the viewer's pure math
+       (vzPivot, vzClamp in 13-viewer.js) turns a screen point or a drag into a target move along the camera's right/up axes. */
+    frustum() { placeCamera(); return { l: cam.left, r: cam.right, t: cam.top, b: cam.bottom, W: V.w, H: V.h }; },
+    moveTarget(du, dv) { if (!du && !dv) return; placeCamera(); cam.updateMatrixWorld(); const rx = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), uy = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      V.tgt = [0, 1, 2].map(i => V.tgt[i] + rx.getComponent(i) * du + uy.getComponent(i) * dv); kick(); },
+    setTarget(t) { const n = tgtOf(t); if (n.every((v, i) => v === V.tgt[i])) return; V.tgt = n; kick(); },
+    atHome() { return V.tgt.every(v => Math.abs(v) < 1e-6); },
     resize(w, h) { V.w = Math.max(1, w); V.h = Math.max(1, h); renderer.setSize(V.w, V.h, false); kick(); },
     /* anchors on screen; `hid` = an opaque piece of another layer is in front (a label never points at a hidden structure — G-Art, V2).
        Translucent layers (opacity < 0.6, e.g. the epiblast) never hide what is under them. */
@@ -560,7 +570,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     /* U3b: the model's outline on screen (px) — the convex hull of every visible tissue piece's vertices (no guides, tracer, rings or planes).
        The viewer keeps labels off it, and the layout audit checks labels and framing against it. Cached until the view or the build changes. */
     outline() {
-      const k = [V.scene && V.scene.id, V.w, V.h, V.az, V.el, V.zoom, V.shift || 0, V.pan || 0, V.objs.length, V.day, JSON.stringify(V.layersOn), JSON.stringify(V.cut)].join('|');
+      const k = [V.scene && V.scene.id, V.w, V.h, V.az, V.el, V.zoom, V.tgt.join(','), V.shift || 0, V.pan || 0, V.objs.length, V.day, JSON.stringify(V.layersOn), JSON.stringify(V.cut)].join('|');
       if (V.hullK === k) return V.hull; const P = [], v = new THREE.Vector3();
       placeCamera(); cam.updateMatrixWorld(); root.updateMatrixWorld(true);   // only on a miss (G-Eng r1 #2): the camera matrix is otherwise only set by a render (a first call before any frame gave a stale outline)
       for (const m of V.hoverables) { if (!m.visible) continue; const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 400));
@@ -584,12 +594,12 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       if (had) { V.opac = {}; disposeMats(); }   // V4 (G-Eng r2): a still always draws the scene's own opacity, never the learner's See-through / Solid
       V.day = st.day ?? keep.day; V.layersOn = { ...keep.layersOn, ...(st.layersOn || {}) }; V.trace = null;   // a still never draws a marked cell (V3: the path is the answer)
       V.cut = st.cut ? { ...st.cut } : { ...keep.cut };   // DSC: the still's own cut, whole (was inside the comment above since U3b, so stills never drew it; whole so no live slab_mm leaks in — G-Eng r1); restored below
-      V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1;
+      V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1; V.tgt = tgtOf(st.tgt);   // VPZ: a still looks at the scene origin unless its state names a target
       build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); renderer.render(scene3, cam);
       const ppm = pxPerUnit() / V.scene.units.mm_per_unit;
       let url; if (decorate) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0, w, h); decorate(g, { w, h, pxPerMm: ppm }); url = c2.toDataURL('image/png'); }
       else url = canvas.toDataURL('image/png');
-      Object.assign(V, { day: keep.day, layersOn: keep.layersOn, cut: keep.cut, az: keep.az, el: keep.el, zoom: keep.zoom, w: kw, h: kh, trace: keep.trace, opac: keep.opac });
+      Object.assign(V, { day: keep.day, layersOn: keep.layersOn, cut: keep.cut, az: keep.az, el: keep.el, zoom: keep.zoom, tgt: keep.tgt, w: kw, h: kh, trace: keep.trace, opac: keep.opac });
       if (had) disposeMats();
       renderer.setPixelRatio(dpr); renderer.setSize(kw, kh, false); build(); kick();
       return { url, pxPerMm: ppm, w, h };

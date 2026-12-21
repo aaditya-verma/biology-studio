@@ -432,6 +432,11 @@ html.dev-p .vw-stage{height:clamp(220px,50dvh,560px)}
 html.dev-pl .vw-tabs{position:sticky;top:-10px;z-index:1;background:var(--surface);gap:0}
 html.dev-pl .vw-tabs button{padding:0 4px;font-size:var(--fs-xs);min-width:0}
 .vw-giz{position:absolute;left:8px;bottom:8px;width:88px;height:88px}
+.vw-reset{position:absolute;right:10px;top:10px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line-strong);background:rgb(20 22 26 / .88);color:var(--ink);font:inherit;font-size:var(--fs-sm);cursor:pointer}   /* VPZ (D-136): top-right — the stamp + notes own the top-left, the gizmo + scale bar the bottom corners; ≥ 44 px */
+.vw-reset:focus-visible{outline:var(--focus);outline-offset:2px}
+.vw-stage:has(.vw-reset:not(.hidden)) .vw-stamp{max-width:calc(100% - 156px)} .vw-stage:has(.vw-reset:not(.hidden)) .vw-disc{max-width:min(64%,420px,calc(100% - 156px))}   /* VPZ (G-Eng): the stamp + notes never run under the shown chip */
+@container vwstage (max-width:420px){.vw-reset{min-width:44px;padding:0} .vw-reset .rt{display:none}   /* G-Art: a narrow stage gets the icon only, so the stamp keeps its line */
+ .vw-stage:has(.vw-reset:not(.hidden)) .vw-stamp{max-width:calc(100% - 72px)} .vw-stage:has(.vw-reset:not(.hidden)) .vw-disc{max-width:min(64%,420px,calc(100% - 72px))} html.dev-pl .vw-stage:has(.vw-reset:not(.hidden)) .vw-disc{max-width:min(70%,calc(100% - 72px))}}
 .vw-scale{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:var(--fs-xs);font-weight:600;background:rgb(20 22 26 / .7);padding:4px 8px;border-radius:6px}
 .vw-scale i{display:block;height:7px;border:2px solid var(--ink);border-top:0;min-width:10px}
 .vw-msg{position:absolute;left:0;right:0;top:45%;text-align:center;padding:0 16px;color:var(--muted)}
@@ -1438,6 +1443,11 @@ html.dev-p .rv-hsheet{max-height:92dvh}
 .pl-col{display:flex;flex-direction:column;gap:8px;min-width:0;container:plcol/inline-size}
 .pl-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - var(--top-h) - 140px);background:var(--stage-bg,#14161A);border-radius:var(--r-card);overflow:hidden;color:var(--ink);margin:0 auto}
 .pl-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.pl-view{position:absolute;inset:0;overflow:hidden;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}   /* VPZ (D-136): the frame — clips the zoomed picture; captions, primer and panel sit outside it, unzoomed. 1×: the page still scrolls; a pinch is ours */
+.pl-view>video,.pl-view>.pl-fake{transform-origin:0 0}
+.pl-view.zoomed{touch-action:none;cursor:grab} .pl-view:focus-visible{outline:var(--focus);outline-offset:-3px}
+.pl-z1{position:absolute;left:8px;top:8px;min-width:44px;min-height:44px;padding:0 10px;border-radius:22px;border:1px solid var(--line-strong);background:rgb(20 22 26 / .88);color:var(--ink);font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer}   /* VPZ: back to 1× — top-left, or top-right when a Check panel sits left */
+.pl-z1:focus-visible{outline:var(--focus);outline-offset:2px} .pl-stage.pl-left .pl-z1{left:auto;right:8px}
 .pl-short .pl-stage{aspect-ratio:9/16;height:auto;max-height:none;width:min(calc(100vw - 32px),calc(min(70vh,640px)*9/16))}   /* width from the height, no % (an auto grid track would make it 0) */
 .pl-tapping{cursor:crosshair}
 .pl-fake{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:3% 8px 0;text-align:center;color:var(--muted);font-size:var(--fs-sm)}
@@ -1490,8 +1500,7 @@ html.dev-p .pl-primer{position:static;max-width:none;box-shadow:var(--e1)}
 html.dev-p .pl-stage:has(.pl-panel:not(.hidden)),html.dev-p .pl-stage:has(.pl-primer:not(.hidden)){overflow:visible;aspect-ratio:auto;max-height:none}   /* the panel is in the flow: the stage grows with it */
 html.dev-p .pl-stage:has(.pl-panel:not(.hidden))::before,html.dev-p .pl-stage:has(.pl-primer:not(.hidden))::before{content:'';display:block;aspect-ratio:16/9}
 html.dev-p .pl-stage:has(.pl-panel:not(.hidden)),html.dev-p .pl-stage:has(.pl-primer:not(.hidden)){background:transparent}
-html.dev-p .pl-stage:has(.pl-panel:not(.hidden))>video,html.dev-p .pl-stage:has(.pl-primer:not(.hidden))>video,
-html.dev-p .pl-stage:has(.pl-panel:not(.hidden))>.pl-fake,html.dev-p .pl-stage:has(.pl-primer:not(.hidden))>.pl-fake{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
+html.dev-p .pl-stage:has(.pl-panel:not(.hidden))>.pl-view,html.dev-p .pl-stage:has(.pl-primer:not(.hidden))>.pl-view{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
 html.dev-p .pl-stage:has(.pl-panel:not(.hidden)) .pl-panel,html.dev-p .pl-stage:has(.pl-primer:not(.hidden)) .pl-primer{margin-top:8px}
 /* phone landscape: full-bleed video, panel on the right inside the safe area */
 html.dev-pl .pl-stage{max-height:calc(100vh - var(--top-h) - 16px);border-radius:var(--r-in)}
@@ -1500,7 +1509,7 @@ html.dev-pl .pl-panel{width:min(42%,340px)}
 html.dev-tp .pl-panel{position:static;width:auto;max-height:none}
 html.dev-tp .pl-stage:has(.pl-panel:not(.hidden)){overflow:visible;aspect-ratio:auto;background:transparent;max-height:none}
 html.dev-tp .pl-stage:has(.pl-panel:not(.hidden))::before{content:'';display:block;aspect-ratio:16/9}
-html.dev-tp .pl-stage:has(.pl-panel:not(.hidden))>video,html.dev-tp .pl-stage:has(.pl-panel:not(.hidden))>.pl-fake{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-card)}
+html.dev-tp .pl-stage:has(.pl-panel:not(.hidden))>.pl-view{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-card)}
 html.dev-tp .pl-stage:has(.pl-panel:not(.hidden)) .pl-panel{margin-top:8px}
 /* tablet landscape + desktop: video │ transcript (+ rail) */
 html.dev-tl .pl-main,html.dev-d .pl-main{grid-template-columns:minmax(0,1fr) minmax(240px,32%)}
@@ -1515,7 +1524,7 @@ html.rm .pl-lines li{transition:none}
 @container plcol (max-width:40rem){
  .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden)){overflow:visible;aspect-ratio:auto;background:transparent;max-height:none}
  .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))::before{content:'';display:block;aspect-ratio:16/9}
- .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))>video,.pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))>.pl-fake{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
+ .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))>.pl-view{bottom:auto;aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
  .pl-stage:not(:fullscreen) .pl-panel{position:static;width:auto;max-height:none;margin-top:8px}
 }
 

@@ -34,6 +34,7 @@ const CONFIG={
     scaleSteps:[0.01,0.02,0.05,0.1,0.2,0.5,1,2,5],   // mm — scale bar picks the largest that fits 130 px
     secPerDay:2.5,                            // Play speed (full motion)
     stepMs:1600,                              // Play with reduced motion: jump key to key
+    pan:{minIn:0.2, dbl:2, keyPx:40, sayMs:700},   // EDIT (VPZ, D-136): ≥ minIn of the model's screen box stays on the stage · double-tap on the model zooms ×dbl about it · Shift+arrows move keyPx · 'View moved' said once the moving stops for sayMs
     tweenMs:450,                              // view preset camera move (0 with reduced motion)
     measure:{phaseMs:4000,warmFrames:10,orbitDegPerS:20,stress:[50000,150000,300000]},   // ?debug=viewer › Measure fps
     seeThrough:0.35, sheetDrag:40              // EDIT (V4): See-through for a layer the scene draws solid; px a drag on the sheet's grip must go to fold / open it
@@ -45,6 +46,7 @@ const CONFIG={
     dir:'content/E/episodes/', eps:['S1E01'], cuts:['lesson','general','short'],
     host:'https://github.com/aaditya-verma/biology-studio/releases/download/',   // EDIT: video host base URL (D-127 a)
     fixture:'tools/layout-check/fixtures/play-%e-%c.json',
+    zoom:{max:4, dbl:2, keyStep:0.1, tapMs:320, tapPx:24, dragPx:6},   // EDIT (VPZ, D-136): picture zoom 1×–max · double-tap ×dbl · arrows move keyStep of the frame · double-tap window · a move under dragPx is still a tap
     pace:{lesson:'ideas',general:'ideas',short:'watch'},   // EDIT: default pace per cut — Study pace (ideas) for Lessons, Watch for Shorts (D-107); Settings › Study overrides
     cutForLevel:{mbbs:'lesson',general:'general'},          // EDIT: the cut a Level opens first
     fps:30, seekS:5, fakeRate:1                             // EDIT: frame rate for the 1-frame pause rule · ←/→ seek step (s) · fixture clock speed

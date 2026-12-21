@@ -48,6 +48,10 @@ function plWatchHtml(id){const w=plWatchFor(id);
 function plWatchFill(id){plCardMap().then(()=>{const s=$('#lnWatch');if(s&&s.dataset.id===id)s.innerHTML=plWatchHtml(id);});}
 
 /* ---------- pure rules (tested in 91-tests.js) ---------- */
+/* VPZ (D-136): video zoom z = {s, x, y} in frame units (the frame is 1 × 1): translate(x, y) then scale(s) about the top-left. 1×–max; never shows past the picture's edge */
+function plZClamp(z){const s=Math.max(1,z.s);return {s,x:Math.min(0,Math.max(1-s,z.x)),y:Math.min(0,Math.max(1-s,z.y))};}
+function plZAt(z,f,px,py,max){const s=Math.max(1,Math.min(max,z.s*f)),cx=(px-z.x)/z.s,cy=(py-z.y)/z.s;return plZClamp({s,x:px-cx*s,y:py-cy*s});}   // zoom about (px, py): that point stays put
+function plZTap(z,q,px,py){return {x:((px-z.x)/z.s-q.left)/q.width,y:((py-z.y)/z.s-q.top)/q.height};}   // a point on the frame → picture units (q = the picture's box in the frame at 1×, letterbox out)
 function plPace(play){const C=CONFIG.player;if(!play||play.cut==='short'||!(play.ideas&&play.ideas.length))return 'watch';   // Shorts never pause; spec 1 → Watch (C1)
   const s=state&&state.settings.pace;return s==='ideas'||s==='watch'?s:(C.pace[play.cut]||'watch');}
 function plStops(play,pace){if(pace!=='ideas')return [];
@@ -92,7 +96,7 @@ SCREENS.ep=function(v){const E=STR.player,ep=ROUTE.id;plStop();window.PL_READY=n
   .catch(e=>{if(ROUTE.name!=='ep')return;PL.err=e.message;const el=$('#pl');if(el)el.innerHTML=`<h1 tabindex="-1">${esc(ep)}</h1><section class="card"><p><b>${esc(E.soonT)}</b></p><p class="sm mut">${esc(E.soonLead)}</p><a class="btn" href="#lessons">${esc(E.toLessons)}</a></section>`;window.PL_READY=ROUTE.raw;});
 };
 function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=plSv(ep),pace=plPace(play),fx=!!play.fixture,short=cut==='short';
-  Object.assign(PL,{play,ep,cut,fake:fx,stops:plStops(play,pace),open:null,stopAt:null,delta:null,err:null,cc:state.settings.cc!==false,host:fx?'fixture':CONFIG.player.host});
+  Object.assign(PL,{play,ep,cut,fake:fx,stops:plStops(play,pace),open:null,stopAt:null,delta:null,err:null,z:{s:1,x:0,y:0},zMoved:false,cc:state.settings.cc!==false,host:fx?'fixture':CONFIG.player.host});
   const prevCut=S.cut;S.cut=cut;S.opens=(S.opens||0)+1;if(!S.t0)S.t0=Date.now();S.tt=Date.now();stSave();
   const N=(play.ideas||[]).length,rd=plReady(play),rung=play.media&&play.media.rungs&&play.media.rungs[0];
   const src=rung?CONFIG.player.host+play.media.tag+'/'+rung.file:'';
@@ -107,8 +111,9 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
     <div class="pl-main">
      <div class="pl-col">
       <div class="pl-stage stage-dark" id="plStage" data-frame="${esc(play.frame)}">
-        ${fx?`<div class="pl-fake" id="plFake" aria-hidden="true"><b>${esc(E.fxStage)}</b><span id="plFakeT"></span><span id="plFakeI" class="xs"></span></div>`
-          :`<video id="plVid" playsinline preload="metadata" src="${esc(src)}"${short?'':' aria-describedby="plTr"'}>${vttSrc?`<track kind="captions" srclang="en" label="English" src="${esc(vttSrc)}"${PL.cc?' default':''}>`:''}</video>`}
+        <div class="pl-view" id="plView" role="group" aria-label="${esc(E.viewL)}">${fx?`<div class="pl-fake" id="plFake" aria-hidden="true"><b>${esc(E.fxStage)}</b><span id="plFakeT"></span><span id="plFakeI" class="xs"></span></div>`
+          :`<video id="plVid" playsinline preload="metadata" src="${esc(src)}"${short?'':' aria-describedby="plTr"'}>${vttSrc?`<track kind="captions" srclang="en" label="English" src="${esc(vttSrc)}"${PL.cc?' default':''}>`:''}</video>`}</div>
+        <button type="button" class="pl-z1 hidden" id="plZ1" data-pl="z1" aria-label="${esc(E.z1L)}" title="${esc(E.z1L)} (0)"><span aria-hidden="true">⟲ 1×</span></button>
         <p class="pl-cc hidden" id="plCC" aria-hidden="true"></p>
         <div class="pl-primer hidden" id="plPrimer"></div>
         <section class="pl-panel hidden" id="plPanel" aria-labelledby="plPanT"></section>
@@ -140,6 +145,7 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
   plSeek(t0);plCcApply();
   if(FLAGS.test&&ROUTE.at){const st=PL.stops.find(s=>s.kind===(ROUTE.at==='check'?'check':'break')&&(ROUTE.at==='check'||!ROUTE.idea||s.id===(plIdeaOf(ROUTE.idea)||{}).id))||PL.stops.find(s=>s.kind===(ROUTE.at==='check'?'check':'break'));
     if(st){plSeek(st.at);plStopHere(st,st.at);}}   // layout-check: open the panel / a Check without playing
+  plZInput($('#plView'));plZApply();
   plUi(true);window.PL_READY=ROUTE.raw;
 }
 const plIdeaOf=q=>(PL.play&&PL.play.ideas||[]).find(x=>x.id===q||x.id.endsWith('.'+q));
@@ -218,7 +224,7 @@ function plUi(force){const m=PL.media,play=PL.play;if(!m||!play||!plAlive())retu
   if(k!==PL.lastK){PL.lastK=k;const sd=$('.pl-side'),g0=$('#plTr .pl-grp[data-k="'+k+'"]');if(sd&&g0&&getComputedStyle(sd).overflowY!=='visible')sd.scrollTo({top:Math.max(0,g0.offsetTop-8),behavior:'auto'});}   // the rail keeps the current idea in view (G-Art NIT)
   $$('#plTr .pl-grp').forEach(g=>{const on=+g.dataset.k===k;g.classList.toggle('on',on);const jb=g.querySelector('[data-pl=jump]');if(jb){if(on)jb.setAttribute('aria-current','true');else jb.removeAttribute('aria-current');}});$$('#plStage ~ .pl-ctl .pl-tick,#plCtl .pl-tick').forEach(x=>x.classList.toggle('on',+x.dataset.k<=k));
   if(PL.fake){const ft=$('#plFakeT'),fi=$('#plFakeI');if(ft)ft.textContent=plFmt(t)+' / '+plFmt(play.duration);if(fi)fi.textContent=k>=0?E.ideaN(k+1,play.ideas.length)+' · '+play.ideas[k].title:'';}
-  const cc=$('#plCC');if(cc){const on=PL.fake&&PL.cc&&!PL.open&&!!line&&play.cut!=='short';cc.classList.toggle('hidden',!on);cc.textContent=on?line.text:'';}
+  const cc=$('#plCC');if(cc){const on=(PL.fake||PL.z.s>1.001)&&PL.cc&&!PL.open&&!!line&&play.cut!=='short';cc.classList.toggle('hidden',!on);cc.textContent=on?line.text:'';}
   plPrimerUi(t);
   if(dbgOn('player'))DBG.player=plDbgLine();
   if(force||now-(PL.tick||0)>5000){PL.tick=now;if(!m.paused)plSave();}}
@@ -227,7 +233,7 @@ function plPrimerUi(t){const P=PL.play&&PL.play.primer,box=$('#plPrimer');if(!bo
   if(!box.classList.contains('hidden'))return;const E=STR.player;
   box.innerHTML=`<p class="xs">${esc(E.primerT)}</p><div class="pl-pchips">${P.parts.map(q=>`<a class="btn sm" href="#card=${esc(q.card)}">${esc(q.term)}</a>`).join('')}</div>${plCanSkip(PL.play)?`<button type="button" class="btn pri sm" data-pl="skip">${esc(E.skip)}</button>`:''}`;
   box.classList.remove('hidden');plLive(E.primerT+(plCanSkip(PL.play)?' '+E.skip:''));}
-function plCcApply(){const m=PL.media;if(!m||PL.fake)return;const on=PL.cc&&!PL.open;for(const tr of m.textTracks||[])tr.mode=on?'showing':'hidden';}
+function plCcApply(){const m=PL.media;if(!m||PL.fake)return;const on=PL.cc&&!PL.open&&!(PL.z&&PL.z.s>1.001);for(const tr of m.textTracks||[])tr.mode=on?'showing':'hidden';}
 function plLive(s){const l=$('#plLive');if(l){l.textContent='';setTimeout(()=>{l.textContent=s;},30);}}
 function plDbgLine(){const m=PL.media,p=PL.play;if(!m||!p)return '';let buf=0;try{const b=m.buffered;for(let i=0;i<b.length;i++)if(b.start(i)<=m.currentTime&&m.currentTime<=b.end(i))buf=b.end(i)-m.currentTime;}catch(_){}
   const k=plIdeaAt(p,m.currentTime),nx=PL.stops.find(s=>s.at>m.currentTime+1e-3);
@@ -238,7 +244,7 @@ function plDbgLine(){const m=PL.media,p=PL.play;if(!m||!p)return '';let buf=0;tr
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');
   if(!b){const st=e.target.closest('#plStage');if(st&&PL.open&&PL.open.kind==='check'&&PL.open.c.kind==='spatial'&&!e.target.closest('#plPanel,#plPrimer')){   // spatial Check: a tap on the held frame
-      const c=PL.open.c,q=plPic(),bx=c.region&&c.region.box;if(!q||!bx)return;const x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height;
+      const c=PL.open.c,q=plPic(),bx=c.region&&c.region.box;if(!q||!bx)return;const {x,y}=plZTap(PL.z,q,(e.clientX-q.fr.left)/q.fr.width,(e.clientY-q.fr.top)/q.fr.height);   // VPZ: through the zoom
       if(x<0||x>1||y<0||y>1){dlog('player','tap off the picture',x.toFixed(3),y.toFixed(3));return;}   // a stray tap (letterbox, panel edge) is not an answer
       plAnswer(x>=bx[0]&&x<=bx[2]&&y>=bx[1]&&y<=bx[3]?c.answer:-1,'tap '+x.toFixed(3)+','+y.toFixed(3));}
     return;}
@@ -251,6 +257,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');
   if(a==='jump'){const d=PL.play.ideas[+b.dataset.k];if(d){plSeek(d.start);ROUTE.idea=d.id;delete ROUTE.t;delete ROUTE.at;plAddr();}return;}
   if(a==='cc'){PL.cc=!PL.cc;state.settings.cc=PL.cc;state.settings.t=Date.now();stSave();b.setAttribute('aria-pressed',PL.cc);plCcApply();plUi(true);return;}
   if(a==='fs'){plFull();return;}
+  if(a==='z1'){plZSet({s:1,x:0,y:0});plFocusPlay();return;}
   if(a==='cut'){go({name:'ep',id:PL.ep,cut:b.dataset.c},{replace:true});return;}
   if(a==='pace'){state.settings.pace=b.dataset.p;state.settings.t=Date.now();stSave();const t=m?m.currentTime:0;go({name:'ep',id:PL.ep,cut:PL.cut,t:+t.toFixed(1)},{replace:true});return;}
   if(a==='fix'){const f=$('#plFix');if(!f)return;const on=f.classList.toggle('hidden');b.setAttribute('aria-expanded',!on);if(!on){if(m)m.pause();$('#plFixW').textContent=plWhere();$('#plFixN').focus();}return;}
@@ -270,6 +277,8 @@ document.addEventListener('keydown',e=>{if(ROUTE.name!=='ep'||!PL.media||e.ctrlK
   const m=PL.media,k=e.key,brk=PL.open&&PL.open.kind==='break',chk=PL.open&&PL.open.kind==='check',btn=tg&&tg.matches&&tg.matches('button,a');
   if(chk&&(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown')&&tg.closest&&tg.closest('#plPanel .pl-chips')){e.preventDefault();   // arrows move between the chips; a Check never closes by itself
     const cs=[...$$('#plPanel [data-pl=ans]')],i=cs.indexOf(tg),d=k==='ArrowLeft'||k==='ArrowUp'?-1:1;if(i>=0)cs[(i+d+cs.length)%cs.length].focus();return;}
+  if(k==='+'||k==='='){e.preventDefault();plZKey(1.25);return;}if(k==='-'){e.preventDefault();plZKey(0.8);return;}if(k==='0'&&PL.z.s>1.001){e.preventDefault();plZSet({s:1,x:0,y:0});return;}   // VPZ: zoom keys, about the centre (focus moves only if the focused chip/frame hides — plZApply, G-A11y #3)
+  if(tg.id==='plView'&&PL.z.s>1.001&&k.startsWith('Arrow')){e.preventDefault();const d=CONFIG.player.zoom.keyStep;plZSet({...PL.z,x:PL.z.x+(k==='ArrowLeft'?-d:k==='ArrowRight'?d:0),y:PL.z.y+(k==='ArrowUp'?-d:k==='ArrowDown'?d:0)});return;}   // the focused, zoomed picture: plain arrows move it that way, as a drag does (the viewer needs Shift: its plain arrows turn)
   if(chk&&(k==='ArrowLeft'||k==='ArrowRight'))return;
   if(tg.id==='plRange'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();plSeek(m.currentTime+(k==='ArrowLeft'?-1:1)*CONFIG.player.seekS);return;}
   if(tg.id==='plRange'&&(k==='PageUp'||k==='PageDown')&&(PL.play.ideas||[]).length){e.preventDefault();const I=PL.play.ideas,j=Math.max(0,plIdeaAt(PL.play,m.currentTime))+(k==='PageUp'?-1:1);if(I[j])plSeek(I[j].start);return;}
@@ -284,9 +293,38 @@ function plFull(){const st=$('#plStage');if(!st)return;if(document.fullscreenEle
   (st.requestFullscreen?st.requestFullscreen():Promise.reject()).then(()=>{try{if(PL.cut!=='short')screen.orientation.lock('landscape').catch(()=>{});}catch(_){}}).catch(()=>toast(STR.player.fsNo));}
 addEventListener('hashchange',()=>{if(PL.media&&!/^#?ep=/.test(location.hash))plSave(),plStop();});   // leaving the player: no clock or frame chain left running
 /* the picture's box on screen: the video (or fake stage) minus its letterbox — a spatial Check's tap box is in picture units */
-function plPic(){const el=$('#plVid')||$('#plFake');if(!el)return null;const r=el.getBoundingClientRect(),v=$('#plVid');
+function plPic(){const el=$('#plView');if(!el)return null;const r=el.getBoundingClientRect(),v=$('#plVid');   // VPZ: the frame (never transformed); the picture box in frame units, at 1×
   const ar=v&&v.videoWidth?v.videoWidth/v.videoHeight:(PL.cut==='short'?9/16:16/9);if(!r.width||!r.height)return null;
-  let w=r.width,h=r.height;if(w/h>ar)w=h*ar;else h=w/ar;return {left:r.left+(r.width-w)/2,top:r.top+(r.height-h)/2,width:w,height:h};}
+  let w=r.width,h=r.height;if(w/h>ar)w=h*ar;else h=w/ar;return {fr:r,left:(r.width-w)/2/r.width,top:(r.height-h)/2/r.height,width:w/r.width,height:h/r.height};}
+/* VPZ (D-136, VPZ.q1): zoom + move the picture — pinch, Ctrl+scroll (plain scroll once zoomed), double-tap (2× about the point; at > 1× back to 1×),
+   one finger / mouse drag moves when zoomed (no turn in a video), keys + − 0 and arrows on the focused picture. Zoom stays through play and pause;
+   captions, primer, panel and the 1× chip are outside the frame, unzoomed. A spatial Check: taps answer, so double-tap zoom is off (pinch / scroll stay) */
+function plZSet(z,say){const was=PL.z.s;PL.z=plZClamp(z);plZApply();const on=PL.z.s>1.001;
+  if(say||(was>1.001)!==on)plLive(on?STR.player.zoomed(PL.z.s):STR.player.zoomOff);
+  dlog('player','zoom',PL.z.s.toFixed(2),'origin',(-PL.z.x).toFixed(3)+','+(-PL.z.y).toFixed(3));}
+function plZApply(){const v=$('#plView'),el=v&&v.firstElementChild,b=$('#plZ1'),z=PL.z,on=z.s>1.001;if(!v||!el)return;
+  el.style.transform=on?`translate(${(z.x*100).toFixed(3)}%,${(z.y*100).toFixed(3)}%) scale(${z.s.toFixed(4)})`:'';   // % of the element = of the frame: a resize or rotate keeps the same view
+  v.classList.toggle('zoomed',on);if(on)v.tabIndex=0;else v.removeAttribute('tabindex');if(b)b.classList.toggle('hidden',!on);
+  if(!on&&(document.activeElement===v||document.activeElement===b))plFocusPlay();if(PL.zOn!==on){PL.zOn=on;plCcApply();plUi(true);}}   // G-Eng #4: captions switch only when 1× is crossed — no forced UI pass (and save) on every pinch move   // G-A11y #2: a hiding chip or frame hands focus to Play
+function plZInput(v){if(!v)return;const C=CONFIG.player.zoom,P=new Map();let tap=null;
+  const at=(e,r)=>[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+  v.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(!P.size)PL.zMoved=false;P.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});
+    if(PL.z.s>1.001||P.size>1)try{v.setPointerCapture(e.pointerId);}catch(_){}});
+  v.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const r=v.getBoundingClientRect();if(!r.width)return;
+    if(P.size===1&&PL.z.s>1.001){if(!PL.zMoved&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>C.dragPx)PL.zMoved=true;if(PL.zMoved)plZSet({...PL.z,x:PL.z.x+(e.clientX-p.x)/r.width,y:PL.z.y+(e.clientY-p.y)/r.height});}
+    else if(P.size===2){const o=[...P.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);PL.zMoved=true;
+      let z={...PL.z,x:PL.z.x+(e.clientX-p.x)/2/r.width,y:PL.z.y+(e.clientY-p.y)/2/r.height};if(d0>10)z=plZAt(z,d1/d0,((e.clientX+o.x)/2-r.left)/r.width,((e.clientY+o.y)/2-r.top)/r.height,C.max);plZSet(z);}
+    p.x=e.clientX;p.y=e.clientY;});
+  const up=e=>{const p=P.get(e.pointerId);P.delete(e.pointerId);if(!p||e.type!=='pointerup'||P.size||PL.zMoved)return;   // a drag or pinch is never a tap
+    const now=performance.now();if(tap&&now-tap.t<C.tapMs&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<C.tapPx){tap=null;
+      if(PL.open&&PL.open.kind==='check'&&PL.open.c.kind==='spatial')return;const r=v.getBoundingClientRect();
+      if(PL.z.s>1.001)plZSet({s:1,x:0,y:0});else{const [x,y]=at(e,r),s=Math.min(C.max,C.dbl);plZSet({s,x:0.5-x*s,y:0.5-y*s});}}   // 2× with the tapped point brought to the centre (G-A11y #4: a one-pointer way to reach any part — no drag)
+    else tap={t:now,x:e.clientX,y:e.clientY};};
+  v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  const two=e=>{if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault();};v.addEventListener('touchstart',two,{passive:false});v.addEventListener('touchmove',two,{passive:false});   // G-Eng #5: at 1× the page keeps one-finger scroll, but a pinch is never taken over by the browser (no pointercancel mid-pinch)
+  v.addEventListener('click',e=>{if(PL.zMoved){PL.zMoved=false;e.stopPropagation();}},true);   // the click after a drag is not a spatial-Check tap
+  v.addEventListener('wheel',e=>{if(!e.ctrlKey&&PL.z.s<=1.001)return;e.preventDefault();const r=v.getBoundingClientRect(),[x,y]=at(e,r);plZSet(plZAt(PL.z,Math.exp(-e.deltaY*0.0015),x,y,C.max));},{passive:false});}   // 1×: a plain scroll scrolls the page (Ctrl+scroll = trackpad pinch zooms)
+function plZKey(f){plZSet(plZAt(PL.z,f,0.5,0.5,CONFIG.player.zoom.max),true);}
 function plAddr(){if(ROUTE.name!=='ep')return;history.replaceState(history.state,'','#'+hashOf(ROUTE));}   // keep the address current without a new step or a redraw
 addEventListener('pagehide',()=>{if(ROUTE.name==='ep')plSave();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ROUTE.name==='ep')plSave();});

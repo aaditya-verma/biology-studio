@@ -69,6 +69,7 @@ function scViewer(v,S,o={}){
       <ul id="vwDiscL">${disc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
     <canvas class="vw-giz" id="vwGiz" width="88" height="88" role="img" aria-label="${esc(STR.vw.gizmo)}"></canvas>
     <div class="vw-scale" id="vwScale" aria-hidden="true"><i></i><span></span></div>
+    ${o.drill?'':`<button type="button" class="vw-reset hidden" id="vwReset" data-vw="view" data-v="reset" aria-label="${esc(STR.vw.resetChip)}" title="${esc(STR.vw.resetT)}"><span aria-hidden="true">⟲</span><span class="rt" aria-hidden="true"> ${esc(STR.vw.resetChip)}</span></button>`}<p class="sr" id="vwLive" aria-live="polite"></p>
     <p class="vw-msg" id="vwMsg" role="status">${esc(STR.vw.loading3d)}</p>
     <div class="vw-lost hidden" id="vwLost" role="alert"><p>${esc(STR.vw.lost)}</p><button type="button" class="btn" data-vw="relaunch">${esc(STR.vw.relaunch)}</button></div>
   </section>
@@ -161,9 +162,9 @@ function scMount(S,st){
       if(!e.ok){SC.engErr=e.err||'WebGL';throw new Error(SC.engErr);}SC.eng=e;}
     const E=SC.eng;E.onFrame(scOverlay);E.setPan(SC.drill?0:scStart(S).pan);E.setShift(SC.drill?(SC.drill.shift??(SC.drill.type==='label'?CONFIG.viewer.drillShift:0)):scShift0(S));   // drills: the subject sits below the stamp + notes plate (G-Art); phone: the scene's start framing (L1F)
     const trace=scTr()?scTr().trace:null;   // V3: the marked cell only in its trace drill (never Try it)
-    if(SC.cur!==S.id){E.setScene(S,{day:st.day,layersOn:st.layersOn,opac:st.opac,cut:st.cut,az:st.az,el:st.el,zoom:st.zoom??scStart(S).zoom,trace});SC.cur=S.id;}else{E.setTokens();if((E.state().trace||null)!==trace){E.setTrace(trace);dlog('viewer','trace',trace||'off');}if(Math.abs(E.state().day-st.day)>1e-6)E.setDay(st.day);}
+    if(SC.cur!==S.id){E.setScene(S,{day:st.day,layersOn:st.layersOn,opac:st.opac,cut:st.cut,az:st.az,el:st.el,zoom:st.zoom??scStart(S).zoom,tgt:st.tgt,trace});SC.cur=S.id;}else{E.setTokens();if((E.state().trace||null)!==trace){E.setTrace(trace);dlog('viewer','trace',trace||'off');}if(Math.abs(E.state().day-st.day)>1e-6)E.setDay(st.day);}
     if(dbgOn('viewer')&&S.debug!==true)E.setDebug(!!SC.dbgBoxes);
-    if(SC.ro)SC.ro.disconnect();SC.ro=new ResizeObserver(()=>{const r=host.getBoundingClientRect();E.resize(r.width,r.height);if(SC.ready&&scFitOk(S))scFit(S);});SC.ro.observe(host);   // rotate / resize: a new stage size refits (G-Eng r1 #1)
+    if(SC.ro)SC.ro.disconnect();SC.ro=new ResizeObserver(()=>{const r=host.getBoundingClientRect();E.resize(r.width,r.height);if(SC.ready&&scFitOk(S))scFit(S);if(SC.ready&&r.width&&r.height&&E.atHome&&!E.atHome())vzKeep();});SC.ro.observe(host);   // rotate / resize: a new stage size refits (G-Eng r1 #1); a moved view is clamped again (VPZ G-Eng #1)
     const r=host.getBoundingClientRect();E.resize(r.width,r.height);
     const opened=SC.mountNav!==HIST.seq;SC.mountNav=HIST.seq;   // V5LF: the first mount after a route change is an open; a re-render (theme, OS dark mode, settings, measure) is not
     if(scFitOk(S))scFit(S,opened);   // U3b: a fresh start view frames the model (≥ 50 % of the stage's width or height, every class); stills keep the scene's own camera (C11 compares geometry, not framing)
@@ -186,7 +187,8 @@ const scZoomed=()=>{const S=scCur();if(S&&SC.st[S.id])SC.st[S.id].zoomed=true;};
 const scFitKey=S=>{const st=$('#vwStage');return S.id+'|'+DEV.cls+'|'+(st?Math.round(st.clientWidth)+'x'+Math.round(st.clientHeight):'')+'|'+getComputedStyle(document.documentElement).fontSize;};   // + text size: the notes plate wraps more at 200 %   // per stage size: the full viewer and a card's Try it differ, rotate refits
 function scZoom0(S){const f=SC.fit&&SC.fit[scFitKey(S)];return f?f.zoom:scStart(S).zoom;}
 function scShift0(S){const f=SC.fit&&SC.fit[scFitKey(S)];return f?f.shift:scStart(S).shift;}
-function scFit(S,fresh){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!stage)return;const key=scFitKey(S),F=CONFIG.viewer.fit,fit=SC.fit||(SC.fit={});{const ks=Object.keys(fit);if(ks.length>40)delete fit[ks[0]];}
+function scFit(S,fresh){const E=SC.eng;const t0=E&&E.setTarget?E.state().tgt:null;if(t0)E.setTarget(null);try{scFit0(S,fresh);}finally{if(t0)E.setTarget(t0);}}   // VPZ: the start framing is measured about the scene origin, whatever the learner moved
+function scFit0(S,fresh){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!stage)return;const key=scFitKey(S),F=CONFIG.viewer.fit,fit=SC.fit||(SC.fit={});{const ks=Object.keys(fit);if(ks.length>40)delete fit[ks[0]];}
   if(fit[key]&&!(fresh&&Math.abs(fit[key].day-E.state().day)>1e-6)){E.setShift(fit[key].shift);E.view(null,null,fit[key].zoom);return;}
   const W=stage.clientWidth,H=stage.clientHeight,c=S.camera,ss=scStart(S),was=E.state(),z0=ss.zoom,s0=ss.shift,box=()=>{const P=E.outline();if(!P||P.length<3)return null;const xs=P.map(p=>p.x),ys=P.map(p=>p.y);return {l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};};
   E.view(c.azimuth_deg,c.elevation_deg,z0);E.setShift(s0);   // measure at the scene's own start view, whatever the learner turned it to
@@ -199,14 +201,14 @@ function scFit(S,fresh){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!s
   dlog('viewer','start framing',key,'zoom',z0.toFixed(2),'→',z.toFixed(2),'shift',s0.toFixed(2),'→',sh.toFixed(2),'model',Math.round(fw*100)+'%×'+Math.round(fh*100)+'%');}
 /* U3b: true while the stage shows the scene's own start view (no drill, camera angles + zoom untouched) — the layout audit's frame-small check */
 function scAtStart(){const S=scCur(),E=SC.eng;if(!S||!E||SC.drill)return false;const s=E.state();
-  return Math.abs(s.az-S.camera.azimuth_deg)<0.5&&Math.abs(s.el-S.camera.elevation_deg)<0.5&&Math.abs(s.zoom-scZoom0(S))<1e-3;}
+  return Math.abs(s.az-S.camera.azimuth_deg)<0.5&&Math.abs(s.el-S.camera.elevation_deg)<0.5&&Math.abs(s.zoom-scZoom0(S))<1e-3&&(!E.atHome||E.atHome());}
 /* L1F: start framing. Phone portrait uses the scene's camera.phone {zoom, shift} (scene-spec §3) while the learner has not zoomed; other classes 1 / 0 */
 function scStart(S){const p=DEV.cls==='dev-p'&&S.camera&&S.camera.phone,c=(v,a,b)=>Math.max(a,Math.min(b,+v||0));return p?{zoom:c(p.zoom||1,1,4),shift:c(p.shift,0,0.3),pan:c(p.pan,-0.3,0.3)}:{zoom:1,shift:0,pan:0};}
 /* L1F (T8): a drill on a scene with a ruler opens with the embryo + the whole ruler clear of the stamp, notes plate, gizmo and scale bar
    (scene-spec §8a): zoom out if needed, then move the subject into the free band. Only while the view is still the drill's start view;
    the result becomes the drill's Start view (SC.frames keeps it per drill, so a re-render or rotate reuses it once the learner has turned). */
 function scFrameDrill(){const E=SC.eng,d=SC.drill,stage=$('#vwStage');if(!E||!d||!stage)return;const memo=(SC.frames||(SC.frames={}))[d.key],st=E.state(),h=d.home;
-  const atHome=Math.abs(st.az-h.az)<0.5&&Math.abs(st.el-h.el)<0.5&&Math.abs(st.zoom-(memo?memo.zoom:d.zoom0))<1e-3;
+  const atHome=Math.abs(st.az-h.az)<0.5&&Math.abs(st.el-h.el)<0.5&&Math.abs(st.zoom-(memo?memo.zoom:d.zoom0))<1e-3&&(!E.atHome||E.atHome());
   if(!atHome){if(memo){d.shift=memo.shift;d.home={...h,zoom:memo.zoom};E.setShift(memo.shift);}return;}
   E.setShift(0);E.view(null,null,d.zoom0);let b=E.screenBox();
   if(d.trace&&b){const d0=st.day,P=[];for(const k of d.steps){E.setDay(k);const a=E.anchors(false)['tracer-'+d.trace];if(a)P.push(a.s);}E.setDay(d0);   // V3 (G-Art): frame the cell's whole path (every key day) + room around it, so its layers read
@@ -224,7 +226,7 @@ function scFrameDrill(){const E=SC.eng,d=SC.drill,stage=$('#vwStage');if(!E||!d|
   d.shift=sh;d.home={...h,zoom:z};SC.frames[d.key]={zoom:z,shift:sh};{const ks=Object.keys(SC.frames);if(ks.length>20)delete SC.frames[ks[0]];}   // keep the last 20 (G-Eng nit)
   E.setShift(sh);E.view(null,null,z);scSave();
   dlog('viewer','drill framed',d.key,'zoom',z.toFixed(2),'shift',sh.toFixed(2),'free',Math.round(top)+'–'+Math.round(bot));}
-function scSave(){const S=scCur();if(!S||!SC.eng)return;const {trace,...st}=SC.eng.state();Object.assign(SC.st[S.id],st);}   // V3: the marked cell is the drill's, never saved into the scene's view (Try it)
+function scSave(){const S=scCur();if(!S||!SC.eng)return;if(SC.eng.atHome&&!SC.eng.atHome()&&!SC.ptr.size)vzKeep();const {trace,...st}=SC.eng.state();Object.assign(SC.st[S.id],st);}   // V3: the marked cell is the drill's, never saved into the scene's view (Try it)
 function scCur(){const id=ROUTE.name==='scene'?ROUTE.id:ROUTE.name==='card'?SC.inline:null;return id?SC.loaded[id]||null:null;}
 
 /* day: stamp, slider, address (replaceState: scrubbing never floods history) */
@@ -273,7 +275,8 @@ function scOverlay(){
   const sp=$('#vwStamp');if(sp)stage.style.setProperty('--stamp-h',sp.offsetHeight+'px');   // the notes plate sits under the stamp's real height (a wrapped stamp never covers it — CI fonts, V2)
   const W=stage.clientWidth,H=stage.clientHeight,A=E.anchors(!SC.drill||SC.drill.labels),st=E.state(),day=st.day;   // occlusion raycasts only when labels can show (G-Eng)
   const rel=el=>{if(!el||el.offsetParent===null)return null;const a=el.getBoundingClientRect(),b=stage.getBoundingClientRect();return {l:a.left-b.left-4,t:a.top-b.top-4,r:a.right-b.left+4,b:a.bottom-b.top+4};};
-  const blocked=['#vwStamp','#vwDisc','#vwGiz','#vwScale'].map(s=>rel($(s))).filter(Boolean),placed=[],lines=[],seen=[];
+  {const rb=$('#vwReset');if(rb){const hide=!!SC.drill||(!E.atHome||E.atHome())&&Math.abs(st.zoom-scZoom0(S))<1e-3;if(hide&&document.activeElement===rb)$('#vwStage').focus({preventScroll:true});rb.classList.toggle('hidden',hide);}}   // VPZ: Reset view shows once the view is moved or zoomed
+  const blocked=['#vwStamp','#vwDisc','#vwGiz','#vwScale','#vwReset'].map(s=>rel($(s))).filter(Boolean),placed=[],lines=[],seen=[];
   /* V5a part 2 (owner phone test): when the page scrolls, the sticky header covers the stage's top — that band is an obstacle, and a structure
      under it gets no label (no label clipped by the header). EDIT: the header selector */
   const hdr=$('header.top'),cov=hdr&&hdr.getClientRects().length?Math.max(0,Math.min(H,hdr.getBoundingClientRect().bottom-stage.getBoundingClientRect().top)):0;
@@ -377,27 +380,44 @@ function scGizmo(D){
 
 /* ---------- input: touch + mouse + keys (§2 rule 5) ---------- */
 function scPointer(cv){
-  cv.addEventListener('pointerdown',e=>{const st=$('#vwStage');if(st&&document.activeElement!==st)st.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);SC.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});scStop();});
+  /* VPZ (D-136, VPZ.q2): 1 finger / left-drag turns · right-, middle- or Shift+drag moves (pan) · two fingers pinch AND move together */
+  cv.addEventListener('pointerdown',e=>{const st=$('#vwStage');if(st&&document.activeElement!==st)st.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);
+    SC.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pan:e.pointerType==='mouse'&&(e.button===1||e.button===2||e.shiftKey)});if(e.button===1)e.preventDefault();scStop();});   // middle button: no autoscroll
+  cv.addEventListener('contextmenu',e=>e.preventDefault());   // right-drag moves the view
+  cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault();});cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault();});   // Windows: no middle-button autoscroll (G-Eng nit)
   cv.addEventListener('pointermove',e=>{const p=SC.ptr.get(e.pointerId),E=SC.eng;if(!E)return;
     if(!p){if(e.pointerType==='mouse')scHover(e);return;}
-    if(SC.ptr.size===1){E.orbitBy(-(e.clientX-p.x)*0.45,(e.clientY-p.y)*0.45);}
-    else if(SC.ptr.size===2){const o=[...SC.ptr.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(d0>10){E.zoomBy(d1/d0);scZoomed();}}
+    if(SC.ptr.size===1){if(p.pan){if(p.go||(p.go=Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>3))vzPan(e.clientX-p.x,e.clientY-p.y);}else E.orbitBy(-(e.clientX-p.x)*0.45,(e.clientY-p.y)*0.45);}
+    else if(SC.ptr.size===2){const o=[...SC.ptr.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y),r=cv.getBoundingClientRect();
+      const dr=SC.drift||(SC.drift=[0,0]);dr[0]+=(e.clientX-p.x)/2;dr[1]+=(e.clientY-p.y)/2;vzPan((e.clientX-p.x)/2,(e.clientY-p.y)/2,Math.hypot(dr[0],dr[1])<8);if(d0>10)vzZoomAt(d1/d0,(e.clientX+o.x)/2-r.left,(e.clientY+o.y)/2-r.top);}   // the midpoint moves half as far as one finger; the zoom keeps the point between the fingers
     p.x=e.clientX;p.y=e.clientY;});
-  const up=e=>{SC.ptr.delete(e.pointerId);scSave();if(!SC.ptr.size)scOverlay();};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);   // G-Eng r2: the drag hold ends — labels placed off the model again
+  const up=e=>{SC.ptr.delete(e.pointerId);SC.drift=null;scSave();if(!SC.ptr.size){scOverlay();if(SC.moved){SC.moved=false;vzSay(STR.vw.moved);}}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);   // G-Eng r2: the drag hold ends — labels placed off the model again
   cv.addEventListener('pointerleave',()=>{if(SC.hoverEl)SC.hoverEl.classList.add('hidden');});
-  cv.addEventListener('wheel',e=>{if(!SC.eng)return;e.preventDefault();SC.eng.zoomBy(Math.exp(-e.deltaY*0.0015));scZoomed();clearTimeout(SC.wt);SC.wt=setTimeout(scSave,200);},{passive:false});
-  cv.addEventListener('dblclick',()=>{if(SC.drill&&SC.drill.home&&SC.eng){const h=SC.drill.home;SC.eng.view(h.az,h.el,h.zoom);scSave();return;}scView('reset');});   // in a drill: back to its start view (G-Eng)
+  cv.addEventListener('wheel',e=>{if(!SC.eng)return;e.preventDefault();const r=cv.getBoundingClientRect();vzZoomAt(Math.exp(-e.deltaY*0.0015),e.clientX-r.left,e.clientY-r.top);clearTimeout(SC.wt);SC.wt=setTimeout(scSave,200);},{passive:false});   // VPZ: zooms about the cursor
+  cv.addEventListener('dblclick',e=>{const E=SC.eng;if(!E)return;if(SC.drill&&SC.drill.home){scDrillHome();return;}   // in a drill: back to its start view (G-Eng)
+    const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(E.pick(x,y)){vzZoomAt(CONFIG.viewer.pan.dbl,x,y);vzPan(r.width/2-x,r.height/2-y);SC.moved=false;scSave();return;}scView('reset');});   // VPZ: on the model ×2 there, and that point comes to the centre (G-A11y #4: a one-pointer way to move — no drag); on empty stage: Reset view
 }
+function scDrillHome(){const h=SC.drill&&SC.drill.home,E=SC.eng;if(!h||!E)return;if(E.setTarget)E.setTarget(null);E.view(h.az,h.el,h.zoom);scSave();}
+/* VPZ (D-136): pan + zoom-to-point. Pure math (appTests): fr = the engine's frustum {l,r,t,b,W,H} in camera-plane units about its target. */
+function vzPivot(fr,z0,z1,sx,sy){const k=1-z0/z1;return [(fr.l+sx/fr.W*(fr.r-fr.l))*k,(fr.t-sy/fr.H*(fr.t-fr.b))*k];}   // the target move that keeps the point under (sx, sy) still while the zoom goes z0 → z1
+function vzPx(fr,dx,dy){const u=(fr.r-fr.l)/fr.W;return [-dx*u,dy*u];}   // a drag of (dx, dy) px: the model follows the finger
+function vzClamp(b,W,H,f){const ax=(l,r,S)=>{const need=f*Math.min(r-l,S),ov=Math.min(r,S)-Math.max(l,0);return ov>=need-0.5?0:((l+r)/2<S/2?1:-1)*(need-ov);};return b?[ax(b.l,b.r,W),ax(b.t,b.b,H)]:[0,0];}   // px to move the model so ≥ f of its screen box stays on the stage
+function vzPan(dx,dy,quiet){const E=SC.eng;if(!E||!E.frustum||(!dx&&!dy))return;const [du,dv]=vzPx(E.frustum(),dx,dy);E.moveTarget(du,dv);vzKeep();if(!quiet)SC.moved=true;scZoomed();}   // quiet: a pinch's midpoint jitter (G-A11y #5: no "View moved" after a pure zoom)   // st.zoomed: a moved view is the learner's own — no refit (draft §3.7)
+function vzZoomAt(f,sx,sy){const E=SC.eng;if(!E||!E.frustum){if(E)E.zoomBy(f);scZoomed();return;}const z0=E.state().zoom,[lo,hi]=E.zoomLimits,z1=Math.max(lo,Math.min(hi,z0*f));scZoomed();if(Math.abs(z1-z0)<1e-9)return;
+  const fr=E.frustum();if(sx==null){sx=fr.W/2;sy=fr.H/2;}const [du,dv]=vzPivot(fr,z0,z1,sx,sy);E.moveTarget(du,dv);E.zoomBy(z1/z0);vzKeep();
+  dlog('viewer','zoom',z0.toFixed(2),'→',z1.toFixed(2),'pivot',Math.round(sx)+','+Math.round(sy),'target',E.state().tgt.map(v=>v.toFixed(3)).join(' '));}
+function vzKeep(){const E=SC.eng,b=E.screenBox&&E.screenBox();if(!b)return;const [cx,cy]=vzClamp(b,b.W,b.H,CONFIG.viewer.pan.minIn);if(!cx&&!cy)return;const [du,dv]=vzPx(E.frustum(),cx,cy);E.moveTarget(du,dv);dlog('viewer','clamp hit',Math.round(cx),Math.round(cy),'target',E.state().tgt.map(v=>v.toFixed(3)).join(' '));}
+function vzSay(s){const l=$('#vwLive');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=s;},30);}
 function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.drill||(SC.runOff&&ROUTE.name==='card'))return;   // hover names a structure: never in a drill (it would answer it)
   const r=SC.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,id=E.pick(x,y);
   if(!id){el.classList.add('hidden');return;}const l=S.layers.find(q=>q.id===id);el.textContent=l?l.label:id;el.classList.remove('hidden');
   el.style.transform=`translate(${Math.round(Math.min(x+14,r.width-el.offsetWidth-6))}px,${Math.round(Math.max(6,y-el.offsetHeight-10))}px)`;}
 function scView(k){const S=scCur(),E=SC.eng;if(!S||!E)return;const c=S.camera,V={three:[c.azimuth_deg,c.elevation_deg],top:[-90,89],side:[-90,0],cut:null,reset:[c.azimuth_deg,c.elevation_deg]}[k];
   let t=V;if(k==='cut'){const cu=E.state().cut;t=cu.axis==='x'?[180,20]:[-90,20];}
-  if(k==='reset'&&SC.st[S.id]){SC.st[S.id].zoomed=false;if(scFitOk(S))scFit(S);if(!SC.drill)E.setShift(scShift0(S));}   // Reset view: back to the start framing for this stage size
-  const z=k==='reset'?scZoom0(S):null,s0=E.state();if(motionReduced()){E.view(t[0],t[1],z);scSave();return;}
+  if(k==='reset'&&SC.st[S.id]){clearTimeout(SC.kt);SC.st[S.id].zoomed=false;if(scFitOk(S))scFit(S);if(!SC.drill)E.setShift(scShift0(S));vzSay(STR.vw.resetDone);if(document.activeElement===$('#vwReset'))$('#vwStage').focus({preventScroll:true});}   // G-A11y #1: the chip hides — focus stays in the viewer   // Reset view: back to the start framing for this stage size (+ VPZ: the target goes home)
+  const z=k==='reset'?scZoom0(S):null,s0=E.state(),g0=k==='reset'&&s0.tgt&&E.setTarget?s0.tgt:null;if(motionReduced()){if(g0)E.setTarget(null);E.view(t[0],t[1],z);scSave();return;}
   const a0=s0.az,e0=s0.el,da=((t[0]-a0+540)%360)-180,de=t[1]-e0,z0=s0.zoom,T0=performance.now(),dur=CONFIG.viewer.tweenMs;
-  const step=n=>{const u=Math.min(1,(n-T0)/dur),k2=u*u*(3-2*u);E.view(a0+da*k2,e0+de*k2,z!=null?z0+(z-z0)*k2:null);if(u<1)requestAnimationFrame(step);else scSave();};requestAnimationFrame(step);}
+  const step=n=>{const u=Math.min(1,(n-T0)/dur),k2=u*u*(3-2*u);if(g0)E.setTarget(u<1?g0.map(v=>v*(1-k2)):null);E.view(a0+da*k2,e0+de*k2,z!=null?z0+(z-z0)*k2:null);if(u<1)requestAnimationFrame(step);else scSave();};requestAnimationFrame(step);}
 function scPlay(){const S=scCur();if(!S)return;if(SC.playing){scStop();return;}const tr=scTr(),K=tr?tr.steps.map(day=>({day})):S.days,d1=K[K.length-1].day;let d=SC.st[S.id].day;if(d>=d1-0.05)d=K[0].day;   // V3: a trace plays its path (reduced motion: path key to key)
   const b=$('#vwPlay');if(b){b.innerHTML=icon('pause',20);b.setAttribute('aria-label',STR.vw.pause);}const stp=$('#vwStamp');if(stp)stp.setAttribute('aria-live','off');
   if(motionReduced()){scDay(K.find(k=>k.day>=d-0.01).day);SC.playing=setInterval(()=>{if(scCur()!==S){scStop();return;}const cur=SC.st[S.id].day,n=K.find(k=>k.day>cur+0.01);if(!n){scStop();return;}scDay(n.day);},CONFIG.viewer.stepMs);return;}
@@ -428,9 +448,9 @@ document.addEventListener('click',e=>{
   if(a==='labels'){SC.labels=!SC.labels;b.setAttribute('aria-checked',SC.labels);scOverlay();return;}
   if(a==='cut'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setCut({on});const cs=$('#vwCut');if(cs)cs.disabled=!on;scSave();return;}
   if(a==='axis'){E.setCut({axis:b.dataset.a});const cs=$('#vwCut');if(cs)cs.setAttribute('aria-valuetext',STR.vw.cutText(b.dataset.a,+cs.value));$$('[data-vw=axis]').forEach(x=>x.setAttribute('aria-current',x===b));scSave();return;}
-  if(a==='view'){scView(b.dataset.v);return;} if(a==='zin'){E.zoomBy(1.25);scZoomed();scSave();return;} if(a==='zout'){E.zoomBy(0.8);scZoomed();scSave();return;}
+  if(a==='view'){scView(b.dataset.v);return;} if(a==='zin'){vzZoomAt(1.25);scSave();return;} if(a==='zout'){vzZoomAt(0.8);scSave();return;}   // VPZ: about the stage centre
   if(a==='turn'){const d=b.dataset.d,T=CONFIG.viewer.turn;E.orbitBy(d==='l'?-T.az:d==='r'?T.az:0,d==='u'?T.el:d==='d'?-T.el:0);scSave();return;}
-  if(a==='dreset'){if(SC.drill&&SC.drill.home){const h=SC.drill.home;E.view(h.az,h.el,h.zoom);scSave();}return;}
+  if(a==='dreset'){scDrillHome();return;}
   if(a==='lose'){const okL=E.loseContext(800);$('#vwMeasMsg').textContent=okL?STR.vw.loseOk:STR.vw.loseNo;return;}
   if(a==='measure'){scMeasure();return;} if(a==='dbgbox'){SC.dbgBoxes=!SC.dbgBoxes;E.setDebug(SC.dbgBoxes);return;}
   if(a==='mcopy'){const t=$('#vwMeasOut');navigator.clipboard.writeText(t.value).then(()=>{$('#vwMeasMsg').textContent=STR.copied;},()=>{t.select();$('#vwMeasMsg').textContent=STR.copyFail;});}
@@ -444,8 +464,9 @@ document.addEventListener('keydown',e=>{
   if(SC.drill&&(scTr()?['l','L','c','C','0']:['[',']',' ','l','L','c','C','0']).includes(k))return;   // a drill keeps its day, cut and labels (the answer must not be one key away); a trace scrubs its day (V3)
   if(k==='['){e.preventDefault();scStop();scDay(scStep(st.day,-1));}else if(k===']'){e.preventDefault();scStop();scDay(scStep(st.day,1));}
   else if(k===' '&&!e.target.matches('button')){e.preventDefault();scPlay();}
+  else if(onStage&&k.startsWith('Arrow')&&e.shiftKey){e.preventDefault();const P=CONFIG.viewer.pan.keyPx;vzPan(k==='ArrowLeft'?-P:k==='ArrowRight'?P:0,k==='ArrowUp'?-P:k==='ArrowDown'?P:0);scSave();clearTimeout(SC.kt);SC.kt=setTimeout(()=>{SC.moved=false;vzSay(STR.vw.moved);},CONFIG.viewer.pan.sayMs);}   // VPZ: Shift+arrows move the model that way
   else if(onStage&&k.startsWith('Arrow')){e.preventDefault();SC.eng.orbitBy(k==='ArrowLeft'?-10:k==='ArrowRight'?10:0,k==='ArrowUp'?8:k==='ArrowDown'?-8:0);scSave();}
-  else if(k==='+'||k==='='){SC.eng.zoomBy(1.25);scZoomed();scSave();}else if(k==='-'){SC.eng.zoomBy(0.8);scZoomed();scSave();}else if(k==='0'){scView('reset');}
+  else if(k==='+'||k==='='){vzZoomAt(1.25);scSave();}else if(k==='-'){vzZoomAt(0.8);scSave();}else if(k==='0'){scView('reset');}
   else if(k==='l'||k==='L'){$('[data-vw=labels]')?.click();}else if(k==='c'||k==='C'){$('[data-vw=cut]')?.click();}
 });
 
