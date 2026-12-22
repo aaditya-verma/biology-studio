@@ -1,11 +1,12 @@
 # Status — updated 22 Dec 2026
 
-*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Fix · DL2 CI (DL2F, app v44).)*
+*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: Aaditya · `Bio · Fix · S1 schedule rows` · 22 Dec 2026, 13:23 IST
+- Build lock: free (released by `Bio · Fix · S1 schedule rows`, 22 Dec 2026, 14:50 IST; before CI finished, owner override)
 
 ## Now
+- **Season 1 is scheduled (S1S, D-142)** (22 Dec): 80 new rows — S1E02–S1E19 (script · scenes · render · in the app), Lessons only for S1E09, S1E11, S1E13, S1E18, plus **EPT** (tools take any episode) and **C3A–C3C** (the 19 missing cards, after GATE). Scene-ready order, S1E03 first; season done ~12 Mar 2027 (draft estimate). Overlap rule (next episode's scenes while the last renders) is *proposed*. GATE day 1 = 20 Dec, so it ends ~26 Dec. No app code changed.
 - **App v44 — the desktop search box stays wide enough at bigger text (DL2F)** (22 Dec): CI was red on DL2 (search field 34 px on Map at 1440×900, 125 % text); below 11.5 em the "/" hint now drops, so the field keeps 68 px. Nothing else changes. G-Eng + G-A11y pass; full local checks pass.
 - **App v43 — the desktop app fills the window (DL2)** (22 Dec): one search (Ctrl K), a menu with words from 1440 px, a side panel that is never empty. Phones and tablets look as before. G-Eng + G-A11y + G-Art pass. **Your turn: T27** (~10 min; confirms D-140 j).
 - **App v42 — the General and the new Short play in the app (L3F part 2)** (22 Dec): Today › Watch shows **General ▶** (2:41, stops after each idea, two questions) and **Short ▶** (v03, voice Mary). The tap question scores the layer you touch; border taps ask again; the transcript hides the answers until you try. G-Eng + G-Learn pass. DL2's full layout check covers it. **Your turn: T28** (~5 min).
@@ -21,14 +22,15 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 22 Dec; order fixed, dates move):
-- Lock: DL2 [Code] ~23 Dec next → V5b [Code] ~24 Dec → L3F3 [Code] ~24 Dec → XR11B1 [Code] ~25 Dec
-- GPU: R1b [Code] ~22 Dec now
-- You (no lock): H1·T5 [Cowork] ~22 Dec now → H2·T10 [Cowork] ~22 Dec now → K1·T2 [Cowork] ~22 Dec now → +4 more now → GATE [Cowork] ~29 Dec next
-- Critical path: GATE (ends ~29 Dec)
-- Your inputs first: T2 (unblocks 41) · T5 (unblocks 41) · T28 (unblocks 5)
-- Professor (optional, 3): H2b.q1 · K1.q1 · XR11B1.q4
-- Run in: DL2 → Code (takes the build lock: changes app or tools, runs the checks, pushes)
-- Lock: Aaditya · `Bio · Build · DL2 desktop shell` · 22 Dec 2026, 00:41 IST
+- Lock: L3F3 [Code] ~23 Dec next → EPT [Code] ~24 Dec → V5b [Code] ~25 Dec → XR11B1 [Code] ~26 Dec
+- GPU: R1b [Code] ~22 Dec now → S1E03V [Code] ~24 Dec next → S1E03R [Code] ~27 Dec → S1E05V [Code] ~31 Dec → S1E02V [Code] ~1 Jan
+- You (no lock): H1·T5 [Cowork] ~22 Dec now → H2·T10 [Cowork] ~22 Dec now → K1·T2 [Cowork] ~22 Dec now → +5 more now → S1E03P [Cowork] ~23 Dec next → GATE [Cowork] ~27 Dec → S1E05P [Cowork] ~30 Dec → S1E02P [Cowork] ~31 Dec
+- Critical path: GATE (ends ~27 Dec)
+- Your inputs first: T2 (unblocks 121) · T5 (unblocks 121) · M1.q4 (unblocks 79)
+- Professor (optional, 7): H2b.q1 · K1.q1 · XR11B1.q4
+- Run in: L3F3 → Code (takes the build lock: packs play files, runs the checks, pushes) · S1E03V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Lock: free
 <!-- /next:auto -->
-1. Lock lane: **V5b** `Bio · Build · V5b placenta scenes` (scope: `claude/drafts/ch6-8-scenes-draft.md` §1 S-F, S-G, S-H). **L3F3** `Bio · Build · L3F play files (part 3)` (the Lesson; needs R1b to publish it) → **XR11b-1** → **XR11b-2** (Larsen 4e cites, E00–E05 then E06–E08; owner, DSK.q-R11).
-2. GPU lane: **R1b** `Bio · Build · R1b render`; never two GPU steps at once.
+1. Lock lane: **L3F3** `Bio · Build · L3F play files (part 3)` (the Lesson; when R1b publishes it) → **EPT** `Bio · Build · episode tools` (after R1b closes; prompt in master plan §13) → **V5b** `Bio · Build · V5b placenta scenes` (scope: `claude/drafts/ch6-8-scenes-draft.md` §1 S-F, S-G, S-H) → **XR11b-1** → **XR11b-2** (Larsen 4e cites; owner, DSK.q-R11) → **C3A → C3B → C3C** (cards, after GATE).
+2. GPU lane: **R1b** `Bio · Build · R1b render` → **S1E03V** → **S1E03R**; never two GPU steps at once.
+3. No lane: **S1E03P** `Bio · Episode · S1E03 script` (Cowork; prompt in `claude/drafts/s1-schedule-draft.md` §8).
