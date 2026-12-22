@@ -2290,7 +2290,7 @@
    "title": "V5b scenes — sac, placenta, membrane",
    "type": "Build",
    "chat": "Bio · Build · V5b placenta scenes",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["V5a"],
    "unblocks": ["S1E07V"],
    "lock": true,
@@ -2308,6 +2308,7 @@
    ],
    "inputs": [],
    "est": {"chats": 3},
+   "runs": [{"chat": "Bio · Build · V5b placenta scenes", "by": "Aaditya", "start": "2026-12-22 18:27", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clone E:\\Projects\\biology_studio\\repo\\bio-v5b, not repo\\biology-studio; hook on; lock lane, no GPU — R1b queue rendering; owner answers Q8/Q9 in the prompt, Desk 22 Dec 2026); start HEAD f784c7b (= origin/main); I11 paths untouched"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {

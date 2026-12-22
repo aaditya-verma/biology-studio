@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: free (released by `Bio · Fix · S1 schedule rows`, 22 Dec 2026, 14:50 IST; before CI finished, owner override)
+- Build lock: Aaditya · `Bio · Build · V5b placenta scenes` · 22 Dec 2026, 18:27 IST
 
 ## Now
 - **Season 1 is scheduled (S1S, D-142)** (22 Dec): 80 new rows — S1E02–S1E19 (script · scenes · render · in the app), Lessons only for S1E09, S1E11, S1E13, S1E18, plus **EPT** (tools take any episode) and **C3A–C3C** (the 19 missing cards, after GATE). Scene-ready order, S1E03 first; season done ~12 Mar 2027 (draft estimate). Overlap rule (next episode's scenes while the last renders) is *proposed*. GATE day 1 = 20 Dec, so it ends ~26 Dec. No app code changed.
