@@ -1256,6 +1256,18 @@ async def dl2_flows(browser, base, report):
     ok("3D controls: arrow moves to the next tab and shows it alone", st == {"t": "cut", "sel": "true", "vis": ["cut"]}, st)
     ok("no page error on the desktop flows", not errs, errs)
     await ctx.close()
+    for vw, vh in [(1440, 900), (1024, 768), (1920, 1080)]:   # DL2F: the search field keeps the tap size with room for wider CI fonts (CI: 34 px at 1440x900 125 %, Windows 39 px)
+        for text in (100, 125):
+            ctx = await browser.new_context(viewport={"width": vw, "height": vh})
+            await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
+            page = await ctx.new_page(); await page.goto(f"{base}?test=1&debug=0#today")
+            await page.wait_for_function("window.BOOTED && MAPD && MAPD.M", timeout=20000)
+            res = {}
+            for r in ("map", "map&pick=E13"):
+                await page.evaluate(f"location.hash='#{r}'"); await page.wait_for_timeout(300)
+                res[r] = await page.evaluate("({q:Math.round(document.getElementById('cmdq').getBoundingClientRect().width),k:[...document.querySelectorAll('.cmd-q kbd')].filter(e=>e.getClientRects().length).length})")
+            ok(f"search field >= 48 px on Map ({vw}x{vh}, {text} % text)", all(v["q"] >= 48 for v in res.values()), res)   # k = hints shown, for the record only (G-Eng r1: CI fonts may drop "/" at d-m 100 %, which is fine)
+            await ctx.close()
     for vw, vh in [(390, 844), (820, 1180), (1180, 820)]:
         ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=True, is_mobile=True)
         page = await ctx.new_page(); await page.goto(f"{base}?test=1&debug=0#map")

@@ -1,11 +1,12 @@
 # Status — updated 22 Dec 2026
 
-*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Build · DL2 desktop shell (DL2 built, lock released).)*
+*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Fix · DL2 CI (DL2F, app v44).)*
 
 ## Lock
 - Build lock: Aaditya · `Bio · Fix · DL2 CI` · 22 Dec 2026, 09:27 IST
 
 ## Now
+- **App v44 — the desktop search box stays wide enough at bigger text (DL2F)** (22 Dec): CI was red on DL2 (search field 34 px on Map at 1440×900, 125 % text); below 11.5 em the "/" hint now drops, so the field keeps 68 px. Nothing else changes. G-Eng + G-A11y pass; full local checks pass.
 - **App v43 — the desktop app fills the window (DL2)** (22 Dec): one search (Ctrl K), a menu with words from 1440 px, a side panel that is never empty. Phones and tablets look as before. G-Eng + G-A11y + G-Art pass. **Your turn: T27** (~10 min; confirms D-140 j).
 - **App v42 — the General and the new Short play in the app (L3F part 2)** (22 Dec): Today › Watch shows **General ▶** (2:41, stops after each idea, two questions) and **Short ▶** (v03, voice Mary). The tap question scores the layer you touch; border taps ask again; the transcript hides the answers until you try. G-Eng + G-Learn pass. DL2's full layout check covers it. **Your turn: T28** (~5 min).
 - **App v41 — the S1E01 videos are easy to find (WEN)** (21 Dec): a **Watch** card on Today and a row in Learn › Ch 5. **Your turn: T26** (~3 min).

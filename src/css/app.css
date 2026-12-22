@@ -1585,6 +1585,7 @@ html.d-xs .cmd-q{flex-basis:130px} html.d-m .cmd-q{flex-basis:300px;min-width:19
 .cmd-q input:focus-visible{outline:none} .cmd-q:focus-within{outline:var(--focus);outline-offset:2px}
 .cmd-q kbd{flex:none;font:600 var(--fs-xs)/1.4 var(--mono);padding:0 5px;border:1px solid var(--line-strong);border-radius:6px;background:var(--L1);white-space:nowrap}
 .cmd-q:focus-within kbd,html.d-s .cmd-q kbd:first-of-type,html.d-xs .cmd-q kbd,html.big-text .cmd-q kbd{display:none}
+.cmd-q{container-type:inline-size} @container (max-width:11.5em){html:not(.d-s) .cmd-q kbd.k2{display:none}}   /* DL2F: the hints grow with the text, the box does not — a box under 11.5 em showing both hints (d-m at 125 % text, 190 px) drops the / hint so the field keeps ≥ 36 px (CI fonts: 34 px) */
 .cmd{display:flex;align-items:center;gap:8px;flex:0 0 auto;max-width:100%} .cmd:empty{display:none}
 .cmd .btn{white-space:nowrap;gap:6px} .cmd .seg{padding:1px} .cmd .seg button{min-height:36px;padding:0 11px} html.d-s .cmd .seg button{padding:0 9px}
 html.dev-d .cmd .seg{overflow:visible} html.d-xs .cmd .cmd-col{display:none}

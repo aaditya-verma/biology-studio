@@ -1905,19 +1905,22 @@
    "title": "DL2F DL2 CI fix — make the red Layout check on 92eb683 green (search box too narrow on Map at 1440×900, 125 %)",
    "type": "Fix",
    "chat": "Bio · Fix · DL2 CI",
-   "status": "in progress",
+   "status": "done",
    "needs": ["DL2"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open", "G-A11y": "open"},
+   "gates": {"G-Eng": "pass", "G-A11y": "pass"},
    "check": null,
    "decisions": [],
    "prompt": null,
-   "log": null,
-   "todo": [],
+   "log": "22 Dec 2026 · DL2F — CI red on 92eb683 = tap-small: the desktop search field (input#cmdq) 34 px wide on Map + Map pick at 1440×900, 125 % text (CI fonts; Windows 39 px); the two key hints grow with the text, the 190 px box does not → below 11.5 em the / hint drops (CSS container query, not on d-s), field 68 px; app v44; new layout-check flow (search field ≥ 48 px on Map, 1024/1440/1920 × 100/125 %); full local checks + full layout-check PASS; G-Eng + G-A11y pass · by Aaditya",
+   "todo": [
+    "Done 22 Dec 2026. CI on the fix: see the last run note",
+    "Reviewer NIT (not done): add 150 % text at 1440×900 to the search-field flow"
+   ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · DL2 CI", "by": "Aaditya", "start": "2026-12-22 09:27", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clone E:\\Projects\\biology_studio\\repo\\bio-dl2ci, not repo\\biology-studio; hook on; lock lane, no GPU: browser checks --disable-gpu, no Blender; R1b renders); start HEAD 92eb683 (= origin/main); checks 50939156109 red on 92eb683 at Layout check: tap-small input#cmdq 34×46 < 36 on map + map-pick at 1440x900 125 % (light + dark), read from the public annotations; lock free on origin (released by DL2); I11 paths untouched"}],
+   "runs": [{"chat": "Bio · Fix · DL2 CI", "by": "Aaditya", "start": "2026-12-22 09:27", "end": "2026-12-22 12:00", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clone E:\\Projects\\biology_studio\\repo\\bio-dl2ci, not repo\\biology-studio; hook on; lock lane, no GPU: browser checks --disable-gpu, no Blender; R1b renders); start HEAD 92eb683 (= origin/main); checks 50939156109 red on 92eb683 at Layout check: tap-small input#cmdq 34×46 < 36 on map + map-pick at 1440x900 125 % (light + dark), read from the public annotations; lock free on origin (released by DL2); I11 paths untouched. Lock + open run dd38d3d. Cause reproduced by a probe (Map, 1440x900, html 125 %: field 39 px on Windows fonts, CI 34 px; same after Today → Map). FIX (layout, not the rule): app.css .cmd-q container-type inline-size + @container (max-width:11.5em) hides kbd.k2 (html:not(.d-s)); 100 % text and every other tier as DL2 built it; field 39 → 68 px (DejaVu 76 px); v44 (app.css, 00-version.js, sw.js CACHE + SHELL). New flow in dl2_flows. Gates: G-Eng PASS, G-A11y PASS (separate reviewer; SHOULD applied: no hint-count condition, CI fonts may drop / at d-m 100 %). LOCAL CHECKS (I12, GPU off): map data, scene, card (+selftest, calibrate, parity), tracker, lesson, episode (14 selftests), stills, lock guard, pre-commit, desk, dispatch + page, render queue 90/90 (needs no sitecustomize no-GPU wrapper: it timed out twice with it) + page, timeline (check, selftest, page), layout selftest 64/64; full layout-check, one process, no --only (10:16 → ~11:45): 10972 checks 0 issues, flows 215/215, in-app 278/278, rotate 21/21, colour 1104/1104; --only map again after the SHOULD edit: 45/45 flows, 0 issues"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
