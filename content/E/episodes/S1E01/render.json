@@ -94,7 +94,7 @@
   "S22": {"overlay": {"recall": true, "why": "payoff: back to the S13 section, the three layers shown by state (shot sheet; General names them in S13) (D-120 a)"}, "segs": [
    {"f": [0, 1], "day": 17, "cut": ["x", -0.3], "mix": 1, "cell": 1, "ring": "cell", "cam_lesson": {"az": 0, "el": 16, "fit": "layers", "fill": [0.46, 0.5]}, "cam_short": {"fill": [0.45, 0.5], "fit": "section"}}
   ]},
-  "S23": {"overlay": {"add": {"lesson": ["Mesoderm"]}, "why": "LOB 22 Dec 2026: the reveal (L31a) names the layer, so its label comes in on that word (shot sheet: on the reveal the Mesoderm label comes back); overlay-only, so the shot's look id is unchanged. General G15a keeps its published overlay"}, "note": "The marked cell stays hidden until the answer (L31a)", "segs": [
+  "S23": {"overlay": {"add": {"lesson": ["Mesoderm"]}, "no_carry": ["Mesoderm"], "why": "LOB 22 Dec 2026: the reveal (L31a) names the layer, so its label comes in on that word (shot sheet: on the reveal the Mesoderm label comes back); overlay-only, so the shot's look id is unchanged; no_carry: S22's Mesoderm label must not carry in, or it shows the answer during the tap check (L31). General G15a keeps its published overlay"}, "note": "The marked cell stays hidden until the answer (L31a)", "segs": [
    {"f": [0, 1], "day": 17, "cut": ["x", -0.3], "mix": 1, "cell": "L31a", "ring": "cell", "cam_lesson": {"az": 0, "el": 16, "fit": "section", "fill": 0.56}, "cam_short": {"fill": 0.47}}
   ]},
   "S23_general": {"segs": [

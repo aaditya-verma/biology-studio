@@ -18,7 +18,7 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             the text never covers A's disc (placement, and a per-frame check) and covers as little of its accent ring as it can.
             LOB (22 Dec 2026, overlay-only data in render.json shots.<id>.overlay — never in the look key): DERIVED anchors made here per
             frame (streak_tail, node_vis, meso_top/up, hypoblast_in, streak_far, cell_dn, cell>rim; R1b first wrote them into anchors.json),
-            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `structure`
+            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `no_carry` [labels] (never carried in: S23's answer waits for its reveal word), `structure`
             {cut: {label: box | "disc"}} (the labelled structure's box for MM2 when the renderer's subject box is only the middle of a
             close-up), and `<cut>` {…} overrides for one cut. Lesson labels keep TAG_CLEAR off the stamp/bar/tag row; strings are live by
             frame (half a frame each side) and an idea title starting < EDGE_TITLE from a cut starts on the cut (no blinks).
@@ -541,7 +541,7 @@ def build(cut, render, shots_dir, epdir, only=None):
             carry = recall = None
             p = prev.get(text)
             if cut in LESSON and p and p["_shot_end"] and abs(p["t_out"] - c["t0"]) < 1e-3 and idea_at(c["t0"] + 1e-3) is idea_at(p["t_full"]) \
-                    and not (p.get("recall") and hit):
+                    and not (p.get("recall") and hit) and text not in (sov.get("no_carry") or []):   # LOB: no_carry — a check's answer lands on its word
                 carry = p             # still on at the cut, same idea: continue it (even if the voice says it again later: it brightens then, `lift`);
                                       # a recall the voice now names lands fresh instead
             elif hit is None:
@@ -1161,6 +1161,15 @@ def selftest():
     ep, rd, sd = world("lesson", 640, 360, {"C1": ["Mesoderm"]}, sov={"tag": "Not to scale", "general": {"tag": "Simplified"}, "lesson": {"tag": "Time compressed"},
                                                                      "structure": {"lesson": {"Mesoderm": [0.0, 0.0, 1.0, 1.0]}}})
     o = run("lesson", rd, sd, ep, dry=True)["overlay"]
+    for nc in (False, True):
+        ep, rd, sd = world("lesson", 640, 360, {"N1": ["Mesoderm"], "N2": ["Mesoderm"]}, n=(60, 120),
+                           lines_by_shot={"N1": ["the mesoderm forms here now"], "N2": ["tap the layer now please", "the middle layer mesoderm"]},
+                           sov={"no_carry": ["Mesoderm"]} if nc else None)
+        o2 = run("lesson", rd, sd, ep, dry=True)["overlay"]; l2 = [x for x in o2["labels"] if x["shot"] == "N2"]
+        if nc:
+            T.check("no_carry: the label lands on its word in the second line, never carried in at the cut", l2 and not l2[0].get("carry_of") and l2[0]["t_in"] > 2.0 + 1.5, l2)
+        else:
+            T.check("(control) without no_carry the label carries in at the cut", l2 and l2[0].get("carry_of") and abs(l2[0]["t_in"] - 2.0) < 1e-3, l2)
     T.check("overlay.lesson {…} overrides for the Lesson only", [s["text"] for s in o["strings"] if s["kind"] == "tag"] == ["Time compressed"], o["strings"])
     T.check("overlay.structure.lesson becomes the label's subject box (MM2 dot inside)", o["labels"] and o["labels"][0]["subject"] == [0.0, 0.0, 640.0, 360.0], o["labels"][:1])
     # SPM: dot inside the subject's box (MM2) — SS4 lb3 'Mesoderm' sat on a sheet point outside the ringed cell's box
