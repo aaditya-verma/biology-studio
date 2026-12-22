@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Build · DL2 desktop shell (DL2 built, lock released).)*
 
 ## Lock
-- Build lock: free (released by `Bio · Build · DL2 desktop shell`, 22 Dec 2026, 06:20 IST; before CI finished, owner override)
+- Build lock: Aaditya · `Bio · Fix · DL2 CI` · 22 Dec 2026, 09:27 IST
 
 ## Now
 - **App v43 — the desktop app fills the window (DL2)** (22 Dec): one search (Ctrl K), a menu with words from 1440 px, a side panel that is never empty. Phones and tablets look as before. G-Eng + G-A11y + G-Art pass. **Your turn: T27** (~10 min; confirms D-140 j).
