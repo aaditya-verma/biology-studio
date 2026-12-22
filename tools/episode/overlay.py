@@ -607,7 +607,9 @@ def build(cut, render, shots_dir, epdir, only=None):
             bw, bh = ink.text_box(text, capL, chip=True)
             # labels on screen with this one; a label that cut out hard at the end of another shot does not count
             live = [x for x in ov["labels"] if x["t_in"] < t_out + 0.3 and t_in < x["t_out"] + 0.3 and not (x["shot"] != sid and x["_shot_end"])]
-            tracks = [fr_at(t_full + (t_out - t_full) * q) for q in (0.0, 0.5, 1.0)]   # the place must hold while the dot moves
+            nq = max(3, int(sov.get("samples") or 3))   # LOB: render.json overlay.samples — more frames for a shot whose camera follows a moving cell (S10)
+            tracks = [fr_at(t_full + (t_out - t_full) * q / (nq - 1)) for q in range(nq)]   # the place must hold while the dot moves
+            clear_cell = text in (sov.get("clear_of_cell") or [])   # LOB: this label's text stays off our marked cell and its ring (S10 Mesoderm)
             ring_clear = text in (sov.get("ring_clear") or [])   # LOB (opt-in, R1b G-Art r3 S08): the text stays off our cell's accent ring too
             rtracks = [fr_at(t_full + (t_out - t_full) * q / (RING_SAMPLES - 1)) for q in range(RING_SAMPLES)] if ring_clear else []
             best = None
@@ -637,6 +639,12 @@ def build(cut, render, shots_dir, epdir, only=None):
                             dk = rim_disc(key, tf, W, H)     # a rim anchor's own disc (our cell): the text never covers it (R1b G-Art FAIL, SS4A)
                             if dk and box_dist(dk[0], bb_) < dk[1]:
                                 ok = False; break
+                        for tf in (tracks if ok and clear_cell else []):
+                            pa = ((tf or {}).get("anchors") or {}).get(key); pc = ((tf or {}).get("anchors") or {}).get("cell")
+                            if pa and pc and tf.get("px_per_unit"):
+                                dd = [pa[0] * W, pa[1] * H]; bb_ = [dd[0] + off[0], dd[1] + off[1], dd[0] + off[0] + bw, dd[1] + off[1] + bh]
+                                if box_dist([pc[0] * W, pc[1] * H], bb_) < RIM_R["cell"] * tf["px_per_unit"] * RING_OUT:
+                                    ok = False; break
                         for tf in (rtracks if ok else []):
                             pa = ((tf or {}).get("anchors") or {}).get(key); dk = rim_disc(key, tf, W, H)
                             if pa and dk:
@@ -666,7 +674,7 @@ def build(cut, render, shots_dir, epdir, only=None):
                 warns.append(f"{sid}: '{text}' dot ({key}) outside the subject's box at {t_full:.2f} s — MM2 fails; give it an anchor inside "
                              f"(render.json shots.{sid}.overlay.anchor)")
             lb.update(anchor=key, dot=[round(v, 1) for v in dot], box=[round(v, 1) for v in b], leader=[[round(v, 1) for v in p] for p in ld],
-                      _off=[b[0] - dot[0], b[1] - dot[1]], _region=region, **({"_ring": True} if ring_clear else {}))
+                      _off=[b[0] - dot[0], b[1] - dot[1]], _region=region, _reserved=reserved, **({"_ring": True} if ring_clear else {}))
             if subj:
                 lb["subject"] = [round(v, 1) for v in subj]
             if on_subj:
@@ -794,6 +802,8 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
             checks.append(f"{sid} {lb['id']}: text on its anchor's own disc ({lb['anchor'].split('>')[0]}) at {t:.2f} s (SS4A: the text stays off our cell)")
         if dk and lb.get("_ring") and box_dist(dk[0], b) < dk[1] * RING_OUT - 0.5:
             checks.append(f"{sid} {lb['id']}: text on our cell's accent ring at {t:.2f} s (render.json overlay.ring_clear)")
+        if any(overlap(b, r) for r in lb.get("_reserved") or []):     # LOB: the dot moved the text onto the title or the stamp/bar/tag block
+            checks.append(f"{sid} {lb['id']}: text on a reserved block (title, stamp, bar, tag) at {t:.2f} s")
         live.append((lb, dot, b, a))
     for i, (x, _, bx, _) in enumerate(live):
         for y, _, by, _ in live[i + 1:]:
