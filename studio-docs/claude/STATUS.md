@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Fix · DL2 CI (DL2F, app v44).)*
 
 ## Lock
-- Build lock: free (released by `Bio · Fix · DL2 CI`, 22 Dec 2026, 13:22 IST; checks 50990118704 green on fa6eff6)
+- Build lock: Aaditya · `Bio · Fix · S1 schedule rows` · 22 Dec 2026, 13:23 IST
 
 ## Now
 - **App v44 — the desktop search box stays wide enough at bigger text (DL2F)** (22 Dec): CI was red on DL2 (search field 34 px on Map at 1440×900, 125 % text); below 11.5 em the "/" hint now drops, so the field keeps 68 px. Nothing else changes. G-Eng + G-A11y pass; full local checks pass.

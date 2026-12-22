@@ -3935,6 +3935,28 @@
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · R10 incorporate", "by": "Aaditya", "start": "2026-12-16 19:43", "outcome": "done", "note": "route A from the new laptop's clone (Claude Code, lock lane, no GPU); open run 21bad5c; start HEAD 99236cb; checks run 49831728480 green on 7759f72; lock released", "end": "2026-12-16 21:53", "commit": "7759f72"}],
    "run": {"on": "Code", "why": "takes the build lock: changes cards, checkers and docs, runs the checks, pushes"}
+  },
+  {
+   "id": "S1S",
+   "title": "S1S Season 1 schedule rows — S1E02 to S1E19, EPT, C3A–C3C",
+   "type": "Fix",
+   "chat": "Bio · Fix · S1 schedule rows",
+   "status": "in progress",
+   "needs": [],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open"},
+   "check": null,
+   "decisions": ["D-099", "D-105", "D-123"],
+   "prompt": null,
+   "log": null,
+   "todo": [
+    "Scope: claude/drafts/s1-schedule-draft.md §8 (this chat's prompt) and §9 rows; owner picks of 22 Dec 2026 → one D-entry; GATE est.days; EPT ready prompt (master plan §13)"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · S1 schedule rows", "by": "Aaditya", "start": "2026-12-22 13:23", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clone E:\\Projects\\biology_studio\\repo\\bio-s1s, not repo\\biology-studio; hook on; lock lane, no GPU; R1b renders; away mode, owner picks in the prompt); start HEAD 23739a4 (= origin/main); I11 paths untouched"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes docs + steps.json, runs the checks, pushes"}
   }
  ]
 }
