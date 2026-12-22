@@ -16,6 +16,12 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             (our cell is a mesoderm cell by then), so the text stays off the cell (G-Art r1). SS4A (20 Dec 2026): an A with a RIM_R
             radius (the marked cell) puts the dot on A's OWN rim (RIM_ON × radius × px_per_unit, per frame), not a share of the box;
             the text never covers A's disc (placement, and a per-frame check) and covers as little of its accent ring as it can.
+            LOB (22 Dec 2026, overlay-only data in render.json shots.<id>.overlay — never in the look key): DERIVED anchors made here per
+            frame (streak_tail, node_vis, meso_top/up, hypoblast_in, streak_far, cell_dn, cell>rim; R1b first wrote them into anchors.json),
+            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `structure`
+            {cut: {label: box | "disc"}} (the labelled structure's box for MM2 when the renderer's subject box is only the middle of a
+            close-up), and `<cut>` {…} overrides for one cut. Lesson labels keep TAG_CLEAR off the stamp/bar/tag row; strings are live by
+            frame (half a frame each side) and an idea title starting < EDGE_TITLE from a cut starts on the cut (no blinks).
   strings   day/stage stamp (from the anchors, so a count-back shows; "Adult" on the adult shot), scale bar ("0.1 mm"), one honesty
             tag per shot (render.json overlay.tag, else the shot sheet's tag/tag_also by the §15 order), media tag on non-3D shots,
             Lesson idea title (top-left; "Clinical link" on clinical shots; none on host shots), Part chip (render.json overlay.part),
@@ -69,6 +75,12 @@ DIST = 0.12                     # near edge ≤ 12 % of the short side from the 
 TAG_ORDER = ["Not to scale", "Exaggerated for clarity", "Time compressed", "Simplified", "Colours illustrative"]   # §15
 MEDIA = {"diagram": "Diagram"}  # EDIT: shot kind → media tag (§13); 3D and host need none
 BARS_MM = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50]
+TAG_CLEAR = 0.015               # EDIT (LOB, 22 Dec 2026): a Lesson label keeps this share of the frame height clear of the stamp/scale-bar/tag row
+#   (the row is reserved as it is drawn: the tag sits right of the bar, past stack_block; R1b G-Art r3: S09 Endoderm chip 2-3 px above the tag)
+TAG_CLEAR_CUTS = ("lesson",)    # EDIT: cuts that keep it. Not General yet: its published S02f streak chip overlaps the tag by ~38 x 17 px and with the
+#   rule its Hypoblast finds no place — fix that in a General v02 (re-place S02f), then add "general" here
+EDGE_TITLE = 0.1                # EDIT (LOB): an idea boundary this close (s) to a cut moves onto the cut, so the title never blinks off there
+RING_SAMPLES = 9                # EDIT (LOB): frames sampled over a label's time for render.json overlay.ring_clear (the cell moves under its ring)
 STAMP_EDGE_S = 0.25             # EDIT: a day/stage stamp run this short at a shot's first/last frames folds into its neighbour (the cut's state)
 LESSON = ("lesson", "general")
 
@@ -82,9 +94,9 @@ def box_dist(pt, b):
 def rim_point(a, b, box, at=RIM_AT, r_px=None, size=None, turn=0):
     """Rim anchor 'A>B' (0–1 frame space): from A toward B, `at` of the way to where that ray leaves the subject box; with r_px (A's
     radius on screen, px) and size (W, H): on A's own rim instead, RIM_ON × r_px from A, the A→B direction turned `turn` degrees on
-    screen (SS4A). A outside the box, or B on A → None (the label then has no such anchor: an error, never a silent fallback)."""
-    if box is None or not (box[0] <= a[0] <= box[2] and box[1] <= a[1] <= box[3]):
-        return None
+    screen (SS4A; LOB: A may be outside the box). Box share with A outside the box, or B on A → None (the label then has no such anchor: an error, never a silent fallback)."""
+    if not (r_px and size) and (box is None or not (box[0] <= a[0] <= box[2] and box[1] <= a[1] <= box[3])):
+        return None    # (LOB: an own-rim dot needs no box — S08's cell is outside the subject box for 145 of 319 frames)
     dx, dy = b[0] - a[0], b[1] - a[1]
     if r_px and size:
         vx, vy = dx * size[0], dy * size[1]; n = math.hypot(vx, vy)
@@ -133,6 +145,113 @@ def derive_anchors(frames, keys, size=None):
                     if p:
                         A[k + (f"@{t}" if t else "")] = p
     return frames
+
+
+# ------------------------------------------------------------------------------------------------------- derived anchors (LOB)
+# EDIT (Bio · Fix · Lesson labels + overlay blink, 22 Dec 2026): points the renderer does not write, made HERE from its anchors on every frame.
+# R1b first wrote them into the shots' anchors.json by hand (Studio home tools/r1b/asmL.py + links.py); now a shot asks for one by naming it in
+# render.json shots.<id>.overlay.anchor (or as the B of a rim key "cell>cell_dn"), and a still camera's measured point comes from
+# overlay.points {"name": [x, y]}. Neither is in the look key (lookkey.py drops `overlay`), so no frame is re-rendered. A value already in
+# anchors.json is replaced by the one made here (same formula: General's R1b points come out identical). Each fn(frames sorted, size) fills
+# its name in place; a `sticky` one, once gone, stays gone (its label hides for the rest of the shot instead of jumping back).
+def _streak_tail(seq, size):
+    """S06/S02f: on the groove, 60 % from the streak point down to the subject box's bottom (G-Learn 21 Dec: the text covered the tail)"""
+    for fr in seq:
+        A, b = fr.get("anchors") or {}, fr.get("bbox")
+        if A.get("streak") and b:
+            s = A["streak"]; A["streak_tail"] = [s[0], round(s[1] + .6 * (b[3] - s[1]), 4)]
+
+
+def _node_vis(seq, size):
+    """S02d (Lesson cam): the node, lowered just under the title band (y ≥ 0.24) so its dot shows on the disc, not under the title"""
+    for fr in seq:
+        A = fr.get("anchors") or {}
+        if A.get("node"):
+            A["node_vis"] = [A["node"][0], max(A["node"][1], 0.24)]
+
+
+def _meso_share(name, q):
+    def f(seq, size):
+        """S11: the orange mesoderm strip seen through the endoderm — `q` of the way from the node to the streak point"""
+        for fr in seq:
+            A = fr.get("anchors") or {}
+            if A.get("node") and A.get("streak"):
+                A[name] = [round(A["node"][0] + q * (A["streak"][0] - A["node"][0]), 4), round(A["node"][1] + q * (A["streak"][1] - A["node"][1]), 4)]
+    return f
+
+
+def _hypoblast_in(seq, size):
+    """S09 (Lesson cam): halfway from the endoderm anchor to the (off-screen) hypoblast anchor while that point is inside the frame
+    (3 % margin); sticky: from the first frame it is not, the label hides"""
+    gone = False
+    for fr in seq:
+        A = fr.get("anchors") or {}; e = A.get("endoderm") or A.get("endoderm_b"); h = A.get("hypoblast")
+        if gone or not (e and h):
+            continue
+        p = [e[0] + .5 * (h[0] - e[0]), e[1] + .5 * (h[1] - e[1])]
+        if 0.03 < p[0] < 0.96 and 0.03 < p[1] < 0.97:
+            A["hypoblast_in"] = [round(p[0], 4), round(p[1], 4)]
+        else:
+            gone = True
+
+
+STREAK_FAR = (38, 221, 94, 22, 14)   # EDIT: px left of the streak point; the r2 chip box half-width, top, bottom above its dot; ring clearance
+
+
+def _streak_far(seq, size):
+    """S08: the streak point 38 px left while a chip above it stays 14 px clear of our ring (RING ≈ 1.85 × MARKED_R); sticky: from the
+    frame it would not (our cell reaches the streak), the label hides (G-Sci r2 option)"""
+    W, H = size; L, hw, top, bot, gap = STREAK_FAR; near = False
+    for fr in seq:
+        A = fr.get("anchors") or {}; s, c = A.get("streak"), A.get("cell")
+        if not (s and c) or near:
+            continue
+        dx, dy = s[0] * W - L, s[1] * H; cx, cy = c[0] * W, c[1] * H; rr = 1.85 * D.MARKED_R * (fr.get("px_per_unit") or 0)
+        bx = min(max(cx, dx - hw), dx + hw); by = min(max(cy, dy - top), dy - bot)
+        if math.hypot(cx - bx, cy - by) > rr + gap:
+            A["streak_far"] = [round(dx / W, 4), s[1]]
+        else:
+            near = True
+
+
+def _cell_dn(seq, size):
+    """a point straight below the marked cell on screen: the B of the rim key "cell>cell_dn" (its dot on the cell's lower rim, turnable)"""
+    for fr in seq:
+        A = fr.get("anchors") or {}
+        if A.get("cell"):
+            A["cell_dn"] = [A["cell"][0], round(A["cell"][1] + 0.25, 4)]
+
+
+def _cell_rim(seq, size):
+    """General S08: our cell's own right rim (0.95 × its radius) — R1b links.py, kept to the digit so General's dots do not move"""
+    W = size[0]
+    for fr in seq:
+        A = fr.get("anchors") or {}
+        if A.get("cell") and fr.get("px_per_unit"):
+            A["cell>rim"] = [round(A["cell"][0] + 95.8 / 876.3 * fr["px_per_unit"] / W, 4), A["cell"][1]]
+
+
+DERIVED = {"streak_tail": _streak_tail, "node_vis": _node_vis, "meso_top": _meso_share("meso_top", .25), "meso_up": _meso_share("meso_up", .5),
+           "hypoblast_in": _hypoblast_in, "streak_far": _streak_far, "cell_dn": _cell_dn, "cell>rim": _cell_rim}
+
+
+def derive_extra(frames, keys, size, points=None):
+    """Fill the DERIVED anchors named in keys (also as the B of "A>B", turns dropped) and the fixed overlay.points, in place → names made"""
+    want = set()
+    for k in keys:
+        k = k.split("@", 1)[0]; want.add(k)
+        if ">" in k:
+            want.add(k.split(">", 1)[1])
+    seq = [frames[k] for k in sorted(frames)]
+    made = []
+    for name in sorted(want):
+        if name in DERIVED:
+            DERIVED[name](seq, size); made.append(name)
+        elif name in (points or {}):
+            for fr in seq:
+                fr.setdefault("anchors", {})[name] = list(points[name])
+            made.append(name)
+    return made
 
 
 def rim_turn(key):
@@ -358,15 +477,17 @@ def build(cut, render, shots_dir, epdir, only=None):
             warns.append(f"{c['id']}: picture starts at {c['t0']:.2f} s, its first line at {mstart[first['id']]['start']:.2f} s — shot plan older than the final voice (re-plan with --timings)")
     ov = {"spec": 1, "cut": cut, "size": [W, H], "fps": fps, "labels": [], "rings": [], "focus": [], "strings": [], "burned_captions": cut == "short",
           "tool": f"tools/episode/overlay.py @ {R.git_sha()}", "bands": "tools/episode/bands.json"}
-    ink = Ink(W, H, cut); plan = {}
+    ink = Ink(W, H, cut); ink.fps = fps; plan = {}
     capL = STYLE["label_cap"]["short" if cut == "short" else "lesson"]
     n_id = 0; prev = {}   # label text → last entry (for Lesson carry)
     last_stamp = None     # the previous shot's last day/stage stamp (stamp fold at the cut)
     for c in clips:
         sid = c["id"]; meta = metas.get(sid, {}); sov = (rshots.get(f"{sid}_{cut}") or rshots.get(sid) or {}).get("overlay", {})
+        sov = {**sov, **(sov.get(cut) if isinstance(sov.get(cut), dict) else {})}   # LOB: overlay.<cut> {…} overrides for one cut (General keeps its places)
         an = R.jload(shots_dir / "frames" / sid / "anchors.json", {}) if (shots_dir / "frames" / sid / "anchors.json").exists() else {}
         frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
         rk = [k for v in (sov.get("anchor") or {}).values() for k in v]
+        made = derive_extra(frames, rk, an.get("size") or [W, H], sov.get("points"))     # LOB: derived anchors live here, not in anchors.json
         derive_anchors(frames, rk, an.get("size") or [W, H])
         for k in {k.split("@", 1)[0] for k in rk if ">" in k and k.split(">", 1)[0] in RIM_R}:     # G-Eng SS4A: rim and box-share dots must not mix in a shot
             if frames and 0 < sum(1 for f in frames.values() if f.get("px_per_unit")) < len(frames):
@@ -374,8 +495,20 @@ def build(cut, render, shots_dir, epdir, only=None):
         fkeys = sorted(frames)
         fr_at = lambda tt, c=c, fkeys=fkeys, frames=frames: frames[fkeys[min(len(fkeys) - 1, max(0, int(round((tt - c["t0"]) * fps))))]] if fkeys else None  # noqa: E731
         sp = {"labels": [], "strings": []}; plan[sid] = sp
+        if made:
+            sp["derive"] = {"keys": rk, "points": sov.get("points") or {}}; R.log("overlay", f"{sid}: derived anchors {made}")
         legend = sov.get("legend"); media = MEDIA.get(meta.get("kind"))
         region, reserved = regions(W, H, cut, bool(legend), bool(media))
+        tag = pick_tag(meta, sov); mpu = an.get("mm_per_unit"); bar_mm = ppu = None
+        if fkeys:
+            mid = frames[fkeys[len(fkeys) // 2]]; ppu = mid.get("px_per_unit")
+            ppu_max = max((frames[k].get("px_per_unit") or 0 for k in fkeys), default=0)
+            if mpu and ppu:
+                bar_mm = pick_bar_mm(ink, cut, ppu / mpu, max(ppu, ppu_max) / mpu)
+        if cut in TAG_CLEAR_CUTS and tag:   # LOB: the tag row as drawn (right of the scale bar at its longest), plus TAG_CLEAR, is off limits to labels
+            th = ink.text_box(tag, STYLE["tag_cap"])[1]; m = TAG_CLEAR * H; bot = BANDS["lesson"]["stack_bottom"] * H
+            x_tag = (bar_geom(ink, cut, f"{bar_mm:g} mm", bar_mm / mpu * max(ppu, ppu_max))[3] + 0.4 * th) if bar_mm else BANDS["lesson"]["safe"] * W
+            reserved.append([BANDS["lesson"]["safe"] * W - m, bot - th - m, x_tag + ink.text_box(tag, STYLE["tag_cap"])[0] + m, bot + m])
         if cut == "short" and fkeys:   # framing vs the D-119 bands (R1a notes: SS1 at the action rail, S02c/S05 fill the frame) — R1b moves cameras in render.json
             B = BANDS["short"]; bbs = [frames[k]["bbox"] for k in fkeys if frames[k].get("bbox")]
             if bbs:
@@ -393,6 +526,9 @@ def build(cut, render, shots_dir, epdir, only=None):
                 ov["rings"].append({"t0": round(c["t0"] + f0 * (c["t1"] - c["t0"]), 3), "t1": round(c["t0"] + f1 * (c["t1"] - c["t0"]), 3), "shot": sid})
         # labels
         names = meta.get("labels_general", meta.get("labels", [])) if cut == "general" else meta.get("labels", [])
+        # LOB: render.json overlay.add {"lesson": ["Mesoderm"]} adds a label for one cut without touching shots.json (whose labels are in the
+        # look key): S23's reveal line names the layer (L31a), the label comes in on that word
+        names = list(names) + [x for x in (sov.get("add") or {}).get(cut, []) if x not in names]
         if names and not fkeys:
             errs.append(f"{sid}: {len(names)} label(s) but no anchors.json in {shots_dir / 'frames' / sid}"); names = []
         sw = [w for w in words if w[4] == sid]
@@ -461,10 +597,19 @@ def build(cut, render, shots_dir, epdir, only=None):
             if not keys:
                 errs.append(f"{sid}: '{text}' — no anchor {want_keys} at {t_full:.2f} s"); n_id -= 1; continue
             bb = fr.get("bbox"); subj = [bb[0] * W, bb[1] * H, bb[2] * W, bb[3] * H] if bb else None
+            st = ((sov.get("structure") or {}).get(cut) or {}).get(text)   # LOB, per cut {"lesson": {"Epiblast": [x0, y0, x1, y1]}}: render.json overlay.structure — the labelled structure's own box (MM2), when the
+            if st == "disc":                               # renderer's subject box is only the middle of a close-up whose layers run edge to edge
+                a0 = keys[0].split(">", 1)[0].split("@", 1)[0]; p0 = A.get(a0)
+                if a0 in RIM_R and p0 and fr.get("px_per_unit"):
+                    r0 = RIM_R[a0] * fr["px_per_unit"]; subj = [p0[0] * W - r0, p0[1] * H - r0, p0[0] * W + r0, p0[1] * H + r0]
+            elif st:
+                subj = [st[0] * W, st[1] * H, st[2] * W, st[3] * H]
             bw, bh = ink.text_box(text, capL, chip=True)
             # labels on screen with this one; a label that cut out hard at the end of another shot does not count
             live = [x for x in ov["labels"] if x["t_in"] < t_out + 0.3 and t_in < x["t_out"] + 0.3 and not (x["shot"] != sid and x["_shot_end"])]
             tracks = [fr_at(t_full + (t_out - t_full) * q) for q in (0.0, 0.5, 1.0)]   # the place must hold while the dot moves
+            ring_clear = text in (sov.get("ring_clear") or [])   # LOB (opt-in, R1b G-Art r3 S08): the text stays off our cell's accent ring too
+            rtracks = [fr_at(t_full + (t_out - t_full) * q / (RING_SAMPLES - 1)) for q in range(RING_SAMPLES)] if ring_clear else []
             best = None
             for key in keys:
                 dot = [A[key][0] * W, A[key][1] * H]
@@ -492,6 +637,12 @@ def build(cut, render, shots_dir, epdir, only=None):
                             dk = rim_disc(key, tf, W, H)     # a rim anchor's own disc (our cell): the text never covers it (R1b G-Art FAIL, SS4A)
                             if dk and box_dist(dk[0], bb_) < dk[1]:
                                 ok = False; break
+                        for tf in (rtracks if ok else []):
+                            pa = ((tf or {}).get("anchors") or {}).get(key); dk = rim_disc(key, tf, W, H)
+                            if pa and dk:
+                                dd = [pa[0] * W, pa[1] * H]; bb_ = [dd[0] + off[0], dd[1] + off[1], dd[0] + off[0] + bw, dd[1] + off[1] + bh]
+                                if box_dist(dk[0], bb_) < dk[1] * RING_OUT:
+                                    ok = False; break
                         if not ok:
                             continue
                         d = box_dist(dot, b)
@@ -515,7 +666,7 @@ def build(cut, render, shots_dir, epdir, only=None):
                 warns.append(f"{sid}: '{text}' dot ({key}) outside the subject's box at {t_full:.2f} s — MM2 fails; give it an anchor inside "
                              f"(render.json shots.{sid}.overlay.anchor)")
             lb.update(anchor=key, dot=[round(v, 1) for v in dot], box=[round(v, 1) for v in b], leader=[[round(v, 1) for v in p] for p in ld],
-                      _off=[b[0] - dot[0], b[1] - dot[1]], _region=region)
+                      _off=[b[0] - dot[0], b[1] - dot[1]], _region=region, **({"_ring": True} if ring_clear else {}))
             if subj:
                 lb["subject"] = [round(v, 1) for v in subj]
             if on_subj:
@@ -567,8 +718,11 @@ def build(cut, render, shots_dir, epdir, only=None):
             else:
                 for I in ideas:
                     a_, b_ = max(I["t0"], c["t0"]), min(I["t1"], c["t1"])
+                    fade = I["t0"] >= c["t0"] - 1e-3    # fades only where the idea starts in this shot; one that began < EDGE_TITLE before the cut is on at once
+                    # LOB: an idea boundary within EDGE_TITLE of a cut moves onto the cut (no title gap)
+                    a_ = c["t0"] if a_ - c["t0"] < EDGE_TITLE else a_; b_ = c["t1"] if c["t1"] - b_ < EDGE_TITLE else b_
                     if b_ > a_ + 0.1 and I.get("title"):
-                        sp["strings"].append({"text": I["title"], "kind": "title", "t0": round(a_, 3), "t1": round(b_, 3), "slot": "title", "_fade": abs(a_ - I["t0"]) < 1e-3})
+                        sp["strings"].append({"text": I["title"], "kind": "title", "t0": round(a_, 3), "t1": round(b_, 3), "slot": "title", "_fade": fade})
             if rov.get("part"):
                 sp["strings"].append({"text": rov["part"], "kind": "part", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "part"})
         ov["strings"] += [{k: v for k, v in s.items() if not k.startswith("_") and k != "slot"} for s in sp["strings"]]
@@ -638,6 +792,8 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
         dk = rim_disc(lb["anchor"], frame, W, H)
         if dk and box_dist(dk[0], b) < dk[1] - 0.5:     # 0.5 px slack on purpose (placement keeps the full radius): rounding only, never "fix" to match
             checks.append(f"{sid} {lb['id']}: text on its anchor's own disc ({lb['anchor'].split('>')[0]}) at {t:.2f} s (SS4A: the text stays off our cell)")
+        if dk and lb.get("_ring") and box_dist(dk[0], b) < dk[1] * RING_OUT - 0.5:
+            checks.append(f"{sid} {lb['id']}: text on our cell's accent ring at {t:.2f} s (render.json overlay.ring_clear)")
         live.append((lb, dot, b, a))
     for i, (x, _, bx, _) in enumerate(live):
         for y, _, by, _ in live[i + 1:]:
@@ -652,7 +808,8 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
     # strings
     sh = BANDS["short"]; ls = BANDS["lesson"]; sc = ink.sc
     for s in sp["strings"]:
-        if not s["t0"] - 1e-6 <= t < s["t1"] + 1e-6:
+        hf = 0.5 / getattr(ink, "fps", 30)   # LOB: t0/t1 are rounded to 1 ms; a frame test in half frames never drops a string's
+        if not s["t0"] - hf <= t < s["t1"] - hf:   # first frame (General blinks at 24.07 s …) nor draws two stamps on one frame
             continue
         a = min(1.0, (t - s["t0"]) / TIMING["fade"]) if s.get("_fade") else 1.0
         slot = s["slot"]
@@ -681,7 +838,7 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
             draw_text_box(layer, ink, cb, s["text"], cap, a)
             continue
         if slot == "tag":
-            bar = next((q for q in sp["strings"] if q["slot"] == "bar" and q["t0"] - 1e-6 <= t < q["t1"] + 1e-6), None)
+            bar = next((q for q in sp["strings"] if q["slot"] == "bar" and q["t0"] - hf <= t < q["t1"] - hf), None)   # LOB: same frame test
             if bar and cut in LESSON:   # tag beside the scale bar on one row (§10 (a), §15)
                 px = bar["_mm"] / bar["_mpu"] * (frame or {}).get("px_per_unit", 0)
                 x = bar_geom(ink, cut, bar["text"], px)[3] + 0.4 * h
@@ -746,6 +903,9 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
     for c in clips:
         sid = c["id"]; anp = shots_dir / "frames" / sid / "anchors.json"
         an = R.jload(anp) if anp.exists() else {}; frames = {int(k): v for k, v in (an.get("frames") or {}).items()}
+        dv = plan.get(sid, {}).get("derive")
+        if dv:
+            derive_extra(frames, dv["keys"], an.get("size") or [W, H], dv["points"])
         derive_anchors(frames, [lb["anchor"] for lb in plan.get(sid, {}).get("labels", [])], an.get("size") or [W, H])
         pngs = frames_of(shots_dir, sid)
         h = R.sha_text(json.dumps({k: v for k, v in plan.get(sid, {}).items()}, default=str, sort_keys=True), json.dumps(c["rec"], sort_keys=True, default=str),
@@ -997,6 +1157,12 @@ def selftest():
     o = run("lesson", rd, sd, ep, dry=True)["overlay"]
     T.check("render.json overlay.tag wins", [s["text"] for s in o["strings"] if s["kind"] == "tag"] == ["Time compressed"], o["strings"])
     T.check("lead: fade-in 0.3 s before the word", abs(o["labels"][0]["t_full"] - o["labels"][0]["t_in"] - 0.3) < 1e-6 and o["labels"][0]["t_in"] < 0.4, o["labels"][0])
+    # LOB: overlay.<cut> overrides one cut only; overlay.structure.<cut> is the labelled structure's box (MM2's subject)
+    ep, rd, sd = world("lesson", 640, 360, {"C1": ["Mesoderm"]}, sov={"tag": "Not to scale", "general": {"tag": "Simplified"}, "lesson": {"tag": "Time compressed"},
+                                                                     "structure": {"lesson": {"Mesoderm": [0.0, 0.0, 1.0, 1.0]}}})
+    o = run("lesson", rd, sd, ep, dry=True)["overlay"]
+    T.check("overlay.lesson {…} overrides for the Lesson only", [s["text"] for s in o["strings"] if s["kind"] == "tag"] == ["Time compressed"], o["strings"])
+    T.check("overlay.structure.lesson becomes the label's subject box (MM2 dot inside)", o["labels"] and o["labels"][0]["subject"] == [0.0, 0.0, 640.0, 360.0], o["labels"][:1])
     # SPM: dot inside the subject's box (MM2) — SS4 lb3 'Mesoderm' sat on a sheet point outside the ringed cell's box
     def subj_world(sov=None):
         ep, rd, sd = world("short", 360, 640, {"M1": ["Mesoderm"]}, n=(90,), sov=sov)
@@ -1031,7 +1197,7 @@ def selftest():
             rim_point([0.5, 0.5], [0.0, 0.5], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) == [round(0.5 - 9.5 / 100, 4), 0.5]
             and rim_point([0.5, 0.5], [0.5, 0.9], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) == [0.5, round(0.5 + 9.5 / 200, 4)]
             and rim_point([0.5, 0.5], [0.5, 0.5], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) is None
-            and rim_point([0.3, 0.5], [0.0, 0.5], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) is None)
+            and rim_point([0.3, 0.5], [0.0, 0.5], [0.4, 0.4, 0.6, 0.6], r_px=10, size=(100, 200)) == [round(0.3 - 9.5 / 100, 4), 0.5])   # LOB: no box needed
 
     def cell_world(r_px=45.0, meso=(0.9, 0.54)):
         """the SS4 close-up in small: a big ringed cell mid-frame, the meso sheet to its right, a wide subject box"""
@@ -1092,6 +1258,27 @@ def selftest():
     # 5. one config: captions.py reads the Short caption top from bands.json
     import captions as CP
     T.check("captions.ASS_TOP = bands.json short.caption_top (D-119, one config)", CP.ASS_TOP == BANDS["short"]["caption_top"] == BANDS["short"]["caption"][0])
+    # LOB 22 Dec 2026: derived anchors, sticky ones, fixed points, own-rim dot without a box, string frame test, title at the cut
+    fx = {i: {"anchors": {"streak": [0.5, 0.4], "node": [0.5, 0.2], "endoderm": [0.5, 0.5], "hypoblast": [0.5, (0.6, 0.8, 1.6, 0.8, 0.8)[i]], "cell": [0.3, 0.5]},
+              "bbox": [0.2, 0.1, 0.8, 0.9], "px_per_unit": 400} for i in range(5)}
+    made = derive_extra(fx, ["streak_tail", "hypoblast_in", "node_vis", "meso_top", "cell>cell_dn", "pin"], [1920, 1080], {"pin": [0.1, 0.2]})
+    T.check("derive_extra: streak_tail on the groove 60 % to the box bottom", fx[0]["anchors"]["streak_tail"] == [0.5, 0.7], fx[0]["anchors"])
+    T.check("derive_extra: node_vis lowered under the title band", fx[0]["anchors"]["node_vis"] == [0.5, 0.24])
+    T.check("derive_extra: meso_top a quarter of the way node → streak", fx[0]["anchors"]["meso_top"] == [0.5, 0.25])
+    T.check("derive_extra: hypoblast_in sticky — gone once it leaves the frame, never back",
+            ["hypoblast_in" in fx[i]["anchors"] for i in range(5)] == [True, True, False, False, False], [fx[i]["anchors"].get("hypoblast_in") for i in range(5)])
+    T.check("derive_extra: fixed overlay.points + the B of a rim key are made", fx[2]["anchors"]["pin"] == [0.1, 0.2] and "cell_dn" in fx[2]["anchors"] and set(made) >= {"pin", "cell_dn"}, made)
+    rp = rim_point([0.9, 0.5], [0.9, 0.7], [0.2, 0.1, 0.8, 0.9], r_px=40, size=[1920, 1080])
+    T.check("rim_point: an own-rim dot needs no subject box (S08's cell leaves it)", rp == [0.9, round(0.5 + 38 / 1080, 4)], rp)
+    T.check("rim_point: a box-share dot outside the box is still None", rim_point([0.9, 0.5], [0.9, 0.7], [0.2, 0.1, 0.8, 0.9]) is None)
+    from PIL import Image as _I
+    ik = Ink(640, 360, "lesson"); ik.fps = 30; t0 = 24.0666667
+    pl = {"X": {"labels": [], "strings": [{"text": "Not to scale", "kind": "tag", "t0": round(t0, 3), "t1": round(t0 + 1, 3), "slot": "tag"}]}}
+    im = _I.new("RGBA", (640, 360), (0, 0, 0, 255)); compose(im, t0, "X", pl, ik, "lesson", None, [])
+    im2 = _I.new("RGBA", (640, 360), (0, 0, 0, 255)); compose(im2, t0 + 1 - 1 / 30 + 1e-4, "X", pl, ik, "lesson", None, [])
+    im3 = _I.new("RGBA", (640, 360), (0, 0, 0, 255)); compose(im3, t0 + 1, "X", pl, ik, "lesson", None, [])
+    T.check("blink: a string rounded up 0.3 ms still draws on the shot's first frame and its last, not the next shot's first",
+            im.getbbox() is not None and im.convert("L").getextrema()[1] > 0 and im2.convert("L").getextrema()[1] > 0 and im3.convert("L").getextrema()[1] == 0)
     T.done()
 
 

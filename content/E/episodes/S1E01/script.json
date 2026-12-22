@@ -1733,7 +1733,7 @@
     "to": "L33",
     "objective": "Answer the opening question: all three layers come from the epiblast.",
     "check_by": "L31",
-    "title": "Back to our question",
+    "title": "The answer",
     "_start": 276.9,
     "_dur": 52.5
    }

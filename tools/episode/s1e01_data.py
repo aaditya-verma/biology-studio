@@ -220,7 +220,7 @@ IDEAS = {
     dict(id="S1E01.L.i05", frm="L18", to="L22", objective="Describe how cells from the primitive node form the notochordal plate, then the rod.", check_by="E05.02.01", title="From node to rod"),
     dict(id="S1E01.L.i06", frm="L23", to="L25", objective="State what the notochord does and what is left of it in adults.", check_by="E05.02.01", title="This becomes"),
     dict(id="S1E01.L.i07", frm="L26", to="L28", objective="Link leftover streak cells to sacrococcygeal teratoma.", check_by="E05.01.02", title="Clinical link"),
-    dict(id="S1E01.L.i08", frm="L29", to="L33", objective="Answer the opening question: all three layers come from the epiblast.", check_by="L31", title="Back to our question"),
+    dict(id="S1E01.L.i08", frm="L29", to="L33", objective="Answer the opening question: all three layers come from the epiblast.", check_by="L31", title="The answer"),
   ],
   "general": [
     dict(id="S1E01.G.i01", frm="G01", to="G05", objective="Point to the primitive streak and say it marks head and tail.", check_by="E05.01.02", title="The groove", next_q="How does one sheet make three?"),
