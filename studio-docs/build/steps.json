@@ -1985,7 +1985,8 @@
    "decisions": ["D-014", "D-024", "D-045", "D-105", "D-107", "D-110", "D-111", "D-112", "D-117", "D-120", "D-123"],
    "prompt": "R1b render + voice + mix",
    "log": "—",
-   "todo": ["OPEN (22 Dec 2026, run closed): Lesson v01 not published - overlay G-Art failed 3 rounds. Every frame is rendered and assembled (out/render/S1E01-mary-lesson/shots, S15 from S15F). Next: a lock-lane Fix applies tools/r1b/lesson-overlay-r3.patch logic properly (derived anchors in overlay.py/shots.py, or per-cut drop/hide), fixes the 2 r3 MUSTs (S09 Endoderm chip vs honesty tag; S08 Marked cell chip off the ring), then overlay -> renditions -> render_check -> G-Learn -> publish_copy -> upload. No re-render needed. Do not re-queue Lesson finals after pulling d991689", 
+   "todo": [
+    "OPEN (22 Dec 2026, run closed): Lesson v01 not published - overlay G-Art failed 3 rounds. Every frame is rendered and assembled (out/render/S1E01-mary-lesson/shots, S15 from S15F). Next: a lock-lane Fix applies tools/r1b/lesson-overlay-r3.patch logic properly (derived anchors in overlay.py/shots.py, or per-cut drop/hide), fixes the 2 r3 MUSTs (S09 Endoderm chip vs honesty tag; S08 Marked cell chip off the ring), then overlay -> renditions -> render_check -> G-Learn -> publish_copy -> upload. No re-render needed. Do not re-queue Lesson finals after pulling d991689",
     "S15P (20 Dec 2026, `Bio · Fix · S15P notochord plate`): tools/look-dev/disc.py changed — when you choose: git pull, restart the runner (every look key changes; geometry changes only in S15, days 16.56–17.19; other stills pixel-identical → carry gates), re-still S15 and confirm the G-Art items in the S15P row, then re-queue S15. Proof files: Studio home _lookgap-tmp\\s15p\\.",
     "Owner check T4 moved to L3 (player) — R1 QC is G-Eng + G-A11y (D-047)",
     "Voice changed (DSK.q-VOX, 21 Dec 2026, D-138): Mary for every S1E01 cut; Short v03 and General v01 published with it. tools/episode/voice_parler.py still names Thoma: that edit needs the lock lane",
@@ -2309,7 +2310,7 @@
    ],
    "inputs": [],
    "est": {"chats": 3},
-   "runs": [{"chat": "Bio · Build · V5b placenta scenes", "by": "Aaditya", "start": "2026-12-22 18:27", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clone E:\\Projects\\biology_studio\\repo\\bio-v5b, not repo\\biology-studio; hook on; lock lane, no GPU — R1b queue rendering; owner answers Q8/Q9 in the prompt, Desk 22 Dec 2026); start HEAD f784c7b (= origin/main); I11 paths untouched; part 1 shipped (v45): engine + sc-E08.03.01; G-Sci/G-Eng/G-Art/G-A11y pass with fixes (fresh-eyes subagents, G-Art 3 rounds); full local checks; lock released before CI green (owner override)", "end": "2026-12-22 19:45"}],
+   "runs": [{"chat": "Bio · Build · V5b placenta scenes", "by": "Aaditya", "start": "2026-12-22 18:27", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clone E:\\Projects\\biology_studio\\repo\\bio-v5b, not repo\\biology-studio; hook on; lock lane, no GPU — R1b queue rendering; owner answers Q8/Q9 in the prompt, Desk 22 Dec 2026); start HEAD f784c7b (= origin/main); I11 paths untouched; part 1 shipped (v45): engine + sc-E08.03.01; G-Sci/G-Eng/G-Art/G-A11y pass with fixes (fresh-eyes subagents, G-Art 3 rounds); full local checks; lock released before CI green (owner override)", "end": "2026-12-22 20:32"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {

@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: free (released by `Bio · Build · V5b placenta scenes`, part 1, 22 Dec 2026 ~19:50 IST, before CI green — owner override)
+- Build lock: free (released by `Bio · Build · V5b placenta scenes`, part 1, 22 Dec 2026 20:32 IST, before CI green — owner override)
 
 ## Now
 - **App v45 — the first placenta scene: the sac in the uterus, weeks 3 → 16 (V5b part 1, D-143)** (22 Dec): 3D › *The sac in the uterus* (cards E08.03.01, E08.05.01) — fetal tissue teal, maternal apricot, with a "Colours:" legend; bushy vs smooth chorion, the three deciduae, the amnion filling the sac, stalk → cord. Your Q8/Q9 answers are in. G-Sci, G-Eng, G-Art, G-A11y pass. **Part 2 next** (two more scenes + card drills); its owner check comes then.
