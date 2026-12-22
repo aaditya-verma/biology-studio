@@ -12,7 +12,7 @@
 - **App v42 — the General and the new Short play in the app (L3F part 2)** (22 Dec): Today › Watch shows **General ▶** (2:41, stops after each idea, two questions) and **Short ▶** (v03, voice Mary). The tap question scores the layer you touch; border taps ask again; the transcript hides the answers until you try. G-Eng + G-Learn pass. DL2's full layout check covers it. **Your turn: T28** (~5 min).
 - **App v41 — the S1E01 videos are easy to find (WEN)** (21 Dec): a **Watch** card on Today and a row in Learn › Ch 5. **Your turn: T26** (~3 min).
 - **App v40 — move the 3D view, zoom where you point, zoom the video (VPZ)** (21 Dec). **Your turn: T25** (~5 min) → confirms D-136.
-- **S1E01 render (R1b, GPU lane, running):** voice is now **Mary** for every cut (D-138). Short v03 and General v01 are published and in the app (v42). The **Lesson** is still to render; a short lock-lane chat then wires it in (row **L3F3** = L3F part 3).
+- **S1E01 render (R1b, GPU lane, run closed 22 Dec):** voice **Mary** (D-138). Short v03 and General v01 published and in the app (v42). **Lesson: every frame rendered and assembled, S15 fixed (S15F); not published** — its label overlay failed G-Art 3 rounds. Next: a short lock-lane Lesson overlay Fix (no re-render), then publish + upload, then **L3F3** wires it in.
 - **A commit can no longer leave sources.json stale (PCH, D-137, confirmed)** (21 Dec).
 
 ## Waiting on you
@@ -23,7 +23,7 @@
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 22 Dec; order fixed, dates move):
 - Lock: L3F3 [Code] ~23 Dec next → EPT [Code] ~24 Dec → V5b [Code] ~25 Dec → XR11B1 [Code] ~26 Dec
-- GPU: R1b [Code] ~22 Dec now → S1E03V [Code] ~24 Dec next → S1E03R [Code] ~27 Dec → S1E05V [Code] ~31 Dec → S1E02V [Code] ~1 Jan
+- GPU: R1b run closed 22 Dec (Lesson overlay Fix next, lock lane) → S1E03V [Code] ~24 Dec next → S1E03R [Code] ~27 Dec → S1E05V [Code] ~31 Dec → S1E02V [Code] ~1 Jan
 - You (no lock): H1·T5 [Cowork] ~22 Dec now → H2·T10 [Cowork] ~22 Dec now → K1·T2 [Cowork] ~22 Dec now → +5 more now → S1E03P [Cowork] ~23 Dec next → GATE [Cowork] ~27 Dec → S1E05P [Cowork] ~30 Dec → S1E02P [Cowork] ~31 Dec
 - Critical path: GATE (ends ~27 Dec)
 - Your inputs first: T2 (unblocks 121) · T5 (unblocks 121) · M1.q4 (unblocks 79)
