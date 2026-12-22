@@ -18,7 +18,7 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             the text never covers A's disc (placement, and a per-frame check) and covers as little of its accent ring as it can.
             LOB (22 Dec 2026, overlay-only data in render.json shots.<id>.overlay — never in the look key): DERIVED anchors made here per
             frame (streak_tail, node_vis, meso_top/up, hypoblast_in, streak_far, cell_dn, cell>rim; R1b first wrote them into anchors.json),
-            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `no_carry` [labels] (never carried in: S23's answer waits for its reveal word), `structure`
+            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `no_carry` [labels] (never carried in: S23's answer waits for its reveal word), `drop` [labels] (left out of the cut), `clear_of_cell` [labels] + `ring_gap` (text off our cell and its ring, with a gap), `structure`
             {cut: {label: box | "disc"}} (the labelled structure's box for MM2 when the renderer's subject box is only the middle of a
             close-up), and `<cut>` {…} overrides for one cut. Lesson labels keep TAG_CLEAR off the stamp/bar/tag row; strings are live by
             frame (half a frame each side) and an idea title starting < EDGE_TITLE from a cut starts on the cut (no blinks).
@@ -529,6 +529,9 @@ def build(cut, render, shots_dir, epdir, only=None):
         # LOB: render.json overlay.add {"lesson": ["Mesoderm"]} adds a label for one cut without touching shots.json (whose labels are in the
         # look key): S23's reveal line names the layer (L31a), the label comes in on that word
         names = list(names) + [x for x in (sov.get("add") or {}).get(cut, []) if x not in names]
+        # LOB r2 (G-Art r1 S10): render.json overlay.drop [labels] (per cut via overlay.<cut>) leaves a listed label out of one cut where no
+        # place within DIST clears our cell's ring (the cell 100–145 px in radius); the ring marks it, as in General (labels_general has none)
+        names = [x for x in names if x not in (sov.get("drop") or [])]
         if names and not fkeys:
             errs.append(f"{sid}: {len(names)} label(s) but no anchors.json in {shots_dir / 'frames' / sid}"); names = []
         sw = [w for w in words if w[4] == sid]
@@ -612,6 +615,7 @@ def build(cut, render, shots_dir, epdir, only=None):
             clear_cell = text in (sov.get("clear_of_cell") or [])   # LOB: this label's text stays off our marked cell and its ring (S10 Mesoderm)
             ring_clear = text in (sov.get("ring_clear") or [])   # LOB (opt-in, R1b G-Art r3 S08): the text stays off our cell's accent ring too
             rtracks = [fr_at(t_full + (t_out - t_full) * q / (RING_SAMPLES - 1)) for q in range(RING_SAMPLES)] if ring_clear else []
+            rgap = float(sov.get("ring_gap") or 0) * S   # LOB (G-Art r1 SHOULD): clear space between the text and the ring, share of the short side
             best = None
             for key in keys:
                 dot = [A[key][0] * W, A[key][1] * H]
@@ -643,13 +647,13 @@ def build(cut, render, shots_dir, epdir, only=None):
                             pa = ((tf or {}).get("anchors") or {}).get(key); pc = ((tf or {}).get("anchors") or {}).get("cell")
                             if pa and pc and tf.get("px_per_unit"):
                                 dd = [pa[0] * W, pa[1] * H]; bb_ = [dd[0] + off[0], dd[1] + off[1], dd[0] + off[0] + bw, dd[1] + off[1] + bh]
-                                if box_dist([pc[0] * W, pc[1] * H], bb_) < RIM_R["cell"] * tf["px_per_unit"] * RING_OUT:
+                                if box_dist([pc[0] * W, pc[1] * H], bb_) < RIM_R["cell"] * tf["px_per_unit"] * RING_OUT + rgap:
                                     ok = False; break
                         for tf in (rtracks if ok else []):
                             pa = ((tf or {}).get("anchors") or {}).get(key); dk = rim_disc(key, tf, W, H)
                             if pa and dk:
                                 dd = [pa[0] * W, pa[1] * H]; bb_ = [dd[0] + off[0], dd[1] + off[1], dd[0] + off[0] + bw, dd[1] + off[1] + bh]
-                                if box_dist(dk[0], bb_) < dk[1] * RING_OUT:
+                                if box_dist(dk[0], bb_) < dk[1] * RING_OUT + rgap:
                                     ok = False; break
                         if not ok:
                             continue
@@ -674,7 +678,8 @@ def build(cut, render, shots_dir, epdir, only=None):
                 warns.append(f"{sid}: '{text}' dot ({key}) outside the subject's box at {t_full:.2f} s — MM2 fails; give it an anchor inside "
                              f"(render.json shots.{sid}.overlay.anchor)")
             lb.update(anchor=key, dot=[round(v, 1) for v in dot], box=[round(v, 1) for v in b], leader=[[round(v, 1) for v in p] for p in ld],
-                      _off=[b[0] - dot[0], b[1] - dot[1]], _region=region, _reserved=reserved, **({"_ring": True} if ring_clear else {}))
+                      _off=[b[0] - dot[0], b[1] - dot[1]], _region=region, _reserved=reserved, **({"_ring": True} if ring_clear else {}),
+                      **({"_cellring": True} if clear_cell else {}))
             if subj:
                 lb["subject"] = [round(v, 1) for v in subj]
             if on_subj:
@@ -697,8 +702,13 @@ def build(cut, render, shots_dir, epdir, only=None):
             # state at the cut (R1b SS3: frame 1 still 'CS06', then 'CS06–07'): fold it into the next run, so the stamp changes at the cut,
             # never a frame after it. A short first run with new text (a fast count) is kept.
             edge = max(1, round(STAMP_EDGE_S * fps))
-            if len(runs) > 1 and runs[0][1] == 0 and runs[0][2] - runs[0][1] < edge and runs[0][0] == last_stamp and runs[1][1] == runs[0][2]:
+            # LOB (G-Art r1): also a one-frame first run between the previous shot's stamp and its own return (S16 frame 0 'Day 17 · CS07'
+            # between two 'CS07–08' runs), and a last run under 2 frames (S05 ticked 'CS07' one frame before the cut): the stamp changes at the cut.
+            if len(runs) > 1 and runs[0][1] == 0 and runs[0][2] - runs[0][1] < edge and runs[1][1] == runs[0][2] \
+                    and (runs[0][0] == last_stamp or (runs[0][2] - runs[0][1] < 2 and runs[1][0] == last_stamp)):
                 runs[1][1] = 0; runs.pop(0)
+            if len(runs) > 1 and runs[-1][2] == len(fkeys) and runs[-1][2] - runs[-1][1] < 2 and runs[-2][2] == runs[-1][1]:
+                runs[-2][2] = runs[-1][2]; runs.pop()
             for txt, i0, i1 in runs:
                 sp["strings"].append({"text": txt, "kind": "stamp", "t0": round(c["t0"] + i0 / fps, 3), "t1": round(c["t0"] + i1 / fps, 3), "slot": "stamp"})
             last_stamp = runs[-1][0] if runs and runs[-1][2] == len(fkeys) else None
@@ -768,12 +778,14 @@ def clean(ov):
 
 
 # ----------------------------------------------------------------------------------------------------------------- frames
-def alpha_of(lb, t):
+def alpha_of(lb, t, hf=1e-6):
+    """hf (LOB, G-Art r1): half a frame of slack on t_in — t_in is rounded to 1 ms, so a label carried in at the cut (t_in = the cut,
+    rounded up) lost the cut's first frame and blinked (S10→S11, S12→S13, S15→S16, S16→S17)"""
     f = TIMING["fade"]
-    if t < lb["t_in"] - 1e-6:
+    if t < lb["t_in"] - max(1e-6, hf):
         return 0.0
-    if t < lb["t_full"]:
-        return (t - lb["t_in"]) / max(1e-6, lb["t_full"] - lb["t_in"])
+    if t < lb["t_full"] and lb["t_full"] > lb["t_in"]:   # a carry (t_full = t_in) is full from its first frame
+        return max(0.0, (t - lb["t_in"]) / max(1e-6, lb["t_full"] - lb["t_in"]))
     if t <= lb["t_out"] or lb["_shot_end"]:
         return 1.0
     return max(0.0, 1 - (t - lb["t_out"]) / f)
@@ -785,8 +797,9 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
     W, H = img.size; layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(layer)
     sp = plan[sid]; A = (frame or {}).get("anchors", {})
     live = []
+    hf = 0.5 / getattr(ink, "fps", 30)
     for lb in sp["labels"]:
-        a = alpha_of(lb, t)
+        a = alpha_of(lb, t, hf)
         if a <= 0:
             continue
         p = A.get(lb["anchor"])
@@ -802,6 +815,9 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
             checks.append(f"{sid} {lb['id']}: text on its anchor's own disc ({lb['anchor'].split('>')[0]}) at {t:.2f} s (SS4A: the text stays off our cell)")
         if dk and lb.get("_ring") and box_dist(dk[0], b) < dk[1] * RING_OUT - 0.5:
             checks.append(f"{sid} {lb['id']}: text on our cell's accent ring at {t:.2f} s (render.json overlay.ring_clear)")
+        pc = A.get("cell"); ppu = (frame or {}).get("px_per_unit")
+        if lb.get("_cellring") and pc and ppu and box_dist([pc[0] * W, pc[1] * H], b) < RIM_R["cell"] * ppu * RING_OUT - 0.5:
+            checks.append(f"{sid} {lb['id']}: text on our cell's accent ring at {t:.2f} s (render.json overlay.clear_of_cell)")
         if any(overlap(b, r) for r in lb.get("_reserved") or []):     # LOB: the dot moved the text onto the title or the stamp/bar/tag block
             checks.append(f"{sid} {lb['id']}: text on a reserved block (title, stamp, bar, tag) at {t:.2f} s")
         live.append((lb, dot, b, a))
@@ -1180,6 +1196,11 @@ def selftest():
             T.check("no_carry: the label lands on its word in the second line, never carried in at the cut", l2 and not l2[0].get("carry_of") and l2[0]["t_in"] > 2.0 + 1.5, l2)
         else:
             T.check("(control) without no_carry the label carries in at the cut", l2 and l2[0].get("carry_of") and abs(l2[0]["t_in"] - 2.0) < 1e-3, l2)
+    ep, rd, sd = world("lesson", 640, 360, {"N1": ["Mesoderm"], "N2": ["Mesoderm"]}, n=(60, 120),
+                       lines_by_shot={"N1": ["the mesoderm forms here now"], "N2": ["tap the layer now please", "the middle layer mesoderm"]},
+                       sov={"lesson": {"drop": ["Mesoderm"]}})
+    o3 = run("lesson", rd, sd, ep, dry=True)["overlay"]
+    T.check("overlay.lesson.drop leaves the label out of the cut (S10 Marked cell, G-Art r1)", not [x for x in o3["labels"] if x["text"] == "Mesoderm"], o3["labels"])
     T.check("overlay.lesson {…} overrides for the Lesson only", [s["text"] for s in o["strings"] if s["kind"] == "tag"] == ["Time compressed"], o["strings"])
     T.check("overlay.structure.lesson becomes the label's subject box (MM2 dot inside)", o["labels"] and o["labels"][0]["subject"] == [0.0, 0.0, 640.0, 360.0], o["labels"][:1])
     # SPM: dot inside the subject's box (MM2) — SS4 lb3 'Mesoderm' sat on a sheet point outside the ringed cell's box
@@ -1298,6 +1319,11 @@ def selftest():
     im3 = _I.new("RGBA", (640, 360), (0, 0, 0, 255)); compose(im3, t0 + 1, "X", pl, ik, "lesson", None, [])
     T.check("blink: a string rounded up 0.3 ms still draws on the shot's first frame and its last, not the next shot's first",
             im.getbbox() is not None and im.convert("L").getextrema()[1] > 0 and im2.convert("L").getextrema()[1] > 0 and im3.convert("L").getextrema()[1] == 0)
+    # LOB G-Art r1: a carried label whose t_in was rounded up 0.3 ms still draws on the cut's first frame; a fading one starts from 0
+    cl = {"t_in": round(t0, 3), "t_full": round(t0, 3), "t_out": t0 + 2, "_shot_end": False}
+    fl = {"t_in": round(t0, 3), "t_full": round(t0, 3) + 0.3, "t_out": t0 + 2, "_shot_end": False}
+    T.check("carry blink: alpha 1 on the cut's first frame with half-frame slack (0 without)",
+            alpha_of(cl, t0, 0.5 / 30) == 1.0 and alpha_of(cl, t0) == 0.0 and alpha_of(fl, t0, 0.5 / 30) == 0.0, [alpha_of(cl, t0, 0.5 / 30), alpha_of(fl, t0, 0.5 / 30)])
     T.done()
 
 
