@@ -2707,19 +2707,23 @@
    "needs": ["R1b", "L3F"],
    "unblocks": ["XR11B1"],
    "lock": true,
-   "gates": {"G-Eng": "open", "G-Learn": "open", "G-A11y": "open"},
-   "check": null,
-   "decisions": ["D-107", "D-127", "D-141"],
+   "gates": {"G-Eng": "pass", "G-Learn": "pass", "G-A11y": "pass"},
+   "check": {"id": "T29", "state": "open"},
+   "decisions": ["D-107", "D-127", "D-141", "D-145", "D-146"],
    "prompt": "L3F Lesson wiring",
-   "log": "—",
+   "log": "23 Dec 2026 · L3F part 3 — the S1E01 Lesson v05 plays in the app (v47): Lesson ▶ beside General ▶ and Short ▶ on Today › Watch and Learn › Ch 5, #ep=S1E01&cut=lesson; T29 · by Aaditya",
    "todo": [
-    "OPEN — the Lesson: when R1b publishes it, take the lock and run `python tools/episode/play_pack.py --manifest <render>/publish/manifest-lesson-v0N.json (the published version: **v05**, R1b.q8 = B, S10C 23 Dec 2026; release media-S1E01-lesson-v05 is already up, sha256 aa4333e5738f) --render <render>` (dry run, preview, write; Mary's Lesson renders in Studio home out/render/S1E01-mary-lesson); check the Release tag first, R1b may have uploaded it; if not, upload (pre-approved, DSK.q-REL). Its button shows by itself (WEN). Then take the S1E01 line out of STR.coming (content/strings.js) and open T4 part B",
-    "The Lesson's tap Check (L31) also has its labels off: play_pack.py now builds one tap area per layer from the shot's anchors.json (D-141 a); look at the areas on the real frame before the push",
-    "G-A11y covers the General and the Lesson here: it has only reviewed the Short (part 1, 21 Dec 2026)"
+    "✅ Lesson v05 wired (23 Dec 2026, app v47; Mary, D-138; S10 corner fade, D-145): play/lesson-v05.json + .vtt + .chapters.vtt, index.json lists lesson; 8 ideas, 2 Checks (L31 tap, L32 mcq), 39 lines, 321.329 s. Release media-S1E01-lesson-v05 was uploaded by S10C: the hosted file's sha256 = manifest (aa4333e5…), nothing re-uploaded (H7). The Watch entry shows Lesson ▶ by itself (WEN); STR.coming lost its S1E01 line; sw.js SHELL ?v= re-synced to index.html (v46 had left 7 at ?v=45)",
+    "Status: work done, gates pass, owner check T29 open — the row stays `planned` only because its need R1b is still `in progress` (tracker rule, as in part 1); R1b's chat closes R1b, then this row moves to `owner check`",
+    "Known (G-Eng NIT): packer warns L31's tap box spans x 0.42–0.58 under the Check panel, as the General's G15; on a phone held sideways the panel covers the right ~45 % of the section — the answer buttons are the way there",
+    "Player follow-up (G-Eng + G-Learn SHOULD, next lock-lane Fix; a player change, kept out of L3F3 so its full layout run stays valid): plCardMap (23-player.js:33-38) — add each checks[].card with its Check's idea and rank check_by above primer parts, so an MBBS learner's Watch it on E05.01.03 opens the Lesson's i04 (today it falls back to the General) and E05.01.02 / E05.02.01 open i02 / i05, not the primer; give the video an accessible name (G-A11y SHOULD, 23-player.js:131 has aria-describedby only)",
+    "From G-Learn (Lesson, SHOULD/NIT, at the next script change — script.json is a hashed render input): i06 holds two objectives (L25's mesoderm derivatives); L29 answers both Checks 10–30 s before they are asked; L32 has two options; extend the ectoderm tap band up ~0.02 (back-row cells and the groove ridge miss); caudal/cranial glossed only at L08 and CS07 never explained; See the answer ▸ → Continue ▸ after answering (part-2 NIT)",
+    "From G-A11y (Lesson, SHOULD): phone landscape puts Play + scrubber below the fold (app.css:1526, as the Short); burned-in day stamp, scale bar and Not to scale are not in the transcript (WCAG 1.2.3); 27 caption cues last < 1 s, several > 20 cps (orphan sentence tails, e.g. lesson-v05.vtt:34, :100, :109) — merge short tails in play_pack/captions at the next version; failed load shows a black stage. NITs: 'Lesson' (entry) vs 'MBBS Lesson' (cut switch); no sound cues in captions; the app-wide Back dock covers Replay idea / Full screen at 375×812 when scrolled (RULES C8)",
+    "Measure time to first frame + seeking on the phone over mobile data (pipeline reference stream rows); laptop: 1.2–1.4 s cold, headless --disable-gpu"
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Build · L3F play files (part 3)", "by": "Aaditya", "start": "2026-12-23 02:55", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-l3f3p, not repo\\biology-studio; pre-commit hook on; lock lane, no GPU: browser checks --disable-gpu, no Blender); overnight owner mode; open run; start HEAD c774f06; waited on LOB then S10C for the lock; Lesson v05 published by S10C and on Release media-S1E01-lesson-v05 (18940923 bytes = local 720p)"}],
+   "runs": [{"chat": "Bio · Build · L3F play files (part 3)", "by": "Aaditya", "start": "2026-12-23 02:55", "end": "2026-12-23 04:30", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-l3f3p, not repo\\biology-studio; pre-commit hook on; lock lane, no GPU: browser checks --disable-gpu, no Blender); overnight owner mode; open run; start HEAD c774f06; waited on LOB then S10C for the lock; Lesson v05 published by S10C and on Release media-S1E01-lesson-v05 (18940923 bytes = local 720p)"}],
    "run": {"on": "Code", "why": "takes the build lock: packs play files, runs the checks, pushes"}
   },
   {
@@ -3975,7 +3979,7 @@
    "lock": true,
    "gates": {"G-Eng": "open"},
    "check": null,
-   "decisions": ["D-099", "D-105", "D-107", "D-123", "D-142"],
+   "decisions": ["D-099", "D-105", "D-107", "D-123", "D-142", "D-146"],
    "prompt": "EPT episode tools",
    "log": "—",
    "todo": [
@@ -3983,7 +3987,10 @@
     "S1E01 is fixed in build.py, render_docs.py, play_pack.py, shots.py, rq.py, the host kit episode.py and the animatic folder: take the episode id as an argument, S1E01 output byte-identical",
     "Look key: hash only the code a shot uses, so preparing one episode never voids the finals of another (S1E01 lost its finals to D16)",
     "Needs R1b closed: it edits tools/look-dev and tools/render-queue (I11)",
-    "Ready prompt: build/master-plan.md §13 «Ready prompt — EPT episode tools» (written 22 Dec 2026 by `Bio · Fix · S1 schedule rows`)"
+    "Ready prompt: build/master-plan.md §13 «Ready prompt — EPT episode tools» (written 22 Dec 2026 by `Bio · Fix · S1 schedule rows`)",
+    "DSK.q-HEAT (owner, D-146): heat cap in tools/render-queue/rq.py — pause when the GPU is above ~83 °C, resume below 75 °C, logged; the laptop's daily ≥ 1 h shutdown between steps, weekly restart + updates on Sunday, Season 1 finals at night only",
+    "Render-speed test from claude/drafts/render-speed-draft.md §4 (owner's EPT prompt; the draft was not on main on 23 Dec 2026 — find it in the Desk hand-off before starting)",
+    "From S1E03P: read content/E/episodes/<ep>/respell.json per episode; rebuild S1E03 and compare with the hand-off JSON"
    ],
    "inputs": [],
    "est": {"chats": 2},
@@ -4060,25 +4067,31 @@
    "title": "S1E03 script — Notochord",
    "type": "Episode",
    "chat": "Bio · Episode · S1E03 script",
-   "status": "planned",
+   "status": "done",
    "needs": ["C2"],
    "unblocks": ["S1E03V"],
    "lock": false,
-   "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open"},
+   "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Story": "pass"},
    "check": null,
    "decisions": ["D-099", "D-105", "D-107", "D-123"],
    "prompt": null,
-   "log": "—",
+   "log": "22 Dec 2026 · S1E03 Notochord scripts done (General ~182 s, Short ~49 s, Mary estimates), cited, storyboard + table read; G-Sci, G-Learn, G-Story pass (fresh reviewers); logged and files copied in by L3F3 on 23 Dec 2026 · by Aaditya",
    "todo": [
     "Tentative: General + Short scripts, cited, with storyboard, shot list and table read",
     "Cards: E05.02.01",
-    "All seven notochord facts are already spoken in the S1E01 Lesson (L18b–L24), none in its General or Short: tell it as its own story, not a repeat"
+    "All seven notochord facts are already spoken in the S1E01 Lesson (L18b–L24), none in its General or Short: tell it as its own story, not a repeat",
+    "✅ Hand-off (Studio home handoff\\s1e03\\README.md) copied to the repo by L3F3 (23 Dec 2026): studio-docs/episodes/S1E03/ (brief, script, storyboard, table-read), content/E/episodes/S1E03/ (script, shots, checks, video-checks, respell), tools/episode/s1e03_data.py; every CI check passes with the folder (no renders needed)",
+    "Card owner: no Check on card E05.02.01 tests that the notochord signals; the video's G19 does",
+    "EPT: read respell.json per episode; rebuild S1E03 with the EPT tools and compare with the hand-off JSON (built from a throwaway copy with the id swapped: 0 errors, 0 warnings)",
+    "Run 3 lines G17, R06, G18 not re-read by G-Sci: it sees them at the animatic (S1E03V); if the Professor confirms the Larsen note (row 10), reword G01, G15, R01 too",
+    "S1E03R: measure Mary's key-term lines first (the estimate can miss by 17 %; G02 at 164 of 165 wpm); the General has ~1 s of room — trim G11 first"
    ],
    "inputs": [
     {"id": "S1E03P.q1", "kind": "ask", "ask": "Optional, not blocking, ~20 min: read the scripts of block 1 (S1E02–S1E07) for science and teaching", "for": "prof", "status": "open", "asked_in": "Bio · Ideation · S1 episode schedule", "asked": "2026-12-22", "answer": null}
    ],
    "est": {"chats": 1},
-   "run": {"on": "Cowork", "why": "script from reviewed cards: no app code, GPU or lock; the P1 script ran here too", "override": true}
+   "run": {"on": "Cowork", "why": "script from reviewed cards: no app code, GPU or lock; the P1 script ran here too", "override": true},
+   "runs": [{"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 10:38", "end": "2026-12-22 10:50", "note": "Cowork, run 1: both scripts, brief, storyboard, table read; G-Sci, G-Learn, G-Story pass (fresh reviewers); nothing pushed — hand-off README; logged by L3F3", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 19:58", "end": "2026-12-22 20:04", "note": "Cowork, run 2 (check against the updated prompt): no spoken line changed; added the Larsen flag (N7) and the SS6 picture note; G-Sci run 2 pass", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 20:04", "end": "2026-12-22 20:10", "note": "Cowork, run 3 (softer wording, owner): G17, G18, R06 reworded, two 0.4 s pauses in respell.json; G-Learn + G-Story pass", "by": "Aaditya", "outcome": "done"}]
   },
   {
    "id": "S1E03V",

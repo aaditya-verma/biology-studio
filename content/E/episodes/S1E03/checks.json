@@ -1,0 +1,81 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 188.9,
+  "short": 52.5
+ },
+ "words": {
+  "general": 367,
+  "short": 103
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 116.6,
+  "short": 117.7
+ },
+ "new_terms": {
+  "general": [
+   [
+    "notochord",
+    13.9
+   ],
+   [
+    "primitive node",
+    19.9
+   ],
+   [
+    "nucleus pulposus",
+    119.7
+   ]
+  ],
+  "short": [
+   [
+    "notochord",
+    24.3
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 2,
+  "short": 1
+ },
+ "card_body_overlaps": [],
+ "ideas": {
+  "general": [
+   [
+    "S1E03.G.i01",
+    "G01",
+    "G08",
+    55.4
+   ],
+   [
+    "S1E03.G.i02",
+    "G09",
+    "G12",
+    42.8
+   ],
+   [
+    "S1E03.G.i03",
+    "G13",
+    "G15",
+    33.1
+   ],
+   [
+    "S1E03.G.i04",
+    "G16",
+    "G20",
+    57.6
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 14.2
+ },
+ "review_terms": {
+  "general": {
+   "endoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

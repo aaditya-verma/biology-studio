@@ -10,6 +10,10 @@
   "general": {
    "v": "01",
    "file": "general-v01.json"
+  },
+  "lesson": {
+   "v": "05",
+   "file": "lesson-v05.json"
   }
  }
 }

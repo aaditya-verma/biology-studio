@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E03",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G18": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. What came just before the rod: a flat plate, a nerve cord, or a ball of cells?",
+   "panel": "What was the rod just before it was a rod?",
+   "options": [
+    "Flat plate",
+    "Nerve cord",
+    "Ball of cells"
+   ],
+   "answer": 0,
+   "why": "The cells first lie inside the endoderm as a flat plate. Then the plate lifts off and rolls into a solid rod.",
+   "cite": "E05.02",
+   "card": "E05.02.01",
+   "reveal": "G18a"
+  },
+  "G19": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And what did the rod do for the spine: turn into it, send it signals, or feed it?",
+   "panel": "What did the notochord do for the spine?",
+   "options": [
+    "Turn into it",
+    "Send signals",
+    "Feed it"
+   ],
+   "answer": 1,
+   "why": "The notochord signals the spine to form. It does not become the bones: in adults only bits of it remain, in the disc cores.",
+   "cite": "E05.02 · E10",
+   "card": "E05.02.01",
+   "reveal": "G19a"
+  }
+ },
+ "ideas": {}
+}

@@ -14,7 +14,7 @@
   {"date": "2026-12-23", "what": "New 3D scene: body folding", "steps": ["V5d"]},
   {"date": "2026-12-24", "what": "The General video plays in the app", "steps": ["R1b", "L3F"], "shipped": "2026-12-22"},
   {"date": "2026-12-24", "what": "New 3D scenes: growth strip and diaphragm — the Ch 6–8 set is done", "steps": ["V5e"]},
-  {"date": "2026-12-25", "what": "The Lesson video plays in the app", "steps": ["R1b", "L3F3"]},
+  {"date": "2026-12-25", "what": "The Lesson video plays in the app", "steps": ["R1b", "L3F3"], "shipped": "2026-12-23"},
   {"date": "2026-12-27", "what": "The 7-day use gate ends (your recall Checks)", "steps": ["GATE"]},
   {"date": "2027-01-03", "label": "~early Jan", "what": "Embryo map in 2D (Rings) and side view with a day slider; Trace a cell; your checks → milestone done", "steps": ["K3", "K4", "IB07"]}
  ]

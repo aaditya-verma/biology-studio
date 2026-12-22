@@ -1,0 +1,394 @@
+{
+ "spec": 2,
+ "episode": "S1E03",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "3D-adult+host",
+   "scene": "new: sc-S1E01-18 (adult disc, built for S1E01 S18)",
+   "day": "adult",
+   "view": "low three-quarter push-in to the cut core; hard cut to Nani on her own plate at 'How'",
+   "what": "The puzzle: a cut spinal disc, its core ringed. Then Nani asks the question to camera",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "reuse": "S1E01/S18 + S01",
+   "key": "Nani: warm key, no tokens on screen"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "from the right and above (az −60, el 35), still",
+   "what": "Primer 1: the rod alone is lit, rest dimmed",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4"
+   ],
+   "reuse": "S1E01/S16"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "same camera as S02, still",
+   "what": "Primer 2: the endoderm alone is lit, rest dimmed",
+   "labels": [
+    "Endoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4"
+   ],
+   "reuse": "S1E01/S16"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "same camera, eases ≤ 15° up",
+   "what": "Primer 3: the node ringed; then all three parts in place for the 2 s hold",
+   "labels": [
+    "Primitive node",
+    "Notochord",
+    "Endoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4"
+   ],
+   "reuse": "S1E01/S14"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "cut across at x 0.5, from the head, off-axis (az 22, el 16), slow push-in",
+   "what": "The solid rod in cross-section",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "reuse": "S1E01/S17"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18→16.6",
+   "view": "cut across at x 0.5, from the head (az 22, el 16), as S05",
+   "what": "Hard cut while the day stamp counts back; then a held plate in the endoderm. Nothing un-rolls on screen",
+   "labels": [
+    "Endoderm"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N5"
+   ],
+   "reuse": "S1E01/S15"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "16",
+   "view": "low behind the node, looking to the head end (az 180, el 28)",
+   "what": "Stamp counts back again; cells go in at the node and stream forward. No marked cell",
+   "labels": [
+    "Primitive node"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N5"
+   ],
+   "reuse": "S1E01/S14"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "16→16.6",
+   "view": "cut lengthwise, from the right (az −75, el 14), tracks forward with the cells",
+   "what": "One forward take: node, midline, flat in the endoderm. Frame from the node to mid-disc; keep the head end out of frame, because the rod has already begun there",
+   "labels": [
+    "Primitive node",
+    "Endoderm"
+   ],
+   "tag": "Time compressed",
+   "needs": [],
+   "reuse": "S1E01/S14 + S16"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "16.6→17.2",
+   "view": "cut across at x 0.5, from the head, close (az −18, el 12)",
+   "what": "The plate lifts off the endoderm and rolls into the rod; 2 s hold on the rod",
+   "labels": [
+    "Endoderm",
+    "Notochord"
+   ],
+   "tag": "Time compressed",
+   "needs": [],
+   "reuse": "S1E01/S15"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17→17.6",
+   "view": "cut lengthwise, from the right, higher (az −70, el 24)",
+   "what": "Book order: head end first, tail parts later. Holds still under G12: the other order is not animated (D-029)",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Time compressed",
+   "needs": [],
+   "reuse": "S1E01/S16"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "cut across, from the head (az 0, el 6), slow pull-back",
+   "what": "The rod under the top layer. No glow or waves: signalling is said, not drawn",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "reuse": "S1E01/S17"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "from the back, top layer see-through (az 180, el 55)",
+   "what": "The rod's length along the midline; no spine drawn",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "reuse": "S1E01/S17"
+  },
+  {
+   "id": "S13",
+   "kind": "3D-adult",
+   "scene": "new: sc-S1E01-18 (adult disc, built for S1E01 S18)",
+   "day": "adult",
+   "view": "spine segment wide, then in to one cut disc (az −24, el 30)",
+   "what": "The core of the disc, ringed. The core is not tinted with a layer colour: only bits of it are rod",
+   "labels": [
+    "Nucleus pulposus"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "reuse": "S1E01/S18"
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "from the right and above (az −60, el 35), as the primer, still",
+   "what": "Payoff 1: node and finished rod in one picture. The plate is not shown again, so Check 1 stays a real question. The Notochord dot sits on the head-end part: near the node it is not yet a rod",
+   "labels": [
+    "Notochord",
+    "Primitive node"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "reuse": "S1E01/S16"
+  },
+  {
+   "id": "S15",
+   "kind": "3D-adult",
+   "scene": "new: sc-S1E01-18 (adult disc, built for S1E01 S18)",
+   "day": "adult",
+   "view": "close on the cut core (az 14, el 40), still",
+   "what": "Payoff 2: the disc from the cold open, now explained",
+   "labels": [
+    "Nucleus pulposus"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "reuse": "S1E01/S18"
+  },
+  {
+   "id": "S16",
+   "kind": "check",
+   "scene": "sc-E05.02.01",
+   "day": "18→16.6",
+   "view": "cut across at x 0.5 on both days, from the head (az 22, el 16)",
+   "what": "Check 1 on the day-18 rod, labels off; on the reveal, hard cut to the plate in the endoderm",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N5"
+   ],
+   "reuse": "S1E01/S17 + S15"
+  },
+  {
+   "id": "S17",
+   "kind": "check",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "from the back, top layer see-through (az 180, el 55), as S12",
+   "what": "Check 2: the rod alone, labels off, no spine drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "reuse": "S1E01/S17"
+  },
+  {
+   "id": "S18",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani tilts her head and asks. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "reuse": "S1E01/S24",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "3D-adult+host",
+   "scene": "new: sc-S1E01-18 (adult disc, built for S1E01 S18)",
+   "day": "adult",
+   "view": "frame 1: the cut disc fills the frame, core ringed; Nani cut-in at ~1.5 s on her own plate",
+   "what": "Hook: the ringed core and the first caption phrase are on screen at 0 s, so it works muted; then Nani, then back to the core",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "reuse": "S1E01/S18"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "16",
+   "view": "top → low behind the node (2 cuts)",
+   "what": "Cells go in at the node and stream to the head end",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [],
+   "reuse": "S1E01/S14"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "16.6",
+   "view": "cut across at x 0.5, from the head: wide → close (2 cuts)",
+   "what": "The plate lying in the bottom layer",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "reuse": "S1E01/S15"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "16.6→17.2",
+   "view": "cut across at x 0.5, close (2 cuts), 1.5 s hold on the rod",
+   "what": "The plate peels off and rolls up",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Time compressed",
+   "needs": [],
+   "reuse": "S1E01/S15"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "18",
+   "view": "from the back → cut across, from the head (2 cuts)",
+   "what": "The rod's length, then its section view (D9)",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Simplified",
+   "needs": [],
+   "reuse": "S1E01/S17"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D-adult",
+   "scene": "new: sc-S1E01-18 (adult disc, built for S1E01 S18)",
+   "day": "adult",
+   "view": "spine segment → one cut disc → 2 s hold on the core",
+   "what": "What is left: the ringed core, with only bits of the rod in it",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "reuse": "S1E01/S18"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Notochord · Part 3'; backdrop = the SS5 section",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "reuse": "S1E01/SS7"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E03V.",
+  "N2": "Adult disc: use the geometry S1E01 S18 ends with. If S1E01 swaps its stand-in for the Z-Anatomy segment (D-021), these shots follow. Step: S1E03V.",
+  "N3": "Adult disc look: ring the core, never tint it with a germ-layer colour or show it as one solid remnant; f7 says only bits remain. 'Adult' stamp + cm scale bar, as S1E01 S18. Step: S1E03V (G-Sci on stills).",
+  "N4": "Primer: check that rod, endoderm and node all read in one day-18 frame at 210 px high. Day 17 is too early: most of the rod is still plate. Step: S1E03V animatic (G-Art).",
+  "N5": "Day stamp counts back on a hard cut (S06, S07, S16). The size stamp and scale bar change on the same cut (day 18 ≈1.25 mm, day 16.6 ≈0.4 mm). Cells never run backwards. Step: S1E03V overlay.",
+  "N6": "S05, S11, S12 and S14 show the Notochord label while the voice says 'the rod'. Carry it with the overlay's recall, or drop it; the label-timing check (MM7) decides. Step: S1E03V.",
+  "N7": "⚑ for G-Sci, the adult remnant: G01, G15, G17, G19's why, R01, R06 and SS6 rest on f7 (✔). Larsen 4e ch3 p85 (Tier 2) has these cells dying in early childhood and nearby mesoderm replacing them. No card change (B7). Never word or draw it stronger than f7; re-check these if f7 changes. Step: S1E03V + S1E03R (G-Sci)."
+ },
+ "retired": []
+}

@@ -1,0 +1,835 @@
+{
+ "spec": 2,
+ "episode": "S1E03",
+ "title": "Notochord",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A core + one spoken ⚑ pointer (D-029)",
+   "type": "Mystery, traced backwards",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "A spinal disc's soft core holds bits of a rod from the embryo's third week. How did it form, and what was it for?",
+    "facts": [
+     "E05.02.01#f7",
+     "E05.02.01#f4"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E05.02.01#f7",
+      "mark": "✔",
+      "section": "E05.02",
+      "cite": "E05.02 · E10, R10 ch4 p58"
+     },
+     {
+      "ref": "E05.02.01#f4",
+      "mark": "⚑",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet three parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 11.1,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The notochord: our rod, along the midline.",
+    "facts": [
+     "E05.02.01#f1",
+     "E05.02.01#f3"
+    ],
+    "new": [
+     "notochord"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 13.9,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E05.02.01#f1",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R06 CS7"
+     },
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "The endoderm: the embryo's bottom layer.",
+    "facts": [
+     "E05.02.01#f2"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 17.1,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E05.02.01#f2",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "Open",
+    "shot": "S04",
+    "text": "The primitive node: one spot on that midline.",
+    "facts": [
+     "E05.02.01#f1"
+    ],
+    "new": [
+     "primitive node"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 19.9,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E05.02.01#f1",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R06 CS7"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 Trace it back",
+    "shot": "S05",
+    "text": "Follow the clue back to day eighteen. Here is the rod, cut across: solid right through.",
+    "facts": [
+     "E05.02.01#f3",
+     "E05.02.01#f4"
+    ],
+    "hold": 1.0,
+    "_start": 25.3,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     },
+     {
+      "ref": "E05.02.01#f4",
+      "mark": "⚑",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 Trace it back",
+    "shot": "S06",
+    "text": "Now go back further. No rod yet, just a flat plate of cells, lying inside the endoderm.",
+    "facts": [
+     "E05.02.01#f2",
+     "E05.02.01#f3"
+    ],
+    "hold": 1.5,
+    "_start": 33.0,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E05.02.01#f2",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     },
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 Trace it back",
+    "shot": "S07",
+    "text": "And before the plate? Cells on the move. They went in at the node and travelled straight towards the head end. So how did they become a rod?",
+    "facts": [
+     "E05.02.01#f1"
+    ],
+    "hold": 2.0,
+    "_start": 41.6,
+    "_words": 28,
+    "_dur": 11.7,
+    "refs": [
+     {
+      "ref": "E05.02.01#f1",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R06 CS7"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 Run it forward",
+    "shot": "S08",
+    "text": "Now run it forward. In at the node, along the midline, then flat in the endoderm.",
+    "facts": [
+     "E05.02.01#f1",
+     "E05.02.01#f2"
+    ],
+    "hold": 1.0,
+    "_start": 55.4,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.02.01#f1",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R06 CS7"
+     },
+     {
+      "ref": "E05.02.01#f2",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 Run it forward",
+    "shot": "S09",
+    "text": "Then comes the big move. The plate peels away from the bottom layer and rolls up, like a mat. Unlike a mat, it has no spiral inside: it is solid.",
+    "facts": [
+     "E05.02.01#f3"
+    ],
+    "hold": 2.0,
+    "_start": 63.1,
+    "_words": 30,
+    "_dur": 12.6,
+    "refs": [
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 Run it forward",
+    "shot": "S10",
+    "text": "Which end is ready first? Our book says the head end, by about day seventeen. The tail end comes later.",
+    "facts": [
+     "E05.02.01#f4"
+    ],
+    "hold": 1.0,
+    "_start": 77.7,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E05.02.01#f4",
+      "mark": "⚑",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 Run it forward",
+    "shot": "S10",
+    "text": "Newer human evidence gives a different order, and later days. It is on the notochord card. Either way, you get a solid rod.",
+    "facts": [
+     "E05.02.01#f6",
+     "E05.02.01#f3"
+    ],
+    "hold": 1.5,
+    "kind": "flag-pointer",
+    "_start": 87.1,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E05.02.01#f6",
+      "mark": "⚑",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     },
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The job",
+    "shot": "S11",
+    "text": "So what was the rod for? Signalling. Its signals help get the spine built.",
+    "facts": [
+     "E05.02.01#f5"
+    ],
+    "hold": 1.5,
+    "_start": 98.2,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E05.02.01#f5",
+      "mark": "✔",
+      "section": "E05.02, E05.07",
+      "cite": "E05.02, E05.07"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The job",
+    "shot": "S12",
+    "text": "Think of a foreman on a building site: giving directions, but not one of the bricks. The rod has no plan, just signals, and it does not turn into bone.",
+    "facts": [
+     "E05.02.01#f5",
+     "E05.02.01#f7"
+    ],
+    "hold": 1.5,
+    "kind": "analogy",
+    "_start": 105.6,
+    "_words": 30,
+    "_dur": 12.6,
+    "refs": [
+     {
+      "ref": "E05.02.01#f5",
+      "mark": "✔",
+      "section": "E05.02, E05.07",
+      "cite": "E05.02, E05.07"
+     },
+     {
+      "ref": "E05.02.01#f7",
+      "mark": "✔",
+      "section": "E05.02",
+      "cite": "E05.02 · E10, R10 ch4 p58"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The job",
+    "shot": "S13",
+    "text": "And later? By adulthood only bits are left, in the soft middle of every spinal disc: the nucleus pulposus. That is our clue.",
+    "facts": [
+     "E05.02.01#f7"
+    ],
+    "new": [
+     "nucleus pulposus"
+    ],
+    "hold": 2.0,
+    "_start": 119.7,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E05.02.01#f7",
+      "mark": "✔",
+      "section": "E05.02",
+      "cite": "E05.02 · E10, R10 ch4 p58"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "Close",
+    "shot": "S14",
+    "text": "So, back to our question. Cells that went in at the node became a rod, and it helped get the spine built.",
+    "facts": [
+     "E05.02.01#f1",
+     "E05.02.01#f3",
+     "E05.02.01#f5"
+    ],
+    "hold": 1.0,
+    "_start": 131.3,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E05.02.01#f1",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R06 CS7"
+     },
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     },
+     {
+      "ref": "E05.02.01#f5",
+      "mark": "✔",
+      "section": "E05.02, E05.07",
+      "cite": "E05.02, E05.07"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "Only traces of that rod are thought to remain, in the discs.",
+    "facts": [
+     "E05.02.01#f7"
+    ],
+    "hold": 2.0,
+    "_start": 141.6,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E05.02.01#f7",
+      "mark": "✔",
+      "section": "E05.02",
+      "cite": "E05.02 · E10, R10 ch4 p58"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Quick check. What came just before the rod: a flat plate, a nerve cord, or a ball of cells?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options (card q2 order; nerve cord guards against m2); chips 'Flat plate' / 'Nerve cord' / 'Ball of cells'",
+    "_start": 148.6,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": []
+   },
+   {
+    "id": "G18a",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "A flat plate, inside the endoderm.",
+    "facts": [
+     "E05.02.01#f2",
+     "E05.02.01#f3"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 160.6,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E05.02.01#f2",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     },
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "And what did the rod do for the spine: turn into it, send it signals, or feed it?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options (refutes m1; f5, f7); chips 'Turn into it' / 'Send signals' / 'Feed it'",
+    "_start": 165.1,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": []
+   },
+   {
+    "id": "G19a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "It sent signals. It did not turn into the bones.",
+    "facts": [
+     "E05.02.01#f5",
+     "E05.02.01#f7"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 176.7,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E05.02.01#f5",
+      "mark": "✔",
+      "section": "E05.02, E05.07",
+      "cite": "E05.02, E05.07"
+     },
+     {
+      "ref": "E05.02.01#f7",
+      "mark": "✔",
+      "section": "E05.02",
+      "cite": "E05.02 · E10, R10 ch4 p58"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Next: can the place a cell goes in decide what it becomes?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 182.9,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "How did bits of a rod from the embryo end up in a spinal disc?",
+    "facts": [
+     "E05.02.01#f7"
+    ],
+    "hold": 0.8,
+    "_start": 0.0,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E05.02.01#f7",
+      "mark": "✔",
+      "section": "E05.02",
+      "cite": "E05.02 · E10, R10 ch4 p58"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "WEEK THREE",
+    "text": "Rewind to week three. The rod's cells go in at one spot, then travel straight towards the head end.",
+    "facts": [
+     "E05.02.01#f1",
+     "E05.02.01#f4"
+    ],
+    "hold": 1.0,
+    "_start": 7.1,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E05.02.01#f1",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R06 CS7"
+     },
+     {
+      "ref": "E05.02.01#f4",
+      "mark": "⚑",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "A FLAT PLATE",
+    "text": "Next they lie flat: a plate of cells, tucked inside the bottom layer of the embryo.",
+    "facts": [
+     "E05.02.01#f2"
+    ],
+    "hold": 1.5,
+    "_start": 16.1,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.02.01#f2",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "ROLL UP",
+    "text": "Then the plate peels away and rolls up like a mat, into one solid rod: the notochord.",
+    "facts": [
+     "E05.02.01#f3"
+    ],
+    "new": [
+     "notochord"
+    ],
+    "hold": 1.5,
+    "_start": 24.3,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "ITS JOB",
+    "text": "Its job? Sending signals that help get the spine built. But it never turns into the bones.",
+    "facts": [
+     "E05.02.01#f5",
+     "E05.02.01#f7"
+    ],
+    "hold": 1.5,
+    "_start": 32.9,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E05.02.01#f5",
+      "mark": "✔",
+      "section": "E05.02, E05.07",
+      "cite": "E05.02, E05.07"
+     },
+     {
+      "ref": "E05.02.01#f7",
+      "mark": "✔",
+      "section": "E05.02",
+      "cite": "E05.02 · E10, R10 ch4 p58"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "WHAT IS LEFT",
+    "text": "From plate, to rod, to a trace in the core of your spinal discs.",
+    "facts": [
+     "E05.02.01#f2",
+     "E05.02.01#f3",
+     "E05.02.01#f7"
+    ],
+    "hold": 2.0,
+    "_start": 41.5,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E05.02.01#f2",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     },
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a"
+     },
+     {
+      "ref": "E05.02.01#f7",
+      "mark": "✔",
+      "section": "E05.02",
+      "cite": "E05.02 · E10, R10 ch4 p58"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 49.4,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 188.9,
+  "short": 52.5
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E03V.",
+  "N2": "Adult disc: use the geometry S1E01 S18 ends with. If S1E01 swaps its stand-in for the Z-Anatomy segment (D-021), these shots follow. Step: S1E03V.",
+  "N3": "Adult disc look: ring the core, never tint it with a germ-layer colour or show it as one solid remnant; f7 says only bits remain. 'Adult' stamp + cm scale bar, as S1E01 S18. Step: S1E03V (G-Sci on stills).",
+  "N4": "Primer: check that rod, endoderm and node all read in one day-18 frame at 210 px high. Day 17 is too early: most of the rod is still plate. Step: S1E03V animatic (G-Art).",
+  "N5": "Day stamp counts back on a hard cut (S06, S07, S16). The size stamp and scale bar change on the same cut (day 18 ≈1.25 mm, day 16.6 ≈0.4 mm). Cells never run backwards. Step: S1E03V overlay.",
+  "N6": "S05, S11, S12 and S14 show the Notochord label while the voice says 'the rod'. Carry it with the overlay's recall, or drop it; the label-timing check (MM7) decides. Step: S1E03V.",
+  "N7": "⚑ for G-Sci, the adult remnant: G01, G15, G17, G19's why, R01, R06 and SS6 rest on f7 (✔). Larsen 4e ch3 p85 (Tier 2) has these cells dying in early childhood and nearby mesoderm replacing them. No card change (B7). Never word or draw it stronger than f7; re-check these if f7 changes. Step: S1E03V + S1E03R (G-Sci)."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E03.G.i01",
+    "from": "G01",
+    "to": "G08",
+    "objective": "Say what the rod was just before it was a rod.",
+    "check_by": "G18",
+    "title": "Trace it back",
+    "next_q": "How did cells become a rod?",
+    "_start": 0.0,
+    "_dur": 55.4,
+    "_break": 55.1
+   },
+   {
+    "id": "S1E03.G.i02",
+    "from": "G09",
+    "to": "G12",
+    "objective": "Put the steps in order: in at the node, along the midline, plate, rod.",
+    "check_by": "E05.02.01",
+    "title": "Plate to rod",
+    "next_q": "What was the rod for?",
+    "_start": 55.4,
+    "_dur": 42.8,
+    "_break": 97.9
+   },
+   {
+    "id": "S1E03.G.i03",
+    "from": "G13",
+    "to": "G15",
+    "objective": "Say that the notochord signals the spine to form and does not become it.",
+    "check_by": "G19",
+    "title": "Foreman, not brick",
+    "next_q": "So what is our answer?",
+    "_start": 98.2,
+    "_dur": 33.1,
+    "_break": 131.0
+   },
+   {
+    "id": "S1E03.G.i04",
+    "from": "G16",
+    "to": "G20",
+    "objective": "Say where the last bits of the notochord are in adults.",
+    "check_by": "E05.02.01",
+    "title": "Back to our question",
+    "_start": 131.3,
+    "_dur": 57.6
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "notochord",
+     "line": "G03",
+     "card": "E05.02.01",
+     "token": "meso, outlined",
+     "view": "day 18, still"
+    },
+    {
+     "term": "endoderm",
+     "line": "G04",
+     "card": "E00.01.04",
+     "token": "endo",
+     "view": "day 18, still"
+    },
+    {
+     "term": "primitive node",
+     "line": "G05",
+     "card": "E05.01.02",
+     "token": "ctx + accent ring",
+     "view": "day 18, ≤ 15° ease; then all parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 11.1,
+   "_dur": 14.2
+  }
+ },
+ "retired": []
+}
