@@ -30,18 +30,22 @@ SCREENS.today=function(v){
       ${nextUp.length?`<div class="snap">${nextUp.map(nuCard).join('')}</div>`:`<p class="mut sm">${esc(STR.continueNone)}</p>`}
       <p class="row" style="margin-top:10px"><span class="sm mut">${esc(LN.idx?STR.ln.today.compact(done,L.length):STR.ln.loading)}</span><span class="sp"></span><button type="button" class="btn sm" data-go="lessons">${esc(STR.ls.pathT)}</button><button type="button" class="btn sm" data-go="cards">${esc(STR.ln.today.all)}</button></p></section>`;
 
-  v.innerHTML=`<h1>${esc(STR.todayTitle)}</h1>
-  <div class="today">${hero}${lsTodayHtml()}${plEntryHost('today')}${nextUpHtml}
-    <section class="card"><h2>${esc(STR.startT)}</h2>
+  const startHtml=`<section class="card"><h2>${esc(STR.startT)}</h2>
       <button type="button" class="lrow" data-go="map=E00"><span class="sw L-none" aria-hidden="true"></span><span class="nm">${esc(STR.startPart0)}</span><span class="id">E00</span></button>
       <button type="button" class="lrow" data-go="map=E05"><span class="sw L-meso" aria-hidden="true"></span><span class="nm">${esc(STR.startGastr)}</span><span class="id">E05</span></button>
-      <button type="button" class="lrow" data-go="scene=sc-E00.01.04"><span class="sw L-endo" aria-hidden="true"></span><span class="nm">${esc(STR.start3d)}</span><span class="id">3D</span></button></section>
-    <section class="card"><h2>${esc(STR.mapStatsT)}</h2><div class="stats">
+      <button type="button" class="lrow" data-go="scene=sc-E00.01.04"><span class="sw L-endo" aria-hidden="true"></span><span class="nm">${esc(STR.start3d)}</span><span class="id">3D</span></button></section>`;
+  const statsHtml=`<section class="card"><h2>${esc(STR.mapStatsT)}</h2><div class="stats">
       <div class="stat"><b>${C.length||'…'}</b><span class="sm mut">${esc(STR.concepts)}</span></div>
       <div class="stat"><b>${chs||'…'}</b><span class="sm mut">${esc(STR.chapters)}</span></div>
       <div class="stat"><b>${M?x1:'…'}</b><span class="sm mut">${esc(STR.researched)}</span></div></div>
-      <p style="margin-top:12px"><button type="button" class="btn pri" data-go="map">${esc(STR.nav.map)}</button></p></section>
-    <section class="card wide"><h2>${esc(STR.comingT)}</h2><ul class="sm">${STR.coming.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${editBtn('screen','today','src/js/10-today.js + content/strings.js')}</section>
-  </div>`;
+      <p style="margin-top:12px"><button type="button" class="btn pri" data-go="map">${esc(STR.nav.map)}</button></p></section>`;
+  const comingHtml=`<section class="card wide"><h2>${esc(STR.comingT)}</h2><ul class="sm">${STR.coming.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${editBtn('screen','today','src/js/10-today.js + content/strings.js')}</section>`;
+  const plan=lsTodayHtml(),watch=plEntryHost('today');
+  v.innerHTML=`<h1 class="t-only">${esc(STR.todayTitle)}</h1>
+  <div class="today t-only">${hero}${plan}${watch}${nextUpHtml}
+    ${startHtml}
+    ${statsHtml}
+    ${comingHtml}
+  </div>${dToday({hero,start:startHtml,plan,watch,next:nextUpHtml,stats:statsHtml,coming:comingHtml})}`;   // DL2 (D-140): the same parts in three desktop columns
   plEntryLoad();   // WEN: fills the Watch card once the play files are read (23-player.js)
 };

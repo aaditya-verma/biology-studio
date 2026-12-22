@@ -15,7 +15,7 @@ const STR={
   todayTitle:'Today',
   todayLead:'Short on time? On the go takes up to 5 minutes. Have a while? Study continues your lesson. Read a card and its prompts join your Remember deck: they come back after 1 day, then 3, then every 7.',
   continueT:'Continue', continueNone:'Nothing opened yet. Start with Part 0, then gastrulation.',
-  startT:'Start here', startPart0:'Part 0 · Reading an embryo', startGastr:'Ch 5 · Gastrulation (researched ✔)', start3d:'3D · Two layers become three',
+  startT:'Start here', startPart0:'Part 0 · Reading an embryo', startGastr:'Ch 5 · Gastrulation (researched\u00a0✔)', start3d:'3D · Two layers become three',
   mapStatsT:'The book, mapped', concepts:'concepts', bmDone:(d,n)=>d+' of '+n+' done', chapters:'chapters', researched:'researched (X1)',
   comingT:'Coming next', coming:['Trace a cell in 3D (V3)','S1E01 · Gastrulation: the full Lesson video','More chapters after the 7-day use gate'],
   // Book map
@@ -65,7 +65,7 @@ const STR={
     tech:(r,g)=>'three.js r'+r+' · '+g, labelsShown:a=>a.length?'Labels on screen: '+a.join(', ')+'.':'',
     measure:'Measure fps (~30 s)', boxes:'Bounding boxes', measOut:'Measurement results', measHint:'Plays every scene, then adds 50k, 150k and 300k test triangles. Keep the screen on; then Copy and paste the result into the chat.',
     measuring:n=>'Measuring '+n+'…', measStep:(n,t)=>'Step '+n+' of '+t+' — wait for Done', measReady:'Done — Copy now', measStopped:m=>'Stopped early: '+(m==='left'?'you left the scene':m)+' — paste this too.', measDone:'Done — tap Copy and paste this into the chat.',
-    discLine:d=>d.slice(0,2).join(' · ')+(d.length>2?' · +'+(d.length-2)+' more':''), discShort:d=>d[0]+(d.length>1?' · +'+(d.length-1)+' more':''), discT:'Simplified on purpose', termsT:'Terms (conventions, not book facts)',   // discShort: stages under 300 px tall (L1F)
+    discLine:d=>d.slice(0,2).join(' · ')+(d.length>2?' · +'+(d.length-2)+'\u00a0more':''), discShort:d=>d[0]+(d.length>1?' · +'+(d.length-1)+'\u00a0more':''), discT:'Simplified on purpose', termsT:'Terms (conventions, not book facts)',   // discShort: stages under 300 px tall (L1F)
     cutText:(axis,at)=>'Cut at '+Math.round((at+1)*50)+' % from the '+(axis==='x'?'caudal end':'right side'),
     viewText:(az,el,cut)=>{const a=((az%360)+540)%360-180,side=Math.abs(a+90)<45?'the right side':Math.abs(a-90)<45?'the left side':Math.abs(a)<45?'the head end':'the tail end';
       const r=az*Math.PI/180,u=-Math.cos(r),rt=-Math.sin(r),head=Math.abs(u)>=Math.abs(rt)?(u>0?'top':'bottom'):(rt>0?'right':'left');   // where the head end points on screen in a view from above or below (G-A11y)
@@ -446,6 +446,12 @@ const STR={
     // Watch entry on Today + Learn (WEN)
     entry:{t:'Watch', cuts:{lesson:'Lesson',general:'General',short:'Short'}, row:ep=>`${ep} · Watch`, group:(ep,t)=>`Watch ${ep}${t?': '+t:''}`, btnL:(c,ep,t)=>`${c}: watch ${ep}${t?' '+t:''}`},
     fxBadge:'Test media', fxHint:'Testing only: times from the script, a fake clock, no real video.', fxStage:'Test media — no video (fixture)'},
+  // Desktop shell (DL2, D-140; src/js/07-dshell.js + 24-dpanes.js) — EDIT: words only
+  dk:{researched:'researched', tdStart:'Start', tdPlan:'Plan and lessons', tdMore:'Watch, next up and the book', card3d:'3D and video', searchShort:'Search', contents:'Contents', scenes:'3D scenes', scenesN:n=>'3D scenes · '+n, collapse:'Collapse sidebar (remembered on this device)', expand:'Expand sidebar', collapseS:'Collapse',
+    sideT:'Sidebar collapsed on this device', sideHint:'Icons only, more room for the page. Desktop only.',
+    mastered:'mastered', cards:'cards', unlocksCap:'concepts unlocked', chEye:'Chapter overview', glance:ch=>ch+' at a glance', sections:'Sections', lessonOf:n=>'Lesson · '+n, contLesson:'Continue lesson', startLesson:'Start lesson',
+    cardKind:'Card', openCard:'Open card', open3d:'Open 3D', bookLine:(c,n)=>c+' chapters · '+n+' concepts', byChapter:'Cards by chapter', preview:'Preview', questions:n=>n+(n===1?' question':' questions'), inShort:'In short',
+    lsLead:'One lesson per chapter. Nothing is locked.', allDone:'Lesson done', goTo:'Go to it', afterThat:'After that', stepsSr:'steps done'},
   // errors
   loadFail:'Could not load the book map', drawFail:'Something went wrong drawing this page.'
 };

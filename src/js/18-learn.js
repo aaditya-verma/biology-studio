@@ -87,7 +87,7 @@ function lnCardsFiltered(L){const f=LN.filt;
   return L.filter(c=>{if(f.st&&lnStatus(c.id)!==f.st)return false;if(f.ch&&c.id.slice(0,3)!==f.ch)return false;
     if(f.tier){const m=MAPD.byId&&MAPD.byId[c.id];if(!m||m.tier!==f.tier)return false;}
     if(f.has3d&&!lnHas3d(c.id))return false;return true;});}
-const lnRowC=c=>{const s=lnStatus(c.id);return `<button type="button" class="lrow ln-row ln-rowc" data-go="card=${esc(c.id)}">
+const lnRowC=c=>{const s=lnStatus(c.id);return `<button type="button" class="lrow ln-row ln-rowc" data-ri data-go="card=${esc(c.id)}">
   <span class="ln-ic" aria-hidden="true">${lnPie(s)}</span><span class="sr">${esc(STR.ln.st[s])}</span>
   <span class="ln-rt"><span class="nm">${esc(c.title)}</span><span class="id">${esc(c.id)}</span></span>${icon('fwd',18)}</button>`;};
 /* the list + progress + snap row + switch (everything but the dialog) — repainted alone so an open Filters sheet survives a filter/view change */
@@ -105,7 +105,7 @@ function lnCardsBodyHtml(){
   const nuCard=id=>{const c=L.find(x=>x.id===id);if(!c)return'';const m=MAPD.byId&&MAPD.byId[id],nm=(cur&&id===cur.id?STR.ln.today.cont+': ':'')+c.title;
     return `<button type="button" class="nu-card" data-go="card=${esc(id)}"><span class="sw L-${esc(m?m.layer:'none')}" aria-hidden="true"></span><span class="nm">${esc(nm)}</span><span class="id">${esc(id)}</span></button>`;};
   const activeF=(F.st?1:0)+(F.ch?1:0)+(F.tier?1:0)+(F.has3d?1:0);
-  return `<p class="mut ln-lead">${esc(STR.ln.cardsLead)}</p>
+  return `<div class="t-only"><p class="mut ln-lead">${esc(STR.ln.cardsLead)}</p>
   <section class="card ln-sum" aria-labelledby="lnSumT"><h2 id="lnSumT">${esc(STR.ln.progressT)}</h2>
     <div class="ln-bar" role="img" aria-label="${esc(['none','read','und','exp'].map(s=>cnt[s]+' '+STR.ln.st[s]).join(', '))}">${['none','read','und','exp'].map(s=>cnt[s]?`<span class="b-${s}" style="width:${cnt[s]/L.length*100}%"></span>`:'').join('')}</div>
     <ul class="ln-bar-key">${['none','read','und','exp'].map(s=>`<li><span class="ln-ic" aria-hidden="true">${lnPie(s)}</span><span class="sm">${esc(STR.ln.st[s])}</span> <b>${cnt[s]}</b></li>`).join('')}</ul>
@@ -116,12 +116,12 @@ function lnCardsBodyHtml(){
   <div class="row ln-tools">
     <div class="seg" role="group" aria-label="${esc(STR.ln.viewGroup)}"><button type="button" data-ln="view" data-v="chapter" aria-current="${view==='chapter'}">${esc(STR.ln.viewChapter)}</button><button type="button" data-ln="view" data-v="status" aria-current="${view==='status'}">${esc(STR.ln.viewStatus)}</button></div>
     <span class="sp"></span><button type="button" class="btn${activeF?' pri':''}" data-ln="filtopen" aria-haspopup="dialog">${esc(STR.ln.filtBtn(activeF))}</button>
-  </div>
-  <div class="ln-list">${FL.length?order.map(g=>{const label=view==='status'?STR.ln.st[g]:(STR.ln.groups[g]||STR.ln.groupOf(g));
+  </div></div>
+  <div class="ln-list" data-rove="pick">${FL.length?order.map(g=>{const label=view==='status'?STR.ln.st[g]:(STR.ln.groups[g]||STR.ln.groupOf(g));
       return `<section class="card ln-grp" aria-labelledby="lnG-${esc(g)}"><h2 id="lnG-${esc(g)}">${esc(label)}</h2>${view==='chapter'?plEntryHost('learn',g):''}${groups[g].map(lnRowC).join('')}</section>`;}).join('')
     :`<section class="card"><p class="mut">${esc(STR.ln.filtNone)}</p><button type="button" class="btn" data-ln="filtclear">${esc(STR.ln.filtClear)}</button></section>`}
   </div>${editBtn('screen','cards','src/js/18-learn.js + content/strings.js')}`;}
-function lnCardsRepaint(){const h=$('#lnCardsBody');if(h)h.innerHTML=lnCardsBodyHtml();}
+function lnCardsRepaint(){const h=$('#lnCardsBody');if(h)h.innerHTML=lnCardsBodyHtml();cmdPaint();dPrevPaint();}
 /* the dialog is built once per real render (not on every filter tweak) and reset from LN.filt whenever it's reopened */
 function lnFiltShHtml(){const F=LN.filt,L=lnList(),chOpts=CONFIG.learn.groups.filter(g=>L.some(c=>c.id.slice(0,3)===g)),tiers=MAPD.M?Object.keys(MAPD.M.vocab.tier):[];
   return `<dialog id="lnFiltSh" class="sheet" aria-labelledby="lnFiltT"><div class="grip" aria-hidden="true"><span></span></div><h2 id="lnFiltT">${esc(STR.ln.filtT)}</h2>
@@ -139,7 +139,8 @@ SCREENS.cards=function(v){
     if(!LN.err)lnLoad().then(()=>{if(ROUTE.name==='cards')render();},()=>{if(ROUTE.name==='cards')render();});return;}
   if(!MAPD.M&&!MAPD.err)mapLoad().then(()=>{if(ROUTE.name==='cards')render();});   // tier filter
   if(!SC.idx&&!SC.err)scIndexLoad().then(()=>{if(ROUTE.name==='cards')render();});   // has-3D filter + snap-row swatches
-  v.innerHTML=`<h1>${esc(STR.ln.cardsT)}</h1><div id="lnCardsBody">${lnCardsBodyHtml()}</div>${lnFiltShHtml()}`;
+  v.innerHTML=`<div class="ln-dkp">${dPane('chapters','chapters',STR.dk.byChapter,dLnSide(),'dm-only')}<div class="dp ln-lp" role="region" aria-label="${esc(STR.ln.cardsT)}" data-pane="list" data-key="list"><h1>${esc(STR.ln.cardsT)}</h1>${dLnLine()}<div id="lnCardsBody">${lnCardsBodyHtml()}</div></div>${dPane('preview','preview',STR.dk.preview,'','dk-insp','dkPrev')}</div>${lnFiltShHtml()}`;
+  dPrevPaint();
   plEntryLoad();   // WEN: the Watch row in an episode's chapter (23-player.js)
   window.LN_READY='cards';   // tools/layout-check waits for this
 };
@@ -165,12 +166,12 @@ SCREENS.card=function(v){
       <h1 id="cpT" tabindex="-1">${esc(card.title)}</h1>
       ${L.length>1||svOn?`<div class="row ln-segs">${L.length>1?`<div class="seg ln-lv" role="group" aria-label="${esc(STR.ln.level)}" aria-describedby="lnLvH">${L.map(l=>`<button type="button" data-ln="level" data-l="${esc(l)}" aria-current="${l===lv}">${esc(STR.ln.levels[l]||l)}</button>`).join('')}</div>`:''}${svOn?lnSVSeg(sv):''}</div><p class="xs mut ln-segh">${L.length>1?`<span id="lnLvH">${esc(lnLvHelp(lv))}</span>`:''}${L.length>1&&svOn?' · ':''}${svOn?`<span id="lnSvH" aria-live="polite">${esc(STR.ln.srcVHelp[sv])}</span>`:''}</p>`:''}
     <section class="ln-obj"><h2 class="ln-h">${esc(STR.ln.objT)}</h2><p><b>${esc(card.objective.text)}</b></p></section>${lsBarHost()}</header>
-  <div class="ln-media">
+  <div class="ln-media" data-pane="3D" role="region" aria-label="${esc(STR.dk.card3d)}">
     ${sc?`<section class="ln-try" id="lnTry" aria-labelledby="lnTryT"><div class="row"><h2 id="lnTryT" class="ln-h">${esc(STR.ln.tryT)}</h2><span class="xs mut">${esc(STR.ln.tryLead)}</span></div><div id="lnVw"></div></section>`
       :`<section class="ln-try ln-try-none" id="lnTry" aria-labelledby="lnTryT"><h2 id="lnTryT" class="ln-h">${esc(STR.ln.tryT)}</h2><span class="badge">${esc(STR.ln.soon)}</span><span class="xs mut">${esc(STR.ln.trySoon)}</span></section>`}
     <section class="ln-watch" id="lnWatch" data-id="${esc(id)}" aria-labelledby="lnWatchT">${plWatchHtml(id)}</section>
   </div>
-  <article class="ln-text" aria-labelledby="cpT">
+  <article class="ln-text" data-pane="text" aria-labelledby="cpT">
     <div class="ln-hid" id="lnHid"><p class="sm"><b id="lnHidT">${esc(STR.ln.hidT)}</b> <span class="xs mut">${esc(STR.ln.lblOffRun)}</span></p><div class="row"><button type="button" class="btn sm" data-ln="reread" data-fk="ln-reread" aria-describedby="lnHidH">${esc(STR.ln.readAgain)}</button><span class="xs mut" id="lnHidH">${esc(STR.ln.readAgainHelp)}</span></div></div>
     <section class="ln-body" id="lnBody" tabindex="-1">${lnBodyHtml(card,lv)}</section>
     ${card.adult?`<section class="ln-adult"><h2 class="ln-h">${esc(STR.ln.adultT)}</h2><p id="lnAdultP">${lnRich(card,card.adult,'adult')}</p></section>`:''}
@@ -188,7 +189,7 @@ SCREENS.card=function(v){
     <nav class="ln-pn row" aria-label="${esc(STR.ln.cardRail)}">${prev?`<button type="button" class="btn" data-go="card=${esc(prev.id)}">${icon('back',18)} ${esc(prev.title)}</button>`:''}<span class="sp"></span>${next?`<button type="button" class="btn" data-go="card=${esc(next.id)}">${esc(next.title)} ${icon('fwd',18)}</button>`:''}</nav>
     ${lnRelatedHtml(grp,id)}
   </article>
-  <nav class="ln-rail card" aria-label="${esc(STR.ln.cardRail)}"><h2 class="ln-h">${esc(STR.ln.groups[id.slice(0,3)]||STR.ln.groupOf(id.slice(0,3)))}</h2>
+  <nav class="ln-rail card" data-pane="rail" aria-label="${esc(STR.ln.cardRail)}"><h2 class="ln-h">${esc(STR.ln.groups[id.slice(0,3)]||STR.ln.groupOf(id.slice(0,3)))}</h2>
     ${grp.map(c=>`<button type="button" class="lrow ln-row" data-go="card=${esc(c.id)}"${c.id===id?' aria-current="page"':''}><span class="nm">${esc(c.title)}</span>${lnChip(c.id)}</button>`).join('')}</nav>
   </div>`;
   /* Try it: the card's scene, inline (one engine + canvas, V1) */

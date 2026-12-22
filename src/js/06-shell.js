@@ -9,7 +9,7 @@ const ICONS={cards:'<rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8
   settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
   scene:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',fwd:'<path d="M9 5l7 7-7 7"/>',
   play:'<path d="M7 4.5v15l12-7.5z"/>',pause:'<path d="M8 5v14M16 5v14"/>',
-  back:'<path d="M15 5l-7 7 7 7"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',side:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M16 9l-3 3 3 3"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
   studio:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/><path d="M14 20h6"/>',
   progress:'<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6h3.5l5.5 5M7.5 18h3.5l5.5-5"/>',
   review:'<path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M8.5 13.5l2.5 2.5 4.5-5"/>',
@@ -30,9 +30,10 @@ const navItems=()=>{const n=CONFIG.nav.slice();if(rvNavOn())n.splice(Math.max(1,
 function buildShell(){
   const bar=CONFIG.navBar;   // U2: items in the phone-portrait bar get data-bar; the rest show in rails and in the More sheet
   // D-087 (owner's Strava pattern): icon in a pill + label under it; a logo mark tops the tablet/desktop rail; More = tiles (icon, name, one line, new-dot)
-  $('#nav').innerHTML=`<span class="nlogo" aria-hidden="true"><img src="assets/icon.svg" alt="" width="40" height="40"></span>`
+  $('#nav').innerHTML=`<span class="nlogo" aria-hidden="true"><img src="assets/icon.svg" alt="" width="40" height="40"><b class="nlt">${esc(STR.app)}</b></span>`
     +navItems().map(k=>`<button type="button" data-nav="${k}"${bar.includes(k)?' data-bar':''} aria-label="${esc(STR.nav[k])}" title="${esc(STR.nav[k])} — ${esc(STR.navHint[k])}"><span class="nic">${icon(k)}</span><span class="nl" aria-hidden="true">${esc(STR.nav[k])}</span></button>`).join('')
-    +`<button type="button" id="moreb" data-bar aria-haspopup="dialog" aria-label="${esc(STR.more)}" title="${esc(STR.moreT)}"><span class="nic">${icon('more')}</span><span class="nl" aria-hidden="true">${esc(STR.more)}</span></button>`;
+    +`<button type="button" id="moreb" data-bar aria-haspopup="dialog" aria-label="${esc(STR.more)}" title="${esc(STR.moreT)}"><span class="nic">${icon('more')}</span><span class="nl" aria-hidden="true">${esc(STR.more)}</span></button>`
+    +`<button type="button" id="sbfold" class="d-only" data-dk="fold"><span class="nic">${icon('side')}</span><span class="nl" aria-hidden="true">${esc(STR.dk.collapseS)}</span></button>`;sideFoldSync();
   $('#moreL').innerHTML=navItems().filter(k=>!bar.includes(k)).map(k=>`<button type="button" class="mtile" data-nav="${k}" data-sheet><span class="mic">${icon(k,24)}</span><b>${esc(STR.nav[k])}</b><span class="md">${esc(STR.navShort[k]||'')}</span></button>`).join('');
   $('#dkfold').setAttribute('aria-label',STR.dockFold);$('#dkfold').title=STR.dockFold;dockFoldSet(dockFolded());
   $('#moreT').textContent=STR.moreT;$('#moreX').textContent=STR.close;
@@ -53,31 +54,37 @@ function syncShell(){
   const cb=canBack()||!!upOf(ROUTE);$('#backb').classList.toggle('hidden',!cb);document.documentElement.classList.toggle('can-back',cb);$('#dock').classList.toggle('hidden',!cb);   // U3 (D-087): one control — Back pops in-page history, or goes Up with none left (goBack already falls back); never at the true root
   const off=!CONFIG.navBar.includes(navOf(ROUTE)),mb=$('#moreb');if(mb){if(off)mb.setAttribute('aria-current','page');else mb.removeAttribute('aria-current');}   // a page reached from More lights More on the bar
   $$('#moreL [data-nav]').forEach(b=>{if(b.dataset.nav===navOf(ROUTE))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  navNewSync();barShow(true);document.documentElement.classList.toggle('rm',typeof motionReduced==='function'&&motionReduced());
+  cmdPaint();navNewSync();barShow(true);document.documentElement.classList.toggle('rm',typeof motionReduced==='function'&&motionReduced());
   document.title=cr[cr.length-1].label+' · '+STR.app;
   const ae=document.activeElement;if(ae&&ae!==document.body&&!ae.getClientRects().length)view().focus({preventScroll:true});   // the dock/Back just hid under focus: keep focus in the page
   titleCue();
 }
 /* U3 (D-087): the header's current-crumb (".cur") stays hidden — the page's own h1 is the title — until h1 scrolls up under the header, then it takes over as a sticky title (never both at once) */
-function titleCue(){const h1=$('#view h1'),h=$('header.top');
+function titleCue(){const h1=$v('#view h1'),h=$('header.top');
   document.documentElement.classList.toggle('h1-gone',!(h1&&h)||h1.getBoundingClientRect().bottom<=h.getBoundingClientRect().bottom);}
 
 /* screens register themselves: SCREENS[name]=fn(view) */
 const SCREENS={};
 const view=()=>$('#view');
+let FOC=null;
 function render(prev){
   const t0=performance.now(),f=SCREENS[ROUTE.name]||SCREENS[CONFIG.home];ROUTE.crumbs=null;
   const ae=document.activeElement,inView=ae&&ae.closest&&ae.closest('#view'),keep=inView&&ae.id&&ae.matches('select,input,textarea')?ae.id:null,   // a control in the page caused this: keep focus on it
     fk=inView&&!keep&&ae.dataset&&ae.dataset.fk?ae.dataset.fk:null,   // …or a button that marks itself with data-fk (Studio, calibration)
     sel=keep&&ae.matches('input[type=text],input:not([type]),textarea')?[ae.selectionStart,ae.selectionEnd,ae.scrollTop]:null;   // caret + scroll survive a redraw
+  const pk=paneKeep();
   try{f(view(),prev||{});}catch(e){console.error(e);view().innerHTML=`<div class="card"><b>${esc(STR.drawFail)}</b><p class="mut">${esc(e.message)}</p></div>`;}
-  syncShell();if(FLAGS.test)testBanner();cueSoon();
+  syncShell();paneRestore(pk);if(FLAGS.test)testBanner();cueSoon();
   const fkEl=fk&&document.querySelector(`#view [data-fk="${CSS.escape(fk)}"]`);
   if(keep&&document.getElementById(keep)){const k=document.getElementById(keep);k.focus({preventScroll:true});if(sel&&k.setSelectionRange){try{k.setSelectionRange(sel[0],sel[1]);k.scrollTop=sel[2];}catch(_){}}}
   else if(fkEl)fkEl.focus({preventScroll:true});
-  else if(prev&&prev.raw!==undefined&&prev.raw!==ROUTE.raw&&!$('dialog[open]')&&!(typeof MV!=='undefined'&&MV.focus)){   // K5: a pick inside a map view places focus itself (mvAfter) — no jump to the top   // route changed: move focus to the new page (screen readers hear it; Tab starts here)
-    const t=$('#view [data-focus-first]')||$('#cpT')||$('#view h1');if(t){   // data-focus-first: a page can ask for a different target (W2: Back to the map focuses the node you came from)
+  else if(prev&&prev.raw!==undefined&&prev.raw!==ROUTE.raw&&!$('dialog[open]')&&!(typeof MV!=='undefined'&&MV.focus)&&ae!==$('#cmdq')){   // K5: a pick inside a map view places focus itself (mvAfter) — no jump to the top   // route changed: move focus to the new page (screen readers hear it; Tab starts here)
+    const t=$v('#view [data-focus-first]')||$v('#cpT')||$v('#view h1');if(t){   // data-focus-first: a page can ask for a different target (W2: Back to the map focuses the node you came from)
       if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:DEV.cls==='dev-d'});}}
+  /* DL2 (G-A11y): a desktop page that first draws "Loading…" gets its title focused once the real page is in, unless the reader has moved on */
+  if(isDesk()){const now=document.activeElement;if(prev&&prev.raw!==undefined&&prev.raw!==ROUTE.raw)FOC=now&&now!==$('#cmdq')&&!$('dialog[open]')?{raw:ROUTE.raw,at:now}:null;
+    else if(FOC&&FOC.raw===ROUTE.raw&&(now===document.body||now===FOC.at)&&!$('dialog[open]')){const h=$v('#view [data-focus-first]')||$v('#cpT')||$v('#view h1');if(h&&h!==now){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus({preventScroll:true});FOC.at=h;}}
+    else if(FOC&&FOC.raw!==ROUTE.raw)FOC=null;}
   dbgNote('render '+ROUTE.name+' '+(performance.now()-t0).toFixed(1)+' ms');
 }
 function testBanner(){if(!$('#view .banner.tb'))view().insertAdjacentHTML('afterbegin',`<p class="banner tb">${esc(STR.testFlag)}</p>`);}
@@ -112,11 +119,12 @@ function shellEvents(){
   $('#editCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#editTxt').value);$('#editMsg').textContent=STR.copied;}catch(_){$('#editTxt').select();$('#editMsg').textContent=STR.copyFail;}};
   /* desktop keys (§8a rule 5): / search · Esc back (or close) */
   document.addEventListener('keydown',e=>{
+    if(deskKey(e))return;   // DL2: Ctrl K, F6, arrows in a list
     if(e.target.matches('input,textarea,select')){if(e.key==='Escape')e.target.blur();return;}
     if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('dialog[open]')&&!e.target.closest('[contenteditable]')){e.preventDefault();searchGo();}
     else if(e.key==='Escape'&&!$('dialog[open]')&&!e.defaultPrevented&&(canBack()||upOf(ROUTE))){goBack();}
   });
-  barScroll();sheetDrag();
+  barScroll();sheetDrag();cmdSearchWire();
   document.addEventListener('focusin',e=>{const b=e.target;if(b&&b.closest&&b.closest('.seg'))b.scrollIntoView({block:'nearest',inline:'nearest'});});   // G-A11y: a focused tab in a scrolled pill comes into view
   document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1&&(t.matches('[data-cue]')||t.matches('.seg')))cueOne(t);},{capture:true,passive:true});
   addEventListener('resize',cueSoon);document.addEventListener('click',()=>setTimeout(cueAll,60));onDevice(cueSoon);
@@ -155,7 +163,8 @@ function sheetDrag(){let d=null,y0=0,dy=0;
     else dl.style.transform='';};   // a short drag or a cancelled one springs back
   document.addEventListener('pointerup',()=>end(false));document.addEventListener('pointercancel',()=>end(true));}
 /* U2 — Search one tap from every screen (D-084 (5)): the Book map's search box, focused */
-function searchGo(){const f=()=>{const q=$('#bmq');if(q&&q.getClientRects().length){q.focus();if(q.select)q.select();return true;}return false;};   // only a visible box (phones show one pane at a time)
+function searchGo(){if(isDesk()){cmdSearchGo();return;}   // DL2 (D-140): the command bar's one search
+  const f=()=>{const q=$('#bmq');if(q&&q.getClientRects().length){q.focus();if(q.select)q.select();return true;}return false;};   // only a visible box (phones show one pane at a time)
   if(ROUTE.name==='map'&&f())return;go('map');let n=0;(function w(){if(!f()&&n++<40)setTimeout(w,50);})();}
 /* U2 — the floating bar hides on scroll down, comes back on scroll up, and stays away while the keyboard is up (a text field has focus) — D-084 (6) */
 const TYPING='input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]),textarea,select';

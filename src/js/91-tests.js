@@ -12,6 +12,16 @@ function appTests(){
     [640,800,1280,800,'dev-tp',1],[1180,740,820,1180,'dev-tl',0],[740,1100,820,1180,'dev-tp',0],[800,640,800,1280,'dev-tl',1],[390,780,390,844,'dev-p',0],[844,340,844,390,'dev-pl',0],[400,800,1280,800,'dev-tp',1]];
   ds.forEach(([w,h,sw,sh,e,sp])=>t('device '+w+'×'+h+' on screen '+sw+'×'+sh,deviceClass(w,h,false,sw,sh)===e&&deviceSplit(w,h,false,sw,sh)===!!sp,deviceClass(w,h,false,sw,sh)+(deviceSplit(w,h,false,sw,sh)?' split':'')));
   t('device mouse narrow window = window rule',deviceClass(500,800,true,1920,1080)==='dev-p'&&!deviceSplit(500,800,true,1920,1080));
+  // DL2 (D-140): desktop tiers, the sidebar fold, one search
+  { const T=(w,h,ts,f)=>deskTier(w,h,ts||1,!!f),has=(x,c)=>x.cls.includes(c);
+    t('DL2: tiers 1024–1439 d-s · 1440–1919 d-m · 1920+ d-l',T(1024,768).tier==='d-s'&&T(1439,900).tier==='d-s'&&T(1440,900).tier==='d-m'&&T(1919,1080).tier==='d-m'&&T(1920,1080).tier==='d-l'&&T(2560,1440).tier==='d-l');
+    t('DL2: rail below 1440, sidebar above, collapse = rail',has(T(1280,720),'sb-rail')&&!has(T(1440,900),'sb-rail')&&has(T(1440,900,1,true),'sb-rail')&&T(1440,900,1,true).nav===CONFIG.desk.rail);
+    t('DL2: short window, narrow bar, card rail only with room',has(T(1366,768),'d-short')&&!has(T(1440,900),'d-short')&&has(T(1100,900),'d-xs')&&!has(T(1440,900),'d-rail')&&has(T(1920,1080),'d-rail'));
+    t('DL2: 125 % text keeps the tier, 200 % text drops panes',T(1440,900,1.25).tier==='d-m'&&T(1440,900,2).tier==='d-s'&&has(T(1440,900,2),'d-stack'));
+    t('DL2: the bar takes two lines only with bigger text and no room',!has(T(1024,768),'d-wrap')&&has(T(1280,720,1.25),'d-wrap')&&has(T(1440,900,1.5),'d-wrap')&&!has(T(1440,900,1.25),'d-wrap'));
+    t('DL2: one search field, page switches host, sidebar fold',!!(document.getElementById('cmdq')&&document.getElementById('cmdq').getAttribute('aria-label')&&document.getElementById('cmd')&&document.getElementById('sbfold')));
+    t('DL2: --sel and --hover set',['--sel','--hover'].every(k=>/^#[0-9A-F]{6}$/i.test(getComputedStyle(document.documentElement).getPropertyValue(k).trim())));
+    t('DL2: a block shown twice never repeats an id',dIds('<h2 id="a" x aria-labelledby="a b">')==='<h2 id="a-dk" x aria-labelledby="a-dk b-dk">'); }
   // router: parse ↔ hash round trip, Up
   ['today','map','map=E05','concept=E05.02.01','x=layer&y=day','settings','colours','scene','scene=sc-E00.01.04','scene=sc-E00.01.04&day=16','scene=sc-E00.01.04&day=15.5','day=16'].forEach(h=>t('route '+h,hashOf(parseHash('#'+h))===h,hashOf(parseHash('#'+h))));
   t('route unknown → home',parseHash('#nope').name===CONFIG.home);

@@ -137,5 +137,33 @@ function layoutAudit2(root,ctrls,TAP,clipTo,vis,name){
   // 14. guide-cover (H2b, D-126): the guided tour's strip never covers the target it rings (the strip is in the same box as the target: compare within root)
   root.querySelectorAll('[data-gd-target]').forEach(t=>{if(!vis(t))return;const box=t.closest('[data-gd-box]')||document;const s=box.querySelector('.gd-strip');if(!s||!vis(s))return;
     if(ov(s.getBoundingClientRect(),t.getBoundingClientRect(),0.5))out.push({kind:'guide-cover',what:name(t)+' under '+name(s)});});
+  if(document.documentElement.classList.contains('dev-d')||root.matches&&root.matches('[data-desk]'))out.push(...layoutAuditDesk(root,vis,name));
   return out;
 }
+/* 15–18. desktop only (DL2, D-140): width-used · pane-empty · sideways · one-search. A selftest case marks itself data-desk and is measured in its own box. */
+function layoutAuditDesk(root,vis,name){const out=[],box=root.matches('[data-desk]')?root:null,D=typeof CONFIG!=='undefined'?CONFIG.desk:{minUsed:.85,minUsedW:1440,fill:[]};
+  if((()=>{try{return document.querySelector('dialog[open]:modal');}catch(_){return document.querySelector('dialog[open]');}})()&&!box)return out;   // the page behind a dialog is not on show
+  const W=box?box.getBoundingClientRect().width:innerWidth,fill=box||(typeof ROUTE!=='undefined'&&D.fill.includes(ROUTE.name));
+  const P=[...root.querySelectorAll('[data-pane]')].filter(vis).filter(p=>!p.parentElement.closest('[data-pane]'));
+  // 15. width-used: at ≥ 1440 px the panes + nav cover ≥ 85 % of the window (side by side counts once)
+  if(P.length&&fill&&(box||innerWidth>=D.minUsedW)){const nav=box?null:document.querySelector('#nav'),I=P.map(p=>p.getBoundingClientRect()).sort((a,b)=>a.left-b.left);let u=nav&&vis(nav)?nav.getBoundingClientRect().width:0,end=-1e9;
+    for(const r of I){const a=Math.max(r.left,end);if(r.right>a){u+=r.right-a;end=r.right;}}
+    if(u/W<D.minUsed)out.push({kind:'width-used',what:'panes use '+Math.round(100*u/W)+' % of '+Math.round(W)+' px (want ≥ '+Math.round(100*D.minUsed)+' %)'});}
+  // 15b. the main pane's own content (not its box) spans ≥ 70 % of it, so blank space inside a wide pane shows up too
+  if(fill)P.filter(p=>p.matches('[data-pane="canvas"],[data-pane="list"],[data-pane="path"]')&&!p.matches('[data-few]')).forEach(p=>{const r=p.getBoundingClientRect();let a=1e9,b=-1e9;
+    p.querySelectorAll('*').forEach(e=>{if(e.children.length&&!e.matches('button,a,svg,select,table'))return;const q=e.getBoundingClientRect();if(q.width>1&&q.height>1){a=Math.min(a,q.left);b=Math.max(b,q.right);}});
+    if(b>a&&(b-a)/r.width<.7)out.push({kind:'width-used',what:p.dataset.pane+' content spans '+Math.round(100*(b-a)/r.width)+' % of its pane (want ≥ 70 %)'});});
+  // 15c. page-scroll: panes of fixed height scroll inside themselves, the page never does
+  {const E=box||document.documentElement,h=box?box.clientHeight:innerHeight;if(P.length&&P.every(p=>p.matches('.dp')&&/(auto|scroll)/.test(getComputedStyle(p).overflowY))&&E.scrollHeight>h+2)out.push({kind:'page-scroll',what:'the page is '+E.scrollHeight+' px tall behind panes that end inside '+h});}
+  // 16. pane-empty: a pane shows something to read or use, and its content fills ≥ 40 % of it (a very tall pane counts as 800 px: a short list is not a fault there)
+  P.forEach(p=>{const has=p.innerText.trim()||p.querySelector('canvas,button,a[href],[tabindex]');if(!has){out.push({kind:'pane-empty',what:p.dataset.pane+' has nothing in it'});return;}
+    const s=getComputedStyle(p);if(p.matches('.vw-stage,[data-pane="3D"],[data-few]'))return;const want=/(auto|scroll)/.test(s.overflowY)?.4:.25;   // a column that only stretches to match its neighbours (Today) needs 25 %; data-few = search results, as many as there are
+    const r=p.getBoundingClientRect();let b=r.top;p.querySelectorAll('*').forEach(e=>{if(e.children.length&&!e.matches('button,a,svg,select'))return;const q=e.getBoundingClientRect();if(q.height&&q.bottom>b)b=q.bottom;});
+    const f=(b-r.top+p.scrollTop)/Math.min(r.height,800);if(f<want)out.push({kind:'pane-empty',what:p.dataset.pane+' is '+Math.round(100*f)+' % full (want ≥ '+Math.round(100*want)+' %)'});});
+  // 17. sideways: nothing scrolls sideways on desktop (a data table may: .xt-wrap; the progress map pans: .tr-mapw; at very big text (.d-stack) a choice bar scrolls with its fade, as on a phone, D-087)
+  root.querySelectorAll('*').forEach(e=>{if(e.scrollWidth-e.clientWidth<2||!e.clientWidth||(e.matches('.seg')&&document.documentElement.classList.contains('d-stack'))||e.closest('.xt-wrap,.tr-mapw,#dbg,textarea,input,select,.vw-stage,[data-layout-skip]')||!vis(e))return;
+    if(/(auto|scroll)/.test(getComputedStyle(e).overflowX))out.push({kind:'sideways',what:name(e)+' scrolls sideways by '+(e.scrollWidth-e.clientWidth)+' px'});});
+  // 18. one-search: exactly one app search on screen (a page's own list filter — Resources — is labelled as a filter, not a search)
+  const q=[...(box||document).querySelectorAll('input[type=search]')].filter(e=>vis(e)&&!e.matches('[data-rf]')).length;
+  if((box?box.hasAttribute('data-want-search'):document.querySelector('#cmd'))&&q!==1)out.push({kind:'one-search',what:q+' search boxes on screen (want 1)'});
+  return out;}

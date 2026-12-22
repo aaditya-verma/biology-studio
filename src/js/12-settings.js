@@ -10,12 +10,12 @@ SCREENS.settings=function(v){
   const fmt=e=>new Date(e.t).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  '+e.ev+(e.to!=null?' → rev '+e.to:'')+(e.err?'  '+e.err:'')+(e.why?'  '+e.why:'');
   const hhmm=t=>t?new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'—';
   v.innerHTML=`<h1>${esc(STR.settingsTitle)}</h1><div class="settings">
-   <section class="card"><h2>${esc(STR.setGLook)}</h2>
+   <section class="card" data-pane="look" aria-label="${esc(STR.setGLook)}"><h2>${esc(STR.setGLook)}</h2>
      <h3 class="sm">${esc(STR.themeT)}</h3><div class="seg" role="group" aria-label="${esc(STR.themeT)}">${Object.entries(STR.themes).map(([k,l])=>`<button type="button" data-theme-set="${k}" aria-current="${th===k}">${esc(l)}</button>`).join('')}</div>
      <h3 class="sm" style="margin-top:12px">${esc(STR.motionT)}</h3><div class="seg" role="group" aria-label="${esc(STR.motionT)}">${Object.entries(STR.motions).map(([k,l])=>`<button type="button" data-motion-set="${k}" aria-current="${(state.settings.motion||'system')===k}">${esc(l)}</button>`).join('')}</div><p class="xs mut">${esc(STR.motionHint)}</p>
      <button type="button" class="lrow ln-rowc" data-go="colours" style="margin-top:4px"><span class="ln-rt"><span class="nm">${esc(STR.colourKeyT)}</span></span><span class="ckp" aria-hidden="true">${SET_CK_LAYERS.map(k=>`<span class="sw L-${k}"></span>`).join('')}</span>${icon('fwd',18)}</button>
    </section>
-   <section class="card"><h2>${esc(STR.setGData)}</h2>
+   <section class="card" data-pane="data" aria-label="${esc(STR.setGData)}"><h2>${esc(STR.setGData)}</h2>
      <p class="sm">${STORE.mode==='idb'?esc(STR.savedAt(STORE.rev,hhmm(state.savedAt))):esc(STR.savedTest)}${STORE.err?` · <span class="bad">${esc(STORE.err)}</span>`:''}</p>
      <details class="xt-more"><summary class="sm">${esc(STR.saveLogN(L.length))}</summary><div class="slog flow">${L.length?L.map(e=>esc(fmt(e))).join('\n'):'—'}</div></details>
      <h3 class="sm" style="margin-top:8px">${esc(STR.player.statsT)}</h3>${plStatsHtml()}
@@ -23,15 +23,16 @@ SCREENS.settings=function(v){
      <div class="row"><button type="button" class="btn" data-act="export">${esc(STR.exportB)}</button>
      <label class="btn">${esc(STR.importB)}<input type="file" accept="application/json,.json" data-act="import" class="sr"></label></div>
    </section>
-   <section class="card"><h2>${esc(STR.setGStudy)}</h2>
+   <section class="card" data-pane="study" aria-label="${esc(STR.setGStudy)}"><h2>${esc(STR.setGStudy)}</h2>
      <h3 class="sm" id="setSvT">${esc(STR.ln.srcVSetT)}</h3><div class="seg" role="group" aria-labelledby="setSvT" aria-describedby="setSvH">${CONFIG.learn.srcViews.map(k=>`<button type="button" data-srcv-set="${k}" aria-current="${(CONFIG.learn.srcViews.includes(state.settings.src)?state.settings.src:CONFIG.learn.srcView)===k}">${esc(STR.ln.srcVs[k])}</button>`).join('')}</div><p class="xs mut" id="setSvH">${esc(STR.ln.srcVSetHint)}</p>
      <h3 class="sm" id="setPaceT" style="margin-top:12px">${esc(STR.player.paceSetT)}</h3><div class="seg" role="group" aria-labelledby="setPaceT" aria-describedby="setPaceH">${['','ideas','watch'].map(k=>`<button type="button" data-pace-set="${k}" aria-current="${(state.settings.pace||'')===k}">${esc(STR.player.paceSet[k||'def'])}</button>`).join('')}</div>
      <p class="xs mut" id="setPaceH">${esc(STR.player.paceSetHint)}${motionReduced()?' '+esc(STR.player.rmNote):''}</p>
      ${setSwRow('rvmode',state.review.on,STR.rv.setT,STR.rv.setHint,FLAGS.test)}
      ${state.review.on?`<a class="btn" href="#review" style="margin-top:8px">${esc(STR.rv.title)}</a>`:''}
+     <div class="d-only">${setSwRow('sidefold',sideFolded(),STR.dk.sideT,STR.dk.sideHint,false)}</div>
      ${setSwRow('testmode',FLAGS.test,STR.testT,STR.testHint,false)}
    </section>
-   <section class="card"><h2>${esc(STR.setGAbout)}</h2><p class="mono">${esc(appVerLine())}</p><p class="xs mut" id="setDev">${esc(devLine())} · ${esc(DEV.input)}</p></section>
+   <section class="card" data-pane="about" aria-label="${esc(STR.setGAbout)}"><h2>${esc(STR.setGAbout)}</h2><p class="mono">${esc(appVerLine())}</p><p class="xs mut" id="setDev">${esc(devLine())} · ${esc(DEV.input)}</p></section>
   </div>`;
 };
 document.addEventListener('click',e=>{

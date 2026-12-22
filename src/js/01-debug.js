@@ -61,6 +61,7 @@ function dbgPaint(){
     dbgOn('guide')&&typeof ROUTE!=='undefined'&&['guide','rpractice','review','rcard','updates'].includes(ROUTE.name)?DBG.guide:'',
     dbgOn('player')&&typeof ROUTE!=='undefined'&&ROUTE.name==='ep'?DBG.player:'',
     dbgOn('player')&&typeof ROUTE!=='undefined'&&['today','cards'].includes(ROUTE.name)?DBG.watch:'',
+    dbgOn('layout')&&d.cls==='dev-d'&&typeof deskLine==='function'?deskLine():'',   // DL2 (D-140): tier · window · text · pane widths · % used
     dbgOn('layout')&&DBG.ladder?'ladder '+DBG.ladder:'',
     DBG.extra].filter(Boolean).join('\n');
 }

@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MATRIX = {
     "phone":   [(360, 640), (390, 844), (412, 915), (430, 932)],
     "tablet":  [(768, 1024), (800, 1280), (820, 1180), (1024, 1366)],
-    "desktop": [(1280, 720), (1366, 768), (1440, 900), (1920, 1080), (2560, 1440)],
+    "desktop": [(1024, 768), (1280, 720), (1366, 768), (1440, 900), (1920, 1080), (2560, 1440)],
 }
 PREVIEW = [("phone", 390, 844), ("phone", 844, 390), ("tablet", 820, 1180), ("tablet", 1180, 820), ("desktop", 1440, 900)]
 # EDIT (D-087): real tablets — window (w, h) on a screen (sw, sh): system bars, page zoom, split screen. 100/125 %, light + dark.
@@ -80,7 +80,7 @@ SCREENS = {
     "today-watch": "today", "cards-watch": "cards",
 }
 PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general")
-WATCH_SCREENS = ("today-watch", "cards-watch")   # only with --only until the CI limit is raised (90 min, last green run 82: DL2 → 120, then drop the filter in run())
+WATCH_SCREENS = ("today-watch", "cards-watch")   # in every full run since DL2 (CI limit 120 min)
 REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
 
 
@@ -135,12 +135,12 @@ async def run(a):
     vps = viewports(a.preview)
     themes = ["light"] if a.preview else ["light", "dark"]
     texts = [100] if a.preview else [100, 125]
-    screens = {k: v for k, v in SCREENS.items() if (not a.only and k not in WATCH_SCREENS) or k == a.only}
+    screens = {k: v for k, v in SCREENS.items() if not a.only or k == a.only}
     out = Path(a.out); (out / "shots").mkdir(parents=True, exist_ok=True)
     report = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "base": base, "runs": [], "issues": [], "tests": None, "colours": [], "rotate": [], "_out": str(out)}
     shots = {}  # class -> list of (label, path)
     async with async_playwright() as p:
-        kw = {"args": ["--no-sandbox"]}
+        kw = {"args": ["--no-sandbox"] + os.environ.get("CHROME_ARGS", "").split()}   # DL2: CHROME_ARGS="--disable-gpu" = no GPU while a render queue runs (RULES I11)
         if os.environ.get("CHROME"):
             kw["executable_path"] = os.environ["CHROME"]
         try:
@@ -230,7 +230,14 @@ async def run(a):
                             await page.wait_for_function("!!CD.src && !!document.querySelector('.res .res-h2') && (ROUTE.view!=='curriculum' || !!MAPD.M)", timeout=20000)
                             await page.wait_for_timeout(80)
                         if sname in REVIEW_SCREENS:   # H2: cards, demo issues and the build log loaded + drawn
-                            await page.wait_for_function(f"window.RV_READY==={json.dumps(route)} && (!['review','review=news','review=mine'].includes(window.RV_READY) || (RV.idx && RV.upd && !RV.busy))", timeout=20000)
+                            drawn = f"window.RV_READY==={json.dumps(route)} && (!['review','review=news','review=mine'].includes(window.RV_READY) || (RV.idx && RV.upd && !RV.busy))"
+                            try:
+                                await page.wait_for_function(drawn, timeout=20000)
+                            except Exception:   # DL2: the same local load flake as Studio / the player — reload once, wait longer; a real failure still fails
+                                print(f"[retry] {sname} reload at {w}x{h} {theme} {text}%", flush=True)
+                                await page.goto(f"{base}?test=1&debug=0&fixture=review#{route}")
+                                await page.reload()
+                                await page.wait_for_function(f"window.BOOTED && {drawn}", timeout=40000)
                             if route.startswith("review"):
                                 await page.evaluate("render()")
                             await page.wait_for_timeout(80)
@@ -243,7 +250,14 @@ async def run(a):
                                 await page.wait_for_function(f"window.BOOTED && window.PL_READY==={json.dumps(route)}", timeout=40000)
                             await page.wait_for_timeout(80)
                         if route.startswith(("lessons", "lesson=", "mix")):   # L2: lessons + their cards loaded + drawn
-                            await page.wait_for_function(f"window.LS_READY==={json.dumps(route.split('=')[0] if route.startswith('mix') else route)}", timeout=20000)
+                            lsd = f"window.LS_READY==={json.dumps(route.split('=')[0] if route.startswith('mix') else route)}"
+                            try:
+                                await page.wait_for_function(lsd, timeout=20000)
+                            except Exception:   # DL2: on desktop #lessons loads every lesson + cards + map; one local load flake in a full run (22 Dec) — reload once, wait longer; a real failure still fails
+                                print(f"[retry] lessons {sname} reload at {w}x{h} {theme} {text}%", flush=True)
+                                await page.goto(f"{base}?test=1&debug=0#{route}")
+                                await page.reload()
+                                await page.wait_for_function(f"window.BOOTED && {lsd}", timeout=40000)
                         if route.startswith(("progress", "step")):   # progress map: wait for steps.json + draw (W1)
                             await page.wait_for_function(f"window.TR_READY==={json.dumps(route)}", timeout=20000)
                         cls = await page.evaluate("[...document.documentElement.classList].find(c=>c.startsWith('dev-'))")
@@ -396,6 +410,7 @@ async def run(a):
         # TBF (T17–T20 tablet run): fold kept across a turn, tablet portrait Mosaic 3 across in book order, no stray " · " before chips
         if not a.only or a.only.startswith(("viewer", "map", "card")):
             await tbf_flows(browser, base, report)
+            await dl2_flows(browser, base, report)
         # real mode (no ?test): saving survives a reload; Back at home stays in the app (C8)
         report.setdefault("flows", [])
         ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
@@ -1115,14 +1130,14 @@ async def k5_flows(browser, base, report):
         report["rotate"].append({"size": f"{vw}x{vh} map pick", "ok": good, "h": st["h"], "cls": st["cls"]})
         if not good:
             report["issues"].append({"kind": "rotate", "what": "K5 map pick " + json.dumps(st), "at": f"{vw}x{vh}"})
-    await page.click("[data-mvcol=due]"); await page.wait_for_timeout(150)
+    await page.click("[data-mvcol=due]:visible"); await page.wait_for_timeout(150)
     st = await page.evaluate("({due:document.querySelector('[data-mvcol=due]').getAttribute('aria-pressed'), f:document.activeElement&&document.activeElement.dataset.mvcol, heat:document.querySelectorAll('.mv-tile.h0').length})")
-    await page.click("[data-mvcol=layer]"); await page.wait_for_timeout(150)
+    await page.click("[data-mvcol=layer]:visible"); await page.wait_for_timeout(150)
     bands = await page.evaluate("document.querySelectorAll('.mv-tile .mv-band').length")
     nch = await page.evaluate("MAPD.M.chapters.length")
     ok("Colour by: Due repaints + keeps focus, Layer draws a band per tile", st["due"] == "true" and st["f"] == "due" and st["heat"] > 0 and bands == nch, dict(st, bands=bands, chapters=nch))
     await page.evaluate("location.hash='#map&v=week&wk=3'"); await page.wait_for_timeout(300)
-    await page.click("[data-mvsel=next]"); await page.wait_for_timeout(300)
+    await page.click("[data-mvsel=next]:visible"); await page.wait_for_timeout(300)
     st = await page.evaluate("({h:location.hash, cur:document.querySelector('.mv-wk[aria-current=true] .mv-wl b').textContent})")
     ok("River: Later steps the week", st["h"] == "#map&v=week&wk=4" and st["cur"] == "Week 4", st)
     await page.fill("#bmq", "notochord"); await page.wait_for_timeout(200)
@@ -1134,11 +1149,11 @@ async def k5_flows(browser, base, report):
     st = await page.evaluate("({q:document.querySelector('#bmq').value, fb:document.querySelector('.bm-v [data-act=filtopen]').textContent, rows:document.querySelectorAll('.mv-body .mv-river').length})")
     ok("Filters count shows on the home; Clear empties the search box too", "(1)" in fb and st["q"] == "" and "(" not in st["fb"] and st["rows"] == 1, dict(st, before=fb))
     await page.evaluate("location.hash='#concept=E05.02.01'"); await page.wait_for_timeout(300)
-    await page.click("[data-mvcf=none]"); await page.wait_for_timeout(150)
+    await page.click("[data-mvcf=none]:visible"); await page.wait_for_timeout(150)
     st = await page.evaluate("({stars:document.querySelectorAll('.mv-star').length, dim:document.querySelectorAll('.mv-star.dim').length, f:document.activeElement&&document.activeElement.dataset.mvcf})")
     want = await page.evaluate("(o=>o.prereq.filter(i=>MAPD.byId[i]).length+o.unlocks.filter(i=>MAPD.byId[i]).length)(MAPD.byId['E05.02.01'])")
     ok("Constellation: Not started keeps every star, focus stays", st["stars"] == want + 1 and st["f"] == "none", dict(st, want=want))
-    await page.click("[data-mvcf=prog]"); await page.wait_for_timeout(150)
+    await page.click("[data-mvcf=prog]:visible"); await page.wait_for_timeout(150)
     dim = await page.evaluate("document.querySelectorAll('.mv-star.dim').length")
     ok("Constellation: In progress dims the not-started stars (none started in testing mode)", dim == want, dim)
     await page.evaluate("MV.cf='all';location.hash='#explore'"); await page.wait_for_timeout(300)
@@ -1160,6 +1175,93 @@ async def k5_flows(browser, base, report):
         await page.click(".mv-tile[data-mvgo='map&pick=E16']"); await page.wait_for_timeout(400)
         st = await page.evaluate("({h:location.hash, y:scrollY, f:document.activeElement&&document.activeElement.dataset.mvgo})")
         ok(f"pick keeps the scroll + focus on the tile ({vw}x{vh})", st["h"] == "#map&pick=E16" and abs(st["y"] - y0) < 4 and st["f"] == "map&pick=E16", dict(st, y0=y0))
+        await ctx.close()
+
+
+async def dl2_flows(browser, base, report):
+    """DL2 (D-140) desktop shell: Ctrl K and / reach the one search from any screen, results show in the canvas, Enter opens; F6 walks bar → nav → panes;
+    arrows pick a tile and Enter opens the chapter; the canvas keeps its scroll when a concept opens; the sidebar collapse is kept after a reload;
+    Learn: a click previews, a second opens; Contents drawer below 1440; 3D tabs by arrow; nothing of it shows on touch."""
+    report.setdefault("flows", [])
+    def ok(name, cond, info=""):   # failed flows become issues at the end of run()
+        report["flows"].append({"flow": "DL2 " + name, "ok": bool(cond), "seen": str(info)[:300]})
+    ctx = await browser.new_context(viewport={"width": 1440, "height": 900})
+    page = await ctx.new_page()
+    errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
+    await page.goto(f"{base}?test=1&debug=0#settings")
+    await page.wait_for_function("window.BOOTED && MAPD && MAPD.M", timeout=20000)
+    await page.keyboard.press("Control+k")
+    f1 = await page.evaluate("document.activeElement.id")
+    await page.keyboard.type("notochord"); await page.wait_for_timeout(500)
+    st = await page.evaluate("({h:location.hash,f:document.activeElement.id,v:document.activeElement.value,rows:document.querySelectorAll('.mv-body .mv-row').length,n:[...document.querySelectorAll('input[type=search]')].filter(e=>e.getClientRects().length).length})")
+    ok("Ctrl K → type anywhere → results on the map, focus and text stay, one search box", f1 == "cmdq" and st["h"] == "#map" and st["f"] == "cmdq" and st["v"] == "notochord" and st["rows"] >= 1 and st["n"] == 1, [f1, st])
+    await page.keyboard.press("Enter"); await page.keyboard.press("Enter"); await page.wait_for_timeout(400)
+    st = await page.evaluate("({h:location.hash,f:document.activeElement.id,cur:document.querySelectorAll('.dk-canvas [aria-current=true]').length})")
+    ok("Enter, Enter opens the first result beside its chapter", st["h"].startswith("#concept=") and st["f"] == "cpT" and st["cur"] == 1, st)
+    await page.evaluate("document.activeElement.blur()"); await page.keyboard.press("/")
+    ok("/ reaches the same search", await page.evaluate("document.activeElement.id") == "cmdq")
+    await page.evaluate("BM.q='';location.hash='#map'"); await page.wait_for_timeout(400)
+    seen = []
+    await page.evaluate("document.querySelector('#cmdq').focus()")
+    for _ in range(5):
+        await page.keyboard.press("F6")
+        seen.append(await page.evaluate("(e=>e.closest('header')?'bar':e.closest('#nav')?'nav':(e.closest('[data-pane]')||{dataset:{}}).dataset.pane||'?')(document.activeElement)"))
+    ok("F6 walks nav → tree → canvas → inspector → bar", seen == ["nav", "tree", "canvas", "inspector", "bar"], seen)
+    await page.focus(".mv-tile[data-mvgo='map&pick=E00']"); await page.keyboard.press("ArrowRight"); await page.wait_for_timeout(300); await page.keyboard.press("ArrowRight"); await page.wait_for_timeout(300)
+    st = await page.evaluate("({h:location.hash,f:document.activeElement.dataset.mvgo,insp:document.querySelector('.mv-det [data-dfill=chap]').dataset.ch})")
+    await page.keyboard.press("Enter"); await page.wait_for_timeout(400)
+    h2 = await page.evaluate("location.hash")
+    ok("arrows pick a tile (focus stays, inspector follows), Enter opens the chapter", st["h"] == "#map&pick=E02" and st["f"] == "map&pick=E02" and st["insp"] == "E02" and h2 == "#map=E02", [st, h2])
+    await page.keyboard.press("Escape"); await page.wait_for_timeout(400)
+    ok("Esc goes back", await page.evaluate("location.hash") == "#map&pick=E02")
+    await page.evaluate("location.hash='#map=E05'"); await page.wait_for_timeout(500)
+    await page.evaluate("document.querySelector('.dk-canvas').scrollTop=500")
+    await page.evaluate("[...document.querySelectorAll('.dk-canvas [data-ri]')].find(b=>{const r=b.getBoundingClientRect();return r.top>300&&r.bottom<800}).click()"); await page.wait_for_timeout(400)
+    y = await page.evaluate("document.querySelector('.dk-canvas').scrollTop")
+    ok("opening a concept keeps the canvas scroll", abs(y - 500) < 4, y)
+    await page.click("#sbfold"); await page.wait_for_timeout(200)
+    a1 = await page.evaluate("({w:document.querySelector('#nav').offsetWidth,l:document.querySelector('#sbfold').getAttribute('aria-label')})")
+    await page.reload(); await page.wait_for_function("window.BOOTED"); await page.wait_for_timeout(300)
+    a2 = await page.evaluate("document.querySelector('#nav').offsetWidth")
+    await page.click("#sbfold"); await page.wait_for_timeout(200)
+    a3 = await page.evaluate("document.querySelector('#nav').offsetWidth")
+    ok("Collapse → rail, kept after a reload, Expand → sidebar", a1["w"] == 72 and a1["l"] == "Expand sidebar" and a2 == 72 and a3 == 220, [a1, a2, a3])
+    await page.evaluate("location.hash='#cards'"); await page.wait_for_function("window.LN_READY==='cards' && document.querySelector('#dkPrev h2')", timeout=20000)
+    await page.click(".ln-rowc[data-go='card=E05.02.01']"); await page.wait_for_timeout(500)
+    st = await page.evaluate("({h:location.hash,p:document.querySelector('#dkPrev').textContent.includes('E05.02.01'),w:!!document.querySelector('.ln-grp [data-entry=learn]')})")
+    await page.click(".ln-rowc[data-go='card=E05.02.01']"); await page.wait_for_timeout(500)
+    h2 = await page.evaluate("location.hash")
+    ok("Learn: a click previews, a second click opens; the Watch row is there", st["h"] == "#cards" and st["p"] and st["w"] and h2 == "#card=E05.02.01", [st, h2])
+    await page.evaluate("location.hash='#cards'"); await page.wait_for_function("window.LN_READY==='cards' && document.querySelector('#dkPrev h2')", timeout=20000)   # G-Eng r1 + G-A11y r1
+    await page.evaluate("document.querySelector('.ln-lp').scrollTop=700; document.querySelector('.ln-rowc[data-go=\"card=E06.02.01\"]').click()"); await page.wait_for_timeout(800)
+    say = await page.evaluate("document.querySelector('#dkSay').textContent"); y0 = await page.evaluate("document.querySelector('.ln-lp').scrollTop")
+    await page.evaluate("document.querySelector('#dkPrev [data-go^=\"card=\"]').click()"); await page.wait_for_function("window.LN_READY==='card=E06.02.01'", timeout=20000)
+    await page.go_back(); await page.wait_for_timeout(600)
+    y1 = await page.evaluate("document.querySelector('.ln-lp').scrollTop")
+    ok("Back from a card returns to the same place in the list; the preview is announced", y0 > 300 and abs(y1 - y0) < 4 and "Preview" in say, [y0, y1, say])
+    await page.evaluate("location.hash='#lessons'"); await page.wait_for_function("window.LS_READY==='lessons'", timeout=20000); await page.wait_for_timeout(300)
+    await page.goto(f"{base}?test=1&debug=0#settings"); await page.reload(); await page.wait_for_function("window.BOOTED", timeout=20000)
+    await page.focus("#nav [data-nav=cards]"); await page.keyboard.press("Enter"); await page.wait_for_function("window.LN_READY==='cards' && document.querySelector('#dkPrev h2')", timeout=20000); await page.wait_for_timeout(300)
+    st = await page.evaluate("({t:document.activeElement.tagName,x:document.activeElement.textContent.slice(0,40)})")
+    ok("a page that loads first still gets its title focused", st["t"] == "H1", st)
+    await page.set_viewport_size({"width": 1100, "height": 768}); await page.evaluate("location.hash='#map=E05'"); await page.wait_for_timeout(500)
+    await page.click("[data-dk=tree]"); await page.wait_for_timeout(200)
+    st = await page.evaluate("({n:document.querySelectorAll('#dkDraw .dk-ch').length,want:MAPD.M.chapters.length,f:document.activeElement.dataset.go})")
+    await page.keyboard.press("ArrowDown"); await page.keyboard.press("Enter"); await page.wait_for_timeout(400)
+    st["h"] = await page.evaluate("location.hash"); st["open"] = await page.evaluate("document.querySelector('#dkDraw').open")
+    ok("Contents drawer below 1440: all chapters, arrows + Enter open one and close it", st["n"] == st["want"] and st["f"] == "map=E05" and st["h"] == "#map=E06" and not st["open"], st)
+    await page.evaluate("location.hash='#scene=sc-E00.01.04'"); await page.wait_for_function("document.querySelector('.vw-tabs')", timeout=20000); await page.wait_for_timeout(300)
+    await page.focus(".vw-tabs [aria-selected=true]"); await page.keyboard.press("ArrowRight"); await page.wait_for_timeout(150)
+    st = await page.evaluate("({t:document.activeElement.dataset.t,sel:document.activeElement.getAttribute('aria-selected'),vis:[...document.querySelectorAll('.vw-sec')].filter(e=>e.offsetHeight).map(e=>e.dataset.sec)})")
+    ok("3D controls: arrow moves to the next tab and shows it alone", st == {"t": "cut", "sel": "true", "vis": ["cut"]}, st)
+    ok("no page error on the desktop flows", not errs, errs)
+    await ctx.close()
+    for vw, vh in [(390, 844), (820, 1180), (1180, 820)]:
+        ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=True, is_mobile=True)
+        page = await ctx.new_page(); await page.goto(f"{base}?test=1&debug=0#map")
+        await page.wait_for_function("window.BOOTED && document.querySelector('.mv-tile')", timeout=20000)
+        st = await page.evaluate("({d:[...document.querySelectorAll('.d-only')].filter(e=>e.getClientRects().length).length,q:[...document.querySelectorAll('input[type=search]')].filter(e=>e.getClientRects().length).map(e=>e.id),tier:DEV.tier})")
+        ok(f"touch shows none of it ({vw}x{vh})", st["d"] == 0 and st["q"] == ["bmq"] and st["tier"] == "", st)
         await ctx.close()
 
 
@@ -1301,7 +1403,7 @@ def write_md(r, out, nvp, themes, texts, screens):
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover", "slider-crowd", "label-clip"]   # EDIT: one case per check in selftest/cases.html
+SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover", "slider-crowd", "label-clip", "width-used", "page-scroll", "pane-empty", "sideways", "one-search"]   # EDIT: one case per check in selftest/cases.html
 
 
 async def selftest():

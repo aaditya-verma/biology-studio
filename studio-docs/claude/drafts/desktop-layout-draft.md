@@ -1,5 +1,7 @@
 # Desktop layout v2 — fluid panes, no dead space
 
+> **BUILT 22 Dec 2026** — `Bio · Build · DL2 desktop shell`, app v43, D-140, owner check T27. The live spec is now `build/design-plan.md` §2, §4.3, §7; this file is history.
+
 *(Design · `Bio · Design · DL1 desktop canvas` · 19 Dec 2026. Was an ideation draft (`Bio · Ideation · Desktop layout`, 19 Dec 15:35 IST). No repo change in DL1. Owner docs when built (DL2): `build/design-plan.md` §2 (every desktop column) + §4.3 (Book map); RULES C13 unchanged. Proposed decision **D-140** (was D-128, which is taken: SPM voice pause marker; claim the next free id when DL2 starts). Supersedes the desktop column of D-114 (view │ detail 60/40, max ~1400 px) and the "3 panes" line of the U3 draft. Steps renamed **DL1 / DL2**: `D1` is taken by "D1 Drive sync" and ids are permanent.)*
 
 **Canvas:** https://claude.ai/artifact/TSKRPcg3aN3N9xFrrEhnCj (pages: 0 Before + measure · 1 Book map · 2 Screens · 3 Edge cases · Component).

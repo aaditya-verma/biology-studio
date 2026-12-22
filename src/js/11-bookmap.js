@@ -32,7 +32,7 @@ const bmShort=(dim,v)=>['layer','system'].includes(dim)?bmLab(dim,v):v;
 const sw=l=>`<span class="sw L-${esc(l)}" aria-hidden="true"></span>`;
 const badges=o=>`<span class="badge b-${esc(o.importance)}">${esc(o.importance)}</span><span class="badge" title="${esc(MAPD.M.vocab.tier[o.tier])}">${esc(STR.tierShort(o.tier))}</span><span class="badge mark" title="${esc(STR.marks[o.mark||'≈'])}">${esc(o.mark||'≈')} ${esc(STR.markShort[o.mark||'≈'])}</span>`;
 const cEdit=o=>editBtn('concept',o.id,'tools/map/concepts.txt (row under @ '+o.sec+')'+(o.x1?' + tools/map/research.txt':''));
-function crow(o,cur){return `<div class="row" style="flex-wrap:nowrap"><button type="button" class="lrow c" data-go="concept=${esc(o.id)}"${cur?' aria-current="true"':''}>${sw(o.layer)}<span class="nm">${esc(o.name)}<br><span class="xs mut">${esc(MAPD.M.vocab.layer[o.layer])} · ${esc(MAPD.M.vocab.system[o.system])}</span></span><span class="id">${esc(o.id)}</span></button>${cEdit(o)}</div>`;}
+function crow(o,cur,at){return `<div class="row" style="flex-wrap:nowrap"><button type="button" class="lrow c"${at||''} data-go="concept=${esc(o.id)}"${cur?' aria-current="true"':''}>${sw(o.layer)}<span class="nm">${esc(o.name)}<br><span class="xs mut">${esc(MAPD.M.vocab.layer[o.layer])} · ${esc(MAPD.M.vocab.system[o.system])}</span></span><span class="id">${esc(o.id)}</span></button>${cEdit(o)}</div>`;}
 function bmPass(o){const F=BM.F;for(const k of ['tier','importance','layer','system','mark'])if(F[k]&&(o[k]||(k==='mark'?'≈':''))!==F[k])return false;
   if(F.thread&&!o.threads.includes(F.thread))return false;const q=BM.q.trim().toLowerCase();
   if(q){const t=(o.id+' '+o.name+' '+o.def_ours+' '+(o.misconception||'')+' '+(o.an||[]).join(' ')+' '+o.terms.map(t=>MAPD.M.terms[t]?.term).join(' ')).toLowerCase();if(!q.split(/\s+/).every(w=>t.includes(w)))return false;}
@@ -48,13 +48,14 @@ SCREENS.map=SCREENS.concept=SCREENS.x=function(v){
   r.crumbs=[{label:STR.mapTitle,hash:'map'}];if(ch)r.crumbs.push({label:ch.id+' '+ch.title,hash:'map='+ch.id});
   if(r.name==='x')r.crumbs.push({label:STR.crosstab,hash:hashOf(r)});if(o)r.crumbs.push({label:o.name,hash:hashOf(r)});
   if(o)stTouch(o.id);
-  v.innerHTML=`<div class="bm" data-focus="${focus}"><section class="p-tree" aria-label="${esc(STR.tree)}"><div class="pane">${bmTree(ch)}</div></section>
-    <section class="p-mid" aria-label="${esc(r.name==='x'?STR.crosstab:STR.chapterView)}"><div class="pane">${r.name==='x'?bmXt(r):ch?bmChapter(ch,o):''}</div></section>
-    <section class="p-con" aria-label="${esc(STR.conceptPane)}"><div class="pane">${o?bmConcept(o):r.id?`<p class="empty">${esc(STR.noConcept(r.id))}</p>`:`<p class="empty">${esc(STR.pickConcept)}</p>`}</div></section>
+  v.innerHTML=`<div class="bm" data-focus="${focus}">${dTreePane()}<section class="p-tree t-only" aria-label="${esc(STR.tree)}"><div class="pane">${bmTree(ch)}</div></section>
+    ${ch?`<section class="d-only dp dk-canvas" data-pane="canvas" data-key="${esc(ch.id)}" aria-label="${esc(ch.id+' '+ch.title)}">${dChapter(ch,o)}</section>`:''}
+    <section class="p-mid${ch?' t-only':' dp'}"${ch?'':' data-pane="canvas" data-key="'+esc(r.raw)+'"'} aria-label="${esc(r.name==='x'?STR.crosstab:STR.chapterView)}"><div class="pane">${r.name==='x'?bmXt(r):ch?bmChapter(ch,o):''}</div></section>
+    <section class="p-con dp" data-pane="inspector" data-key="${esc(r.raw)}" aria-label="${esc(STR.conceptPane)}"><div class="pane">${o?bmConcept(o):r.id?`<p class="empty">${esc(STR.noConcept(r.id))}</p>`:`<p class="empty t-only">${esc(STR.pickConcept)}</p><div class="d-only">${ch?dChap(ch.id):dBook()}</div>`}</div></section>
     ${bmFiltDialog()}</div>`;
-  bmWire(v);
+  bmWire(v);dNeed(ch&&ch.id);
   if(focus==='concept'&&DEV.cls!=='dev-d')scrollTo(0,0);
-  if(r.sec&&ch)requestAnimationFrame(()=>{const h=document.getElementById('sec-'+r.sec);if(h)h.scrollIntoView({block:'start'});});   // SR1: a book cite lands on its section
+  if(r.sec&&ch)requestAnimationFrame(()=>{const h=$v('#sec-'+CSS.escape(r.sec)+',[data-sec="'+r.sec+'"]');if(h)h.scrollIntoView({block:'start'});});   // SR1: a book cite lands on its section
 };
 /* the whole screen's Filters sheet (tier, importance, layer, system, thread, confidence — design-plan §4.3), U3 (D-087, P4).
    Rendered once as a sibling of the three panes (SCREENS.map), never rebuilt by a filter/search/view change, so it stays open across them. */
@@ -62,6 +63,7 @@ function bmFiltDialog(){const V=MAPD.M.vocab;
   const opts={tier:['A','B','C','D'],importance:V.importance,layer:Object.keys(V.layer),system:Object.keys(V.system),thread:Object.keys(V.threads),mark:['✔✔','✔','⚑','✚','≈']};
   return `<dialog id="bmFiltSh" class="sheet" aria-labelledby="bmFiltT"><div class="grip" aria-hidden="true"><span></span></div><h2 id="bmFiltT">${esc(STR.filters)}</h2>
    <div class="sheet-grid">${Object.entries(opts).map(([k,vs])=>`<label class="res-f" for="f-${k}"><span class="xs">${esc(BM_DIMS[k]?BM_DIMS[k].label:k)}</span><select id="f-${k}" data-f="${k}"><option value="">${esc(STR.all)}</option>${vs.map(x=>`<option value="${esc(x)}"${BM.F[k]===x?' selected':''}>${esc(bmLab(k,x))}</option>`).join('')}</select></label>`).join('')}</div>
+   ${ROUTE.name==='map'&&!ROUTE.ch&&!ROUTE.v?`<div class="dx-only"><p class="xs" id="mvColF">${esc(STR.mv.colBy)}</p><div class="seg" role="group" aria-labelledby="mvColF">${['mastery','due','layer'].map(k=>`<button type="button" data-mvcol="${k}" aria-pressed="${MV.col===k}">${esc(STR.mv.col[k])}</button>`).join('')}</div></div>`:''}
    <div class="row"><button type="button" class="btn" data-act="clearf">${esc(STR.clearFilters)}</button><span class="sp"></span><button type="button" class="btn pri" data-act="filtclose">${esc(STR.close)}</button></div></dialog>`;}
 function bmSearchBar(){return `<label class="sr" for="bmq">${esc(STR.searchLabel)}</label><input id="bmq" class="bm-search" type="search" placeholder="${esc(STR.searchPh)}" value="${esc(BM.q)}" autocomplete="off">`;}
 function bmFiltBtn(nF){return `<button type="button" class="btn${nF?' pri':''}" data-act="filtopen" aria-haspopup="dialog">${esc(STR.filters)}${nF?' ('+nF+')':''}</button>`;}
@@ -113,7 +115,7 @@ function bmConcept(o){const M=MAPD.M,V=M.vocab,sec=M.sections.find(s=>s.id===o.s
    <div class="meta">${badges(o)}<span class="badge">${sw(o.layer)} ${esc(V.layer[o.layer])}</span><span class="badge">${esc(V.system[o.system])}</span>${o.threads.map(t=>`<span class="badge" title="${esc(V.threads[t]||'')}">${esc(STR.threadShort(t,V.threads[t]))}</span>`).join('')}</div>
    <p class="def">${esc(o.def_ours)} ${mark==='≈'?`<span class="xs mut">(${esc(STR.approx)})</span>`:''}</p>
    ${o.misconception?`<div class="mis"><b>${esc(STR.mixup)}</b> “${esc(o.misconception)}” ${esc(STR.notRight)}</div>`:''}
-   ${mvConst(o)}
+   ${dActs(o.id)}${mvConst(o)}
    <dl><dt>${esc(STR.markT)}</dt><dd><b>${esc(mark)}</b> ${esc(STR.marks[mark]||'')}</dd>
    <dt>${esc(STR.where)}</dt><dd>${esc(o.ch)} ${esc(ch?.title)} › ${esc(o.sec)} ${esc(sec?.title)}${o.pages?` · ${pages(o.pages)} (${esc(STR.locator)})`:''}</dd>
    <dt>${esc(STR.day)}</dt><dd>${o.day?`day ${o.day[0]}${o.day[1]!==o.day[0]?'–'+o.day[1]:''}`:STR.none}</dd>
@@ -134,11 +136,12 @@ document.addEventListener('change',e=>{if(!e.target.closest('.bm'))return;const 
   const x=e.target.dataset.xt;if(x){const r={...ROUTE,cell:null};if(x==='xtx')r.x=e.target.value;else r.y=e.target.value;go(r);}});
 document.addEventListener('click',e=>{
   if(e.target.closest('.bm [data-act=clearf]')){BM.F={};BM.q='';const q=$('#bmq');if(q)q.value='';$$('#bmFiltSh select[data-f]').forEach(s=>s.value='');bmRefreshTree();return;}
-  if(e.target.closest('.bm [data-act=filtopen]')){$('#bmFiltSh')?.showModal();return;}
+  if(e.target.closest('.bm [data-act=filtopen],#cmd [data-act=filtopen]')){$('#bmFiltSh')?.showModal();return;}
   if(e.target.closest('.bm [data-act=filtclose]')){$('#bmFiltSh')?.close();return;}
   if(e.target.closest('.bm [data-act=closestack]'))closeStack('concept');});   // U2, D-084 (3): ✕ closes the whole concept stack
 document.addEventListener('click',e=>{if(e.target.id!=='bmFiltSh')return;const r=e.target.getBoundingClientRect();   // only a tap on the backdrop (outside the sheet) closes it
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();});
-function bmRefreshTree(){const mb=$('.bm-v .mv-body');if(mb){mb.innerHTML=mvBody();const fb=$('.bm-v [data-act=filtopen]');if(fb)fb.outerHTML=bmFiltBtn(Object.values(BM.F).filter(Boolean).length);return;}   // K5: the home repaints its view, never its header (the search box keeps focus)
+function bmRefreshTree(){cmdPaint();const mb=$('.bm-v .mv-body');if(mb){mb.innerHTML=mvBody();const fb=$('.bm-v [data-act=filtopen]');if(fb)fb.outerHTML=bmFiltBtn(Object.values(BM.F).filter(Boolean).length);const dt=$('.dk-ptree');if(dt)dt.innerHTML=dTree();roveSync();return;}   // K5: the home repaints its view, never its header (the search box keeps focus)
   const t=$('.p-tree .pane');if(t){t.innerHTML=bmTree(ROUTE.ch&&MAPD.M.chapters.find(c=>c.id===ROUTE.ch));bmWire(t);}
+  dMapRepaint();
   if(ROUTE.name==='x'){const m=$('.p-mid .pane');if(m)m.innerHTML=bmXt(ROUTE);}}

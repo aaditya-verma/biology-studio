@@ -31,7 +31,8 @@ SCREENS.scene=function(v){
     scFile(id).then(()=>{if(ROUTE.name==='scene'&&ROUTE.id===id)render();})
       .catch(e=>{if(ROUTE.name==='scene'&&ROUTE.id===id){view().innerHTML=`<div class="card"><h1>${esc(STR.vw.title)}</h1><p>${esc(e.message)}</p><button type="button" class="btn" data-go="scene">${esc(STR.vw.all)}</button></div>`;}});return;}
   if(SC.viewing&&SC.viewing!==id)scStop();SC.viewing=id;
-  scViewer(v,S);
+  v.innerHTML=`<div class="vw-dk">${dPane('scenes','scenes',STR.dk.scenes,dScenes(),'dl-only vw-sc')}<div id="vwHost"></div></div>`;   // DL2 (D-140): scenes │ stage │ controls from 1920 px
+  scViewer($('#vwHost'),S);
 };
 SCREENS.day=function(){scIndexLoad().then(()=>{const d=+ROUTE.day,s=SC.idx&&SC.idx.scenes.find(x=>d>=x.days[0]&&d<=x.days[1]);
   go(s?{name:'scene',id:s.id,day:d}:{name:'scene'},{replace:true});});view().innerHTML=`<p class="mut" role="status">${esc(STR.vw.loading)}</p>`;ROUTE.crumbs=[{label:STR.nav.scene}];};
@@ -42,8 +43,8 @@ function scList(v){
   /* U3 (D-087, P3): compact rows — title one line, "Days N–M · k cards" mono line, chevron; the whole row opens the scene.
      Card ids moved into the scene's own About section (13-viewer.js ~line 101) — no longer repeated here. */
   v.innerHTML=`<h1>${esc(STR.vw.listTitle)}</h1><p class="mut" style="max-width:var(--measure)">${esc(STR.vw.listLead)}</p>
-  <div class="vw-list">${SC.idx.scenes.map(s=>`<div class="row"><button type="button" class="lrow ln-rowc" data-go="scene=${esc(s.id)}">
-    <span class="ln-rt"><span class="nm">${esc(s.title)}</span><span class="id">${esc(STR.vw.daysRange(s.days))} · ${esc(STR.vw.cardsN(s.cards.length))}</span></span>${icon('fwd',18)}</button>${editBtn('scene',s.id,CONFIG.viewer.scenesUrl+s.id+'.json')}</div>`).join('')}</div>`;
+  <div class="vw-list" data-pane="scenes" data-rove="list">${SC.idx.scenes.map(s=>`<div class="row"><button type="button" class="lrow ln-rowc" data-ri data-go="scene=${esc(s.id)}">
+    <span class="ln-rt"><span class="nm">${esc(s.title)}</span><span class="d-only sm mut">${esc(s.summary||'')}</span><span class="id">${esc(STR.vw.daysRange(s.days))} · ${esc(STR.vw.cardsN(s.cards.length))}</span></span>${icon('fwd',18)}</button>${editBtn('scene',s.id,CONFIG.viewer.scenesUrl+s.id+'.json')}</div>`).join('')}</div>`;
 }
 
 /* ---------- the viewer ---------- */
@@ -61,7 +62,7 @@ function scViewer(v,S,o={}){
   const facts=S.facts.map(f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${esc(f.cite)}]</span> <b class="mark" title="${esc(STR.marks[f.mark]||'')}">${esc(f.mark)}</b></li>`).join('');
   $$('.vw-keys').forEach(k=>k._ro&&k._ro.disconnect());   // G-Eng: old day rows' observers go with them
   v.innerHTML=`<div class="vw${o.inline?' inl':''}${o.drill?' drill dt-'+esc(o.drill.type):''}${!o.inline&&!o.drill&&SC.fold?' fold':''}" id="vw" data-id="${esc(S.id)}" data-tab="${esc(SC.tab)}">
-  <section class="vw-stage stage-dark" id="vwStage" tabindex="0" aria-label="${esc(STR.vw.stageLabel(S.title))}" aria-describedby="${o.drill?'lnQ ':''}vwLblList">
+  <section class="vw-stage stage-dark" id="vwStage" tabindex="0"${o.inline||o.drill?'':' data-pane="stage"'} aria-label="${esc(STR.vw.stageLabel(S.title))}" aria-describedby="${o.drill?'lnQ ':''}vwLblList">
     <div class="vw-cv" id="vwCv"></div>
     <svg class="vw-lead" id="vwLead" aria-hidden="true"></svg><div class="vw-lbls" id="vwLbls" aria-hidden="true"></div>
     <div class="vw-stamp" id="vwStamp" role="status" aria-live="polite"></div>
@@ -73,7 +74,7 @@ function scViewer(v,S,o={}){
     <p class="vw-msg" id="vwMsg" role="status">${esc(STR.vw.loading3d)}</p>
     <div class="vw-lost hidden" id="vwLost" role="alert"><p>${esc(STR.vw.lost)}</p><button type="button" class="btn" data-vw="relaunch">${esc(STR.vw.relaunch)}</button></div>
   </section>
-  <section class="vw-panel" aria-label="${esc(STR.vw.controls)}" data-cue>
+  <section class="vw-panel" aria-label="${esc(STR.vw.controls)}"${o.inline||o.drill?'':' data-pane="controls"'} data-cue>
     ${o.drill?`<div class="vw-head row"><h3 class="vw-it">${esc(STR.vw.drillT)}</h3><span class="sp"></span>${editBtn('scene',S.id,CONFIG.viewer.scenesUrl+S.id+'.json')}</div>
       <div class="vw-turn row" role="group" aria-label="${esc(STR.vw.turnGroup)}">${tr?`<span class="vw-dl xs" aria-hidden="true">${esc(STR.vw.turnShort)}</span>`:''}${[['l','back'],['r','fwd'],['u','up'],['d','up']].map(([d,ic])=>`<button type="button" class="btn icon${d==='d'?' ln-dn':''}" data-vw="turn" data-d="${d}" aria-label="${esc(STR.vw.turn[d])}" title="${esc(STR.vw.turn[d])}">${icon(ic,20)}</button>`).join('')}
       <button type="button" class="btn sm" data-vw="dreset">${esc(STR.vw.dReset)}</button></div>`
@@ -88,26 +89,26 @@ function scViewer(v,S,o={}){
     </div>
     `}
     ${o.drill?'':o.inline?`<div class="row vw-inl-act"><button type="button" class="btn sm" data-go="scene=${esc(S.id)}&day=${esc(fmtDay(st.day))}" id="vwFull" title="${esc(STR.ln.openFull)}">${icon('scene',18)} <span class="vf-t">${esc(STR.ln.openFull)}</span></button><span class="xs mut">${esc(DEV.input==='in-mouse'?STR.vw.hintMouse:STR.vw.hintTouch)}</span></div>`:`<div class="vw-sb" id="vwSheetB">
-    <div class="seg vw-tabs" role="group" aria-label="${esc(STR.vw.sections)}">${['layers','cut','view','about'].concat(dbg?['debug']:[]).map(t=>`<button type="button" data-vw="tab" data-t="${t}" aria-current="${SC.tab===t}">${esc(lofty&&t==='cut'?STR.vw.tabsLoftCut:STR.vw.tabs[t])}</button>`).join('')}</div>
-    <div class="vw-sec" data-sec="layers"><h2 class="vw-h">${esc(STR.vw.heads.layers)}</h2>
+    <div class="seg vw-tabs" role="tablist" data-rove="pick" aria-label="${esc(STR.vw.sections)}">${['layers','cut','view','about'].concat(dbg?['debug']:[]).map(t=>`<button type="button" data-vw="tab" data-t="${t}" data-ri role="tab" id="vwT-${t}" aria-controls="vwP-${t}" aria-selected="${SC.tab===t}">${esc(lofty&&t==='cut'?STR.vw.tabsLoftCut:STR.vw.tabs[t])}</button>`).join('')}</div>
+    <div class="vw-sec" data-sec="layers" role="tabpanel" id="vwP-layers" aria-labelledby="vwT-layers"><h2 class="vw-h">${esc(STR.vw.heads.layers)}</h2>
       <div class="vw-ops">${lay.filter(l=>!l.drill&&scTissue(l)).map(l=>{const lv=!on(l.id)?'hide':scOpNow(S,st,l.id)<SC_SOLID?'see':'solid';return `<div class="vw-lr${lv==='hide'?' off':''}" role="group" aria-label="${esc(STR.vw.opGroup(l.label))}"><span class="vw-ln"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></span>
         <div class="seg vw-op">${['hide','see','solid'].map(k=>`<button type="button" data-vw="lop" data-l="${esc(l.id)}" data-v="${k}" aria-pressed="${lv===k}">${esc(STR.vw.op[k])}</button>`).join('')}</div></div>`;}).join('')}</div>
       <p class="xs mut vw-hint">${esc(STR.vw.opHint)}</p>
       ${lay.some(l=>!l.drill&&!scTissue(l))?`<h3 class="vw-sub">${esc(STR.vw.guides)}</h3><div class="vw-tg">${lay.filter(l=>!l.drill&&!scTissue(l)).map(l=>`<button type="button" class="vw-t" data-vw="layer" data-l="${esc(l.id)}" role="switch" aria-checked="${on(l.id)}"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></button>`).join('')}</div>`:''}</div>
-    <div class="vw-sec" data-sec="cut"><h2 class="vw-h">${esc(lofty?STR.vw.headsLoftCut:STR.vw.heads.cut)}</h2>
+    <div class="vw-sec" data-sec="cut" role="tabpanel" id="vwP-cut" aria-labelledby="vwT-cut"><h2 class="vw-h">${esc(lofty?STR.vw.headsLoftCut:STR.vw.heads.cut)}</h2>
       <div class="vw-tg"><button type="button" class="vw-t" data-vw="labels" role="switch" aria-checked="${SC.labels}"><span>${esc(STR.vw.labels)}</span></button>
       ${lofty?'':`<button type="button" class="vw-t" data-vw="cut" role="switch" aria-checked="${!!cut.on}"><span>${esc(STR.vw.cut)}</span></button>`}</div>${lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(STR.vw.cutLoft)}</p>`:`
       <div class="seg" role="group" aria-label="${esc(STR.vw.cutAxis)}">${['x','y'].map(a=>`<button type="button" data-vw="axis" data-a="${a}" aria-current="${cut.axis===a}">${esc(STR.vw.cutAxes[a])}</button>`).join('')}</div>
       <label class="vw-range wide"><span class="sm">${esc(STR.vw.cutAt)}</span><input type="range" id="vwCut" min="-0.9" max="0.9" step="0.05" value="${cut.at}" aria-valuetext="${esc(STR.vw.cutText(cut.axis,cut.at))}" ${cut.on?'':'disabled'}></label>`}</div>
-    <div class="vw-sec" data-sec="view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc(STR.vw.views[k])}</span></button>`).join('')}
+    <div class="vw-sec" data-sec="view" role="tabpanel" id="vwP-view" aria-labelledby="vwT-view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc(STR.vw.views[k])}</span></button>`).join('')}
       <button type="button" class="vw-t" data-vw="zin" aria-label="${esc(STR.vw.zoomIn)}"><span>＋ ${esc(STR.vw.zoom)}</span></button><button type="button" class="vw-t" data-vw="zout" aria-label="${esc(STR.vw.zoomOut)}"><span>－ ${esc(STR.vw.zoom)}</span></button></div>
       <p class="xs mut vw-hint">${esc(DEV.input==='in-mouse'?(lofty?STR.vw.hintMouseLoft:STR.vw.hintMouse):STR.vw.hintTouch)}</p></div>
-    <div class="vw-sec" data-sec="about"><h2 class="vw-h">${esc(STR.vw.heads.about)}</h2><p class="sm">${esc(S.summary)}</p><ul class="vw-facts sm">${facts}</ul>
+    <div class="vw-sec" data-sec="about" role="tabpanel" id="vwP-about" aria-labelledby="vwT-about"><h2 class="vw-h">${esc(STR.vw.heads.about)}</h2><p class="sm">${esc(S.summary)}</p><ul class="vw-facts sm">${facts}</ul>
       ${S.terms&&S.terms.length?`<h3 class="sm">${esc(STR.vw.termsT)}</h3><dl class="vw-terms sm">${S.terms.map(t=>`<dt>${esc(t.term)}</dt><dd>${esc(t.text)}</dd>`).join('')}</dl>`:''}
       <h3 class="sm">${esc(STR.vw.discT)}</h3><ul class="vw-facts xs mut">${S.disclaimers.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
       <p class="xs mut">${esc(STR.vw.cardsT)} ${S.cards.map(c=>`<button type="button" class="lk" data-go="concept=${esc(c)}">${esc(c)}</button>`).join(' ')}</p>
       <p class="xs mut">${esc(STR.vw.marksKey)}</p><p class="xs mut"><span class="mono">${esc(S.id)} · v${S.version}</span></p><p class="xs mut" id="vwTech"></p></div>
-    ${dbg?`<div class="vw-sec" data-sec="debug"><h2 class="vw-h">${esc(STR.vw.heads.debug)}</h2><p class="xs mut">${esc(STR.vw.measHint)}</p>
+    ${dbg?`<div class="vw-sec" data-sec="debug" role="tabpanel" id="vwP-debug" aria-labelledby="vwT-debug"><h2 class="vw-h">${esc(STR.vw.heads.debug)}</h2><p class="xs mut">${esc(STR.vw.measHint)}</p>
       <div class="row"><button type="button" class="btn" data-vw="measure" id="vwMeas">${esc(STR.vw.measure)}</button><button type="button" class="btn" data-vw="dbgbox">${esc(STR.vw.boxes)}</button><button type="button" class="btn" data-vw="lose">${esc(STR.vw.lose)}</button></div>
       <textarea id="vwMeasOut" readonly aria-label="${esc(STR.vw.measOut)}" rows="8"></textarea><div class="row"><button type="button" class="btn" data-vw="mcopy">${esc(STR.copy)}</button><span class="sm mut" id="vwMeasMsg" role="status"></span></div></div>`:''}</div>`}
     <p class="sr" id="vwLblList"></p>
@@ -437,7 +438,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-vw]');if(!b||!b.closest('#vw'))return;const S=scCur(),E=SC.eng,a=b.dataset.vw;if(!S)return;const st=SC.st[S.id];
   if(a==='relaunch'){try{SC.eng&&SC.eng.dispose();}catch(_){}SC.eng=null;if(SC.canvas)SC.canvas.remove();SC.canvas=null;SC.cur=null;render();return;}
   if(a==='disc'){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);SC.discOpen=o;scOverlay();return;}
-  if(a==='tab'){SC.tab=b.dataset.t;$('#vw').dataset.tab=SC.tab;$$('.vw-tabs [data-t]').forEach(x=>x.setAttribute('aria-current',x===b));scOpShow();return;}
+  if(a==='tab'){SC.tab=b.dataset.t;$('#vw').dataset.tab=SC.tab;$$('.vw-tabs [data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));roveSync();scOpShow();cueSoon();return;}
   if(a==='dprev'||a==='dnext'){scStop();scDay(scStep(st.day,a==='dnext'?1:-1));return;}
   if(a==='play'){scPlay();return;}
   if(a==='sheet'){scSheet(b.getAttribute('aria-expanded')!=='true');return;}
@@ -496,7 +497,10 @@ async function scMeasure(){
 /* D-087: day labels never touch — big text or a narrow slider hides the ones that would (the current day and the ends first) */
 /* V5a part 2 (G-Eng): one test for 'a loft scene with no disc or notochord' — it already is a cross-section, so no cut (a saved cut is switched off) */
 function scLofty(S){const P=(S&&S.parts)||[];return P.some(p=>p.kind==='loft')&&!P.some(p=>p.kind==='disc'||p.kind==='notochord');}
-function vwKeysFit(){$$('.vw-keys').forEach(k=>{if(!k._ro&&typeof ResizeObserver==='function'){let w=k.offsetWidth;k._ro=new ResizeObserver(()=>{if(k.offsetWidth&&k.offsetWidth!==w){w=k.offsetWidth;requestAnimationFrame(vwKeysFit);}});k._ro.observe(k);}   // V5a part 2: re-fit when the slider's width changes (sheet opens, panel reflows) - set before the hidden-row return (G-A11y)
+/* with the tabs hidden (tablet landscape, bigger text) every section shows: they are regions then, not tab panels */
+function vwRoles(){const t=$('.vw-tabs'),on=t&&t.getClientRects().length;$$('.vw-sec').forEach(s=>{const r=on?'tabpanel':'region';if(s.getAttribute('role')!==r)s.setAttribute('role',r);});}
+addEventListener('resize',()=>requestAnimationFrame(vwRoles));
+function vwKeysFit(){vwRoles();$$('.vw-keys').forEach(k=>{if(!k._ro&&typeof ResizeObserver==='function'){let w=k.offsetWidth;k._ro=new ResizeObserver(()=>{if(k.offsetWidth&&k.offsetWidth!==w){w=k.offsetWidth;requestAnimationFrame(vwKeysFit);}});k._ro.observe(k);}   // V5a part 2: re-fit when the slider's width changes (sheet opens, panel reflows) - set before the hidden-row return (G-A11y)
   const sp=[...k.children];if(!sp.length||!k.getClientRects().length||!k.offsetWidth)return;sp.forEach(x=>x.classList.remove('kh'));
   const r=x=>x.getBoundingClientRect(),keep=[];const pri=sp.slice().sort((a,b)=>(b.classList.contains('on')-a.classList.contains('on'))||((b===sp[0]||b===sp[sp.length-1])-(a===sp[0]||a===sp[sp.length-1])));
   const G=CONFIG.viewer.keyGap||12;pri.forEach(x=>{const q=r(x);if(keep.some(o=>q.left<o.right+G&&q.right>o.left-G))x.classList.add('kh');else keep.push(q);});});}   // EDIT: CONFIG.viewer.keyGap

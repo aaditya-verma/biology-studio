@@ -53,8 +53,9 @@ SCREENS.lessons=function(v){
   ROUTE.crumbs=[{label:STR.ls.pathT}];window.LS_READY=null;
   const miss=CONFIG.learn.lessons.filter(ch=>!LS.les[ch]&&!LS.err[ch]);
   if(miss.length||!LN.idx){lsLoading(v);Promise.all([lsLoadAll(),LN.idx?null:lnLoad().catch(()=>null)]).then(()=>{if(ROUTE.name==='lessons')render();});return;}
-  const nx=lsNextLesson();
-  v.innerHTML=`<div class="ls-path"><h1>${esc(STR.ls.pathT)}</h1><p class="mut ls-lead">${esc(STR.ls.pathLead)}</p>
+  const nx=lsNextLesson(),dch=nx?nx.ch:CONFIG.learn.lessons.find(ch=>LS.les[ch]);
+  if(isDesk()&&dch&&(lsNeedCards(LS.les[dch]).length||(!MAPD.M&&!MAPD.err)))Promise.all([lsLoadCards(LS.les[dch]),MAPD.M?null:mapLoad().catch(()=>null)]).then(()=>{if(ROUTE.name==='lessons')render();});
+  v.innerHTML=lsDesk(dch,`<div class="ls-path t-only"><h1>${esc(STR.ls.pathT)}</h1><p class="mut ls-lead">${esc(STR.ls.pathLead)}</p>
     ${nx?`<section class="card ls-cont" aria-labelledby="lsContT"><h2 id="lsContT">${esc(STR.ls.contT)}</h2><p class="sm">${esc(lsName(nx.ch))} · ${esc(STR.ls.sitN(nx.st.si+1))} · ${esc(STR.ls.kind[nx.st.kind])}: ${esc(lnTitle(nx.st.card))}</p>
       <button type="button" class="btn pri" data-go="${esc(lsHash(nx.ch,nx.st))}">${esc(STR.ls.contBtn)}</button></section>`:''}
     <ol class="ls-chs">${CONFIG.learn.lessons.map((ch,i)=>{const L=LS.les[ch];
@@ -63,11 +64,16 @@ SCREENS.lessons=function(v){
       return `<li class="card ls-ch"><div class="row"><span class="ls-n" aria-hidden="true">${i+1}</span><h2 id="lsC-${esc(ch)}">${esc(lsName(ch))}</h2></div>
         <p class="sm">${esc(STR.ls.chLine(L.sittings.length,mins,lsCardsOf(L).length))}</p>${lsBarHtml(c.n,c.done)}<p class="xs mut">${esc(STR.ls.stepsDone(c.done,c.n))}</p>
         <button type="button" class="btn${c.done&&c.done<c.n?' pri':''}" data-go="lesson=${esc(ch)}" aria-describedby="lsC-${esc(ch)}">${esc(c.done===c.n?STR.ls.openDone:c.done?STR.ls.contBtn:STR.ls.startBtn)}</button></li>`;}).join('')}</ol>
-    ${editBtn('screen','lessons','src/js/20-lessons.js + '+CONFIG.learn.lessonDir)}</div>`;
+    ${editBtn('screen','lessons','src/js/20-lessons.js + '+CONFIG.learn.lessonDir)}</div>${dch?`<div class="d-only">${lsLesHtml(dch)}</div>`:''}`);
   window.LS_READY='lessons';
   if(dbgOn('lessons'))DBG.lessons=`lessons ${CONFIG.learn.lessons.join(' ')} · next ${nx?nx.st.id:'—'}`;
 };
 const lnTitle=id=>{const m=LN.idx&&LN.idx.cards.find(c=>c.id===id);return m?m.title:id;};
+
+/* DL2: a window that becomes desktop here still needs the data its extra panes show */
+onDevice(()=>{if(isDesk()&&(ROUTE.name==='lessons'||(ROUTE.name==='lesson'&&CONFIG.learn.lessons.some(c=>!LS.les[c]&&!LS.err[c]))))render();});
+/* DL2 (D-140): on desktop both screens are lessons │ the path of one lesson │ its next step */
+const lsDesk=(ch,html)=>`<div class="ls-dk">${dPane('lessons','lessons',STR.ls.pathT,dLsList(ch))}<div class="dp ls-pp" role="region" aria-label="${esc(ch?lsName(ch):STR.ls.pathT)}" data-pane="path" data-key="${esc(ch||'')}">${html}</div>${dPane('next','next'+(ch||''),STR.ls.nextStep,ch?dNext(ch):'','dm-only dk-insp')}</div>`;
 
 /* ---------- #lesson=<ch> — one lesson ---------- */
 SCREENS.lesson=function(v){
@@ -77,11 +83,16 @@ SCREENS.lesson=function(v){
   if(!L||!LN.idx||lsNeedCards(L).length||(!MAPD.M&&!MAPD.err)){
     if(LS.err[ch]){v.innerHTML=`<div class="card"><p>${esc(STR.ls.loadFail)} <span class="xs mut">${esc(LS.err[ch])}</span></p><button type="button" class="btn" data-go="lessons">${esc(STR.ls.pathT)}</button></div>`;delete LS.err[ch];return;}
     lsLoading(v);Promise.all([lsLoad(ch).then(lsLoadCards),LN.idx?null:lnLoad().catch(()=>null),MAPD.M?null:mapLoad().catch(()=>null)]).then(()=>{if(ROUTE.name==='lesson'&&ROUTE.ch===ch)render();},()=>{if(ROUTE.name==='lesson'&&ROUTE.ch===ch)render();});return;}
-  const c=lsCount(ch,L),st=lsResume(ch,L),mins=L.sittings.reduce((a,s)=>a+lsMin(s),0);
+  if(isDesk()&&CONFIG.learn.lessons.some(c=>!LS.les[c]&&!LS.err[c]))lsLoadAll().then(()=>{if(ROUTE.name==='lesson'&&ROUTE.ch===ch)render();});   // DL2: the lesson list beside it
+  v.innerHTML=lsDesk(ch,lsLesHtml(ch));
+  window.LS_READY='lesson='+ch;
+  if(dbgOn('lessons')){const c=lsCount(ch,L),st=lsResume(ch,L);DBG.lessons=`lesson ${ch} v${L.version} · ${c.done}/${c.n} · resume ${st?st.id:'—'}`;}
+};
+function lsLesHtml(ch){const L=LS.les[ch],c=lsCount(ch,L),st=lsResume(ch,L),mins=L.sittings.reduce((a,s)=>a+lsMin(s),0);
   const pre=(L.prereq||[]).map(id=>{const m=LN.idx.cards.find(x=>x.id===id&&lnVisible(x)),cm=MAPD.byId&&MAPD.byId[id];
     return m?`<button type="button" class="lrow ln-row" data-go="card=${esc(id)}"><span class="nm">${esc(m.title)}</span>${lnChip(id)}<span class="id">${esc(id)}</span></button>`
       :`<div class="lrow ls-na"><span class="nm">${esc(cm?cm.name:id)}</span><span class="badge">${esc(STR.ls.notInApp)}</span><span class="id">${esc(id)}</span></div>`;}).join('');
-  v.innerHTML=`<div class="ls-les" data-ch="${esc(ch)}">
+  return `<div class="ls-les" data-ch="${esc(ch)}">
   <header class="ls-head"><div class="row"><span class="mono mut">${esc(L.id)} · v${esc(L.version)}</span><span class="sp"></span>${editBtn('lesson',ch,CONFIG.learn.lessonDir+ch+'.json')}</div>
     <h1>${esc(lsName(ch))}</h1><p class="sm">${esc(STR.ls.chLine(L.sittings.length,mins,lsCardsOf(L).length))}</p>${lsBarHtml(c.n,c.done)}<p class="xs mut">${esc(STR.ls.stepsDone(c.done,c.n))}</p>
     ${st?`<div class="ls-go"><p class="sm"><b>${esc(lsState(ch,st)==='skip'?STR.ls.backSkipped:STR.ls.resumeT)}</b> ${esc(STR.ls.sitN(st.si+1))} · ${esc(STR.ls.kind[st.kind])}: ${esc(lnTitle(st.card))}</p>
@@ -95,10 +106,7 @@ SCREENS.lesson=function(v){
       <ol class="ls-cards">${cards.map(id=>`<li><div class="ls-crow"><button type="button" class="lrow ln-row" data-go="${esc(lsHash(ch,ss.find(x=>x.card===id)))}"><span class="nm">${esc(lnTitle(id))}</span>${lnChip(id)}</button></div>
         <ul class="ls-steps" aria-label="${esc(STR.ls.stepsOf(lnTitle(id)))}">${ss.filter(x=>x.card===id).map(x=>{const k=lsState(ch,x);
           return `<li><button type="button" class="ls-step ls-${k}" data-go="${esc(lsHash(ch,x))}"><span aria-hidden="true">${LS_MARK[k]}</span> ${esc(STR.ls.kind[x.kind])}<span class="sr"> — ${esc(STR.ls.stState[k])}</span></button></li>`;}).join('')}</ul></li>`).join('')}</ol></section>`;}).join('')}</div>
-  </div>`;
-  window.LS_READY='lesson='+ch;
-  if(dbgOn('lessons'))DBG.lessons=`lesson ${ch} v${L.version} · ${c.done}/${c.n} · resume ${st?st.id:'—'}`;
-};
+  </div>`;}
 
 /* ---------- lesson bar on a card (#card=<id>&lesson=<ch>[&step=<kind>]) ---------- */
 /* the step the bar is on: the one the address names, else this card's first open step, else its last step */

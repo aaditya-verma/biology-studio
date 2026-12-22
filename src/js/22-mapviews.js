@@ -25,35 +25,36 @@ const mvLayerOf=L=>{const c={};for(const o of L)if(o.layer!=='none')c[o.layer]=(
 const mvWeek=o=>{if(!o.day)return null;const a=o.day[0];return a>CONFIG.mapv.lastWeek*7?CONFIG.mapv.lastWeek+1:Math.max(1,Math.ceil(a/7));};
 const mvHash=r=>'#'+hashOf(r);
 /* a concept row with its state (River detail, Bloom leaves, Metro stops) */
-function mvRow(o,due,extra){return `<div class="row" style="flex-wrap:nowrap"><button type="button" class="lrow c mv-row" data-go="concept=${esc(o.id)}" aria-label="${esc(mvName(o,due))}, ${esc(o.id)}">${mvDot(o.id,due)}${sw(o.layer)}<span class="nm">${esc(o.name)}<br><span class="xs mut">${esc(STR.mv.st[mvState(o.id,due)])} · ${esc(MAPD.M.vocab.layer[o.layer])}</span></span><span class="id">${esc(o.id)}</span></button>${extra||''}</div>`;}
+function mvRow(o,due,extra){return `<div class="row" style="flex-wrap:nowrap"><button type="button" class="lrow c mv-row" data-ri data-go="concept=${esc(o.id)}" aria-label="${esc(mvName(o,due))}, ${esc(o.id)}">${mvDot(o.id,due)}${sw(o.layer)}<span class="nm">${esc(o.name)}<br><span class="xs mut">${esc(STR.mv.st[mvState(o.id,due)])} · ${esc(MAPD.M.vocab.layer[o.layer])}</span></span><span class="id">${esc(o.id)}</span></button>${extra||''}</div>`;}
 
 /* ---------- the home: #map (no chapter) — header, then view │ detail ---------- */
 function mvHome(v){const r=ROUTE,M=MAPD.M,view=r.v||'chapter';
   r.crumbs=[{label:STR.mapTitle,hash:'map'}];if(view!=='chapter')r.crumbs.push({label:STR.mv.views[view],hash:hashOf(r)});
   const nF=Object.values(BM.F).filter(Boolean).length;
-  v.innerHTML=`<div class="bm bm-v" data-view="${esc(view)}">
-    <div class="mv-head"><div class="row mv-trow"><h1>${esc(STR.mapTitle)}</h1>${mvTabs('map')}</div>
+  v.innerHTML=`<div class="bm bm-v" data-view="${esc(view)}">${dTreePane()}
+    <div class="mv-head t-only"><div class="row mv-trow"><h1>${esc(STR.mapTitle)}</h1>${mvTabs('map')}</div>
      <div class="row mv-srow">${bmSearchBar()}${bmFiltBtn(nF)}</div>
      <div class="row ln-tools"><div class="seg" role="group" aria-label="${esc(STR.bmViewGroup)}">${['chapter','week','layer'].map(k=>`<button type="button" data-mvgo="${esc(hashOf({name:'map',v:k==='chapter'?null:k}))}" aria-current="${view===k}">${esc(STR.mv.views[k])}</button>`).join('')}</div></div></div>
     <div class="mv-body">${mvBody()}</div>
     ${bmFiltDialog()}</div>`;
-  bmWire(v);mvAfter();
+  bmWire(v);mvAfter();dNeed(r.pick);
   dlog('map','view',view,r.pick||r.wk||r.node||'',MAPD.C.length+' concepts',mvDue().size+' due');}
 function mvTabs(cur){return `<div class="seg mv-tabs" role="group" aria-label="${esc(STR.mv.tabsL)}"><button type="button" data-go="map" aria-current="${cur==='map'}">${esc(STR.mv.tabMap)}</button><button type="button" data-go="explore" aria-current="${cur==='explore'}">${esc(STR.mv.tabExplore)}</button></div>`;}
 /* the part bmRefreshTree() repaints on search / filter (the header — and the search box with its focus — stay) */
 function mvBody(){const r=ROUTE,view=r.v||'chapter';
-  if(bmFiltered()){const L=MAPD.C.filter(bmPass),due=mvDue();
-    return `<p class="sm mut" aria-live="polite">${esc(STR.shown(L.length,MAPD.C.length))}</p>${L.length?L.slice(0,200).map(o=>mvRow(o,due)).join(''):`<p class="empty">—</p>`}`;}
+  if(bmFiltered()){const L=MAPD.C.filter(bmPass),due=mvDue();deskSay(STR.shown(L.length,MAPD.C.length));
+    return `<div class="mv-res"><section class="mv-resl dp" data-pane="canvas" data-few data-key="res ${esc(BM.q+JSON.stringify(BM.F))}" aria-label="${esc(STR.dk.searchShort)}"><p class="sm mut">${esc(STR.shown(L.length,MAPD.C.length))}</p><div class="mv-rows" data-rove="list">${L.length?L.slice(0,200).map(o=>mvRow(o,due)).join(''):`<p class="empty">—</p>`}</div></section>${dPane('inspector','book',STR.mv.detail,dBook(),'dk-insp')}</div>`;}
   if(view==='week')return mvRiver();
   if(view==='layer')return mvBloom('map');
   return mvMosaic();}
-function mvSplit(view,det,lab){return `<div class="mv"><section class="mv-view" aria-label="${esc(lab)}">${view}</section><section class="mv-det" aria-label="${esc(STR.mv.detail)}">${det}</section></div>`;}
+function mvSplit(view,det,lab){if(lab===STR.tree)lab=STR.mapTitle;   // the tree beside it is already called Chapters
+  return `<div class="mv"><section class="mv-view dp" data-pane="canvas" data-key="${esc(ROUTE.name+(ROUTE.v||ROUTE.view||''))}" aria-label="${esc(lab)}">${dHomeHead()}${view}</section><section class="mv-det dp" data-pane="inspector" data-key="${esc(ROUTE.raw)}" aria-label="${esc(STR.mv.detail)}">${det}</section></div>`;}
 /* after a replace-render: put focus back where the learner was (wide), or on the new detail (one pane) */
 function mvAfter(){const f=MV.focus;if(!f)return;requestAnimationFrame(()=>{MV.focus=null;   // cleared a frame later: render() reads it after this screen draws (no jump to the h1)
   
-  const onePane=['dev-p','dev-tp'].includes(DEV.cls),det=$('.mv-det [data-mvfocus]');
+  const onePane=['dev-p','dev-tp'].includes(DEV.cls),det=$v('.mv-det [data-mvfocus]');
   if(onePane&&det&&f.det){det.focus({preventScroll:true});det.scrollIntoView({block:'start',behavior:motionReduced()?'auto':'smooth'});return;}
-  const el=f.sel&&$(f.sel);if(el&&!el.disabled&&el.getClientRects().length){el.focus({preventScroll:true});return;}
+  const el=f.sel&&$v(f.sel);if(el&&!el.disabled&&el.getClientRects().length){el.focus({preventScroll:true});return;}
   if(det)det.focus({preventScroll:true});});}   // G-A11y r1: the target is gone or disabled (a drilled row, the last week) → the detail heading, never <body> or the h1
 
 /* ---------- Mosaic (D-114 (1)) ---------- */
@@ -64,10 +65,10 @@ function mvMosaic(){const M=MAPD.M,due=mvDue(),pick=ROUTE.pick&&M.chapters.find(
     else if(MV.col==='due'){lv=Math.min(4,k.due);line=STR.mv.tileDue(k.due);}
     else{const l=mvLayerOf(L);band=`<span class="mv-band L-${esc(l)}" aria-hidden="true"></span>`;line=STR.mv.tileLayer(l==='none'?M.vocab.layer[l].toLowerCase():M.vocab.layer[l]);}
     const t=c.title.split(':')[0];
-    return `<button type="button" class="mv-tile ${sz}${MV.col!=='layer'?' h'+lv:''}" data-mvgo="${esc(hashOf({name:'map',pick:c.id}))}" data-mvdet="1" aria-current="${pick&&pick.id===c.id}" aria-label="${esc(c.id+' '+t+', '+n+' '+STR.concepts+', '+line)}">${band}<span class="xs mono">${esc(c.id)} · ${n}</span><span class="t">${esc(t)}</span><span class="m sm">${esc(line)}</span>${sz!=='t-11'?`<span class="mv-mini" aria-hidden="true">${L.map(o=>`<i class="s-${mvState(o.id,due)}"></i>`).join('')}</span>`:''}</button>`;}).join('');
-  const colSeg=`<div class="row mv-col"><span class="sm mut" id="mvColL">${esc(STR.mv.colBy)}</span><div class="seg" role="group" aria-labelledby="mvColL">${['mastery','due','layer'].map(k=>`<button type="button" data-mvcol="${k}" aria-pressed="${MV.col===k}">${esc(STR.mv.col[k])}</button>`).join('')}</div></div>`;
-  const view=`${colSeg}<div class="mv-mosaic">${tiles}</div>${MV.col!=='layer'?`<p class="xs mut">${esc(STR.mv.heatKey[MV.col])}</p>`:''}`;
-  return mvSplit(view,pick?mvStrip(pick,due):mvHomeDet(),STR.mv.views.chapter);}
+    return `<button type="button" class="mv-tile ${sz}${MV.col!=='layer'?' h'+lv:''}" data-mvgo="${esc(hashOf({name:'map',pick:c.id}))}" data-mvdet="1" data-ri aria-current="${!!pick&&pick.id===c.id}" aria-label="${esc(c.id+' '+t+', '+n+' '+STR.concepts+', '+line)}">${band}<span class="xs mono">${esc(c.id)} · ${n}<span class="d-only"> ${esc(STR.concepts)}</span></span><span class="t">${esc(t)}</span><span class="m sm">${esc(line)}</span><span class="d-only dk-tb">${dBar(k.mast,n)}</span>${sz!=='t-11'?`<span class="mv-mini" aria-hidden="true">${L.map(o=>`<i class="s-${mvState(o.id,due)}"></i>`).join('')}</span>`:''}</button>`;}).join('');
+  const colSeg=`<div class="row mv-col t-only"><span class="sm mut" id="mvColL">${esc(STR.mv.colBy)}</span><div class="seg" role="group" aria-labelledby="mvColL">${['mastery','due','layer'].map(k=>`<button type="button" data-mvcol="${k}" aria-pressed="${MV.col===k}">${esc(STR.mv.col[k])}</button>`).join('')}</div></div>`;
+  const view=`${colSeg}<div class="mv-mosaic" data-rove="pick">${tiles}</div>${MV.col!=='layer'?`<p class="xs mut">${esc(STR.mv.heatKey[MV.col])}</p>`:''}`;
+  return mvSplit(view,`<div class="t-only">${pick?mvStrip(pick,due):mvHomeDet()}</div><div class="d-only">${pick?dChap(pick.id,true):dBook()}</div>`,STR.mv.views.chapter);}
 function mvStrip(c,due){const L=MAPD.C.filter(o=>o.ch===c.id),k=mvCounts(L,due);
   return `<div class="card mv-strip"><h2 tabindex="-1" data-mvfocus>${esc(c.id)} ${esc(c.title)}</h2><p class="sm mut">${L.length} ${esc(STR.concepts)}</p>${mvCountLine(k)}
     <div class="mv-dots" role="list" aria-label="${esc(STR.mv.stripL)}">${L.map(o=>`<span role="listitem"><button type="button" class="mv-sd" data-go="concept=${esc(o.id)}" aria-label="${esc(mvName(o,due))}" title="${esc(mvName(o,due))}">${mvDot(o.id,due,true)}</button></span>`).join('')}</div>
@@ -162,15 +163,15 @@ SCREENS.explore=function(v){
     ROUTE.crumbs=[{label:STR.mapTitle,hash:'map'},{label:STR.mv.tabExplore}];if(!MAPD.err)mapLoad().then(()=>{if(ROUTE.name==='explore')render();});return;}
   const r=ROUTE,view=r.view||'bloom';
   r.crumbs=[{label:STR.mapTitle,hash:'map'},{label:STR.mv.tabExplore,hash:'explore'}];if(view==='metro')r.crumbs.push({label:STR.mv.metro,hash:hashOf(r)});
-  v.innerHTML=`<div class="bm bm-v" data-view="${esc(view)}"><div class="mv-head"><div class="row mv-trow"><h1>${esc(STR.mv.tabExplore)}</h1>${editBtn('explore',view,'src/js/22-mapviews.js (+ CONFIG.mapv, STR.mv)')}${mvTabs('explore')}</div>
+  v.innerHTML=`<div class="bm bm-v" data-view="${esc(view)}">${dTreePane()}<div class="mv-head t-only"><div class="row mv-trow"><h1>${esc(STR.mv.tabExplore)}</h1>${editBtn('explore',view,'src/js/22-mapviews.js (+ CONFIG.mapv, STR.mv)')}${mvTabs('explore')}</div>
     <div class="row ln-tools"><div class="seg" role="group" aria-label="${esc(STR.mv.exploreL)}"><button type="button" data-mvgo="explore" aria-current="${view==='bloom'}">${esc(STR.mv.bloom)}</button><button type="button" data-mvgo="explore=metro" aria-current="${view==='metro'}">${esc(STR.mv.metro)}</button></div></div></div>
     <div class="mv-body">${view==='metro'?mvMetro():mvBloom('explore')}</div></div>`;
-  mvAfter();dlog('map','explore',view,r.node||r.line||'',MAPD.C.length+' concepts');};
+  mvAfter();dNeed();dlog('map','explore',view,r.node||r.line||'',MAPD.C.length+' concepts');};
 
 /* ---------- Metro = one line per system (D-114 (6)) ---------- */
 function mvLines(){const V=MAPD.M.vocab,byS={};for(const o of MAPD.C)(byS[o.system]??=[]).push(o);
   return Object.keys(V.system).filter(k=>byS[k]).map(k=>({k,lab:V.system[k],L:byS[k].slice().sort((a,b)=>(a.day?a.day[0]:1e9)-(b.day?b.day[0]:1e9)||a.id.localeCompare(b.id))}));}
-function mvMetro(){const due=mvDue(),lines=mvLines(),sel=lines.find(x=>x.k===ROUTE.line);
+function mvMetro(){const due=mvDue(),lines=mvLines(),sel=lines.find(x=>x.k===ROUTE.line)||(isDesk()?lines.find(x=>x.L.some(o=>mvState(o.id,due)!=='mast'))||lines[0]:null);   // desktop: the inspector is never empty (D-140 e) — the first line not yet mastered
   const lrow=x=>{const k=mvCounts(x.L,due),nx=x.L.find(o=>mvState(o.id,due)!=='mast');
     return `<button type="button" class="lrow mv-line" data-mvgo="${esc(hashOf({name:'explore',view:'metro',line:x.k}))}" data-mvdet="1" aria-current="${!!sel&&sel.k===x.k}"><span class="nm">${esc(x.lab)}<br><span class="xs mut">${esc(STR.mv.tileMast(k.mast,x.L.length))}${nx?' · '+esc(STR.mv.nextStop)+': '+esc(nx.name):' · '+esc(STR.mv.lineDone)}</span>
       <span class="bm-bar" aria-hidden="true"><span style="width:${k.mast/x.L.length*100}%"></span></span></span><span class="id">${x.L.length}</span></button>`;};
@@ -209,12 +210,13 @@ function mvConstFill(id){const h=$('#mvConstH');if(!h)return;const paint=()=>{co
 
 /* ---------- events: one delegated listener (renders never stack listeners) ---------- */
 document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-mvgo]');if(g&&g.closest('.bm-v,.mv-const')){const h=g.dataset.mvgo;if(!h)return;e.preventDefault();e.stopPropagation();
-    const leave=h.startsWith('explore')!==(ROUTE.name==='explore');   // Map ↔ Explore is a step; everything inside a view replaces the address
-    const scope=g.closest('.mv-head')?'.mv-head ':'.mv-body ';   // G-A11y r2: a crumb and a header switch can share a hash — focus stays in the part you used
-    MV.focus={sel:g.dataset.mvsel?`[data-mvsel="${g.dataset.mvsel}"]`:g.id?'#'+g.id:`${scope}[data-mvgo="${CSS.escape(h)}"]`,det:!!g.dataset.mvdet};
+  const g=e.target.closest('[data-mvgo]');if(g&&g.closest('.bm-v,.mv-const,#cmd')){const h=g.dataset.mvgo;if(!h)return;e.preventDefault();e.stopPropagation();
+    if(isDesk()&&g.matches('.mv-tile[aria-current="true"]')&&ROUTE.pick){go('map='+ROUTE.pick);return;}   // DL2: Enter or a second click on the picked tile opens the chapter
+    const leave=!mapHome()||h.startsWith('explore')!==(ROUTE.name==='explore');   // Map ↔ Explore is a step; everything inside a view replaces the address
+    const scope=g.closest('#cmd')?'#cmd ':g.closest('.mv-head')?'.mv-head ':'.mv-body ';   // G-A11y r2: a crumb and a header switch can share a hash — focus stays in the part you used
+    MV.focus={sel:g.dataset.mvsel?`[data-mvsel="${g.dataset.mvsel}"]`:g.id?'#'+g.id:g.dataset.ck?`#cmd [data-ck="${g.dataset.ck}"]`:`${scope}[data-mvgo="${CSS.escape(h)}"]`,det:!!g.dataset.mvdet};
     go(h,{replace:!leave});return;}
-  const c=e.target.closest('[data-mvcol]');if(c){MV.col=c.dataset.mvcol;MV.focus={sel:`[data-mvcol="${MV.col}"]`};dlog('map','colour by',MV.col);bmRefreshTree();mvAfter();return;}
+  const c=e.target.closest('[data-mvcol]');if(c){MV.col=c.dataset.mvcol;MV.focus={sel:`[data-mvcol="${MV.col}"]`};dlog('map','colour by',MV.col);$$('#bmFiltSh [data-mvcol]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mvcol===MV.col));if(c.closest('dialog'))MV.focus=null;bmRefreshTree();mvAfter();return;}
   const f=e.target.closest('[data-mvcf]');if(f){MV.cf=f.dataset.mvcf;const s=f.closest('.mv-const'),id=ROUTE.id;
     const o=MAPD.byId[id];if(s&&o){s.outerHTML=mvConst(o,ROUTE.name==='card');const b=$(`[data-mvcf="${MV.cf}"]`);if(b)b.focus();}return;}
 },true);
