@@ -16,7 +16,10 @@ const SC={idx:null,idxP:null,err:null,files:{},loaded:{},viewing:null,eng:null,e
 /* ---------- data ---------- */
 function scIndexLoad(){if(!SC.idxP)SC.idxP=fetch(CONFIG.viewer.scenesUrl+'index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(j=>{SC.idx=j;dlog('viewer','index',j.scenes.length);return j;}).catch(e=>{SC.err=e.message;});return SC.idxP;}
-function scFile(id){if(!SC.files[id])SC.files[id]=fetch(CONFIG.viewer.scenesUrl+encodeURIComponent(id)+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(STR.vw.noScene(id));return r.json();}).then(S=>(SC.loaded[id]=S));SC.files[id].catch(()=>{delete SC.files[id];});return SC.files[id];}
+/* V5b (D-125 e): a segment-mode scene gets its organ from segments.json (patterns + legend names) before the engine sees it */
+function scSegs(){if(!SC.segP)SC.segP=fetch(CONFIG.viewer.segmentsUrl,{cache:'no-cache'}).then(r=>r.ok?r.json():{organs:[]}).catch(()=>({organs:[]}));return SC.segP;}
+function scFile(id){if(!SC.files[id])SC.files[id]=fetch(CONFIG.viewer.scenesUrl+encodeURIComponent(id)+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(STR.vw.noScene(id));return r.json();})
+  .then(S=>S.mode==='segment'?scSegs().then(j=>{S._organ=(j.organs||[]).find(o=>o.id===S.organ)||null;return S;}):S).then(S=>(SC.loaded[id]=S));SC.files[id].catch(()=>{delete SC.files[id];});return SC.files[id];}
 const scenesFor=cid=>SC.idx?SC.idx.scenes.filter(s=>s.cards.includes(cid)):[];
 function scEngine(){if(!SC.engP)SC.engP=import(new URL(CONFIG.viewer.engine+'?v='+APP.v,document.baseURI).href);return SC.engP;}
 const motionReduced=()=>{const m=state&&state.settings.motion||'system';return m==='reduce'||(m==='system'&&matchMedia('(prefers-reduced-motion: reduce)').matches);};
@@ -55,7 +58,7 @@ function scViewer(v,S,o={}){
   if(ROUTE.day!=null&&isFinite(+ROUTE.day))st.day=+ROUTE.day;
   if(st.day==null)st.day=S.start_day??S.days[0].day;
   const K=S.days,d0=K[0].day,d1=K[K.length-1].day,lay=S.layers;
-  const tok=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)?'L-'+t:t==='accent'?'L-acc':'L-none';
+  const tok=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)||/^s-[a-z]+-[a-z-]+$/.test(t)?'L-'+t:t==='accent'?'L-acc':'L-none';   // V5b: segment swatches L-s-<organ>-<seg>
   const on=id=>st.layersOn?st.layersOn[id]!==false:(lay.find(l=>l.id===id)||{}).on!==false;
   const lofty=scLofty(S);if(lofty&&st.cut&&st.cut.on)st.cut={...st.cut,on:false};   // V5a part 2: a loft scene already is a cross-section — the scene cut does nothing there (spec §6), so no cut controls
   const cut=st.cut||S.cut,dbg=dbgOn('viewer'),tr=scTr(),disc=scDiscs(S),R0=tr?tr.d0:d0,R1=tr?tr.d1:d1;   // V3: a trace drill scrubs its path's days
@@ -90,14 +93,14 @@ function scViewer(v,S,o={}){
     `}
     ${o.drill?'':o.inline?`<div class="row vw-inl-act"><button type="button" class="btn sm" data-go="scene=${esc(S.id)}&day=${esc(fmtDay(st.day))}" id="vwFull" title="${esc(STR.ln.openFull)}">${icon('scene',18)} <span class="vf-t">${esc(STR.ln.openFull)}</span></button><span class="xs mut">${esc(DEV.input==='in-mouse'?STR.vw.hintMouse:STR.vw.hintTouch)}</span></div>`:`<div class="vw-sb" id="vwSheetB">
     <div class="seg vw-tabs" role="tablist" data-rove="pick" aria-label="${esc(STR.vw.sections)}">${['layers','cut','view','about'].concat(dbg?['debug']:[]).map(t=>`<button type="button" data-vw="tab" data-t="${t}" data-ri role="tab" id="vwT-${t}" aria-controls="vwP-${t}" aria-selected="${SC.tab===t}">${esc(lofty&&t==='cut'?STR.vw.tabsLoftCut:STR.vw.tabs[t])}</button>`).join('')}</div>
-    <div class="vw-sec" data-sec="layers" role="tabpanel" id="vwP-layers" aria-labelledby="vwT-layers"><h2 class="vw-h">${esc(STR.vw.heads.layers)}</h2>
+    <div class="vw-sec" data-sec="layers" role="tabpanel" id="vwP-layers" aria-labelledby="vwT-layers"><h2 class="vw-h">${esc(STR.vw.heads.layers)}</h2>${scLegend(S)}
       <div class="vw-ops">${lay.filter(l=>!l.drill&&scTissue(l)).map(l=>{const lv=!on(l.id)?'hide':scOpNow(S,st,l.id)<SC_SOLID?'see':'solid';return `<div class="vw-lr${lv==='hide'?' off':''}" role="group" aria-label="${esc(STR.vw.opGroup(l.label))}"><span class="vw-ln"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></span>
         <div class="seg vw-op">${['hide','see','solid'].map(k=>`<button type="button" data-vw="lop" data-l="${esc(l.id)}" data-v="${k}" aria-pressed="${lv===k}">${esc(STR.vw.op[k])}</button>`).join('')}</div></div>`;}).join('')}</div>
       <p class="xs mut vw-hint">${esc(STR.vw.opHint)}</p>
       ${lay.some(l=>!l.drill&&!scTissue(l))?`<h3 class="vw-sub">${esc(STR.vw.guides)}</h3><div class="vw-tg">${lay.filter(l=>!l.drill&&!scTissue(l)).map(l=>`<button type="button" class="vw-t" data-vw="layer" data-l="${esc(l.id)}" role="switch" aria-checked="${on(l.id)}"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></button>`).join('')}</div>`:''}</div>
     <div class="vw-sec" data-sec="cut" role="tabpanel" id="vwP-cut" aria-labelledby="vwT-cut"><h2 class="vw-h">${esc(lofty?STR.vw.headsLoftCut:STR.vw.heads.cut)}</h2>
       <div class="vw-tg"><button type="button" class="vw-t" data-vw="labels" role="switch" aria-checked="${SC.labels}"><span>${esc(STR.vw.labels)}</span></button>
-      ${lofty?'':`<button type="button" class="vw-t" data-vw="cut" role="switch" aria-checked="${!!cut.on}"><span>${esc(STR.vw.cut)}</span></button>`}</div>${lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(STR.vw.cutLoft)}</p>`:`
+      ${lofty?'':`<button type="button" class="vw-t" data-vw="cut" role="switch" aria-checked="${!!cut.on}"><span>${esc(STR.vw.cut)}</span></button>`}</div>${lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(S.parts.some(p=>p.kind==='sac')?STR.vw.cutSac:STR.vw.cutLoft)}</p>`:`
       <div class="seg" role="group" aria-label="${esc(STR.vw.cutAxis)}">${['x','y'].map(a=>`<button type="button" data-vw="axis" data-a="${a}" aria-current="${cut.axis===a}">${esc(STR.vw.cutAxes[a])}</button>`).join('')}</div>
       <label class="vw-range wide"><span class="sm">${esc(STR.vw.cutAt)}</span><input type="range" id="vwCut" min="-0.9" max="0.9" step="0.05" value="${cut.at}" aria-valuetext="${esc(STR.vw.cutText(cut.axis,cut.at))}" ${cut.on?'':'disabled'}></label>`}</div>
     <div class="vw-sec" data-sec="view" role="tabpanel" id="vwP-view" aria-labelledby="vwT-view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc(STR.vw.views[k])}</span></button>`).join('')}
@@ -121,7 +124,10 @@ const scTr=()=>SC.drill&&SC.drill.type==='trace'?SC.drill:null;
 /* V4 (V4.q2): tissue layers get Hidden · See-through · Solid; guides (axes, planes, ruler) keep their switch. See-through = the scene's own value, or
    CONFIG.viewer.seeThrough for a layer the scene draws solid; Solid = the scene's value if it is solid, else 1. Labels behind a layer hide only at Solid
    (the engine's occlusion cut, SC_SOLID). Kept per scene for the session (V4.q3) in SC.st[id].opac; drills + stills start from the scene's values. */
-const SC_SOLID=0.6,scTissue=l=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(l.token);
+const SC_SOLID=0.6,scTissue=l=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(l.token)||/^s-/.test(l.token||'');   // V5b: segment tokens are tissue too
+/* V5b (D-125 e): segment mode's legend line — the organ's segments this scene uses, each a swatch (colour + pattern) + its name (B3: never colour alone) */
+function scLegend(S){if(S.mode!=='segment'||!S._organ)return '';const used=new Set(S.layers.map(l=>l.token)),segs=(S._organ.segments||[]).filter(g=>used.has(g.token));
+  return segs.length?`<div class="xs mut vw-legend" id="vwLegend"><span id="vwLegendH">${esc(STR.vw.legend)}</span> <ul aria-labelledby="vwLegendH">${segs.map(g=>`<li class="vw-lg"><span class="sw L-${esc(g.token)}" aria-hidden="true"></span>${esc(g.name)}</li>`).join('')}</ul></div>`:'';}   // G-A11y: one list item per colour, so a screen reader keeps the names apart
 const scOp0=(S,id)=>{const L=S.layers.find(l=>l.id===id);return L&&L.opacity!=null?+L.opacity:1;};
 const scOpNow=(S,st,id)=>st.opac&&st.opac[id]!=null?st.opac[id]:scOp0(S,id);
 const scOpVal=(S,id,k)=>{const o=scOp0(S,id);return k==='see'?(o<SC_SOLID?o:CONFIG.viewer.seeThrough):(o>=SC_SOLID?o:1);};
@@ -496,7 +502,7 @@ async function scMeasure(){
 }
 /* D-087: day labels never touch — big text or a narrow slider hides the ones that would (the current day and the ends first) */
 /* V5a part 2 (G-Eng): one test for 'a loft scene with no disc or notochord' — it already is a cross-section, so no cut (a saved cut is switched off) */
-function scLofty(S){const P=(S&&S.parts)||[];return P.some(p=>p.kind==='loft')&&!P.some(p=>p.kind==='disc'||p.kind==='notochord');}
+function scLofty(S){const P=(S&&S.parts)||[];return P.some(p=>p.kind==='loft'||p.kind==='sac')&&!P.some(p=>p.kind==='disc'||p.kind==='notochord');}   // V5b: a sac scene is already cut open — no cut either
 /* with the tabs hidden (tablet landscape, bigger text) every section shows: they are regions then, not tab panels */
 function vwRoles(){const t=$('.vw-tabs'),on=t&&t.getClientRects().length;$$('.vw-sec').forEach(s=>{const r=on?'tabpanel':'region';if(s.getAttribute('role')!==r)s.setAttribute('role',r);});}
 addEventListener('resize',()=>requestAnimationFrame(vwRoles));

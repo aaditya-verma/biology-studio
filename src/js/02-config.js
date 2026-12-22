@@ -28,6 +28,7 @@ const CONFIG={
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
   viewer:{
     scenesUrl:'content/E/scenes/',            // EDIT: scene files (docs/scene-spec.md)
+    segmentsUrl:'content/E/segments.json',    // EDIT (V5b): segment-mode organs (scene-spec §3 `mode`, §10)
     engine:'src/js/14-scene3d.mjs',           // loaded on first open (three.js r170 in lib/three-r170/)
     dprCap:2,                                 // §2 rule 7
     turn:{az:15,el:12}, lostMs:1500, drillShift:0.1, pinOffset:12, lblGaps:[10,26,48], keyGap:12,   // keyGap (V5a part 2, owner phone test): px kept between two shown day-tick labels (d18–d22 crowded at 6 px); the layout audit uses it too
@@ -35,7 +36,7 @@ const CONFIG={
       // EDIT (V2): drill turn buttons (°), wait before 'The 3D stopped', drill framing (share of the stage height), pin offset (px)
     still:{w:360,h:240}, tolDefault:25,       // EDIT (V2): drill stills (px), rotate tolerance when a card sets none (card-spec §2a)
     budget:{phoneTris:150000,phoneFps:30},    // H8 until Measured
-    scaleSteps:[0.01,0.02,0.05,0.1,0.2,0.5,1,2,5],   // mm — scale bar picks the largest that fits 130 px
+    scaleSteps:[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100],   // mm — scale bar picks the largest that fits 130 px (V5b: µm membrane + cm fetal scenes)
     secPerDay:2.5,                            // Play speed (full motion)
     stepMs:1600,                              // Play with reduced motion: jump key to key
     pan:{minIn:0.2, dbl:2, keyPx:40, sayMs:700},   // EDIT (VPZ, D-136): ≥ minIn of the model's screen box stays on the stage · double-tap on the model zooms ×dbl about it · Shift+arrows move keyPx · 'View moved' said once the moving stops for sayMs

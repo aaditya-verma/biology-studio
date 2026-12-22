@@ -261,6 +261,12 @@ function appTests(){
     t('traceAt on a loft: rides the outline anchor, y < 0 = mirrored side',!!A&&!!B&&A.loft&&Math.abs(A.y-5/3)<1e-6&&Math.abs(B.y+11/3)<1e-6&&B.end==='a',JSON.stringify([A&&A.y,B&&B.y]));
     const M=SC.mod.traceAt(S,'t-m',19),N=SC.mod.traceAt(S,'t-b',18);   // G-Eng: the shape eases between keys; an outline not drawn yet falls back to the other key's
     t('traceAt on a loft: eased midpoint; absent outline → the other key',!!M&&Math.abs(M.y-8/3)<1e-6&&!!N&&Math.abs(N.y-5/3)<1e-6,JSON.stringify([M&&M.y,N&&N.y]));}
+  if(SC.mod&&SC.mod.sacShapes){const S={units:{mm_per_unit:1},camera:{fit_mm:10},days:[{day:21,params:{}},{day:35,params:{}}],parts:[{kind:'sac',outlines:[   // V5b (D-143): sac + villi
+      {id:'sh',layer:'x',keys:{'21':[[0,1],[2,0],[0,-1]],'35':[[0,2],[4,0],[0,-2]]}},{id:'em',layer:'x',solid:'slab',depth:0.5,keys:{'21':[[-1,0],[1,0],[0,2]],'35':null}}]}]};
+    const A=SC.mod.sacShapes(S,S.parts[0],21),B=SC.mod.sacShapes(S,S.parts[0],28),em=A.find(x=>x.id==='em');
+    t('sacShapes: revolve default, slab h = depth × half its height, eased; null shrinks away',A[0].solid==='revolve'&&!!em&&em.solid==='slab'&&Math.abs(em.h-0.5)<1e-9&&Math.abs(B[0].pts[1][0]-3)<1e-9&&!SC.mod.sacShapes(S,S.parts[0],35).some(x=>x.id==='em'),JSON.stringify(B[0].pts[1]));
+    const R=SC.mod.villiRoots([[0,0],[10,0]],{from:0,to:1,roots:5,side:1});
+    t('villiRoots: N roots evenly by length, side 1 = left normal',R.length===5&&Math.abs(R[0].p[0]-1)<1e-9&&Math.abs(R[4].p[0]-9)<1e-9&&R[0].n[1]===1,JSON.stringify(R.map(r=>r.p[0])));}
   if(typeof lsTests==='function')lsTests(t);   // L2 lessons, Today plans, Mixed review (20-lessons.js)
   if(typeof srcTests==='function')srcTests(t);   // SR1 sources + Resources (21-sources.js)
   // L3 player (D-107, D-127): a small play file — 3 ideas, a primer, one spatial Check; the fake clock steps frames like a video

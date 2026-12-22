@@ -389,7 +389,7 @@ def scene_anchors(S):
             out.add("ruler")
         elif k == "tracer":
             out.add("tracer-" + str(p.get("id")))
-        elif k == "loft":   # V5a part 2: each outline id (pieces and spaces) is an anchor (scene-spec §7)
+        elif k in ("loft", "sac"):   # V5a part 2: each outline id (pieces and spaces) is an anchor (scene-spec §7); V5b: sac outlines too
             out |= {str(o.get("id")) for o in p.get("outlines", []) if isinstance(o, dict)}
     return out
 
@@ -398,7 +398,7 @@ def loft_present(S, oid, day):
     """True if loft outline `oid` has a shape at `day` — mirror of loftShapeAt() (14-scene3d.mjs) / loftPresent() (15-cards.js):
     the shapes in force at the two keys around the day; next to null the shape shrinks and is gone below 2 % of the step. None = not a loft outline."""
     for p in S.get("parts", []):
-        if p.get("kind") != "loft":
+        if p.get("kind") not in ("loft", "sac"):   # V5b: sac outlines ease the same way
             continue
         for ol in p.get("outlines", []):
             if ol.get("id") != oid:

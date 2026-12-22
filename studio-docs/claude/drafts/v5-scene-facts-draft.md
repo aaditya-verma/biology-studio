@@ -1,6 +1,6 @@
-# V5 scene facts — draft (EXCERPT for V5a: S-A rows + spec notes)
+# V5 scene facts — draft (Research, Cowork, no lock) — S-A + S-F…S-H rows
 
-*(Source: Project doc `claude/drafts/v5-scene-facts-draft.md`, chat `Bio · Research · V5 scene facts`, 18 Dec 2026. Excerpt by Desk, 20 Dec: only what V5a (S-A + spec fixes) needs. The S-B…S-H rows stay in the Project doc for V5b–V5e. Own words and numbers only (G1). Saved to the repo by `Bio · Build · V5a trunk scene`, 20 Dec 2026, as pasted by the owner.)*
+*(Purpose: the cited facts each Ch 6–8 scene key shows. Source: Project doc `claude/drafts/v5-scene-facts-draft.md`, chat `Bio · Research · V5 scene facts`, 18 Dec 2026. Updated: 22 Dec 2026 · Bio · Build · V5b placenta scenes — the V5a excerpt (S-A rows, kept) + the full S-F, S-G, S-H rows from the Desk copy for V5b; Q8/Q9 owner answers recorded (Desk, 22 Dec 2026, D-143). Before: 20 Dec 2026 · Bio · Build · V5a trunk scene (S-A excerpt). S-B…S-E rows stay in the Project doc for V5c–V5e. Own words and numbers only (G1).)*
 
 **How to read a row:** day = book day after fertilization (B6); fetal keys = week after fertilization + CRL (D-125 b), LMP second line only where a card needs it · stage = Carnegie (R06/R08 classic ranges, D-030) · ≈ size = book figure, "≈" on screen · cite = `[book section · registry id]` · mark: **✔✔** book + Tier 1 · **✔** book only · **⚑** book vs Tier 1 (D-id; decided picks say which side the scene shows) · **✚** beyond the book (label only, More/Tier D) · **≈** blocks final until fixed.
 **Ids:** scene ids are the D-125 ids (permanent, A2). Row ids are this draft's only.
@@ -17,13 +17,51 @@
 
 Tracer (T drill): lateral-plate cell → somatopleure (body wall) or splanchnopleure (gut wall) `[E06.02, E07.02]` ✔.
 
-## Notes that bind V5a
+## S-F `sc-E08.03.01` — the sac in the uterus ("not to scale" where the uterus shows)
+| # | Key | Stage | ≈ size (embryo/fetus) | Counts | Structures shown | Cite | Tier 1 confirm / correct | Mark |
+|---|---|---|---|---|---|---|---|---|
+| F1 | wk 3 (day 21) | CS9 | ≈ 2–3 mm | villi over the whole chorion | decidua basalis / capsularis / parietalis; chorion; chorionic cavity; amnion; yolk sac; connecting stalk | `[E08.03, E04 · R08 CS9]` | — | ✔ |
+| F2 | wk 5 (day 35) | CS14/15 | ≈ 7–10 mm | 3 things through the umbilical ring | primitive umbilical ring: connecting stalk (allantois, 2 arteries, 1 vein), yolk stalk + vessels, cavity canal | `[E08.05]` | — | ✔ |
+| F3 | wk 8 (day 56) | CS23 | CRL 28–30 mm | — | primitive cord; gut loops in the cord (from wk 6); frondosum bushy, laeve thinning; amnion expanding | `[E08.05, E08.01 · R05gr, R08]` | Hernia present: R05gr counts on the LMP clock (week 8 here ≈ 10 weeks of pregnancy); why it herniates: ⚑ D-074 (b), decided b2 ("the gut outgrows the abdomen") — label wording | ✔✔ hernia (both clocks stated) · ⚑ D-074 b (label) |
+| F4 | wk 12 (end month 3) | — | CRL ≈ 8 cm | cavity count 1 (chorionic cavity gone) | amnion meets chorion (amniochorionic membrane); chorion laeve smooth; gut back in abdomen; cord 2 A + 1 V in Wharton jelly | `[E08.03, E08.05, E08.01 · R05gr]` | R05gr: return is a spread (≈ 9–12 wk GA), book wk 12 = late end — no new ⚑ (ch08 §1) | ✔✔ return · ✔ rest |
+| F5 | month 4 (wk 16) | — | CRL ≈ 14 cm | — | capsularis thinned, laeve nearing parietalis; uterine cavity closing | `[E08.03]` | **Book gives no date for the capsularis–parietalis fusion** | **≈ → answered (Q8): not fused at month 4; fused state "later in pregnancy", no date** |
+
+Cord x-cut (L drill): 2 arteries + 1 vein `[E08.05]` ✔; single umbilical artery ~1 in 200 ✔✔ (R05bf) — card only.
+
+## S-G `sc-E08.04.01` — placenta cut-away
+| # | Key | Stage | ≈ size | Counts | Structures shown | Cite | Tier 1 confirm / correct | Mark |
+|---|---|---|---|---|---|---|---|---|
+| G1 | month 4 | — | placenta: no book size → Q9 | — | fetal part (chorionic plate + villi) and maternal part (decidua basalis); intervillous space with maternal blood; septa starting; junctional zone | `[E08.04, E08.02]` | — | ✔ · size illustrative (Q9, B2) |
+| G2 | month 5 | — | as G1 | cotyledons (septa don't reach the chorionic plate) | decidual septa, cotyledons, spiral arteries remodelled by endovascular cytotrophoblast | `[E08.04, E08.02 · R05az]` | R05az: invading human cytotrophoblast takes on a vascular phenotype (fails in preeclampsia) | ✔ septa · ✔✔ remodelling |
+| G3 | term (wk 38) | — | disc 15–25 cm · ~3 cm thick · 500–600 g | 15–20 cotyledons; 80–100 spiral arteries; ~150 mL maternal blood | cord insertion (usually eccentric); fetal side under amnion; maternal side lobes | `[E08.04, E08.10]` | No Tier 1 read for term size | ✔ |
+
+Blood tracer (T drill): spiral artery → intervillous space → endometrial vein `[E08.04]` ✔ (needs `tracer.in` loft spaces, D-125 f). Disclaimer "far fewer villi than real".
+
+## S-H `sc-E08.04.02` — placental membrane (one villus, cut across)
+| # | Key | Stage | ≈ size | Layers | Structures shown | Cite | Tier 1 confirm / correct | Mark |
+|---|---|---|---|---|---|---|---|---|
+| H1 | early (wk 4 → month 3) | — | µm scale, thickness: no source → Q9 | 4 | fetal capillary endothelium, villus connective tissue, cytotrophoblast, syncytium; maternal blood outside | `[E08.04, E08.02]` | — | ✔ · thickness illustrative (Q9, B2) |
+| H2 | month 4 → term | — | as H1 | 2 (many villi) | syncytium + endothelium; haemochorial label | `[E08.04, E08.10]` | — | ✔ · thickness illustrative (Q9, B2) |
+
+IgG crossing (card, not scene) ✔✔ R05bb/bc.
+
+## Notes that bound V5a (done)
 - **c. Day-17/18 size:** Tbl 6.4 puts 16–18 d at CS7, 0.4 mm; the book's 18-day figure is ≈ 1.25 mm (Q5).
 - **f. D-125 (b):** every fetal row uses `stage: null` + week + CRL; LMP line only where a card needs it (E08.01.03).
 - **g. Fetal CRL stamps:** stamp the end of each Tbl 8.1 week band (wk 12 ≈ 8 cm, wk 16 ≈ 14, wk 20 ≈ 19, wk 28 ≈ 27). D-125 (b)'s spec example "Week 12 · CRL ≈ 6 cm" should read ≈ 8 cm (R05li confirms 8) — **V5a fixes it**.
 
-## Owner question for V5a
+## Notes that bind V5b
+- **f. D-125 (b):** every fetal row uses `stage: null` + week + CRL; LMP line only where a card needs it.
+- **g. Fetal CRL stamps:** stamp the end of each Tbl 8.1 week band (wk 12 ≈ 8 cm, wk 16 ≈ 14, wk 20 ≈ 19, wk 28 ≈ 27).
+
+## Owner question for V5a (answered: day 18, D-130 c)
 **Q5 — S-A first key.** Day 17 sits on the CS7/CS8 border with book sizes 0.4 vs 1.25 mm. **Rec: start S-A (and S-C) at day 18** (CS8, ≈ 1.25 mm, book figure + R08 agree); the three strips are already there.
 
-## Gates (whole draft)
-**G-Sci: pass with fixes** (fresh-eyes reviewer, 18 Dec 2026): 5 MUST + 10 SHOULD, all applied. G1 clean (no book text). ⚑ link for S-A checked: A6 D-043 a.
+## Owner questions for V5b (recommendation first) — **answered as recommended** (owner, Desk, 22 Dec 2026, D-143)
+8. **Q8 ≈ — capsularis meets parietalis.** No book date. **Rec:** month 4 shows the capsularis thinned and approaching, not fused; label the fused state "later in pregnancy" with no date until a Tier 1 source is found.
+9. **Q9 ≈ — placenta size before term and membrane thickness.** No book or Tier 1 number read. **Rec:** draw month 4–5 placenta and the membrane layers with "size illustrative" (B2 distortion label); exact bar only for the term disc (15–25 cm); research to-do: an open Tier 1 placental morphometry source.
+
+## Gates
+**G-Sci: pass with fixes** (fresh-eyes reviewer, 18 Dec 2026): 5 MUST + 10 SHOULD, all applied. G1 clean (no book text). ⚑ links checked incl. F3 D-074 b. Mouse sources kept to More.
+
+*(S-B…S-E rows stay in the Project doc for V5c–V5e.)*

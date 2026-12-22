@@ -8,6 +8,8 @@ What it measures (every number printed, nothing guessed):
 Use:  python -X utf8 tools/colour-check/recheck.py            report (exit 1 on a contrast failure)
       python -X utf8 tools/colour-check/recheck.py --json     machine-readable
       python -X utf8 tools/colour-check/recheck.py --selftest
+  4. V5b (D-125 e, D-143): segment tokens per organ (SEGMENTS) — fill >= 3.5 on the dark 3D stage, edge >= 3.5 on every light ladder level,
+     every pair >= 15 CIEDE2000 under all four visions (fails), accent vs nearest fill reported (the accent is a ring + label, D-086)
 EDIT: the values below must match src/css/app.css :root (layout-check's colour key re-measures them in the browser). """
 import sys, json, itertools, math
 
@@ -28,6 +30,10 @@ THEMES = {
     'heat': [('#2A2E35', '#ECEDEF'), ('#3E434C', '#ECEDEF'), ('#596069', '#ECEDEF'), ('#9AA0AA', '#14161A'), ('#DCDDE0', '#14161A')],
   },
 }
+# EDIT (V5b): segment tokens = app.css --s-<organ>-<seg> (fill, light edge). Dark edges = the fills (as the germ tokens).
+SEGMENTS = {'placenta': {'fetal': ('#8FD3C8', '#2C7268'), 'fetal-blood': ('#5B8FE0', '#2F5FAF'),
+                         'maternal': ('#F2B48C', '#9A5320'), 'maternal-blood': ('#E5484D', '#B02A30')}}
+STAGE = '#14161A'   # .stage-dark (D-036): the 3D stage in both themes
 LIMITS = {'edge': 3.5, 'accent-text': 4.5, 'line-strong': 3.0, 'muted': 4.5, 'ink': 4.5, 'heat': 4.5, 'de_pair': 15.0}
 
 def s2l(h):
@@ -114,10 +120,40 @@ def run(themes=THEMES):
                 if d < worst[0]: worst = (d, k, v)
         r['de_accent_worst'] = {'de': round(worst[0], 1), 'edge': worst[1], 'vision': worst[2]}
         out[th] = r
+    out['segments'] = {}
+    for org, segs in SEGMENTS.items():
+        r = {'fill_on_stage': {}, 'edge_min_light': {}}
+        for k, (f, e) in segs.items():
+            r['fill_on_stage'][k] = v = round(contrast(f, STAGE), 2)
+            if v < LIMITS['edge']: fails.append(f"segment {org}-{k} fill {v} on the 3D stage < {LIMITS['edge']}")
+            r['edge_min_light'][k] = w = round(min(contrast(e, bg) for bg in themes.get('light', THEMES['light'])['ladder'].values()), 2)
+            if w < LIMITS['edge']: fails.append(f"segment {org}-{k} edge {w} on the light ladder < {LIMITS['edge']}")
+        worst = (999, None, None)
+        for (a, ca), (b, cb) in itertools.combinations(segs.items(), 2):
+            for v in VISIONS:
+                d = de00(seen(ca[0], v), seen(cb[0], v))
+                if d < worst[0]: worst = (d, f'{a}/{b}', v)
+        r['de_pair_worst'] = {'de': round(worst[0], 1), 'pair': worst[1], 'vision': worst[2]}
+        if worst[0] < LIMITS['de_pair']: fails.append(f"segment {org} {worst[1]} {worst[0]:.1f} ΔE00 ({worst[2]}) < {LIMITS['de_pair']}")
+        worst = (999, None, None)
+        for k, (f, e) in segs.items():
+            for acc in (THEMES['light']['ui']['accent'], THEMES['dark']['ui']['accent']):
+                for v in VISIONS:
+                    d = de00(seen(acc, v), seen(f, v))
+                    if d < worst[0]: worst = (d, k, v)
+        r['de_accent_worst'] = {'de': round(worst[0], 1), 'fill': worst[1], 'vision': worst[2]}
+        out['segments'][org] = r
     return out, fails
 
 def report(out, fails):
     for th, r in out.items():
+        if th == 'segments':
+            for org, q in r.items():
+                print(f'== segments: {org} ==')
+                for k in q['fill_on_stage']: print(f"  {k:<22} fill on stage {q['fill_on_stage'][k]:5.2f} · edge min (light) {q['edge_min_light'][k]:5.2f}")
+                e, a = q['de_pair_worst'], q['de_accent_worst']
+                print(f"  CIEDE2000 worst pair {e['de']} ({e['pair']}, {e['vision']}) · accent vs nearest fill {a['de']} ({a['fill']}, {a['vision']}) — a ring + label (D-086)")
+            continue
         print(f'== {th} ==')
         lv = list(next(iter(r['edge_on_level'].values())).keys())
         print('  layer edge (or fill) vs ' + ' '.join(f'{x:>5}' for x in lv))
@@ -136,6 +172,8 @@ def selftest():
     ok &= abs(de00((50, 2.6772, -79.7751), (50, 0, -82.7485)) - 2.0425) < 1e-3
     bad = {'light': dict(THEMES['light'], edge=dict(THEMES['light']['edge'], epi='#9CC7E0'))}
     ok &= any('epi' in f for f in run(bad)[1]) and not run()[1]
+    keep = dict(SEGMENTS['placenta']); SEGMENTS['placenta']['maternal'] = ('#E9524F', '#9A5320')   # V5b: two near-identical reds must fail the pair rule
+    ok &= any('segment placenta' in f for f in run()[1]); SEGMENTS['placenta'] = keep
     print('selftest', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 
 if __name__ == '__main__':

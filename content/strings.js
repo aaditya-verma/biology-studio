@@ -46,6 +46,7 @@ const STR={
     daysRange:d=>'Days '+d[0]+'–'+d[1],
     tabs:{layers:'Layers',cut:'Cut',view:'View',about:'About',debug:'Debug'}, tabsLoftCut:'Labels', headsLoftCut:'Labels',   // V5a part 2: a loft scene has no cut controls
     cutLoft:'This view is already a cross-section, so there is no cut to move.',   // EDIT (V5a part 2, owner phone test)
+    cutSac:'This view is already cut open, so there is no cut to move.', legend:'Colours:',   // EDIT (V5b): a sac scene; segment mode's legend line (D-125 e)
     heads:{layers:'Layers',cut:'Labels & cut',view:'View',about:'About this scene',debug:'Debug'},
     op:{hide:'Hidden',see:'See-through',solid:'Solid'}, opGroup:l=>l+': how it shows', opHint:'See-through lets you see the layers under it. Labels behind a layer hide only when it is Solid.',   // V4 (V4.q2)
     guides:'Guides', sheet:'Controls', sheetShow:'Show controls', sheetHide:'Hide controls',   // V4 (V4.q1): the controls sheet on phone + tablet portrait
@@ -61,7 +62,7 @@ const STR={
     drillT:'Turn it to look closer', turnGroup:'Turn the view', turnShort:'Turn', turn:{l:'Turn left',r:'Turn right',u:'Tilt up',d:'Tilt down'}, dReset:'Start view',
     masked:'Day ? · stage ? · size ?', lost:'The 3D stopped: the browser took back the graphics.', relaunch:'Restart 3D',
     lose:'Lose + restore context (test)', loseOk:'Context dropped — it should redraw in about a second.', loseNo:'This browser cannot simulate it.',
-    mm:m=>(m<0.1?(m*1000)+' µm':m+' mm'), cardsT:'Cards:', cardsN:n=>n+(n===1?' card':' cards'), marksKey:'Marks: ✔✔ book + Tier 1 source agree · ✔ book, no Tier 1 match yet · ⚑ disagree (logged) · ✚ beyond the book · ≈ not yet cited.',
+    mm:m=>(m<0.1?Math.round(m*1000)+' µm':m>=10?(m/10)+' cm':m+' mm'), cardsT:'Cards:', cardsN:n=>n+(n===1?' card':' cards'), marksKey:'Marks: ✔✔ book + Tier 1 source agree · ✔ book, no Tier 1 match yet · ⚑ disagree (logged) · ✚ beyond the book · ≈ not yet cited.',
     tech:(r,g)=>'three.js r'+r+' · '+g, labelsShown:a=>a.length?'Labels on screen: '+a.join(', ')+'.':'',
     measure:'Measure fps (~30 s)', boxes:'Bounding boxes', measOut:'Measurement results', measHint:'Plays every scene, then adds 50k, 150k and 300k test triangles. Keep the screen on; then Copy and paste the result into the chat.',
     measuring:n=>'Measuring '+n+'…', measStep:(n,t)=>'Step '+n+' of '+t+' — wait for Done', measReady:'Done — Copy now', measStopped:m=>'Stopped early: '+(m==='left'?'you left the scene':m)+' — paste this too.', measDone:'Done — tap Copy and paste this into the chat.',

@@ -25,6 +25,13 @@
   --g-endo:#E6CF3A; --g-endo-edge:#75680F; --g-endo-text:#111111;
   --g-crest:#009E73;--g-crest-edge:#007656;--g-crest-text:#111111;
   --g-ctx:#828A99;  --g-ctx-edge:#606875;  --g-ctx-text:#111111;
+  /* EDIT: segment tokens (segment mode, D-125 e / D-143; organs in content/E/segments.json) — placenta: who the tissue belongs to.
+     Hue = fetal (teal/blue) vs maternal (apricot/red); fills ≥ 3.5:1 on the dark 3D stage, edges ≥ 3.6:1 on every light ladder level,
+     every pair ≥ 15 ΔE00 under normal/deutan/protan/tritan vision — tools/colour-check/recheck.py (V5b) */
+  --s-placenta-fetal:#8FD3C8;          --s-placenta-fetal-edge:#2C7268;          --s-placenta-fetal-text:#111111;
+  --s-placenta-fetal-blood:#5B8FE0;    --s-placenta-fetal-blood-edge:#2F5FAF;    --s-placenta-fetal-blood-text:#111111;
+  --s-placenta-maternal:#F2B48C;       --s-placenta-maternal-edge:#9A5320;       --s-placenta-maternal-text:#111111;
+  --s-placenta-maternal-blood:#E5484D; --s-placenta-maternal-blood-edge:#B02A30; --s-placenta-maternal-blood-text:#111111;
   /* EDIT: heat scale — neutral, so colour only ever means a germ layer; the number is always printed */
   --heat0:#E3E1DA; --heat1:#C9C6BD; --heat2:#A9A59B; --heat3:#66625A; --heat4:#3D3F45; --heat-ink-hi:#F3F1EC;   /* re-based on the ladder (D-077) */
   /* EDIT: accent = "look here" (D-031): ring/outline + label, never a layer colour */
@@ -66,6 +73,7 @@
   --good:#7CC79A; --warn:#E3AE63; --bad:#EE9184;
   /* edges on dark (D-031): only ectoderm needs one; the rest pass 3.5:1 as fills */
   --g-epi-edge:#56B4E9; --g-hypo-edge:#BDD9B8; --g-ecto-edge:#0082CA; --g-meso-edge:#D55E00; --g-endo-edge:#E6CF3A; --g-crest-edge:#009E73; --g-ctx-edge:#828A99;
+  --s-placenta-fetal-edge:#8FD3C8; --s-placenta-fetal-blood-edge:#5B8FE0; --s-placenta-maternal-edge:#F2B48C; --s-placenta-maternal-blood-edge:#E5484D;   /* segment edges on dark = their fills (V5b) */
   --accent-on-dark:#C77BA2; --accent-text:#C77BA2; --accent-ink:#FFFFFF; --focus:3px solid var(--accent-on-dark);   /* D-034: ≥ 4.5:1 on dark page and cards */
   --heat0:#1C1F24; --heat1:#2F333B; --heat2:#454A54; --heat3:#9A9DA4; --heat4:#DCDDE0; --heat-ink-hi:#14161A;
   --pat-ink:rgb(17 17 17 / .5);
@@ -161,6 +169,10 @@ input[type=search],input[type=text],select{min-height:var(--tap);border:1px soli
 .L-endo {background:repeating-linear-gradient(0deg,var(--pat-ink) 0 1px,transparent 1px 5px),var(--g-endo);border-color:var(--g-endo-edge)}
 .L-crest{background:repeating-linear-gradient(45deg,var(--pat-ink) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,var(--pat-ink) 0 1px,transparent 1px 6px),var(--g-crest);border-color:var(--g-crest-edge)}
 .L-ctx,.L-extra{background:radial-gradient(circle,var(--pat-ink) .8px,transparent 1.2px) 0 0/4px 4px,var(--g-ctx);border-color:var(--g-ctx-edge)}
+.L-s-placenta-fetal{background:radial-gradient(circle,var(--pat-ink) 1px,transparent 1.5px) 0 0/5px 5px,var(--s-placenta-fetal);border-color:var(--s-placenta-fetal-edge)}   /* segment swatches (V5b): pattern = segments.json `pattern` (dots · wave · lines · cross), as the 3D */
+.L-s-placenta-fetal-blood{background:radial-gradient(circle at 50% 100%,transparent 3px,var(--pat-ink) 3px 4px,transparent 4px) 0 0/8px 5px,var(--s-placenta-fetal-blood);border-color:var(--s-placenta-fetal-blood-edge)}
+.L-s-placenta-maternal{background:repeating-linear-gradient(0deg,var(--pat-ink) 0 1px,transparent 1px 4px),var(--s-placenta-maternal);border-color:var(--s-placenta-maternal-edge)}
+.L-s-placenta-maternal-blood{background:repeating-linear-gradient(45deg,var(--pat-ink) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,var(--pat-ink) 0 1px,transparent 1px 6px),var(--s-placenta-maternal-blood);border-color:var(--s-placenta-maternal-blood-edge)}
 .L-multi{background:radial-gradient(circle,transparent 3px,var(--surface) 3px 4.5px,transparent 4.5px),conic-gradient(var(--g-ecto) 0 33%,var(--g-meso) 0 66%,var(--g-endo) 0);border-color:var(--line-strong)}   /* ring mark = 'several layers' (not colour alone) */
 .L-none {background:var(--surface-2);border-color:var(--line-strong)}
 .look{outline:3px solid var(--accent);outline-offset:3px;border-radius:50%}
@@ -1717,3 +1729,5 @@ html:is(.d-m,.d-l) .settings{grid-template-rows:auto 1fr} html:is(.d-m,.d-l) .se
 
 /* ?debug=layout: bottom left of the page, never over the panes' controls */
 html.dev-d #dbg{top:auto;right:auto;left:calc(var(--rail-w) + 8px);bottom:8px;max-width:min(560px,60vw)}
+/* V5b (D-125 e): segment mode's legend line in the Layers sheet — swatch + name, wraps on narrow sheets */
+.vw-legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 8px}.vw-legend ul{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:0;padding:0}.vw-lg{display:inline-flex;align-items:center;gap:6px}

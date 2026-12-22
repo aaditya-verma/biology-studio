@@ -15,7 +15,7 @@ Run from the repo root:  python tools/scene-check/check.py [--only sc-E00.01.04]
   --selftest broken copies of a real scene must each fail with the right message (CI)
 Exit code 1 on any error. Writes out/scene-check/report.md. Owner doc: docs/scene-spec.md §9. EDIT: allowed values below.
 """
-import argparse, json, re, sys
+import argparse, json, math, re, sys
 from pathlib import Path
 for _f in (sys.stdout, sys.stderr):   # Windows consoles default to cp1252; output prints → − ✔
     if hasattr(_f, "reconfigure"): _f.reconfigure(encoding="utf-8")
@@ -24,7 +24,10 @@ ROOT = Path(__file__).resolve().parents[2]
 # EDIT: allowed values (keep in step with docs/scene-spec.md)
 TOKENS = {"epi", "hypo", "ecto", "meso", "endo", "crest", "ctx", "guide"}   # no "accent": never a fill (B3) — use "ring": true (D-036)
 MARKS = {"✔✔", "✔", "⚑", "✚", "≈"}
-KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft"}
+KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft", "sac", "villi"}   # V5b: sac + villi
+SAC_SIZE = (0.7, 1.3)   # V5b: the `size: true` outline's longest extent / stamp size (spec §9)
+VILLI_MAX = 1200   # V5b: tufts per villi part at the densest key (H8: ≈ 60 triangles each → ≤ 72k; G-Eng)
+SEGMENTS_FILE = ROOT / "content" / "E" / "segments.json"
 LOFT_PATHS = {"straight"}   # EDIT (V5a): "curved" (fold_head / fold_tail) comes with V5d
 MAX_TOGGLE_LAYERS = 8   # D-125 g (D-113 Layers sheet on a phone)
 LOFT_SECTION = (0.15, 1.15)   # section width / stamp size allowed in a scene with no disc (spec §9)
@@ -76,14 +79,39 @@ def js_day(x):
 
 
 def check_loft(S, p, layer_ids, drill_layers, other_anchors, err, say):
-    """V5a loft part (spec §6): returns its anchor ids."""
+    """V5a loft part (spec §6): returns its anchor ids. V5b: a `sac` part shares the outline rules (points [x, z] in the cut plane) plus its own."""
     K = S["days"]
     kdays = [k["day"] for k in K if isinstance(k.get("day"), (int, float))]
-    path = p.get("path") or {}
-    if path.get("kind") not in LOFT_PATHS:
-        err(f"loft: path kind `{path.get('kind')}` not one of {sorted(LOFT_PATHS)} (curved comes with V5d)")
-    if not (isinstance(path.get("length_mm"), (int, float)) and path["length_mm"] > 0):
-        err("loft: path.length_mm must be > 0")
+    sac = p.get("kind") == "sac"
+    if sac:
+        _err = err
+        err = lambda m: _err(m.replace("loft", "sac", 1))
+        sw = p.get("sweep_deg", 180)
+        if not (isinstance(sw, (int, float)) and 90 <= sw <= 360):
+            err("loft: sweep_deg must be 90–360")
+        sg = p.get("segments", 32)
+        if not (isinstance(sg, int) and 8 <= sg <= 64):
+            err("loft: segments must be an int 8–64")
+        for ol in p.get("outlines") or []:
+            oid = ol.get("id")
+            if ol.get("solid", "revolve") not in ("revolve", "slab"):
+                err(f"loft outline `{oid}`: solid must be \"revolve\" or \"slab\"")
+            if "mirror" in ol:
+                err(f"loft outline `{oid}`: no mirror on a sac (a revolve already turns it; a slab spans the plane)")
+            if "depth" in ol and not (ol.get("solid") == "slab" and isinstance(ol["depth"], (int, float)) and 0.1 <= ol["depth"] <= 1):
+                err(f"loft outline `{oid}`: depth 0.1–1, on a slab only")
+            if "size" in ol and not isinstance(ol["size"], bool):
+                err(f"loft outline `{oid}`: size must be true/false")
+            if ol.get("solid", "revolve") == "revolve":
+                for d, P in (ol.get("keys") or {}).items():
+                    if isinstance(P, list) and any(isinstance(q, list) and q and isinstance(q[0], (int, float)) and q[0] < -1e-9 for q in P):
+                        err(f"loft outline `{oid}` day {d}: a revolved outline keeps x ≥ 0 (it turns about the z axis)")
+    else:
+        path = p.get("path") or {}
+        if path.get("kind") not in LOFT_PATHS:
+            err(f"loft: path kind `{path.get('kind')}` not one of {sorted(LOFT_PATHS)} (curved comes with V5d)")
+        if not (isinstance(path.get("length_mm"), (int, float)) and path["length_mm"] > 0):
+            err("loft: path.length_mm must be > 0")
     ids = []
     for ol in p.get("outlines") or []:
         oid = ol.get("id")
@@ -146,8 +174,57 @@ def check_loft(S, p, layer_ids, drill_layers, other_anchors, err, say):
                         break
     if len(ids) != len(set(ids)):
         err("loft: outline ids repeat")
-    say(f"loft: {len(ids)} outlines")
+    say(f"{p.get('kind')}: {len(ids)} outlines")
     return set(i for i in ids if i)
+
+
+def villi_roots(P, v):
+    """Mirror of villiRoots() (14-scene3d.mjs): `roots` sites evenly spaced by length along points from…to of the outline → their count."""
+    n = len(P)
+    i0, i1 = int(math.floor(max(0, min(1, v["from"])) * (n - 1))), int(math.ceil(max(0, min(1, v["to"])) * (n - 1)))
+    tot = sum(math.dist(P[i], P[i + 1]) for i in range(i0, i1))
+    return max(2, min(200, int(v.get("roots", 12)))) if tot > 0 else 0
+
+
+def check_villi(S, p, layer_ids, drill_layers, mm, err, say):
+    """V5b villi part (spec §6, §9): on an earlier sac/loft outline, stretch, side, sizes, params named, tuft count at the densest key ≤ VILLI_MAX."""
+    before = S["parts"][:S["parts"].index(p)]
+    O = {str(o.get("id")): o for q in before if q.get("kind") in ("sac", "loft") for o in q.get("outlines") or [] if isinstance(o, dict)}
+    vid = p.get("on")
+    if p.get("layer") not in layer_ids or p.get("layer") in drill_layers:
+        err(f"villi on `{vid}`: layer `{p.get('layer')}` must be a scene layer, not drill-only")
+    if str(vid) not in O:
+        err(f"villi: on `{vid}` is not an outline of an earlier sac or loft part"); return
+    fr, to = p.get("from"), p.get("to")
+    if not (isinstance(fr, (int, float)) and isinstance(to, (int, float)) and 0 <= fr < to <= 1):
+        err(f"villi on `{vid}`: needs 0 ≤ from < to ≤ 1"); return
+    if p.get("side") not in (1, -1):
+        err(f"villi on `{vid}`: side must be 1 or -1")
+    if not (isinstance(p.get("length_mm"), (int, float)) and p["length_mm"] > 0):
+        err(f"villi on `{vid}`: length_mm must be > 0"); return
+    if not (isinstance(p.get("roots"), int) and 2 <= p["roots"] <= 200):
+        err(f"villi on `{vid}`: roots must be an int 2–200"); return
+    ar = p.get("around", 12)
+    if not (isinstance(ar, int) and 3 <= ar <= 64):
+        err(f"villi on `{vid}`: around must be an int 3–64")
+    for f in ("len_param", "den_param"):
+        if not re.match(r"^[a-z][a-z0-9_]*$", str(p.get(f, ""))):
+            err(f"villi on `{vid}`: {f} must name a key param"); return
+    cur, worst = {}, 0
+    for k in S["days"]:
+        cur.update(k.get("params") or {})
+        for f in ("len_param", "den_param"):
+            if p[f] not in cur:
+                err(f"villi on `{vid}`: day {k.get('day')}: param `{p[f]}` not set yet")
+        P = None
+        for k2 in S["days"]:
+            if k2["day"] > k["day"] + 1e-9: break
+            if js_day(k2["day"]) in O[str(vid)].get("keys", {}): P = O[str(vid)]["keys"][js_day(k2["day"])]
+        if P and isinstance(cur.get(p["den_param"]), (int, float)):
+            worst = max(worst, villi_roots(P, p) * (ar if isinstance(ar, int) else 12) * cur[p["den_param"]] * (2 if O[str(vid)].get("mirror") else 1))
+    if worst > VILLI_MAX:
+        err(f"villi on `{vid}`: ≈ {worst:.0f} tufts at the densest key > {VILLI_MAX} (H8 — fewer roots or a lower around)")
+    say(f"villi on {vid}: ≈ {worst:.0f} tufts at most")
 
 
 def loft_section_mm(S, p, day_key, mm, layer_by_id):
@@ -404,6 +481,7 @@ def check_scene(path, S, concepts, dbg):
         mm = 0.1
     # day keys (B2, B7)
     K = S["days"]
+    villi_params = {q.get(f) for q in S["parts"] if q.get("kind") == "villi" for f in ("len_param", "den_param") if q.get(f)}
     if not K:
         err("days: at least one key")
     prev = None
@@ -434,6 +512,10 @@ def check_scene(path, S, concepts, dbg):
         if "fit_mm" in k and not (isinstance(k["fit_mm"], (int, float)) and k["fit_mm"] > 0):
             err(f"day {d}: fit_mm must be > 0 (spec §4)")
         for p, v in (k.get("params") or {}).items():
+            if p in villi_params:   # V5b: a villi part's len/den params, 0–1
+                if not (isinstance(v, (int, float)) and 0 <= v <= 1):
+                    err(f"day {d}: {p} = {v} outside 0–1 (villi)")
+                continue
             if p not in PARAMS:
                 err(f"day {d}: unknown param `{p}` (spec §6)")
             elif not (isinstance(v, (int, float)) and PARAMS[p][0] <= v <= PARAMS[p][1]):
@@ -447,9 +529,28 @@ def check_scene(path, S, concepts, dbg):
     ids = [l.get("id") for l in S["layers"]]
     if len(ids) != len(set(ids)):
         err("layer ids repeat")
+    seg_tokens = None
+    if S.get("mode", "layer") not in ("layer", "segment"):
+        err("mode must be \"layer\" or \"segment\" (spec §3)")
+    if S.get("mode") == "segment":   # V5b (D-125 e): tissue coloured by segment of one organ — never mixed with germ tokens
+        try:
+            org = next((o for o in json.loads(SEGMENTS_FILE.read_text(encoding="utf-8")).get("organs", []) if o.get("id") == S.get("organ")), None)
+        except (OSError, ValueError):
+            org = None
+        if not org:
+            err(f"organ `{S.get('organ')}` is not in content/E/segments.json (segment mode needs one)")
+        seg_tokens = {g.get("token") for g in (org or {}).get("segments", [])}
+    elif "organ" in S:
+        err("organ is only for mode \"segment\"")
     for l in S["layers"]:
-        if l.get("token") not in TOKENS:
-            err(f"layer {l.get('id')}: token `{l.get('token')}` not allowed (B3: {' '.join(sorted(TOKENS))})")
+        tk = l.get("token")
+        if seg_tokens is not None:
+            if tk in seg_tokens or tk == "guide" or (tk == "ctx" and l.get("drill") is True):
+                pass
+            else:
+                err(f"layer {l.get('id')}: token `{tk}` — a segment-mode scene takes s-{S.get('organ')}-<segment> tokens ({' '.join(sorted(t for t in seg_tokens if t))}), guide, or ctx on a drill-only layer (never mixed, spec §5)")
+        elif tk not in TOKENS:
+            err(f"layer {l.get('id')}: token `{tk}` not allowed (B3: {' '.join(sorted(TOKENS))})")
         if not str(l.get("label", "")).strip():
             err(f"layer {l.get('id')}: label missing (B3: colour + pattern + label)")
         if "ring" in l and not isinstance(l["ring"], bool):
@@ -545,6 +646,29 @@ def check_scene(path, S, concepts, dbg):
                     if not LOFT_SECTION[0] <= r <= LOFT_SECTION[1]:
                         err(f"day {kk['day']}: section width {w:.2f} mm is {r:.0%} of the stamp {kk['size_mm']} mm (allowed {LOFT_SECTION[0]:.0%}–{LOFT_SECTION[1]:.0%})")
                     say(f"day {kk['day']}: section {w:.2f} mm · stamp {kk['size_mm']} mm")
+        elif k == "sac":
+            new = check_loft(S, p, layer_ids, drill_layers, anchors, err, say)
+            anchors |= new
+            sized = [o for o in p.get("outlines") or [] if o.get("size") is True]
+            if not sized:
+                err("sac: mark the embryo/fetus outline(s) `size: true` (the stamp size is checked against it, spec §9)")
+            for kk in K:
+                if not isinstance(kk.get("size_mm"), (int, float)) or not isinstance(kk.get("day"), (int, float)) or not sized:
+                    continue
+                pts = []
+                for ol in sized:
+                    cur = None
+                    for k2 in K:
+                        if k2["day"] > kk["day"] + 1e-9: break
+                        if js_day(k2["day"]) in ol.get("keys", {}): cur = ol["keys"][js_day(k2["day"])]
+                    pts += [q for q in cur or [] if isinstance(q, list) and len(q) == 2]
+                ext = max((math.dist(a, b) for a in pts for b in pts), default=0) * mm
+                r = ext / kk["size_mm"]
+                if not SAC_SIZE[0] <= r <= SAC_SIZE[1]:
+                    err(f"day {kk['day']}: embryo extent {ext:.2f} mm is {r:.0%} of the stamp {kk['size_mm']} mm (allowed {SAC_SIZE[0]:.0%}–{SAC_SIZE[1]:.0%})")
+                say(f"day {kk['day']}: embryo {ext:.2f} mm · stamp {kk['size_mm']} mm")
+        elif k == "villi":
+            check_villi(S, p, layer_ids, drill_layers, mm, err, say)
         elif k == "axes":
             if p.get("layer") not in layer_ids:
                 err("axes: layer missing")
@@ -563,7 +687,7 @@ def check_scene(path, S, concepts, dbg):
                 if f not in p:
                     err(f"ruler: missing `{f}`")
             anchors.add("ruler")
-    loft_ids = {o.get("id") for q in S["parts"] if q.get("kind") == "loft" for o in q.get("outlines") or []}
+    loft_ids = {o.get("id") for q in S["parts"] if q.get("kind") in ("loft", "sac") for o in q.get("outlines") or []}
     if any(q.get("kind") == "ruler" for q in S["parts"]) and "ruler" in loft_ids:   # G-Eng: parts after the loft too
         err("loft outline id `ruler` clashes with the ruler's anchor")
     if len(tracer_ids) != len(set(tracer_ids)):
@@ -722,7 +846,43 @@ def selftest(book):
         good = (not E) if want is None else any(want in e for e in E)
         ok += good
         print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
-    n = len(cases) + len(loft_cases)
+    # V5b (D-143): the sac scene — sac outlines, villi, segment mode (spec §5, §6, §9)
+    src3 = ROOT / "content" / book / "scenes" / "sc-E08.03.01.json"
+    S3 = json.loads(src3.read_text(encoding="utf-8"))
+
+    def sc(S):
+        return next(p for p in S["parts"] if p.get("kind") == "sac")
+
+    def so(S, oid):
+        return next(o for o in sc(S)["outlines"] if o["id"] == oid)
+
+    def vi(S):
+        return next(p for p in S["parts"] if p.get("kind") == "villi")
+    sac_cases = [
+        ("sac original passes", lambda S: None, None),
+        ("sac germ token in segment mode", lambda S: S["layers"][0].__setitem__("token", "meso"), "never mixed"),
+        ("sac unknown organ", lambda S: S.__setitem__("organ", "heart"), "not in content/E/segments.json"),
+        ("sac revolved outline with x < 0", lambda S: so(S, "laeve")["keys"]["35"][0].__setitem__(0, -3), "keeps x ≥ 0"),
+        ("sac mirror flag", lambda S: so(S, "wall").__setitem__("mirror", True), "no mirror"),
+        ("sac depth on a revolve", lambda S: so(S, "wall").__setitem__("depth", 0.5), "on a slab only"),
+        ("sac embryo far larger than the stamp", lambda S: S["days"][2].__setitem__("size_mm", 10), "embryo extent"),
+        ("sac no size outline", lambda S: so(S, "embryo").pop("size"), "size: true"),
+        ("villi on an unknown outline", lambda S: vi(S).__setitem__("on", "nowhere"), "not an outline of an earlier"),
+        ("villi too many tufts", lambda S: vi(S).update({"roots": 200, "around": 64}), "tufts at the densest key"),
+        ("villi param out of range", lambda S: S["days"][1]["params"].__setitem__("v_fr_len", 1.5), "outside 0–1"),
+        ("villi from ≥ to", lambda S: vi(S).update({"from": 0.6, "to": 0.4}), "from < to"),
+    ]
+    for name, f, want in sac_cases:
+        S = copy.deepcopy(S3)
+        f(S)
+        try:
+            E, _ = check_scene(src3, S, None, False)
+        except Exception as ex:
+            E = [f"crash {type(ex).__name__}: {ex}"]
+        good = (not E) if want is None else any(want in e for e in E)
+        ok += good
+        print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
+    n = len(cases) + len(loft_cases) + len(sac_cases)
     print(f"selftest: {ok}/{n}")
     return 0 if ok == n else 1
 

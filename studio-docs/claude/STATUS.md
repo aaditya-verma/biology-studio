@@ -1,11 +1,12 @@
 # Status — updated 22 Dec 2026
 
-*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
+*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: Aaditya · `Bio · Build · V5b placenta scenes` · 22 Dec 2026, 18:27 IST
+- Build lock: free (released by `Bio · Build · V5b placenta scenes`, part 1, 22 Dec 2026 ~19:50 IST, before CI green — owner override)
 
 ## Now
+- **App v45 — the first placenta scene: the sac in the uterus, weeks 3 → 16 (V5b part 1, D-143)** (22 Dec): 3D › *The sac in the uterus* (cards E08.03.01, E08.05.01) — fetal tissue teal, maternal apricot, with a "Colours:" legend; bushy vs smooth chorion, the three deciduae, the amnion filling the sac, stalk → cord. Your Q8/Q9 answers are in. G-Sci, G-Eng, G-Art, G-A11y pass. **Part 2 next** (two more scenes + card drills); its owner check comes then.
 - **Season 1 is scheduled (S1S, D-142)** (22 Dec): 80 new rows — S1E02–S1E19 (script · scenes · render · in the app), Lessons only for S1E09, S1E11, S1E13, S1E18, plus **EPT** (tools take any episode) and **C3A–C3C** (the 19 missing cards, after GATE). Scene-ready order, S1E03 first; season done ~12 Mar 2027 (draft estimate). Overlap rule (next episode's scenes while the last renders) is *proposed*. GATE day 1 = 20 Dec, so it ends ~26 Dec. No app code changed.
 - **App v44 — the desktop search box stays wide enough at bigger text (DL2F)** (22 Dec): CI was red on DL2 (search field 34 px on Map at 1440×900, 125 % text); below 11.5 em the "/" hint now drops, so the field keeps 68 px. Nothing else changes. G-Eng + G-A11y pass; full local checks pass.
 - **App v43 — the desktop app fills the window (DL2)** (22 Dec): one search (Ctrl K), a menu with words from 1440 px, a side panel that is never empty. Phones and tablets look as before. G-Eng + G-A11y + G-Art pass. **Your turn: T27** (~10 min; confirms D-140 j).
@@ -31,6 +32,6 @@ Schedule (auto · check.py --next · est. from 22 Dec; order fixed, dates move):
 - Run in: L3F3 → Code (takes the build lock: packs play files, runs the checks, pushes) · S1E03V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
 - Lock: free
 <!-- /next:auto -->
-1. Lock lane: **L3F3** `Bio · Build · L3F play files (part 3)` (the Lesson; when R1b publishes it) → **EPT** `Bio · Build · episode tools` (after R1b closes; prompt in master plan §13) → **V5b** `Bio · Build · V5b placenta scenes` (scope: `claude/drafts/ch6-8-scenes-draft.md` §1 S-F, S-G, S-H) → **XR11b-1** → **XR11b-2** (Larsen 4e cites; owner, DSK.q-R11) → **C3A → C3B → C3C** (cards, after GATE).
+1. Lock lane: **L3F3** `Bio · Build · L3F play files (part 3)` (the Lesson; when R1b publishes it) → **EPT** `Bio · Build · episode tools` (after R1b closes; prompt in master plan §13) → **V5b part 2** `Bio · Build · V5b placenta scenes (part 2)` (part 1 shipped v45; scope: `claude/drafts/ch6-8-scenes-draft.md` §1 S-F, S-G, S-H) → **XR11b-1** → **XR11b-2** (Larsen 4e cites; owner, DSK.q-R11) → **C3A → C3B → C3C** (cards, after GATE).
 2. GPU lane: **R1b** `Bio · Build · R1b render` → **S1E03V** → **S1E03R**; never two GPU steps at once.
 3. No lane: **S1E03P** `Bio · Episode · S1E03 script` (Cowork; prompt in `claude/drafts/s1-schedule-draft.md` §8).

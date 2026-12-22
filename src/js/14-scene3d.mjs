@@ -11,6 +11,10 @@
    V5a (D-125 d, D-130): `loft` part — closed section outlines keyed by day, eased point by point, extruded along a straight path into a slab
    (loftShapes(), shared with the tests; scene-check mirrors it); spaces (draw:false) are anchors only. stampOf() reads fetal keys (stage null + week, D-125 b).
    V5a part 2 (D-125 f): a `tracer` in a loft scene (no disc) rides a loft outline's anchor — traceLoftPos(); scene-check + card-check mirror it.
+   V5b (D-125 e, D-143): segment mode — a layer token `s-<organ>-<seg>` reads --s-<organ>-<seg>(-edge, -text) off the stage and its pattern from the
+   organ's segments.json entry (S._organ, attached by the viewer); `sac` part — the loft outline format in the cut plane [x, z], each outline revolved
+   about z (shells cut open on y = 0) or extruded across it as a slab (sacShapes(), shared with the tests; scene-check mirrors it); `villi` part —
+   instanced tufts rooted along a stretch of a sac/loft outline (villiRoots(), shared with the tests + scene-check's count).
    EDIT: lights + materials in makeRenderer(); pattern drawings in PATTERNS; budgets in CONFIG.viewer (02-config.js). */
 import * as THREE from '../../lib/three-r170/three.module.min.js';
 
@@ -29,6 +33,10 @@ const PATTERNS = {
   ctx: (g, ink) => { g.fillStyle = ink; for (let i = 0; i < 90; i++) { const x = (i * 37) % 64, y = (i * 23 + (i >> 3) * 7) % 64; g.fillRect(x, y, 1.6, 1.6); } },
   accent: () => {}, guide: () => {},
 };
+// V5b: segment patterns by the name in segments.json (`pattern`); the germ drawings are reused under plain names, plus a wave (blood)
+const PAT_BY_NAME = { rings: PATTERNS.epi, bars: PATTERNS.hypo, hatch: PATTERNS.meso, lines: PATTERNS.endo, cross: PATTERNS.crest, speck: PATTERNS.ctx,
+  dots: (g, ink) => { g.fillStyle = ink; for (let y = 4; y < 64; y += 8) for (let x = 4; x < 64; x += 8) { g.beginPath(); g.arc(x, y, 1.5, 0, 7); g.fill(); } },
+  wave: (g, ink) => { g.strokeStyle = ink; g.lineWidth = 1.5; for (let y = 6; y < 64; y += 12.8) { g.beginPath(); for (let x = 0; x <= 64; x += 2) g.lineTo(x, y + 3 * Math.sin(x / 64 * 4 * Math.PI)); g.stroke(); } } };
 export function readTokens(el) {
   const cs = getComputedStyle(el), v = k => cs.getPropertyValue(k).trim();
   const T = {};
@@ -41,7 +49,7 @@ export function readTokens(el) {
 function patternTexture(T, token) {
   const c = document.createElement('canvas'); c.width = c.height = 64;
   const g = c.getContext('2d'); g.fillStyle = T[token].fill; g.fillRect(0, 0, 64, 64);
-  (PATTERNS[token] || PATTERNS.guide)(g, token === 'ecto' ? T.patInkLight : T.patInk);
+  (PATTERNS[token] || PAT_BY_NAME[T[token].pat] || PATTERNS.guide)(g, token === 'ecto' ? T.patInkLight : T.patInk);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
 }
@@ -121,7 +129,7 @@ export function viewAngle(az1, el1, az2, el2) {
    eased size — never a key's mark (G-Sci: a cited value is shown only where it was cited). */
 export function stampOf(scene, day) {
   const s = keyState(scene, day), d = s.day, at = scene.days.find(k => Math.abs(k.day - d) < 0.05);
-  const fmt = mm => mm >= 1 ? mm.toFixed(2).replace(/0$/, '') : mm.toFixed(mm < 0.3 ? 2 : 1);
+  const fmt = mm => mm >= 10 ? String(Math.round(mm)) : mm >= 1 ? mm.toFixed(2).replace(/0$/, '') : mm.toFixed(mm < 0.3 ? 2 : 1);   // V5b: whole mm from 10 mm (no '29.0')
   const fet = k => k && k.stage == null && k.week != null;   // D-125 b: a fetal key — no Carnegie stage; week + CRL (cm from 10 mm up)
   if (fet(at) || (!at && (fet(s.a) || fet(s.b)))) {   // either side fetal (G-Eng: CS23 → fetal must not throw): the week comes from the day
     const wk = at ? at.week : d / 7, mm = at ? at.size_mm : s.size_mm, k = at || (s.a.clock === 'LMP' && s.b.clock === 'LMP' ? s.b : {});
@@ -293,6 +301,64 @@ function loftSlab(pts, x0, x1) {   // pts [[y, z] …] (any winding) → slab fr
   return g;
 }
 
+/* ---------- sac (spec §6, V5b): loft-format outlines in the cut plane [x, z]; `revolve` (default) turns a profile (x ≥ 0) about z through
+   sweep_deg from +x toward +y — a shell cut open on y = 0 whose two cut faces show the section; `slab` extrudes a piece across the plane
+   (y = −h…h, h = depth × half its own z extent, so it scales as it grows). ---------- */
+export function sacShapes(scene, part, day) {   // [{id, layer, pts, draw, anchor, solid, h}]
+  return loftShapes(scene, part, day).map(pc => { const ol = part.outlines.find(o => o.id === pc.id), solid = ol.solid === 'slab' ? 'slab' : 'revolve';
+    let lo = Infinity, hi = -Infinity; for (const q of pc.pts) { lo = Math.min(lo, q[1]); hi = Math.max(hi, q[1]); }
+    return { ...pc, solid, h: solid === 'slab' ? (ol.depth ?? 0.6) * (hi - lo) / 2 : 0 }; });
+}
+function revolveGeo(pts, sweepDeg, segs) {   // indexed (smooth shells); group 0 = surface, 1 = the two cut faces (sweep < 360)
+  let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; }
+  const P = a > 0 ? pts : pts.slice().reverse(), n = P.length, sw = THREE.MathUtils.degToRad(Math.min(360, sweepDeg)), full = sweepDeg >= 360;
+  const pos = [], uv = [], idx = [], run = [0];
+  for (let i = 1; i <= n; i++) run.push(run[i - 1] + Math.hypot(P[i % n][0] - P[i - 1][0], P[i % n][1] - P[i - 1][1]));
+  for (let j = 0; j <= segs; j++) { const f = j / segs * sw, c = Math.cos(f), s = Math.sin(f);
+    for (let i = 0; i <= n; i++) { const p = P[i % n]; pos.push(p[0] * c, p[0] * s, p[1]); uv.push(run[i] / PW, p[0] * f / PW); } }
+  for (let j = 0; j < segs; j++) for (let i = 0; i < n; i++) { const A = j * (n + 1) + i, B = A + 1, C = A + n + 1, D = C + 1; idx.push(A, B, C, B, D, C); }
+  const nMain = idx.length;
+  if (!full) { const tri = THREE.ShapeUtils.triangulateShape(P.map(([x, z]) => new THREE.Vector2(x, z)), []);
+    for (const f of [0, sw]) { const base = pos.length / 3, c = Math.cos(f), s = Math.sin(f);
+      for (const p of P) { pos.push(p[0] * c, p[0] * s, p[1]); uv.push(p[0] / PW, p[1] / PW); }
+      for (const [i, j, k] of tri) idx.push(base + i, base + j, base + k); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  g.addGroup(0, nMain, 0); if (idx.length > nMain) g.addGroup(nMain, idx.length - nMain, 1);
+  g.computeVertexNormals();
+  return g;
+}
+function sacSlabGeo(pts, h) {   // the loft slab turned so the section lies in the x–z plane and the thickness runs along y
+  const g = loftSlab(pts, -h, h), a = g.attributes.position;
+  for (let i = 0; i < a.count; i++) { const x = a.getX(i); a.setX(i, a.getY(i)); a.setY(i, x); }
+  a.needsUpdate = true; g.computeVertexNormals(); return g;
+}
+/* ---------- villi (spec §6, V5b): tufts rooted at `roots` sites evenly spaced by length along a stretch (from…to of the point list) of an earlier sac/loft outline,
+   growing to `side` (1 = left of the point order); repeated around a revolved outline (or across a slab / loft); density thins by a fixed hash. ---------- */
+const hash = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+export function villiRoots(pts, v) {   // → [{p:[a, b], n:[na, nb], i}] in the outline's own 2D frame, before density
+  const n = pts.length, i0 = Math.floor(Math.max(0, Math.min(1, v.from)) * (n - 1)), i1 = Math.ceil(Math.max(0, Math.min(1, v.to)) * (n - 1)), out = [];
+  let tot = 0; for (let i = i0; i < i1; i++) tot += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+  const N = Math.max(2, Math.min(200, v.roots || 12)), step = tot / N; if (!(step > 0)) return out;
+  let acc = step / 2, k = 0;
+  for (let i = i0; i < i1; i++) { const p = pts[i], q = pts[i + 1], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 1e-9) continue;
+    const t = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], nn = v.side < 0 ? [t[1], -t[0]] : [-t[1], t[0]];
+    while (acc <= L && k < N) { const f = acc / L; out.push({ p: [p[0] + f * (q[0] - p[0]), p[1] + f * (q[1] - p[1])], n: nn, i: k++ }); acc += step; }
+    acc -= L; }
+  return out;
+}
+let TUFT = null;
+function tuftGeo() {   // one tuft along +y, length 1: a stem, two side branches, a twig on each (≈ 60 triangles)
+  if (TUFT) return TUFT;
+  const parts = [[[0, 0], [0, 0.6], 0.075, 0.055], [[0, 0.32], [-0.3, 0.78], 0.05, 0.03], [[0, 0.5], [0.28, 0.92], 0.05, 0.03], [[0, 0.6], [0.04, 1], 0.05, 0.03],
+    [[-0.3, 0.78], [-0.36, 0.98], 0.03, 0.02], [[0.28, 0.92], [0.4, 1.02], 0.03, 0.02]];
+  const pos = [], nor = [], uv = [], up = new THREE.Vector3(0, 1, 0);
+  for (const [[x0, y0], [x1, y1], r0, r1] of parts) { const L = Math.hypot(x1 - x0, y1 - y0), c = new THREE.CylinderGeometry(r1, r0, L, 5, 1, true).toNonIndexed();
+    const m = new THREE.Matrix4().compose(new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, 0), new THREE.Quaternion().setFromUnitVectors(up, new THREE.Vector3(x1 - x0, y1 - y0, 0).normalize()), new THREE.Vector3(1, 1, 1));
+    c.applyMatrix4(m); pos.push(...c.attributes.position.array); nor.push(...c.attributes.normal.array); uv.push(...c.attributes.uv.array); c.dispose(); }
+  TUFT = new THREE.BufferGeometry(); TUFT.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); TUFT.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); TUFT.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return TUFT;
+}
+
 /* ---------- tracer (spec §6, V3): where the marked cell is at a day. Path keys {day, x, y, in}: x, y = shares of the disc's half-length /
    half-width at that day (so it keeps its place as the disc grows), in = the layer it sits in (depth = that slab's middle; streak = just below the
    epiblast under the groove — going in).
@@ -347,7 +413,11 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     T: null, mats: {}, edgeMats: {}, objs: [], anchors: {}, dirty: true, w: 1, h: 1, cont: false, raf: 0, onFrame: null,
     ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], front: new Set(), trace: null, tracer: null, opac: {} };
 
-  function tokenOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId); return L ? L.token : 'guide'; }
+  function tokenOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId), t = L ? L.token : 'guide'; if (/^s-/.test(t)) segTok(t); return V.T[t] ? t : 'guide'; }
+  function segTok(t) {   // V5b (D-125 e): a segment token, read off the stage on first use (setTokens starts V.T afresh); pattern from segments.json
+    if (V.T[t]) return; const el = stageOf(); if (!el || !el.isConnected) return; const cs = getComputedStyle(el), v = k => cs.getPropertyValue(k).trim();
+    const seg = ((V.scene && V.scene._organ && V.scene._organ.segments) || []).find(x => x.token === t);
+    if (v('--' + t)) V.T[t] = { fill: v('--' + t), edge: v('--' + t + '-edge') || v('--' + t), text: v('--' + t + '-text'), pat: seg ? seg.pattern : 'speck' }; }
   function opacityOf(layerId) { if (V.opac[layerId] != null) return V.opac[layerId]; const L = V.scene.layers.find(l => l.id === layerId); return L && L.opacity != null ? L.opacity : 1; }   // V4: a learner's See-through / Solid wins over the scene's value (session only; drills pass none, snapshot() clears it for stills)
   function mat(layerId) {
     if (V.mats[layerId]) return V.mats[layerId];
@@ -374,14 +444,14 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
 
   function clear() {
     V.tracer = null;
-    for (const o of V.objs) { root.remove(o); o.traverse(c => { if (c.geometry && !c.userData.keepGeo) c.geometry.dispose(); if (c.material && c.userData.ownMat) [].concat(c.material).forEach(m => m.dispose()); }); }
+    for (const o of V.objs) { root.remove(o); o.traverse(c => { if (c.isInstancedMesh) c.dispose(); if (c.geometry && !c.userData.keepGeo) c.geometry.dispose(); if (c.material && c.userData.ownMat) [].concat(c.material).forEach(m => m.dispose()); }); }
     V.objs = []; V.anchors = {}; V.hoverables = [];
   }
   function addObj(o, layer) { o.userData.layer = layer; root.add(o); V.objs.push(o); return o; }
 
   /* rebuild every part for the current day + cut (cheap: a few thousand triangles) */
   function build() {
-    clear(); if (!V.scene) return;
+    clear(); V.outl = {}; if (!V.scene) return;
     const S = V.scene, u = S.units.mm_per_unit; V.disc = null; const cutU = V.cut.slab_mm > 0 ? { ...V.cut, slab: V.cut.slab_mm / u } : V.cut; V.fitU = keyState(S, V.day).fit_mm / u;   // per-key fit (spec §4)
     for (const part of S.parts) {
       if (part.kind === 'disc') {
@@ -408,6 +478,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
         const half = (part.path && part.path.length_mm || 0.1) / u / 2, xf = Math.cos(THREE.MathUtils.degToRad(V.az)) >= 0 ? half + 0.004 : -half - 0.004;   // anchors on the face toward the camera
         for (const pc of loftShapes(S, part, V.day)) {
           const [ay, az] = loftAnchor(pc.pts, pc.anchor); V.anchors[pc.id] = { layer: pc.layer, p: [xf, ay, az] };
+          V.outl[pc.id] = { pts: pc.pts, kind: 'loft', half, mirror: pc.mirror };   // V5b: villi may grow on a loft outline
           if (!pc.draw) continue;
           for (const P of pc.mirror ? [pc.pts, pc.pts.map(([y, z]) => [-y, z])] : [pc.pts]) {
             const geo = loftSlab(P, -half, half), m = new THREE.Mesh(geo, [mat(pc.layer), capMat(pc.layer)]);
@@ -415,6 +486,33 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
             const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
           }
         }
+      } else if (part.kind === 'sac') {   // V5b: shells cut open on y = 0 (revolve) + slab pieces across the plane
+        const sweep = part.sweep_deg || 180, segs = Math.max(8, Math.min(64, part.segments || 32)), yF = Math.sin(THREE.MathUtils.degToRad(V.az)) < 0 ? -1 : 1;   // anchors on the face toward the camera
+        for (const pc of sacShapes(S, part, V.day)) {
+          const [ax, az] = loftAnchor(pc.pts, pc.anchor); V.anchors[pc.id] = { layer: pc.layer, p: [ax, yF * (pc.h + 0.004 * V.fitU), az] };
+          V.outl[pc.id] = { pts: pc.pts, kind: 'sac', solid: pc.solid, h: pc.h, sweep };
+          if (!pc.draw) continue;
+          const geo = pc.solid === 'slab' ? sacSlabGeo(pc.pts, pc.h) : revolveGeo(pc.pts, sweep, segs), m = new THREE.Mesh(geo, [mat(pc.layer), capMat(pc.layer)]);
+          m.renderOrder = 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer); V.hoverables.push(m);
+          const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
+        }
+      } else if (part.kind === 'villi') {   // V5b: one instanced mesh of tufts on an earlier sac / loft outline
+        const o = V.outl[part.on], p = keyState(S, V.day).params, len = clamp01(p[part.len_param] || 0), den = clamp01(p[part.den_param] || 0);
+        if (!o || len < 0.02 || den < 0.01) continue;
+        const R = villiRoots(o.pts, part), k = Math.max(1, Math.min(64, part.around || 12)), M = [], up = new THREE.Vector3(0, 1, 0), full = part.length_mm / u * len;
+        for (const r of R) for (let j = 0; j < k; j++) { const h1 = hash(r.i, j); if (h1 >= den) continue;
+          const s = full * (0.7 + 0.6 * hash(r.i + 7, j)), tw = (hash(r.i, j + 3) - 0.5) * 0.5;   // length + a small lean vary per tuft (fixed, not random)
+          const P = [], D = [];
+          if (o.kind === 'sac' && o.solid === 'revolve') { const f = THREE.MathUtils.degToRad(o.sweep) * (j + 0.5) / k, c = Math.cos(f), sn = Math.sin(f);
+            P.push([r.p[0] * c, r.p[0] * sn, r.p[1]]); D.push([r.n[0] * c, r.n[0] * sn, r.n[1]]); }
+          else if (o.kind === 'sac') { const y = -o.h + 2 * o.h * (j + 0.5) / k; P.push([r.p[0], y, r.p[1]]); D.push([r.n[0], 0, r.n[1]]); }
+          else { const x = -o.half + 2 * o.half * (j + 0.5) / k; P.push([x, r.p[0], r.p[1]]); D.push([0, r.n[0], r.n[1]]); if (o.mirror) { P.push([x, -r.p[0], r.p[1]]); D.push([0, -r.n[0], r.n[1]]); } }
+          for (let q = 0; q < P.length; q++) { const d = new THREE.Vector3(...D[q]).normalize(), qt = new THREE.Quaternion().setFromUnitVectors(up, d).multiply(new THREE.Quaternion().setFromAxisAngle(up, h1 * 6.283)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), tw));
+            M.push(new THREE.Matrix4().compose(new THREE.Vector3(...P[q]), qt, new THREE.Vector3(s, s, s))); } }
+        if (!M.length) continue;
+        const im = new THREE.InstancedMesh(tuftGeo(), mat(part.layer), M.length); im.userData.keepGeo = true; M.forEach((m4, i) => im.setMatrixAt(i, m4)); im.computeBoundingBox(); im.computeBoundingSphere();
+        im.renderOrder = 3; im.visible = V.layersOn[part.layer] !== false; addObj(im, part.layer);
+        im.userData.tips = M.map(m4 => new THREE.Vector3(0, 1, 0).applyMatrix4(m4));   // tuft tips join the model outline (labels sit off them); per mesh, so a hidden villi layer drops its own (G-Eng)
       } else if (part.kind === 'tracer') {
         if (V.trace !== part.id) continue;   // drill-only (spec §5 drill layers): the path is the answer, so never in Try it or stills
         const at = traceAt(S, part.id, V.day); if (!at) continue;
@@ -462,7 +560,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     }
     if (V.stress) { const k = new THREE.Mesh(V.stress.geo, V.stress.mat); k.position.set(0, 0, -1.2); k.userData.keepGeo = true; addObj(k, '_stress'); }   // opaque, single pass: N test triangles = N drawn
     if (V.scene.debug || V.dbg) {   // I5: world axes + bounding boxes
-      const ah = new THREE.AxesHelper(2); ah.userData.ownMat = true; addObj(ah, '_debug');
+      const ah = new THREE.AxesHelper(Math.max(2, 0.3 * (V.fitU || 0))); ah.userData.ownMat = true; addObj(ah, '_debug');
       for (const m of V.hoverables) { const b = new THREE.BoxHelper(m, 0xff2bd0); b.userData.ownMat = true; addObj(b, '_debug'); }
     }
     V.dirty = true;
@@ -489,8 +587,10 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     return [best[0], best[1], zm];
   }
 
+  const camR = () => Math.max(60, 1.5 * (V.fitU || 0));
   function placeCamera() {
-    const a = THREE.MathUtils.degToRad(V.az), e = THREE.MathUtils.degToRad(V.el), R = 60;
+    const a = THREE.MathUtils.degToRad(V.az), e = THREE.MathUtils.degToRad(V.el), R = camR();   // G-Eng V5b: big scenes (sac, 215 units) push the camera out so no orbit clips the near plane
+    cam.far = 2 * R + V.fitU;
     const T = V.tgt;   // VPZ (D-136): the camera turns about its target — the scene origin until the learner moves the view
     cam.position.set(T[0] + R * Math.cos(e) * Math.cos(a), T[1] + R * Math.cos(e) * Math.sin(a), T[2] + R * Math.sin(e)); cam.lookAt(T[0], T[1], T[2]);
     const view = V.fitU / V.zoom, asp = V.w / V.h;
@@ -556,7 +656,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
        Translucent layers (opacity < 0.6, e.g. the epiblast) never hide what is under them. */
     anchors(occlude = true) { const out = {}, back = new THREE.Vector3(); cam.getWorldDirection(back).negate();
       const occ = !occlude ? [] : V.hoverables.filter(m => m.visible && [].concat(m.material)[0].opacity >= 0.6), rc = new THREE.Raycaster();
-      for (const [k, a] of Object.entries(V.anchors)) { const p = new THREE.Vector3(...a.p), o = p.clone().addScaledVector(back, 50);
+      for (const [k, a] of Object.entries(V.anchors)) { const p = new THREE.Vector3(...a.p), o = p.clone().addScaledVector(back, camR());
         rc.set(o, back.clone().negate()); const h = occ.length ? rc.intersectObjects(occ, false)[0] : null;
         out[k] = { ...a, s: project(a.p), hid: !!(h && h.object.userData.layer !== a.layer && h.distance < 50 - 0.03) }; }
       return out; },
@@ -575,6 +675,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       placeCamera(); cam.updateMatrixWorld(); root.updateMatrixWorld(true);   // only on a miss (G-Eng r1 #2): the camera matrix is otherwise only set by a render (a first call before any frame gave a stale outline)
       for (const m of V.hoverables) { if (!m.visible) continue; const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 400));
         for (let i = 0; i < pos.count; i += step) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).project(cam); P.push([(v.x + 1) / 2 * V.w, (1 - v.y) / 2 * V.h]); } }
+      for (const o of V.objs) if (o.isInstancedMesh && o.visible && o.userData.tips) for (let T = o.userData.tips, i = 0, st = Math.max(1, Math.floor(T.length / 300)); i < T.length; i += st) { v.copy(T[i]).project(cam); P.push([(v.x + 1) / 2 * V.w, (1 - v.y) / 2 * V.h]); }   // V5b: villus tips
       V.hullK = k; V.hull = hull2(P); return V.hull; },
     axisDirs, onFrame(f) { V.onFrame = f; }, render: kick,
     pick(x, y) { const r = new THREE.Raycaster(), v = new THREE.Vector2(x / V.w * 2 - 1, -(y / V.h) * 2 + 1); r.setFromCamera(v, cam);
