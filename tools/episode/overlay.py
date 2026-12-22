@@ -18,7 +18,7 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             the text never covers A's disc (placement, and a per-frame check) and covers as little of its accent ring as it can.
             LOB (22 Dec 2026, overlay-only data in render.json shots.<id>.overlay — never in the look key): DERIVED anchors made here per
             frame (streak_tail, node_vis, meso_top/up, hypoblast_in, streak_far, cell_dn, cell>rim; R1b first wrote them into anchors.json),
-            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `no_carry` [labels] (never carried in: S23's answer waits for its reveal word), `drop` [labels] (left out of the cut), `clear_of_cell` [labels] + `ring_gap` (text off our cell and its ring, with a gap), `structure`
+            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `no_carry` [labels] (never carried in: S23's answer waits for its reveal word), `drop` [labels] (left out of the cut), `reserve` [boxes] (text stays off: a ring measured on the frames), `gaps` [shares] (leader gaps tried), `clear_of_cell` [labels] + `ring_gap` (text off our cell and its ring, with a gap), `structure`
             {cut: {label: box | "disc"}} (the labelled structure's box for MM2 when the renderer's subject box is only the middle of a
             close-up), and `<cut>` {…} overrides for one cut. Lesson labels keep TAG_CLEAR off the stamp/bar/tag row; strings are live by
             frame (half a frame each side) and an idea title starting < EDGE_TITLE from a cut starts on the cut (no blinks).
@@ -83,6 +83,7 @@ EDGE_TITLE = 0.1                # EDIT (LOB): an idea boundary this close (s) to
 RING_SAMPLES = 9                # EDIT (LOB): frames sampled over a label's time for render.json overlay.ring_clear (the cell moves under its ring)
 STAMP_EDGE_S = 0.25             # EDIT: a day/stage stamp run this short at a shot's first/last frames folds into its neighbour (the cut's state)
 LESSON = ("lesson", "general")
+STAMP_TAIL_CUTS = ("lesson",)      # EDIT (LOB r3): cuts whose last stamp runs under STAMP_EDGE_S fold back (General: v02 follow-up, keeps its gated frames)
 
 
 # ----------------------------------------------------------------------------------------------------------------- geometry
@@ -509,6 +510,9 @@ def build(cut, render, shots_dir, epdir, only=None):
             th = ink.text_box(tag, STYLE["tag_cap"])[1]; m = TAG_CLEAR * H; bot = BANDS["lesson"]["stack_bottom"] * H
             x_tag = (bar_geom(ink, cut, f"{bar_mm:g} mm", bar_mm / mpu * max(ppu, ppu_max))[3] + 0.4 * th) if bar_mm else BANDS["lesson"]["safe"] * W
             reserved.append([BANDS["lesson"]["safe"] * W - m, bot - th - m, x_tag + ink.text_box(tag, STYLE["tag_cap"])[0] + m, bot + m])
+        # LOB r3 (G-Art r2 S04): render.json overlay.reserve [[x0, y0, x1, y1], …] (frame shares, per cut via overlay.<cut>) — a ring measured
+        # on the shot's raw frames (plum #994774 pixels over the shot) that the text stays off, like the title and stamp blocks
+        reserved += [[b[0] * W, b[1] * H, b[2] * W, b[3] * H] for b in (sov.get("reserve") or [])]
         if cut == "short" and fkeys:   # framing vs the D-119 bands (R1a notes: SS1 at the action rail, S02c/S05 fill the frame) — R1b moves cameras in render.json
             B = BANDS["short"]; bbs = [frames[k]["bbox"] for k in fkeys if frames[k].get("bbox")]
             if bbs:
@@ -625,7 +629,7 @@ def build(cut, render, shots_dir, epdir, only=None):
                 away = [dot[0] - ctr[0], dot[1] - ctr[1]]; na = math.hypot(*away) or 1
                 for ang in range(0, 360, 30):
                     u = [math.cos(math.radians(ang)), math.sin(math.radians(ang))]
-                    for g in (0.02, 0.04, 0.06, 0.08, 0.10):
+                    for g in tuple(sov.get("gaps") or (0.02, 0.04, 0.06, 0.08, 0.10)):   # LOB r3: render.json overlay.gaps (S04: 0.113 clears the streak ring)
                         gap = g * S
                         cx = dot[0] + u[0] * gap + (bw / 2 if u[0] > 0.3 else -bw / 2 if u[0] < -0.3 else 0)
                         cy = dot[1] + u[1] * gap + (bh / 2 if u[1] > 0.3 else -bh / 2 if u[1] < -0.3 else 0)
@@ -707,7 +711,8 @@ def build(cut, render, shots_dir, epdir, only=None):
             if len(runs) > 1 and runs[0][1] == 0 and runs[0][2] - runs[0][1] < edge and runs[1][1] == runs[0][2] \
                     and (runs[0][0] == last_stamp or (runs[0][2] - runs[0][1] < 2 and runs[1][0] == last_stamp)):
                 runs[1][1] = 0; runs.pop(0)
-            if len(runs) > 1 and runs[-1][2] == len(fkeys) and runs[-1][2] - runs[-1][1] < 2 and runs[-2][2] == runs[-1][1]:
+            while len(runs) > 1 and runs[-1][2] == len(fkeys) and runs[-1][2] - runs[-1][1] < (edge if cut in STAMP_TAIL_CUTS else 2) \
+                    and runs[-2][2] == runs[-1][1]:   # LOB r3 (G-Art r2 S05): every run in the last STAMP_EDGE_S folds back (Lesson; General keeps 1 frame)
                 runs[-2][2] = runs[-1][2]; runs.pop()
             for txt, i0, i1 in runs:
                 sp["strings"].append({"text": txt, "kind": "stamp", "t0": round(c["t0"] + i0 / fps, 3), "t1": round(c["t0"] + i1 / fps, 3), "slot": "stamp"})
