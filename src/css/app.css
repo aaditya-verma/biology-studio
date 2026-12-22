@@ -912,7 +912,7 @@ html.dev-tp .ln-dr{grid-template-columns:minmax(0,1fr) minmax(0,220px);align-ite
 .ln-rowc .ln-ic{flex:none;display:inline-flex;color:var(--muted)}
 .ln-rowc .ln-rt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
 .ln-rowc .ln-rt .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;min-width:0}   /* min-width:auto on a nowrap span = its full text width (flex gotcha) — without this the ellipsis never kicks in and the row overflows */
-.ln-rowc .ln-rt .id{font:var(--fs-xs) var(--mono);color:var(--muted)}
+.ln-rowc .ln-rt .id{font:var(--fs-xs) var(--mono);color:var(--muted);white-space:normal}   /* LOB (CI d4c8cc5): a long day range ("Days 21–112 · 2 cards", sc-E08.03.01) wraps at 200 % text on a phone instead of spilling (.lrow .id is nowrap) */
 .ln-rowc>svg{flex:none;color:var(--muted)}
 .ln-tools{margin:4px 0}
 .ln-today .lrow .ln-st{flex:none}
