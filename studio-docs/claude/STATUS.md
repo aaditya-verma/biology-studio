@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: free (released by `Bio · Fix · Lesson labels + overlay blink`, 23 Dec 2026 01:04 IST, before CI green — owner order)
+- Build lock: Aaditya · `Bio · Fix · Lesson S10 corner text` · 23 Dec 2026, 02:13 IST
 
 ## Now
 - **S1E01 Lesson: labels fixed, still not published — one call for you (LOB, D-144, app v46)** (22 Dec): the overlay tool now keeps label chips off our cell's ring and every highlight ring, nothing blinks at cuts, the day stamp never flashes; no frame re-rendered, General + Short unchanged. G-Learn and G-Sci pass Lesson v04. G-Art failed its 3rd round on one point: in S10 (121–123 s) the camera carries our cell's ring under the corner text (Part chip, day stamp) for ~2 s. **Your call: R1b.q8** — A accept (recommended; then it publishes) or B fade the corner text there. Also: CI was red from V5b's new Scenes row at 200 % text — fixed (app v46).
