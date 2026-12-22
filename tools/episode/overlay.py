@@ -18,7 +18,7 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             the text never covers A's disc (placement, and a per-frame check) and covers as little of its accent ring as it can.
             LOB (22 Dec 2026, overlay-only data in render.json shots.<id>.overlay — never in the look key): DERIVED anchors made here per
             frame (streak_tail, node_vis, meso_top/up, hypoblast_in, streak_far, cell_dn, cell>rim; R1b first wrote them into anchors.json),
-            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `no_carry` [labels] (never carried in: S23's answer waits for its reveal word), `drop` [labels] (left out of the cut), `reserve` [boxes] (text stays off: a ring measured on the frames), `gaps` [shares] (leader gaps tried), `clear_of_cell` [labels] + `ring_gap` (text off our cell and its ring, with a gap), `structure`
+            fixed `points`, `add` {cut: [labels]} (S23's reveal), `ring_clear` [labels] (text off our cell's accent ring), `no_carry` [labels] (never carried in: S23's answer waits for its reveal word), `drop` [labels] (left out of the cut), `reserve` [boxes] (text stays off: a ring measured on the frames), `gaps` [shares] (leader gaps tried), `clear_of_cell` [labels] + `ring_gap` (text off our cell and its ring, with a gap), `corner_fade` [part/stamp/title] (S10C, D-145: those corner strings fade together while our cell's ring passes under them → strings[].hide), `structure`
             {cut: {label: box | "disc"}} (the labelled structure's box for MM2 when the renderer's subject box is only the middle of a
             close-up), and `<cut>` {…} overrides for one cut. Lesson labels keep TAG_CLEAR off the stamp/bar/tag row; strings are live by
             frame (half a frame each side) and an idea title starting < EDGE_TITLE from a cut starts on the cut (no blinks).
@@ -83,6 +83,14 @@ EDGE_TITLE = 0.1                # EDIT (LOB): an idea boundary this close (s) to
 RING_SAMPLES = 9                # EDIT (LOB): frames sampled over a label's time for render.json overlay.ring_clear (the cell moves under its ring)
 STAMP_EDGE_S = 0.25             # EDIT: a day/stage stamp run this short at a shot's first/last frames folds into its neighbour (the cut's state)
 LESSON = ("lesson", "general")
+# EDIT (S10C, 23 Dec 2026, R1b.q8 = B, D-145): render.json overlay.corner_fade [slots] — those corner strings fade out together while our
+# cell's accent ring comes within CORNER_GAP px (at 1080) of any of them, and back in after it leaves (Lesson S10: the camera carries the
+# ring under the Part chip, then the stamp). The windows go into overlay.json strings[].hide; a stamp may hide ≤ CORNER_MAX_S and only
+# where its text stays the same (B2, D-145).
+CORNER_SLOTS = ("part", "stamp", "title")
+CORNER_GAP = 12                 # EDIT: px at 1080 of clear space kept between the ring's outer edge (RING_OUT) and the chip
+CORNER_MERGE_S = 0.6            # EDIT: hide windows closer than this merge (one fade, never a flicker; H5 ≤ 3 flashes/s)
+CORNER_MAX_S = 3.0              # EDIT: longest hide (B2: the day stamp is off screen no longer than this)
 STAMP_TAIL_CUTS = ("lesson",)      # EDIT (LOB r3): cuts whose last stamp runs under STAMP_EDGE_S fold back (General: v02 follow-up, keeps its gated frames)
 
 
@@ -445,6 +453,75 @@ def pick_tag(meta, ov):
     return have[0] if have else None
 
 
+def corner_box(ink, cut, slot, text):
+    """S10C: the px box a Lesson corner string (part, stamp, title) is drawn in — the same x/y as compose() uses for these slots."""
+    W, H = ink.W, ink.H; ls = BANDS["lesson"]
+    cap = {"title": STYLE["title_cap"], "part": STYLE["part_cap"]}.get(slot, STYLE["stamp_cap"])
+    w, h = ink.text_box(text, cap); x = ls["safe"] * W; bot = ls["stack_bottom"] * H
+    y = {"title": ls["safe"] * H, "part": ls["safe"] * H + ink.text_box("Ag", STYLE["title_cap"])[1] + 0.01 * H, "stamp": bot - 2 * h - 0.01 * H}[slot]
+    return [x, y, x + w, y + h]
+
+
+def corner_fade(sid, sp, sov, c, fkeys, frames, ink, cut, errs, warns):
+    """S10C (R1b.q8 = B, D-145): render.json overlay.corner_fade [slots] — find the frames where our cell's accent ring (anchor `cell`,
+    RIM_R × px_per_unit × RING_OUT) comes within CORNER_GAP of any listed corner string, and hide those strings there, all together
+    (one calm fade, not a part-then-stamp relay). Writes `hide` [[t0, t1], …] on each listed string of the shot (compose() fades out
+    TIMING fade before t0 and back in after t1). Errors: a slot that is not a corner slot, a non-Lesson cut, a hide over CORNER_MAX_S,
+    a stamp whose text changes inside a hide (B2)."""
+    slots = list(sov.get("corner_fade") or [])
+    bad = [s for s in slots if s not in CORNER_SLOTS]
+    if bad or cut not in LESSON:
+        errs.append(f"{sid}: overlay.corner_fade {slots} — slots must be {list(CORNER_SLOTS)} in a Lesson-type cut (not {cut})"); return
+    fps = ink.fps; W, H = ink.W, ink.H; hf = 0.5 / fps
+    gap = float(sov.get("corner_gap", CORNER_GAP)) * H / 1080
+    targets = [s for s in sp["strings"] if s["slot"] in slots]
+    if not targets:
+        warns.append(f"{sid}: overlay.corner_fade {slots} — no such string in this shot"); return
+    hit = []
+    for i, k in enumerate(fkeys):
+        t = c["t0"] + i / fps; f = frames[k]; pc = (f.get("anchors") or {}).get("cell"); ppu = f.get("px_per_unit")
+        if not (pc and ppu):
+            continue
+        R_ = RIM_R["cell"] * ppu * RING_OUT + gap; ctr = [pc[0] * W, pc[1] * H]
+        if any(s["t0"] - hf <= t < s["t1"] - hf and box_dist(ctr, corner_box(ink, cut, s["slot"], s["text"])) < R_ for s in targets):
+            hit.append(i)
+    if not hit:
+        warns.append(f"{sid}: overlay.corner_fade {slots} — the ring never reaches them; nothing hidden (drop the field)"); return
+    wins = []
+    for i in hit:     # frame runs → [t0, t1) windows, merged when closer than CORNER_MERGE_S
+        a_, b_ = c["t0"] + i / fps, c["t0"] + (i + 1) / fps
+        if wins and a_ - wins[-1][1] < CORNER_MERGE_S:
+            wins[-1][1] = b_
+        else:
+            wins.append([a_, b_])
+    wins = [[round(a_, 3), round(b_, 3)] for a_, b_ in wins]
+    for a_, b_ in wins:
+        if b_ - a_ > CORNER_MAX_S + 1e-6:
+            errs.append(f"{sid}: corner text hidden {b_ - a_:.2f} s > {CORNER_MAX_S} s ({a_:.2f}–{b_:.2f} s; B2, D-145)")
+    for s in targets:
+        mine = [[max(a_, s["t0"]), min(b_, s["t1"])] for a_, b_ in wins if a_ < s["t1"] and b_ > s["t0"]]
+        if s["kind"] == "stamp":   # B2: the hidden stamp shows the same text just before and just after (no day change goes unseen)
+            for a_, b_ in mine:
+                if a_ - TIMING["fade"] < s["t0"] - hf or b_ + TIMING["fade"] > s["t1"] + hf:
+                    errs.append(f"{sid}: stamp '{s['text']}' changes inside its corner fade ({a_:.2f}–{b_:.2f} s) — B2, D-145")
+        if mine:
+            s["hide"] = mine
+    R.log("overlay", f"{sid}: corner_fade {slots} hidden {wins}")
+
+
+def hide_alpha(s, t):
+    """S10C: a string's opacity factor from its `hide` windows — 0 inside, linear TIMING fade out before and back in after."""
+    f = TIMING["fade"]; a = 1.0
+    for x0, x1 in s.get("hide") or []:
+        if x0 <= t <= x1:
+            return 0.0
+        if x0 - f < t < x0:
+            a = min(a, (x0 - t) / f)
+        elif x1 < t < x1 + f:
+            a = min(a, (t - x1) / f)
+    return a
+
+
 def build(cut, render, shots_dir, epdir, only=None):
     """→ (overlay dict, per-shot draw plan). Pure: reads JSON, writes nothing."""
     render, shots_dir, epdir = Path(render), Path(shots_dir), Path(epdir)
@@ -748,7 +825,9 @@ def build(cut, render, shots_dir, epdir, only=None):
                         sp["strings"].append({"text": I["title"], "kind": "title", "t0": round(a_, 3), "t1": round(b_, 3), "slot": "title", "_fade": fade})
             if rov.get("part"):
                 sp["strings"].append({"text": rov["part"], "kind": "part", "t0": round(c["t0"], 3), "t1": round(c["t1"], 3), "slot": "part"})
-        ov["strings"] += [{k: v for k, v in s.items() if not k.startswith("_") and k != "slot"} for s in sp["strings"]]
+        if sov.get("corner_fade"):
+            corner_fade(sid, sp, sov, c, fkeys, frames, ink, cut, errs, warns)
+        ov["strings"] +=[{k: v for k, v in s.items() if not k.startswith("_") and k != "slot"} for s in sp["strings"]]
     # dwell over each unbroken stretch on screen: a label carried across a cut, or back-to-back recalls
     import render_check as RC
     for lb, end in RC.dwell_runs(ov["labels"]):   # one rule in both tools
@@ -763,6 +842,8 @@ def build(cut, render, shots_dir, epdir, only=None):
         m = next((x for x in reversed(merged) if x["text"] == s["text"] and x["kind"] == s["kind"] and abs(x["t1"] - s["t0"]) < 1e-3), None)
         if m:
             m["t1"] = s["t1"]
+            if s.get("hide"):    # S10C: a merged run keeps every shot's hide windows
+                m["hide"] = (m.get("hide") or []) + s["hide"]
         else:
             merged.append(dict(s))
     ov["strings"] = [s for s in merged if s["t1"] - s["t0"] >= 0.1 or s["kind"] not in ("title", "part")]   # no sub-0.1 s title slices where an idea boundary and a cut nearly meet
@@ -843,6 +924,10 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
         if not s["t0"] - hf <= t < s["t1"] - hf:   # first frame (General blinks at 24.07 s …) nor draws two stamps on one frame
             continue
         a = min(1.0, (t - s["t0"]) / TIMING["fade"]) if s.get("_fade") else 1.0
+        if s.get("hide"):     # S10C: corner_fade — the ring passes under this corner string
+            a *= hide_alpha(s, t)
+            if a <= 0:
+                continue
         slot = s["slot"]
         cap = {"title": STYLE["title_cap"], "part": STYLE["part_cap"]}.get(slot, STYLE["tag_cap"] if s["kind"] == "tag" else STYLE["stamp_cap"])
         if slot == "title" and s["kind"] == "tag":
@@ -1329,6 +1414,42 @@ def selftest():
     fl = {"t_in": round(t0, 3), "t_full": round(t0, 3) + 0.3, "t_out": t0 + 2, "_shot_end": False}
     T.check("carry blink: alpha 1 on the cut's first frame with half-frame slack (0 without)",
             alpha_of(cl, t0, 0.5 / 30) == 1.0 and alpha_of(cl, t0) == 0.0 and alpha_of(fl, t0, 0.5 / 30) == 0.0, [alpha_of(cl, t0, 0.5 / 30), alpha_of(fl, t0, 0.5 / 30)])
+    # S10C (R1b.q8 = B, D-145): overlay.corner_fade — the corner strings hide together while our cell's ring is near any of them
+    def cf_case(near, n=150, stamps=(("Day 15", 0, 5.0),), slots=("part", "stamp"), cut="lesson"):
+        ik = Ink(1920, 1080, cut); ik.fps = 30; ppu = 100 / (RIM_R["cell"] * RING_OUT)    # ring outer edge 100 px
+        fr = {i: {"anchors": {"cell": [0.2, 0.3] if near(i) else [0.8, 0.5]}, "px_per_unit": ppu} for i in range(n)}
+        sp = {"strings": [{"text": "Test · Part 1", "kind": "part", "t0": 0.0, "t1": 5.0, "slot": "part"},
+                          {"text": "Idea", "kind": "title", "t0": 0.0, "t1": 5.0, "slot": "title"}]
+              + [{"text": tx, "kind": "stamp", "t0": a, "t1": b, "slot": "stamp"} for tx, a, b in stamps]}
+        er, wr = [], []
+        corner_fade("X", sp, {"corner_fade": list(slots)}, {"t0": 0.0, "t1": n / 30}, list(range(n)), fr, ik, cut, er, wr)
+        return sp, er, wr, ik
+    sp, er, wr, ik = cf_case(lambda i: 30 <= i < 75)
+    hid = {s["kind"]: s.get("hide") for s in sp["strings"]}
+    T.check("corner_fade: the ring near the Part chip hides the Part chip AND the stamp together (1.0–2.5 s), not the title",
+            hid["part"] == [[1.0, 2.5]] and hid["stamp"] == [[1.0, 2.5]] and hid["title"] is None and not er, [hid, er])
+    s0 = sp["strings"][0]
+    T.check("corner_fade alpha: 0 inside, fades out over TIMING fade before, back in after",
+            hide_alpha(s0, 1.7) == 0.0 and abs(hide_alpha(s0, 0.85) - 0.5) < 1e-6 and hide_alpha(s0, 0.6) == 1.0 and abs(hide_alpha(s0, 2.65) - 0.5) < 1e-6
+            and hide_alpha(s0, 2.9) == 1.0, [hide_alpha(s0, x) for x in (0.6, 0.85, 1.7, 2.65, 2.9)])
+    sp2, er2, _, _ = cf_case(lambda i: 30 <= i < 45 or 55 <= i < 75)
+    T.check("corner_fade: two near spans under CORNER_MERGE_S apart are one hide (no flicker)", sp2["strings"][0].get("hide") == [[1.0, 2.5]], sp2["strings"][0].get("hide"))
+    _, er3, _, _ = cf_case(lambda i: 10 <= i < 120)
+    T.check("corner_fade: a hide over CORNER_MAX_S is an error (B2)", any("> 3.0 s" in e for e in er3), er3)
+    _, er4, _, _ = cf_case(lambda i: 30 <= i < 75, stamps=(("Day 15", 0, 2.0), ("Day 16", 2.0, 5.0)))
+    T.check("corner_fade: a stamp that changes inside the hide is an error (B2: no day change goes unseen)", any("changes inside" in e for e in er4), er4)
+    _, er5, _, _ = cf_case(lambda i: 30 <= i < 75, slots=("part", "tag"))
+    _, er6, _, _ = cf_case(lambda i: 30 <= i < 75, cut="short")
+    T.check("corner_fade: a non-corner slot or a Short cut is an error", any("slots must be" in e for e in er5) and any("slots must be" in e for e in er6), [er5, er6])
+    _, er7, wr7, _ = cf_case(lambda i: False)
+    T.check("corner_fade: a ring that never comes near warns (drop the field), hides nothing", not er7 and any("never reaches" in w for w in wr7), wr7)
+    pl = {"X": {"labels": [], "strings": [dict(s, hide=[[1.0, 2.5]]) for s in sp["strings"] if s["kind"] == "part"]}}
+    pb = corner_box(ik, "lesson", "part", "Test · Part 1")
+    def part_ink(t):
+        im = _I.new("RGBA", (1920, 1080), (0, 0, 0, 255)); compose(im, t, "X", pl, ik, "lesson", None, [])
+        return im.crop([int(v) for v in pb]).convert("L").getextrema()[1]
+    T.check("corner_fade draw: the Part chip is drawn in corner_box before the hide and gone inside it",
+            part_ink(0.2) > 0 and part_ink(1.7) == 0, [part_ink(0.2), part_ink(1.7)])
     T.done()
 
 
