@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: free (released by `Bio · Fix · Lesson S10 corner text`, 23 Dec 2026 03:00 IST, before CI green — owner order)
+- Build lock: Aaditya · `Bio · Build · L3F play files (part 3)` · 23 Dec 2026, 02:55 IST
 
 ## Now
 - **S1E01 Lesson v05 published (S10C, D-145)** (23 Dec): your pick B is in — in S10 the Part chip and day stamp fade out together while our cell's ring passes under them (~2.5 s), then come back. Overlay only: no frame re-rendered, look ids unchanged, General + Short untouched. A fresh G-Art passed it first round; G-Learn's v04 verdicts carry over (no words changed). On F:, Drive (captions, transcript, manifest — the videos are too big for the Drive connector) and its release. **L3F3 puts it in the app next.**
