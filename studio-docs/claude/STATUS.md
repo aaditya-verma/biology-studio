@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) (D-148, app v48, T31, lock released). Before: 23 Dec 2026 · Bio · Build · episode tools (EPT: tools take any episode, D-147, S1E08/11/13/15 scripts logged, lock released). Before: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Free (last: `Bio · Build · V5b placenta scenes (part 2)`, 23 Dec 2026)
+- Build lock: Aaditya · `Bio · Fix · Lesson v06 day stamp` · 23 Dec 2026, 20:47 IST
 
 ## Now
 - **App v48 — the placenta in 3D (V5b part 2, D-148)** (23 Dec): two new scenes, *Inside the placenta* (month 4 → term) and *The placental membrane* (four layers become two), and five new drills on the Ch 8 cards; tap a structure to see its name; phones show about four labels at a time. G-Sci, G-Learn, G-Eng, G-A11y pass; G-Art passes the pictures and waits only for your phone speed. **Your turn: T31** (~8 min, phone; step 1 first).

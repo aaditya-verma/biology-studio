@@ -2733,7 +2733,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Build · L3F play files (part 3)", "by": "Aaditya", "start": "2026-12-23 02:55", "end": "2026-12-23 04:30", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-l3f3p, not repo\\biology-studio; pre-commit hook on; lock lane, no GPU: browser checks --disable-gpu, no Blender); overnight owner mode; open run; start HEAD c774f06; waited on LOB then S10C for the lock; Lesson v05 published by S10C and on Release media-S1E01-lesson-v05 (18940923 bytes = local 720p)"}],
+   "runs": [{"chat": "Bio · Build · L3F play files (part 3)", "by": "Aaditya", "start": "2026-12-23 02:55", "end": "2026-12-23 04:30", "outcome": "done", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-l3f3p, not repo\\biology-studio; pre-commit hook on; lock lane, no GPU: browser checks --disable-gpu, no Blender); overnight owner mode; open run; start HEAD c774f06; waited on LOB then S10C for the lock; Lesson v05 published by S10C and on Release media-S1E01-lesson-v05 (18940923 bytes = local 720p)"}, {"chat": "Bio · Fix · Lesson v06 day stamp", "by": "Aaditya", "start": "2026-12-23 20:47", "outcome": "partial", "note": "lock lane, laptop, fresh clone repo\\bio-v06 at 1c5aecf (= origin/main), pre-commit hook on; overnight mode (owner: take recommended options, log them); overlay only, no GPU (S1E03 renders); open run"}],
    "run": {"on": "Code", "why": "takes the build lock: packs play files, runs the checks, pushes"}
   },
   {
