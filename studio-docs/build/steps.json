@@ -4110,24 +4110,26 @@
    "title": "S1E03 scenes — Notochord",
    "type": "Build",
    "chat": "Bio · Build · S1E03 scenes",
-   "status": "in progress",
+   "status": "done",
    "needs": ["S1E03P", "EPT"],
    "unblocks": ["S1E03R"],
    "lock": false,
-   "gates": {"G-Sci": "open", "G-Story": "open", "G-Art": "open", "G-A11y": "open"},
-   "check": null,
+   "gates": {"G-Sci": "pass", "G-Story": "pass", "G-Art": "pass", "G-A11y": "pass"},
+   "check": {"id": "T30", "state": "pass", "since": "2026-12-23", "note": "animatic OK (owner, 23 Dec 2026, in chat): go on to the final voice and Blender shots; no answers to the T30 questions were written down"},
    "decisions": ["D-099", "D-105", "D-107", "D-123"],
    "prompt": "S1E03V S1E03 scenes",
-   "log": "—",
+   "log": "23 Dec 2026 · S1E03V — final voice (Mary, 27 lines), word timings, 24 Blender shots, gate stills; finals queued, not started · G-Sci, G-Art, G-A11y pass on every still (fresh reviewers, 3 rounds); G-Story on the animatic · by Aaditya",
    "todo": [
-    "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
-    "Scenes: sc-E05.02.01 + S1E01 shots S14–S18 (new cameras, no new geometry)",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "DONE: animatic (T30 pass), final voice, General 3:10 + Short 0:52, 24 shots, stills through G-Sci, G-Art, G-A11y",
+    "Finals are in the queue, not started: S1E03R starts them, at night only (handoff\\s1e03v\\README.md)",
+    "Known art item for a later look pass (owner, 23 Dec 2026; not blocking): the notochordal plate looks thick, and it rounds into a rod instead of curling like a mat; the fix needs new geometry (disc.py)",
+    "Later look pass: the node ring renders white, not plum, on day-18 shots (shared ring code), so S04 uses a glow and no ring",
+    "For the lock lane: animatic player patch + shots.mjs (handoff\\s1e03v)"
    ],
    "inputs": [],
    "uses": ["gpu"],
    "est": {"chats": 2},
-   "runs": [{"chat": "Bio · Build · S1E03 scenes", "by": "Aaditya", "start": "2026-12-23 17:16", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-s1e03v, pre-commit hook on; GPU lane, no lock); open run; start HEAD 1de96b7; render queue idle, no runner alive"}],
+   "runs": [{"chat": "Bio · Build · S1E03 scenes", "by": "Aaditya", "start": "2026-12-23 17:16", "end": "2026-12-23 20:10", "outcome": "done", "note": "route A (Claude Code desktop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-s1e03v, pre-commit hook on; GPU lane, no lock); start HEAD 1de96b7; new builder disc_core only (I11-ok): 332 S1E01 look ids same before and after; test episode pass; finals queued, not started"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {
@@ -4145,7 +4147,8 @@
    "prompt": null,
    "log": "—",
    "todo": [
-    "Tentative: final voice (Mary) → timings → stills gate → queue Short, then General → mix, captions, overlay, renditions → sign → publish",
+    "Finals wait in the queue with their gates passed: start the runner at night, Short first; then host shots → mix, captions, overlay, renditions → sign → publish",
+    "Read handoff\\s1e03v\\README.md first: overlay checks from G-Sci and G-A11y, host plan, motion and flash checks on the finals",
     "Lower est.days as nights finish: the tracker counts them from today"
    ],
    "inputs": [],
