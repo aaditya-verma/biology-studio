@@ -4139,7 +4139,7 @@
    "title": "S1E03 render — Notochord",
    "type": "Build",
    "chat": "Bio · Build · S1E03 render",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["S1E03V", "R1b"],
    "unblocks": ["S1E03L", "S1E05R"],
    "lock": false,
@@ -4156,6 +4156,7 @@
    "inputs": [],
    "uses": ["gpu"],
    "est": {"chats": 2, "days": 3},
+   "runs": [{"chat": "Bio · Build · S1E03 render", "by": "Aaditya", "start": "2026-12-23 20:46", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-s1e03r, pre-commit hook on; GPU lane, no lock); open run; start HEAD bf7affc; 24 finals with both gates passed, queue started 22:27 IST, Short first, 720p; disks healthy, no disk errors in 3 days"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {
