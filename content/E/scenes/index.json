@@ -88,6 +88,30 @@
     21,
     112
    ]
+  },
+  {
+   "id": "sc-E08.04.01",
+   "title": "Inside the placenta",
+   "summary": "The placenta cut open, month 4 to term: villous trees hang from the fetal side into pools of the mother's blood, walls divide it into lobes, and the cord leaves off-centre.",
+   "cards": [
+    "E08.04.01"
+   ],
+   "days": [
+    112,
+    266
+   ]
+  },
+  {
+   "id": "sc-E08.04.02",
+   "title": "The placental membrane",
+   "summary": "One villus cut across, with the mother's blood around it: four layers lie between the two bloods early on, and only two in many villi from month 4.",
+   "cards": [
+    "E08.04.02"
+   ],
+   "days": [
+    28,
+    112
+   ]
   }
  ]
 }

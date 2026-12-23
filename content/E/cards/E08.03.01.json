@@ -11,7 +11,7 @@
   "text": "Describe how the chorion and the uterine lining change by month 3 to set up the placenta and membranes."
  },
  "body": {
-  "general": "Finger-like villi first cover the whole outer sac, the chorion [f1]. Near the embryo they keep growing: the bushy chorion frondosum [f2]. Elsewhere they fade, leaving the smooth chorion laeve by month 3 [f3]. The uterine lining, the decidua, has three parts [f4,f5,f6]. The decidua basalis, under the frondosum, forms the placenta with it [f5,f8]. The decidua capsularis covers the far side; the decidua parietalis lines the rest [f6]. Later the chorion laeve fuses with the parietalis, closing the uterine cavity [f7]. The amnion (inner sac) and chorion fuse as the amniochorionic membrane, which breaks in labour [f9,f10].",
+  "general": "Finger-like villi first cover the whole outer sac, the chorion [f1]. Near the embryo they keep growing: the bushy chorion frondosum [f2]. Elsewhere they fade, leaving the smooth chorion laeve by month 3 [f3]. The uterine lining, the decidua, has three parts [f4,f5,f6]. The decidua basalis, against the frondosum, forms the placenta with it [f5,f8]. The decidua capsularis covers the far side; the decidua parietalis lines the rest [f6]. Later the chorion laeve fuses with the parietalis, closing the uterine cavity [f7]. The amnion (inner sac) and chorion fuse as the amniochorionic membrane, which breaks in labour [f9,f10].",
   "mbbs": "Early on, villi cover the entire chorion [f1]. Villi at the embryonic pole keep growing and branching as the chorion frondosum [f2]. Those at the abembryonic pole degenerate, so by month 3 that side is the smooth chorion laeve [f3]. The decidua is the functional layer of the endometrium, shed at parturition [f4]. Over the frondosum lies the decidua basalis [f5]. Its compact layer of large, lipid- and glycogen-rich decidual cells, the decidual plate, is firmly bound to the chorion [f5,f11]. Over the abembryonic pole lies the decidua capsularis; the rest is the decidua parietalis [f6]. As the sac grows, the capsularis stretches and degenerates [f7]. The chorion laeve then fuses with the decidua parietalis, obliterating the uterine cavity [f7]. Only the frondosum takes part in exchange; with the decidua basalis it forms the placenta [f8]. Amnion and chorion fuse as the amniochorionic membrane, obliterating the chorionic cavity [f9]."
  },
  "facts": [
@@ -126,7 +126,7 @@
     "Amnion and chorion laeve"
    ],
    "answer": 0,
-   "why": "The placenta has a fetal part (chorion frondosum) and a maternal part (the decidua basalis beneath it).",
+   "why": "The placenta has a fetal part (chorion frondosum) and a maternal part (the decidua basalis, right against it).",
    "tests": "objective",
    "refutes": "m1"
   },
@@ -153,7 +153,39 @@
     "Amnion"
    ],
    "answer": 0,
-   "why": "The capsularis covers the far side; the basalis lies under the bushy chorion and the parietalis lines the rest of the uterus.",
+   "why": "The capsularis is the thin layer stretched over the sac's smooth side, between the sac and the uterine cavity.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "Label the three pinned layers around the sac.",
+   "show": {
+    "day": 56,
+    "view": "cut"
+   },
+   "pins": [
+    {
+     "at": "capsularis",
+     "answer": 1
+    },
+    {
+     "at": "basalis",
+     "answer": 0
+    },
+    {
+     "at": "parietalis",
+     "answer": 2
+    }
+   ],
+   "options": [
+    "Decidua basalis",
+    "Decidua capsularis",
+    "Decidua parietalis",
+    "Chorion laeve"
+   ],
+   "alt": "The uterus cut open, week 8. Pin 1: a thin layer under the sac, with an empty space beyond it. Pin 2: a thick layer above the bushy villi. Pin 3: the lining across that empty space.",
+   "why": "The basalis lies against the bushy chorion, where the placenta forms. The capsularis covers the smooth side of the sac, and the parietalis lines the rest of the uterus.",
    "tests": "objective"
   }
  ],
@@ -166,7 +198,7 @@
   },
   {
    "id": "r2",
-   "q": "Which decidua lies under the bushy chorion?",
+   "q": "Which decidua lies against the bushy chorion?",
    "a": "The decidua basalis; with the bushy chorion it forms the placenta [f5,f8]."
   },
   {
@@ -188,40 +220,12 @@
   "date": "21 Nov 2026"
  },
  "review": {
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "m1": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 7, batch A)). Pass."
-  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5b2 G-Sci reviewer agent (round 1 + delta round 2)",
+   "date": "23 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -267,14 +271,43 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 7, batch A)). Pass."
+   "notes": "V5b part 2 (Try it + 3D drills): facts, misconceptions, adult and clinical unchanged; every pin, frame and drill answer checked against the scene geometry on its show day. Round 1 findings (drill why, wording, scene facts) fixed and re-read in round 2."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "V5b2 G-Learn + G-A11y reviewer agent (round 1 + delta round 2)",
+   "date": "23 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok",
+    "q4": "ok"
+   },
+   "notes": "V5b part 2: no earlier question or why settles a later drill in array order (D-065). Round 1 must-fixes (q3 why, frame texts, q5 before q4, plain wording) applied and re-read in round 2."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "role": "QA",
+   "agent": "V5b2 G-Learn + G-A11y reviewer agent (round 1 + delta round 2)",
+   "date": "23 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -282,7 +315,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "V5b part 2: alts ≤ 40 words, item texts ≤ 25, match the pictures and never name the answer; keyboard run on desktop; 125 % text at 390 and 1280 px without overflow. Touch not tried by hand."
   }
  },
  "log": [
@@ -460,6 +493,20 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "23 Dec 2026",
+   "ev": "V5b part 2: Try it = sc-E08.03.01 (day 56) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5b placenta scenes (part 2)"
+  },
+  {
+   "date": "23 Dec 2026",
+   "ev": "V5b part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, round 2); status draft → reviewed",
+   "by": "Lead engineer · Bio · Build · V5b placenta scenes (part 2)"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E08.03.01",
+  "day": 56
+ }
 }

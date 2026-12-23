@@ -4,7 +4,7 @@
 Writes content/E/scenes/sc-E08.03.01.json: the uterus cut open on a lengthwise plane, week 3 → month 4 — the deciduae, the chorion (frondosum vs
 laeve), the amnion filling the chorionic cavity, the embryo/fetus, the connecting stalk becoming the cord, the yolk sac. Segment mode (placenta organ):
 fetal vs maternal tissue. Facts: claude/drafts/v5-scene-facts-draft.md rows F1–F5 (own words, book sections cited); owner answer Q8 (D-143): month 4
-shows the capsularis thinned and approaching the parietalis, not fused — the fused state is "later in pregnancy", no date.
+shows the capsularis thinned and approaching the parietalis, not fused; the book's Fig 8.10B shows the cavity closed by the end of month 3, R10 ch7 later (closing slowly, closed in its week-22 drawing) — stated in a fact + a disclaimer (book vs Tier 2, so no ⚑).
 
 Coordinates are [x, z] in the cut plane, in mm (1 unit = 1 mm): + x = the embryo's cranial side, + z = its dorsal side and the implantation site
 (decidua basalis) above. Shells (`revolve`) turn about the z axis through the sac's centre; the embryo, stalk/cord and yolk sac are slabs.
@@ -249,7 +249,7 @@ OUTLINES = [
     ("yolk", "yolk", "slab", True, "centroid", False),
     ("yolk-stalk", "yolk", "slab", True, 0.5, False),
 ]
-DEPTH = {"embryo": 0.42, "cord": 0.5, "vessels": 0.56, "gut": 0.62, "yolk": 0.8, "yolk-stalk": 0.6}
+DEPTH = {"embryo": 0.42, "cord": 0.5, "vessels": 0.59, "gut": 0.62, "yolk": 0.8, "yolk-stalk": 0.6}
 
 
 def keys_for(oid):
@@ -287,7 +287,7 @@ def scene():
               "v_lv_len": round(KEY[d]["gl"] / VL, 3), "v_lv_den": {21: 0.9, 35: 0.7, 56: 0.3, 84: 0, 112: 0}[d]} for d in DAYS}
     cite21 = "E08.03, E04 · R08 CS9"
     return {
-        "spec": 1, "id": "sc-E08.03.01", "version": 1, "book": "E",
+        "spec": 1, "id": "sc-E08.03.01", "version": 2, "book": "E",
         "cards": ["E08.03.01", "E08.05.01"],
         "title": "The sac in the uterus",
         "summary": "The uterus cut open, week 3 to month 4: the bushy and smooth chorion, the three deciduae, the amnion filling the sac, and the stalk becoming the cord.",
@@ -306,7 +306,7 @@ def scene():
             {"id": "decidua", "token": "s-placenta-maternal", "label": "Decidua"},
             {"id": "chorion", "token": "s-placenta-fetal", "ring": True, "label": "Chorion + villi"},
             {"id": "amnion", "token": "s-placenta-fetal", "opacity": 0.3, "label": "Amnion"},
-            {"id": "embryo", "token": "s-placenta-fetal", "label": "Embryo / fetus"},
+            {"id": "embryo", "token": "s-placenta-fetal", "shade": "light", "label": "Embryo / fetus"},
             {"id": "yolk", "token": "s-placenta-fetal", "opacity": 0.8, "label": "Yolk sac"},
             {"id": "cord", "token": "s-placenta-fetal", "label": "Stalk / cord"},
             {"id": "vessels", "token": "s-placenta-fetal-blood", "label": "Cord vessels"},
@@ -354,8 +354,10 @@ def scene():
              "cite": "E15.07 · R05ge (D-074 b)", "mark": "⚑"},
             {"text": "By the end of month 3 the amnion meets the chorion (the amniochorionic membrane), so the chorionic cavity is gone.", "cite": "E08.03, E08.05", "mark": "✔"},
             {"text": "Once the vitelline structures and allantois regress, the cord carries two arteries and one vein in Wharton jelly.", "cite": "E08.05", "mark": "✔"},
-            {"text": "By month 4 the growing sac has stretched the decidua capsularis thin, bringing the chorion laeve close to the parietalis. Later in pregnancy the capsularis degenerates and the laeve fuses with the parietalis, closing the uterine cavity (the book gives no date).",
+            {"text": "By month 4 the growing sac has stretched the decidua capsularis thin, bringing the chorion laeve close to the parietalis. Later the capsularis degenerates and the laeve fuses with the parietalis, closing the uterine cavity.",
              "cite": "E08.03", "mark": "✔"},
+            {"text": "When the uterine cavity closes: the book's figure shows it closed by the end of month 3; another textbook has it closing slowly as the capsularis fuses with the parietalis, closed in its week-22 drawing. Drawn still open here.",
+             "cite": "E08.03 · R10 ch7 p108, p111 (D-148)", "mark": "✔"},
             {"text": "Fetal length here is the crown–rump length at the end of the week band: ≈ 8 cm at week 12.", "cite": "E08.01 Tbl 8.1 · R05li", "mark": "✔✔"},
             {"text": "At week 16 the crown–rump length is ≈ 14 cm.", "cite": "E08.01 Tbl 8.1", "mark": "✔"},
         ],
@@ -370,7 +372,7 @@ def scene():
             "uterus drawn round, cut in half, implantation site at the top",
             "embryo, cord and yolk sac drawn as flat pieces; body shape simplified",
             "cord vessels (two arteries, one vein) drawn as one band; the umbilical ring is not marked",
-            "the chorion laeve fuses with the decidua parietalis later in pregnancy (no date in the book)",
+            "uterine cavity drawn still open at weeks 12 and 16; the book's figure shows it closed by the end of month 3",
             "the canal through the umbilical ring and the cord's coiling not shown",
         ],
         "stills": DAYS,

@@ -52,12 +52,14 @@ const STR={
     guides:'Guides', sheet:'Controls', sheetShow:'Show controls', sheetHide:'Hide controls',   // V4 (V4.q1): the controls sheet on phone + tablet portrait
     labels:'Labels', cut:'Cut', cutAxis:'Cut direction', cutAxes:{x:'Cross-section',y:'Lengthwise'}, cutAt:'Cut position',
     views:{three:'3/4 view',top:'From the back',side:'From the side',cut:'Face the cut',reset:'Reset'},
+    viewsO:{top:'From above',side:'Face the cut'},   // V5b part 2: scenes with no embryo (scene-spec §3 `orient`)
     zoom:'Zoom', zoomIn:'Zoom in', zoomOut:'Zoom out',
     resetChip:'Reset view', resetT:'Back to the start view (0)', moved:'View moved', resetDone:'View reset',   // VPZ (D-136)
     hintMouse:'Drag to turn · right-drag or Shift+drag to move · scroll to zoom where you point · double-click to zoom in · hover to name a structure · keys: [ ] day, Space play, arrows turn, Shift+arrows move, + − zoom, 0 reset, L labels, C cut.',
     hintMouseLoft:'Drag to turn · right-drag or Shift+drag to move · scroll to zoom where you point · double-click to zoom in · hover to name a structure · keys: [ ] day, Space play, arrows turn, Shift+arrows move, + − zoom, 0 reset, L labels.',   // V5a part 2: a loft scene has no cut (G-A11y)
     hintTouch:'Drag to turn · pinch to zoom · two fingers to move · double-tap to zoom in (on empty space: reset).',
     gizmo:'Axis key: Cr cranial (head), Cd caudal (tail), D dorsal (back), V ventral (belly), L left, R right of the embryo.',
+    gizmoO:o=>'Direction key: '+o.up+' is up, '+o.down.toLowerCase()+' is down.', illus:'size illustrative',   // V5b part 2 (Q9): the scale bar of a structure with no cited size
     axes:{cranial:'Cranial',caudal:'Caudal',dorsal:'Dorsal',ventral:'Ventral',left:'Left',right:'Right'},
     drillT:'Turn it to look closer', turnGroup:'Turn the view', turnShort:'Turn', turn:{l:'Turn left',r:'Turn right',u:'Tilt up',d:'Tilt down'}, dReset:'Start view',
     masked:'Day ? · stage ? · size ?', lost:'The 3D stopped: the browser took back the graphics.', relaunch:'Restart 3D',
@@ -68,6 +70,7 @@ const STR={
     measuring:n=>'Measuring '+n+'…', measStep:(n,t)=>'Step '+n+' of '+t+' — wait for Done', measReady:'Done — Copy now', measStopped:m=>'Stopped early: '+(m==='left'?'you left the scene':m)+' — paste this too.', measDone:'Done — tap Copy and paste this into the chat.',
     discLine:d=>d.slice(0,2).join(' · ')+(d.length>2?' · +'+(d.length-2)+'\u00a0more':''), discShort:d=>d[0]+(d.length>1?' · +'+(d.length-1)+'\u00a0more':''), discT:'Simplified on purpose', termsT:'Terms (conventions, not book facts)',   // discShort: stages under 300 px tall (L1F)
     cutText:(axis,at)=>'Cut at '+Math.round((at+1)*50)+' % from the '+(axis==='x'?'caudal end':'right side'),
+    viewTextO:(el,o,off=0)=>{const n=t=>t.toLowerCase();return 'Viewed '+(el>70?'from above'+(o?', onto the '+n(o.up):''):el<-70?'from below'+(o?', onto the '+n(o.down):''):(off<60?'onto the cut face':off>120?'from behind':'from the side')+(el>20?', from above':el<-20?', from below':''))+(o&&Math.abs(el)<=70?'; '+n(o.up)+' at the top':'')+'.';},   // off = degrees turned from the cut face
     viewText:(az,el,cut)=>{const a=((az%360)+540)%360-180,side=Math.abs(a+90)<45?'the right side':Math.abs(a-90)<45?'the left side':Math.abs(a)<45?'the head end':'the tail end';
       const r=az*Math.PI/180,u=-Math.cos(r),rt=-Math.sin(r),head=Math.abs(u)>=Math.abs(rt)?(u>0?'top':'bottom'):(rt>0?'right':'left');   // where the head end points on screen in a view from above or below (G-A11y)
       return 'Viewed from '+(el>70?'the back (dorsal), head end at the '+head+' of the picture':el<-70?'the belly (ventral)':side+(el>20?', from above':el<-20?', from below':''))+(cut&&cut.on?'; cut '+(cut.axis==='x'?'across':'lengthwise'):'')+'.';}},
@@ -238,7 +241,7 @@ const STR={
     tryT:'Try it', tryLead:'Turn it and scrub the days. Open full 3D to slice it.', openFull:'Open full 3D', watchT:'Watch it', soon:'Coming soon', watchSoon:'No finished episode shows this card yet.', trySoon:'No 3D for this card yet — it comes with a later 3D build.',
     checkT:'Check', checkLead:n=>n+' questions on this card’s objective. Get them all right to mark it Understood.', checkStart:'Start the Check', checkAgain:'Try the Check again',
     qOf:(i,n)=>'Question '+i+' of '+n, right:'Right.', wrong:'Not quite.', rightWas:t=>'The right answer: '+t, next:'Next question', finish:'See result',
-    dr:{names:{rotate:'Rotate to match',day:'Which day is this?',frames:'Order the frames',label:'Label it',folded:'Folded or not?',trace:'Trace a cell'},
+    dr:{names:{rotate:'Rotate to match',day:'Which day is this?',frames:'Order the frames',label:'Label it',folded:'Which is it?',trace:'Trace a cell'},
       traceHint:'Move the day (slider, ◀ ▶ or Play) and follow the marked cell. Turn the 3D to look closer. Then choose where it ends up.',   // V3 (D-075)
       alt:'Describe the picture', altMany:'Describe the pictures', pic:l=>'Picture '+l, inCheck:'The 3D is in the Check below while you answer.', toCheck:'Go to the question',
       beside:'Use the 3D for this question — turn it to look closer.', target:'Target view', targetAlt:t=>'Target view: '+t, checkView:'Check my view',

@@ -1,7 +1,7 @@
 {
  "spec": 1,
  "id": "sc-E08.03.01",
- "version": 1,
+ "version": 2,
  "book": "E",
  "cards": [
   "E08.03.01",
@@ -116,6 +116,7 @@
   {
    "id": "embryo",
    "token": "s-placenta-fetal",
+   "shade": "light",
    "label": "Embryo / fetus"
   },
   {
@@ -294,7 +295,7 @@
      "id": "vessels",
      "layer": "vessels",
      "solid": "slab",
-     "depth": 0.56,
+     "depth": 0.59,
      "anchor": 0.46,
      "keys": {
       "21": [[-1.992,0.449],[-2.104,0.545],[-2.213,0.648],[-2.314,0.76],[-2.404,0.884],[-2.478,1.021],[-2.529,1.17],[-2.548,1.328],[-2.534,1.487],[-2.487,1.638],[-2.417,1.775],[-2.336,1.902],[-2.25,2.023],[-2.16,2.139],[-2.067,2.254],[-1.973,2.366],[-1.878,2.477],[-1.783,2.587],[-1.687,2.697],[-1.593,2.807],[-1.499,2.918],[-1.406,3.029],[-1.317,3.142],[-1.231,3.256],[-1.151,3.374],[-1.08,3.494],[-1.027,3.619],[-0.992,3.75],[-0.977,3.886],[-0.98,4.023],[-1.0,4.159],[-1.034,4.295],[-1.078,4.432],[-0.952,4.472],[-0.907,4.332],[-0.871,4.185],[-0.848,4.034],[-0.845,3.88],[-0.862,3.726],[-0.902,3.576],[-0.963,3.434],[-1.039,3.303],[-1.124,3.18],[-1.212,3.061],[-1.304,2.946],[-1.398,2.833],[-1.492,2.722],[-1.587,2.611],[-1.683,2.501],[-1.778,2.391],[-1.872,2.281],[-1.965,2.17],[-2.056,2.058],[-2.144,1.944],[-2.227,1.828],[-2.302,1.709],[-2.365,1.588],[-2.404,1.461],[-2.417,1.33],[-2.4,1.2],[-2.358,1.074],[-2.293,0.955],[-2.212,0.843],[-2.118,0.74],[-2.016,0.643],[-1.906,0.55]],
@@ -569,8 +570,13 @@
    "mark": "✔"
   },
   {
-   "text": "By month 4 the growing sac has stretched the decidua capsularis thin, bringing the chorion laeve close to the parietalis. Later in pregnancy the capsularis degenerates and the laeve fuses with the parietalis, closing the uterine cavity (the book gives no date).",
+   "text": "By month 4 the growing sac has stretched the decidua capsularis thin, bringing the chorion laeve close to the parietalis. Later the capsularis degenerates and the laeve fuses with the parietalis, closing the uterine cavity.",
    "cite": "E08.03",
+   "mark": "✔"
+  },
+  {
+   "text": "When the uterine cavity closes: the book's figure shows it closed by the end of month 3; another textbook has it closing slowly as the capsularis fuses with the parietalis, closed in its week-22 drawing. Drawn still open here.",
+   "cite": "E08.03 · R10 ch7 p108, p111 (D-148)",
    "mark": "✔"
   },
   {
@@ -619,7 +625,7 @@
   "uterus drawn round, cut in half, implantation site at the top",
   "embryo, cord and yolk sac drawn as flat pieces; body shape simplified",
   "cord vessels (two arteries, one vein) drawn as one band; the umbilical ring is not marked",
-  "the chorion laeve fuses with the decidua parietalis later in pregnancy (no date in the book)",
+  "uterine cavity drawn still open at weeks 12 and 16; the book's figure shows it closed by the end of month 3",
   "the canal through the umbilical ring and the cord's coiling not shown"
  ],
  "stills": [

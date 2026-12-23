@@ -24,7 +24,7 @@ Tracer (T drill): lateral-plate cell → somatopleure (body wall) or splanchnopl
 | F2 | wk 5 (day 35) | CS14/15 | ≈ 7–10 mm | 3 things through the umbilical ring | primitive umbilical ring: connecting stalk (allantois, 2 arteries, 1 vein), yolk stalk + vessels, cavity canal | `[E08.05]` | — | ✔ |
 | F3 | wk 8 (day 56) | CS23 | CRL 28–30 mm | — | primitive cord; gut loops in the cord (from wk 6); frondosum bushy, laeve thinning; amnion expanding | `[E08.05, E08.01 · R05gr, R08]` | Hernia present: R05gr counts on the LMP clock (week 8 here ≈ 10 weeks of pregnancy); why it herniates: ⚑ D-074 (b), decided b2 ("the gut outgrows the abdomen") — label wording | ✔✔ hernia (both clocks stated) · ⚑ D-074 b (label) |
 | F4 | wk 12 (end month 3) | — | CRL ≈ 8 cm | cavity count 1 (chorionic cavity gone) | amnion meets chorion (amniochorionic membrane); chorion laeve smooth; gut back in abdomen; cord 2 A + 1 V in Wharton jelly | `[E08.03, E08.05, E08.01 · R05gr]` | R05gr: return is a spread (≈ 9–12 wk GA), book wk 12 = late end — no new ⚑ (ch08 §1) | ✔✔ return · ✔ rest |
-| F5 | month 4 (wk 16) | — | CRL ≈ 14 cm | — | capsularis thinned, laeve nearing parietalis; uterine cavity closing | `[E08.03]` | **Book gives no date for the capsularis–parietalis fusion** | **≈ → answered (Q8): not fused at month 4; fused state "later in pregnancy", no date** |
+| F5 | month 4 (wk 16) | — | CRL ≈ 14 cm | — | capsularis thinned, laeve nearing parietalis; uterine cavity closing | `[E08.03]` | Corrected 23 Dec 2026: the caption of Fig 8.10B shows the uterine cavity closed by the end of month 3; R10 ch7 has it closing slowly as the capsularis fuses with the parietalis, closed in its week-22 drawing, capsularis gone by 22–24 weeks | ✔ drawn not fused, sources differ stated (owner, D-148 a; Moore + Larsen are Tier 2, so no ⚑) |
 
 Cord x-cut (L drill): 2 arteries + 1 vein `[E08.05]` ✔; single umbilical artery ~1 in 200 ✔✔ (R05bf) — card only.
 
@@ -58,7 +58,7 @@ IgG crossing (card, not scene) ✔✔ R05bb/bc.
 **Q5 — S-A first key.** Day 17 sits on the CS7/CS8 border with book sizes 0.4 vs 1.25 mm. **Rec: start S-A (and S-C) at day 18** (CS8, ≈ 1.25 mm, book figure + R08 agree); the three strips are already there.
 
 ## Owner questions for V5b (recommendation first) — **answered as recommended** (owner, Desk, 22 Dec 2026, D-143)
-8. **Q8 ≈ — capsularis meets parietalis.** No book date. **Rec:** month 4 shows the capsularis thinned and approaching, not fused; label the fused state "later in pregnancy" with no date until a Tier 1 source is found.
+8. **Q8 ≈ — capsularis meets parietalis.** ~~No book date.~~ (Wrong — Fig 8.10B: end of month 3; D-148.) **Rec:** month 4 shows the capsularis thinned and approaching, not fused; label the fused state "later in pregnancy" with no date until a Tier 1 source is found.
 9. **Q9 ≈ — placenta size before term and membrane thickness.** No book or Tier 1 number read. **Rec:** draw month 4–5 placenta and the membrane layers with "size illustrative" (B2 distortion label); exact bar only for the term disc (15–25 cm); research to-do: an open Tier 1 placental morphometry source.
 
 ## Gates

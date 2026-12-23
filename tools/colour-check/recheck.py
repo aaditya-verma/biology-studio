@@ -33,6 +33,7 @@ THEMES = {
 # EDIT (V5b): segment tokens = app.css --s-<organ>-<seg> (fill, light edge). Dark edges = the fills (as the germ tokens).
 SEGMENTS = {'placenta': {'fetal': ('#8FD3C8', '#2C7268'), 'fetal-blood': ('#5B8FE0', '#2F5FAF'),
                          'maternal': ('#F2B48C', '#9A5320'), 'maternal-blood': ('#E5484D', '#B02A30')}}
+SHADES = {'light': (255, 0.45), 'dark': (0, 0.35)}   # V5b part 2: EDIT = SHADE in 14-scene3d.mjs + .sh-light / .sh-dark in app.css (scene-spec §5)
 STAGE = '#14161A'   # .stage-dark (D-036): the 3D stage in both themes
 LIMITS = {'edge': 3.5, 'accent-text': 4.5, 'line-strong': 3.0, 'muted': 4.5, 'ink': 4.5, 'heat': 4.5, 'de_pair': 15.0}
 
@@ -142,6 +143,13 @@ def run(themes=THEMES):
                     d = de00(seen(acc, v), seen(f, v))
                     if d < worst[0]: worst = (d, k, v)
         r['de_accent_worst'] = {'de': round(worst[0], 1), 'fill': worst[1], 'vision': worst[2]}
+        r['shades'] = {}   # V5b part 2: a shaded layer still stands off the stage, and stays nearer its own segment than any other (hue keeps its meaning)
+        for k, (f, e) in segs.items():
+            for sh, (to, m) in SHADES.items():
+                h = '#%02X%02X%02X' % tuple(round(int(f[i:i + 2], 16) * (1 - m) + to * m) for i in (1, 3, 5))
+                own, other = de00(seen(h, 'normal'), seen(f, 'normal')), min(de00(seen(h, 'normal'), seen(c[0], 'normal')) for j, c in segs.items() if j != k)
+                r['shades'][f'{k} {sh}'] = {'fill': h, 'on_stage': round(contrast(h, STAGE), 2), 'de_own': round(own, 1), 'de_other': round(other, 1)}
+                if k == 'fetal' and (contrast(h, STAGE) < LIMITS['edge'] or own >= other): fails.append(f"segment {org}-{k} {sh}: {r['shades'][f'{k} {sh}']}")   # only fetal layers use shades today
         out['segments'][org] = r
     return out, fails
 

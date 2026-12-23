@@ -37,6 +37,7 @@ const PATTERNS = {
 const PAT_BY_NAME = { rings: PATTERNS.epi, bars: PATTERNS.hypo, hatch: PATTERNS.meso, lines: PATTERNS.endo, cross: PATTERNS.crest, speck: PATTERNS.ctx,
   dots: (g, ink) => { g.fillStyle = ink; for (let y = 4; y < 64; y += 8) for (let x = 4; x < 64; x += 8) { g.beginPath(); g.arc(x, y, 1.5, 0, 7); g.fill(); } },
   wave: (g, ink) => { g.strokeStyle = ink; g.lineWidth = 1.5; for (let y = 6; y < 64; y += 12.8) { g.beginPath(); for (let x = 0; x <= 64; x += 2) g.lineTo(x, y + 3 * Math.sin(x / 64 * 4 * Math.PI)); g.stroke(); } } };
+const SHADE = { light: [1, 0.45], dark: [0, 0.35] };   // EDIT: mix toward white / black — keep in step with .sh-light / .sh-dark (app.css) and tools/colour-check
 export function readTokens(el) {
   const cs = getComputedStyle(el), v = k => cs.getPropertyValue(k).trim();
   const T = {};
@@ -81,7 +82,7 @@ function clipGe(pts, axis, c) {
   return out;
 }
 function ccw(pts) { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return a > 0 ? pts : pts.slice().reverse(); }
-const PW = 0.6;   // EDIT: world units per pattern tile (4 periods → one period ≈ 0.15 units = 15 µm)
+let PW = 0.6;   // set per scene by build() (units.pattern_mm, V5b part 2) — EDIT: world units per pattern tile (4 periods → one period ≈ 0.15 units = 15 µm)
 /* prism from a closed outline; side faces lying on the cut line go to group 1 (opaque "cap" — G-Art: the slice must read) */
 function prismGeometry(poly, z0, z1, cut) {
   const n = poly.length, pos = [], uv = [], cap = [], capUv = [];
@@ -115,6 +116,11 @@ export function keyState(scene, day) {
   const lin = span > 0 ? (d - a.day) / span : 0;
   const fa = a.fit_mm ?? scene.camera.fit_mm, fb = b.fit_mm ?? scene.camera.fit_mm;
   return { day: d, u, lin, a, b, params: p, size_mm: lerp(a.size_mm, b.size_mm, u), fit_mm: lerp(fa, fb, u) };
+}
+/* V5b part 2 (Q9): true when the scale bar may not show a number — what is drawn has no cited size at this day (spec §4 `drawn`) */
+export function illustrative(scene, day) {
+  const at = scene.days.find(k => Math.abs(k.day - day) < 0.05), s = keyState(scene, day);
+  return (at ? [at] : [s.a, s.b]).some(k => k.drawn === 'illustrative');
 }
 /* angle (degrees) between two camera orientations (orbit camera, world up = dorsal): view direction AND screen roll count (rotate drills, card-spec §2a) */
 export function viewAngle(az1, el1, az2, el2) {
@@ -271,7 +277,7 @@ export function loftShapes(scene, part, day) {   // every drawn piece + space at
   const out = [];
   for (const ol of part.outlines || []) {
     const pts = loftShapeAt(scene, ol, day); if (!pts) continue;
-    out.push({ id: ol.id, layer: ol.layer, pts, draw: ol.draw !== false, mirror: !!ol.mirror, anchor: ol.anchor ?? 'centroid' });
+    out.push({ id: ol.id, layer: ol.layer, pts, draw: ol.draw !== false, mirror: !!ol.mirror, anchor: ol.anchor ?? 'centroid', clear: ol.cap === 'clear', open: ol.cap === 'open', surround: !!ol.surround, rise: ol.rise_mm > 0 ? ol.rise_mm / scene.units.mm_per_unit : 0 });
   }
   return out;
 }
@@ -327,6 +333,14 @@ function revolveGeo(pts, sweepDeg, segs) {   // indexed (smooth shells); group 0
   g.computeVertexNormals();
   return g;
 }
+function revolveEdges(pts, sweepDeg, segs) {   // V5b part 2: a revolve's edge lines straight from its profile (EdgesGeometry took most of a day step on these shells): the cut outlines + a ring at every corner over 35°; no line along the axis, where the two cut faces only meet
+  const out = [], n = pts.length, full = sweepDeg >= 360, sw = THREE.MathUtils.degToRad(Math.min(360, sweepDeg)), on = p => Math.abs(p[0]) < 1e-4, seg = (p, f, q, g) => out.push(p[0] * Math.cos(f), p[0] * Math.sin(f), p[1], q[0] * Math.cos(g), q[0] * Math.sin(g), q[1]);
+  if (!full) for (const f of [0, sw]) for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; if (!(on(p) && on(q))) seg(p, f, q, f); }
+  for (let i = 0; i < n; i++) { const a = pts[(i + n - 1) % n], p = pts[i], b = pts[(i + 1) % n]; if (on(p)) continue;
+    const u = [p[0] - a[0], p[1] - a[1]], w = [b[0] - p[0], b[1] - p[1]], l = Math.hypot(...u) * Math.hypot(...w); if (!l || (u[0] * w[0] + u[1] * w[1]) / l > Math.cos(THREE.MathUtils.degToRad(35))) continue;
+    for (let j = 0; j < segs; j++) seg(p, j / segs * sw, p, (j + 1) / segs * sw); }
+  return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+}
 function sacSlabGeo(pts, h) {   // the loft slab turned so the section lies in the x–z plane and the thickness runs along y
   const g = loftSlab(pts, -h, h), a = g.attributes.position;
   for (let i = 0; i < a.count; i++) { const x = a.getX(i); a.setX(i, a.getY(i)); a.setY(i, x); }
@@ -357,6 +371,21 @@ function tuftGeo() {   // one tuft along +y, length 1: a stem, two side branches
     c.applyMatrix4(m); pos.push(...c.attributes.position.array); nor.push(...c.attributes.normal.array); uv.push(...c.attributes.uv.array); c.dispose(); }
   TUFT = new THREE.BufferGeometry(); TUFT.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); TUFT.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); TUFT.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   return TUFT;
+}
+
+let TREE = null;
+function treeGeo() {   // V5b part 2: a villous tree along +y, length 1 — stem, 4 branches spread round it, 2 twigs on each + a tip (≈ 150 triangles)
+  if (TREE) return TREE;
+  const pos = [], nor = [], uv = [], up = new THREE.Vector3(0, 1, 0);
+  const seg = (a, b, r0, r1, n) => { const d = b.clone().sub(a), L = d.length(), c = new THREE.CylinderGeometry(r1, r0, L, n, 1, true).toNonIndexed();
+    c.applyMatrix4(new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(up, d.normalize()), new THREE.Vector3(1, 1, 1)));
+    pos.push(...c.attributes.position.array); nor.push(...c.attributes.normal.array); uv.push(...c.attributes.uv.array); c.dispose(); };
+  const at = (r, f, y) => new THREE.Vector3(r * Math.cos(f), y, r * Math.sin(f));
+  seg(at(0, 0, 0), at(0, 0, 0.55), 0.06, 0.045, 6); seg(at(0, 0, 0.55), at(0.02, 1, 1), 0.045, 0.025, 5);
+  for (let i = 0; i < 4; i++) { const f = i * 2.4, y0 = 0.22 + 0.15 * i, a = at(0.02, f, y0), b = at(0.17, f, y0 + 0.17);   // EDIT: branch spread + rise
+    seg(a, b, 0.036, 0.028, 5); seg(b, at(0.27, f + 0.35, y0 + 0.23), 0.028, 0.02, 4); seg(b, at(0.2, f - 0.4, y0 + 0.34), 0.028, 0.02, 4); }
+  TREE = new THREE.BufferGeometry(); TREE.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); TREE.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); TREE.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return TREE;
 }
 
 /* ---------- tracer (spec §6, V3): where the marked cell is at a day. Path keys {day, x, y, in}: x, y = shares of the disc's half-length /
@@ -411,9 +440,14 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 400); cam.up.set(0, 0, 1);
   const V = { scene: null, day: 0, layersOn: {}, cut: { on: false, axis: 'y', at: -0.3 }, az: -90, el: 55, zoom: 1, tgt: [0, 0, 0], fitU: 6,
     T: null, mats: {}, edgeMats: {}, objs: [], anchors: {}, dirty: true, w: 1, h: 1, cont: false, raf: 0, onFrame: null,
-    ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], front: new Set(), trace: null, tracer: null, opac: {} };
+    ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], front: new Set(), trace: null, tracer: null, opac: {}, hull: {}, hullK: {} };
 
-  function tokenOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId), t = L ? L.token : 'guide'; if (/^s-/.test(t)) segTok(t); return V.T[t] ? t : 'guide'; }
+  function tokenOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId), t = L ? L.token : 'guide'; if (/^s-/.test(t)) segTok(t); if (!V.T[t]) return 'guide';
+    if (!L || !(L.shade || L.pattern)) return t;
+    const k = t + '~' + (L.shade || '') + '~' + (L.pattern || '');   // V5b part 2 (spec §5): the segment's own hue, lighter or darker, with another pattern
+    if (!V.T[k]) { const c = new THREE.Color(), b = new THREE.Color(), m = SHADE[L.shade]; c.setStyle(V.T[t].fill, THREE.LinearSRGBColorSpace); if (m) c.lerp(b.setScalar(m[0]), m[1]);   // mixed on the plain sRGB values, as CSS color-mix does for the swatch
+      V.T[k] = { ...V.T[t], fill: '#' + c.getHexString(THREE.LinearSRGBColorSpace), pat: L.pattern || V.T[t].pat }; }
+    return k; }
   function segTok(t) {   // V5b (D-125 e): a segment token, read off the stage on first use (setTokens starts V.T afresh); pattern from segments.json
     if (V.T[t]) return; const el = stageOf(); if (!el || !el.isConnected) return; const cs = getComputedStyle(el), v = k => cs.getPropertyValue(k).trim();
     const seg = ((V.scene && V.scene._organ && V.scene._organ.segments) || []).find(x => x.token === t);
@@ -432,6 +466,11 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     const c = new THREE.MeshStandardMaterial({ color: 0xffffff, map: mat(layerId).map, roughness: 0.7, metalness: 0, emissive: 0xffffff, emissiveIntensity: 0.07, side: THREE.DoubleSide });
     if (V.front.has(layerId)) { c.polygonOffset = true; c.polygonOffsetFactor = -1; c.polygonOffsetUnits = -4; }
     return (V.mats[k] = c);
+  }
+  const noCap = new THREE.MeshBasicMaterial({ visible: false });   // cap 'open' (spec §6): the cut face is left out, so what stands in the space is never veiled
+  function treeMat(layerId) {   // V5b part 2: villous trees hang under the plate, away from the lights — a little of their own colour keeps the token's hue readable (B3)
+    const k = 'cap:tree:' + layerId; if (V.mats[k]) return V.mats[k];
+    const c = mat(layerId).clone(); c.emissive = new THREE.Color(0xffffff); c.emissiveMap = c.map; c.emissiveIntensity = 0.32; return (V.mats[k] = c);   // 'cap:' key: disposeMats leaves the shared texture to its owner. EDIT: intensity
   }
   /* edges in the layer's edge token; a layer with ring:true is outlined in the accent ("look here" ring, never a fill — B3, D-036) */
   const ringOn = L => !!L.ring && (!V.trace || !!L.drill);   // V3 (G-Art): while a marked cell is drawn, the accent ring is its alone (B3: one "look here")
@@ -452,7 +491,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   /* rebuild every part for the current day + cut (cheap: a few thousand triangles) */
   function build() {
     clear(); V.outl = {}; if (!V.scene) return;
-    const S = V.scene, u = S.units.mm_per_unit; V.disc = null; const cutU = V.cut.slab_mm > 0 ? { ...V.cut, slab: V.cut.slab_mm / u } : V.cut; V.fitU = keyState(S, V.day).fit_mm / u;   // per-key fit (spec §4)
+    const S = V.scene, u = S.units.mm_per_unit; V.disc = null; PW = S.units.pattern_mm > 0 ? S.units.pattern_mm / u : 0.6; const cutU = V.cut.slab_mm > 0 ? { ...V.cut, slab: V.cut.slab_mm / u } : V.cut; V.fitU = keyState(S, V.day).fit_mm / u;   // per-key fit (spec §4)
     for (const part of S.parts) {
       if (part.kind === 'disc') {
         const p = delayed(S, V.day, part), D = discPieces(part, p, cutU);
@@ -477,12 +516,12 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       } else if (part.kind === 'loft') {
         const half = (part.path && part.path.length_mm || 0.1) / u / 2, xf = Math.cos(THREE.MathUtils.degToRad(V.az)) >= 0 ? half + 0.004 : -half - 0.004;   // anchors on the face toward the camera
         for (const pc of loftShapes(S, part, V.day)) {
-          const [ay, az] = loftAnchor(pc.pts, pc.anchor); V.anchors[pc.id] = { layer: pc.layer, p: [xf, ay, az] };
+          const [ay, az] = loftAnchor(pc.pts, pc.anchor); V.anchors[pc.id] = { layer: pc.layer, p: [xf + Math.sign(xf) * pc.rise, ay, az] };
           V.outl[pc.id] = { pts: pc.pts, kind: 'loft', half, mirror: pc.mirror };   // V5b: villi may grow on a loft outline
           if (!pc.draw) continue;
           for (const P of pc.mirror ? [pc.pts, pc.pts.map(([y, z]) => [-y, z])] : [pc.pts]) {
-            const geo = loftSlab(P, -half, half), m = new THREE.Mesh(geo, [mat(pc.layer), capMat(pc.layer)]);
-            m.renderOrder = ORDER[pc.id] ?? 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer); V.hoverables.push(m);
+            const geo = loftSlab(P, -half - pc.rise, half + pc.rise), m = new THREE.Mesh(geo, [mat(pc.layer), pc.open ? noCap : pc.clear ? mat(pc.layer) : capMat(pc.layer)]);
+            m.renderOrder = ORDER[pc.id] ?? 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer); V.hoverables.push(m); m.userData.clear = pc.clear; m.userData.surround = pc.surround;
             const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
           }
         }
@@ -492,25 +531,26 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
           const [ax, az] = loftAnchor(pc.pts, pc.anchor); V.anchors[pc.id] = { layer: pc.layer, p: [ax, yF * (pc.h + 0.004 * V.fitU), az] };
           V.outl[pc.id] = { pts: pc.pts, kind: 'sac', solid: pc.solid, h: pc.h, sweep };
           if (!pc.draw) continue;
-          const geo = pc.solid === 'slab' ? sacSlabGeo(pc.pts, pc.h) : revolveGeo(pc.pts, sweep, segs), m = new THREE.Mesh(geo, [mat(pc.layer), capMat(pc.layer)]);
-          m.renderOrder = 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer); V.hoverables.push(m);
-          const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
+          const geo = pc.solid === 'slab' ? sacSlabGeo(pc.pts, pc.h) : revolveGeo(pc.pts, sweep, segs), m = new THREE.Mesh(geo, [mat(pc.layer), pc.open ? noCap : pc.clear ? mat(pc.layer) : capMat(pc.layer)]);
+          m.renderOrder = 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer); V.hoverables.push(m); m.userData.clear = pc.clear; m.userData.surround = pc.surround;
+          const e = new THREE.LineSegments(pc.solid === 'revolve' ? revolveEdges(pc.pts, sweep, segs) : new THREE.EdgesGeometry(geo, 35), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
         }
       } else if (part.kind === 'villi') {   // V5b: one instanced mesh of tufts on an earlier sac / loft outline
         const o = V.outl[part.on], p = keyState(S, V.day).params, len = clamp01(p[part.len_param] || 0), den = clamp01(p[part.den_param] || 0);
         if (!o || len < 0.02 || den < 0.01) continue;
-        const R = villiRoots(o.pts, part), k = Math.max(1, Math.min(64, part.around || 12)), M = [], up = new THREE.Vector3(0, 1, 0), full = part.length_mm / u * len;
-        for (const r of R) for (let j = 0; j < k; j++) { const h1 = hash(r.i, j); if (h1 >= den) continue;
-          const s = full * (0.7 + 0.6 * hash(r.i + 7, j)), tw = (hash(r.i, j + 3) - 0.5) * 0.5;   // length + a small lean vary per tuft (fixed, not random)
+        const R = villiRoots(o.pts, part), rMax = Math.max(1e-9, ...o.pts.map(q => q[0])), k = Math.max(1, Math.min(64, part.around || 12)), M = [], up = new THREE.Vector3(0, 1, 0), full = part.length_mm / u * len;
+        for (const r of R) for (let j = 0; j < k; j++) { const h1 = hash(r.i, j); if (h1 >= den * (part.shape === 'tree' && o.kind === 'sac' && o.solid === 'revolve' ? Math.min(1, r.p[0] / rMax) : 1)) continue;   // trees on a revolve thin toward the axis, so they stand evenly by area
+          const tree = part.shape === 'tree', rim = tree && o.kind === 'sac' && o.solid === 'revolve', s = full * (tree ? 0.78 + 0.22 * hash(r.i + 7, j) : 0.7 + 0.6 * hash(r.i + 7, j)), tw = (hash(r.i, j + 3) - 0.5) * 0.5;   // length + a small lean vary per tuft (fixed, not random)
           const P = [], D = [];
           if (o.kind === 'sac' && o.solid === 'revolve') { const f = THREE.MathUtils.degToRad(o.sweep) * (j + 0.5) / k, c = Math.cos(f), sn = Math.sin(f);
+            if (rim && r.p[0] * sn < 0.5 * s) continue;   // a whole tree never sticks out through the cut plane (branches reach 0.27 s, the lean adds up to 0.25 s)
             P.push([r.p[0] * c, r.p[0] * sn, r.p[1]]); D.push([r.n[0] * c, r.n[0] * sn, r.n[1]]); }
           else if (o.kind === 'sac') { const y = -o.h + 2 * o.h * (j + 0.5) / k; P.push([r.p[0], y, r.p[1]]); D.push([r.n[0], 0, r.n[1]]); }
           else { const x = -o.half + 2 * o.half * (j + 0.5) / k; P.push([x, r.p[0], r.p[1]]); D.push([0, r.n[0], r.n[1]]); if (o.mirror) { P.push([x, -r.p[0], r.p[1]]); D.push([0, -r.n[0], r.n[1]]); } }
           for (let q = 0; q < P.length; q++) { const d = new THREE.Vector3(...D[q]).normalize(), qt = new THREE.Quaternion().setFromUnitVectors(up, d).multiply(new THREE.Quaternion().setFromAxisAngle(up, h1 * 6.283)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), tw));
             M.push(new THREE.Matrix4().compose(new THREE.Vector3(...P[q]), qt, new THREE.Vector3(s, s, s))); } }
         if (!M.length) continue;
-        const im = new THREE.InstancedMesh(tuftGeo(), mat(part.layer), M.length); im.userData.keepGeo = true; M.forEach((m4, i) => im.setMatrixAt(i, m4)); im.computeBoundingBox(); im.computeBoundingSphere();
+        const im = new THREE.InstancedMesh(part.shape === 'tree' ? treeGeo() : tuftGeo(), part.shape === 'tree' ? treeMat(part.layer) : mat(part.layer), M.length); im.userData.keepGeo = true; M.forEach((m4, i) => im.setMatrixAt(i, m4)); im.computeBoundingBox(); im.computeBoundingSphere();
         im.renderOrder = 3; im.visible = V.layersOn[part.layer] !== false; addObj(im, part.layer);
         im.userData.tips = M.map(m4 => new THREE.Vector3(0, 1, 0).applyMatrix4(m4));   // tuft tips join the model outline (labels sit off them); per mesh, so a hidden villi layer drops its own (G-Eng)
       } else if (part.kind === 'tracer') {
@@ -658,8 +698,9 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       const occ = !occlude ? [] : V.hoverables.filter(m => m.visible && [].concat(m.material)[0].opacity >= 0.6), rc = new THREE.Raycaster();
       for (const [k, a] of Object.entries(V.anchors)) { const p = new THREE.Vector3(...a.p), o = p.clone().addScaledVector(back, camR());
         rc.set(o, back.clone().negate()); const h = occ.length ? rc.intersectObjects(occ, false)[0] : null;
-        out[k] = { ...a, s: project(a.p), hid: !!(h && h.object.userData.layer !== a.layer && h.distance < 50 - 0.03) }; }
+        out[k] = { ...a, s: project(a.p), hid: !!(h && h.object.userData.layer !== a.layer && h.distance < camR() - 0.03) }; }
       return out; },
+    illustrative() { return !!V.scene && illustrative(V.scene, V.day); },   // V5b part 2: the scale bar shows no number (spec §4 `drawn`)
     pxPerMm() { return pxPerUnit() / V.scene.units.mm_per_unit; },
     /* screen box (px) of everything drawn except guides (axes, planes, debug) — drill framing (scene-spec §8a, L1F) */
     screenBox() { placeCamera(); cam.updateMatrixWorld(); const b = new THREE.Box3(), t = new THREE.Box3(); let any = false;
@@ -669,17 +710,17 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       return { l, t: tp, r, b: bt, W: V.w, H: V.h, shift: V.shift || 0, pan: V.pan || 0, zoom: V.zoom }; },
     /* U3b: the model's outline on screen (px) — the convex hull of every visible tissue piece's vertices (no guides, tracer, rings or planes).
        The viewer keeps labels off it, and the layout audit checks labels and framing against it. Cached until the view or the build changes. */
-    outline() {
-      const k = [V.scene && V.scene.id, V.w, V.h, V.az, V.el, V.zoom, V.tgt.join(','), V.shift || 0, V.pan || 0, V.objs.length, V.day, JSON.stringify(V.layersOn), JSON.stringify(V.cut)].join('|');
-      if (V.hullK === k) return V.hull; const P = [], v = new THREE.Vector3();
+    outline(labels) {   // labels = true: without a `surround` piece (spec §6) — it fills the stage, so its labels and its neighbours' may sit on it
+      const c = labels ? 'L' : 'M', k = [V.scene && V.scene.id, V.w, V.h, V.az, V.el, V.zoom, V.tgt.join(','), V.shift || 0, V.pan || 0, V.objs.length, V.day, JSON.stringify(V.layersOn), JSON.stringify(V.cut)].join('|');
+      if (V.hullK[c] === k) return V.hull[c]; const P = [], v = new THREE.Vector3();
       placeCamera(); cam.updateMatrixWorld(); root.updateMatrixWorld(true);   // only on a miss (G-Eng r1 #2): the camera matrix is otherwise only set by a render (a first call before any frame gave a stale outline)
-      for (const m of V.hoverables) { if (!m.visible) continue; const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 400));
+      for (const m of V.hoverables) { if (!m.visible || (labels && m.userData.surround)) continue; const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 400));
         for (let i = 0; i < pos.count; i += step) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).project(cam); P.push([(v.x + 1) / 2 * V.w, (1 - v.y) / 2 * V.h]); } }
       for (const o of V.objs) if (o.isInstancedMesh && o.visible && o.userData.tips) for (let T = o.userData.tips, i = 0, st = Math.max(1, Math.floor(T.length / 300)); i < T.length; i += st) { v.copy(T[i]).project(cam); P.push([(v.x + 1) / 2 * V.w, (1 - v.y) / 2 * V.h]); }   // V5b: villus tips
-      V.hullK = k; V.hull = hull2(P); return V.hull; },
+      V.hullK[c] = k; V.hull[c] = hull2(P); return V.hull[c]; },
     axisDirs, onFrame(f) { V.onFrame = f; }, render: kick,
     pick(x, y) { const r = new THREE.Raycaster(), v = new THREE.Vector2(x / V.w * 2 - 1, -(y / V.h) * 2 + 1); r.setFromCamera(v, cam);
-      const hit = r.intersectObjects(V.hoverables.filter(m => m.visible), false)[0]; return hit ? hit.object.userData.layer : null; },
+      const hits = r.intersectObjects(V.hoverables.concat(V.objs.filter(o => o.isInstancedMesh)).filter(m => m.visible), false).filter(h => !(h.face && Array.isArray(h.object.material) && h.object.material[h.face.materialIndex] === noCap)), hit = hits.find(h => !h.object.userData.clear) || hits[0]; return hit ? hit.object.userData.layer : null; },
     info() { const i = renderer.info.render; return { triangles: i.triangles, calls: i.calls, dpr: renderer.getPixelRatio(), px: Math.round(V.w * renderer.getPixelRatio()) + '×' + Math.round(V.h * renderer.getPixelRatio()) }; },
     setDebug(on) { V.dbg = on; build(); kick(); },
     /* benchmark (?debug=viewer › Measure): render continuously with a slow orbit; frame times → fps */
@@ -697,8 +738,8 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       V.cut = st.cut ? { ...st.cut } : { ...keep.cut };   // DSC: the still's own cut, whole (was inside the comment above since U3b, so stills never drew it; whole so no live slab_mm leaks in — G-Eng r1); restored below
       V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1; V.tgt = tgtOf(st.tgt);   // VPZ: a still looks at the scene origin unless its state names a target
       build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); renderer.render(scene3, cam);
-      const ppm = pxPerUnit() / V.scene.units.mm_per_unit;
-      let url; if (decorate) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0, w, h); decorate(g, { w, h, pxPerMm: ppm }); url = c2.toDataURL('image/png'); }
+      const ppm = pxPerUnit() / V.scene.units.mm_per_unit, illus = illustrative(V.scene, V.day);
+      let url; if (decorate) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0, w, h); decorate(g, { w, h, pxPerMm: ppm, illus }); url = c2.toDataURL('image/png'); }
       else url = canvas.toDataURL('image/png');
       Object.assign(V, { day: keep.day, layersOn: keep.layersOn, cut: keep.cut, az: keep.az, el: keep.el, zoom: keep.zoom, tgt: keep.tgt, w: kw, h: kh, trace: keep.trace, opac: keep.opac });
       if (had) disposeMats();

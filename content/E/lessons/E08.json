@@ -3,7 +3,7 @@
  "id": "L-E08",
  "book": "E",
  "ch": "E08",
- "version": 2,
+ "version": 3,
  "budget": {
   "min": 10,
   "max": 15
@@ -45,14 +45,25 @@
      "id": "E08.03.01:check",
      "card": "E08.03.01",
      "kind": "check",
-     "est_s": 105
+     "est_s": 165
+    },
+    {
+     "id": "E08.03.01:scene",
+     "card": "E08.03.01",
+     "kind": "scene",
+     "est_s": 60
     },
     {
      "id": "E08.03.01:remember",
      "card": "E08.03.01",
      "kind": "remember",
      "est_s": 45
-    },
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "steps": [
     {
      "id": "E08.04.01:read",
      "card": "E08.04.01",
@@ -63,7 +74,13 @@
      "id": "E08.04.01:check",
      "card": "E08.04.01",
      "kind": "check",
-     "est_s": 105
+     "est_s": 165
+    },
+    {
+     "id": "E08.04.01:scene",
+     "card": "E08.04.01",
+     "kind": "scene",
+     "est_s": 60
     },
     {
      "id": "E08.04.01:remember",
@@ -74,7 +91,7 @@
    ]
   },
   {
-   "id": "s2",
+   "id": "s3",
    "steps": [
     {
      "id": "E08.04.02:read",
@@ -86,7 +103,13 @@
      "id": "E08.04.02:check",
      "card": "E08.04.02",
      "kind": "check",
-     "est_s": 90
+     "est_s": 210
+    },
+    {
+     "id": "E08.04.02:scene",
+     "card": "E08.04.02",
+     "kind": "scene",
+     "est_s": 60
     },
     {
      "id": "E08.04.02:remember",
@@ -104,7 +127,13 @@
      "id": "E08.05.01:check",
      "card": "E08.05.01",
      "kind": "check",
-     "est_s": 105
+     "est_s": 165
+    },
+    {
+     "id": "E08.05.01:scene",
+     "card": "E08.05.01",
+     "kind": "scene",
+     "est_s": 60
     },
     {
      "id": "E08.05.01:remember",

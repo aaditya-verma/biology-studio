@@ -126,8 +126,9 @@ function layoutAudit2(root,ctrls,TAP,clipTo,vis,name){
       for(const o of O)if(ov(L[i].r,o.r))out.push({kind:'stage-collide',what:name(L[i].el)+'  ⟷  '+name(o.el)});}});
   // 14–15. U3b (D-087 left for U3, D-106): on a 3D stage that hands the audit its model outline (stageModel — the live viewer, or a selftest fixture), not a drill (drills frame + pin themselves, L1F/V2):
   //   label-on-model: a shown scene label (not an axis label) lies on the model; frame-small: at the scene's start view the model spans < 50 % of the stage's width AND height
-  if(typeof stageModel==='function')root.querySelectorAll('.vw-stage').forEach(st=>{if(!vis(st)||st.closest('.vw.drill'))return;const M=stageModel(st),H=M&&M.hull;if(!H||H.length<3)return;const sr=st.getBoundingClientRect();
-    st.querySelectorAll('.vw-lb:not(.hidden):not(.ax):not(.hov)').forEach(el=>{if(!vis(el))return;const q=el.getBoundingClientRect(),r={l:q.left-sr.left,t:q.top-sr.top,r:q.right-sr.left,b:q.bottom-sr.top},a=polyRectArea(H,r);
+  if(typeof stageModel==='function')root.querySelectorAll('.vw-stage').forEach(st=>{if(!vis(st)||st.closest('.vw.drill'))return;const M=stageModel(st),H=M&&M.hull,LH=M&&M.lblHull||H;if(!H||H.length<3)return;const sr=st.getBoundingClientRect();
+    st.querySelectorAll('.vw-lb:not(.hidden):not(.ax):not(.hov)').forEach(el=>{if(!vis(el))return;const q=el.getBoundingClientRect(),r={l:q.left-sr.left,t:q.top-sr.top,r:q.right-sr.left,b:q.bottom-sr.top},a=LH.length>2?polyRectArea(LH,r):0;   // lblHull: without a surrounding piece (scene-spec §6 `surround`)
+     
       if(a>4)out.push({kind:'label-on-model',what:name(el)+' '+Math.round(100*a/((r.r-r.l)*(r.b-r.t)))+' % on the model'});});
     if(M.start){const xs=H.map(p=>p.x),ys=H.map(p=>p.y),fw=(Math.min(sr.width,Math.max(...xs))-Math.max(0,Math.min(...xs)))/sr.width,fh=(Math.min(sr.height,Math.max(...ys))-Math.max(0,Math.min(...ys)))/sr.height;
       if(fw<0.5&&fh<0.5)out.push({kind:'frame-small',what:name(st)+' model spans '+Math.round(100*fw)+' % × '+Math.round(100*fh)+' % of the stage at the start view (want ≥ 50 % of one)'});}});

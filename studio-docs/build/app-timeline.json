@@ -7,7 +7,7 @@
   {"date": "2026-12-20", "what": "Seven Ch 6–7 cards get a 3D question on the new trunk slice (app v37 + v38)", "steps": ["V5a"]},
   {"date": "2026-12-20", "what": "Nothing new on screen: the Short's final pictures render on the laptop (R1b)", "steps": []},
   {"date": "2026-12-21", "what": "The Short is published (the Release upload needs your OK)", "steps": ["R1b"], "note": "One part of R1b: Desk adds \"shipped\": \"<date>\" the day it is published, else it turns 🔴 when the day passes"},
-  {"date": "2026-12-21", "what": "New 3D scenes: yolk sac, placenta and membranes", "steps": ["V5b"]},
+  {"date": "2026-12-21", "what": "New 3D scenes: yolk sac, placenta and membranes", "steps": ["V5b"], "shipped": "2026-12-23"},
   {"date": "2026-12-22", "what": "The Short plays in the app", "steps": ["L3F"], "shipped": "2026-12-22"},
   {"date": "2026-12-22", "what": "New desktop layout: the app fills the window, one search, a menu with words", "steps": ["DL2"], "shipped": "2026-12-22"},
   {"date": "2026-12-22", "what": "New 3D scenes: neural tube and somites", "steps": ["V5c"]},

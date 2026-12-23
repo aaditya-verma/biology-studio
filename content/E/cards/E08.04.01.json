@@ -219,6 +219,43 @@
    ],
    "why": "Maternal blood arrives by spiral arteries, washes over the villi and leaves by endometrial veins.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "Label the parts of this placenta near birth, cut open with the baby's side on top.",
+   "show": {
+    "day": 266,
+    "view": "cut"
+   },
+   "pins": [
+    {
+     "at": "septum-2",
+     "answer": 2
+    },
+    {
+     "at": "villus",
+     "answer": 0
+    },
+    {
+     "at": "artery-1",
+     "answer": 3
+    },
+    {
+     "at": "blood-gap",
+     "answer": 1
+    }
+   ],
+   "options": [
+    "Villi",
+    "Intervillous space",
+    "Wall between lobes",
+    "Spiral artery",
+    "Umbilical cord"
+   ],
+   "alt": "A disc cut open. Pin 1: a ridge rising from the lower plate, short of the top. Pin 2: branching trees hanging down. Pin 3: a coiled tube in the lower plate. Pin 4: the gap around the trees.",
+   "why": "Villi hang from the baby's side into the intervillous space, which holds the mother's blood. Her coiled spiral arteries open into it from below, and the walls between lobes (decidual septa) stop short of the top.",
+   "tests": "objective"
   }
  ],
  "adult": "By term this is a disc about 15–25 cm across and 500–600 g [f12].",
@@ -254,42 +291,12 @@
   "date": "21 Nov 2026"
  },
  "review": {
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "m1": "ok",
-    "m2": "ok",
-    "m3": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 3, batch B)). Pass."
-  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5b2 G-Sci reviewer agent (round 1 + delta round 2)",
+   "date": "23 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -344,14 +351,45 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 3, batch B)). Pass."
+   "notes": "V5b part 2 (Try it + 3D drills): facts, misconceptions, adult and clinical unchanged; every pin, frame and drill answer checked against the scene geometry on its show day. Round 1 findings (drill why, wording, scene facts) fixed and re-read in round 2."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "V5b2 G-Learn + G-A11y reviewer agent (round 1 + delta round 2)",
+   "date": "23 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "m3": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok",
+    "q4": "ok"
+   },
+   "notes": "V5b part 2: no earlier question or why settles a later drill in array order (D-065). Round 1 must-fixes (q3 why, frame texts, q5 before q4, plain wording) applied and re-read in round 2."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "role": "QA",
+   "agent": "V5b2 G-Learn + G-A11y reviewer agent (round 1 + delta round 2)",
+   "date": "23 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -359,7 +397,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "V5b part 2: alts ≤ 40 words, item texts ≤ 25, match the pictures and never name the answer; keyboard run on desktop; 125 % text at 390 and 1280 px without overflow. Touch not tried by hand."
   }
  },
  "log": [
@@ -457,6 +495,20 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "23 Dec 2026",
+   "ev": "V5b part 2: Try it = sc-E08.04.01 (day 266) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5b placenta scenes (part 2)"
+  },
+  {
+   "date": "23 Dec 2026",
+   "ev": "V5b part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, round 2); status draft → reviewed",
+   "by": "Lead engineer · Bio · Build · V5b placenta scenes (part 2)"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E08.04.01",
+  "day": 266
+ }
 }

@@ -59,6 +59,7 @@ function scViewer(v,S,o={}){
   if(st.day==null)st.day=S.start_day??S.days[0].day;
   const K=S.days,d0=K[0].day,d1=K[K.length-1].day,lay=S.layers;
   const tok=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)||/^s-[a-z]+-[a-z-]+$/.test(t)?'L-'+t:t==='accent'?'L-acc':'L-none';   // V5b: segment swatches L-s-<organ>-<seg>
+  const swc=l=>tok(l.token)+scShade(l);   // V5b part 2: shade + pattern on the swatch too
   const on=id=>st.layersOn?st.layersOn[id]!==false:(lay.find(l=>l.id===id)||{}).on!==false;
   const lofty=scLofty(S);if(lofty&&st.cut&&st.cut.on)st.cut={...st.cut,on:false};   // V5a part 2: a loft scene already is a cross-section — the scene cut does nothing there (spec §6), so no cut controls
   const cut=st.cut||S.cut,dbg=dbgOn('viewer'),tr=scTr(),disc=scDiscs(S),R0=tr?tr.d0:d0,R1=tr?tr.d1:d1;   // V3: a trace drill scrubs its path's days
@@ -71,7 +72,7 @@ function scViewer(v,S,o={}){
     <div class="vw-stamp" id="vwStamp" role="status" aria-live="polite"></div>
     <div class="vw-disc" id="vwDisc"><button type="button" class="vw-dbtn" data-vw="disc" aria-expanded="${!!SC.discOpen}" aria-controls="vwDiscL">ⓘ <span class="d-long">${esc(STR.vw.discLine(disc))}</span><span class="d-short">${esc(STR.vw.discShort(disc))}</span></button>
       <ul id="vwDiscL">${disc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
-    <canvas class="vw-giz" id="vwGiz" width="88" height="88" role="img" aria-label="${esc(STR.vw.gizmo)}"></canvas>
+    <canvas class="vw-giz" id="vwGiz" width="88" height="88" role="img" aria-label="${esc(scOrient(S)?STR.vw.gizmoO(scOrient(S)):STR.vw.gizmo)}"${S.orient==='none'?' hidden':''}></canvas>
     <div class="vw-scale" id="vwScale" aria-hidden="true"><i></i><span></span></div>
     ${o.drill?'':`<button type="button" class="vw-reset hidden" id="vwReset" data-vw="view" data-v="reset" aria-label="${esc(STR.vw.resetChip)}" title="${esc(STR.vw.resetT)}"><span aria-hidden="true">⟲</span><span class="rt" aria-hidden="true"> ${esc(STR.vw.resetChip)}</span></button>`}<p class="sr" id="vwLive" aria-live="polite"></p>
     <p class="vw-msg" id="vwMsg" role="status">${esc(STR.vw.loading3d)}</p>
@@ -94,16 +95,16 @@ function scViewer(v,S,o={}){
     ${o.drill?'':o.inline?`<div class="row vw-inl-act"><button type="button" class="btn sm" data-go="scene=${esc(S.id)}&day=${esc(fmtDay(st.day))}" id="vwFull" title="${esc(STR.ln.openFull)}">${icon('scene',18)} <span class="vf-t">${esc(STR.ln.openFull)}</span></button><span class="xs mut">${esc(DEV.input==='in-mouse'?STR.vw.hintMouse:STR.vw.hintTouch)}</span></div>`:`<div class="vw-sb" id="vwSheetB">
     <div class="seg vw-tabs" role="tablist" data-rove="pick" aria-label="${esc(STR.vw.sections)}">${['layers','cut','view','about'].concat(dbg?['debug']:[]).map(t=>`<button type="button" data-vw="tab" data-t="${t}" data-ri role="tab" id="vwT-${t}" aria-controls="vwP-${t}" aria-selected="${SC.tab===t}">${esc(lofty&&t==='cut'?STR.vw.tabsLoftCut:STR.vw.tabs[t])}</button>`).join('')}</div>
     <div class="vw-sec" data-sec="layers" role="tabpanel" id="vwP-layers" aria-labelledby="vwT-layers"><h2 class="vw-h">${esc(STR.vw.heads.layers)}</h2>${scLegend(S)}
-      <div class="vw-ops">${lay.filter(l=>!l.drill&&scTissue(l)).map(l=>{const lv=!on(l.id)?'hide':scOpNow(S,st,l.id)<SC_SOLID?'see':'solid';return `<div class="vw-lr${lv==='hide'?' off':''}" role="group" aria-label="${esc(STR.vw.opGroup(l.label))}"><span class="vw-ln"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></span>
+      <div class="vw-ops">${lay.filter(l=>!l.drill&&scTissue(l)).map(l=>{const lv=!on(l.id)?'hide':scOpNow(S,st,l.id)<SC_SOLID?'see':'solid';return `<div class="vw-lr${lv==='hide'?' off':''}" role="group" aria-label="${esc(STR.vw.opGroup(l.label))}"><span class="vw-ln"><span class="sw ${swc(l)}" aria-hidden="true"></span><span>${esc(l.label)}</span></span>
         <div class="seg vw-op">${['hide','see','solid'].map(k=>`<button type="button" data-vw="lop" data-l="${esc(l.id)}" data-v="${k}" aria-pressed="${lv===k}">${esc(STR.vw.op[k])}</button>`).join('')}</div></div>`;}).join('')}</div>
       <p class="xs mut vw-hint">${esc(STR.vw.opHint)}</p>
-      ${lay.some(l=>!l.drill&&!scTissue(l))?`<h3 class="vw-sub">${esc(STR.vw.guides)}</h3><div class="vw-tg">${lay.filter(l=>!l.drill&&!scTissue(l)).map(l=>`<button type="button" class="vw-t" data-vw="layer" data-l="${esc(l.id)}" role="switch" aria-checked="${on(l.id)}"><span class="sw ${tok(l.token)}" aria-hidden="true"></span><span>${esc(l.label)}</span></button>`).join('')}</div>`:''}</div>
+      ${lay.some(l=>!l.drill&&!scTissue(l))?`<h3 class="vw-sub">${esc(STR.vw.guides)}</h3><div class="vw-tg">${lay.filter(l=>!l.drill&&!scTissue(l)).map(l=>`<button type="button" class="vw-t" data-vw="layer" data-l="${esc(l.id)}" role="switch" aria-checked="${on(l.id)}"><span class="sw ${swc(l)}" aria-hidden="true"></span><span>${esc(l.label)}</span></button>`).join('')}</div>`:''}</div>
     <div class="vw-sec" data-sec="cut" role="tabpanel" id="vwP-cut" aria-labelledby="vwT-cut"><h2 class="vw-h">${esc(lofty?STR.vw.headsLoftCut:STR.vw.heads.cut)}</h2>
       <div class="vw-tg"><button type="button" class="vw-t" data-vw="labels" role="switch" aria-checked="${SC.labels}"><span>${esc(STR.vw.labels)}</span></button>
       ${lofty?'':`<button type="button" class="vw-t" data-vw="cut" role="switch" aria-checked="${!!cut.on}"><span>${esc(STR.vw.cut)}</span></button>`}</div>${lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(S.parts.some(p=>p.kind==='sac')?STR.vw.cutSac:STR.vw.cutLoft)}</p>`:`
       <div class="seg" role="group" aria-label="${esc(STR.vw.cutAxis)}">${['x','y'].map(a=>`<button type="button" data-vw="axis" data-a="${a}" aria-current="${cut.axis===a}">${esc(STR.vw.cutAxes[a])}</button>`).join('')}</div>
       <label class="vw-range wide"><span class="sm">${esc(STR.vw.cutAt)}</span><input type="range" id="vwCut" min="-0.9" max="0.9" step="0.05" value="${cut.at}" aria-valuetext="${esc(STR.vw.cutText(cut.axis,cut.at))}" ${cut.on?'':'disabled'}></label>`}</div>
-    <div class="vw-sec" data-sec="view" role="tabpanel" id="vwP-view" aria-labelledby="vwT-view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc(STR.vw.views[k])}</span></button>`).join('')}
+    <div class="vw-sec" data-sec="view" role="tabpanel" id="vwP-view" aria-labelledby="vwT-view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc((S.orient&&STR.vw.viewsO[k])||STR.vw.views[k])}</span></button>`).join('')}
       <button type="button" class="vw-t" data-vw="zin" aria-label="${esc(STR.vw.zoomIn)}"><span>＋ ${esc(STR.vw.zoom)}</span></button><button type="button" class="vw-t" data-vw="zout" aria-label="${esc(STR.vw.zoomOut)}"><span>－ ${esc(STR.vw.zoom)}</span></button></div>
       <p class="xs mut vw-hint">${esc(DEV.input==='in-mouse'?(lofty?STR.vw.hintMouseLoft:STR.vw.hintMouse):STR.vw.hintTouch)}</p></div>
     <div class="vw-sec" data-sec="about" role="tabpanel" id="vwP-about" aria-labelledby="vwT-about"><h2 class="vw-h">${esc(STR.vw.heads.about)}</h2><p class="sm">${esc(S.summary)}</p><ul class="vw-facts sm">${facts}</ul>
@@ -125,6 +126,9 @@ const scTr=()=>SC.drill&&SC.drill.type==='trace'?SC.drill:null;
    CONFIG.viewer.seeThrough for a layer the scene draws solid; Solid = the scene's value if it is solid, else 1. Labels behind a layer hide only at Solid
    (the engine's occlusion cut, SC_SOLID). Kept per scene for the session (V4.q3) in SC.st[id].opac; drills + stills start from the scene's values. */
 const SC_SOLID=0.6,scTissue=l=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(l.token)||/^s-/.test(l.token||'');   // V5b: segment tokens are tissue too
+/* V5b part 2 (scene-spec §3 `orient`, §5 `shade` / `pattern`): the two named ends of a scene that shows no embryo; the swatch classes of a shaded layer */
+const scOrient=S=>S&&S.orient&&typeof S.orient==='object'?S.orient:null;
+const scShade=l=>(l&&l.shade?' sh-'+l.shade:'')+(l&&l.pattern?' pt-'+l.pattern:'');
 /* V5b (D-125 e): segment mode's legend line — the organ's segments this scene uses, each a swatch (colour + pattern) + its name (B3: never colour alone) */
 function scLegend(S){if(S.mode!=='segment'||!S._organ)return '';const used=new Set(S.layers.map(l=>l.token)),segs=(S._organ.segments||[]).filter(g=>used.has(g.token));
   return segs.length?`<div class="xs mut vw-legend" id="vwLegend"><span id="vwLegendH">${esc(STR.vw.legend)}</span> <ul aria-labelledby="vwLegendH">${segs.map(g=>`<li class="vw-lg"><span class="sw L-${esc(g.token)}" aria-hidden="true"></span>${esc(g.name)}</li>`).join('')}</ul></div>`:'';}   // G-A11y: one list item per colour, so a screen reader keeps the names apart
@@ -259,8 +263,8 @@ function scDay(d,quiet){const S=scCur();if(!S)return;const K=S.days,tr=scTr();d=
 function scLabelsDom(S){
   const box=$('#vwLbls');if(!box)return;const items=[];
   const tok=id=>{const l=S.layers.find(x=>x.id===id);return l?l.token:'guide';};
-  const cls=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)?'L-'+t:t==='accent'?'L-acc':'L-none';
-  S.labels.forEach((l,i)=>items.push({k:'l'+i,at:l.at||l.layer,layer:l.layer,text:l.text,days:l.days,pri:l.priority||5,sw:tok(l.layer)==='guide'?'':cls(tok(l.layer))}));
+  const cls=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)?'L-'+t:/^s-/.test(t)?'L-'+t:t==='accent'?'L-acc':'L-none';   // V5b part 2: segment swatches on labels too
+  S.labels.forEach((l,i)=>items.push({k:'l'+i,at:l.at||l.layer,layer:l.layer,text:l.text,days:l.days,pri:l.priority||5,sw:tok(l.layer)==='guide'?'':cls(tok(l.layer))+scShade(S.layers.find(x=>x.id===l.layer))}));
   S.parts.filter(p=>p.kind==='axes').forEach(p=>Object.keys(STR.vw.axes).forEach(a=>items.push({k:'axis-'+a,at:'axis-'+a,layer:p.layer,text:STR.vw.axes[a],axis:true,pri:3})));
   S.parts.filter(p=>p.kind==='planes').forEach(p=>p.planes.forEach(pl=>items.push({k:'plane-'+pl.id,at:'plane-'+pl.id,layer:pl.layer,text:(S.layers.find(x=>x.id===pl.layer)||{}).label||pl.id,pri:4})));
   const pins=SC.drill&&SC.drill.pins||[];
@@ -274,7 +278,7 @@ function scPinGrid(W,H,min){const k=Math.round(W)+'x'+Math.round(H)+':'+min,c=SC
 /* U3b (T13b note, D-087 "left for U3"): labels sit OFF the model. The engine's outline() is the model's convex hull on screen;
    polyRectArea (90-layout-audit.js) = how much of a box lies on it, scRayOut = how far a ray from p along u runs before it leaves the hull.
    stageModel(st) hands the same outline to the layout audit's label-on-model + frame-small checks. */
-function stageModel(st){if(!st||st.id!=='vwStage'||!SC.eng||!SC.eng.outline||!SC.ready)return null;return {hull:SC.eng.outline(),start:scAtStart()};}
+function stageModel(st){if(!st||st.id!=='vwStage'||!SC.eng||!SC.eng.outline||!SC.ready)return null;return {hull:SC.eng.outline(),lblHull:SC.eng.outline(true),start:scAtStart()};}
 function scRayOut(poly,p,u){let t=0;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ex=b.x-a.x,ey=b.y-a.y,d=u.x*ey-u.y*ex;if(Math.abs(d)<1e-9)continue;
   const s=((a.x-p.x)*ey-(a.y-p.y)*ex)/d,q=((a.x-p.x)*u.y-(a.y-p.y)*u.x)/d;if(s>=0&&q>=0&&q<=1)t=Math.max(t,s);}return t;}
 function scOverlay(){
@@ -299,24 +303,28 @@ function scOverlay(){
   const onArrow=r=>arrows.some(([p,q])=>segHitsRect(p,q,r)||inR(p,r)||inR(q,r));
   /* drill pins first: each in the first free spot around its structure — never under the stamp, notes plate, gizmo, scale bar or another pin (T8).
      Once a label drill is answered, each pin carries its structure's label right beside it: pin + label are placed as one box, before any other label. */
-  const pinAt={},PZ=22,late=[];SC.lbl.forEach(it=>{it.done=null;if(it.el)delete it.el.dataset.pinno;});
-  (SC.drill&&SC.drill.pins||[]).forEach((p,i)=>{const el=$(`.vw-pin[data-pin="${i}"]`),a=A[p.at];if(!el)return;
+  const pinAt={},PZ=22,late=[],PP=(SC.drill&&SC.drill.pins||[]).map(p=>A[p.at]&&A[p.at].s);   /* V5b part 2: no pin or label box covers another pinned structure (its pin could then find no free spot) */
+  SC.lbl.forEach(it=>{it.done=null;if(it.el)delete it.el.dataset.pinno;});
+  let far=false;const pinPass=alone=>(SC.drill&&SC.drill.pins||[]).forEach((p,i)=>{const el=$(`.vw-pin[data-pin="${i}"]`),a=A[p.at];if(!el)return;
     if(!a){el.classList.add('hidden');return;}el.classList.remove('hidden');el.classList.toggle('on',SC.pinFocus===i);
     const lab=lblOn&&SC.lbl.find(it=>it.at===p.at&&it.el&&(!it.days||(day>=it.days[0]-1e-6&&day<=it.days[1]+1e-6)));
     if(lab)lab.el.classList.remove('hidden');const lw=lab?lab.el.offsetWidth+4:0,lh=lab?lab.el.offsetHeight:0,BW=PZ+lw,BH=Math.max(PZ,lh);
     const x=a.s.x,y=a.s.y,o=CONFIG.viewer.pinOffset;
     /* nearest free spot: pin centres on a 10 px grid around the structure (never on it), nearest first; the label goes right of the pin, or left of it */
     const grid=scPinGrid(W,H,o+PZ/2);   // nearest first, over the whole stage (cached per stage size — G-Eng)
-    const free=(bw,bh)=>{let first=null;for(const[dx,dy]of grid){const cx=x+dx,cy=y+dy;for(const side of bw>PZ?['r','l']:['r']){const l=side==='r'?cx-PZ/2:cx-bw+PZ/2,t=cy-bh/2,r={l,t,r:l+bw,b:t+bh,side};
-        if(r.l<4||r.t<Math.max(4,cov+4)||r.r>W-4||r.b>H-4)continue;if(!first)first=r;if(hit(r)||onArrow(r))continue;const c={x:cx,y:cy};
+    const free=(bw,bh)=>{let first=null;for(const[dx,dy]of grid){if(bw>PZ&&Math.hypot(dx,dy)>CONFIG.viewer.pinFar)break;   /* V5b part 2 (G-Art): a pin + label box stays near its dot; farther off, the pin stays beside the dot and the label goes alone, numbered */
+      const cx=x+dx,cy=y+dy;for(const side of bw>PZ?['r','l']:['r']){const l=side==='r'?cx-PZ/2:cx-bw+PZ/2,t=cy-bh/2,r={l,t,r:l+bw,b:t+bh,side};
+        if(r.l<4||r.t<Math.max(4,cov+4)||r.r>W-4||r.b>H-4)continue;if(!first)first=r;if(hit(r)||onArrow(r))continue;if(PP.some((s,j)=>s&&j!==i&&inR(s,{l:l-3,t:t-3,r:r.r+3,b:r.b+3})))continue;const c={x:cx,y:cy};
         if(segs.some(([q0,q1])=>cross({x,y},c,q0,q1))||placed.some(q=>segHitsRect({x,y},c,q)))continue;return {r,first};}}return {r:null,first};};
-    let f=free(BW,BH),both=!!(lab&&f.r);if(lab&&!f.r)f=free(PZ,PZ);   // no room for pin + label: the pin alone (its label then goes with the others)
+    let f=alone?{r:null}:free(BW,BH),both=!!(lab&&f.r);if(lab&&!f.r||alone)f=free(PZ,PZ);   // no room for pin + label: the pin alone (its label then goes with the others)
     const bw=both?BW:PZ,bh=both?BH:PZ,ok=f.r||f.first||{l:Math.max(4,Math.min(W-bw-4,x+o)),t:Math.max(cov+4,Math.min(H-bh-4,y-o-bh)),side:'r'};ok.r=ok.l+bw;ok.b=ok.t+bh;   // a pin always shows (it is the question)
     if(dbgOn('viewer')&&!f.r)dlog('viewer','pin',i+1,'had no free spot');
-    const pl=ok.side==='l'?ok.r-PZ:ok.l,pt=ok.t+(bh-PZ)/2;placed.push({l:ok.l-3,t:ok.t-3,r:ok.r+3,b:ok.b+3});pinAt[p.at]={l:pl,t:pt,r:pl+PZ,b:pt+PZ};const c={x:pl+PZ/2,y:pt+PZ/2};segs.push([{x,y},c]);
+    const pl=ok.side==='l'?ok.r-PZ:ok.l,pt=ok.t+(bh-PZ)/2;placed.push({l:ok.l-3,t:ok.t-3,r:ok.r+3,b:ok.b+3});pinAt[p.at]={l:pl,t:pt,r:pl+PZ,b:pt+PZ};const c={x:pl+PZ/2,y:pt+PZ/2};segs.push([{x,y},c]);if(Math.hypot(c.x-x,c.y-y)>CONFIG.viewer.pinFar)far=true;
     el.style.transform=`translate(${Math.round(pl)}px,${Math.round(pt)}px)`;lines.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${c.y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`);
     if(both){lab.el.style.transform=`translate(${Math.round(ok.side==='l'?ok.l:ok.l+PZ+4)}px,${Math.round(ok.t+(bh-lh)/2)}px)`;lab.done=SC.drill.key;seen.push(lab.text);}
     else if(lab)late.push({lab,n:i+1,c});});
+  pinPass(false);
+  if(far&&lblOn){SC.lbl.forEach(it=>{it.done=null;});for(const q of [placed,lines,seen,segs,late])q.length=0;pinPass(true);}   // V5b part 2 (G-Art, phone landscape): labels crowded a pin away from its dot → every pin first, as before the answer, then the labels, numbered
   /* last resort (tight stages, 125 % text): a pinned label with no room beside its pin goes to the nearest free spot, carrying the pin's number */
   for(const {lab,n,c} of late){lab.el.dataset.pinno=n;const w=lab.el.offsetWidth,h=lab.el.offsetHeight;let r=null;
     for(const[dx,dy]of scPinGrid(W,H,0)){const q={l:c.x+dx-w/2,t:c.y+dy-h/2};q.r=q.l+w;q.b=q.t+h;if(q.l<4||q.t<4||q.r>W-4||q.b>H-4||hit(q)||onArrow(q)||segs.some(([p0,p1])=>segHitsRect(p0,p1,q)))continue;r=q;break;}
@@ -325,17 +333,18 @@ function scOverlay(){
   const pinned=it=>lblOn&&SC.drill&&pinAt[it.at];
   /* U3b: off the model — every scene label (not axis labels, not a drill's pinned labels or guides) is placed outside the model's outline, joined by its leader */
   const hold=!SC.drill&&(SC.ptr.size>0||!!SC.playing);   // G-Eng r2: while a finger drags or Play runs, no outline + outward search (phone budget): each label keeps its last spot beside its structure; full placement on release / stop
-  const HL=!SC.drill&&!hold&&E.outline?E.outline():null,HC=HL&&HL.length>2?HL.reduce((s,p)=>({x:s.x+p.x/HL.length,y:s.y+p.y/HL.length}),{x:0,y:0}):null;
+  const HL=!SC.drill&&!hold&&E.outline?E.outline(true):null,HC=HL&&HL.length>2?HL.reduce((s,p)=>({x:s.x+p.x/HL.length,y:s.y+p.y/HL.length}),{x:0,y:0}):null;
   const onModel=r=>!!HL&&polyRectArea(HL,{l:r.l-3,t:r.t-3,r:r.r+3,b:r.b+3})>0;
   const outward=(x,y,w,h)=>{let u={x:x-HC.x,y:y-HC.y};const n=Math.hypot(u.x,u.y);u=n<1?{x:0,y:-1}:{x:u.x/n,y:u.y/n};const out=[];
     for(const gap of CONFIG.viewer.lblGaps)for(const deg of [0,25,-25,50,-50,80,-80,115,-115,180]){const c=Math.cos(deg*Math.PI/180),s=Math.sin(deg*Math.PI/180),v={x:u.x*c-u.y*s,y:u.x*s+u.y*c};
       const t=scRayOut(HL,{x,y},v)+gap,px=x+v.x*t,py=y+v.y*t;out.push([px-w/2+v.x*w/2,py-h/2+v.y*h/2]);}return out;};
   const items=SC.lbl.slice().sort((a,b)=>(pinned(b)?1:0)-(pinned(a)?1:0)||(a.pri||5)-(b.pri||5)||((A[a.at]&&A[b.at])?A[a.at].s.y-A[b.at].s.y:0));   // pinned structures first (answered label drill), then subject first: small screens drop context labels (G-Art)
+  let left=W<CONFIG.viewer.lblPhone.w?SC.drill?0:CONFIG.viewer.lblPhone.max:1e9;   // V5b part 2: a narrow stage shows the few most important labels; the rest wait for a tap or zoom; an answered label drill there shows only its pinned labels
   for(const it of items){const el=it.el;if(!el)continue;if(SC.drill&&it.done===SC.drill.key)continue;const a=A[it.at],pr=pinned(it);
     const guideLbl=(SC.drill||SC.runOff)&&(it.at==='ruler'||(!!a&&!!a.tracer));   // the ruler keeps its length label in a drill (G-Art: "1 mm" must read); the marked cell keeps "Marked cell" (V3, B3)
     const off=a&&(a.s.x<2||a.s.y<Math.max(2,cov+2)||a.s.x>W-2||a.s.y>H-2);   // a structure off the stage gets no label (G-Art: no leader running off the edge)
     const inDays=!it.days||(day>=it.days[0]-1e-6&&day<=it.days[1]+1e-6);
-    const show=pr?inDays:(lblOn||guideLbl)&&a&&!a.hid&&!off&&st.layersOn[it.layer]!==false&&inDays;   // a pinned structure's label shows beside its pin (its pin already points at it)
+    const show=pr?inDays:(lblOn||guideLbl)&&(left>0||it.axis||guideLbl||(!SC.drill&&(it.pri||5)===1))&&a&&!a.hid&&!off&&st.layersOn[it.layer]!==false&&inDays;   // a pinned structure's label shows beside its pin (its pin already points at it)
     if(!show){el.classList.add('hidden');continue;}el.classList.remove('hidden');
     const w=el.offsetWidth,h=el.offsetHeight,x=a?a.s.x:0,y=a?a.s.y:0,g=it.axis?6:16;
     const cand=pr?[[pr.r+4,pr.t+(PZ-h)/2],[pr.l-4-w,pr.t+(PZ-h)/2],[pr.l+PZ/2-w/2,pr.b+4],[pr.l+PZ/2-w/2,pr.t-h-4],[pr.r+4,pr.b+2],[pr.l-4-w,pr.b+2],[pr.r+4,pr.t-h-2],[pr.l-4-w,pr.t-h-2]]
@@ -352,23 +361,23 @@ function scOverlay(){
     if(!ok&&pr&&a&&!off){const c2=[[x+g,y-h-g],[x-w-g,y-h-g],[x+g,y+g],[x-w-g,y+g],[x+g,y-h/2],[x-w-g,y-h/2]];ok=tryAt(c2,true);led=!!ok;}   // no room beside the pin: by its structure, with a leader
     if(!ok&&!pr&&!it.axis&&!hold&&a&&(it.pri||5)===1)ok=tryAt(scPinGrid(W,H,0).slice(0,600).map(([dx,dy])=>[x+dx-w/2,y+dy-h/2]),true);   // G-Art r1: the subject (priority 1) always gets a spot when one exists anywhere on the stage, joined by a longer leader; the 600 nearest grid spots (~130 px around it) bound the cost (G-Eng r5)
     if(!ok){el.classList.add('hidden');continue;}
-    placed.push({l:ok.l-3,t:ok.t-3,r:ok.r+3,b:ok.b+3});el.style.transform=`translate(${Math.round(ok.l)}px,${Math.round(ok.t)}px)`;seen.push(it.text);if(!hold)it.off={x:ok.l-x,y:ok.t-y};
+    placed.push({l:ok.l-3,t:ok.t-3,r:ok.r+3,b:ok.b+3});el.style.transform=`translate(${Math.round(ok.l)}px,${Math.round(ok.t)}px)`;seen.push(it.text);if(!it.axis&&!pr&&!guideLbl)left--;if(!hold)it.off={x:ok.l-x,y:ok.t-y};
     if(led){const [p0,p1]=lead(ok),ex=p1.x,ey=p1.y;segs.push([p0,p1]);const cell=!!(a&&a.tracer),dl=Math.hypot(ex-x,ey-y)||1,sx=cell?x+(ex-x)*Math.min(1,CONFIG.viewer.frame.cellGap/dl):x,sy=cell?y+(ey-y)*Math.min(1,CONFIG.viewer.frame.cellGap/dl):y;   // V3: the leader stops at the marked cell's ring (no dot on it — G-Art)
       const ln=`x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"`;lines.push(`<line class="hl" ${ln}/><line ${ln}/>`+(cell?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`));}}
   const svg=$('#vwLead');if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=lines.join('');}
-  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=STR.vw.viewText(st.az,st.el,lofty?null:st.cut)+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
+  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):STR.vw.viewText(st.az,st.el,lofty?null:st.cut))+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
   /* scale bar: a round length ~ 60–130 px (B2) */
   const dp=$('#vwDisc'),dr=dp&&dp.offsetParent!==null?dp.getBoundingClientRect():null,sr0=stage.getBoundingClientRect(),room=dr&&dr.bottom>sr0.bottom-60?Math.max(30,sr0.right-dr.right-40):130;   // L1F: a notes plate at the bottom leaves the bar this much room
   const ppm=E.pxPerMm(),nice=CONFIG.viewer.scaleSteps.filter(m=>m*ppm<=Math.min(130,room)).pop()||CONFIG.viewer.scaleSteps[0],sb=$('#vwScale');
-  if(sb){sb.querySelector('i').style.width=Math.round(nice*ppm)+'px';sb.querySelector('span').textContent=STR.vw.mm(nice);}
-  scGizmo(E.axisDirs());
+  if(sb){sb.querySelector('i').style.width=Math.round(nice*ppm)+'px';const il=!!(E.illustrative&&E.illustrative());sb.classList.toggle('illus',il);sb.querySelector('span').textContent=il?STR.vw.illus:STR.vw.mm(nice);}   // V5b part 2 (Q9): no cited size → no number
+  scGizmo(E.axisDirs(),S.orient);
   if(dbgOn('viewer')){const i=E.info(),tc=scTr()&&A['tracer-'+scTr().trace];DBG.viewer=`viewer ${S.id} · tris ${i.triangles} · calls ${i.calls} · ${i.px} @${i.dpr} · three r${SC.mod.REVISION}`+(tc?` · trace ${scTr().trace} d${fmtDay(day)} in ${tc.in}`:'');}   // V3: the marked cell's layer (I5)
 }
-function scGizmo(D){
-  const c=$('#vwGiz');if(!c)return;const dpr=Math.min(devicePixelRatio||1,2),S=88;if(c.width!==S*dpr){c.width=c.height=S*dpr;}
+function scGizmo(D,O){
+  const c=$('#vwGiz');if(!c||O==='none')return;const dpr=Math.min(devicePixelRatio||1,2),S=88;if(c.width!==S*dpr){c.width=c.height=S*dpr;}
   const g=c.getContext('2d'),cs=getComputedStyle($('#vwStage')),ink=cs.getPropertyValue('--ink').trim(),mut=cs.getPropertyValue('--muted').trim();
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,S,S);g.fillStyle='rgba(20,22,26,.72)';g.beginPath();g.arc(44,44,43,0,7);g.fill();
-  const R=27,ax=[['cranial','Cr','Cd'],['dorsal','D','V'],['left','L','R']].map(([k,p,n])=>({k,p,n,v:D[k]})).sort((a,b)=>a.v.z-b.v.z);
+  const R=O?16:27,ax=(O?[['dorsal',O.up.split(' ')[0],O.down.split(' ')[0]]]:[['cranial','Cr','Cd'],['dorsal','D','V'],['left','L','R']]).map(([k,p,n])=>({k,p,n,v:D[k]})).sort((a,b)=>a.v.z-b.v.z);
   g.lineCap='round';g.font='700 12px '+getComputedStyle(document.body).fontFamily;g.textAlign='center';g.textBaseline='middle';
   const marks=[],ends=[];
   for(const a of ax){const x=a.v.x*R,y=a.v.y*R,len=Math.hypot(a.v.x,a.v.y);
@@ -389,19 +398,22 @@ function scGizmo(D){
 function scPointer(cv){
   /* VPZ (D-136, VPZ.q2): 1 finger / left-drag turns · right-, middle- or Shift+drag moves (pan) · two fingers pinch AND move together */
   cv.addEventListener('pointerdown',e=>{const st=$('#vwStage');if(st&&document.activeElement!==st)st.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);
-    SC.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pan:e.pointerType==='mouse'&&(e.button===1||e.button===2||e.shiftKey)});if(e.button===1)e.preventDefault();scStop();});   // middle button: no autoscroll
+    SC.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pan:e.pointerType==='mouse'&&(e.button===1||e.button===2||e.shiftKey)});if(e.button===1)e.preventDefault();if(SC.ptr.size>1)for(const q of SC.ptr.values())q.far=true;clearTimeout(SC.tapT);if(e.pointerType!=='mouse'&&SC.hoverEl)SC.hoverEl.classList.add('hidden');scStop();});   // middle button: no autoscroll
   cv.addEventListener('contextmenu',e=>e.preventDefault());   // right-drag moves the view
   cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault();});cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault();});   // Windows: no middle-button autoscroll (G-Eng nit)
   cv.addEventListener('pointermove',e=>{const p=SC.ptr.get(e.pointerId),E=SC.eng;if(!E)return;
     if(!p){if(e.pointerType==='mouse')scHover(e);return;}
+    if(SC.ptr.size>1||Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>6)for(const q of SC.ptr.values())q.far=true;   // a turn, move or pinch is not a tap
     if(SC.ptr.size===1){if(p.pan){if(p.go||(p.go=Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>3))vzPan(e.clientX-p.x,e.clientY-p.y);}else E.orbitBy(-(e.clientX-p.x)*0.45,(e.clientY-p.y)*0.45);}
     else if(SC.ptr.size===2){const o=[...SC.ptr.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y),r=cv.getBoundingClientRect();
       const dr=SC.drift||(SC.drift=[0,0]);dr[0]+=(e.clientX-p.x)/2;dr[1]+=(e.clientY-p.y)/2;vzPan((e.clientX-p.x)/2,(e.clientY-p.y)/2,Math.hypot(dr[0],dr[1])<8);if(d0>10)vzZoomAt(d1/d0,(e.clientX+o.x)/2-r.left,(e.clientY+o.y)/2-r.top);}   // the midpoint moves half as far as one finger; the zoom keeps the point between the fingers
     p.x=e.clientX;p.y=e.clientY;});
-  const up=e=>{SC.ptr.delete(e.pointerId);SC.drift=null;scSave();if(!SC.ptr.size){scOverlay();if(SC.moved){SC.moved=false;vzSay(STR.vw.moved);}}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);   // G-Eng r2: the drag hold ends — labels placed off the model again
-  cv.addEventListener('pointerleave',()=>{if(SC.hoverEl)SC.hoverEl.classList.add('hidden');});
+  const up=e=>{const t0=SC.ptr.get(e.pointerId),tap=e.type==='pointerup'&&e.pointerType!=='mouse'&&SC.ptr.size===1&&t0&&!t0.far;SC.ptr.delete(e.pointerId);
+    if(tap){scHover(e);SC.tapT=setTimeout(()=>{if(SC.hoverEl)SC.hoverEl.classList.add('hidden');},CONFIG.viewer.tapMs);}   // V5b part 2: a tap names the structure, as hover does with a mouse (a phone shows few labels)
+    SC.drift=null;scSave();if(!SC.ptr.size){scOverlay();if(SC.moved){SC.moved=false;vzSay(STR.vw.moved);}}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);   // G-Eng r2: the drag hold ends — labels placed off the model again
+  cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&SC.hoverEl)SC.hoverEl.classList.add('hidden');});
   cv.addEventListener('wheel',e=>{if(!SC.eng)return;e.preventDefault();const r=cv.getBoundingClientRect();vzZoomAt(Math.exp(-e.deltaY*0.0015),e.clientX-r.left,e.clientY-r.top);clearTimeout(SC.wt);SC.wt=setTimeout(scSave,200);},{passive:false});   // VPZ: zooms about the cursor
-  cv.addEventListener('dblclick',e=>{const E=SC.eng;if(!E)return;if(SC.drill&&SC.drill.home){scDrillHome();return;}   // in a drill: back to its start view (G-Eng)
+  cv.addEventListener('dblclick',e=>{const E=SC.eng;if(!E)return;clearTimeout(SC.tapT);if(SC.hoverEl)SC.hoverEl.classList.add('hidden');if(SC.drill&&SC.drill.home){scDrillHome();return;}   // in a drill: back to its start view (G-Eng)
     const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(E.pick(x,y)){vzZoomAt(CONFIG.viewer.pan.dbl,x,y);vzPan(r.width/2-x,r.height/2-y);SC.moved=false;scSave();return;}scView('reset');});   // VPZ: on the model ×2 there, and that point comes to the centre (G-A11y #4: a one-pointer way to move — no drag); on empty stage: Reset view
 }
 function scDrillHome(){const h=SC.drill&&SC.drill.home,E=SC.eng;if(!h||!E)return;if(E.setTarget)E.setTarget(null);E.view(h.az,h.el,h.zoom);scSave();}
@@ -415,11 +427,13 @@ function vzZoomAt(f,sx,sy){const E=SC.eng;if(!E||!E.frustum){if(E)E.zoomBy(f);sc
   dlog('viewer','zoom',z0.toFixed(2),'→',z1.toFixed(2),'pivot',Math.round(sx)+','+Math.round(sy),'target',E.state().tgt.map(v=>v.toFixed(3)).join(' '));}
 function vzKeep(){const E=SC.eng,b=E.screenBox&&E.screenBox();if(!b)return;const [cx,cy]=vzClamp(b,b.W,b.H,CONFIG.viewer.pan.minIn);if(!cx&&!cy)return;const [du,dv]=vzPx(E.frustum(),cx,cy);E.moveTarget(du,dv);dlog('viewer','clamp hit',Math.round(cx),Math.round(cy),'target',E.state().tgt.map(v=>v.toFixed(3)).join(' '));}
 function vzSay(s){const l=$('#vwLive');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=s;},30);}
+/* degrees the camera has turned away from the cut face (a loft has one at each end, a sac one at −y) */
+function scOffCut(S,az){const d=t=>Math.abs(((az-t+540)%360+360)%360-180);return S.parts.some(p=>p.kind==='loft')?Math.min(d(0),d(180)):d(-90);}
 function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.drill||(SC.runOff&&ROUTE.name==='card'))return;   // hover names a structure: never in a drill (it would answer it)
   const r=SC.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,id=E.pick(x,y);
   if(!id){el.classList.add('hidden');return;}const l=S.layers.find(q=>q.id===id);el.textContent=l?l.label:id;el.classList.remove('hidden');
   el.style.transform=`translate(${Math.round(Math.min(x+14,r.width-el.offsetWidth-6))}px,${Math.round(Math.max(6,y-el.offsetHeight-10))}px)`;}
-function scView(k){const S=scCur(),E=SC.eng;if(!S||!E)return;const c=S.camera,V={three:[c.azimuth_deg,c.elevation_deg],top:[-90,89],side:[-90,0],cut:null,reset:[c.azimuth_deg,c.elevation_deg]}[k];
+function scView(k){const S=scCur(),E=SC.eng;if(!S||!E)return;const c=S.camera,V={three:[c.azimuth_deg,c.elevation_deg],top:[-90,89],side:[S.orient&&S.parts.some(p=>p.kind==='loft')?0:-90,0],cut:null,reset:[c.azimuth_deg,c.elevation_deg]}[k];
   let t=V;if(k==='cut'){const cu=E.state().cut;t=cu.axis==='x'?[180,20]:[-90,20];}
   if(k==='reset'&&SC.st[S.id]){clearTimeout(SC.kt);SC.st[S.id].zoomed=false;if(scFitOk(S))scFit(S);if(!SC.drill)E.setShift(scShift0(S));vzSay(STR.vw.resetDone);if(document.activeElement===$('#vwReset'))$('#vwStage').focus({preventScroll:true});}   // G-A11y #1: the chip hides — focus stays in the viewer   // Reset view: back to the start framing for this stage size (+ VPZ: the target goes home)
   const z=k==='reset'?scZoom0(S):null,s0=E.state(),g0=k==='reset'&&s0.tgt&&E.setTarget?s0.tgt:null;if(motionReduced()){if(g0)E.setTarget(null);E.view(t[0],t[1],z);scSave();return;}

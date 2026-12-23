@@ -173,6 +173,14 @@ input[type=search],input[type=text],select{min-height:var(--tap);border:1px soli
 .L-s-placenta-fetal-blood{background:radial-gradient(circle at 50% 100%,transparent 3px,var(--pat-ink) 3px 4px,transparent 4px) 0 0/8px 5px,var(--s-placenta-fetal-blood);border-color:var(--s-placenta-fetal-blood-edge)}
 .L-s-placenta-maternal{background:repeating-linear-gradient(0deg,var(--pat-ink) 0 1px,transparent 1px 4px),var(--s-placenta-maternal);border-color:var(--s-placenta-maternal-edge)}
 .L-s-placenta-maternal-blood{background:repeating-linear-gradient(45deg,var(--pat-ink) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,var(--pat-ink) 0 1px,transparent 1px 6px),var(--s-placenta-maternal-blood);border-color:var(--s-placenta-maternal-blood-edge)}
+/* V5b part 2 (scene-spec §5): layers of one segment told apart — `shade` mixes the segment's fill (keep in step with SHADE in 14-scene3d.mjs), `pattern` swaps the drawing. EDIT here + there */
+.L-s-placenta-fetal{--sw:var(--s-placenta-fetal)} .L-s-placenta-fetal-blood{--sw:var(--s-placenta-fetal-blood)} .L-s-placenta-maternal{--sw:var(--s-placenta-maternal)} .L-s-placenta-maternal-blood{--sw:var(--s-placenta-maternal-blood)}
+.sw.sh-light{background-color:color-mix(in srgb,var(--sw) 55%,white)} .sw.sh-dark{background-color:color-mix(in srgb,var(--sw) 65%,black)}
+.sw.pt-rings{background-image:radial-gradient(circle,transparent 1.2px,var(--pat-ink) 1.4px 2px,transparent 2.2px);background-size:7px 7px}
+.sw.pt-bars{background-image:repeating-linear-gradient(90deg,var(--pat-ink) 0 1px,transparent 1px 5px);background-size:auto}
+.sw.pt-hatch{background-image:repeating-linear-gradient(45deg,var(--pat-ink) 0 1px,transparent 1px 5px);background-size:auto}
+.sw.pt-speck{background-image:radial-gradient(circle,var(--pat-ink) .8px,transparent 1.2px);background-size:4px 4px}
+.sw.pt-dots{background-image:radial-gradient(circle,var(--pat-ink) 1px,transparent 1.5px);background-size:5px 5px}
 .L-multi{background:radial-gradient(circle,transparent 3px,var(--surface) 3px 4.5px,transparent 4.5px),conic-gradient(var(--g-ecto) 0 33%,var(--g-meso) 0 66%,var(--g-endo) 0);border-color:var(--line-strong)}   /* ring mark = 'several layers' (not colour alone) */
 .L-none {background:var(--surface-2);border-color:var(--line-strong)}
 .look{outline:3px solid var(--accent);outline-offset:3px;border-radius:50%}
@@ -435,7 +443,7 @@ html.dev-d .settings{grid-template-columns:repeat(3,minmax(0,1fr))}
 @container vwstage (max-height:300px){.vw-dbtn .d-long{display:none}.vw-dbtn .d-short{display:inline}}
 @container vwstage (max-width:22em) or (max-height:22em){.vw-dbtn .d-long{display:none}.vw-dbtn .d-short{display:inline}}   /* U3b (G-A11y r1 #2): a narrow stage in text units (phone at 150–200 % text) takes the short line */
 @container vwstage (max-height:12em){.vw-dbtn{min-width:var(--tap)}.vw-dbtn .d-short{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}   /* U3b (G-A11y r3): a very short stage (split screen, 200 % text) keeps only ⓘ on screen; the short line stays its accessible name */
-.vw-dbtn[aria-expanded="false"]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;align-content:center}   /* collapsed, the notes line never runs past 2 lines (D-036: one line; ⓘ opens the list) */
+.vw-dbtn[aria-expanded="false"]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;align-content:center;border:solid transparent;border-width:max(0px,(var(--tap) - 2.7em)/2) 0}   /* V5b part 2: the tap height beyond two lines is border, where a clamped third line can't peek */   /* collapsed, the notes line never runs past 2 lines (D-036: one line; ⓘ opens the list) */
 .vw-dbtn{display:block;min-height:var(--tap);padding:0 10px;background:none;border:0;color:var(--ink);font:inherit;font-size:var(--fs-xs);font-weight:600;cursor:pointer;text-align:left}
 .vw-disc ul{margin:0;padding:0 10px 8px 24px} .vw-dbtn[aria-expanded="false"]+ul{display:none}
 .vw-terms dt{font-weight:700;margin-top:6px} .vw-terms dd{margin:0 0 4px}
@@ -450,6 +458,7 @@ html.dev-pl .vw-tabs button{padding:0 4px;font-size:var(--fs-xs);min-width:0}
 @container vwstage (max-width:420px){.vw-reset{min-width:44px;padding:0} .vw-reset .rt{display:none}   /* G-Art: a narrow stage gets the icon only, so the stamp keeps its line */
  .vw-stage:has(.vw-reset:not(.hidden)) .vw-stamp{max-width:calc(100% - 72px)} .vw-stage:has(.vw-reset:not(.hidden)) .vw-disc{max-width:min(64%,420px,calc(100% - 72px))} html.dev-pl .vw-stage:has(.vw-reset:not(.hidden)) .vw-disc{max-width:min(70%,calc(100% - 72px))}}
 .vw-scale{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:var(--fs-xs);font-weight:600;background:rgb(20 22 26 / .7);padding:4px 8px;border-radius:6px}
+html .vw-scale.illus i{display:none}   /* V5b part 2 (Q9): no cited size → words only */
 .vw-scale i{display:block;height:7px;border:2px solid var(--ink);border-top:0;min-width:10px}
 .vw-msg{position:absolute;left:0;right:0;top:45%;text-align:center;padding:0 16px;color:var(--muted)}
 .vw-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);min-width:0}

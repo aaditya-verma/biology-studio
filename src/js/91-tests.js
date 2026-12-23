@@ -267,6 +267,11 @@ function appTests(){
     t('sacShapes: revolve default, slab h = depth × half its height, eased; null shrinks away',A[0].solid==='revolve'&&!!em&&em.solid==='slab'&&Math.abs(em.h-0.5)<1e-9&&Math.abs(B[0].pts[1][0]-3)<1e-9&&!SC.mod.sacShapes(S,S.parts[0],35).some(x=>x.id==='em'),JSON.stringify(B[0].pts[1]));
     const R=SC.mod.villiRoots([[0,0],[10,0]],{from:0,to:1,roots:5,side:1});
     t('villiRoots: N roots evenly by length, side 1 = left normal',R.length===5&&Math.abs(R[0].p[0]-1)<1e-9&&Math.abs(R[4].p[0]-9)<1e-9&&R[0].n[1]===1,JSON.stringify(R.map(r=>r.p[0])));}
+  if(SC.mod&&SC.mod.illustrative){const D=(a,b)=>({camera:{fit_mm:1},days:[{day:112,size_mm:1,drawn:a},{day:266,size_mm:2,drawn:b}]}),T={mm:160,cite:'E08.04',mark:'✔'},I=SC.mod.illustrative;   // V5b part 2 (Q9)
+    t('scale bar: a number only where the drawn size is cited (on the key; between keys only if both are)',I(D('illustrative',T),112)&&I(D('illustrative',T),200)&&!I(D('illustrative',T),266)&&!I(D(T,T),200)&&!I(D(undefined,undefined),200));}
+  t('organ scenes: view text names the scene\'s own ends, never the embryo axes',/fetal side at the top/.test(STR.vw.viewTextO(12,{up:'Fetal side',down:'Maternal side'}))&&/onto the maternal side/.test(STR.vw.viewTextO(-80,{up:'Fetal side',down:'Maternal side'}))&&!/dorsal|head/.test(STR.vw.viewTextO(12,null))&&/from the side/.test(STR.vw.viewTextO(0,null,90))&&/from behind/.test(STR.vw.viewTextO(0,null,180)));
+  t('degrees from the cut face: sac −90°, loft either end',scOffCut({parts:[{kind:'sac'}]},-90)===0&&scOffCut({parts:[{kind:'sac'}]},90)===180&&scOffCut({parts:[{kind:'loft'}]},180)===0&&scOffCut({parts:[{kind:'loft'}]},-90)===90);
+  t('swatches: shade + pattern classes',scShade({shade:'dark',pattern:'speck'})===' sh-dark pt-speck'&&scShade({})==='');
   if(typeof lsTests==='function')lsTests(t);   // L2 lessons, Today plans, Mixed review (20-lessons.js)
   if(typeof srcTests==='function')srcTests(t);   // SR1 sources + Resources (21-sources.js)
   // L3 player (D-107, D-127): a small play file — 3 ideas, a primer, one spatial Check; the fake clock steps frames like a video

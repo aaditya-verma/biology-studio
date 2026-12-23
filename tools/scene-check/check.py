@@ -26,6 +26,9 @@ TOKENS = {"epi", "hypo", "ecto", "meso", "endo", "crest", "ctx", "guide"}   # no
 MARKS = {"✔✔", "✔", "⚑", "✚", "≈"}
 KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft", "sac", "villi"}   # V5b: sac + villi
 SAC_SIZE = (0.7, 1.3)   # V5b: the `size: true` outline's longest extent / stamp size (spec §9)
+VILLI_TREE_MAX, VILLI_TRIS = 500, {"tuft": 60, "tree": 152}   # V5b part 2: trees per part; triangles per instance (treeGeo / tuftGeo in 14-scene3d.mjs)
+VILLI_TRI_MAX = 120000   # all villi parts together at the densest key (H8: 150k scene cap)
+SHADES, SEG_PATTERNS = {"light", "dark"}, {"rings", "bars", "hatch", "speck", "dots"}   # spec §5 (lines, cross, wave belong to maternal tissue and blood)
 VILLI_MAX = 1200   # V5b: tufts per villi part at the densest key (H8: ≈ 60 triangles each → ≤ 72k; G-Eng)
 SEGMENTS_FILE = ROOT / "content" / "E" / "segments.json"
 LOFT_PATHS = {"straight"}   # EDIT (V5a): "curved" (fold_head / fold_tail) comes with V5d
@@ -120,6 +123,12 @@ def check_loft(S, p, layer_ids, drill_layers, other_anchors, err, say):
             err(f"loft outline `{oid}`: id must be lower-case letters, digits, dashes")
         if oid in other_anchors:
             err(f"loft outline `{oid}`: id clashes with another anchor")
+        if "cap" in ol and ol["cap"] not in ("clear", "open"):
+            err(f"loft outline `{oid}`: cap must be \"clear\" or \"open\" (or absent)")
+        if not isinstance(ol.get("surround", False), bool):
+            err(f"loft outline `{oid}`: surround must be true or false (spec §6)")
+        if "rise_mm" in ol and (sac or not (isinstance(ol["rise_mm"], (int, float)) and ol["rise_mm"] >= 0)):
+            err(f"loft outline `{oid}`: rise_mm must be ≥ 0, on a loft only")
         if ol.get("layer") not in layer_ids:
             err(f"loft outline `{oid}`: layer `{ol.get('layer')}` not in layers")
         if ol.get("layer") in drill_layers:
@@ -222,9 +231,14 @@ def check_villi(S, p, layer_ids, drill_layers, mm, err, say):
             if js_day(k2["day"]) in O[str(vid)].get("keys", {}): P = O[str(vid)]["keys"][js_day(k2["day"])]
         if P and isinstance(cur.get(p["den_param"]), (int, float)):
             worst = max(worst, villi_roots(P, p) * (ar if isinstance(ar, int) else 12) * cur[p["den_param"]] * (2 if O[str(vid)].get("mirror") else 1))
-    if worst > VILLI_MAX:
-        err(f"villi on `{vid}`: ≈ {worst:.0f} tufts at the densest key > {VILLI_MAX} (H8 — fewer roots or a lower around)")
-    say(f"villi on {vid}: ≈ {worst:.0f} tufts at most")
+    shape = p.get("shape", "tuft")
+    if shape not in VILLI_TRIS:
+        err(f"villi on `{vid}`: shape must be \"tuft\" or \"tree\""); return
+    cap = VILLI_TREE_MAX if shape == "tree" else VILLI_MAX
+    if worst > cap:
+        err(f"villi on `{vid}`: ≈ {worst:.0f} tufts at the densest key > {cap} (H8 — fewer roots or a lower around)")
+    say(f"villi on {vid}: ≈ {worst:.0f} tufts at most ({worst * VILLI_TRIS[shape] / 1000:.0f}k triangles)")
+    return worst * VILLI_TRIS[shape]
 
 
 def loft_section_mm(S, p, day_key, mm, layer_by_id):
@@ -450,6 +464,36 @@ def check_tracer(S, p, disc, layer_by_id, lo, hi, err, say, loft=None):
     say(f"tracer {tid}: {len(P)} keys, {n} sheet samples inside")
 
 
+def check_sized(K, outlines, mm, has_drawn, err, say):
+    """The `size: true` outlines against the stamp (embryo) or `drawn.mm` (V5b part 2: what is drawn; loft and sac outlines of the whole scene)."""
+    sized = [o for o in outlines if o.get("size") is True]
+    cited = [k for k in K if isinstance(k.get("drawn"), dict)]
+    if not sized and (cited or not has_drawn):
+        err("mark the outline(s) the size belongs to `size: true` (checked against the stamp or drawn.mm, spec §9)")
+    for kk in K:
+        if not isinstance(kk.get("size_mm"), (int, float)) or not isinstance(kk.get("day"), (int, float)) or not sized:
+            continue
+        want = kk["size_mm"]
+        if has_drawn:   # V5b part 2: against the cited size of what is drawn; an illustrative key has none
+            want = kk["drawn"].get("mm") if isinstance(kk.get("drawn"), dict) else None
+            if not isinstance(want, (int, float)) or want <= 0:
+                continue
+        pts = []
+        for ol in sized:
+            cur = None
+            for k2 in K:
+                if k2["day"] > kk["day"] + 1e-9: break
+                if js_day(k2["day"]) in ol.get("keys", {}): cur = ol["keys"][js_day(k2["day"])]
+            pts += [q for q in cur or [] if isinstance(q, list) and len(q) == 2]
+            if ol.get("mirror") or (ol.get("_sac") and ol.get("solid", "revolve") == "revolve"):   # a revolved (or mirrored) outline spans both sides of the axis
+                pts += [[-q[0], q[1]] for q in cur or [] if isinstance(q, list) and len(q) == 2]
+        ext = max((math.dist(a, b) for a in pts for b in pts), default=0) * mm
+        r = ext / want
+        if not SAC_SIZE[0] <= r <= SAC_SIZE[1]:
+            err(f"day {kk['day']}: {'drawn' if has_drawn else 'embryo'} extent {ext:.2f} mm is {r:.0%} of the {'cited size' if has_drawn else 'stamp'} {want} mm (allowed {SAC_SIZE[0]:.0%}–{SAC_SIZE[1]:.0%})")
+        say(f"day {kk['day']}: sized outline {ext:.2f} mm · cited {want} mm")
+
+
 def check_scene(path, S, concepts, dbg):
     E, W = [], []
     say = (lambda m: print("   ·", m)) if dbg else (lambda m: None)
@@ -479,6 +523,24 @@ def check_scene(path, S, concepts, dbg):
     if not (isinstance(mm, (int, float)) and 0.0005 <= mm <= 10):
         err("units.mm_per_unit must be 0.0005–10 (spec §2)")
         mm = 0.1
+    pm = S["units"].get("pattern_mm")
+    if pm is not None and not (isinstance(pm, (int, float)) and pm > 0):
+        err("units.pattern_mm must be > 0 (spec §6)")
+    ori = S.get("orient")   # V5b part 2: a scene that shows no embryo (spec §3)
+    if ori is not None and ori != "none" and not (isinstance(ori, dict) and set(ori) == {"up", "down"} and all(isinstance(v, str) and 1 <= len(v.split()) <= 3 for v in ori.values())):
+        err("orient must be \"none\" or {up, down} of 1–3 words (spec §3)")
+    dr = [k.get("drawn") for k in S["days"]]
+    has_drawn = any(x is not None for x in dr)   # spec §4: the scale bar measures an organ or tissue, not the embryo
+    if ori == "none" and not any("direction" in str(d).lower() for d in S.get("disclaimers") or []):
+        err("orient \"none\": a disclaimer must say why there is no direction key (spec §3)")
+    if has_drawn and ori is None:   # `drawn` switches the embryo-size checks off, so the scene must say it shows no embryo
+        err("drawn: only in a scene with `orient` (a scene that shows no embryo, spec §3–§4)")
+    if has_drawn:
+        for k, x in zip(S["days"], dr):
+            if x == "illustrative":
+                continue
+            if not (isinstance(x, dict) and isinstance(x.get("mm"), (int, float)) and x["mm"] > 0 and str(x.get("cite", "")).strip() and x.get("mark") in MARKS - {"≈"}):
+                err(f"day {k.get('day')}: drawn must be \"illustrative\" or {{mm > 0, cite, mark}} — on every key once one has it (spec §4, Q9)")
     # day keys (B2, B7)
     K = S["days"]
     villi_params = {q.get(f) for q in S["parts"] if q.get("kind") == "villi" for f in ("len_param", "den_param") if q.get(f)}
@@ -553,6 +615,10 @@ def check_scene(path, S, concepts, dbg):
             err(f"layer {l.get('id')}: token `{tk}` not allowed (B3: {' '.join(sorted(TOKENS))})")
         if not str(l.get("label", "")).strip():
             err(f"layer {l.get('id')}: label missing (B3: colour + pattern + label)")
+        if "shade" in l and (seg_tokens is None or l["shade"] not in SHADES):
+            err(f"layer {l.get('id')}: shade must be light|dark, in segment mode only (spec §5)")
+        if "pattern" in l and (seg_tokens is None or l["pattern"] not in SEG_PATTERNS):
+            err(f"layer {l.get('id')}: pattern must be one of {' '.join(sorted(SEG_PATTERNS))}, in segment mode only (spec §5)")
         if "ring" in l and not isinstance(l["ring"], bool):
             err(f"layer {l.get('id')}: ring must be true/false")
         if "drill" in l and not isinstance(l["drill"], bool):
@@ -567,6 +633,7 @@ def check_scene(path, S, concepts, dbg):
     drill_layers = {l.get("id") for l in S["layers"] if l.get("drill") is True}
     anchors = set()
     tracer_ids = []
+    villi_tris = 0
     # parts
     for p in S["parts"]:
         k = p.get("kind")
@@ -629,6 +696,8 @@ def check_scene(path, S, concepts, dbg):
             any_disc = any(q.get("kind") == "disc" for q in S["parts"])
             if any_disc and not before:
                 err("tracer: needs a disc part before it (a scene with a disc traces on the disc)")
+            elif not any_disc and not lofts and any(q.get("kind") == "sac" for q in S["parts"]):
+                err("tracer: a scene with only sac parts cannot carry a tracer (spec §9)")
             elif not before and not lofts:
                 err("tracer: needs a disc or a loft part before it (it reads the outline, layer depths and streak — or the loft's outlines)")
             tracer_ids.append(p.get("id"))
@@ -637,7 +706,7 @@ def check_scene(path, S, concepts, dbg):
         elif k == "loft":
             new = check_loft(S, p, layer_ids, drill_layers, anchors, err, say)
             anchors |= new
-            if not any(q.get("kind") == "disc" for q in S["parts"]):   # the stamp names the embryo's length; the slice shows its width (spec §9)
+            if not has_drawn and not any(q.get("kind") == "disc" for q in S["parts"]):   # the stamp names the embryo's length; the slice shows its width (spec §9)
                 for kk in K:
                     if not isinstance(kk.get("size_mm"), (int, float)) or not isinstance(kk.get("day"), (int, float)):
                         continue
@@ -649,26 +718,10 @@ def check_scene(path, S, concepts, dbg):
         elif k == "sac":
             new = check_loft(S, p, layer_ids, drill_layers, anchors, err, say)
             anchors |= new
-            sized = [o for o in p.get("outlines") or [] if o.get("size") is True]
-            if not sized:
-                err("sac: mark the embryo/fetus outline(s) `size: true` (the stamp size is checked against it, spec §9)")
-            for kk in K:
-                if not isinstance(kk.get("size_mm"), (int, float)) or not isinstance(kk.get("day"), (int, float)) or not sized:
-                    continue
-                pts = []
-                for ol in sized:
-                    cur = None
-                    for k2 in K:
-                        if k2["day"] > kk["day"] + 1e-9: break
-                        if js_day(k2["day"]) in ol.get("keys", {}): cur = ol["keys"][js_day(k2["day"])]
-                    pts += [q for q in cur or [] if isinstance(q, list) and len(q) == 2]
-                ext = max((math.dist(a, b) for a in pts for b in pts), default=0) * mm
-                r = ext / kk["size_mm"]
-                if not SAC_SIZE[0] <= r <= SAC_SIZE[1]:
-                    err(f"day {kk['day']}: embryo extent {ext:.2f} mm is {r:.0%} of the stamp {kk['size_mm']} mm (allowed {SAC_SIZE[0]:.0%}–{SAC_SIZE[1]:.0%})")
-                say(f"day {kk['day']}: embryo {ext:.2f} mm · stamp {kk['size_mm']} mm")
+            if not has_drawn:
+                check_sized(K, [dict(o, _sac=True) for o in p.get("outlines") or []], mm, False, err, say)
         elif k == "villi":
-            check_villi(S, p, layer_ids, drill_layers, mm, err, say)
+            villi_tris += check_villi(S, p, layer_ids, drill_layers, mm, err, say) or 0
         elif k == "axes":
             if p.get("layer") not in layer_ids:
                 err("axes: layer missing")
@@ -687,6 +740,10 @@ def check_scene(path, S, concepts, dbg):
                 if f not in p:
                     err(f"ruler: missing `{f}`")
             anchors.add("ruler")
+    if has_drawn:
+        check_sized(K, [dict(o, _sac=q["kind"] == "sac") for q in S["parts"] if q.get("kind") in ("loft", "sac") for o in q.get("outlines") or []], mm, True, err, say)
+    if villi_tris > VILLI_TRI_MAX:
+        err(f"villi: ≈ {villi_tris / 1000:.0f}k triangles over all parts > {VILLI_TRI_MAX // 1000}k (H8)")
     loft_ids = {o.get("id") for q in S["parts"] if q.get("kind") in ("loft", "sac") for o in q.get("outlines") or []}
     if any(q.get("kind") == "ruler" for q in S["parts"]) and "ruler" in loft_ids:   # G-Eng: parts after the loft too
         err("loft outline id `ruler` clashes with the ruler's anchor")
@@ -882,7 +939,41 @@ def selftest(book):
         good = (not E) if want is None else any(want in e for e in E)
         ok += good
         print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
-    n = len(cases) + len(loft_cases) + len(sac_cases)
+    # V5b part 2: scenes that show no embryo — drawn, orient, shade, pattern, cap, rise, trees (spec §3–§6, §9)
+    P4 = [ROOT / "content" / book / "scenes" / f"sc-E08.04.0{i}.json" for i in (1, 2)]
+    organ_cases = [
+        ("organ original passes", 0, lambda S: None, None),
+        ("villus original passes", 1, lambda S: None, None),
+        ("drawn missing on one key", 0, lambda S: S["days"][1].pop("drawn"), "drawn must be"),
+        ("drawn size without a cite", 0, lambda S: S["days"][2]["drawn"].pop("cite"), "drawn must be"),
+        ("drawn size far from the geometry", 0, lambda S: S["days"][2]["drawn"].__setitem__("mm", 300), "of the cited size"),
+        ("no sized outline for a cited key", 0, lambda S: so(S, "plate").pop("size"), "size: true"),
+        ("cited size in a loft-only scene, no sized outline", 1, lambda S: S["days"][0].__setitem__("drawn", {"mm": 500, "cite": "E08.04", "mark": "✔"}), "size: true"),
+        ("drawn without orient", 0, lambda S: S.pop("orient"), "only in a scene with `orient`"),
+        ("orient none, no reason", 1, lambda S: S.__setitem__("disclaimers", [d for d in S["disclaimers"] if "direction" not in d]), "why there is no direction key"),
+        ("surround not a boolean", 1, lambda S: S["parts"][0]["outlines"][0].__setitem__("surround", "yes"), "surround must be"),
+        ("orient with one end", 0, lambda S: S["orient"].pop("down"), "orient must be"),
+        ("shade unknown", 1, lambda S: S["layers"][2].__setitem__("shade", "pale"), "shade must be"),
+        ("a maternal pattern on a fetal layer", 1, lambda S: S["layers"][2].__setitem__("pattern", "cross"), "pattern must be"),
+        ("cap unknown", 0, lambda S: so(S, "space").__setitem__("cap", "none"), "cap must be"),
+        ("rise on a sac", 0, lambda S: so(S, "plate").__setitem__("rise_mm", 1), "on a loft only"),
+        ("villi shape unknown", 0, lambda S: vi(S).__setitem__("shape", "bush"), "shape must be"),
+        ("too many trees", 0, lambda S: vi(S).update({"roots": 40, "around": 40}), "tufts at the densest key > 500"),
+        ("villi over the triangle budget", 0, lambda S: S["parts"].extend([dict(vi(S)), dict(vi(S))]), "over all parts"),
+        ("tracer in a sac-only scene", 0, lambda S: S["parts"].append({"kind": "tracer", "id": "t-b", "layer": "villi", "path": []}), "cannot carry a tracer"),
+        ("pattern_mm zero", 0, lambda S: S["units"].__setitem__("pattern_mm", 0), "pattern_mm must be"),
+    ]
+    for name, i, f, want in organ_cases:
+        S = json.loads(P4[i].read_text(encoding="utf-8"))
+        f(S)
+        try:
+            E, _ = check_scene(P4[i], S, None, False)
+        except Exception as ex:
+            E = [f"crash {type(ex).__name__}: {ex}"]
+        good = (not E) if want is None else any(want in e for e in E)
+        ok += good
+        print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
+    n = len(cases) + len(loft_cases) + len(sac_cases) + len(organ_cases)
     print(f"selftest: {ok}/{n}")
     return 0 if ok == n else 1
 

@@ -270,8 +270,8 @@ function lnSnapsFill(card,tries=0){const imgs=$$('#lnCheck img[data-snap]:not([s
   if(SC.engErr||!S||!ck){imgs.forEach(i=>{const f=i.closest('figure');if(f)f.classList.add('nopic');});return;}
   if(!SC.eng||SC.cur!==S.id||!SC.ready||SC.eng.lost()){if(tries<60)setTimeout(()=>{if(ROUTE.name==='card'&&ROUTE.id===card.id)lnSnapsFill(card,tries+1);},250);else imgs.forEach(i=>i.closest('figure')?.classList.add('nopic'));return;}   // gave up: the text alternative shows (G-Eng)
   const q=card.checks[ck.i],W=CONFIG.viewer.still.w,H=CONFIG.viewer.still.h;
-  const deco=(g,i)=>{const C=CONFIG.viewer.scaleSteps,nice=C.filter(m=>m*i.pxPerMm<=i.w*0.3).pop()||C[0],L=Math.round(nice*i.pxPerMm),t=STR.vw.mm(nice);
-    g.fillStyle='rgba(20,22,26,.85)';g.fillRect(i.w-L-26,i.h-36,L+18,28);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(i.w-L-17,i.h-14);g.lineTo(i.w-17,i.h-14);g.stroke();
+  const deco=(g,i)=>{const C=CONFIG.viewer.scaleSteps,nice=C.filter(m=>m*i.pxPerMm<=i.w*0.3).pop()||C[0],t=i.illus?STR.vw.illus:STR.vw.mm(nice),L=Math.round(i.illus?100:nice*i.pxPerMm);   // V5b part 2 (Q9): no cited size → words, no number
+    g.fillStyle='rgba(20,22,26,.85)';g.fillRect(i.w-L-26,i.h-36,L+18,28);g.strokeStyle='#fff';g.lineWidth=2;if(!i.illus){g.beginPath();g.moveTo(i.w-L-17,i.h-14);g.lineTo(i.w-17,i.h-14);g.stroke();}
     g.fillStyle='#fff';g.font='600 12px system-ui,sans-serif';g.textAlign='right';g.fillText(t,i.w-17,i.h-19);};
   for(const img of imgs){const k=img.dataset.snap,sh=k==='t'?{...q.show,view:q.target}:k[0]==='f'?q.options[+k.slice(1)].show:q.items[+k.slice(1)].show;
     const st=lnShowState(S,sh),key=S.id+'|'+JSON.stringify(st);
