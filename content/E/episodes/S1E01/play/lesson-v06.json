@@ -1,0 +1,627 @@
+{
+ "spec": 1,
+ "episode": "S1E01",
+ "title": "Gastrulation",
+ "cut": "lesson",
+ "version": "06",
+ "fixture": false,
+ "question": "How does that happen, and where does each new layer come from?",
+ "frame": "16:9",
+ "duration": 321.329,
+ "ideas": [
+  {
+   "id": "S1E01.L.i01",
+   "title": "Three layers, week three",
+   "next_q": "So where does it start?",
+   "objective": "Name the three germ layers and the process that makes them in week three.",
+   "check_by": "E05.01.01",
+   "from": "L01",
+   "to": "L04",
+   "start": 0.0,
+   "pause_at": 48.91,
+   "end": 49.004
+  },
+  {
+   "id": "S1E01.L.i02",
+   "title": "The groove",
+   "next_q": "Which cells go through the groove first?",
+   "objective": "Say where and when the primitive streak forms and how it marks the head–tail axis.",
+   "check_by": "E05.01.02",
+   "from": "L05",
+   "to": "L08",
+   "start": 49.004,
+   "pause_at": 85.74,
+   "end": 85.827
+  },
+  {
+   "id": "S1E01.L.i03",
+   "title": "Who goes first?",
+   "next_q": "Where does our cell go?",
+   "objective": "Explain that the first cells through the streak replace the hypoblast as endoderm.",
+   "check_by": "L32",
+   "from": "L09",
+   "to": "L12",
+   "start": 85.827,
+   "pause_at": 119.16,
+   "end": 119.202
+  },
+  {
+   "id": "S1E01.L.i04",
+   "title": "All from the epiblast",
+   "next_q": "What grows forward from the node?",
+   "objective": "Place ectoderm, mesoderm and endoderm on a section, all from the epiblast.",
+   "check_by": "L31",
+   "from": "L13",
+   "to": "L17",
+   "start": 119.202,
+   "pause_at": 159.17,
+   "end": 159.228
+  },
+  {
+   "id": "S1E01.L.i05",
+   "title": "From node to rod",
+   "next_q": "What does the rod do?",
+   "objective": "Describe how cells from the primitive node form the notochordal plate, then the rod.",
+   "check_by": "E05.02.01",
+   "from": "L18",
+   "to": "L22",
+   "start": 159.228,
+   "pause_at": 207.86,
+   "end": 207.905
+  },
+  {
+   "id": "S1E01.L.i06",
+   "title": "This becomes",
+   "next_q": "What if streak cells stay behind?",
+   "objective": "State what the notochord does and what is left of it in adults.",
+   "check_by": "E05.02.01",
+   "from": "L23",
+   "to": "L25",
+   "start": 207.905,
+   "pause_at": 238.82,
+   "end": 238.876
+  },
+  {
+   "id": "S1E01.L.i07",
+   "title": "Clinical link",
+   "next_q": "So where did all three layers come from?",
+   "objective": "Link leftover streak cells to sacrococcygeal teratoma.",
+   "check_by": "E05.01.02",
+   "from": "L26",
+   "to": "L28",
+   "start": 238.876,
+   "pause_at": 269.27,
+   "end": 269.338
+  },
+  {
+   "id": "S1E01.L.i08",
+   "title": "The answer",
+   "next_q": "",
+   "objective": "Answer the opening question: all three layers come from the epiblast.",
+   "check_by": "E05.01.01",
+   "from": "L29",
+   "to": "L33",
+   "start": 269.338,
+   "pause_at": null,
+   "end": 321.329
+  }
+ ],
+ "primer": {
+  "start": 9.822,
+  "end": 31.058,
+  "parts": [
+   {
+    "term": "germ layers",
+    "card": "E05.01.01",
+    "line": "L02c",
+    "start": 13.514
+   },
+   {
+    "term": "primitive node",
+    "card": "E05.01.02",
+    "line": "L02d",
+    "start": 19.481
+   },
+   {
+    "term": "notochord",
+    "card": "E05.02.01",
+    "line": "L02e",
+    "start": 25.308
+   }
+  ]
+ },
+ "checks": [
+  {
+   "line": "L31",
+   "kind": "spatial",
+   "prompt": "Two quick checks. On this section, tap the layer our cell joined.",
+   "options": [
+    "Ectoderm",
+    "Mesoderm",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "why": "Later cells settle between the epiblast and the new endoderm as mesoderm.",
+   "cite": "E05.01",
+   "card": "E05.01.03",
+   "panel": "Which layer did our cell join? Tap it on the picture.",
+   "at": 291.789,
+   "reveal_at": 295.93,
+   "region": {
+    "term": "mesoderm",
+    "box": [
+     0.3381,
+     0.4031,
+     0.6619,
+     0.4711
+    ],
+    "label": null,
+    "layers": [
+     {
+      "option": 0,
+      "term": "ectoderm",
+      "box": [
+       0.3381,
+       0.2892,
+       0.6619,
+       0.3841
+      ]
+     },
+     {
+      "option": 1,
+      "term": "mesoderm",
+      "box": [
+       0.3381,
+       0.4031,
+       0.6619,
+       0.4711
+      ]
+     },
+     {
+      "option": 2,
+      "term": "endoderm",
+      "box": [
+       0.3381,
+       0.4861,
+       0.6619,
+       0.5614
+      ]
+     }
+    ],
+    "shot": "S23",
+    "anchors_sha": "0b8b2929390fdd2ba405b9aa8286a6684362cbb386cce1168284b20dcdf17096"
+   }
+  },
+  {
+   "line": "L32",
+   "kind": "mcq",
+   "prompt": "And the hypoblast: does it become endoderm, or is it replaced?",
+   "options": [
+    "Becomes endoderm",
+    "Is replaced"
+   ],
+   "answer": 1,
+   "why": "The first epiblast cells in push into the hypoblast and replace it as endoderm; the hypoblast does not turn into it.",
+   "cite": "E05.01",
+   "card": "E05.01.01",
+   "panel": "The hypoblast: does it become endoderm, or is it replaced?",
+   "at": 304.591,
+   "reveal_at": 308.632,
+   "region": null
+  }
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "start": 0.0,
+   "end": 7.822,
+   "text": "Two flat sheets of cells. One week later, three. How does that happen, and where does each new layer come from?",
+   "idea": "S1E01.L.i01"
+  },
+  {
+   "id": "L02b",
+   "start": 9.822,
+   "end": 13.214,
+   "text": "To answer that, meet three parts first.",
+   "idea": "S1E01.L.i01"
+  },
+  {
+   "id": "L02c",
+   "start": 13.514,
+   "end": 19.081,
+   "text": "Germ layers: the three sheets of cells that every tissue is built from.",
+   "idea": "S1E01.L.i01"
+  },
+  {
+   "id": "L02d",
+   "start": 19.481,
+   "end": 24.908,
+   "text": "Primitive node: a low mound at the head end of the primitive streak.",
+   "idea": "S1E01.L.i01"
+  },
+  {
+   "id": "L02e",
+   "start": 25.308,
+   "end": 29.058,
+   "text": "Notochord: a solid rod of cells along the midline.",
+   "idea": "S1E01.L.i01"
+  },
+  {
+   "id": "L03",
+   "start": 31.058,
+   "end": 38.516,
+   "text": "This is the disc at the very start of week three. Its upper layer, from week two, is the epiblast.",
+   "idea": "S1E01.L.i01"
+  },
+  {
+   "id": "L04",
+   "start": 39.516,
+   "end": 47.504,
+   "text": "In week three the disc makes three germ layers: ectoderm, mesoderm and endoderm. That process is gastrulation.",
+   "idea": "S1E01.L.i01"
+  },
+  {
+   "id": "L05",
+   "start": 49.004,
+   "end": 55.749,
+   "text": "Gastrulation starts when the primitive streak appears on the epiblast, around days fourteen to fifteen.",
+   "idea": "S1E01.L.i02"
+  },
+  {
+   "id": "L06",
+   "start": 56.749,
+   "end": 66.133,
+   "text": "The streak first shows as a faint line in the caudal midline. By days fifteen to sixteen it is a narrow groove with raised edges.",
+   "idea": "S1E01.L.i02"
+  },
+  {
+   "id": "L07",
+   "start": 67.633,
+   "end": 74.946,
+   "text": "Its cranial end is a low mound, with a small pit at its centre. Keep an eye on it.",
+   "idea": "S1E01.L.i02"
+  },
+  {
+   "id": "L08",
+   "start": 76.446,
+   "end": 84.327,
+   "text": "The streak also marks the body's long axis. It lies at the tail end; the head end is the opposite end.",
+   "idea": "S1E01.L.i02"
+  },
+  {
+   "id": "L09",
+   "start": 85.827,
+   "end": 92.503,
+   "text": "Back to day fifteen. Let's follow one epiblast cell. We have marked it.",
+   "idea": "S1E01.L.i03"
+  },
+  {
+   "id": "L10",
+   "start": 93.503,
+   "end": 102.64,
+   "text": "Epiblast cells move toward the streak, change shape, let go of their neighbours and slip underneath. This inward move is called invagination.",
+   "idea": "S1E01.L.i03"
+  },
+  {
+   "id": "L11",
+   "start": 104.14,
+   "end": 110.421,
+   "text": "The first cells in push into the hypoblast and replace it, forming the embryo's endoderm.",
+   "idea": "S1E01.L.i03"
+  },
+  {
+   "id": "L12",
+   "start": 111.421,
+   "end": 117.702,
+   "text": "So the hypoblast does not turn into endoderm. Epiblast cells take its place.",
+   "idea": "S1E01.L.i03"
+  },
+  {
+   "id": "L13",
+   "start": 119.202,
+   "end": 125.808,
+   "text": "Our cell goes in later. It settles between the epiblast and the new endoderm, as mesoderm.",
+   "idea": "S1E01.L.i04"
+  },
+  {
+   "id": "L14",
+   "start": 127.308,
+   "end": 130.733,
+   "text": "Mesoderm spreads sideways and toward the head.",
+   "idea": "S1E01.L.i04"
+  },
+  {
+   "id": "L15",
+   "start": 132.233,
+   "end": 135.75,
+   "text": "Cells that stay in the epiblast become ectoderm.",
+   "idea": "S1E01.L.i04"
+  },
+  {
+   "id": "L16",
+   "start": 137.25,
+   "end": 146.404,
+   "text": "Cut across the disc. Ectoderm is the top layer. Mesoderm is the middle layer. Endoderm is the bottom layer, facing the yolk sac.",
+   "idea": "S1E01.L.i04"
+  },
+  {
+   "id": "L17",
+   "start": 148.404,
+   "end": 157.228,
+   "text": "So all three germ layers come from the epiblast. The epiblast is not the ectoderm; ectoderm is only the part it leaves behind.",
+   "idea": "S1E01.L.i04"
+  },
+  {
+   "id": "L18",
+   "start": 159.228,
+   "end": 166.577,
+   "text": "Our cell is out in the mesoderm now. Back to day sixteen, at that mound: the primitive node.",
+   "idea": "S1E01.L.i05"
+  },
+  {
+   "id": "L18b",
+   "start": 168.077,
+   "end": 176.703,
+   "text": "One stream of cells does something different there. Cells entering at the node move straight forward in the midline, toward the head end.",
+   "idea": "S1E01.L.i05"
+  },
+  {
+   "id": "L19",
+   "start": 178.203,
+   "end": 183.156,
+   "text": "For a short time they sit within the endoderm, as a flat plate.",
+   "idea": "S1E01.L.i05"
+  },
+  {
+   "id": "L20",
+   "start": 184.156,
+   "end": 190.17,
+   "text": "Then the plate lifts off the endoderm and rolls into a solid rod: the notochord.",
+   "idea": "S1E01.L.i05"
+  },
+  {
+   "id": "L21",
+   "start": 191.67,
+   "end": 199.832,
+   "text": "In the book, its head end forms first, by about day seventeen, and tail parts are added as the streak moves back.",
+   "idea": "S1E01.L.i05"
+  },
+  {
+   "id": "L22",
+   "start": 200.832,
+   "end": 206.405,
+   "text": "Newer human data tell a different story. You'll find it on the notochord card.",
+   "idea": "S1E01.L.i05"
+  },
+  {
+   "id": "L23",
+   "start": 207.905,
+   "end": 214.082,
+   "text": "The notochord lies in the midline and sends signals that help build the spine around it.",
+   "idea": "S1E01.L.i06"
+  },
+  {
+   "id": "L24",
+   "start": 215.582,
+   "end": 226.935,
+   "text": "In adults only bits of it remain, in the nucleus pulposus, at the core of each spinal disc, the cushion between the vertebrae. It does not become the vertebrae.",
+   "idea": "S1E01.L.i06"
+  },
+  {
+   "id": "L25",
+   "start": 228.935,
+   "end": 236.876,
+   "text": "And the mesoderm our cell joined goes on to build muscle, bone, connective tissue, the heart, vessels and blood.",
+   "idea": "S1E01.L.i06"
+  },
+  {
+   "id": "L26",
+   "start": 238.876,
+   "end": 250.927,
+   "text": "Clinical link. Here, at day seventeen, the groove our cell went through is still adding cells. It keeps going until the end of week four, then shrinks fast and disappears.",
+   "idea": "S1E01.L.i07"
+  },
+  {
+   "id": "L27",
+   "start": 251.927,
+   "end": 260.402,
+   "text": "Leftover streak cells near the base of the spine can form a sacrococcygeal teratoma, the most common tumour in newborns.",
+   "idea": "S1E01.L.i07"
+  },
+  {
+   "id": "L28",
+   "start": 261.402,
+   "end": 267.838,
+   "text": "It holds tissue from all three germ layers, and it is often found on scans before birth.",
+   "idea": "S1E01.L.i07"
+  },
+  {
+   "id": "L29",
+   "start": 269.338,
+   "end": 281.448,
+   "text": "So, back to our question. Cells went in through the streak. The first replaced the hypoblast as endoderm, the next, like ours, became mesoderm, and those left on top became ectoderm.",
+   "idea": "S1E01.L.i08"
+  },
+  {
+   "id": "L30",
+   "start": 282.448,
+   "end": 285.179,
+   "text": "Three layers, all from the epiblast.",
+   "idea": "S1E01.L.i08"
+  },
+  {
+   "id": "L31",
+   "start": 287.179,
+   "end": 291.93,
+   "text": "Two quick checks. On this section, tap the layer our cell joined.",
+   "idea": "S1E01.L.i08"
+  },
+  {
+   "id": "L31a",
+   "start": 295.93,
+   "end": 298.241,
+   "text": "The middle layer: mesoderm.",
+   "idea": "S1E01.L.i08"
+  },
+  {
+   "id": "L32",
+   "start": 300.241,
+   "end": 304.632,
+   "text": "And the hypoblast: does it become endoderm, or is it replaced?",
+   "idea": "S1E01.L.i08"
+  },
+  {
+   "id": "L32a",
+   "start": 308.632,
+   "end": 314.135,
+   "text": "It is replaced. Epiblast cells take its place; it does not become endoderm.",
+   "idea": "S1E01.L.i08"
+  },
+  {
+   "id": "L33",
+   "start": 316.135,
+   "end": 320.329,
+   "text": "Next: how does this flat disc fold into a body?",
+   "idea": "S1E01.L.i08"
+  }
+ ],
+ "labels": [
+  {
+   "term": "germ layers",
+   "t": 13.974
+  },
+  {
+   "term": "primitive node",
+   "t": 20.402
+  },
+  {
+   "term": "notochord",
+   "t": 25.809
+  },
+  {
+   "term": "epiblast",
+   "t": 37.854
+  },
+  {
+   "term": "germ layers",
+   "t": 41.818
+  },
+  {
+   "term": "primitive streak",
+   "t": 51.626
+  },
+  {
+   "term": "primitive streak",
+   "t": 77.027
+  },
+  {
+   "term": "epiblast",
+   "t": 89.555
+  },
+  {
+   "term": "marked cell",
+   "t": 90.197
+  },
+  {
+   "term": "primitive streak",
+   "t": 95.947
+  },
+  {
+   "term": "hypoblast",
+   "t": 106.547
+  },
+  {
+   "term": "endoderm",
+   "t": 109.678
+  },
+  {
+   "term": "mesoderm",
+   "t": 125.107
+  },
+  {
+   "term": "ectoderm",
+   "t": 135.086
+  },
+  {
+   "term": "mesoderm",
+   "t": 141.216
+  },
+  {
+   "term": "endoderm",
+   "t": 143.199
+  },
+  {
+   "term": "primitive node",
+   "t": 165.876
+  },
+  {
+   "term": "endoderm",
+   "t": 180.789
+  },
+  {
+   "term": "notochord",
+   "t": 189.308
+  },
+  {
+   "term": "nucleus pulposus",
+   "t": 218.805
+  },
+  {
+   "term": "mesoderm",
+   "t": 229.797
+  },
+  {
+   "term": "sacrococcygeal teratoma",
+   "t": 257.076
+  },
+  {
+   "term": "endoderm",
+   "t": 275.603
+  },
+  {
+   "term": "mesoderm",
+   "t": 278.165
+  },
+  {
+   "term": "ectoderm",
+   "t": 280.827
+  },
+  {
+   "term": "mesoderm",
+   "t": 297.436
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [
+   "E05.01.01",
+   "E05.01.02",
+   "E05.01.03"
+  ],
+  "support": [
+   "E05.02.01"
+  ]
+ },
+ "media": {
+  "host": "github-release",
+  "tag": "media-S1E01-lesson-v06",
+  "rungs": [
+   {
+    "rung": "720p",
+    "file": "lesson-v06-720p.mp4",
+    "bytes": 18941046,
+    "sha256": "6923a4f1b5e79620d24e78c7047221358b191d1df3549a6bb7595d99389a7fe4",
+    "size": [
+     1280,
+     720
+    ]
+   }
+  ]
+ },
+ "captions": {
+  "vtt": "lesson-v06.vtt",
+  "burned": false
+ },
+ "chapters": "lesson-v06.chapters.vtt",
+ "manifest_sha": "f4e4840c432baafff8bf0939c6e79bcc7d1e2328d12c0ae90f10514e46d85c15"
+}

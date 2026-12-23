@@ -1,21 +1,22 @@
 {
  "schema": 1,
  "purpose": "On the app — by day: what the owner will see in the app on each day, and which steps bring it. Hand-edited, Desk-owned (LTT). Each row's state is never stored: tools/live/timeline.py works it out from build/steps.json (status) and tools/tracker/check.py --next (dates). Drawn on the live hub (out/live/index.html) and out/live/app-timeline.html.",
- "updated": "20 Dec 2026 · Bio · Fix · ticker app timeline — first seed (owner's 20 Dec list, re-dated after D-130 moved V5a before GATE)",
+ "updated": "23 Dec 2026 · Bio · Fix · Lesson v06 day stamp — Short, Lesson, V5b shipped; S1E03 row added; V5c–V5e, K3/K4 re-dated from the scheduler. Before: 20 Dec 2026 · Bio · Fix · ticker app timeline — first seed (owner's 20 Dec list, re-dated after D-130 moved V5a before GATE)",
  "note": "EDIT: one row per day. date = the day you expect to see it (YYYY-MM-DD); until = last day of a range (optional); label = text shown instead of the date, for a rough date like ~early Jan (optional); what = what you will see in the app, plain words; steps = the step ids that bring it (from steps.json; [] = nothing new that day). Keep rows in date order.",
  "rows": [
   {"date": "2026-12-20", "what": "Seven Ch 6–7 cards get a 3D question on the new trunk slice (app v37 + v38)", "steps": ["V5a"]},
   {"date": "2026-12-20", "what": "Nothing new on screen: the Short's final pictures render on the laptop (R1b)", "steps": []},
-  {"date": "2026-12-21", "what": "The Short is published (the Release upload needs your OK)", "steps": ["R1b"], "note": "One part of R1b: Desk adds \"shipped\": \"<date>\" the day it is published, else it turns 🔴 when the day passes"},
-  {"date": "2026-12-21", "what": "New 3D scenes: yolk sac, placenta and membranes", "steps": ["V5b"], "shipped": "2026-12-23"},
+  {"date": "2026-12-21", "what": "The Short is published: v02 on 21 Dec, v03 (voice Mary) on 22 Dec", "steps": ["R1b"], "shipped": "2026-12-21"},
+  {"date": "2026-12-21", "what": "New 3D scenes: yolk sac, placenta and membranes (app v45 + v48)", "steps": ["V5b"], "shipped": "2026-12-23"},
   {"date": "2026-12-22", "what": "The Short plays in the app", "steps": ["L3F"], "shipped": "2026-12-22"},
   {"date": "2026-12-22", "what": "New desktop layout: the app fills the window, one search, a menu with words", "steps": ["DL2"], "shipped": "2026-12-22"},
-  {"date": "2026-12-22", "what": "New 3D scenes: neural tube and somites", "steps": ["V5c"]},
-  {"date": "2026-12-23", "what": "New 3D scene: body folding", "steps": ["V5d"]},
   {"date": "2026-12-24", "what": "The General video plays in the app", "steps": ["R1b", "L3F"], "shipped": "2026-12-22"},
-  {"date": "2026-12-24", "what": "New 3D scenes: growth strip and diaphragm — the Ch 6–8 set is done", "steps": ["V5e"]},
-  {"date": "2026-12-25", "what": "The Lesson video plays in the app", "steps": ["R1b", "L3F3"], "shipped": "2026-12-23"},
+  {"date": "2026-12-25", "what": "The Lesson video plays in the app (since v47; Lesson v06 since v49)", "steps": ["R1b", "L3F3"], "shipped": "2026-12-23"},
+  {"date": "2026-12-25", "label": "~25 Dec", "what": "S1E03 Notochord plays in the app", "steps": ["S1E03L"]},
+  {"date": "2026-12-25", "what": "New 3D scenes: neural tube and somites", "steps": ["V5c"]},
+  {"date": "2026-12-26", "what": "New 3D scene: body folding", "steps": ["V5d"]},
+  {"date": "2026-12-26", "what": "New 3D scenes: growth strip and diaphragm — the Ch 6–8 set is done", "steps": ["V5e"]},
   {"date": "2026-12-27", "what": "The 7-day use gate ends (your recall Checks)", "steps": ["GATE"]},
-  {"date": "2027-01-03", "label": "~early Jan", "what": "Embryo map in 2D (Rings) and side view with a day slider; Trace a cell; your checks → milestone done", "steps": ["K3", "K4", "IB07"]}
+  {"date": "2026-12-30", "label": "~30 Dec", "what": "Embryo map in 2D (Rings) and side view with a day slider; Trace a cell; your checks → milestone done", "steps": ["K3", "K4", "IB07"]}
  ]
 }
