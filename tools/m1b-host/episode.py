@@ -1,12 +1,14 @@
-"""HSF (18 Dec 2026): plans the S1E01 host shots for the kit — S01 and S24 (Lesson + General, cam_lesson 16:9 + cam_short 9:16)
+"""HSF (18 Dec 2026; any episode: EPT, D-147): plans an episode's host shots for the kit. S1E01, from host.json `episode` — S01 and S24 (Lesson + General, cam_lesson 16:9 + cam_short 9:16)
 and SS1's Nani cut-in (Short, corner inset over the day-15 disc). No Blender here: it reads the cut's timeline the same way
 tools/look-dev/shots.py does (script.json + word timings, whole frames on the cut's timeline), places each spoken line's WAV in the
 shot, makes the viseme track from the line's own word timings (Thoma via timing.py in R1b; any timings.json of that shape works),
 and writes one job per (shot, cut, cam): out/ep/<shot>-<cut>-<cam>/job.json + visemes.json + line.wav.
 Owner docs: build/studio-playbook.md §5b (host) · docs/episode-spec.md §5 (voice.json, timings.json) · spec: host.json `episode`.
+Any other episode: episodes/<EP>.json beside this file = {"id", "shots", + only what differs from S1E01's sizes, cams, inset, lights};
+its jobs go to out/ep/<EP>/ and its timings default to tools/s1e01-animatic/ep/<EP>/. Nothing there touches S1E01's hashes or folders.
 The voice is never made or changed here (R1b's voice_parler.py makes it); the kit only reads it.
 Usage (normally through `python m1b.py ep …`):
-  python episode.py --timings T.json (--voice V.json | --wav-dir DIR) [--only S01] [--cut lesson] [--cam short] [--preview] [--dry-run] [--debug]
+  python episode.py [--episode S1E03] --timings T.json (--voice V.json | --wav-dir DIR) [--only S01] [--cut lesson] [--cam short] [--preview] [--dry-run] [--debug]
 EDIT: values live in host.json `episode`; REPO below finds the repo clone."""
 import argparse, hashlib, importlib.util, json, os, re, sys
 
@@ -16,6 +18,23 @@ sys.path.insert(0, KIT)
 
 SPEC = json.load(open(os.path.join(KIT, "host.json"), encoding="utf-8"))
 EPS = SPEC["episode"]
+
+
+def set_episode(ep, spec=None):
+    """Point the planner at an episode (S1E01 = host.json's own). `spec` = its file, for tests."""
+    global EPS, OUT
+    first = SPEC["episode"]
+    if ep == first["id"]:
+        EPS, OUT = first, os.path.join(KIT, "out", "ep"); return EPS
+    p = spec or os.path.join(KIT, "episodes", ep + ".json")
+    if not os.path.isfile(p):
+        sys.exit(f"[ep] {ep} has no host shots yet: {p} is missing (README § Episode host shots)")
+    own = json.load(open(p, encoding="utf-8"))
+    if own.get("id") != ep or not own.get("shots"):
+        sys.exit(f"[ep] {p} needs \"id\": \"{ep}\" and \"shots\"")
+    EPS = {**first, **own, **{k: {**first[k], **own.get(k, {})} for k in ("sizes", "cams", "inset", "lights")}}
+    OUT = os.path.join(KIT, "out", "ep", ep)
+    return EPS
 
 
 def find_repo(given=None):
@@ -36,6 +55,8 @@ def shots_module(repo):
     p = os.path.join(repo, "tools", "look-dev", "shots.py")
     sys.path.insert(0, os.path.dirname(p))
     spec = importlib.util.spec_from_file_location("lookdev_shots", p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    if EPS["id"] != "S1E01":
+        m.set_episode(EPS["id"])
     return m
 
 
@@ -153,6 +174,8 @@ def plan(sid, cut, cam, a, SH, repo):
 
 
 def add_args(ap):
+    ap.add_argument("--episode", default="S1E01", help="S1E01 (host.json) or an id with a file in episodes/")
+    ap.add_argument("--host-spec", help=argparse.SUPPRESS)      # tests: an episode file outside episodes/
     ap.add_argument("--timings", help="timings.json (docs/episode-spec.md §5; R1b: the final Thoma timings). Default: the animatic's")
     ap.add_argument("--voice", help="voice.json from voice_parler.py (R1b). Without it: --wav-dir")
     ap.add_argument("--wav-dir", help="folder of <line id>.wav (default: Studio home tools\\s1e01-animatic\\audio = the scratch voice)")
@@ -162,11 +185,17 @@ def add_args(ap):
 
 
 def resolve(a):
-    repo = find_repo(a.repo)
-    a.timings = a.timings or os.path.join(repo, "tools", "s1e01-animatic", "timings.json")
+    set_episode(a.episode, a.host_spec)
+    repo = find_repo(a.repo); sub = [] if a.episode == "S1E01" else ["ep", a.episode]
+    a.timings = a.timings or os.path.join(repo, "tools", "s1e01-animatic", *sub, "timings.json")
+    for f in (a.timings, a.voice):      # EPT: line ids are alike in every episode, so a forgotten --episode must not pass
+        if f and os.path.isfile(f):
+            ep = json.load(open(f, encoding="utf-8")).get("episode") or "S1E01"
+            if ep != a.episode and not (f == a.timings and "s1e01-animatic" in os.path.abspath(f)):
+                sys.exit(f"[ep] {f} is {ep}'s, not {a.episode}'s")
     if not a.voice and not a.wav_dir:
         sh_ = os.path.dirname(os.path.dirname(repo)) if os.path.basename(os.path.dirname(repo)) == "repo" else os.path.join(KIT, "..", "..")
-        a.wav_dir = os.path.join(sh_, "tools", "s1e01-animatic", "audio")
+        a.wav_dir = os.path.join(sh_, "tools", "s1e01-animatic", *sub, "audio")
     return repo, shots_module(repo)
 
 

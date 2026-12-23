@@ -1,0 +1,13 @@
+{
+ "spec": 1,
+ "episode": "S0E00",
+ "about": "Shot data of the two-shot test episode (tools/episode/test_episode.py). Same format as S1E01's; words + overlay.labels = this episode's own label (docs/episode-spec.md).",
+ "fps": 30,
+ "env_seed": 0,
+ "words": {"Rolled rod": "rolls"},
+ "overlay": {"part": "Test rod · Part 1", "labels": {"Rolled rod": [["notochord"], ["meso"]]}},
+ "shots": {
+  "T01": {"segs": [{"f": [0, 1], "day": 18, "scene": "sc-E05.02.01", "cut": ["x", 0.2], "sacs": false, "mix": 1, "dim": {"meso": 0.35, "endo": 0.35}, "cam_lesson": {"az": 0, "el": 10, "fit": "mid", "fill": [0.45, 0.56]}, "cam_short": {"fill": 0.45}}]},
+  "T02": {"segs": [{"f": [0, 1], "day": [[0, 16.56], [0.5, 16.59], [0.73, 17.1], [1, 17.22]], "scene": "sc-E05.02.01", "cut": ["x", 0.5], "sacs": false, "mix": 1, "dim": {"epi": 0.25, "meso": 0.25}, "cam_lesson": {"az": 0, "el": 10, "fit": "layers", "fill": 0.6, "at": [0.5, 0.54]}, "cam_short": {"fill": 0.6, "fit": "mid"}}]}
+ }
+}

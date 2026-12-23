@@ -1,0 +1,410 @@
+{
+ "spec": 2,
+ "episode": "S1E11",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "diagram+host",
+   "scene": "new: sc-S1E11-arm (our own arm diagram)",
+   "day": "adult",
+   "view": "flat arm diagram, slow push-in; hard cut to Nani on her own plate at 'Where'",
+   "what": "The puzzle: one arm, its bone and its muscle outlined apart. Then Nani asks to camera",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N5"
+   ],
+   "cover": "neither",
+   "key": "Nani: warm key, no layer colours on her plate"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "cut face, from the tail side (az 180, el 8), still",
+   "what": "G02: the whole slice. G03: the thick strip lit on both sides, rest dimmed",
+   "labels": [
+    "Paraxial mesoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "same camera as S02, still",
+   "what": "The narrow strip lit, rest dimmed",
+   "labels": [
+    "Intermediate mesoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "same camera as S02, still",
+   "what": "The thin strip lit, rest dimmed; then all three in place for the 2 s hold",
+   "labels": [
+    "Lateral plate mesoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7",
+    "N8"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "from above (az 155, el 45), eases down to the cut face",
+   "what": "The slab from above, then its cut face; the three strips read outward from the midline, each label on its word",
+   "labels": [
+    "Paraxial mesoderm",
+    "Intermediate mesoderm",
+    "Lateral plate mesoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7",
+    "N8"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "cut face, close on one side, still",
+   "what": "The narrow strip lit, then dimmed: the two strips left stay lit. No kidney is drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18→20",
+   "view": "cut face, close on the thin strip, still",
+   "what": "Gaps appear (day 19), join, and one sheet becomes two (day 20). Ends on day 20",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "20",
+   "view": "same camera as S07, still",
+   "what": "The inner sheet lit, then the space between the two sheets",
+   "labels": [
+    "Future body cavity"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "20",
+   "view": "same camera as S07, still",
+   "what": "The outer sheet lit, rest dimmed",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S10",
+   "kind": "diagram",
+   "scene": "new: sc-S1E11-arm (our own arm diagram)",
+   "day": "adult",
+   "view": "as S01, still",
+   "what": "Clue one: the arm bone fills in; the muscle stays an empty outline",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N5"
+   ],
+   "cover": "neither"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built)",
+   "day": "20→24",
+   "view": "the back, head end up (az 180, el 60), slow drift to the tail",
+   "what": "Somites appear in pairs, head to tail, in step with the day stamp. Full stop at 15 pairs before G13's hold. The seam of the closing tube is not named",
+   "labels": [
+    "Somites"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N3"
+   ],
+   "cover": "V5c"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built)",
+   "day": "24",
+   "view": "same camera as S11, still",
+   "what": "One fixed count inside 13–17 (15 pairs), held. Small tick marks light up along the pairs; no total is written",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N3"
+   ],
+   "cover": "V5c"
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built)",
+   "day": "24→30",
+   "view": "cut across one somite pair, from the tail side (az 180, el 8), still",
+   "what": "Opens still on a closed block (day 24). Its lower inner wall loosens and the cells gather around the tube and the notochord. Ends still",
+   "labels": [
+    "Future spinal cord"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N3",
+    "N4",
+    "N10"
+   ],
+   "cover": "V5c, part"
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built)",
+   "day": "30, plus adult arm",
+   "view": "same camera as S13, still",
+   "what": "What is left of the somite lit; then its outer lower edge ringed. On 'limbs' the arm diagram comes in beside the slice and its muscle fills in on 'muscle'. No arrow, path or limb bud. The bone stays filled from S10, dimmed; only the muscle fills now. The day-30 stamp and scale bar sit on the slice only; the arm is marked 'Adult'. Both pictures hold",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N3",
+    "N4",
+    "N5",
+    "N6"
+   ],
+   "cover": "V5c, part + new"
+  },
+  {
+   "id": "S15",
+   "kind": "3D+diagram",
+   "scene": "sc-E07.01.01 + arm diagram",
+   "day": "20, then adult",
+   "view": "cut face, wide, still; hard cut to the arm as S01",
+   "what": "Payoff: the outer sheet lit, then the thick strip, each on its word; then the arm with bone and muscle both filled in",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N5",
+    "N7"
+   ],
+   "cover": "V5a + new"
+  },
+  {
+   "id": "S16",
+   "kind": "check",
+   "scene": "sc-E07.01.01",
+   "day": "20",
+   "view": "cut face, wide, still",
+   "what": "Check 1: the slice evenly lit, labels off; on the reveal the outer sheet is lit",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S17",
+   "kind": "check",
+   "scene": "new: sc-E06.01.02 (V5c, not built)",
+   "day": "24",
+   "view": "the back, as S12, still",
+   "what": "Check 2: the same 15 pairs, labels off; the picture holds on the reveal",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N3"
+   ],
+   "cover": "V5c"
+  },
+  {
+   "id": "S18",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani, light. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "cover": "host kit",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "diagram+host",
+   "scene": "new: sc-S1E11-arm (our own arm diagram)",
+   "day": "adult",
+   "view": "frame 1: the arm fills the frame; Nani cut-in at ~2 s on her own plate; back to the arm",
+   "what": "Hook: bone and muscle outlined apart, first caption on screen at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N5"
+   ],
+   "cover": "neither"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "from above → cut face (2 cuts)",
+   "what": "The slab from above, then the three strips lit one by one",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18→20",
+   "view": "cut face, close on the thin strip (2 cuts), 1.5 s hold",
+   "what": "One sheet becomes two; the outer one lit",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built)",
+   "day": "20→24",
+   "view": "the back, head end up (2 cuts), 1.5 s hold",
+   "what": "Somites appear in pairs, head to tail",
+   "labels": [
+    "Somites"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N3"
+   ],
+   "cover": "V5c"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built)",
+   "day": "30",
+   "view": "cut across one somite pair: wide → close (2 cuts)",
+   "what": "The outer lower edge of the somite ringed. The journey is said, not drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N3",
+    "N4",
+    "N6"
+   ],
+   "cover": "V5c, part"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D+diagram",
+   "scene": "sc-E07.01.01 + arm diagram",
+   "day": "20, then adult",
+   "view": "cut face → arm (2 cuts), 1.5 s hold on the arm",
+   "what": "The outer sheet and the thick strip lit; then the arm, bone and muscle filled in",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N5",
+    "N7"
+   ],
+   "cover": "V5a + new"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": "20",
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Mesoderm strips · Part 11'; backdrop = the day-20 slice with its stamp and scale bar",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "cover": "V5a"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's cut-in, and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E11V.",
+  "N2": "First Blender build of the trunk-section loft: read the outlines of sc-E07.01.01 by day, mirror them, sweep the 0.1 mm slab, and ease between day keys. Keep it a shared module, because S1E12, S1E13, S1E15 and S1E16 reuse it. Match the app's stills for days 18, 19, 20. Step: S1E11V.",
+  "N3": "V5c must exist first: sc-E06.01.02, the back view with somite pairs by day (day 20: 1–4 · 22: 7–10 · 24: 13–17). The pairs drawn must sit inside the stamp's range on every frame. Its camera angles here are guesses until it is built. Step: V5c, then S1E11V.",
+  "N4": "Ask V5c for a cut across ONE fixed somite, at arm level (about pair 9 or 10): a closed block at day 24, split by day 30, with the change in between. Never show it splitting at day 22, when only somite 1 is starting to. The level and timing are G-Sci's inference from the arm-bud level and three pairs a day, not a card fact: G-Sci checks them again on the scene. If V5c only has day 30, S13 becomes two stills with a hard cut. Step: V5c.",
+  "N5": "NOT COVERED by V5a or V5c: the adult arm. A flat, own-design diagram (one upper-arm bone, one muscle, skin outline), drawn once and used in S01, S10, S14, S15, SS1, SS6. No copied figure (G1). If it slips: S01 and SS1 open on Nani alone, and S10, S14, S15 and SS6 stay on the slice. Step: S1E11V (G-Art, G-Sci).",
+  "N6": "NOT COVERED by V5a or V5c: cells moving from a somite into a limb. Neither scene has a limb. The voice says it, the picture holds on the ringed edge, with the adult arm beside it in S14. Do not improvise a route. Step: S1E11V (G-Sci on stills).",
+  "N7": "The three strips share the one mesoderm colour (B3). Tell them apart by light, outline and label, never by a new hue. Check at 210 px high. Step: S1E11V animatic (G-Art).",
+  "N8": "S05 shows full names (Paraxial mesoderm …) while the voice says 'thick paraxial, narrow intermediate, thin lateral plate'. Set each label's spoken word in the overlay data so MM3 and MM7 land on it. In the S04 hold the first two labels are carried from S02 and S03. Step: S1E11V.",
+  "N10": "Day 28 clash to settle before V5c: the dossier staging table puts 28–30 days at CS13 (≈ 4–6 mm); the built trunk scene stamps day 28 as CS12 (≈ 5 mm). S13 passes through day 28. Step: V5c (G-Sci).",
+  "N9": "NOT COVERED by V5a or V5c, Lesson only: the somite as a ball that becomes a hollow ring (E06.02.04 f1), and the loose somitomeres of the head (E06.02.02 f1–f2). Ask V5c whether they are cheap to add; if not, the Lesson says them over a held picture. Step: V5c or S1E11M."
+ },
+ "retired": []
+}

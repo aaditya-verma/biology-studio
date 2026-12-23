@@ -1,7 +1,8 @@
-# shots.py - builds and renders every S1E01 3D shot (R1a): reads the shot list (content/E/episodes/S1E01/shots.json), the state +
-# cameras per shot (render.json) and the word timings, builds each shot segment with scene.py (look) + disc.py (geometry), renders it
+# shots.py - builds and renders the 3D shots of one episode (R1a; --episode, EPT; S1E01 is the default): reads the shot list
+# (content/E/episodes/<ep>/shots.json), the state + cameras per shot (render.json) and the word timings, builds each shot segment with scene.py (look) + disc.py (geometry), renders it
 # with cam_lesson (16:9) or cam_short (9:16) and writes frames, label anchors and a manifest. Owner doc: tools/look-dev/README.md §6.
 # Two modes: system Python = wrapper (plan, checks, starts Blender, encodes, manifest); inside Blender = build + render.
+# New look code = a new top-level builder function behind a `build`, seg or cam key: then no finished shot changes its look id (EPT, D-147).
 # tools/episode/shots_render.py can call it directly (its contract: --shot --engine --frames A B --res W H --seed --out, PNG 00001.png).
 import argparse, hashlib, json, math, os, re, shutil, statistics, subprocess, sys, time
 from pathlib import Path
@@ -19,6 +20,7 @@ VERSION = "1.2"      # 1.1 (D16): cam_*.dof_track · 1.2: marked cell tinted to 
 HERE = Path(__file__).resolve()
 REPO = HERE.parents[2]
 STUDIO_HOME = HERE.parents[4]
+EPISODE = "S1E01"            # the default; set_episode() / --episode changes it
 EP = REPO / "content/E/episodes/S1E01"
 SCENES = REPO / "content/E/scenes"
 TIMINGS = REPO / "tools/s1e01-animatic/timings.json"      # animatic voice; R1b passes its own with --timings
@@ -50,8 +52,27 @@ MARKED_TINT, MARKED_TINT_IN = "meso", "mesoderm"      # EDIT (R1b.q6, D-129 e): 
 AXES = {"embryo": (("cranial", (0, 1, 0)), ("dorsal", (0, 0, 1)), ("left", (-1, 0, 0))), "adult": (("cranial", (0, 0, 1)), ("dorsal", (0, -1, 0)), ("left", (-1, 0, 0)))}
 
 
+ADULT_BUILDS = {"adult_disc"}      # EDIT: builders that show a standing adult (body axes, no embryo millimetre scale)
+EXTRA_LAYERS = {}                  # EDIT: builder → {layer: [object names]} for the graded layers only that builder has (as LAYERS; an edit to LAYERS changes every look id)
+
+
 def jload(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def set_episode(ep):
+    """Point this module at one episode: its data folder and its animatic voice (S1E01's lies in the animatic folder itself)."""
+    global EPISODE, EP, TIMINGS
+    if not re.fullmatch(r"S\d+E\d+", ep or ""):
+        raise SystemExit(f"[r1a] FAILED: --episode {ep!r}: like S1E03")
+    EPISODE, EP = ep, REPO / "content/E/episodes" / ep
+    TIMINGS = REPO / "tools/s1e01-animatic" / ("" if ep == "S1E01" else f"ep/{ep}") / "timings.json"
+
+
+def cuts():
+    """The cuts this episode has, in the fixed order"""
+    sc = jload(EP / "script.json")["scripts"]
+    return [c for c in ("lesson", "general", "short") if sc.get(c)]
 
 
 # ------------------------------------------------------------------------------------------------------------- timing + plan
@@ -60,7 +81,7 @@ def timeline(cut, timings=None):
     Shots are cut at the whole frames nearest to their start and end on the cut's timeline (not each length rounded on its own),
     so in the finished cut the picture is never more than half a frame from the sound."""
     sc = jload(EP / "script.json")["scripts"][cut]
-    T = jload(timings or TIMINGS)["lines"]
+    T = {} if not timings and EPISODE != "S1E01" and not TIMINGS.is_file() else jload(timings or TIMINGS)["lines"]      # a new episode has planned lengths until its animatic voice is made
     shots, t = [], 0.0
     for ln in sc:
         m = T.get(ln["id"])
@@ -83,8 +104,9 @@ def shot_info(cut, shot, timings=None):
     labels = meta.get("labels_general", meta["labels"]) if cut == "general" else meta["labels"]
     words = [w for ln in s["lines"] for w in ln["words"]]
     on = {}
+    word = {**WORD, **(jload(EP / "render.json").get("words", {}) if (EP / "render.json").is_file() else {})}      # an episode's own labels: render.json `words`
     for lb in labels:
-        rx = re.compile(WORD.get(lb, "$^"), re.I)
+        rx = re.compile(word.get(lb, "$^"), re.I)
         w = next((w for w in words if rx.search(w[0])), None)
         on[lb] = round(w[1] - s["start"], 3) if w else None      # None = not spoken in this shot (named before, or shown by state)
     s.update(meta=meta, labels=labels, onset=on)
@@ -94,6 +116,17 @@ def shot_info(cut, shot, timings=None):
 def shot_spec(cut, shot):
     R = jload(EP / "render.json")["shots"]
     return R.get(f"{shot}_{cut}") or R.get(shot)
+
+
+def build_of(shot, spec):
+    """Which builder function makes this shot: render.json `build`; none = the embryo disc (S1E01's S18 is older than the key)"""
+    return spec.get("build") or ("adult_disc" if EPISODE == "S1E01" and shot == "S18" else "embryo")
+
+
+def scene_files():
+    """The scene JSONs this episode's shots read"""
+    segs = [g for s in jload(EP / "render.json")["shots"].values() for g in s.get("segs", [])]
+    return [SCENES / f"{n}.json" for n in sorted({"sc-E00.01.04", *(g["scene"] for g in segs if g.get("scene"))})]
 
 
 def share_key(f, info):
@@ -119,7 +152,7 @@ def check(timings=None):
     errs = []
     R = jload(EP / "render.json")
     meta = {s["id"]: s for s in jload(EP / "shots.json")["shots"]}
-    for cut in ("lesson", "general", "short"):
+    for cut in cuts():
         for s in timeline(cut, timings):
             m = meta[s["id"]]
             spec = shot_spec(cut, s["id"])
@@ -148,11 +181,12 @@ def check(timings=None):
                 errs.append(f"{cut} {s['id']}: segments end at {at}, not 1")
             if not m.get("tag") and m["kind"] != "endcard":      # SS7: the sheet has no tag field set; the overlay step adds it
                 errs.append(f"{s['id']}: no honesty tag")
-    for t in ("t-meso",):
-        if t not in R["trace"]:
+    follows = EPISODE == "S1E01" or any(g.get("cell") is not None or '"entry"' in json.dumps(g.get("ring")) for s in R["shots"].values() for g in s.get("segs", []))
+    for t in ("t-meso",) if follows else ():
+        if t not in R.get("trace", {}):
             errs.append(f"trace {t} missing (N4)")
     # camera easing: never backwards, no lurch, moving before a late label, still in each label's first 0.5 s
-    for cut in ("lesson", "general", "short"):
+    for cut in cuts():
         for s in timeline(cut, timings):
             spec = shot_spec(cut, s["id"])
             if not spec:
@@ -201,7 +235,8 @@ def cam_of(seg, cam):
 
 # ------------------------------------------------------------------------------------------------------------------ wrapper
 def parse(argv):
-    p = argparse.ArgumentParser(description="S1E01 shot builder (R1a)")
+    p = argparse.ArgumentParser(description="3D shot builder (R1a)")
+    p.add_argument("--episode", default="S1E01", help="S1E01 (default), S1E03, … = a folder of content/E/episodes")
     p.add_argument("--shot", "--only", dest="shot", default="all", help="S13 or S03,S13 or all")
     p.add_argument("--cut", default="lesson", choices=["lesson", "general", "short"])
     p.add_argument("--cam", default=None, choices=["lesson", "short"])
@@ -263,8 +298,8 @@ def code_hash():
 def scene_hash(shot, cut, cam, settings, timings=None):
     """everything that changes the picture: code, shot data, script + word timings (length, label onsets), tuning overrides, settings"""
     h = hashlib.sha256(code_hash().encode() + os.environ.get("R1A_TUNE", "").encode())
-    for f in (EP / "shots.json", EP / "render.json", EP / "script.json", Path(timings or TIMINGS), SCENES / "sc-E00.01.04.json", SCENES / "sc-E05.02.01.json"):
-        h.update(text_bytes(f))
+    for f in (EP / "shots.json", EP / "render.json", EP / "script.json", Path(timings or TIMINGS), *scene_files()):
+        h.update(text_bytes(f) if Path(f).is_file() else b"-")
     h.update(json.dumps([shot, cut, cam, settings], sort_keys=True).encode())
     return h.hexdigest()
 
@@ -282,6 +317,10 @@ def encode(frames, mp4, fps):
 
 
 def wrapper(a):
+    set_episode(a.episode)
+    if not (EP / "render.json").is_file():
+        print(f"[r1a] FAILED: {a.episode} has no render.json yet ({EP}): its shots are not set up for 3D")
+        return 2
     if a.timings and not Path(a.timings).is_file():
         print(f"[r1a] FAILED: timings file not found: {a.timings}")
         return 2
@@ -320,8 +359,9 @@ def wrapper(a):
         cmd = ["{blender}", "-b", "--factory-startup", "-noaudio", "--python-exit-code", "1", "-P", "{script}", "--", "--shot", "{shot}", "--cut", a.cut, "--cam", cam,
                "--engine", "cycles", "--frames", "{first}", "{last}", "--res", "{w}", "{h}", "--samples", str(smp), "--seed", "{seed}", "--out", "{out}"]
         cmd += ["--timings", str(Path(a.timings).resolve())] if a.timings else []
+        cmd += ["--episode", EPISODE] if EPISODE != "S1E01" else []
         plan = {"cut": a.cut, "fps": FPS, "size": [w, h], "preview_scale": 0.5, "engines": {"cycles": {"cmd": cmd, "version_cmd": [a.blender, "--version"]}},
-                "shots": [{"id": i, "engine": "cycles", "frames": [1, shot_info(a.cut, i, a.timings)["frames"]], "seed": a.seed,
+                **({"episode": EPISODE} if EPISODE != "S1E01" else {}), "shots": [{"id": i, "engine": "cycles", "frames": [1, shot_info(a.cut, i, a.timings)["frames"]], "seed": a.seed,
                            "settings": {"samples": smp, "cam": f"cam_{cam}", "code_sha256": code_hash(),
                                         "scene_hash": scene_hash(i, a.cut, cam, {"engine": "cycles", "res": [w, h], "samples": smp, "seed": a.seed}, a.timings)}, "args": {"blender": a.blender, "script": str(HERE)}} for i in ids]}
         if not a.dry_run:
@@ -353,6 +393,7 @@ def wrapper(a):
             cmd += ["--frames", *a.frames] if a.frames else []
             cmd += ["--at", a.at] if a.at else []
             cmd += ["--timings", a.timings] if a.timings else []
+            cmd += ["--episode", EPISODE] if EPISODE != "S1E01" else []
             cmd += [f for f, on in (("--debug", a.debug), ("--probe", a.probe)) if on]
             need = len(wanted(a, info["frames"]))      # checks the range before anything is deleted
             print(f"[r1a] {a.cut} {sid} cam_{cam} {a.engine} {w}x{h} {smp} spp · {info['dur']:.1f} s = {info['frames']} frames", flush=True)
@@ -383,9 +424,9 @@ def wrapper(a):
             enc = encode(frames, rd / f"{a.cut}-{sid}-{cam}.mp4", FPS // a.step) if not a.at else None
             rc = rc or (0 if a.at or enc else 3)
             settings = {"engine": a.engine, "res": [w, h], "fps": FPS, "step": a.step, "samples": smp, "seed": a.seed, "preview": a.preview, "grade": S.GRADE}
-            man = {"step": "R1a", "episode": "S1E01", "cut": a.cut, "shot": sid, "cam": f"cam_{cam}", "tool": "tools/look-dev/shots.py", "tool_version": VERSION,
+            man = {"step": "R1a", "episode": EPISODE, "cut": a.cut, "shot": sid, "cam": f"cam_{cam}", "tool": "tools/look-dev/shots.py", "tool_version": VERSION,
                    "written": time.strftime("%Y-%m-%d %H:%M:%S %z"), "scene_hash": scene_hash(sid, a.cut, cam, settings, a.timings), "code_sha256": code_hash(),
-                   "settings": settings, "timings": str(a.timings or "tools/s1e01-animatic/timings.json (animatic voice)"), "gpu": S.gpu_info(),
+                   "settings": settings, "timings": str(a.timings or f"{TIMINGS.relative_to(REPO).as_posix()} (animatic voice)"), "gpu": S.gpu_info(),
                    "ffmpeg": S.sh(["ffmpeg", "-version"]).splitlines()[0], "wall_s": round(time.perf_counter() - t0, 1),
                    "vram_peak_mib": samp.peak, "vram_idle_mib": base, "blender": inner, "video": enc,
                    "frame_files": {f.name: S.sha256(f) for f in frames} if a.at else len(frames)}
@@ -446,11 +487,13 @@ def blender_main(a):
     from bpy_extras.object_utils import world_to_camera_view
     import disc as D
 
+    set_episode(a.episode)
     cam_id = a.cam or ("short" if a.cut == "short" else "lesson")
     info = shot_info(a.cut, a.shot, a.timings)
     spec = shot_spec(a.cut, a.shot)
     if info is None or spec is None:
         raise SystemExit(f"[r1a] FAILED: {a.shot} is not a rendered shot of the {a.cut} cut")
+    build = build_of(a.shot, spec)
     R = jload(EP / "render.json")
     w, h = size_of(a, cam_id)
     n_all = info["frames"]
@@ -473,8 +516,8 @@ def blender_main(a):
             for x in list(coll):
                 coll.remove(x)
         scene = bpy.context.scene
-        for c in list(bpy.data.collections):
-            bpy.data.collections.remove(c)
+        for x in list(bpy.data.collections):
+            bpy.data.collections.remove(x)
         subj, env = bpy.data.collections.new("Subject"), bpy.data.collections.new("Environment")
         scene.collection.children.link(subj)
         scene.collection.children.link(env)
@@ -482,8 +525,11 @@ def blender_main(a):
         n = g1 - g0 + 1
         ons = [v for v in info["onset"].values() if v is not None]
         prog = move_progress(n, (g0 - 1) / FPS, FPS, ons)
-        if a.shot == "S18":
+        # EDIT: a new kind of shot = its own function + one `elif build == "…"` here (never an edit inside embryo_seg): then no other shot's look id changes
+        if build == "adult_disc":
             built = adult_disc(scene, subj, seg)
+        elif build != "embryo":
+            raise SystemExit(f"[r1a] FAILED: {a.shot}: no builder {build!r}")
         else:
             built = embryo_seg(scene, subj, seg, R, D, info, (sa, sb), a.seed)
         upd, fit_pts, anchor_pts, focus_of, unit = built
@@ -606,7 +652,7 @@ def blender_main(a):
             meta_out["cycles"] = cy_
             for m_ in bpy.data.materials:
                 m_.cycles.emission_sampling = "NONE"      # the glowing cell edges are a look, not lamps (else: a light tree over every cell face)
-        present = {k: [x for x in v if x in bpy.data.objects] for k, v in LAYERS.items()}
+        present = {k: [x for x in v if x in bpy.data.objects] for k, v in {**LAYERS, **EXTRA_LAYERS.get(build, {})}.items()}
         present = {k: v for k, v in present.items() if v}
         nt, crypto, graded, raw = S.grade_nodes(scene, present or {"none": ["none"]})
         if a.probe:
@@ -634,7 +680,7 @@ def blender_main(a):
                 A[nm] = [round(v.x, 4), round(1 - v.y, 4)]
             px = abs(world_to_camera_view(scene, cam, ctr + cam.matrix_world.to_3x3() @ Vector((1, 0, 0))).x - world_to_camera_view(scene, cam, ctr).x)
             ax = {}
-            for nm, vec in AXES["adult" if a.shot == "S18" else "embryo"]:
+            for nm, vec in AXES["adult" if build in ADULT_BUILDS else "embryo"]:
                 p0, p1 = world_to_camera_view(scene, cam, ctr), world_to_camera_view(scene, cam, ctr + Vector(vec) * 0.5 * unit)
                 ax[nm] = [round((p1.x - p0.x) * w, 1), round((p0.y - p1.y) * h, 1)]
             anchors[fr] = {"anchors": A, "bbox": [round(min(v.x for v in co), 4), round(1 - max(v.y for v in co), 4), round(max(v.x for v in co), 4), round(1 - min(v.y for v in co), 4)],
@@ -654,7 +700,7 @@ def blender_main(a):
         if a.debug:
             bpy.ops.wm.save_as_mainfile(filepath=str(out / f"seg{gi}.blend"))
     (out / "anchors.json").write_text(json.dumps({"shot": a.shot, "cut": a.cut, "cam": f"cam_{cam_id}", "fps": FPS, "size": [w, h], "labels": info["onset"],
-                                                  "mm_per_unit": 0.1 if a.shot != "S18" else None, "frames": anchors}), encoding="utf-8")
+                                                  "mm_per_unit": 0.1 if build not in ADULT_BUILDS else None, "frames": anchors}), encoding="utf-8")
     if len(times) != len(want):
         raise RuntimeError(f"{len(times)} of {len(want)} frames rendered")
     bl = {"scene_hash": scene_hash(a.shot, a.cut, cam_id, {"engine": a.engine, "res": [w, h], "samples": s["samples"], "seed": a.seed}, a.timings),

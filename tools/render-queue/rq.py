@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Render queue runner (RQ, D-123): renders S1E01 shots one after another on the laptop GPU through tools/look-dev/shots.py (direct mode),
+"""Render queue runner (RQ, D-123): renders the episodes' shots one after another on the laptop GPU through tools/look-dev/shots.py (direct mode),
 with a gate check per shot, resume after a crash, a temperature pause and a live page. Owner doc: tools/render-queue/README.md.
   rq.py --run [--until-empty] [--only S13,S14]        start, or go on after a stop, crash or restart
   rq.py --add job.json                                add one job (or drop the file into <Studio home>/render-queue/inbox)
   rq.py --add --cut short --kind still --timings F    add every shot of a cut (--shot, --cam, --size, --at, --step, --priority); cut `primer` = S02b,S02c,S02d
+      [--episode S1E03] with --add and --gate: S1E01 is the default. Finals render at 720p (RS1, D-147; S1E01 1080p); --size 1080 for a hero shot
   rq.py --gate S13 --cut lesson --cam lesson --look <id of the stills> --by G-Art --verdict pass --log "<review-log line>"
   rq.py --status · --pause [--now] · --resume · --stop [--now] · --retry ID · --remove ID
   every command: --home DIR (or BIO_STUDIO_HOME) · --dry-run (writes nothing) · --debug · --only ID · --preview (with --add: half size, few samples)
@@ -42,6 +43,8 @@ SETTINGS = {
     "gate_min_px": 720,       # gate verdicts need stills at least this big (their shorter side)
     "ready_warn": 3,          # D-123 d: warn when fewer shots are ready
     "copy_to": "F:/StudioBackup/renders",   # D-110 d; its parent folder must exist (a missing drive is a warning)
+    "unthrottle": True,       # RS1 (D-147): Windows slows a background Blender 2–3 times (EcoQoS); the queue switches that off for the Blender it starts. Same picture
+    "settled": ["S1E01"],     # EDIT: published episodes (EPT, D-147): a finished job of theirs is never taken back by itself when code or data changes; --add the shot again to render it anew
     "night_h": 8,
     "poll_s": 2,
 }
@@ -49,7 +52,8 @@ KINDS = ("final", "still", "draft")
 ENGINE = {"final": "cycles", "still": "cycles", "draft": "eevee"}
 GATES = ("G-Art", "G-Sci")
 CUTS = ("short", "lesson", "general")
-PRIMER = ("S02b", "S02c", "S02d")          # EDIT: Lesson shots that render first (the primer is not a cut in shots.py)
+PRIMER = ("S02b", "S02c", "S02d")          # S1E01's Lesson shots that render first (the primer is not a cut in shots.py); other episodes: primer_of()
+FINAL_SIZE, FINAL_SIZE_OF = "720", {"S1E01": "1080"}     # EDIT: size of a final (RS1.q1, D-147: 720p from S1E03 on, 1.7–2.1 times faster; the published video is 720p). One hero shot in 1080p: --add --shot S13 --size 1080
 AT = "0.1,0.5,0.9"                         # EDIT: gate stills, shares of the shot
 GUESS = {"cycles": 4.0, "eevee": 1.0}      # s/frame before anything is measured
 # what the runner adds to a job (everything else in it is the job itself)
@@ -117,11 +121,13 @@ def settings(base, fake):
     for k, v in own.items():
         if k not in s:
             raise Refuse(f"{p}: unknown setting {k!r}")
-        if isinstance(v, bool) or not isinstance(v, (int, float) if isinstance(s[k], int) else type(s[k])):
+        if isinstance(v, bool) != isinstance(s[k], bool) or not isinstance(v, (int, float) if isinstance(s[k], int) else type(s[k])):
             raise Refuse(f"{p}: {k} has the wrong type")
-        if isinstance(v, (int, float)) and not v >= 0:
+        if not isinstance(v, bool) and isinstance(v, (int, float)) and not v >= 0:
             raise Refuse(f"{p}: {k} must be 0 or more")
         s[k] = v
+    if not all(isinstance(e, str) and re.fullmatch(r"S\d+E\d+", e) for e in s["settled"]):
+        raise Refuse(f"{p}: settled must be a list of episode ids like S1E01, not {s['settled']}")
     s["busy_apps"] = [str(a).lower() for a in s["busy_apps"]]
     s["range_max"] = max(1, int(s["range_max"]))
     if not s["resume_c"] < s["pause_c"] <= s["kill_c"]:
@@ -197,15 +203,19 @@ def check_job(SH, j, home):
     if set(j) - known:
         raise Refuse(f"unknown key(s): {', '.join(sorted(set(j) - known))}")
     j = {**dict.fromkeys(("frames", "at", "step", "size", "samples", "priority", "timings")), "episode": "S1E01", "seed": 17, "preview": False, **j}
-    if j["episode"] != "S1E01":
-        raise Refuse(f"episode {j['episode']!r}: tools/look-dev/shots.py only renders S1E01 today")
+    if not re.fullmatch(r"S\d+E\d+", str(j["episode"])):
+        raise Refuse(f"episode is like S1E03, not {j['episode']!r}")
+    try:
+        SH = SH.of(j["episode"])
+    except (ValueError, OSError) as e:
+        raise Refuse(str(e))
     kind, cut, shot = j.get("kind"), j.get("cut"), j.get("shot")
     if kind not in KINDS:
         raise Refuse(f"kind must be {', '.join(KINDS)}, not {kind!r}")
     if cut not in CUTS:
-        raise Refuse(f"cut must be {', '.join(CUTS)} (the primer is Lesson shots {', '.join(PRIMER)}), not {cut!r}")
+        raise Refuse(f"cut must be {', '.join(CUTS)} (the primer is Lesson shots {', '.join(primer_of(SH))}), not {cut!r}")
     if not isinstance(shot, str) or shot not in SH.shots_of(cut):
-        raise Refuse(f"{shot!r} is not a 3D shot of the {cut} cut (host shots S01, S24 and the 2D diagram S21 are not rendered here); known: {', '.join(SH.shots_of(cut))}")
+        raise Refuse(f"{shot!r} is not a 3D shot of the {cut} cut (host shots and 2D diagrams are not rendered here); known: {', '.join(SH.shots_of(cut))}")
     j["cam"] = j.get("cam") or SH.cams_of(cut)[0]
     if j["cam"] not in SH.cams_of(cut):
         raise Refuse(f"the {cut} cut has camera {' or '.join(SH.cams_of(cut))}, not {j['cam']!r}")
@@ -237,6 +247,8 @@ def check_job(SH, j, home):
         j["timings"] = str((home / j["timings"]).resolve())      # an absolute path stays as it is
         if not Path(j["timings"]).is_file():
             raise Refuse(f"timings file not found: {j['timings']}")
+        if Path(j["timings"]) != Path(SH.TIMINGS).resolve() and K.wrong_episode(SH, j["timings"]):
+            raise Refuse(K.wrong_episode(SH, j["timings"]))
     if kind != "draft":
         why = K.final_voice_problem(SH, cut, j["timings"])
         if why:
@@ -270,13 +282,21 @@ def check_job(SH, j, home):
 
 
 def std_size(SH, j):
-    """1080p for finals, 720p for gate stills, half of 720p for drafts and previews (as shots.py --preview)"""
-    s = list(SH.RES[j["cam"]]["1080" if j["kind"] == "final" else "720"])
+    """FINAL_SIZE for finals, 720p for gate stills, half of 720p for drafts and previews (as shots.py --preview)"""
+    s = list(SH.RES[j["cam"]][FINAL_SIZE_OF.get(j["episode"], FINAL_SIZE) if j["kind"] == "final" else "720"])
     return [v // 4 * 2 for v in s] if j["kind"] == "draft" or j["preview"] else s
+
+
+def primer_of(SH):
+    """The Lesson's primer shots, in order: the 3D shots of its lines of kind `primer`."""
+    if SH.EPISODE == "S1E01":
+        return PRIMER
+    return tuple(dict.fromkeys(ln["shot"] for ln in SH.jload(SH.EP / "script.json")["scripts"].get("lesson", []) if ln.get("kind") == "primer" and SH.shot_spec("lesson", ln["shot"])))
 
 
 def frames_wanted(SH, j):
     """The frame numbers of a job, worked out by shots.py's own rule."""
+    SH = SH.of(j["episode"])
     n = SH.shot_info(j["cut"], j["shot"], j["timings"])["frames"]
     return SH.wanted(argparse.Namespace(at=j["at"], frames=j["frames"], step=j["step"]), n)
 
@@ -287,22 +307,40 @@ def group_dir(j):
 
 def keys(SH, j):
     """(look key, frame key). Frames may only be mixed inside one frame key: look + engine + size + step."""
+    SH = SH.of(j["episode"])
     lk = K.look_key(SH, j["cut"], j["shot"], j["cam"], j["samples"], j["seed"], j["timings"])
-    return lk, R.sha_text(lk, ENGINE[j["kind"]], json.dumps(j["size"]), j["step"], SH.FPS)
+    return lk, frame_key(SH, lk, j)
+
+
+def frame_key(SH, look, j):
+    return R.sha_text(look, ENGINE[j["kind"]], json.dumps(j["size"]), j["step"], SH.FPS)
 
 
 def rank(j, order):
     """Default order (D-123 d). A job's own priority goes first (lower first; none = 100), then kind, then what the Professor watches first."""
     ep = [int(x) for x in re.findall(r"\d+", j["episode"])]
-    part = 0 if j["cut"] == "short" else 1 if j["cut"] == "lesson" and j["shot"] in PRIMER else 2 if j["cut"] == "lesson" else 3
-    return (100 if j["priority"] is None else j["priority"], KINDS.index(j["kind"]), ep, part, j["cam"] != SH_FIRST_CAM[j["cut"]], order.get((j["cut"], j["shot"]), 999), j["id"])
+    at, primer = order[j["episode"], j["cut"], j["shot"]]
+    part = 0 if j["cut"] == "short" else 1 if j["cut"] == "lesson" and primer else 2 if j["cut"] == "lesson" else 3
+    return (100 if j["priority"] is None else j["priority"], KINDS.index(j["kind"]), ep, part, j["cam"] != SH_FIRST_CAM[j["cut"]], at, j["id"])
 
 
 SH_FIRST_CAM = {"short": "short", "lesson": "lesson", "general": "lesson"}
 
 
-def edit_order(SH):
-    return {(c, s["id"]): i for c in CUTS for i, s in enumerate(SH.timeline(c))}
+class edit_order(dict):
+    """(episode, cut, shot) → (its place in the cut, is it a primer shot); an episode is read when its first job asks for it."""
+
+    def __init__(self, SH):
+        super().__init__()
+        self.SH = SH
+
+    def __missing__(self, k):
+        try:
+            sh = self.SH.of(k[0])
+            self.update({(k[0], c, s["id"]): (i, c == "lesson" and s["id"] in primer_of(sh)) for c in sh.cuts() for i, s in enumerate(sh.timeline(c))})
+        except (ValueError, KeyError, TypeError, OSError):
+            pass      # data that can't be read now: last, and asked again next time
+        return self.get(k, (999, False))
 
 
 # ----------------------------------------------------------------------------------------------------------------------- gates
@@ -339,7 +377,7 @@ class Store:
 
     def __init__(self, home):
         self.home, self.base = home, home / "render-queue"
-        self.out = home / "renders" / "queue" / "S1E01"
+        self.out = home / "renders" / "queue"      # one folder per episode in it
         self.inbox, self.control = self.base / "inbox", self.base / "control"
 
     def load(self):
@@ -489,7 +527,7 @@ class Runner:
 
     def cached(self, j):
         """[signature, job text, keys, data errors or None]: worked out again only when an input file or the job changed."""
-        sig, spec = K.signature(self.SH, j["timings"]), json.dumps({k: v for k, v in j.items() if k not in RUN_KEYS}, sort_keys=True)
+        sig, spec = K.signature(self.SH.of(j["episode"]), j["timings"]), json.dumps({k: v for k, v in j.items() if k not in RUN_KEYS}, sort_keys=True)
         hit = self.kcache.get(j["id"])
         if not hit or hit[:2] != [sig, spec]:
             hit = self.kcache[j["id"]] = [sig, spec, keys(self.SH, j), None]
@@ -498,9 +536,10 @@ class Runner:
     def data_errors(self, j):
         hit = self.cached(j)
         if hit[3] is None:
-            if self.errs.get(j["timings"], (None,))[0] != hit[0]:
-                self.errs[j["timings"]] = (hit[0], K.all_errors(self.SH, j["timings"]))
-            hit[3] = K.data_errors(self.errs[j["timings"]][1], j["cut"], j["shot"])
+            k = (j["episode"], j["timings"])
+            if self.errs.get(k, (None,))[0] != hit[0]:
+                self.errs[k] = (hit[0], K.all_errors(self.SH.of(j["episode"]), j["timings"]))
+            hit[3] = K.data_errors(self.errs[k][1], j["cut"], j["shot"])
         return hit[3]
 
     # ---- inbox
@@ -538,10 +577,10 @@ class Runner:
 
     def add(self, j):
         for o in self.s["jobs"].values():
-            if o["id"] != j["id"] and group_dir(o) == group_dir(j) and o["shot"] == j["shot"]:
+            if o["id"] != j["id"] and o["episode"] == j["episode"] and group_dir(o) == group_dir(j) and o["shot"] == j["shot"]:
                 raise Refuse(f"job {o['id']} already renders this shot, camera, kind and size: use the same id to replace it, or --remove it first")
         old = self.s["jobs"].get(j["id"], {})
-        keep = {k: old[k] for k in ("wall_s", "timed", "look_key", "frame_key", "changed", "finished", "finished_t") if k in old} if group_dir(old or j) == group_dir(j) and old.get("shot") == j["shot"] else {}
+        keep = {k: old[k] for k in ("wall_s", "timed", "look_key", "frame_key", "changed", "finished", "finished_t") if k in old} if group_dir(old or j) == group_dir(j) and [old.get(k) for k in ("episode", "shot")] == [j["episode"], j["shot"]] else {}
         self.s["jobs"][j["id"]] = {**j, **keep, "status": "queued", "added": now(), "fails": 0, "total_fails": 0, "why": "", "done_frames": 0, "total": len(frames_wanted(self.SH, j)), "copied": None}
         say(("REPLACED " if old else "ADDED ") + j["id"])
 
@@ -560,7 +599,7 @@ class Runner:
 
     # ---- frames on disk
     def group(self, j):
-        return self.st.out / group_dir(j)
+        return self.st.out / j["episode"] / group_dir(j)
 
     def shot_dir(self, j):
         return self.group(j) / "frames" / j["shot"]
@@ -655,9 +694,12 @@ class Runner:
             try:
                 if j["status"] == "parked" or j.get("wait_t", 0) > time.time():
                     continue
-                voice = None if j["kind"] == "draft" else K.final_voice_problem(self.SH, j["cut"], j["timings"])
+                voice = None if j["kind"] == "draft" or j["status"] == "done" and j["episode"] in self.cfg["settled"] else K.final_voice_problem(self.SH.of(j["episode"]), j["cut"], j["timings"])
                 if voice:
                     j.update(status="blocked", why=voice)
+                    continue
+                if j["status"] == "done" and j["episode"] in self.cfg["settled"]:
+                    j["changed"] = False
                     continue
                 look, fkey = self.cached(j)[2]
                 j["changed"] = bool(j.get("frame_key")) and j["frame_key"] != fkey      # finished once, with another look
@@ -791,11 +833,11 @@ class Runner:
         a = [*self.blender, "-b", "--factory-startup", "-noaudio", "--python-exit-code", "1", "-P", str(self.SH.HERE), "--", "--shot", j["shot"], "--cut", j["cut"],
              "--cam", j["cam"], "--engine", ENGINE[j["kind"]], "--res", str(j["size"][0]), str(j["size"][1]), "--samples", str(j["samples"]), "--seed", str(j["seed"])]
         if j["kind"] == "still":
-            n = self.SH.shot_info(j["cut"], j["shot"], j["timings"])["frames"]
+            n = self.SH.of(j["episode"]).shot_info(j["cut"], j["shot"], j["timings"])["frames"]
             a += ["--at", ",".join(repr((f - 1) / max(1, n - 1)) for f in fr)]
         else:
             a += ["--frames", str(fr[0]), str(fr[-1]), "--step", str(j["step"])]
-        return a + (["--timings", j["timings"]] if j["timings"] else []) + ["--out", str(out)]
+        return a + (["--timings", j["timings"]] if j["timings"] else []) + (["--episode", j["episode"]] if j["episode"] != "S1E01" else []) + ["--out", str(out)]
 
     def render(self, j, fr, look, fkey, done0):
         """Render frames `fr` into work/, check them, move them in. Returns None, "stopped" or what went wrong."""
@@ -803,6 +845,7 @@ class Runner:
         w = self.st.base / "work" / rid
         w.mkdir(parents=True)
         cmd = self.command_for(j, fr, w)
+        self.X.full_speed = bool(self.cfg["unthrottle"])
         dbg(subprocess.list2cmdline(cmd))
         tail, got, t0 = [], [0, time.time()], time.time()
         stop = None
@@ -896,7 +939,7 @@ class Runner:
 
     # ---- finishing a shot
     def finish(self, j, look, fkey):
-        SH, d, fr = self.SH, self.shot_dir(j), frames_wanted(self.SH, j)
+        SH, d, fr = self.SH.of(j["episode"]), self.shot_dir(j), frames_wanted(self.SH, j)
         pngs, clip = [d / f"{f:05d}.png" for f in fr], None if j["kind"] == "still" else self.clip_of(j)
         sums = {p.name: R.sha256(p) for p in pngs}
         parts = self.parts(j)
@@ -920,13 +963,13 @@ class Runner:
             "max_s": max(r["timing"]["max_s"] for r in ranges)}})
         if clip:
             self.encode(pngs, clip, SH.FPS / j["step"])
-        wall, gpu, voice = round(sum(x["wall_s"] for x in parts), 1), R.gpu_name(), j["timings"] or str(SH.TIMINGS)
+        wall, gpu, voice = round(sum(x["wall_s"] for x in parts), 1), R.gpu_name(), j["timings"] or (str(SH.TIMINGS) if SH.TIMINGS.is_file() else None)      # None: planned lengths, no voice made yet
         scene = ranges[-1]["scene_hash"]
         jwrite(d / "manifest.json", {
             "step": "RQ", "job": {k: v for k, v in j.items() if k not in RUN_KEYS}, "episode": j["episode"], "cut": j["cut"], "shot": j["shot"], "cam": f"cam_{j['cam']}",
             "kind": j["kind"], "written": now(), "tool": f"tools/render-queue/rq.py @ {R.git_sha()}", "look_key": look, "frame_key": fkey, "scene_hash": scene, "code_sha256": SH.loaded_code,
             "settings": {"engine": ENGINE[j["kind"]], "size": j["size"], "fps": SH.FPS, "step": j["step"], "samples": j["samples"], "seed": j["seed"], "grade": SH.S.GRADE},
-            "voice": {"timings": voice, "scratch": not j["timings"], "sha256": R.sha256(voice), "method": SH.jload(voice).get("method")},
+            "voice": {"timings": voice, "scratch": not j["timings"], "sha256": R.sha256(voice) if voice else None, "method": SH.jload(voice).get("method") if voice else "planned lengths (script.json)"},
             "gates": [r for r in gate_rows(self.st.base) if same_shot(r, j) and r["look_key"] == look],
             "gpu": gpu, "blender": ranges[-1].get("blender"), "ffmpeg": R.tool_version(["ffmpeg", "-version"]), "wall_s": wall, "ranges": ranges,
             "clip": {"file": clip.name, "bytes": clip.stat().st_size, "sha256": R.sha256(clip)} if clip else None, "frames": sums})
@@ -970,24 +1013,25 @@ class Runner:
             have = {}
         if rec:
             have[rec["id"]] = rec
-        order, fps = [s["id"] for s in self.SH.timeline(j["cut"])], self.SH.FPS / j["step"]
-        jwrite(p, {"spec": 1, "cut": j["cut"], "fps": int(fps) if fps == int(fps) else fps, "size": j["size"], "preview": j["kind"] == "draft" or j["preview"],
-                   "plan_ids": [i for i in order if self.SH.shot_spec(j["cut"], i) or i in have], "shots": [have[i] for i in order if i in have],
+        SH = self.SH.of(j["episode"])
+        order, fps = [s["id"] for s in SH.timeline(j["cut"])], SH.FPS / j["step"]
+        jwrite(p, {"spec": 1, **R.stamp(j["episode"]), "cut": j["cut"], "fps": int(fps) if fps == int(fps) else fps, "size": j["size"], "preview": j["kind"] == "draft" or j["preview"],
+                   "plan_ids": [i for i in order if SH.shot_spec(j["cut"], i) or i in have], "shots": [have[i] for i in order if i in have],
                    "errors": self.log_errors(j["episode"], j["cut"], j["cam"], j["kind"], have.values()), "tool": f"tools/render-queue/rq.py @ {R.git_sha()}"})
 
     def log_errors(self, episode, cut, cam, kind, recs):
         """Why finished clips are no longer good, worked out from the log's own records, so it also holds for a job that was removed."""
-        out, rows, sigs = [], gate_rows(self.st.base), {}
+        out, rows, sigs, SH = [], gate_rows(self.st.base), {}, self.SH.of(episode)
         for r in recs:
             x = r.get("settings") or {}
             if "look_key" not in x:
                 continue                  # a host shot somebody else put in
             try:
                 k = (cut, r["id"], cam, x["samples"], r["seed"], x.get("timings"))      # the arguments of look_key
-                sig = sigs[k[5]] = sigs.get(k[5]) or K.signature(self.SH, k[5])
-                if self.logs.get((kind, k), (None,))[0] != sig:
-                    self.logs[kind, k] = (sig, (K.final_voice_problem(self.SH, cut, k[5]) if kind == "final" else None, K.look_key(self.SH, *k)))
-                voice, look = self.logs[kind, k][1]
+                sig = sigs[k[5]] = sigs.get(k[5]) or K.signature(SH, k[5])
+                if self.logs.get((episode, kind, k), (None,))[0] != sig:
+                    self.logs[episode, kind, k] = (sig, (K.final_voice_problem(SH, cut, k[5]) if kind == "final" else None, K.look_key(SH, *k)))
+                voice, look = self.logs[episode, kind, k][1]
             except Exception as e:  # noqa: BLE001
                 voice, look = f"its data can't be read ({e.__class__.__name__})", None
             if voice:
@@ -1002,11 +1046,13 @@ class Runner:
     def mark_changed(self):
         """Keep `errors` in every shots-log true (written only when it changes): renditions.py refuses a log with errors."""
         self.warn.pop("log", None)
-        for p in self.st.out.glob("*/shots-log.json"):
+        for p in self.st.out.glob("*/*/shots-log.json"):
+            if p.parent.parent.name in self.cfg["settled"]:
+                continue      # published: its log stays as it was when the video was made
             m = re.match(r"(\w+)-cam_(\w+)-(final|draft)-", p.parent.name)
             try:
                 log = jread(p)
-                errs = self.log_errors("S1E01", m[1], m[2], m[3], log["shots"])
+                errs = self.log_errors(p.parent.parent.name, m[1], m[2], m[3], log["shots"])
                 if errs != log["errors"]:
                     jwrite(p, {**log, "errors": errs})
             except (ValueError, KeyError, TypeError) as e:
@@ -1046,7 +1092,7 @@ class Runner:
             if j["kind"] == "final" and j["status"] == "done" and (c is None or c.startswith("failed") and time.time() - j["copy_at"] > 600):
                 j["copied"] = "waiting"
                 self.copies.put({"id": j["id"], "frame_key": j["frame_key"], "src": self.shot_dir(j), "clip": self.clip_of(j),
-                                 "to": root / "S1E01" / group_dir(j) / f"{j['shot']}-{j['frame_key'][:8]}"})
+                                 "to": root / j["episode"] / group_dir(j) / f"{j['shot']}-{j['frame_key'][:8]}"})
 
     # ---- main loop
     def step(self):
@@ -1253,17 +1299,17 @@ def view(SH, store, s, cfg, runner=None, at=None):
     if gap > 1 / 60:
         idle["the runner was not running"] = gap
     cuts = []
-    for g in sorted({group_dir(j) for j in jobs if j["kind"] == "final"}, key=lambda g: CUTS.index(g.split("-")[0])):
-        mine = [j for j in jobs if group_dir(j) == g]
+    for ep, g in sorted({(j["episode"], group_dir(j)) for j in jobs if j["kind"] == "final"}, key=lambda g: (g[0], CUTS.index(g[1].split("-")[0]))):
+        mine = [j for j in jobs if (j["episode"], group_dir(j)) == (ep, g)]
         left = [(j["total"] - j["done_frames"], speed(jobs, j)) for j in mine if j["status"] != "done"]
         hrs = sum(k * (sp or GUESS["cycles"]) for k, sp in left) / 3600
-        cuts.append({"cut": mine[0]["cut"], "cam": mine[0]["cam"], "size": mine[0]["size"], "frames_left": sum(k for k, _ in left), "hours": hrs, "nights": hrs / max(0.1, cfg["night_h"]),
+        cuts.append({"episode": ep, "cut": mine[0]["cut"], "cam": mine[0]["cam"], "size": mine[0]["size"], "frames_left": sum(k for k, _ in left), "hours": hrs, "nights": hrs / max(0.1, cfg["night_h"]),
                      "guess": any(k and sp is None for k, sp in left), "shots_done": sum(j["status"] == "done" for j in mine), "shots": len(mine),
-                     "not_added": len(set(SH.shots_of(mine[0]["cut"])) - {j["shot"] for j in mine})})
+                     "not_added": len(set(SH.of(ep).shots_of(mine[0]["cut"])) - {j["shot"] for j in jobs if (j["episode"], j["cut"], j["cam"], j["kind"]) == (ep, mine[0]["cut"], mine[0]["cam"], "final")})})
     cur = s["jobs"].get(n.get("job")) if n.get("state") in ("rendering", "finishing") else None
     return {"now": n, "current": cur, "s_per_frame": speed(jobs, cur) if cur else None, "cfg": cfg, "at": t, "next": [j for j in by("queued", "running") if j is not cur], "gate": by("gate"),
             "blocked": by("blocked"), "parked": by("parked"), "done": sorted(by("done"), key=lambda j: j.get("finished_t", 0), reverse=True), "refused": s.get("refused", []),
-            "ready": len({(j["cut"], j["shot"]) for j in by("queued", "running") if j["kind"] == "final"}), "hours": hours, "idle": idle, "cuts": cuts,
+            "ready": len({(j["episode"], j["cut"], j["shot"]) for j in by("queued", "running") if j["kind"] == "final"}), "hours": hours, "idle": idle, "cuts": cuts,
             "finished_day": [j for j in by("done") if j.get("finished_t", 0) >= day], "fake": bool(runner and runner.X.fake),
             "inbox": len(list(store.inbox.glob("*.json"))) if store.inbox.exists() else 0, "heat_day": store.heat(day)}
 
@@ -1292,14 +1338,14 @@ def status_text(v):
         out.append(f"  stills   {j['id']} · look {j['look_key'][:8]}")
     out.append(f"  done     {len(v['done'])} job(s)" + (f" · {v['inbox']} file(s) wait in the inbox" if v["inbox"] else ""))
     for c in v["cuts"]:
-        out.append(f"  left     {c['cut']} cam_{c['cam']} {c['size'][0]}x{c['size'][1]}: {c['frames_left']} frames ≈ {c['nights']:.1f} night(s)" + (" (a guess, nothing measured yet)" if c["guess"] else ""))
+        out.append(f"  left     {c['episode'] + ' ' if c['episode'] != 'S1E01' else ''}{c['cut']} cam_{c['cam']} {c['size'][0]}x{c['size'][1]}: {c['frames_left']} frames ≈ {c['nights']:.1f} night(s)" + (" (a guess, nothing measured yet)" if c["guess"] else ""))
     return "\n".join(out + [f"  WARN     {w}" for w in n.get("warn") or []])
 
 
 # ------------------------------------------------------------------------------------------------------------------- commands
 def cmd_add(SH, st, a):
     """--add FILE, or --add with --cut/--kind for many shots. Checked here, and again by the runner."""
-    raw = []
+    raw, ALL = [], SH
     if a.add is not True:
         p = Path(a.add)
         try:
@@ -1309,6 +1355,10 @@ def cmd_add(SH, st, a):
         except ValueError as e:
             raise Refuse(f"{p} is not valid JSON ({e})")
     else:
+        try:
+            SH = SH.of(a.episode)
+        except (ValueError, OSError) as e:
+            raise Refuse(str(e))
         cut = "lesson" if a.cut == "primer" else a.cut
         if cut not in CUTS or not a.kind:
             raise Refuse(f"--add needs a job file, or --cut ({', '.join(CUTS)} or primer) and --kind")
@@ -1320,14 +1370,15 @@ def cmd_add(SH, st, a):
             if a.size not in SH.RES[cam] and not re.fullmatch(r"\d+x\d+", a.size):
                 raise Refuse("--size is 720, 1080 or WIDTHxHEIGHT")
             size = list(SH.RES[cam][a.size]) if a.size in SH.RES[cam] else [int(x) for x in a.size.split("x")]
-        for shot in a.shot.split(",") if a.shot else PRIMER if a.cut == "primer" else SH.shots_of(cut):
-            j = {"cut": cut, "kind": a.kind, "shot": shot, "cam": cam, "at": a.at, "seed": a.seed, "samples": a.samples, "priority": a.priority, "step": a.step, "size": size,
+        for shot in a.shot.split(",") if a.shot else primer_of(SH) if a.cut == "primer" else SH.shots_of(cut):
+            j = {"episode": a.episode, "cut": cut, "kind": a.kind, "shot": shot, "cam": cam, "at": a.at, "seed": a.seed, "samples": a.samples, "priority": a.priority, "step": a.step, "size": size,
                  "timings": str(Path(a.timings).resolve()) if a.timings else None, "preview": a.preview and a.kind != "draft"}
             raw.append({k: v for k, v in j.items() if v is not None})
     if a.only:
         raw = [j for j in raw if isinstance(j, dict) and {j.get("shot"), j.get("id")} & set(a.only.split(","))]
     if not raw:
         raise Refuse("no job matches")
+    SH = ALL
     jobs = [check_job(SH, j, st.home) for j in raw]
     for j in jobs:
         print(("DRY " if a.dry_run else "") + f"add {j['id']} · {j['size'][0]}x{j['size'][1]} · {len(frames_wanted(SH, j))} frames")
@@ -1343,19 +1394,20 @@ def cmd_gate(SH, st, a):
     if a.by not in GATES or a.verdict not in ("pass", "fail") or a.cut not in CUTS or not (a.log or "").strip() or not re.fullmatch(r"[0-9a-f]{8,64}", a.look or ""):
         raise Refuse(f"--gate SHOT needs --cut ({', '.join(CUTS)}), --by ({' or '.join(GATES)}), --verdict (pass or fail), --look (the look id of the stills that were reviewed: --status or their manifest.json) and --log with the review-log line")
     cam = a.cam or SH.cams_of(a.cut)[0]
-    js = [j for j in st.load()["jobs"].values() if (j["kind"], j["cut"], j["shot"], j["cam"]) == ("still", a.cut, a.gate, cam) and j["status"] == "done" and not j["preview"]]
+    js = [j for j in st.load()["jobs"].values() if (j["episode"], j["kind"], j["cut"], j["shot"], j["cam"]) == (a.episode, "still", a.cut, a.gate, cam) and j["status"] == "done" and not j["preview"]]
     if not js:
-        raise Refuse(f"no finished gate stills for {a.gate} ({a.cut}, cam_{cam}): the gate judges Cycles stills (D-117 b)")
+        raise Refuse(f"no finished gate stills for {a.episode + ' ' if a.episode != 'S1E01' else ''}{a.gate} ({a.cut}, cam_{cam}): the gate judges Cycles stills (D-117 b)")
     j = max(js, key=lambda j: j["finished_t"])
     small = settings(st.base, True)["gate_min_px"]      # reads only
     if min(j["size"]) < small:
         raise Refuse(f"these stills are only {j['size'][0]}x{j['size'][1]}: a verdict needs at least {small} on the shorter side")
-    if keys(SH, j)[0] != j["look_key"]:
+    look = j["look_key"]
+    if keys(SH, j)[0] != look:
         raise Refuse(f"the look of {a.gate} changed after its stills were rendered: render new stills first")
-    if not j["look_key"].startswith(a.look):      # stills render again by themselves after an edit: the reviewer may have seen the ones before
-        raise Refuse(f"look {a.look} is not the look of the newest stills ({j['look_key'][:8]}): look at the new stills first")
-    row = {"at": now(), "episode": j["episode"], "cut": j["cut"], "shot": j["shot"], "cam": cam, "by": a.by, "verdict": a.verdict, "look_key": j["look_key"], "stills": j["id"], "log": a.log.strip()}
-    print(("DRY " if a.dry_run else "") + f"{a.by} {a.verdict} for {a.gate} ({a.cut}, cam_{cam}), look {j['look_key'][:12]}")
+    if not look.startswith(a.look):      # stills render again by themselves after an edit: the reviewer may have seen the ones before
+        raise Refuse(f"look {a.look} is not the look of the newest stills ({look[:8]}): look at the new stills first")
+    row = {"at": now(), "episode": j["episode"], "cut": j["cut"], "shot": j["shot"], "cam": cam, "by": a.by, "verdict": a.verdict, "look_key": look, "stills": j["id"], "log": a.log.strip()}
+    print(("DRY " if a.dry_run else "") + f"{a.by} {a.verdict} for {a.gate} ({a.cut}, cam_{cam}), look {look[:12]}")
     if not a.dry_run:
         with open(st.base / "gates.jsonl", "a", encoding="utf-8") as f:
             f.write("\n" + json.dumps(row, ensure_ascii=False) + "\n")      # the first \n closes a line a crash cut short
@@ -1415,6 +1467,7 @@ def main(argv=None):
         ap.add_argument("--" + f, action="store_true")
     for f in ("cut", "cam", "shot", "timings", "size", "at", "by", "verdict", "log", "look", "only", "home"):
         ap.add_argument("--" + f)
+    ap.add_argument("--episode", default="S1E01", help="with --add and --gate: S1E01 (default), S1E03, …")
     ap.add_argument("--kind", choices=KINDS)
     for f in ("step", "samples", "seed", "priority"):
         ap.add_argument("--" + f, type=int)

@@ -19,6 +19,7 @@ def main():
     import lookkey
     SH = lookkey.load_shots(shots_py)
     a = SH.parse(rest)
+    SH = SH.of(a.episode)
     conf_path = Path(os.environ["RQ_STANDIN"])
     conf = json.loads(conf_path.read_text(encoding="utf-8"))
     info = SH.shot_info(a.cut, a.shot, a.timings)
@@ -43,7 +44,7 @@ def main():
             once.write_text("x")
             data = data[:len(data) // 2]
         (out / f"{f:05d}.png").write_bytes(data)
-        frames[f] = {"anchors": {"Epi": [0.5, 0.5]}, "bbox": [0.3, 0.2, 0.7, 0.8], "day": 17, "stage": "CS8", "size_mm": 1.5, "px_per_unit": 10, "axes_px": {}, "share": 0.5, "dist": 1}
+        frames[f] = {"anchors": {"Epi": [0.5, 0.5], **conf.get("anchors", {})}, "bbox": [0.3, 0.2, 0.7, 0.8], "day": 17, "stage": "CS8", "size_mm": 1.5, "px_per_unit": 10, "axes_px": {}, "share": 0.5, "dist": 1}
         times.append(round(time.perf_counter() - t0, 3))
         with open(conf["log"], "a", encoding="utf-8") as lg:
             lg.write(f"{a.cut} {a.shot} {a.cam} {a.engine} {w}x{h} {f}\n")

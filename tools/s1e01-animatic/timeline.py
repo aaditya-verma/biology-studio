@@ -1,4 +1,4 @@
-"""S1E01 animatic — timeline builder (P1 ②; P1F: idea pauses + out/<cut>.chapters.vtt): timings.json + script.json + shots.json → out/timeline.json, out/<cut>.vtt, out/<cut>.wav (two-pass −14 LUFS, H6).
+"""Animatic — timeline builder (P1 ②; S1E01, or --episode S1E03 with its files in ep/S1E03/, EPT; P1F: idea pauses + out/<cut>.chapters.vtt): timings.json + script.json + shots.json → out/timeline.json, out/<cut>.vtt, out/<cut>.wav (two-pass −14 LUFS, H6).
 Flags: --dry-run (no files) · --only <cut> · --debug · --preview (skip audio). EDIT: CAP (caption chars), FFMPEG."""
 import argparse, difflib, json, os, re, subprocess, sys
 from pathlib import Path
@@ -6,10 +6,11 @@ HERE = Path(__file__).resolve().parent; REPO = Path(os.environ.get("BIO_REPO", H
 CAP = {"lesson": (42, 1), "general": (42, 1), "short": (22, 2)}   # EDIT: max characters per line, lines per caption (visual-style §1/§10)
 ap = argparse.ArgumentParser()
 for f in ("--dry-run", "--debug", "--preview"): ap.add_argument(f, action="store_true")
-ap.add_argument("--only"); a = ap.parse_args()
+ap.add_argument("--only"); ap.add_argument("--episode", default="S1E01"); a = ap.parse_args()
+if a.episode != "S1E01": HERE = HERE / "ep" / a.episode      # each other episode has its own timings.json, audio/ and out/
 J = lambda p: json.loads(p.read_text(encoding="utf8"))
-sc, T = J(REPO / "content/E/episodes/S1E01/script.json"), J(HERE / "timings.json")["lines"]
-out = HERE / "out"; out.mkdir(exist_ok=True)
+sc, T = J(REPO / "content/E/episodes" / a.episode / "script.json"), J(HERE / "timings.json")["lines"]
+out = HERE / "out"; out.mkdir(parents=True, exist_ok=True)
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 def align(text, toks, dur):
     """script words with the voice's times (dictionary tokens may hold several words; gaps are interpolated)"""

@@ -45,7 +45,7 @@ EXEMPT_MM5 = EXEMPT | {"stamp"}                                        # MM5: th
 IDEA_LEN = (20.0, 60.0)                                                # EDIT: MM8 idea length on the final timeline (s; D-107, playbook §6b.1)
 REVEAL_GAP = 10.0                                                      # EDIT: MM8 no break within this after a Check's reveal (s)
 LESSON_CUTS = {"lesson", "general"}
-DEFAULT_SCRIPT = R.REPO / "content/E/episodes/S1E01/script.json"; DEFAULT_SHOTS = R.REPO / "content/E/episodes/S1E01/shots.json"
+EPISODES = R.REPO / "content/E/episodes"; DEFAULT_SCRIPT = EPISODES / "S1E01/script.json"; DEFAULT_SHOTS = EPISODES / "S1E01/shots.json"
 
 nwords = lambda s: len([w for w in re.split(r"\s+", s.strip()) if re.search(r"[A-Za-z0-9]", w)])
 
@@ -582,7 +582,7 @@ def main():
     ap = R.common_args(__doc__, "items: MM1,…,MM8")
     for f in ("--cut", "--render", "--video", "--manifest", "--mix", "--timings", "--overlay", "--chapters", "--captions"):
         ap.add_argument(f)
-    ap.add_argument("--script", default=str(DEFAULT_SCRIPT)); ap.add_argument("--shots", default=str(DEFAULT_SHOTS))
+    ap.add_argument("--episode", help="default: the manifest's, else S1E01"); ap.add_argument("--script"); ap.add_argument("--shots")
     ap.add_argument("--sign", help="learning designer's name (records --verdict into the manifest)"); ap.add_argument("--verdict", help="MM2=pass,MM8=fail,…")
     a = ap.parse_args(); R.set_debug(a)
     if a.selftest:
@@ -609,6 +609,10 @@ def main():
     man = R.jload(a.manifest) if a.manifest else None
     if man and man.get("published"):
         raise SystemExit(f"{a.manifest} is published: never rewritten (H7) — check a new version")
+    named = (man or {}).get("episode")
+    if named and a.episode and named != a.episode:
+        ap.error(f"the manifest is for {named}, not {a.episode}")
+    home = EPISODES / (a.episode or named or "S1E01"); a.script, a.shots = a.script or str(home / "script.json"), a.shots or str(home / "shots.json")
     video = a.video or (man and man.get("renditions") and str(Path(a.manifest).parent / man["renditions"][0]["file"]))
     rd_ = lambda opt, name: Path(opt) if opt else rd / name
     rt = lambda p: p.read_text(encoding="utf-8") if p.exists() else None

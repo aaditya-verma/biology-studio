@@ -31,6 +31,21 @@ def common_args(desc, only_help="ids, comma-separated"):
     return ap
 
 
+def stamp(ep):
+    """The `episode` field every output carries, except S1E01's (its files stay byte for byte as they were; no field = S1E01)."""
+    return {"episode": ep} if ep and ep != "S1E01" else {}
+
+
+def episode_of(asked, *files):
+    """The episode these files were made for. Stops when they disagree with each other or with --episode (EPT: a forgotten --episode must
+    never put one episode's voice or shots under another's name)."""
+    have = {str(f): jload(f).get("episode") or "S1E01" for f in files if f and Path(f).is_file()}
+    ids = set(have.values()) | ({asked} if asked else set())
+    if len(ids) > 1:
+        raise SystemExit("ERROR these files are not of one episode" + (f" (--episode {asked})" if asked else "") + ": " + ", ".join(f"{Path(f).name} = {e}" for f, e in have.items()))
+    return ids.pop() if ids else "S1E01"
+
+
 def set_debug(a):
     global DEBUG
     DEBUG = bool(getattr(a, "debug", False))

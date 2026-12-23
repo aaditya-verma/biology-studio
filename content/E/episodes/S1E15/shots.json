@@ -1,0 +1,392 @@
+{
+ "spec": 2,
+ "episode": "S1E15",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "host+3D",
+   "scene": "host / sc-E07.01.01",
+   "day": "18",
+   "view": "Nani to camera on her own plate; hard cut at 'But the early embryo' to the cut face (az 180, el 8), wide",
+   "what": "Nani asks. Then the day-18 slice: flat layers, no body cavity",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3"
+   ],
+   "covered": "part: the scene has no adult body, so the adult half is Nani's voice only",
+   "key": "Nani: warm key, no tokens on screen"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "cut face (az 180, el 8), still",
+   "what": "Primer 1: the ectoderm alone is lit, rest dimmed",
+   "labels": [
+    "Ectoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "covered": "yes"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "same camera as S02, still",
+   "what": "Primer 2: all three mesoderm strips on both sides lit; notochord stays dimmed",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "covered": "yes"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "same camera, eases ≤ 15° up",
+   "what": "Primer 3: the endoderm lit; then all three in place for the 2 s hold (first two labels stay on, dimmed)",
+   "labels": [
+    "Endoderm",
+    "Mesoderm",
+    "Ectoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "covered": "yes"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "cut face, closer on one side (az 180, el 8), still",
+   "what": "Three suspects: one ring steps to above, below, then inside the middle layer. One ring at a time, over the lateral plate only",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N4"
+   ],
+   "covered": "part: the three ring places are new overlay anchors"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "from above (az 155, el 45), eases down to the cut face",
+   "what": "The three strips on each side; the outer one is ringed",
+   "labels": [
+    "Lateral plate"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N10"
+   ],
+   "covered": "part: from above, the ectoderm covers the strips"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18→19→20",
+   "view": "cut face, close on one side (az 180, el 8), still",
+   "what": "From a solid strip: gaps open inside it, merge, and leave two sheets with a space; 2 s hold at day 20",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N5"
+   ],
+   "covered": "part: the days are keys, but the merging between them must be checked"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "20",
+   "view": "same camera as S07, slow push-in to one pocket",
+   "what": "The pocket while the voice makes the bread comparison. No bread on screen",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [],
+   "covered": "yes"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "20",
+   "view": "cut face, pulls back to both sides",
+   "what": "The cavity on both sides at once. How left and right connect is not said and not drawn",
+   "labels": [
+    "Body cavity"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "covered": "part: one slice can't show how left and right connect"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "20→21",
+   "view": "cut face (az 180, el 8), slow move to one open edge",
+   "what": "The outer edge parts; the space runs out between the amnion side and the yolk sac side, never into either sac",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N7"
+   ],
+   "covered": "yes"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "21",
+   "view": "cut face, close on one side, still",
+   "what": "Upper sheet and the ectoderm beside it lit, rest dimmed",
+   "labels": [
+    "Ectoderm",
+    "Somatopleure"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N8"
+   ],
+   "covered": "part: no somatopleure label or anchor in the scene"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "21",
+   "view": "same camera as S11, still",
+   "what": "Lower sheet and the endoderm lit, rest dimmed",
+   "labels": [
+    "Endoderm",
+    "Splanchnopleure"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N8"
+   ],
+   "covered": "part: no splanchnopleure label or anchor in the scene"
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "21",
+   "view": "same camera, both pairs lit",
+   "what": "The two pairs, one above the other; both labels carried from S11 and S12, no new fade-in",
+   "labels": [
+    "Somatopleure",
+    "Splanchnopleure"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N8"
+   ],
+   "covered": "part: as S11 and S12"
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "21→22→24→28",
+   "view": "cut face (az 180, el 8), still; frame widens with the slice",
+   "what": "One take: the sides fold down, the gut rolls into a tube, the two sides meet; 2 s hold at day 28. Both labels fade in on their words in G16, off by G17",
+   "labels": [
+    "Somatopleure",
+    "Splanchnopleure"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N8",
+    "N9",
+    "N11"
+   ],
+   "covered": "part: the yolk sac is drawn at day 24 but not at day 28, so the pinch-off is missing"
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, slow pull-back",
+   "what": "Payoff: gut tube, the space around it, the closed wall. The later dividing walls are said, not drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N9"
+   ],
+   "covered": "part: the later division (heart, lungs, belly) is after day 28 and not in the scene"
+  },
+  {
+   "id": "S16",
+   "kind": "check",
+   "scene": "sc-E07.01.01",
+   "day": "18→20",
+   "view": "cut face, both sides, still",
+   "what": "Check 1 on day 18, labels off, no space visible; on the reveal, hard cut to day 20 with the mesoderm lit, notochord dimmed",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [],
+   "covered": "yes"
+  },
+  {
+   "id": "S17",
+   "kind": "check",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, close on the gut tube, still",
+   "what": "Check 2 on day 28, labels off; on the reveal, the gut wall's two layers light up",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N8"
+   ],
+   "covered": "part: per-sheet lighting, as S11 and S12"
+  },
+  {
+   "id": "S18",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani tilts her head and asks. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "covered": "no 3D",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "host+3D",
+   "scene": "host / sc-E07.01.01",
+   "day": "28",
+   "view": "frame 1: the day-28 slice fills the frame, the space around the gut ringed; Nani cut-in at ~1.5 s on her own plate",
+   "what": "Hook: slice, ring and first caption at 0 s, so it works muted; then stay on Nani to the end of R01: 'the early embryo is flat' must not play over the folded slice",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1"
+   ],
+   "covered": "yes: an embryo, not an adult, so the day stamp stays on"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "from above → cut face (2 cuts)",
+   "what": "Three layers; the outer strip of the middle one is ringed",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N10"
+   ],
+   "covered": "part: as S06"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18→19→20",
+   "view": "cut face, close on one side (2 cuts)",
+   "what": "Gaps open and merge",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N5"
+   ],
+   "covered": "part: as S07"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "20",
+   "view": "cut face, close → wide (2 cuts), 1.5 s hold",
+   "what": "Two sheets, one space. No bread on screen",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "covered": "yes"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "21",
+   "view": "cut face, one side: upper pair lit → lower pair lit (2 cuts)",
+   "what": "The two pairs, one after the other",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N8"
+   ],
+   "covered": "part: per-pair lighting, as S11 and S12"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "21→22→24→28",
+   "view": "cut face, still; 1.8 s hold at day 28",
+   "what": "The fold, ending on the closed section (D9)",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N9",
+    "N11"
+   ],
+   "covered": "part: as S14"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Body cavity · Part 15'; backdrop = the day-28 section",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "covered": "yes"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E15V.",
+  "N2": "Primer: check that the three layers read in one day-18 slice at 210 px high. Dim the notochord in S03: it shares the mesoderm colour but isn't one of the strips. Step: S1E15V animatic (G-Art).",
+  "N3": "Blender loft: sc-E07.01.01 exists only in the app. The first Blender build is planned in S1E11V as a shared module (its N2), but row S1E15V doesn't list S1E11V as a need. Add it, or S1E15V builds the loft itself. Also use the answer to S1E11's N10: day 28 is stamped CS12 in this scene and CS13 in other notes. Step: lock chat + S1E15V.",
+  "N4": "S05 ring places: above, below and inside the middle layer. New overlay anchors, no new geometry. The ring marks a place, never a gap: no space may show at day 18. Keep it over the lateral plate: near the midline the scene has dark gaps between the mesoderm strips that could read as the answer. Step: S1E15V overlay.",
+  "N5": "S07, SS3: start from day 18, so gaps really open on screen. At the day-19 key a thin slit (about 0.004 mm) already links the two gaps on each side: pinch it shut. Check the in-between frames: gaps must join, not shrink or slide. If the morph fails, add an in-between shape in Blender or use a hard cut. Step: S1E15V (G-Sci on stills).",
+  "N6": "S09: one trunk slice shows the cavity on both sides. The voice says 'one space' (f3: not yet divided); it doesn't say how left and right connect. Don't draw a bridge between them and don't show the slice sliding to the head end: that geometry doesn't exist. Step: S1E15V (G-Sci).",
+  "N7": "S10: on-screen day stays the book's day 21 (D-030). Tier 1 puts the opening 1–2 days later; no second day on screen. Step: S1E15V overlay.",
+  "N8": "Somatopleure and splanchnopleure: the scene has no label or anchor for either pair. Each label's dot sits on the mesoderm sheet; its partner layer is lit with it. The two sheets share one scene layer, so they need separate lighting (S11, S12, S14, S17, SS5). Light only the surface ectoderm in S11, not the neural part. 'Body cavity', 'Somatopleure', 'Splanchnopleure' and 'Lateral plate' aren't in GLOSSARY.md yet: add them before the overlay. Step: lock chat + S1E15V.",
+  "N9": "⚑ D-043 (a), decided: the picture shows the book's closure (day 28, folds met, at this level only). Never animate the later muscle spread; it lives in the More line of card E07.01.01. Keep the scene's own notes: head-to-tail curl not shown, slice above the connecting stalk, amnion and yolk sac drawn close and cut short. Step: S1E15V + S1E15R (G-Sci).",
+  "N10": "S06, SS2: seen from above, the ectoderm hides the strips. Dim or hide it, or stay on the cut face. Step: S1E15V.",
+  "N11": "S14, SS6: check the frames between day 24 and day 28: the gut leaving the yolk sac, and the wall edges meeting. Fade the yolk sac or cut; it must not pop. Step: S1E15V (G-Sci on stills)."
+ },
+ "retired": []
+}

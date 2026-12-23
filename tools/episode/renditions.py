@@ -292,13 +292,14 @@ def main():
     ap = R.common_args(__doc__, "rungs")
     for f in ("--cut", "--mix", "--shots-log", "--video", "--out", "--voice", "--timings", "--overlay", "--chapters", "--burn", "--rungs", "--version"):
         ap.add_argument(f)
-    ap.add_argument("--encoder", choices=["x264", "nvenc"], default="x264"); ap.add_argument("--episode", default="S1E01")
+    ap.add_argument("--encoder", choices=["x264", "nvenc"], default="x264"); ap.add_argument("--episode", help="default: the mix's and shots-log's, else S1E01")
     ap.add_argument("--scene-files", nargs="*")
     a = ap.parse_args(); R.set_debug(a)
     if a.selftest:
         return selftest()
     if not (a.cut and a.mix and a.out and (a.shots_log or a.video)):
         ap.error("--cut, --mix, --out and --shots-log or --video are required")
+    a.episode = R.episode_of(a.episode, Path(a.mix).with_name(f"{a.cut}-mix.json"), a.shots_log, a.voice, a.timings, a.overlay)
     errs = run(a)
     for e in errs:
         print("ERROR", e)

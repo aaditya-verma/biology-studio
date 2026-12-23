@@ -1,0 +1,896 @@
+{
+ "spec": 2,
+ "episode": "S1E15",
+ "title": "Intraembryonic body cavity",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A core",
+   "type": "Mystery, three suspects",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Your heart, lungs and gut sit in spaces inside you. But the early embryo is flat. Where did the space come from?",
+    "facts": [
+     "E07.02.01#f3"
+    ],
+    "rows": [
+     "A1"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E07.02.01#f3",
+      "mark": "✔",
+      "section": "E07.01",
+      "cite": "E07.01"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet its three layers, in a slice across the body.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 10.2,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The ectoderm: the top layer.",
+    "facts": [
+     "E07.02.02#f1"
+    ],
+    "rows": [
+     "A1"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 16.0,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E07.02.02#f1",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "The mesoderm: the middle layer.",
+    "facts": [
+     "E07.02.01#m1"
+    ],
+    "rows": [
+     "A1"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 18.4,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E07.02.01#m1",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "Open",
+    "shot": "S04",
+    "text": "And the endoderm: the bottom layer.",
+    "facts": [
+     "E07.02.02#f3"
+    ],
+    "rows": [
+     "A1"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 20.8,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E07.02.02#f3",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 Three suspects",
+    "shot": "S05",
+    "text": "Take a guess: will space open above the middle layer, below it, or inside it?",
+    "facts": [],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 25.3,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": []
+   },
+   {
+    "id": "G07",
+    "seg": "1 Three suspects",
+    "shot": "S06",
+    "text": "In week three, the mesoderm forms three strips on each side. Watch the outer one: the lateral plate.",
+    "facts": [
+     "E07.02.01#f1"
+    ],
+    "rows": [
+     "A1"
+    ],
+    "new": [
+     "lateral plate"
+    ],
+    "hold": 0.5,
+    "_start": 33.6,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E07.02.01#f1",
+      "mark": "✔",
+      "section": "E07.02, E06.02",
+      "cite": "E07.02, E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 Three suspects",
+    "shot": "S07",
+    "text": "Around day nineteen, look closely: small gaps appear.",
+    "facts": [
+     "E07.02.01#f2"
+    ],
+    "rows": [
+     "A2"
+    ],
+    "hold": 1.0,
+    "_start": 41.6,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "1 Three suspects",
+    "shot": "S07",
+    "text": "They join up, and one strip becomes two sheets with a space between. So: inside. But what kind of space?",
+    "facts": [
+     "E07.02.01#f2",
+     "E07.02.01#m1"
+    ],
+    "rows": [
+     "A2",
+     "A3"
+    ],
+    "hold": 2.0,
+    "_start": 46.0,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.01#m1",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 The pocket",
+    "shot": "S08",
+    "text": "Like a puri or a pita: one flat bread, then a pocket inside. Steam opens the bread. Here, gaps join up.",
+    "facts": [
+     "E07.02.01#f2"
+    ],
+    "hold": 1.0,
+    "kind": "analogy",
+    "_start": 56.4,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 The pocket",
+    "shot": "S09",
+    "text": "This is the first body cavity, seen here on both sides. It is one space, not yet split for heart, lungs and belly.",
+    "facts": [
+     "E07.02.01#f2",
+     "E07.02.01#f3"
+    ],
+    "rows": [
+     "A3"
+    ],
+    "new": [
+     "body cavity"
+    ],
+    "hold": 1.5,
+    "_start": 66.2,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.01#f3",
+      "mark": "✔",
+      "section": "E07.01",
+      "cite": "E07.01"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 The pocket",
+    "shot": "S10",
+    "text": "But around day twenty-one it is wide open at the sides, to the space outside the embryo. So what closes it in?",
+    "facts": [
+     "E07.02.01#f4"
+    ],
+    "rows": [
+     "A4"
+    ],
+    "hold": 2.0,
+    "_start": 77.4,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E07.02.01#f4",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS10"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 Two walls",
+    "shot": "S11",
+    "text": "Start with the two sheets. The upper one lies against the ectoderm. Together they are the somatopleure, and they build the body wall.",
+    "facts": [
+     "E07.02.02#f1",
+     "E07.02.02#f2"
+    ],
+    "rows": [
+     "A3"
+    ],
+    "new": [
+     "somatopleure"
+    ],
+    "hold": 1.5,
+    "_start": 89.0,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E07.02.02#f1",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.02#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 Two walls",
+    "shot": "S12",
+    "text": "The lower one lies against the endoderm. Together they are the splanchnopleure, and they build the gut wall.",
+    "facts": [
+     "E07.02.02#f3",
+     "E07.02.02#f4"
+    ],
+    "rows": [
+     "A3"
+    ],
+    "new": [
+     "splanchnopleure"
+    ],
+    "hold": 1.5,
+    "_start": 100.2,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E07.02.02#f3",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.02#f4",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 Two walls",
+    "shot": "S13",
+    "text": "To tell them apart: somato means body, splanchno means inner organs.",
+    "facts": [
+     "E07.02.02#f1",
+     "E07.02.02#f3"
+    ],
+    "hold": 1.0,
+    "_start": 109.2,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E07.02.02#f1",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.02#f3",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 Two walls",
+    "shot": "S14",
+    "text": "Now the sides fold down. The somatopleure makes the side walls, while the splanchnopleure rolls in with the gut.",
+    "facts": [
+     "E07.02.02#f5"
+    ],
+    "rows": [
+     "A5"
+    ],
+    "hold": 1.0,
+    "_start": 114.8,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E07.02.02#f5",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "3 Two walls",
+    "shot": "S14",
+    "text": "By about day twenty-eight the sides meet. So at this level the belly side is closed, with the space inside.",
+    "facts": [
+     "E07.02.02#f5"
+    ],
+    "rows": [
+     "A6"
+    ],
+    "hold": 2.0,
+    "_start": 123.8,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E07.02.02#f5",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "So, where did the space come from? Small gaps split the lateral plate into two sheets, and folding closed that space in.",
+    "facts": [
+     "E07.02.01#f2",
+     "E07.02.02#f5"
+    ],
+    "rows": [
+     "A6"
+    ],
+    "hold": 1.5,
+    "_start": 134.6,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.02#f5",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "Later, that one space is divided for your heart, lungs and belly.",
+    "facts": [
+     "E07.02.01#f3"
+    ],
+    "hold": 2.0,
+    "_start": 145.3,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E07.02.01#f3",
+      "mark": "✔",
+      "section": "E07.01",
+      "cite": "E07.01"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Quick check. Where did the space open: above the mesoderm, inside it or below it?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options, after card E07.02.01 q1 (refutes m1); chips 'Above mesoderm' / 'Inside mesoderm' / 'Below mesoderm'",
+    "_start": 152.4,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": []
+   },
+   {
+    "id": "G20a",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Inside the mesoderm: not above it, not below it.",
+    "facts": [
+     "E07.02.01#f2",
+     "E07.02.01#m1"
+    ],
+    "rows": [
+     "A3"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 162.7,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.01#m1",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "And what builds the gut wall: the somatopleure, the ectoderm or the splanchnopleure?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options (refutes E07.02.02 m2); chips 'Somatopleure' / 'Ectoderm' / 'Splanchnopleure'",
+    "_start": 168.4,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": []
+   },
+   {
+    "id": "G21a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "The splanchnopleure: the lower sheet plus the endoderm.",
+    "facts": [
+     "E07.02.02#f4"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 177.9,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E07.02.02#f4",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Next: what holds the gut in place?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 183.3,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "Where did the space around your gut come from? The early embryo is flat.",
+    "facts": [
+     "E07.02.01#f3"
+    ],
+    "rows": [
+     "A1"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E07.02.01#f3",
+      "mark": "✔",
+      "section": "E07.01",
+      "cite": "E07.01"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "THREE LAYERS",
+    "text": "Day eighteen: three layers, stacked. In the middle one, the outer strip on each side is solid.",
+    "facts": [
+     "E07.02.01#f1",
+     "E07.02.01#f2"
+    ],
+    "rows": [
+     "A1"
+    ],
+    "hold": 1.0,
+    "_start": 6.7,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.02.01#f1",
+      "mark": "✔",
+      "section": "E07.02, E06.02",
+      "cite": "E07.02, E06.02"
+     },
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "SMALL GAPS",
+    "text": "A day later, small gaps appear inside that strip, and then they join up.",
+    "facts": [
+     "E07.02.01#f2"
+    ],
+    "rows": [
+     "A2"
+    ],
+    "hold": 1.5,
+    "_start": 14.8,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "ONE BECOMES TWO",
+    "text": "Like a puri or pita, minus the steam: one strip, now two sheets with a space between.",
+    "facts": [
+     "E07.02.01#f2"
+    ],
+    "rows": [
+     "A3"
+    ],
+    "hold": 1.5,
+    "_start": 22.2,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "TWO WALLS",
+    "text": "The upper sheet helps build your body wall. The lower sheet helps build your gut wall.",
+    "facts": [
+     "E07.02.02#f2",
+     "E07.02.02#f4"
+    ],
+    "rows": [
+     "A3"
+    ],
+    "hold": 1.5,
+    "_start": 30.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.02.02#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.02#f4",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "FOLDED IN",
+    "text": "Then the sides fold down and meet, by about day twenty-eight. There is your space: inside.",
+    "facts": [
+     "E07.02.02#f5"
+    ],
+    "rows": [
+     "A5",
+     "A6"
+    ],
+    "hold": 1.8,
+    "_start": 39.0,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.02.02#f5",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 48.0,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 187.2,
+  "short": 51.1
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E15V.",
+  "N2": "Primer: check that the three layers read in one day-18 slice at 210 px high. Dim the notochord in S03: it shares the mesoderm colour but isn't one of the strips. Step: S1E15V animatic (G-Art).",
+  "N3": "Blender loft: sc-E07.01.01 exists only in the app. The first Blender build is planned in S1E11V as a shared module (its N2), but row S1E15V doesn't list S1E11V as a need. Add it, or S1E15V builds the loft itself. Also use the answer to S1E11's N10: day 28 is stamped CS12 in this scene and CS13 in other notes. Step: lock chat + S1E15V.",
+  "N4": "S05 ring places: above, below and inside the middle layer. New overlay anchors, no new geometry. The ring marks a place, never a gap: no space may show at day 18. Keep it over the lateral plate: near the midline the scene has dark gaps between the mesoderm strips that could read as the answer. Step: S1E15V overlay.",
+  "N5": "S07, SS3: start from day 18, so gaps really open on screen. At the day-19 key a thin slit (about 0.004 mm) already links the two gaps on each side: pinch it shut. Check the in-between frames: gaps must join, not shrink or slide. If the morph fails, add an in-between shape in Blender or use a hard cut. Step: S1E15V (G-Sci on stills).",
+  "N6": "S09: one trunk slice shows the cavity on both sides. The voice says 'one space' (f3: not yet divided); it doesn't say how left and right connect. Don't draw a bridge between them and don't show the slice sliding to the head end: that geometry doesn't exist. Step: S1E15V (G-Sci).",
+  "N7": "S10: on-screen day stays the book's day 21 (D-030). Tier 1 puts the opening 1–2 days later; no second day on screen. Step: S1E15V overlay.",
+  "N8": "Somatopleure and splanchnopleure: the scene has no label or anchor for either pair. Each label's dot sits on the mesoderm sheet; its partner layer is lit with it. The two sheets share one scene layer, so they need separate lighting (S11, S12, S14, S17, SS5). Light only the surface ectoderm in S11, not the neural part. 'Body cavity', 'Somatopleure', 'Splanchnopleure' and 'Lateral plate' aren't in GLOSSARY.md yet: add them before the overlay. Step: lock chat + S1E15V.",
+  "N9": "⚑ D-043 (a), decided: the picture shows the book's closure (day 28, folds met, at this level only). Never animate the later muscle spread; it lives in the More line of card E07.01.01. Keep the scene's own notes: head-to-tail curl not shown, slice above the connecting stalk, amnion and yolk sac drawn close and cut short. Step: S1E15V + S1E15R (G-Sci).",
+  "N10": "S06, SS2: seen from above, the ectoderm hides the strips. Dim or hide it, or stay on the cut face. Step: S1E15V.",
+  "N11": "S14, SS6: check the frames between day 24 and day 28: the gut leaving the yolk sac, and the wall edges meeting. Fade the yolk sac or cut; it must not pop. Step: S1E15V (G-Sci on stills)."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E15.G.i01",
+    "from": "G01",
+    "to": "G09",
+    "objective": "Say that the body cavity opens inside the mesoderm, not above or below it.",
+    "check_by": "G20",
+    "title": "Three suspects",
+    "next_q": "What kind of space is it?",
+    "_start": 0.0,
+    "_dur": 56.4,
+    "_break": 56.1
+   },
+   {
+    "id": "S1E15.G.i02",
+    "from": "G10",
+    "to": "G12",
+    "objective": "Say that the new cavity is one undivided space.",
+    "check_by": "E07.02.01",
+    "title": "One open pocket",
+    "next_q": "So what closes it in?",
+    "_start": 56.4,
+    "_dur": 32.6,
+    "_break": 88.7
+   },
+   {
+    "id": "S1E15.G.i03",
+    "from": "G13",
+    "to": "G17",
+    "objective": "Tell the somatopleure (body wall) from the splanchnopleure (gut wall).",
+    "check_by": "G21",
+    "title": "Two sheets, two walls",
+    "next_q": "So what is our answer?",
+    "_start": 89.0,
+    "_dur": 45.6,
+    "_break": 134.3
+   },
+   {
+    "id": "S1E15.G.i04",
+    "from": "G18",
+    "to": "G22",
+    "objective": "Put the steps in order: outer strip, gaps, two sheets with a space.",
+    "check_by": "E07.02.01",
+    "title": "Back to our question",
+    "_start": 134.6,
+    "_dur": 52.6
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "ectoderm",
+     "line": "G03",
+     "card": "E00.01.04",
+     "token": "ecto",
+     "view": "day 18 slice, still"
+    },
+    {
+     "term": "mesoderm",
+     "line": "G04",
+     "card": "E00.01.04",
+     "token": "meso",
+     "view": "day 18 slice, still"
+    },
+    {
+     "term": "endoderm",
+     "line": "G05",
+     "card": "E00.01.04",
+     "token": "endo",
+     "view": "day 18 slice, ≤ 15° ease; then all parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 10.2,
+   "_dur": 15.1
+  }
+ },
+ "retired": []
+}

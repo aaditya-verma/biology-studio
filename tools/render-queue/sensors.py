@@ -111,9 +111,34 @@ def _die_with_parent():
     ctypes.CDLL(None).prctl(1, signal.SIGKILL)      # Linux: PR_SET_PDEATHSIG
 
 
+def unthrottle(pid):
+    """Windows gives a program without a window its slow power mode (EcoQoS): Blender then renders 2–3 times slower (measured in R1b, RS1).
+    This switches it off for one process: PROCESS_POWER_THROTTLING_STATE {version 1, control = speed + timer, state = off}. The picture is
+    the same, pixel for pixel. True when Windows says yes; True and nothing done on other systems."""
+    if not WIN:
+        return True
+    from ctypes import wintypes as W
+
+    class State(ctypes.Structure):
+        _fields_ = [("version", W.ULONG), ("control", W.ULONG), ("state", W.ULONG)]
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.OpenProcess.restype = W.HANDLE
+    k.OpenProcess.argtypes = [W.DWORD, W.BOOL, W.DWORD]
+    k.CloseHandle.argtypes = [W.HANDLE]
+    k.SetProcessInformation.argtypes = [W.HANDLE, ctypes.c_int, ctypes.c_void_p, W.DWORD]
+    h = k.OpenProcess(0x1200, False, pid)      # SET_INFORMATION + QUERY_LIMITED_INFORMATION
+    if not h:
+        return False
+    try:
+        return bool(k.SetProcessInformation(h, 4, ctypes.byref(State(1, 5, 0)), ctypes.sizeof(State)))      # 4 = ProcessPowerThrottling
+    finally:
+        k.CloseHandle(h)
+
+
 class Sensors:
     def __init__(self, fake=None):
         self.fake, self.own, self._t, self._o, self._slow = fake, set(), (None, 0.0), None, None
+        self.full_speed = True      # rq.py `unthrottle`
         self._off, self._ths, self._job = threading.Event(), [], None
 
     # ---- readings
@@ -168,6 +193,8 @@ class Sensors:
         kw = dict(QUIET) if WIN else {"preexec_fn": _die_with_parent}
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace", env=env, **kw)
         self.own.add(p.pid)
+        if WIN and self.full_speed and not unthrottle(p.pid):
+            print("WARN Windows may slow this Blender down in the background (EcoQoS could not be switched off)", flush=True)
         if WIN:
             self._job = self._job or _job_object()
             if not self._job or not self._job[0].AssignProcessToJobObject(self._job[1], int(p._handle)):

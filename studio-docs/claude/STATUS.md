@@ -1,11 +1,14 @@
-# Status — updated 22 Dec 2026
+# Status — updated 23 Dec 2026
 
-*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
+*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 23 Dec 2026 · Bio · Build · episode tools (EPT: tools take any episode, D-147, S1E08/11/13/15 scripts logged, lock released). Before: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: Aaditya · `Bio · Build · episode tools` · 23 Dec 2026, 11:50 IST
+- Build lock: free
 
 ## Now
+- **The video tools now take any episode (EPT, D-147)** (23 Dec): builder, docs, look ids, render queue, labels, packer, host kit and animatic take `--episode`; S1E01's output is byte-identical. A shot's look id covers only the code that shot uses, so preparing one episode no longer voids another's finished shots. New finals render at 720p (about 2× faster; 1080p by choice per hero shot). A two-shot test episode runs in CI. G-Eng pass (fresh reviewer, 3 rounds). No app change.
+- **Four more scripts are in (S1E08, S1E11, S1E13, S1E15)** (23 Dec): gated and copied to the repo. S1E05 and S1E02 are written but wait for their cards (C3A). **Your calls:** S1E08P.q2–q6, S1E13P.q4 (app › Progress › Your inputs).
+- **S1E01's Lesson v05 has one wrong stamp** (23 Dec): "Day 0" beside a fetus, 4:12–4:29, found by R1b's closing check; General and Short pass. **Your call: R1b.q9** — A fix as v06 (recommended, no GPU) or B accept.
 - **App v47 — the Lesson plays in the app (L3F3)** (23 Dec): Today › Watch and Learn › Ch 5 show **Lesson ▶** beside General ▶ and Short ▶ (5:21, Mary, stops after each idea, two questions). G-Eng, G-Learn, G-A11y pass (fresh reviewers); a small player follow-up (card *Watch it* → the Lesson's right idea, the video's name) is logged for the next lock Fix. Also: the S1E03 script is logged (S1E03P done), and two Desk answers are in (D-146: docs-only commits may run the layout check on Progress only; the render queue gets a heat cap in EPT). **Your turn: T29** (~5 min, phone).
 - **S1E01 Lesson v05 published (S10C, D-145)** (23 Dec): your pick B is in — in S10 the Part chip and day stamp fade out together while our cell's ring passes under them (~2.5 s), then come back. Overlay only: no frame re-rendered, look ids unchanged, General + Short untouched. A fresh G-Art passed it first round; G-Learn's v04 verdicts carry over (no words changed). On F:, Drive (captions, transcript, manifest — the videos are too big for the Drive connector) and its release. **In the app: v47 (L3F3).**
 - **S1E01 Lesson: labels fixed (v04, superseded by v05) (LOB, D-144, app v46)** (22 Dec): the overlay tool now keeps label chips off our cell's ring and every highlight ring, nothing blinks at cuts, the day stamp never flashes; no frame re-rendered, General + Short unchanged. G-Learn and G-Sci pass Lesson v04. G-Art failed its 3rd round on one point: in S10 (121–123 s) the camera carries our cell's ring under the corner text (Part chip, day stamp) for ~2 s. **Your call: R1b.q8** — A accept (recommended; then it publishes) or B fade the corner text there. Also: CI was red from V5b's new Scenes row at 200 % text — fixed (app v46).
@@ -20,21 +23,22 @@
 - **A commit can no longer leave sources.json stale (PCH, D-137, confirmed)** (21 Dec).
 
 ## Waiting on you
+- **R1b.q9** (the Lesson's wrong stamp) · **S1E08P.q2–q6**, **S1E13P.q4** (script picks) · **EPT.q2** (test every-2nd-frame rendering?).
 - **T29** (the Lesson, ~5 min, phone) · **T27** (desktop layout, ~10 min, laptop + monitor) · **T28** (General + Short, ~5 min) · **T26** (Watch, ~3 min) · **T25** (move + zoom, ~5 min) · **T24** (trunk-slice drills on 7 cards, v38, ~12 min; unblocks V5b–V5e). The rest: app › Progress › Your inputs.
 - The Professor: T5, T10 part B, H2b.q1 and K1.q1, after PRI.
 
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 23 Dec; order fixed, dates move):
-- Lock: V5b [Code] ~23 Dec next → L3F3 [Code] ~24 Dec → EPT [Code] ~25 Dec → XR11B1 [Code] ~26 Dec
-- GPU: R1b [Code] ~23 Dec (slipped) next → S1E03V [Code] ~26 Dec → S1E08V [Code] ~1 Jan → S1E03R [Code] ~1 Jan
-- You (no lock): H1·T5 [Cowork] ~23 Dec now → H2·T10 [Cowork] ~23 Dec now → K1·T2 [Cowork] ~24 Dec next → VPZ·T25 [Cowork] ~24 Dec → WEN·T26 [Cowork] ~24 Dec → DL2·T27 [Cowork] ~24 Dec
+- Lock: V5b [Code] ~23 Dec next → XR11B1 [Code] ~25 Dec → XR11B2 [Code] ~25 Dec → V5c [Code] ~26 Dec
+- GPU: S1E03V [Code] ~25 Dec next → S1E08V [Code] ~27 Dec → S1E11V [Code] ~27 Dec → S1E13V [Code] ~2 Jan
+- You (no lock): H1·T5 [Cowork] ~23 Dec now → H2·T10 [Cowork] ~23 Dec now → K1·T2 [Cowork] ~23 Dec now → +1 more now → WEN·T26 [Cowork] ~24 Dec next → DL2·T27 [Cowork] ~24 Dec → V5a·T24 [Cowork] ~24 Dec → L3F·T28 [Cowork] ~24 Dec
 - Critical path: GATE (ends ~28 Dec)
-- Your inputs first: T2 (unblocks 120) · T5 (unblocks 120) · M1.q4 (unblocks 79)
+- Your inputs first: T2 (unblocks 115) · T5 (unblocks 115) · M1.q4 (unblocks 78)
 - Professor (optional, 7): H2b.q1 · K1.q1 · XR11B1.q4
-- Run in: V5b → Code (takes the build lock: changes app or tools, runs the checks, pushes) · R1b → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Run in: V5b → Code (takes the build lock: changes app or tools, runs the checks, pushes) · S1E03V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
 - Lock: free
 <!-- /next:auto -->
-1. Lock lane: **EPT** `Bio · Build · episode tools` (after R1b closes; prompt in master plan §13) → **V5b part 2** `Bio · Build · V5b placenta scenes (part 2)` (part 1 shipped v45; scope: `claude/drafts/ch6-8-scenes-draft.md` §1 S-F, S-G, S-H) → **XR11b-1** → **XR11b-2** (Larsen 4e cites; owner, DSK.q-R11) → **C3A → C3B → C3C** (cards, after GATE).
-2. GPU lane: **R1b** `Bio · Build · R1b render` → **S1E03V** → **S1E03R**; never two GPU steps at once.
-3. No lane: **S1E03P** `Bio · Episode · S1E03 script` (Cowork; prompt in `claude/drafts/s1-schedule-draft.md` §8).
+1. Lock lane: **V5b part 2** `Bio · Build · V5b placenta scenes (part 2)` (part 1 shipped v45; scope: `claude/drafts/ch6-8-scenes-draft.md` §1 S-F, S-G, S-H) → **XR11b-1** → **XR11b-2** (Larsen 4e cites; owner, DSK.q-R11) → **C3A → C3B → C3C** (cards, after GATE).
+2. GPU lane: **S1E03V** `Bio · Build · S1E03 scenes` (prompt in master plan §13) → **S1E03R**; never two GPU steps at once.
+3. No lane: **S1E04P** `Bio · Episode · S1E04 script` (Cowork; prompt in Studio home `handoff\s1e02\README.md`).

@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E08",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G18": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. When do most major birth defects begin: weeks one and two, weeks three to eight, or the last month?",
+   "panel": "When do most major birth defects begin?",
+   "options": [
+    "Weeks 1–2",
+    "Weeks 3–8",
+    "Last month"
+   ],
+   "answer": 1,
+   "why": "Weeks 3 to 8 are when the organs form, so that is when most major defects arise.",
+   "cite": "E06.00, E06.06 CC · E09.01",
+   "card": "E06.00.01",
+   "reveal": "G18a"
+  },
+  "G19": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And why then? Is the embryo at its smallest, are its organs forming, or does it have no layers yet?",
+   "panel": "Why are weeks 3 to 8 the most sensitive?",
+   "options": [
+    "At its smallest",
+    "Organs are forming",
+    "No layers yet"
+   ],
+   "answer": 1,
+   "why": "The organs are being built in those weeks, and the embryo is most sensitive while they form. It is smaller before week 3, and all three layers are there by the end of week 3.",
+   "cite": "E06.00, E06.06 CC · E09.01",
+   "card": "E06.00.01",
+   "reveal": "G19a"
+  }
+ },
+ "ideas": {}
+}

@@ -36,6 +36,7 @@ Usage: python tools/episode/overlay.py --cut lesson --render <render folder> [--
          [--stills] [--preview] [--force] [--debug] [--dry-run]
        python tools/episode/overlay.py --selftest
 Exit 1 on any error (a label that can't be placed, a dwell under the limit, a missing anchor at the label's start …).
+An episode adds its own labels in render.json: overlay.labels {"text": [[anchor keys], [colour tokens]]} + words {"text": regex}.
 EDIT: LABELS, TERM, STYLE, TIMING, TAG_ORDER below; bands in bands.json."""
 import json, math, re, subprocess, sys, time
 from pathlib import Path
@@ -527,6 +528,7 @@ def build(cut, render, shots_dir, epdir, only=None):
     render, shots_dir, epdir = Path(render), Path(shots_dir), Path(epdir)
     script = R.jload(epdir / "script.json"); metas = {s["id"]: s for s in R.jload(epdir / "shots.json")["shots"]}
     rj = R.jload(epdir / "render.json"); rshots = rj.get("shots", {}); rov = rj.get("overlay", {})
+    known = {**LABELS, **{k: tuple(v) for k, v in rov.get("labels", {}).items()}}; words_of_label = {**SH.WORD, **rj.get("words", {})}   # an episode's own label anchors + spoken words (render.json, EPT)
     mix = R.jload(render / f"{cut}-mix.json"); tim = R.jload(render / "timings.json"); log = R.jload(shots_dir / "shots-log.json")
     fps = log["fps"]; W, H = log["size"]; S = min(W, H); errs, warns = [], []
     lines = script["scripts"][cut]; mstart = {l["id"]: l for l in mix.get("lines", [])}
@@ -618,9 +620,9 @@ def build(cut, render, shots_dir, epdir, only=None):
         sw = [w for w in words if w[4] == sid]
         rc_ok = sov.get("recall") is True or set(sov.get("recall") or [])
         for text in names:
-            if text not in LABELS:
-                errs.append(f"{sid}: label '{text}' has no anchor/chip entry in overlay.LABELS"); continue
-            rx = re.compile("(?:" + SH.WORD.get(text, re.escape(R.norm(text.split()[-1]))) + ")", re.I)
+            if text not in known:
+                errs.append(f"{sid}: label '{text}' has no anchor/chip entry in overlay.LABELS or render.json overlay.labels"); continue
+            rx = re.compile("(?:" + words_of_label.get(text, re.escape(R.norm(text.split()[-1]))) + ")", re.I)
             hit = next(((R.norm(x),) + w[1:] for w in sw for x in R.words_of(w[0]) if rx.fullmatch(R.norm(x))), None)   # whole word ("cells" is not "cell"); a token may hold two words
             carry = recall = None
             p = prev.get(text)
@@ -650,7 +652,7 @@ def build(cut, render, shots_dir, epdir, only=None):
             t_out = min(want, c["t1"]); shot_end = want > c["t1"] - 1e-6
             n_id += 1
             lb = {"id": f"lb{n_id}", "shot": sid, "text": text, "term": TERM.get(text, text.lower()), "t_in": round(t_in, 3), "t_full": round(t_full, 3),
-                  "t_out": round(t_out, 3), "anchor": None, "_shot_end": shot_end, "_toks": LABELS[text][1], "_dim": round(dim_at, 3)}
+                  "t_out": round(t_out, 3), "anchor": None, "_shot_end": shot_end, "_toks": known[text][1], "_dim": round(dim_at, 3)}
             if carry or recall:
                 src = carry or recall
                 lb["carry_of"] = src.get("carry_of") or src["id"]; lb["spoken"] = src.get("spoken")
@@ -674,10 +676,10 @@ def build(cut, render, shots_dir, epdir, only=None):
                 old["t_out"] = round(min(old["t_out"], max(old["t_full"], t_in - TIMING["fade"])), 3); old["_shot_end"] = False; old["_evicted"] = True
             # place at t_full
             fr = fr_at(t_full); A = (fr or {}).get("anchors", {})
-            want_keys = (sov.get("anchor") or {}).get(text) or LABELS[text][0]   # EDIT hook: render.json overlay.anchor per shot
+            want_keys = (sov.get("anchor") or {}).get(text) or known[text][0]   # EDIT hook: render.json overlay.anchor per shot
             keys = [k for k in want_keys if k in A]
             keys += [f"{k}@{t}" for k in keys if ">" in k for t in RIM_TURN if t and f"{k}@{t}" in A]   # the rim dot may turn (SS4A)
-            R.log("overlay", f"{sid} '{text}': anchors {want_keys} → have {keys}" + (" (render.json overlay.anchor)" if want_keys is not LABELS[text][0] else ""))
+            R.log("overlay", f"{sid} '{text}': anchors {want_keys} → have {keys}" + (" (render.json overlay.anchor)" if want_keys is not known[text][0] else ""))
             if not keys:
                 errs.append(f"{sid}: '{text}' — no anchor {want_keys} at {t_full:.2f} s"); n_id -= 1; continue
             bb = fr.get("bbox"); subj = [bb[0] * W, bb[1] * H, bb[2] * W, bb[3] * H] if bb else None
@@ -994,7 +996,7 @@ def run(cut, render, shots_dir=None, epdir=None, only=None, stills=False, previe
     render = Path(render); shots_dir = Path(shots_dir or render / "shots"); epdir = Path(epdir or R.REPO / "content/E/episodes/S1E01")
     ov, plan, clips, ink = build(cut, render, shots_dir, epdir, only)
     W, H = ov["size"]; fps = ov["fps"]; checks = []
-    out_ov = clean(ov)
+    out_ov = clean(ov); out_ov.update(R.stamp(R.jload(render / f"{cut}-mix.json").get("episode")))
     print(f"{cut}: {len(ov['labels'])} labels, {len(ov['strings'])} strings, {len(ov['rings'])} rings · {len(ov['warnings'])} warnings · {len(ov['errors'])} errors")
     for w in ov["warnings"]:
         print("WARN", w)
@@ -1456,12 +1458,13 @@ def selftest():
 def main():
     ap = R.common_args(__doc__, "shot ids")
     ap.add_argument("--cut", choices=["lesson", "general", "short"]); ap.add_argument("--render"); ap.add_argument("--shots")
-    ap.add_argument("--episode", default="S1E01"); ap.add_argument("--stills", action="store_true"); ap.add_argument("--force", action="store_true")
+    ap.add_argument("--episode", help="default: the mix's and shots-log's, else S1E01"); ap.add_argument("--stills", action="store_true"); ap.add_argument("--force", action="store_true")
     a = ap.parse_args(); R.set_debug(a)
     if a.selftest:
         return selftest()
     if not a.cut or not a.render:
         ap.error("--cut and --render are required")
+    rd = Path(a.render); a.episode = R.episode_of(a.episode, rd / f"{a.cut}-mix.json", rd / "timings.json", Path(a.shots or rd / "shots") / "shots-log.json")
     r = run(a.cut, a.render, a.shots, R.REPO / "content/E/episodes" / a.episode, R.only_set(a), a.stills, a.preview, a.force, a.dry_run)
     sys.exit(1 if r["errors"] else 0)
 

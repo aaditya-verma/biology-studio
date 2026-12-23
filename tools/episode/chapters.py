@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 import rtools as R
 
-DEFAULT_SCRIPT = R.REPO / "content/E/episodes/S1E01/script.json"
+EPISODES = R.REPO / "content/E/episodes"; DEFAULT_SCRIPT = EPISODES / "S1E01/script.json"
 
 
 def build(script, mix):
@@ -67,13 +67,14 @@ def selftest():
 
 def main():
     ap = R.common_args(__doc__, "idea ids (report only)")
-    ap.add_argument("--mix"); ap.add_argument("--script", default=str(DEFAULT_SCRIPT)); ap.add_argument("--out")
+    ap.add_argument("--mix"); ap.add_argument("--episode", help="default: the mix's, else S1E01"); ap.add_argument("--script"); ap.add_argument("--out")
     a = ap.parse_args(); R.set_debug(a)
     if a.selftest:
         return selftest()
     if not a.mix:
         ap.error("--mix is required")
-    mix = R.jload(a.mix); res, vtt, txt = build(R.jload(a.script), mix)
+    a.episode = R.episode_of(a.episode, a.mix)
+    mix = R.jload(a.mix); res, vtt, txt = build(R.jload(a.script or EPISODES / a.episode / "script.json"), mix)
     only = R.only_set(a)
     for c in res["cues"]:
         if not only or c["id"] in only:

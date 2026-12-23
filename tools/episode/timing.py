@@ -4,7 +4,7 @@ Each line also gets `measured_s` = the length of its WAV, read the same way as m
 Methods (R1 picks one and Measures it, C4 — `--compare` gives the drift between two):
   tts     the TTS engine's own word timings (Kokoro-style {"lines": {id: {"w": [[word, t0, t1], …]}}}) mapped onto the script words
   ctc     free local forced aligner: torchaudio wav2vec2 ASR base 960h (MIT) + torchaudio.functional.forced_align — laptop only,
-          needs torch + torchaudio (e.g. apps/venv-parler); Indic Parler-TTS gives no timings, so this is R1's default for V-d Thoma
+          needs torch + torchaudio (e.g. apps/venv-parler); Indic Parler-TTS gives no timings, so this is the default for the Parler voice
   energy  no model: voiced regions on the line's WAV, words spread by letter count — approximate (`approx: true`), fallback + selftest
 Usage:
   python tools/episode/timing.py --voice <render>/voice.json --method ctc --out <render>/timings.json [--only L01,L02b] [--preview] [--debug] [--dry-run]
@@ -138,7 +138,7 @@ def extract(voice, method, tts=None, only=None, preview=False, base=None):
         w = map_words(L["text"], toks, dur)
         out[lid] = {"cut": L.get("cut"), "w": w, "speech": [w[0][1], w[-1][2]] if w else [0, 0], "measured_s": round(size, 4), "approx": method == "energy"}
         R.log("timing", lid, len(w), "words", out[lid]["speech"])
-    return {"spec": 1, "method": method, "tool": f"tools/episode/timing.py @ {R.git_sha()}", "lines": out}
+    return {"spec": 1, **R.stamp(voice.get("episode")), "method": method, "tool": f"tools/episode/timing.py @ {R.git_sha()}", "lines": out}
 
 
 def compare(A, B):

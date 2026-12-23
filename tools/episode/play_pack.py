@@ -14,10 +14,10 @@ whose sha256 is not the manifest's; a `pause_at` with a word within PAUSE_GAP s 
 chapters ≠ ideas; a Check with no measured line or (spatial) neither a label box for its region nor
 layer points in the shot's anchors.json (labels off during the tap); a play file of that version that already differs (H7).
 
-Usage: python tools/episode/play_pack.py --manifest <render>/publish/manifest-short-v01.json [--render <render>] [--out content/E/episodes/S1E01/play]
+Usage: python tools/episode/play_pack.py --manifest <render>/publish/manifest-short-v01.json [--render <render>] [--episode S1E03 (default: the manifest's)] [--out content/E/episodes/<ep>/play]
          [--dry-run] [--debug] [--preview (print the play file, write nothing)] [--only ideas,checks,lines (report only)]
-       python tools/episode/play_pack.py --fixture [--cut lesson|general|short]   testing-only fixtures from script.json (`_break`, fake media
-         clock) → tools/layout-check/fixtures/play-S1E01-<cut>.json — the player's ?test=1&fixture=player (never shown as real)
+       python tools/episode/play_pack.py --fixture [--episode S1E03] [--cut lesson|general|short]   testing-only fixtures from script.json (`_break`, fake media
+         clock) → tools/layout-check/fixtures/play-<ep>-<cut>.json — the player's ?test=1&fixture=player (never shown as real)
        python tools/episode/play_pack.py --selftest
 EDIT: PAUSE_GAP, WORD_TOL, CHECK_PAD, HOST below; the host base URL the app uses is CONFIG.player.host (src/js/02-config.js)."""
 import json, re, sys
@@ -31,7 +31,7 @@ PAUSE_GAP = 0.3     # EDIT: no word within this of a pause point (s; D-107)
 WORD_TOL = 0.1      # EDIT: the word after a break may be timed this early (= mix.py WORD_TOL, the C4 drift limit)
 CHECK_PAD = 0.3     # EDIT: an in-video Check pauses this long after the Check line's last word
 HOST = "github-release"   # EDIT (D-127 a): where the video lives; tag media-<ep>-<cut>-v<NN>, one 720p rendition per cut
-EP = "S1E01"
+EP = "S1E01"          # the default; --episode, or the episode the manifest names
 TAP_MIN_GAP = 0.02   # EDIT: two layers closer than this (share of the frame height) can't be told apart by a tap
 TAP_SLACK = 0.25   # EDIT: the layers curve but the areas are flat: a wrong layer's area stops this share of the gap short of the border with the right one; a tap in that strip is not an answer (G-Learn)
 FIX_REGION = [0.44, 0.44, 0.62, 0.60]   # EDIT: fixture only — a made-up tap box for the spatial Check (there is no Lesson overlay yet)
@@ -339,15 +339,15 @@ def write(out_dir, res, dry):
     print("WROTE", target.name, "+ index.json")
 
 
-def upload_hint(media, folder):
+def upload_hint(media, folder, ep=EP):
     r = media["rungs"][0] if media["rungs"] else None
     if r:
         print(f"\nUpload (only after the owner's go-ahead in the chat — public by link, D-127 a):\n"
               f"  gh release create {media['tag']} \"{Path(folder) / r['file']}\" --repo aaditya-verma/biology-studio --title \"{media['tag']}\" --latest=false "
-              f"--notes \"S1E01 {media['tag']} · {r.get('rung') or '720p'} · sha256 {r['sha256'][:12]}… (play file: content/E/episodes/S1E01/play/)\"")
+              f"--notes \"{ep} {media['tag']} · {r.get('rung') or '720p'} · sha256 {r['sha256'][:12]}… (play file: content/E/episodes/{ep}/play/)\"")
 
 
-def fixture(cut, repo=R.REPO):
+def fixture(cut, repo=R.REPO, EP=EP):
     script = R.jload(repo / f"content/E/episodes/{EP}/script.json"); vcf = R.jload(repo / f"content/E/episodes/{EP}/video-checks.json", {"checks": {}})
     play, errs = pack(script, vcf["checks"], None, None, None, None, None, cut=cut, ideas_fix=vcf.get("ideas"))
     play["media"] = None; play["captions"] = {"vtt": None, "burned": cut == "short"}; play["chapters"] = None; play["manifest_sha"] = None
@@ -445,21 +445,25 @@ def selftest():
 
 def main():
     ap = R.common_args(__doc__, "sections to print: ideas,checks,lines,primer (report only)")
-    ap.add_argument("--manifest"); ap.add_argument("--render"); ap.add_argument("--out", default=str(R.REPO / f"content/E/episodes/{EP}/play"))
-    ap.add_argument("--script", default=str(R.REPO / f"content/E/episodes/{EP}/script.json"))
-    ap.add_argument("--checks", default=str(R.REPO / f"content/E/episodes/{EP}/video-checks.json"))
+    ap.add_argument("--episode", help=f"default: the manifest's, else {EP}")
+    ap.add_argument("--manifest"); ap.add_argument("--render"); ap.add_argument("--out"); ap.add_argument("--script"); ap.add_argument("--checks")
     ap.add_argument("--fixture", action="store_true", help="write the testing-only player fixtures from script.json"); ap.add_argument("--cut")
     a = ap.parse_args(); R.set_debug(a)
     if a.selftest:
         return selftest()
+    named = R.jload(a.manifest).get("episode") if a.manifest else None
+    if named and a.episode and named != a.episode:
+        ap.error(f"the manifest is for {named}, not {a.episode}")
+    ep = a.episode or named or EP; home = R.REPO / "content/E/episodes" / ep
+    a.out, a.script, a.checks = a.out or str(home / "play"), a.script or str(home / "script.json"), a.checks or str(home / "video-checks.json")
     if a.fixture:
         bad = 0
         for cut in ([a.cut] if a.cut else ["lesson", "general", "short"]):
-            play, errs = fixture(cut)
+            play, errs = fixture(cut, EP=ep)
             for e in errs:
                 print("ERROR", cut, e)
             bad += bool(errs)
-            p = R.REPO / f"tools/layout-check/fixtures/play-{EP}-{cut}.json"
+            p = R.REPO / f"tools/layout-check/fixtures/play-{ep}-{cut}.json"
             if not (errs or a.dry_run or a.preview):
                 p.write_text(json.dumps(play, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print("WROTE", p.relative_to(R.REPO))
             else:
@@ -481,7 +485,7 @@ def main():
         sys.exit(1)
     if not a.preview:
         write(a.out, res, a.dry_run)
-    upload_hint(res["media"], Path(a.manifest).parent)
+    upload_hint(res["media"], Path(a.manifest).parent, ep)
 
 
 if __name__ == "__main__":

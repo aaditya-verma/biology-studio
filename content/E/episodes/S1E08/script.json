@@ -1,0 +1,893 @@
+{
+ "spec": 2,
+ "episode": "S1E08",
+ "title": "Weeks 3 to 8",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A core",
+   "type": "Mystery on a week ruler",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Most major birth defects begin in the same six weeks, while the embryo measures about three centimetres or less. Why then?",
+    "facts": [
+     "E06.00.01#f3",
+     "E06.00.01#f1",
+     "E06.00.01#f2"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E06.00.01#f3",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · R10 ch20 p474"
+     },
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     },
+     {
+      "ref": "E06.00.01#f2",
+      "mark": "✔✔",
+      "section": "E06.05 Tbl 6.3",
+      "cite": "E06.05 Tbl 6.3 · R08 CS23"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet three layers of cells.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 9.8,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The ectoderm: the top layer.",
+    "facts": [
+     "E00.01.04#f2"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 13.5,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E00.01.04#f2",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "The mesoderm: the middle layer.",
+    "facts": [
+     "E00.01.04#f3"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 15.9,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E00.01.04#f3",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p66"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "Open",
+    "shot": "S04",
+    "text": "The endoderm: the bottom layer.",
+    "facts": [
+     "E00.01.04#f4"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 18.3,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E00.01.04#f4",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 The six weeks",
+    "shot": "S05",
+    "text": "This is the end of week three, counting from fertilization. The embryo is a flat disc, two to three millimetres long. What can three thin layers do in the next five weeks?",
+    "facts": [
+     "E00.01.04#f1",
+     "E06.00.01#f1"
+    ],
+    "scene_refs": [
+     {
+      "row": "S-E E1",
+      "text": "day 21 · CS9 · ≈ 2–3 mm · flat disc, first somites",
+      "mark": "✔✔",
+      "cite": "E06.06 Tbl 6.4 · R08 CS9"
+     }
+    ],
+    "hold": 2.0,
+    "_start": 22.4,
+    "_words": 32,
+    "_dur": 13.4,
+    "refs": [
+     {
+      "ref": "E00.01.04#f1",
+      "mark": "✔✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R05b"
+     },
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 The six weeks",
+    "shot": "S06",
+    "text": "One week later, the body has curved, and small arm buds show.",
+    "facts": [
+     "E06.00.01#f1"
+    ],
+    "scene_refs": [
+     {
+      "row": "S-E E2",
+      "text": "day 28 · CS12/13 · ≈ 4–6 mm · curved embryo, arm buds",
+      "mark": "✔✔",
+      "cite": "E06.06 Tbl 6.4 · R08 CS12–13"
+     }
+    ],
+    "hold": 1.5,
+    "_start": 37.8,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 The six weeks",
+    "shot": "S07",
+    "text": "Another week, and it curls into a C. Its arm buds now look like paddles.",
+    "facts": [
+     "E06.00.01#f1"
+    ],
+    "scene_refs": [
+     {
+      "row": "S-E E3",
+      "text": "day 35 · CS14/15 · ≈ 7–10 mm · C-shape (✔), paddle-shaped arm buds (✔ book, days 31–35)",
+      "mark": "✔",
+      "cite": "E06.05, E06.06 Tbl 6.4 · R08"
+     }
+    ],
+    "hold": 1.5,
+    "_start": 44.3,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "1 The six weeks",
+    "shot": "S08",
+    "text": "By the end of week eight, the face looks more human and the tail has gone. Crown to rump, it is about three centimetres.",
+    "facts": [
+     "E06.00.01#f2",
+     "E06.00.01#f7"
+    ],
+    "scene_refs": [
+     {
+      "row": "S-E E4",
+      "text": "day 56 · CS23 · CRL ≈ 28–30 mm · face human, tail gone",
+      "mark": "✔✔",
+      "cite": "E06.05 Tbl 6.3, E06.00 · R08 CS23, R02"
+     }
+    ],
+    "hold": 1.5,
+    "_start": 52.1,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E06.00.01#f2",
+      "mark": "✔✔",
+      "section": "E06.05 Tbl 6.3",
+      "cite": "E06.05 Tbl 6.3 · R08 CS23"
+     },
+     {
+      "ref": "E06.00.01#f7",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "1 The six weeks",
+    "shot": "S09",
+    "text": "Inside, each layer has been building its own tissues and organs. The main organ systems are there. Weeks three to eight: the embryonic period.",
+    "facts": [
+     "E06.00.01#f1",
+     "E06.00.01#f7"
+    ],
+    "new": [
+     "embryonic period"
+    ],
+    "hold": 2.0,
+    "_start": 63.7,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     },
+     {
+      "ref": "E06.00.01#f7",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 Why then",
+    "shot": "S10",
+    "text": "So why is this the risky time? Think of wet clay on a wheel. Press it while it takes shape, and that shape can change. Later, the same press does less.",
+    "facts": [
+     "E06.00.01#f4"
+    ],
+    "hold": 1.0,
+    "kind": "analogy",
+    "_start": 75.8,
+    "_words": 31,
+    "_dur": 13.0,
+    "refs": [
+     {
+      "ref": "E06.00.01#f4",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · E09.01"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 Why then",
+    "shot": "S11",
+    "text": "Unlike clay, an embryo shapes itself. But timing matters in the same way: its organs are taking shape now.",
+    "facts": [
+     "E06.00.01#f1",
+     "E06.00.01#f4"
+    ],
+    "hold": 1.0,
+    "kind": "analogy",
+    "_start": 89.8,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     },
+     {
+      "ref": "E06.00.01#f4",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · E09.01"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "2 Why then",
+    "shot": "S11",
+    "text": "Anything from outside that can cause a birth defect is called a teratogen. The embryo is most sensitive to teratogens in weeks three to eight.",
+    "facts": [
+     "E06.00.01#f4",
+     "E06.00.01#f3"
+    ],
+    "new": [
+     "teratogen"
+    ],
+    "hold": 2.0,
+    "_start": 98.7,
+    "_words": 25,
+    "_dur": 10.5,
+    "refs": [
+     {
+      "ref": "E06.00.01#f4",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · E09.01"
+     },
+     {
+      "ref": "E06.00.01#f3",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · R10 ch20 p474"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The edges",
+    "shot": "S12",
+    "text": "And before week three? If serious harm happens then, it usually ends the pregnancy, rather than causing a defect.",
+    "facts": [
+     "E06.00.01#f6"
+    ],
+    "hold": 1.5,
+    "_start": 111.2,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.00.01#f6",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · R10 ch20 p472"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The edges",
+    "shot": "S13",
+    "text": "Weeks three and four, the first of our six, are especially vulnerable. And they often pass before a woman knows she is pregnant.",
+    "facts": [
+     "E06.00.01#f5"
+    ],
+    "hold": 2.0,
+    "_start": 120.7,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E06.00.01#f5",
+      "mark": "✔",
+      "section": "E06.06 CC",
+      "cite": "E06.06 CC"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "Close",
+    "shot": "S14",
+    "text": "So, why then? Because the organs are being built, and the embryo is most sensitive while they form.",
+    "facts": [
+     "E06.00.01#f1",
+     "E06.00.01#f3",
+     "E06.00.01#f4"
+    ],
+    "hold": 1.0,
+    "_start": 132.3,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     },
+     {
+      "ref": "E06.00.01#f3",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · R10 ch20 p474"
+     },
+     {
+      "ref": "E06.00.01#f4",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · E09.01"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "Six weeks, out of about thirty-eight.",
+    "facts": [
+     "E06.00.01#f1"
+    ],
+    "scene_refs": [
+     {
+      "row": "S-E E8",
+      "text": "week 38 (266 d) · birth",
+      "mark": "✔✔",
+      "cite": "E08.01, E08.10 · R05ap"
+     }
+    ],
+    "hold": 2.0,
+    "_start": 140.9,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Quick check. When do most major birth defects begin: weeks one and two, weeks three to eight, or the last month?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card q1, three of its four options (refutes m1); chips 'Weeks 1–2' / 'Weeks 3–8' / 'Last month'",
+    "_start": 145.8,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": []
+   },
+   {
+    "id": "G18a",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Weeks three to eight, the embryonic period.",
+    "facts": [
+     "E06.00.01#f3"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 158.6,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E06.00.01#f3",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · R10 ch20 p474"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "And why then? Is the embryo at its smallest, are its organs forming, or does it have no layers yet?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options (the objective: why; f4); chips 'At its smallest' / 'Organs are forming' / 'No layers yet'",
+    "_start": 163.6,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": []
+   },
+   {
+    "id": "G19a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "Its organs are forming.",
+    "facts": [
+     "E06.00.01#f4"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 176.0,
+    "_words": 4,
+    "_dur": 1.7,
+    "refs": [
+     {
+      "ref": "E06.00.01#f4",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · E09.01"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Next: how does part of the top layer start to become the brain?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 179.7,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "Six early weeks. Why do most major birth defects begin in those six?",
+    "facts": [
+     "E06.00.01#f3"
+    ],
+    "hold": 1.0,
+    "_start": 0.0,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.00.01#f3",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · R10 ch20 p474"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "WEEK THREE",
+    "text": "Here is the end of week three, counted from fertilization: a flat disc, two to three millimetres long.",
+    "facts": [
+     "E06.00.01#f1"
+    ],
+    "scene_refs": [
+     {
+      "row": "S-E E1",
+      "text": "day 21 · CS9 · ≈ 2–3 mm · flat disc, first somites",
+      "mark": "✔✔",
+      "cite": "E06.06 Tbl 6.4 · R08 CS9"
+     }
+    ],
+    "hold": 1.0,
+    "_start": 6.5,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "IT TAKES SHAPE",
+    "text": "A week later it has curved. One more week, and it curls up, with buds for the limbs.",
+    "facts": [
+     "E06.00.01#f1"
+    ],
+    "scene_refs": [
+     {
+      "row": "S-E E2",
+      "text": "day 28 · CS12/13 · ≈ 4–6 mm · curved embryo, arm buds",
+      "mark": "✔✔",
+      "cite": "E06.06 Tbl 6.4 · R08 CS12–13"
+     },
+     {
+      "row": "S-E E3",
+      "text": "day 35 · CS14/15 · ≈ 7–10 mm · C-shape (✔), paddle-shaped arm buds (✔ book, days 31–35)",
+      "mark": "✔",
+      "cite": "E06.05, E06.06 Tbl 6.4 · R08"
+     }
+    ],
+    "hold": 1.0,
+    "_start": 15.0,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "WEEK EIGHT",
+    "text": "By the end of week eight, it is about three centimetres long, and the main organ systems are there.",
+    "facts": [
+     "E06.00.01#f2",
+     "E06.00.01#f7"
+    ],
+    "scene_refs": [
+     {
+      "row": "S-E E4",
+      "text": "day 56 · CS23 · CRL ≈ 28–30 mm · face human, tail gone",
+      "mark": "✔✔",
+      "cite": "E06.05 Tbl 6.3, E06.00 · R08 CS23, R02"
+     }
+    ],
+    "hold": 1.5,
+    "_start": 23.6,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.00.01#f2",
+      "mark": "✔✔",
+      "section": "E06.05 Tbl 6.3",
+      "cite": "E06.05 Tbl 6.3 · R08 CS23"
+     },
+     {
+      "ref": "E06.00.01#f7",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "EASY TO MISS",
+    "text": "But weeks three and four often pass before a woman knows she is pregnant.",
+    "facts": [
+     "E06.00.01#f5"
+    ],
+    "hold": 1.5,
+    "_start": 33.0,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E06.00.01#f5",
+      "mark": "✔",
+      "section": "E06.06 CC",
+      "cite": "E06.06 CC"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "BUILDING TIME",
+    "text": "So why those six weeks? Organs are being built, and the embryo is most sensitive then.",
+    "facts": [
+     "E06.00.01#f1",
+     "E06.00.01#f3",
+     "E06.00.01#f4"
+    ],
+    "hold": 2.0,
+    "_start": 40.4,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.00.01#f1",
+      "mark": "✔✔",
+      "section": "E06.00, E06.06",
+      "cite": "E06.00, E06.06 · R02 CS23, R08"
+     },
+     {
+      "ref": "E06.00.01#f3",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · R10 ch20 p474"
+     },
+     {
+      "ref": "E06.00.01#f4",
+      "mark": "✔",
+      "section": "E06.00, E06.06 CC",
+      "cite": "E06.00, E06.06 CC · E09.01"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 49.1,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 186.1,
+  "short": 52.2
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the clay beat (S10), the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E08V.",
+  "N2": "Scene sc-E06.00.01 does not exist yet: V5e must build it first (keys day 21, 28, 35, 56). Its app shapes give days, sizes and labels; the close-ups still need finer Blender geometry. Step: V5e, then S1E08V.",
+  "N3": "Stamps: day 21 ≈ 2–3 mm · day 28 ≈ 4–6 mm · day 35 ≈ 7–10 mm · day 56 CRL ≈ 28–30 mm (end of week 8). Always with '≈'; 'CRL' only on day 56. Size bar at true scale on every key. Day 35 uses the day table (facts draft Q6, recommended pick). Step: S1E08V overlay.",
+  "N4": "Primer uses the built scene sc-E00.01.04 at day 17, because the strip's body form has no layers in it. The stamp reads day 17, then day 21 in S05: a hard cut. Step: S1E08V.",
+  "N5": "Day changes are dissolves or hard cuts, not one long morph: V5e eases between keys, and days 35 to 56 have no key in between. Never show an in-between shape as a real day. Step: S1E08V.",
+  "N6": "V5e's plan doesn't list these outer details, so check them on its shapes. Day 21: a groove with raised edges along the back, not a smooth disc. Day 28: a clear arm bud, a leg bud only just showing, a short, tapering, curled tail. Day 35: paddle-shaped arm buds, the same kind of tail. Hand plates and rays belong to week 6 (days 36–42), in the book, so no hand plate at day 35. Row E3 of the facts draft lists one, from R08's stage 15 (days 35–38): it needs a correction. Day 56: more human face, no tail, separate fingers and toes, bent elbows and knees, head about half the length. Rays, if ever drawn, follow D-039 (b). Step: V5e (ask) or S1E08V.",
+  "N7": "V5e doesn't plan this: several keys on screen together at one true scale. V5e fits the camera to one key at a time. At true scale day 21 is about a tenth of day 56, so it needs a ring to be seen on a phone. Step: S1E08V.",
+  "N8": "V5e doesn't plan this: a flat week ruler, weeks 1–38 (weeks 1–8 in the Short), with a lit band. Every week is drawn the same length. Made as an overlay; no 3D. Step: S1E08V.",
+  "N9": "New prop: a clay pot, soft and firmer, on a wheel. If it costs more than half a day, Nani mimes it with her hands instead. Step: S1E08V.",
+  "N10": "LMP second line, labelled (D-030, D-125 b): weeks 3–4 after fertilization ≈ weeks 5–6 from the last period (E00.01.02 f2); week 38 ≈ 40 weeks (row E8). On screen only, never spoken. Step: S1E08V (G-Sci)."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E08.G.i01",
+    "from": "G01",
+    "to": "G06",
+    "objective": "Put the three layers in order, from top to bottom.",
+    "check_by": "E00.01.04",
+    "title": "Three thin layers",
+    "next_q": "What can they do?",
+    "_start": 0.0,
+    "_dur": 37.8,
+    "_break": 37.5
+   },
+   {
+    "id": "S1E08.G.i02",
+    "from": "G07",
+    "to": "G10",
+    "objective": "Say what is being built in weeks 3 to 8.",
+    "check_by": "G19",
+    "title": "Five weeks later",
+    "next_q": "Why is this the risky time?",
+    "_start": 37.8,
+    "_dur": 38.0,
+    "_break": 75.5
+   },
+   {
+    "id": "S1E08.G.i03",
+    "from": "G11",
+    "to": "G13",
+    "objective": "Explain why the embryo is most sensitive while its organs form.",
+    "check_by": "G19",
+    "title": "Wet clay",
+    "next_q": "And before week three?",
+    "_start": 75.8,
+    "_dur": 35.4,
+    "_break": 110.9
+   },
+   {
+    "id": "S1E08.G.i04",
+    "from": "G14",
+    "to": "G15",
+    "objective": "Contrast serious harm before week 3 with the risk in weeks 3 and 4.",
+    "check_by": "E06.00.01",
+    "title": "The edges",
+    "next_q": "So why then?",
+    "_start": 111.2,
+    "_dur": 21.1,
+    "_break": 132.0
+   },
+   {
+    "id": "S1E08.G.i05",
+    "from": "G16",
+    "to": "G20",
+    "objective": "Say when most major birth defects begin.",
+    "check_by": "G18",
+    "title": "Back to our question",
+    "_start": 132.3,
+    "_dur": 53.8
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "ectoderm",
+     "line": "G03",
+     "card": "E00.01.04",
+     "token": "ecto",
+     "view": "day 17 cut across, still"
+    },
+    {
+     "term": "mesoderm",
+     "line": "G04",
+     "card": "E00.01.04",
+     "token": "meso",
+     "view": "day 17 cut across, still"
+    },
+    {
+     "term": "endoderm",
+     "line": "G05",
+     "card": "E00.01.04",
+     "token": "endo",
+     "view": "day 17 cut across, still; then all parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 9.8,
+   "_dur": 12.6
+  }
+ },
+ "retired": []
+}

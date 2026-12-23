@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""S1E01 builder + pipeline checks (P1 ①). Renders the script docs + JSON from s1e01_data.py and checks:
-  facts   every fact ref exists in a Reviewed card; its mark is not ≈ and not ✚; ⚑ only the D-029 lines
+"""Episode builder + pipeline checks (P1 ①; any episode: EPT, D-147). Renders the script docs + JSON from <ep>_data.py and checks:
+  facts   every fact ref exists in a Reviewed card; its mark is not ≈ and not ✚; ⚑ only the facts of the module's FLAG_OK (default: the D-029 lines)
   cite    every spoken fact line carries ≥ 1 fact ref (frame/question/terms/check/teaser/endcard lines carry none)
   wpm     speech rate = WPM (Kokoro 0.66 = 143) by construction → checks each profile's length vs its target
   terms   ≤ 3 new terms in any 60-s window; the Lesson/General terms strip comes first (method 2)
@@ -11,17 +11,23 @@
           title <= 4 words, next_q <= 6 words; breaks on a hold >= 1.5 s, never between a Check and its reveal, never < 10 s after a
           Check's reveal, never inside or at the end of the cold open / primer · retired ids never reused. A spec 1 module builds as before.
   checks  in-video Check data (L3, D-127 d) → video-checks.json beside script.json (video_checks.py rules)
-Usage: python build.py --repo <clone> [--out <dir>] [--dry-run] [--debug] [--only lesson|general|short]
+A data module is s1e01_data.py's shape with EPISODE and TITLE set. A shot may carry fields of its own (reuse, rows, covered, v5e, scene_refs, …):
+they pass into shots.json as they are; of a line only the spec's fields count, extra ones pass into script.json (docs/episode-spec.md §2).
+Usage: python build.py --repo <clone> [--episode S1E03 (default S1E01) | --data <file>_data.py] [--out <dir>] [--dry-run] [--debug] [--only lesson|general|short]
 """
 import argparse, json, re, sys, importlib.util
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
+ap.add_argument("--episode", default="S1E01"); ap.add_argument("--data", help="a data module outside this folder (test episode)")
 ap.add_argument("--repo", required=True); ap.add_argument("--out", default="out")
 ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--debug", action="store_true"); ap.add_argument("--only")
 a = ap.parse_args()
-spec = importlib.util.spec_from_file_location("d", Path(__file__).with_name("s1e01_data.py")); D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
+spec = importlib.util.spec_from_file_location("d", Path(a.data) if a.data else Path(__file__).with_name(f"{a.episode.lower()}_data.py")); D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
 REPO = Path(a.repo); OUT = Path(a.out)
+EP, TITLE = getattr(D, "EPISODE", "S1E01"), getattr(D, "TITLE", "Gastrulation")      # s1e01_data.py is older than these two names
+FLAG_OK = tuple(getattr(D, "FLAG_OK", ("E05.02.01#f",)))      # ⚑ facts this episode may speak (D-029): whole refs, or a card's prefix ending in #f
+if EP != a.episode and not a.data: sys.exit(f"{a.episode.lower()}_data.py says EPISODE = {EP!r}")
 cards = {}
 for p in (REPO / "content/E/cards").glob("E*.json"):
     c = json.loads(p.read_text(encoding="utf-8")); cards[c["id"]] = c
@@ -62,7 +68,7 @@ for prof, lines in D.SCRIPTS.items():
             mark = x.get("mark")
             if mark in ("≈",): errors.append(f"{prof} {L['id']}: {r} is ≈ (B1)")
             if mark == "✚": errors.append(f"{prof} {L['id']}: {r} is ✚ — beyond-Langman lives in More only (B7)")
-            if mark == "⚑" and not r.startswith("E05.02.01#f"): errors.append(f"{prof} {L['id']}: unexpected ⚑ {r}")
+            if mark == "⚑" and not any(r == k or k.endswith("#f") and r.startswith(k) for k in FLAG_OK): errors.append(f"{prof} {L['id']}: unexpected ⚑ {r}")
             if x.get("where") == "more" and mark != "⚑": warns.append(f"{prof} {L['id']}: {r} is a More fact")
             cite = x.get("cite", ""); book = cite.split("·")[0].strip()
             if not book: errors.append(f"{prof} {L['id']}: {r} has no book section (B6)")
@@ -141,7 +147,7 @@ for prof, (tl, total) in timelines.items():
     for k, d in enumerate(I):
         a_, b_ = at.get(d["frm"]), at.get(d["to"])
         if a_ is None or b_ is None: errors.append(f"{d['id']}: line {d['frm']} / {d['to']} missing"); continue
-        if d["id"] != f"S1E01.{LETTER[prof]}.i{k + 1:02d}": errors.append(f"{d['id']}: id out of order or wrong profile letter")
+        if d["id"] != f"{EP}.{LETTER[prof]}.i{k + 1:02d}": errors.append(f"{d['id']}: id out of order or wrong profile letter")
         if a_ != nxt: errors.append(f"{d['id']}: starts at {d['frm']}, expected {ids[nxt] if nxt < len(ids) else 'the end'} (ideas are contiguous)")
         nxt = b_ + 1
         s0, e0 = tl[a_]["_start"], end_of(b_); dur = round(e0 - s0, 1); brk = round(e0 - 0.3, 1)   # the player pauses 0.3 s before the hold ends: silence both sides
@@ -211,19 +217,23 @@ if SPEC >= 2: report |= {"ideas": {p: [[d["id"], d["from"], d["to"], d["_dur"]] 
 if a.dry_run:
     print(json.dumps(report, ensure_ascii=False, indent=1)); sys.exit(1 if errors else 0)
 OUT.mkdir(parents=True, exist_ok=True)
-data = {"spec": SPEC, "episode": "S1E01", "title": "Gastrulation", "wpm": D.WPM, "profiles": D.PROFILES,
+data = {"spec": SPEC, "episode": EP, "title": TITLE, "wpm": D.WPM, "profiles": D.PROFILES,
         "scripts": {p: [{k: v for k, v in L.items() if not k.startswith("_") or k in ("_start", "_dur", "_words")} | {"refs": L["_rows"]} for L in tl] for p, (tl, _) in timelines.items()},
         "lengths_s": report["lengths"], "needs": D.NEEDS}
 if SPEC >= 2: data |= {"ideas": ideas_out, "primer": primer_out, "retired": RETIRED}
 (OUT / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-(OUT / "shots.json").write_text(json.dumps({"spec": SPEC, "episode": "S1E01", "shots": D.SHOTS, "needs": D.NEEDS} | ({"retired": SHOTS_RETIRED} if SPEC >= 2 else {}), ensure_ascii=False, indent=1), encoding="utf-8")
-if vchecks: (OUT / "video-checks.json").write_text(json.dumps({"spec": 1, "episode": "S1E01", "tool": "tools/episode/video_checks.py", "checks": vchecks, "ideas": videas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+(OUT / "shots.json").write_text(json.dumps({"spec": SPEC, "episode": EP, "shots": D.SHOTS, "needs": D.NEEDS} | ({"retired": SHOTS_RETIRED} if SPEC >= 2 else {}), ensure_ascii=False, indent=1), encoding="utf-8")
+if vchecks: (OUT / "video-checks.json").write_text(json.dumps({"spec": 1, "episode": EP, "tool": "tools/episode/video_checks.py", "checks": vchecks, "ideas": videas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 (OUT / "checks.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # script.md
 md = ["# S1E01 Gastrulation — cited scripts", "",
       "*(Purpose: the spoken script per audience profile, every fact line with its card fact id + book section + mark. Updated: 27 Nov 2026 · Bio · Episode · S1E01 primer (P1F: primer + ideas ▸, spec 2, D-107). Before: 22 Nov 2026 · Bio · Episode · S1E01 script (P1 ①). Source of truth: `content/E/episodes/S1E01/script.json` (built by `tools/episode/build.py`).)*", "",
       f"Voice: Kokoro `af_heart` speed 0.66 = **{D.WPM} wpm** (M1b.q6). Times = speech at {D.WPM} wpm + the hold after each line. Marks: ✔✔ book + Tier 1 · ✔ book · ⚑ book answer given (D-029). No ≈, no ✚ in any spoken line.", ""]
+if EP != "S1E01":      # S1E01's header is its own history; every other episode gets this one
+    md = [f"# {EP} {TITLE} — cited scripts", "",
+          f"*(Purpose: the spoken script per audience profile, every fact line with its card fact id + book section + mark. Built by `tools/episode/build.py --episode {EP}`. Source of truth: `tools/episode/{EP.lower()}_data.py`; data: `content/E/episodes/{EP}/script.json`.)*", "",
+          f"Voice: Mary (D-138). Planning rate **{D.WPM} wpm**. Times = speech at {D.WPM} wpm + the hold after each line. Marks: ✔✔ book + Tier 1 · ✔ book · ⚑ book answer given (D-029). No ≈, no ✚ in any spoken line.", ""]
 for p, (tl, total) in timelines.items():
     P = D.PROFILES[p]
     md += [f"## {P['name']} — {P['frame']} · {mmss(total)} · {report['words'][p]} words", ""]

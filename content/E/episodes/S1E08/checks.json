@@ -1,0 +1,82 @@
+{
+ "errors": [],
+ "warnings": [
+  "short R04: chapter 9.5s (grammar 8 s)"
+ ],
+ "lengths": {
+  "general": 186.1,
+  "short": 52.2
+ },
+ "words": {
+  "general": 358,
+  "short": 103
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 115.4,
+  "short": 118.4
+ },
+ "new_terms": {
+  "general": [
+   [
+    "embryonic period",
+    63.7
+   ],
+   [
+    "teratogen",
+    98.7
+   ]
+  ],
+  "short": []
+ },
+ "max_terms_per_60s": {
+  "general": 2,
+  "short": 0
+ },
+ "card_body_overlaps": [],
+ "ideas": {
+  "general": [
+   [
+    "S1E08.G.i01",
+    "G01",
+    "G06",
+    37.8
+   ],
+   [
+    "S1E08.G.i02",
+    "G07",
+    "G10",
+    38.0
+   ],
+   [
+    "S1E08.G.i03",
+    "G11",
+    "G13",
+    35.4
+   ],
+   [
+    "S1E08.G.i04",
+    "G14",
+    "G15",
+    21.1
+   ],
+   [
+    "S1E08.G.i05",
+    "G16",
+    "G20",
+    53.8
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 12.6
+ },
+ "review_terms": {
+  "general": {
+   "ectoderm": "E00.01.04",
+   "mesoderm": "E00.01.04",
+   "endoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

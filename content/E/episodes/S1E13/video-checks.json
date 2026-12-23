@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E13",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G23": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. What folds the sheet: its own growth, the placenta pulling, or shrinking fluid?",
+   "panel": "What makes the flat sheet fold?",
+   "options": [
+    "Its own growth",
+    "Placenta pulls",
+    "Fluid shrinks"
+   ],
+   "answer": 0,
+   "why": "The growing brain and lengthening neural tube (future spinal cord) make the disc bulge and its ends swing underneath.",
+   "cite": "E06.03",
+   "card": "E06.03.01",
+   "reveal": "G23a"
+  },
+  "G24": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "How much of the yolk sac becomes gut: all, part, or none?",
+   "panel": "How much of the yolk sac becomes gut?",
+   "options": [
+    "All",
+    "Part",
+    "None"
+   ],
+   "answer": 1,
+   "why": "Folding takes in only part of the yolk sac as gut. The rest stays outside, linked by a stalk called the vitelline duct.",
+   "cite": "E06.03",
+   "card": "E06.03.01",
+   "reveal": "G24a"
+  }
+ },
+ "ideas": {}
+}

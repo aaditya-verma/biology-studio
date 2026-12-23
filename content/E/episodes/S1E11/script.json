@@ -1,0 +1,935 @@
+{
+ "spec": 2,
+ "episode": "S1E11",
+ "title": "Mesoderm strips",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A core of four cards",
+   "type": "Mystery, two clues",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Your arm bones began in one part of the embryo. Most of the muscle began in another. Where did each start?",
+    "facts": [
+     "E06.02.01#f7",
+     "E06.02.04#f7"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E06.02.01#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet three strips of mesoderm, the embryo's middle layer.",
+    "facts": [
+     "E06.02.01#f1",
+     "E06.02.01#f2",
+     "E06.02.01#f3"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 9.8,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.02.01#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.01#f2",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.01#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "Paraxial mesoderm: the thick strip, beside the midline.",
+    "facts": [
+     "E06.02.01#f1"
+    ],
+    "new": [
+     "paraxial mesoderm"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 15.1,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.02.01#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "Intermediate mesoderm: the narrow strip, next out.",
+    "facts": [
+     "E06.02.01#f3"
+    ],
+    "new": [
+     "intermediate mesoderm"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 18.8,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E06.02.01#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "Open",
+    "shot": "S04",
+    "text": "Lateral plate mesoderm: the thin strip, further out.",
+    "facts": [
+     "E06.02.01#f2"
+    ],
+    "new": [
+     "lateral plate mesoderm"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 22.0,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.02.01#f2",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 Three strips",
+    "shot": "S05",
+    "text": "This is a slice across the trunk, at day eighteen. From the midline out: thick paraxial, narrow intermediate, thin lateral plate.",
+    "facts": [
+     "E06.02.01#f1",
+     "E06.02.01#f2",
+     "E06.02.01#f3"
+    ],
+    "hold": 1.0,
+    "_start": 27.4,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E06.02.01#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.01#f2",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.01#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 Three strips",
+    "shot": "S06",
+    "text": "The narrow strip builds the kidneys and the sex glands. So for our arm, look at the other two.",
+    "facts": [
+     "E06.02.01#f5",
+     "E06.02.01#f7",
+     "E06.02.04#f7"
+    ],
+    "hold": 2.0,
+    "_start": 37.2,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.02.01#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · E16"
+     },
+     {
+      "ref": "E06.02.01#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "2 The thin strip",
+    "shot": "S07",
+    "text": "Start with the thin strip. Small gaps open inside it and join up, until one sheet becomes two.",
+    "facts": [
+     "E06.02.06#f1"
+    ],
+    "hold": 1.5,
+    "_start": 47.2,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.02.06#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p62"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 The thin strip",
+    "shot": "S08",
+    "text": "The inner sheet helps build the gut wall. The space between the two is the future body cavity.",
+    "facts": [
+     "E06.02.06#f7",
+     "E06.02.06#f4"
+    ],
+    "hold": 1.5,
+    "_start": 56.2,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.02.06#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · E07"
+     },
+     {
+      "ref": "E06.02.06#f4",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 The thin strip",
+    "shot": "S09",
+    "text": "And the outer sheet? It builds your breastbone, and your limb bones.",
+    "facts": [
+     "E06.02.06#f6"
+    ],
+    "hold": 1.0,
+    "_start": 65.3,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.02.06#f6",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 The thin strip",
+    "shot": "S10",
+    "text": "That is clue one: arm bones, from the thin strip. Most of the muscle came from somewhere else.",
+    "facts": [
+     "E06.02.01#f7",
+     "E06.02.04#f7"
+    ],
+    "hold": 2.0,
+    "_start": 71.3,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.02.01#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "3 The thick strip",
+    "shot": "S11",
+    "text": "For the muscle, go to the thick strip. From the back of the head down, it breaks into paired blocks: somites.",
+    "facts": [
+     "E06.02.02#f2",
+     "E06.02.01#f4"
+    ],
+    "new": [
+     "somites"
+    ],
+    "hold": 1.0,
+    "_start": 80.9,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E06.02.02#f2",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.01#f4",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p61"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The thick strip",
+    "shot": "S11",
+    "text": "The first pair appears at about day twenty. Then about three pairs a day, from head to tail.",
+    "facts": [
+     "E06.02.02#f3",
+     "E06.02.02#f4"
+    ],
+    "hold": 1.0,
+    "_start": 90.7,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.02.02#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R08 CS9, R05m"
+     },
+     {
+      "ref": "E06.02.02#f4",
+      "mark": "✔",
+      "section": "E06.02 Tbl 6.2",
+      "cite": "E06.02 Tbl 6.2"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The thick strip",
+    "shot": "S12",
+    "text": "Count them like tally marks, and you can date an embryo. But only in weeks three and four.",
+    "facts": [
+     "E06.02.02#f5",
+     "E06.02.02#f6"
+    ],
+    "hold": 1.5,
+    "kind": "analogy",
+    "_start": 99.2,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.02.02#f5",
+      "mark": "✔✔",
+      "section": "E06.02, E06.05",
+      "cite": "E06.02, E06.05 · R06, R05m"
+     },
+     {
+      "ref": "E06.02.02#f6",
+      "mark": "✔",
+      "section": "E06.05",
+      "cite": "E06.05"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The thick strip",
+    "shot": "S13",
+    "text": "From early in week four, cells in each block's lower inner wall let go. They gather around the future spinal cord, and build the backbone and ribs. Bone, but not arm bone.",
+    "facts": [
+     "E06.02.04#f2",
+     "E06.02.04#f3",
+     "E06.02.01#f7"
+    ],
+    "hold": 1.0,
+    "_start": 108.3,
+    "_words": 32,
+    "_dur": 13.4,
+    "refs": [
+     {
+      "ref": "E06.02.04#f2",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05m"
+     },
+     {
+      "ref": "E06.02.04#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05m"
+     },
+     {
+      "ref": "E06.02.01#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 The thick strip",
+    "shot": "S14",
+    "text": "The rest of the block makes back muscle and the deep skin over it. And some cells travel into the limbs, and make most of the muscle there. That is clue two.",
+    "facts": [
+     "E06.02.04#f5",
+     "E06.02.04#f6",
+     "E06.02.04#f7"
+    ],
+    "hold": 2.0,
+    "_start": 122.7,
+    "_words": 32,
+    "_dur": 13.4,
+    "refs": [
+     {
+      "ref": "E06.02.04#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch14 p337"
+     },
+     {
+      "ref": "E06.02.04#f6",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "Back to your arm. Its bones came from the thin strip. Most of its muscle came from the thick one, through the somites. Two strips, one arm.",
+    "facts": [
+     "E06.02.01#f7",
+     "E06.02.04#f7"
+    ],
+    "hold": 2.0,
+    "_start": 138.1,
+    "_words": 27,
+    "_dur": 11.3,
+    "refs": [
+     {
+      "ref": "E06.02.01#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Quick check. Which came from the thin strip: the ribs, the breastbone, or the back muscles?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options (card E06.02.06 q3; ribs and back muscles are somite work); chips 'Ribs' / 'Breastbone' / 'Back muscles'",
+    "_start": 151.5,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": []
+   },
+   {
+    "id": "G18a",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "The breastbone. The other two come from somites.",
+    "facts": [
+     "E06.02.06#f6",
+     "E06.02.04#f3",
+     "E06.02.04#f6"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 162.2,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.02.06#f6",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.04#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05m"
+     },
+     {
+      "ref": "E06.02.04#f6",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "Take the somite cells out of your arm. What do you lose: bones, most of the muscle, or both?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options (refutes m2 of E06.02.04, 'limbs come from somites'); chips 'The bones' / 'Most muscle' / 'Both'",
+    "_start": 167.5,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": []
+   },
+   {
+    "id": "G19a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "Most of the muscle. Not the bones.",
+    "facts": [
+     "E06.02.04#f7",
+     "E06.02.01#f7"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 179.5,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.01#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Next: back to the narrow strip, where the kidneys begin.",
+    "facts": [
+     "E06.02.01#f5"
+    ],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 184.4,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E06.02.01#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · E16"
+     }
+    ]
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "Your arm bones began in one part of the embryo. Most of the muscle began in another. Where?",
+    "facts": [
+     "E06.02.01#f7",
+     "E06.02.04#f7"
+    ],
+    "hold": 0.8,
+    "_start": 0.0,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.02.01#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "THREE STRIPS",
+    "text": "Week three. Each side of the trunk has three strips of tissue: thick, narrow, thin.",
+    "facts": [
+     "E06.02.01#f1",
+     "E06.02.01#f2",
+     "E06.02.01#f3"
+    ],
+    "hold": 1.0,
+    "_start": 8.4,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.02.01#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.01#f2",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.01#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "ONE SPLITS",
+    "text": "The thin strip splits into two sheets. The outer one goes on to build your limb bones.",
+    "facts": [
+     "E06.02.06#f1",
+     "E06.02.06#f6"
+    ],
+    "hold": 1.5,
+    "_start": 15.6,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.02.06#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p62"
+     },
+     {
+      "ref": "E06.02.06#f6",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "ONE MAKES BLOCKS",
+    "text": "The thick strip breaks into paired blocks, about three pairs a day. These are somites.",
+    "facts": [
+     "E06.02.01#f4",
+     "E06.02.02#f4"
+    ],
+    "new": [
+     "somites"
+    ],
+    "hold": 1.5,
+    "_start": 24.3,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.02.01#f4",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p61"
+     },
+     {
+      "ref": "E06.02.02#f4",
+      "mark": "✔",
+      "section": "E06.02 Tbl 6.2",
+      "cite": "E06.02 Tbl 6.2"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "SOME CELLS TRAVEL",
+    "text": "Later, some of their cells travel into the limbs, and make most of the muscle there.",
+    "facts": [
+     "E06.02.04#f7"
+    ],
+    "hold": 1.5,
+    "_start": 32.1,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "TWO STRIPS, ONE ARM",
+    "text": "Bones from the thin strip, most of the muscle from the thick one. Two strips, one arm.",
+    "facts": [
+     "E06.02.01#f7",
+     "E06.02.04#f7"
+    ],
+    "hold": 1.5,
+    "_start": 40.3,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.02.01#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.04#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 48.9,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 189.6,
+  "short": 52.0
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's cut-in, and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E11V.",
+  "N2": "First Blender build of the trunk-section loft: read the outlines of sc-E07.01.01 by day, mirror them, sweep the 0.1 mm slab, and ease between day keys. Keep it a shared module, because S1E12, S1E13, S1E15 and S1E16 reuse it. Match the app's stills for days 18, 19, 20. Step: S1E11V.",
+  "N3": "V5c must exist first: sc-E06.01.02, the back view with somite pairs by day (day 20: 1–4 · 22: 7–10 · 24: 13–17). The pairs drawn must sit inside the stamp's range on every frame. Its camera angles here are guesses until it is built. Step: V5c, then S1E11V.",
+  "N4": "Ask V5c for a cut across ONE fixed somite, at arm level (about pair 9 or 10): a closed block at day 24, split by day 30, with the change in between. Never show it splitting at day 22, when only somite 1 is starting to. The level and timing are G-Sci's inference from the arm-bud level and three pairs a day, not a card fact: G-Sci checks them again on the scene. If V5c only has day 30, S13 becomes two stills with a hard cut. Step: V5c.",
+  "N5": "NOT COVERED by V5a or V5c: the adult arm. A flat, own-design diagram (one upper-arm bone, one muscle, skin outline), drawn once and used in S01, S10, S14, S15, SS1, SS6. No copied figure (G1). If it slips: S01 and SS1 open on Nani alone, and S10, S14, S15 and SS6 stay on the slice. Step: S1E11V (G-Art, G-Sci).",
+  "N6": "NOT COVERED by V5a or V5c: cells moving from a somite into a limb. Neither scene has a limb. The voice says it, the picture holds on the ringed edge, with the adult arm beside it in S14. Do not improvise a route. Step: S1E11V (G-Sci on stills).",
+  "N7": "The three strips share the one mesoderm colour (B3). Tell them apart by light, outline and label, never by a new hue. Check at 210 px high. Step: S1E11V animatic (G-Art).",
+  "N8": "S05 shows full names (Paraxial mesoderm …) while the voice says 'thick paraxial, narrow intermediate, thin lateral plate'. Set each label's spoken word in the overlay data so MM3 and MM7 land on it. In the S04 hold the first two labels are carried from S02 and S03. Step: S1E11V.",
+  "N10": "Day 28 clash to settle before V5c: the dossier staging table puts 28–30 days at CS13 (≈ 4–6 mm); the built trunk scene stamps day 28 as CS12 (≈ 5 mm). S13 passes through day 28. Step: V5c (G-Sci).",
+  "N9": "NOT COVERED by V5a or V5c, Lesson only: the somite as a ball that becomes a hollow ring (E06.02.04 f1), and the loose somitomeres of the head (E06.02.02 f1–f2). Ask V5c whether they are cheap to add; if not, the Lesson says them over a held picture. Step: V5c or S1E11M."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E11.G.i01",
+    "from": "G01",
+    "to": "G07",
+    "objective": "Put the three mesoderm strips in order, from the midline out.",
+    "check_by": "E06.02.01",
+    "title": "Three strips",
+    "next_q": "Which strip made the bone?",
+    "_start": 0.0,
+    "_dur": 47.2,
+    "_break": 46.9
+   },
+   {
+    "id": "S1E11.G.i02",
+    "from": "G08",
+    "to": "G11",
+    "objective": "Name what the outer sheet of the thin strip builds.",
+    "check_by": "G18",
+    "title": "Clue one: bone",
+    "next_q": "So where is the muscle?",
+    "_start": 47.2,
+    "_dur": 33.7,
+    "_break": 80.6
+   },
+   {
+    "id": "S1E11.G.i03",
+    "from": "G12",
+    "to": "G16",
+    "objective": "Say what somite cells build in the limbs.",
+    "check_by": "E06.02.04",
+    "title": "Clue two: muscle",
+    "next_q": "So what is our answer?",
+    "_start": 80.9,
+    "_dur": 57.2,
+    "_break": 137.8
+   },
+   {
+    "id": "S1E11.G.i04",
+    "from": "G17",
+    "to": "G20",
+    "objective": "Match arm bone and arm muscle to the strip each came from.",
+    "check_by": "G19",
+    "title": "Two strips, one arm",
+    "_start": 138.1,
+    "_dur": 51.5
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "paraxial mesoderm",
+     "line": "G03",
+     "card": "E06.02.01",
+     "token": "meso, lit",
+     "view": "day 18 slice, still"
+    },
+    {
+     "term": "intermediate mesoderm",
+     "line": "G04",
+     "card": "E06.02.01",
+     "token": "meso, lit",
+     "view": "day 18 slice, still"
+    },
+    {
+     "term": "lateral plate mesoderm",
+     "line": "G05",
+     "card": "E06.02.01",
+     "token": "meso, lit",
+     "view": "day 18 slice, still; then all three in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 9.8,
+   "_dur": 17.6
+  }
+ },
+ "retired": []
+}

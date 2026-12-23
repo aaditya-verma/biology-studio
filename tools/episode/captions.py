@@ -17,7 +17,7 @@ CPS_MAX = 20.0                                                     # EDIT: readi
 MIN_CUE = 0.8                                                      # EDIT: shortest cue (s)
 ASS_FONT, ASS_SIZE, ASS_KEY, ASS_TEXT = "Atkinson Hyperlegible Next", 58, "&H0030C8FF", "&H00F5F5F5"   # EDIT: Short captions (720×1280)
 ASS_TOP = R.jload(Path(__file__).with_name("bands.json"))["short"]["caption_top"]   # Short caption top edge from bands.json (one config with overlay.py; visual-style §1, D-119: band 76–80 %, top-anchored; a 2nd line grows down)
-DEFAULT_SCRIPT = R.REPO / "content/E/episodes/S1E01/script.json"
+EPISODES = R.REPO / "content/E/episodes"; DEFAULT_SCRIPT = EPISODES / "S1E01/script.json"
 
 
 def timed_tokens(text, w):
@@ -143,13 +143,14 @@ def selftest():
 
 def main():
     ap = R.common_args(__doc__, "cuts: lesson,general,short")
-    ap.add_argument("--render"); ap.add_argument("--script", default=str(DEFAULT_SCRIPT))
+    ap.add_argument("--render"); ap.add_argument("--episode", help="default: the timings', else S1E01"); ap.add_argument("--script")
     a = ap.parse_args(); R.set_debug(a)
     if a.selftest:
         return selftest()
     if not a.render:
         ap.error("--render is required")
-    rd = Path(a.render); script = R.jload(a.script); tim = R.jload(rd / "timings.json"); bad = 0
+    rd = Path(a.render); a.episode = R.episode_of(a.episode, rd / "timings.json", *(rd / f"{c}-mix.json" for c in ("lesson", "general", "short")))
+    script = R.jload(a.script or EPISODES / a.episode / "script.json"); tim = R.jload(rd / "timings.json"); bad = 0
     for cut in (sorted(R.only_set(a)) if a.only else list(script["scripts"])):
         mp = rd / f"{cut}-mix.json"
         if not mp.exists():

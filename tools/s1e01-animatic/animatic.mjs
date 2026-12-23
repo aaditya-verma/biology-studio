@@ -1,22 +1,25 @@
-/* S1E01 animatic — stage + player (P1 ②; RULES H3–H6, C13, I5, I6). Owner docs: episodes/S1E01/storyboard.md, visual-style §1/§10, scene-spec §8.
+/* Animatic — stage + player (P1 ②; RULES H3–H6, C13, I5, I6). Owner docs: episodes/S1E01/storyboard.md, visual-style §1/§10, scene-spec §8.
    Serve Studio home (serve.py) and open /tools/s1e01-animatic/ (works the same from the repo's tools/s1e01-animatic/).
-   URL: ?cut=lesson|general|short · ?t=12.5 · ?pace=ideas (Study pace: stops at each idea pause, P1F) · ?debug=1|layout|timing · ?boxes=1 (bands drawn) · ?test=1 (✎ hooks) · ?safe=1 (Shorts UI) · ?rm=1 (reduced motion) · ?record=1 (bare stage, seek by window.seek).
+   URL: ?episode=S1E03 (default S1E01; its files sit in ep/<EP>/: shots.mjs with the same exports, out/; a shot with no entry there shows its shots.json text on a card) · ?cut=lesson|general|short · ?t=12.5 · ?pace=ideas (Study pace: stops at each idea pause, P1F) · ?debug=1|layout|timing · ?boxes=1 (bands drawn) · ?test=1 (✎ hooks) · ?safe=1 (Shorts UI) · ?rm=1 (reduced motion) · ?record=1 (bare stage, seek by window.seek).
    Data: content/E/episodes/S1E01/*.json + scenes (read only) · out/timeline.json + out/<cut>.wav (Studio home, never committed). EDIT: positions in bands.mjs, shots in shots.mjs. */
 import { BANDS, MIN_PX } from './bands.mjs';
-import { SHOTS, LABELS, T_MESO, GHOSTS, COMPRESSED, CLARITY, LATE, FROM_START, ALT } from './shots.mjs';
+const Q = new URLSearchParams(location.search), EP = /^S\d+E\d+$/.test(Q.get('episode') || '') ? Q.get('episode') : 'S1E01', FIRST = EP === 'S1E01', SUB = FIRST ? '' : `ep/${EP}/`;
+const { SHOTS, LABELS = {}, T_MESO, GHOSTS = [], COMPRESSED = /$^/, CLARITY = /$^/, LATE = {}, FROM_START = {}, ALT = {} } = FIRST || (await fetch(new URL(`${SUB}shots.mjs`, new URL('.', location.href)), { method: 'HEAD' })).ok ? await import(FIRST ? './shots.mjs' : `./${SUB}shots.mjs`) : { SHOTS: {} };   // no shots.mjs yet = a card per shot
 const here = new URL('.', location.href), inRepo = /\/repo\/[^/]+\/tools\//.test(here.pathname);
-const REPO = new URL(inRepo ? '../../' : '../../repo/biology-studio/', here), MEDIA = new URL(inRepo ? '../../../../tools/s1e01-animatic/out/' : 'out/', here);
-const Q = new URLSearchParams(location.search), dbg = k => { const d = Q.get('debug'); return d === '1' || (d || '').split(',').includes(k); };
+const REPO = new URL(inRepo ? '../../' : '../../repo/biology-studio/', here), MEDIA = new URL(inRepo ? '../../../../tools/s1e01-animatic/' + SUB + 'out/' : SUB + 'out/', here);
+const dbg = k => { const d = Q.get('debug'); return d === '1' || (d || '').split(',').includes(k); };
 const REC = Q.has('record'), MQ = matchMedia('(prefers-reduced-motion: reduce)'); let RM = Q.has('rm') || MQ.matches; MQ.addEventListener('change', () => { RM = Q.has('rm') || MQ.matches; draw(); });
 const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('src/css/app.css', REPO); document.head.prepend(css); await new Promise(r => { css.onload = css.onerror = r; });
 const E = await import(new URL('src/js/14-scene3d.mjs', REPO));
 const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-const [TL, shotsJ, script, s4, s5] = await Promise.all([J(new URL('timeline.json', MEDIA)), J(new URL('content/E/episodes/S1E01/shots.json', REPO)), J(new URL('content/E/episodes/S1E01/script.json', REPO)),
-  J(new URL('content/E/scenes/sc-E00.01.04.json', REPO)), J(new URL('content/E/scenes/sc-E05.02.01.json', REPO))]);
+const SCENES = [...new Set(Object.values(SHOTS).flat().map(s => s.scene).filter(Boolean))];
+const [TL, shotsJ, script, ...scenes] = await Promise.all([J(new URL('timeline.json', MEDIA)), J(new URL(`content/E/episodes/${EP}/shots.json`, REPO)), J(new URL(`content/E/episodes/${EP}/script.json`, REPO)),
+  ...SCENES.map(s => J(new URL(`content/E/scenes/${s}.json`, REPO)))]);
 await document.fonts.ready;
 const META = Object.fromEntries(shotsJ.shots.map(s => [s.id, s]));
-const SC = { 'sc-E00.01.04': s4, 'sc-E05.02.01': s5 };
-for (const s of Object.values(SC)) s.parts.push(T_MESO, ...GHOSTS);   // N4 stub: in memory only; the engine draws no tracer (state.trace stays null)
+for (const s of shotsJ.shots) SHOTS[s.id] ||= [{ f: [0, 1], host: s.what }];
+const SC = Object.fromEntries(SCENES.map((k, i) => [k, scenes[i]])), s4 = SC['sc-E00.01.04'];
+for (const s of Object.values(SC)) s.parts.push(...(T_MESO ? [T_MESO] : []), ...GHOSTS);   // N4 stub: in memory only; the engine draws no tracer (state.trace stays null)
 const variants = {};
 function sceneOf(seg) {   // opacity / ectoderm-token variants of a scene, cached (N6 stub: "Ectoderm" carries the ecto token once it is named)
   const k = JSON.stringify([seg.scene, seg.op || 0, seg.ecto || 0]);
@@ -26,7 +29,7 @@ function sceneOf(seg) {   // opacity / ectoderm-token variants of a scene, cache
 const st = { cut: Q.get('cut') || 'lesson', t: +(Q.get('t') || 0), play: false, caps: true, full: false };
 const el = (h) => { const d = document.createElement('template'); d.innerHTML = h.trim(); return d.content.firstChild; }, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const app = document.getElementById('app'); if (REC) document.body.classList.add('rec');
-app.setAttribute('role', 'main'); app.innerHTML = `<h1 class="vh">S1E01 Gastrulation animatic</h1><div class="stagebox"><div class="stage stage-dark" role="img"><canvas aria-hidden="true"></canvas><div class="ov" aria-hidden="true"></div></div></div>` + (REC ? '' : `<div class="side"><div class="ctl" role="group" aria-label="Player">
+app.setAttribute('role', 'main'); app.innerHTML = `<h1 class="vh">${EP} ${esc(script.title || '')} animatic</h1><div class="stagebox"><div class="stage stage-dark" role="img"><canvas aria-hidden="true"></canvas><div class="ov" aria-hidden="true"></div></div></div>` + (REC ? '' : `<div class="side"><div class="ctl" role="group" aria-label="Player">
  <button class="keep" id="pp" aria-label="Play">▶</button><button id="prev" aria-label="Previous shot">⏮</button><button id="next" aria-label="Next shot">⏭</button>
  <input type="range" id="sk" min="0" step="0.05" aria-label="Position"><select id="cut" aria-label="Cut"><option value="lesson">MBBS Lesson</option><option value="general">General</option><option value="short">Short</option></select>
  <button id="cc" aria-pressed="true" aria-label="Captions">CC</button><button class="keep" id="fs" aria-label="Full screen">⛶</button></div><div class="panel" id="tr" tabindex="0" role="region" aria-label="Transcript"></div></div><audio id="au" preload="auto"></audio>`);
@@ -79,8 +82,8 @@ function draw() {
   if (!REC) ui(C, t, line, shot);
   const lv = document.getElementById('dbg'); if (lv) lv.textContent = `${st.cut} ${shot.id} ${F.toFixed(2)} t=${t.toFixed(2)}/${C.dur}\nday ${day == null ? '-' : day.toFixed(2)} ${W}×${H} ${V.info().triangles} tris`;
 }
-const termsOf = id => { const m = META[id] || { labels: [] }, gen = st.cut === 'general'; let a = ((gen && m.labels_general) || m.labels || []).filter(x => !(LATE[id] || []).includes(x)); if (id === 'S12') a = ['Epiblast', ...a]; if (id === 'S23') a = ['Mesoderm', ...(gen ? ['Epiblast', 'Old bottom layer', 'One each'] : ['Becomes endoderm', 'Is replaced'])]; return [...new Set(a)]; };
-const extraTags = id => [META[id].tag, META[id].tag_also].flat().concat(st.cut !== 'short' && CLARITY.test(id) ? 'Exaggerated for clarity' : [], st.cut !== 'short' && COMPRESSED.test(id) ? 'Time compressed' : [], id === 'S16' ? 'Book version' : [], META[id].clinical ? 'Clinical link' : []).filter(Boolean).filter((x, i, A) => A.indexOf(x) === i);
+const termsOf = id => { const m = META[id] || { labels: [] }, gen = st.cut === 'general'; let a = ((gen && m.labels_general) || m.labels || []).filter(x => !(LATE[id] || []).includes(x)); if (FIRST && id === 'S12') a = ['Epiblast', ...a]; if (FIRST && id === 'S23') a = ['Mesoderm', ...(gen ? ['Epiblast', 'Old bottom layer', 'One each'] : ['Becomes endoderm', 'Is replaced'])]; return [...new Set(a)]; };
+const extraTags = id => [META[id].tag, META[id].tag_also].flat().concat(st.cut !== 'short' && CLARITY.test(id) ? 'Exaggerated for clarity' : [], st.cut !== 'short' && COMPRESSED.test(id) ? 'Time compressed' : [], FIRST && id === 'S16' ? 'Book version' : [], META[id].clinical ? 'Clinical link' : []).filter(Boolean).filter((x, i, A) => A.indexOf(x) === i);
 const PAD = 'rgb(10 11 13/.82)';
 function mesoAt(S, day, disc) {   // the mesoderm spread the viewer draws that day (14-scene3d.mjs delayed(): linear from the last key that set it, after meso_delay) — read from the scene, never hard-coded (D16)
   const s = E.keyState(S, day), dly = disc.meso_delay || 0;
@@ -192,10 +195,10 @@ const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart
 function transcript() {
   const C = TL[st.cut], seen = new Set(), scr = l => { if (seen.has(l.shot)) return ''; seen.add(l.shot); const A = [...termsOf(l.shot), ...extraTags(l.shot), ...(l.title && st.cut === 'short' ? [l.title] : [])]; return A.length ? `<small>On screen: ${A.map(esc).join(' · ')}</small>` : ''; };
   const heads = Object.fromEntries((C.ideas || []).map((d, i) => [d.from, `<div class="ln" role="heading" aria-level="3"><small>Idea ${i + 1} of ${C.ideas.length} · ${mmss(d.s)}${d.brk != null ? ' · pause ' + mmss(d.brk) : ''}</small><b>${esc(d.title)}</b></div>`]));   // P1F: idea heads (spec 2)
-  $('#tr').innerHTML = C.lines.map(l => (heads[l.id] || '') + `<button class="ln" data-l="${l.id}"><small>${mmss(l.s)} · ${l.shot} · ${l.id}</small>${esc(l.text)}${scr(l)}</button>` + (Q.get('test') === '1' ? `<button class="edit" data-e="${l.shot}|${l.id}" aria-label="Edit ${l.shot} ${l.id}" title="content/E/episodes/S1E01/script.json ${l.id} · shots.json ${l.shot}">✎ ${l.shot}</button>` : '')).join(''); lastLine = null;
+  $('#tr').innerHTML = C.lines.map(l => (heads[l.id] || '') + `<button class="ln" data-l="${l.id}"><small>${mmss(l.s)} · ${l.shot} · ${l.id}</small>${esc(l.text)}${scr(l)}</button>` + (Q.get('test') === '1' ? `<button class="edit" data-e="${l.shot}|${l.id}" aria-label="Edit ${l.shot} ${l.id}" title="content/E/episodes/${EP}/script.json ${l.id} · shots.json ${l.shot}">✎ ${l.shot}</button>` : '')).join(''); lastLine = null;
 }
 function ui(C, t, line) { const s = $('#sk'); s.max = C.dur; if (s._cut !== st.cut) { s._cut = st.cut; let dl = $('#ticks'); if (!dl) { dl = document.createElement('datalist'); dl.id = 'ticks'; app.append(dl); s.setAttribute('list', 'ticks'); } dl.innerHTML = (C.ideas || []).filter(d => d.brk != null).map(d => `<option value="${d.brk}"></option>`).join(''); }   /* idea pauses as scrubber ticks (P1F) */ if (!s._down) s.value = t; s.setAttribute('aria-valuetext', mmss(t)); if (line && line.id !== lastLine) { lastLine = line.id; $('#tr').querySelectorAll('.ln').forEach(b => { const on = b.dataset.l === line.id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); if (on && st.play && Date.now() - ($('#tr')._u || 0) > 5000) $('#tr').scrollTop = b.offsetTop - $('#tr').offsetTop - 40; }); } }
-function load() { const C = TL[st.cut]; st.t = Math.min(st.t, C.dur - 0.01); if (!REC) { $('#cut').value = st.cut; au.src = new URL(st.cut + '.wav', MEDIA); au.currentTime = st.t; transcript(); } key = ''; layout(); }
+function load() { if (!TL[st.cut]) st.cut = Object.keys(TL)[0]; const C = TL[st.cut]; st.t = Math.min(st.t, C.dur - 0.01); if (!REC) { $('#cut').value = st.cut; au.src = new URL(st.cut + '.wav', MEDIA); au.currentTime = st.t; transcript(); } key = ''; layout(); }
 function setPlay(p) { st.play = p; $('#pp').textContent = p ? '⏸' : '▶'; $('#pp').setAttribute('aria-label', p ? 'Pause' : 'Play'); if (p) { if (st.t >= TL[st.cut].dur - 0.1) st.t = 0; au.currentTime = st.t; au.play().catch(() => setPlay(false)); loop(); } else au.pause(); }
 function loop() { if (!st.play) return; const t0 = st.t; st.t = au.currentTime; const bk = Q.get('pace') === 'ideas' && (TL[st.cut].ideas || []).find(d => d.brk != null && t0 < d.brk && st.t >= d.brk); if (bk) { setPlay(false); seek(bk.brk); return; }   // ?pace=ideas: Study pace (P1F)
   if (au.ended) { setPlay(false); return; } draw(); requestAnimationFrame(loop); }
@@ -210,7 +213,7 @@ if (!REC) {
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && st.full) { st.full = false; fsState(); } layout(); });
   const step = d => { const S = TL[st.cut].shots, i = S.findLastIndex(s => s.s <= st.t + 0.01); seek(S[Math.max(0, Math.min(S.length - 1, i + d))].s); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
-  $('#tr').onclick = e => { const b = e.target.closest('.ln'), ed = e.target.closest('.edit'); if (b) seek(TL[st.cut].lines.find(l => l.id === b.dataset.l).s); if (ed) { const [s, l] = ed.dataset.e.split('|'), p = `Bio · Fix · S1E01 ${s}: in content/E/episodes/S1E01/ (script.json ${l}, shots.json ${s}) and tools/s1e01-animatic/shots.mjs, change: `; navigator.clipboard?.writeText(p); } };
+  $('#tr').onclick = e => { const b = e.target.closest('.ln'), ed = e.target.closest('.edit'); if (b) seek(TL[st.cut].lines.find(l => l.id === b.dataset.l).s); if (ed) { const [s, l] = ed.dataset.e.split('|'), p = `Bio · Fix · ${EP} ${s}: in content/E/episodes/${EP}/ (script.json ${l}, shots.json ${s}) and tools/s1e01-animatic/${SUB}shots.mjs, change: `; navigator.clipboard?.writeText(p); } };
   addEventListener('keydown', e => { if (e.key === 'Escape' && st.full) return $('#fs').click(); if (/INPUT|SELECT|BUTTON/.test(e.target.tagName) && e.key !== 'k') return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); setPlay(!st.play); } if (e.key === 'ArrowRight') seek(st.t + 5); if (e.key === 'ArrowLeft') seek(st.t - 5); });
 }
 if (Q.get('debug')) document.body.append(el('<div id="dbg"></div>'));

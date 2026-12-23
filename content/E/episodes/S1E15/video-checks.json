@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E15",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G20": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. Where did the space open: above the mesoderm, inside it or below it?",
+   "panel": "Where did the body cavity open?",
+   "options": [
+    "Above mesoderm",
+    "Inside mesoderm",
+    "Below mesoderm"
+   ],
+   "answer": 1,
+   "why": "The space opened inside the mesoderm, in its outer strip, the lateral plate. It did not open above or below the mesoderm.",
+   "cite": "E07.02 · R06 CS9",
+   "card": "E07.02.01",
+   "reveal": "G20a"
+  },
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And what builds the gut wall: the somatopleure, the ectoderm or the splanchnopleure?",
+   "panel": "What builds the gut wall?",
+   "options": [
+    "Somatopleure",
+    "Ectoderm",
+    "Splanchnopleure"
+   ],
+   "answer": 2,
+   "why": "The splanchnopleure is the lower sheet plus the endoderm. It rolls in with the gut. The somatopleure builds the body wall.",
+   "cite": "E07.02",
+   "card": "E07.02.02",
+   "reveal": "G21a"
+  }
+ },
+ "ideas": {}
+}

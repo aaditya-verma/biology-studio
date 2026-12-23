@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E11",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G18": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. Which came from the thin strip: the ribs, the breastbone, or the back muscles?",
+   "panel": "Which one came from the thin strip?",
+   "options": [
+    "Ribs",
+    "Breastbone",
+    "Back muscles"
+   ],
+   "answer": 1,
+   "why": "The outer sheet of the thin strip builds the breastbone and the limb bones. Ribs and back muscles come from somites.",
+   "cite": "E06.02",
+   "card": "E06.02.06",
+   "reveal": "G18a"
+  },
+  "G19": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Take the somite cells out of your arm. What do you lose: bones, most of the muscle, or both?",
+   "panel": "Take out the somite cells: what does your arm lose?",
+   "options": [
+    "The bones",
+    "Most muscle",
+    "Both"
+   ],
+   "answer": 1,
+   "why": "Somite cells travel into the limb and form most of its muscle. The limb bones come from the outer sheet of the thin strip, the lateral plate.",
+   "cite": "E06.02",
+   "card": "E06.02.04",
+   "reveal": "G19a"
+  }
+ },
+ "ideas": {}
+}

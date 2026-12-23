@@ -87,7 +87,8 @@ def plain(why):
 
 def name_of(j):
     cam = f", {j['cam']} camera" if j["cut"] != "short" and j["cam"] != "lesson" else ""
-    return f"<b>{esc(j['shot'])}</b> {esc(j['cut'].capitalize())} {KIND[j['kind']]}{esc(cam)}"
+    ep = "" if j.get("episode", "S1E01") == "S1E01" else f"{esc(j['episode'])} "
+    return f"{ep}<b>{esc(j['shot'])}</b> {esc(j['cut'].capitalize())} {KIND[j['kind']]}{esc(cam)}"
 
 
 def items(jobs, extra, none, fold, more, cap=6):
@@ -158,7 +159,7 @@ def render(v, pic=False):
         summ += "<h3>Why it was not rendering</h3><ul>" + "".join(f"<li>{esc(plain(k))}: <b>{hm(h)}</b></li>" for k, h in sorted(v["idle"].items(), key=lambda x: -x[1])) + "</ul>"
     summ += "<h3>Nights left for the finals</h3>"
     summ += "<ul>" + "".join(
-        f"<li><b>{esc(x['cut'].capitalize())}</b>{'' if x['cut'] == 'short' or x['cam'] == 'lesson' else ', ' + esc(x['cam']) + ' camera'}, {x['size'][0]} × {x['size'][1]}: <b>{x['nights']:.1f} night{'' if round(x['nights'], 1) == 1 else 's'}</b>"
+        f"<li><b>{'' if x.get('episode', 'S1E01') == 'S1E01' else esc(x['episode']) + ' '}{esc(x['cut'].capitalize())}</b>{'' if x['cut'] == 'short' or x['cam'] == 'lesson' else ', ' + esc(x['cam']) + ' camera'}, {x['size'][0]} × {x['size'][1]}: <b>{x['nights']:.1f} night{'' if round(x['nights'], 1) == 1 else 's'}</b>"
         + line(f"{x['frames_left']} frames, about {hm(x['hours'])}" + (" (a guess until a frame is measured)" if x["guess"] else "")) + line(f"{x['shots_done']} of {x['shots']} shots done" + (f", {x['not_added']} not in the queue yet" if x["not_added"] else "")) + "</li>"
         for x in v["cuts"]) + f'</ul><p class="sm mut">A night is {cfg["night_h"]} hours.</p>' if v["cuts"] else '<p class="mut">No final renders in the queue yet.</p>'
     if day:

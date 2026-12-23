@@ -1,0 +1,85 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 189.6,
+  "short": 52.0
+ },
+ "words": {
+  "general": 370,
+  "short": 103
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 117.1,
+  "short": 118.8
+ },
+ "new_terms": {
+  "general": [
+   [
+    "paraxial mesoderm",
+    15.1
+   ],
+   [
+    "intermediate mesoderm",
+    18.8
+   ],
+   [
+    "lateral plate mesoderm",
+    22.0
+   ],
+   [
+    "somites",
+    80.9
+   ]
+  ],
+  "short": [
+   [
+    "somites",
+    24.3
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [],
+ "ideas": {
+  "general": [
+   [
+    "S1E11.G.i01",
+    "G01",
+    "G07",
+    47.2
+   ],
+   [
+    "S1E11.G.i02",
+    "G08",
+    "G11",
+    33.7
+   ],
+   [
+    "S1E11.G.i03",
+    "G12",
+    "G16",
+    57.2
+   ],
+   [
+    "S1E11.G.i04",
+    "G17",
+    "G20",
+    51.5
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 17.6
+ },
+ "review_terms": {
+  "general": {
+   "mesoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

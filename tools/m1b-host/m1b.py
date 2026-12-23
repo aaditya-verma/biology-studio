@@ -859,7 +859,7 @@ def s_ep(a):
     if a.reduced_motion:  # HSF G-Eng r2: the _rm variant writes frames/probes the ep checks never read → refuse, not a false FAIL
         sys.exit("ep: --reduced-motion is not supported for episode host shots (the reduced-motion version is R1b's, tools/episode)")
     sys.path.insert(0, KIT); import episode as EPm
-    repo, SHm = EPm.resolve(a)
+    repo, SHm = EPm.resolve(a); SPEC["episode"] = EPm.EPS      # S1E01's own block, or episodes/<EP>.json over it (EPT)
     jobs = list(EPm.jobs_wanted(a.only, a.cut, a.cam))
     if not jobs:
         sys.exit("[m1b] ep: no shot matches --only / --cut / --cam (host.json episode.shots)")
@@ -888,7 +888,7 @@ def s_ep(a):
         if not a.no_sim and not str(bl.get("shawl")).startswith(("sim ok", "cache ")): bad.append(f"shawl not simulated ({bl.get('shawl')})")
         fb = (bl.get("frame_box") or {}).get(cam)
         if job["frame_box_gate"] and (not fb or fb[0] < -1 or fb[1] > 1 or fb[2] < -1 or fb[3] > 1): bad.append(f"shawl/fringe cut by the frame {fb}")
-        if sid == "S01" and (bl.get("book") or {}).get("state") != "closed": bad.append("S01: book is not closed")
+        if job["book"].get("state") == "closed" and (bl.get("book") or {}).get("state") != "closed": bad.append(f"{sid}: book is not closed")
         seps = ep_separation(job, r)  # G-A11y (D-051): host body vs the plate behind it, start / mid / end of the shot
         bad += [f"host vs plate {t}: {x['share_ok']:.0%} of edge samples ≥ {SEP_RATIO}:1" for t, x in seps.items() if not x["ok"]]
         if len(seps) < 3: bad.append(f"host vs plate: measured on {len(seps)} of 3 frames (start, mid, end)")
@@ -921,17 +921,17 @@ def s_ep(a):
         print(f"[m1b] ep {job['tag']}: {'PASS' if not bad else 'FAIL ' + '; '.join(bad)} · {n} frames · {rec['s_per_frame']} s/frame"
               f"{' · SCRATCH voice' if job['voice']['scratch'] else ''}", flush=True)
     if rows:  # every shot rendered at this size so far (each run adds its own ep-result file)
-        alls = [jload(f) for f in sorted(glob.glob(os.path.join(OUT, "ep", "*", f"ep-result_{res(a)}.json")))]
+        alls = [jload(f) for f in sorted(glob.glob(os.path.join(EPm.OUT, "*", f"ep-result_{res(a)}.json")))]
         for x in alls:
             x["meta"] = x.get("meta") or x["record"]
-            jp_ = os.path.join(OUT, "ep", x["tag"], "job.json")
+            jp_ = os.path.join(EPm.OUT, x["tag"], "job.json")
             x["kit_now"] = ep_hash(jp_) if os.path.exists(jp_) else None
         lines = ["# HSF host shots — results", "", f"{datetime.now():%d %b %Y %H:%M} · {res(a)} · this run: {', '.join(x['tag'] for x in rows)}", "",
                  "| Shot | Pass | Use | Engine | Frames | s/frame | Frame box | Host vs plate (share ≥ 3:1) | Problems | Review |", "|---|---|---|---|---|---|---|---|---|---|"]
         lines += [f"| {x['tag']} | {'✅' if x['pass'] else '❌'} | {ep_use(x)} | {x['meta']['engine_version']} | {x['meta']['frame_count']} | {x['meta']['s_per_frame']} | {x['frame_box']} | "
                   f"{sep_cell(x)} | "
                   f"{'; '.join(x['problems']) or '—'} | {os.path.relpath(x['review'], KIT)} |" for x in alls]
-        open(os.path.join(OUT, "ep", f"RESULTS_{res(a)}.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        open(os.path.join(EPm.OUT, f"RESULTS_{res(a)}.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
         if not all(x["pass"] for x in rows):
             sys.exit("[m1b] ep: QA FAIL — see out\\ep\\RESULTS_*.md")
 

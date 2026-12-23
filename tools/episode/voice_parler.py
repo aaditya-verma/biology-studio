@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Final narration — Indic Parler-TTS speaker Thoma (V-d, D-045; R1T inventory for R1). One WAV per spoken line + voice.json
+"""Final narration — Indic Parler-TTS speaker Mary (the owner's pick, D-138; S1E01's first takes were Thoma, D-045). One WAV per spoken line + voice.json
 (docs/episode-spec.md §5: model, speaker, description, seed, dtype, library versions, respellings — H7 'voice version').
 Runs ONLY on the laptop, from apps\\venv-parler (torch 2.6 cu124, transformers 4.46.1, parler_tts 0.2.2) on the fp16 copy
 models\\indic-parler-tts-fp16 (the fp32 file crashes the safetensors mmap on Laptop 1). ~20 s per Lesson line on the GTX 1060:
@@ -15,15 +15,14 @@ Usage (laptop):  apps\\venv-parler\\Scripts\\python tools\\episode\\voice_parler
                    [--no-pauses (speak each line in one take, markers ignored — to compare)]
                  python tools/episode/voice_parler.py --selftest      (stub synth; no torch needed)
 Then: timing.py --method ctc (Parler gives no word timings) → mix.py → captions.py → chapters.py → renditions.py → render_check.py.
-EDIT: DESCRIPTION, SEED, SPEAKER below — R1 copies the exact description used in the 27 Nov sample round (Studio home
-tools/s1e01-animatic/out/voice-samples/) before the first final line."""
+EDIT: DESCRIPTION, SEED, SPEAKER below — the exact description of the published S1E01 cuts (their voice.json)."""
 import platform, re, sys, time
 from pathlib import Path
 import rtools as R
 
-SPEAKER = "Thoma"                                                                     # EDIT: D-045 V-d
-DESCRIPTION = ("Thoma speaks at a moderate pace with a clear, warm and confident tone. "
-               "The recording is very clear, close-sounding, with no background noise.")   # EDIT: copy the sample-round text (R1 start)
+SPEAKER = "Mary"                                                                      # EDIT: D-138
+DESCRIPTION = ("Mary speaks at a moderate pace with a clear, warm and confident tone. "
+               "The recording is very clear, close-sounding, with no background noise.")   # EDIT: word for word as in S1E01's published voice.json
 SEED = 1234                                                                           # EDIT: fixed per render (H7)
 MODEL = "models/indic-parler-tts-fp16"                                                # EDIT: relative to Studio home
 WPM_WARN = (120, 165)                                                                 # EDIT: outside → listen for dropped / rushed words
@@ -136,7 +135,9 @@ def run(script, out, synth=None, versions=None, model_path=MODEL, table=None, on
     out = Path(out); table = table or {}
     vp = out / "voice.json"
     voice = R.jload(vp, {}) if vp.exists() else {}
-    voice.setdefault("lines", {})
+    if voice.get("lines") and (voice.get("episode") or "S1E01") != (script.get("episode") or "S1E01"):
+        raise SystemExit(f"ERROR {vp} holds the voice of {voice.get('episode') or 'S1E01'}, not {script.get('episode') or 'S1E01'}: use another --out")
+    voice.setdefault("lines", {}); voice.update(R.stamp(script.get("episode")))
     voice["spec"] = 1
     voice["voice"] = {"model": "ai4bharat/indic-parler-tts (fp16 copy)", "model_path": str(model_path), "speaker": SPEAKER, "description": desc,
                       "seed": seed, "dtype": (versions or {}).get("dtype"), "versions": versions or {},
@@ -185,7 +186,7 @@ def selftest():
     T.check("--preview: first 3 lines per cut", n == 4 and sorted(vj["lines"]) == ["L1", "L2", "L3", "R1"], sorted(vj["lines"]))
     T.check("fixed description + seed on every line (H7)", len({(c[1], c[2]) for c in calls}) == 1 and calls[0][2] == SEED)
     T.check("spoken text respelled, script text kept", vj["lines"]["R1"]["spoken"] == "The noh-toh-cord is a rod." and vj["lines"]["R1"]["text"] == "The notochord is a rod.")
-    T.check("voice.json: model, speaker, seed, versions", vj["voice"]["speaker"] == "Thoma" and vj["voice"]["seed"] == SEED and vj["voice"]["versions"] == {"stub": "1"})
+    T.check("voice.json: model, speaker, seed, versions", vj["voice"]["speaker"] == SPEAKER == "Mary" and vj["voice"]["description"].startswith("Mary ") and vj["voice"]["seed"] == SEED and vj["voice"]["versions"] == {"stub": "1"})
     T.check("WAV written at the model's rate", (d / "voice/L1.wav").exists() and abs(len(R.read_audio(d / "voice/L1.wav")) / R.SR - vj["lines"]["L1"]["dur_s"]) < 0.01)
     n, w = run(script, d, lambda t, de, s: (np.zeros(4410, np.float32), 44100), only={"L4"})
     T.check("--only one line; too-short audio → listen warning", n == 1 and w and "dropped" in w[0], w)

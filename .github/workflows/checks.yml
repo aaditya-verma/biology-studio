@@ -2,6 +2,7 @@
 # 1. map data checks (tools/map, dry run)  2. scene-check (C3)  3. card-check (C3; + selftest, calibration, Python ↔ app parity — S1)  4. stills (C11, WebGL via SwiftShader)
 # 4b. progress map: build/steps.json — ids, loops, unmet needs, done with open gates (W1, D-040)
 # 4c. episode tools: builder selftest + the R1 render tools' selftests (R1T; + the R1F label overlay compositor; ffmpeg from apt)
+# 4c2. test episode (EPT): S0E00, two shots, through builder → docs → look ids → render queue → mix → overlay → renditions → render check → play file → host plan
 # 4d. Dispatcher: desk.py selftest (W5) + the job queue selftest and its status page at every layout size (W5b, D-116)
 # 4e. Render queue: selftest with a stand-in renderer + its page at every layout size (RQ, D-123)
 # 4f. App timeline: build/app-timeline.json check + selftest + its page at every layout size (LTT)
@@ -30,7 +31,7 @@ jobs:
         with: {python-version: '3.12'}
       - name: Install Playwright + Pillow
         run: |
-          pip install playwright==1.63.0 pillow numpy
+          pip install playwright==1.63.0 pillow numpy soundfile
           python -m playwright install --with-deps chromium
       - name: Map data checks (dry run + K2 selftest)
         working-directory: tools/map
@@ -64,6 +65,8 @@ jobs:
           for t in timing mix chapters captions shots_render overlay renditions render_check voice_parler publish_copy rtools video_checks play_pack; do
             echo "== $t"; python tools/episode/$t.py --selftest || exit 1
           done
+      - name: Test episode (EPT, D-147) — a tiny two-shot episode through every episode tool, stand-in renderer, no Blender, no GPU
+        run: python tools/episode/test_episode.py
       - name: Still regression (C11)
         run: python tools/stills/stills.py
       - name: Lock guard selftest (sync.bat, D-087)

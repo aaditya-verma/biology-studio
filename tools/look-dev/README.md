@@ -1,6 +1,6 @@
 # tools/look-dev — the Blender look + the S1E01 shot builder
 
-*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
+*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
 
 GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Changes after R1a go through a lock-lane Fix.
 
@@ -70,7 +70,9 @@ python tools/live/live.py "LD1 cycles 720p" -- python tools/look-dev/look_dev.py
 ## 5. Edit points
 `# EDIT:` blocks: tokens, materials, lights and grade (ASC CDL slope/offset/power) at the top of `scene.py`; geometry, camera, sample counts and cut lengths at the top of `look_dev.py`.
 
-## 6. shots.py — every S1E01 3D shot (R1a)
+## 6. shots.py — every 3D shot of an episode (R1a; `--episode`, EPT)
+**Another episode (EPT, D-147):** `--episode S1E03` reads that episode's folder; before it has a voice, the planned lengths. **New look code = a new top-level builder function**, picked by the shot's `build` in render.json (`embryo` default, `adult_disc` = S1E01 S18) and one `elif build == "…"` in `blender_main`; keep its colours and sizes in its own constants, its own layers in `EXTRA_LAYERS`. Then no finished shot of any episode changes its look id. An edit to a shared function, `scene.TOKENS_ALL` or `scene.LAYERS` changes every shot that uses it. More render.json keys: top-level `words` (label → spoken word, regex) and per shot `build`, `files` (extra files the builder reads: they join the look id).
+
 Reads `content/E/episodes/S1E01/shots.json` (generated: never hand-edit), `render.json` (hand-edited: state + cameras per shot), the scene files and the word timings. Host shots (S01, S24) and the 2D diagram (S21) are not built here.
 
 ```

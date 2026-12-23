@@ -1,8 +1,10 @@
-"""Contact sheets of out/stills (review aid). sheet.py [prefix ...]"""
+"""Contact sheets of out/stills (review aid). sheet.py [--episode S1E03] [prefix ...]"""
 import sys, glob, os, math
 from PIL import Image, ImageDraw
-H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
-for cut in sys.argv[1:] or ["lesson", "short"]:
+A = sys.argv[1:]; EP = A[A.index("--episode") + 1] if "--episode" in A else "S1E01"
+if "--episode" in A: del A[A.index("--episode"):A.index("--episode") + 2]
+H = os.path.join(os.path.dirname(os.path.abspath(__file__)), *(["ep", EP] if EP != "S1E01" else []), "out")
+for cut in A or ["lesson", "short"]:
     fs = sorted(glob.glob(os.path.join(H, "stills", cut + "_*.jpg")), key=lambda f: (os.path.basename(f).split("_")[1], int(f.split("_")[-1][:-4])))
     tw, th, n = (213, 379, 8) if cut == "short" else (480, 270, 4)
     per = n * (4 if cut != "short" else 3)

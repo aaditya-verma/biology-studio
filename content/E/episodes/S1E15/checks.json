@@ -1,0 +1,87 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 187.2,
+  "short": 51.1
+ },
+ "words": {
+  "general": 357,
+  "short": 100
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 114.4,
+  "short": 117.4
+ },
+ "new_terms": {
+  "general": [
+   [
+    "lateral plate",
+    33.6
+   ],
+   [
+    "body cavity",
+    66.2
+   ],
+   [
+    "somatopleure",
+    89.0
+   ],
+   [
+    "splanchnopleure",
+    100.2
+   ]
+  ],
+  "short": []
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 0
+ },
+ "card_body_overlaps": [
+  [
+   "general",
+   "G07"
+  ]
+ ],
+ "ideas": {
+  "general": [
+   [
+    "S1E15.G.i01",
+    "G01",
+    "G09",
+    56.4
+   ],
+   [
+    "S1E15.G.i02",
+    "G10",
+    "G12",
+    32.6
+   ],
+   [
+    "S1E15.G.i03",
+    "G13",
+    "G17",
+    45.6
+   ],
+   [
+    "S1E15.G.i04",
+    "G18",
+    "G22",
+    52.6
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 15.1
+ },
+ "review_terms": {
+  "general": {
+   "ectoderm": "E00.01.04",
+   "mesoderm": "E00.01.04",
+   "endoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

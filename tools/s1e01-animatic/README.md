@@ -2,6 +2,8 @@
 
 *(Purpose: the three.js animatic of S1E01 — scratch voice, three cuts, player, recorder, layout check. Owner docs: `studio-docs/episodes/S1E01/storyboard.md`, `studio-docs/build/visual-style.md` §1/§10/§12. Created 25 Nov 2026, `Bio · Episode · S1E01 animatic`, D-104.)*
 
+**Another episode (EPT, 23 Dec 2026, D-147):** the folder keeps its name; every script takes `--episode S1E03`, the player `?episode=S1E03`. That episode's files sit in `ep/S1E03/`: `shots.mjs` (same exports as here; only `SHOTS` is needed, a shot without an entry shows its shots.json text on a card), `timings.json`, `audio/`, `out/`. `check.mjs`'s S1E01-only checks (S23, the marked cell) stay with S1E01. S1E01's own files and output did not move.
+
 **Where it runs:** Studio home `tools\s1e01-animatic\`. This repo copy is the versioned record of the same files. Audio (`audio/`) and everything in `out/` stay out of the repo. If an edit is made here, copy it to Studio home before running, and the other way round.
 
 Run from the repo root, through `tools/live/live.py` (RULES I9):

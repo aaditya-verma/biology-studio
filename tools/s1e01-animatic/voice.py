@@ -1,4 +1,4 @@
-"""S1E01 animatic — scratch voice (P1 ②). Owner doc: studio-docs/episodes/S1E01/table-read.md.
+"""Animatic — scratch voice (P1 ②; S1E01, or --episode S1E03 with its files in ep/S1E03/, EPT). Owner doc: studio-docs/episodes/<ep>/table-read.md.
 One WAV per spoken line (Kokoro af_heart, speed 0.66 + the table-read pronunciation dictionary) → audio/ (never committed) + timings.json.
 Flags (RULES I5): --dry-run (print the marked-up text, synthesise nothing) · --only L01[,L02b,…] · --debug · --preview (first 3 lines per cut).
 EDIT: VOICE, SPEED, TRIM_DB, PAD below. Pronunciations live in table-read.md only (RULES I6)."""
@@ -11,9 +11,10 @@ SPEED = {"lesson": 0.80, "general": 0.75, "short": 0.80}   # EDIT: owner pick 24
 KOKORO = [("oʊ", "O"), ("eɪ", "A"), ("aɪ", "I"), ("aʊ", "W"), ("ɔɪ", "Y"), ("dʒ", "ʤ"), ("tʃ", "ʧ")]   # IPA → Kokoro letters
 ap = argparse.ArgumentParser()
 for f in ("--dry-run", "--debug", "--preview"): ap.add_argument(f, action="store_true")
-ap.add_argument("--only"); a = ap.parse_args()
-sc = json.loads((REPO / "content/E/episodes/S1E01/script.json").read_text(encoding="utf8"))
-rows = re.findall(r"^\| ([^|]+?) \| [^|]+? \| /(.+?)/ \|", (REPO / "studio-docs/episodes/S1E01/table-read.md").read_text(encoding="utf8"), re.M)
+ap.add_argument("--only"); ap.add_argument("--episode", default="S1E01"); a = ap.parse_args()
+if a.episode != "S1E01": HERE = HERE / "ep" / a.episode; HERE.mkdir(parents=True, exist_ok=True) if not a.dry_run else None
+sc = json.loads((REPO / "content/E/episodes" / a.episode / "script.json").read_text(encoding="utf8"))
+rows = re.findall(r"^\| ([^|]+?) \| [^|]+? \| /(.+?)/ \|", (REPO / "studio-docs/episodes" / a.episode / "table-read.md").read_text(encoding="utf8"), re.M)
 DICT = sorted(rows, key=lambda r: -len(r[0]))
 print(f"[voice] {len(DICT)} dictionary terms, {SPEED} {VOICE}")
 def kk(x):

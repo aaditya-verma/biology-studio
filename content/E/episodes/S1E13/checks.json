@@ -1,0 +1,89 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 186.3,
+  "short": 49.6
+ },
+ "words": {
+  "general": 343,
+  "short": 96
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 110.5,
+  "short": 116.1
+ },
+ "new_terms": {
+  "general": [
+   [
+    "amnion",
+    12.6
+   ],
+   [
+    "yolk sac",
+    16.7
+   ],
+   [
+    "foregut",
+    107.8
+   ],
+   [
+    "midgut",
+    107.8
+   ],
+   [
+    "hindgut",
+    107.8
+   ]
+  ],
+  "short": []
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 0
+ },
+ "card_body_overlaps": [
+  [
+   "short",
+   "R05"
+  ]
+ ],
+ "ideas": {
+  "general": [
+   [
+    "S1E13.G.i01",
+    "G01",
+    "G10",
+    59.2
+   ],
+   [
+    "S1E13.G.i02",
+    "G11",
+    "G15",
+    34.0
+   ],
+   [
+    "S1E13.G.i03",
+    "G16",
+    "G20",
+    41.5
+   ],
+   [
+    "S1E13.G.i04",
+    "G21",
+    "G25",
+    51.6
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 15.5
+ },
+ "review_terms": {
+  "general": {
+   "endoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

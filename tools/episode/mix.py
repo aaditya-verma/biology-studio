@@ -27,7 +27,7 @@ DUCK_DB = 12.0        # EDIT: music duck under speech (dB)
 MUSIC_GUARD = 1.0     # EDIT: no cue start/end/resolve within ± this of a mid-segment pause (s)
 SILENT_DB = -90.0     # EDIT: below this a 10-ms frame is digital silence
 LUFS, TP_TARGET, TP_MAX = -14.0, -1.5, -1.0   # EDIT: H6
-DEFAULT_SCRIPT = R.REPO / "content/E/episodes/S1E01/script.json"
+EPISODES = R.REPO / "content/E/episodes"; DEFAULT_SCRIPT = EPISODES / "S1E01/script.json"
 
 
 def pink(n, level_db, seed=11):
@@ -156,7 +156,7 @@ def mix_cut(script, voice, cut, base, out, music=None, room=None, layout=None, t
         if under and r["music_db"] < SILENT_DB:
             errs.append(f"{r['id']}: music drops out at the pause")
     peak = float(np.max(np.abs(mixed))) if n else 0
-    res = {"spec": 1, "cut": cut, "sr": sr, "dur_s": round(dur, 3),
+    res = {"spec": 1, **R.stamp(voice.get("episode")), "cut": cut, "sr": sr, "dur_s": round(dur, 3),
            "lines": [{"id": i, "start": round(starts[i], 3), "end": round(starts[i] + len(wav[i]) / sr, 3)} for i in ids],
            "ideas": brk, "music": mus, "room_tone": "file" if room is not None else f"pink noise {ROOM_DB} dBFS (seeded)",
            "premix_peak_dbfs": round(R.db(peak), 1), "loudness": None, "preview": preview, "errors": errs, "warnings": warns,
@@ -241,14 +241,15 @@ def selftest():
 
 def main():
     ap = R.common_args(__doc__, "cuts: lesson,general,short")
-    ap.add_argument("--voice"); ap.add_argument("--out"); ap.add_argument("--script", default=str(DEFAULT_SCRIPT))
+    ap.add_argument("--voice"); ap.add_argument("--out"); ap.add_argument("--episode", help="default: the voice's, else S1E01"); ap.add_argument("--script")
     ap.add_argument("--timings"); ap.add_argument("--music"); ap.add_argument("--room-tone"); ap.add_argument("--layout")
     a = ap.parse_args(); R.set_debug(a)
     if a.selftest:
         return selftest()
     if not a.voice or not a.out:
         ap.error("--voice and --out are required")
-    script = R.jload(a.script); voice = R.jload(a.voice)
+    a.episode = R.episode_of(a.episode, a.voice, a.timings)
+    script = R.jload(a.script or EPISODES / a.episode / "script.json"); voice = R.jload(a.voice)
     cuts = sorted(R.only_set(a)) if a.only else list(script["scripts"])
     music = R.jload(a.music) if a.music else None
     if music:

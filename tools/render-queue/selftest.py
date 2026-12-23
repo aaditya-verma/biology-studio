@@ -58,7 +58,7 @@ class World:
     def settings(self, **k):
         self.q.mkdir(exist_ok=True)
         (self.q / "settings.json").write_text(json.dumps({"poll_s": 0.05, "range_max": 10, "min_free_gb": 0, "busy_for_s": 0.3, "quiet_for_s": 0.5, "gate_min_px": 0, "open_file_s": 1, "copy_to": str(self.backup / "renders"),
-                                                         "pause_c": 84, "resume_c": 74, "kill_c": 88, "cool_min_s": 0, **k}))      # the tests' temperatures were written for 84/74/88
+                                                         "pause_c": 84, "resume_c": 74, "kill_c": 88, "cool_min_s": 0, "settled": [], **k}))      # the tests' temperatures were written for 84/74/88
 
     def cmd(self, *a):
         r = subprocess.run([sys.executable, str(HERE / "rq.py"), *map(str, a), *self.args], env=self.env, capture_output=True, text=True, encoding="utf-8", timeout=600)
@@ -119,6 +119,113 @@ def alive(pid):
         return p.exists() and p.read_text().rsplit(")", 1)[1].split()[0] != "Z"
     except (ProcessLookupError, FileNotFoundError, OSError):
         return False
+
+
+def scope_tests(T, W, SW, key):
+    """codescope.py (EPT, D-147): the key holds the code this shot can reach, no less and not more than its data switches on."""
+    p = W.shots
+    was = p.read_text(encoding="utf-8")
+    ids = lambda: (key("S13"), key(PLAIN), key("S18"))  # noqa: E731
+    base = ids()
+
+    def after(*edits):
+        t = was
+        for a, b in edits:
+            assert a in t, a
+            t = t.replace(a, b, 1)
+        p.write_text(t, encoding="utf-8")
+        try:
+            return [x == y for x, y in zip(ids(), base)]
+        finally:
+            p.write_text(was, encoding="utf-8")
+    new = ("def adult_disc(", "def arm_bones(scene, coll, seg):\n    return S.mesh_obj(scene, coll, 'Arm', [], [], None)\n\n\ndef adult_disc(")
+    hook = ('        elif build != "embryo":', '        elif build == "arm_bones":\n            built = arm_bones(scene, subj, seg)\n        elif build != "embryo":')
+    T.check("scope: a new builder with its branch in blender_main changes no other shot's key", after(new, hook) == [True] * 3, after(new, hook))
+    T.check("scope: an edit in the adult builder changes S18 only", after(("    rings_ = 8", "    rings_ = 9")) == [True, True, False])
+    T.check("scope: an edit in the embryo builder changes the embryo shots only", after(('def embryo_seg(scene, coll, seg, R, D, info, span, seed):', 'def embryo_seg(scene, coll, seg, R, D, info, span, seed, more=1):')) == [False, False, True])
+    T.check("scope: code behind a segment key the shot does not have is not in its key", after(('free_cell(f"StreamCell{i}", "noto", D.GHOST_R * 1.1', 'free_cell(f"StreamCell{i}", "noto", D.GHOST_R * 1.2')) == [True, True, True]
+            and SW.jload(SW.EP / "render.json")["shots"]["S13"]["segs"][0].get("stream") is None)
+    T.check("scope: a new episode-only label, layer or path changes no key", after(('EXTRA_LAYERS = {}', 'EXTRA_LAYERS = {"arm_bones": {"bone": ["Arm"]}}'), ('WORD = {', 'WORD = {"Humerus": "humerus", ')) == [True] * 3)
+    T.check("scope: camera code every shot runs changes every key", after(("dist = 12.0 * unit", "dist = 12.5 * unit")) == [False] * 3)
+    import codescope as C
+    f = C.Facts("embryo", [{"cut": ["x", 0], "_cam": {}}, {"_cam": {}}])
+    src = lambda body: {"shots": f"def blender_main(a):\n    spec = shot_spec(a)\n    for seg in spec['segs']:\n{body}\ndef one(): return 1\ndef two(): return 2\n", "scene": "", "disc": ""}  # noqa: E731
+    got = lambda body: set(C.scope(src(body), f))  # noqa: E731
+    T.check("scope: a key only some segments have keeps both branches; a key no segment has keeps the else", {"shots.one", "shots.two"} <= got("        x = one() if seg.get('cut') else two()\n")
+            and "shots.one" not in got("        x = one() if seg.get('nope') else two()\n") and "shots.one" not in got("        if seg.get('nope') and a.shot:\n            one()\n"))
+    T.check("scope: when seg is bound a second time, changed or unknown, nothing is switched off", all("shots.one" in got(b) for b in (
+        "        if seg.get('nope'): one()\n    for seg in range(3): pass\n", "        seg['nope'] = 1\n        if seg.get('nope'): one()\n", "        if a.shot: one()\n", "        seg.update(nope=1)\n        if seg.get('nope'): one()\n")))
+    # G-Eng review of EPT: edits a shot's key once missed. `one()` runs in every case, so it must be in the key (or the whole files are)
+    def sees(shots, segs=({"tone": 0, "_cam": {}},), more=None):
+        s = {"shots": shots, "scene": "", "disc": "def to_bl(): return 1\n", **(more or {})}
+        try:
+            got_ = C.scope(s, C.Facts("extra", list(segs)))
+        except C.Whole:
+            return True
+        return any("one" in x for x in got_) or "disc.to_bl" in got_
+    top = "def one(): return 1\ndef blender_main(a):\n    spec = shot_spec(a); build = build_of(a, spec)\n    for seg in spec['segs']:\n"
+    miss = [n for n, s in {
+        "or as a value": top + "        if (seg.get('tone') or 'flat') == 'flat': one()\n",
+        "and as a value": top + "        if (seg.get('tone') and 1) == 0: one()\n",
+        "a tuple is not a list": top + "        if seg.get('tone') != (0,): one()\n",
+        "a call before the decider": top + "        if one() and a.probe: pass\n",
+        "module handed on": top + "        helper(D)\ndef helper(m): m.to_bl()\n",
+        "module renamed": top + "        mm = D; mm.to_bl()\n",
+        "import under another name": top + "        import disc as DD; DD.to_bl()\n",
+        "import at the top": "import disc as DD\n" + top + "        DD.to_bl()\n",
+        "from import at the top": "from disc import to_bl\n" + top + "        to_bl()\n",
+        "from import in a try": "try:\n    from disc import to_bl\nexcept ImportError:\n    pass\n" + top + "        to_bl()\n",
+        "a decorator's table": top + "        BUILDERS['extra'](seg)\nBUILDERS = {}\ndef reg(f): BUILDERS[f.__name__] = f; return f\n@reg\ndef extra(seg): one()\n",
+        "seg changed by a helper": top + "        prep(seg)\n        if seg.get('tone'): one()\ndef prep(g): g['tone'] = 1\n",
+        "seg changed by a helper, any key": top + "        prep(seg, 'tone')\n        if seg.get('tone'): one()\ndef prep(g, k): g[k] = 1\n",
+        "seg changed two calls down": top + "        prep(seg)\n        if seg.get('tone'): one()\ndef prep(g): deep(g)\ndef deep(h):\n    for k in ('tone',): h[k] = 1\n",
+        "seg under a second name": top + "        g = seg; k = 'tone'; g[k] = 1\n        if seg.get('tone'): one()\n",
+        "another seg handed over": top + "        paint({**seg, 'tone': 1})\ndef paint(seg):\n    if seg.get('tone'): one()\n",
+        "seg handed over from a table": top + "        T['p']({**seg, 'tone': 1})\ndef paint(seg):\n    if seg.get('tone'): one()\nT = {'p': paint}\n",
+        "the raw cameras": top + "        if seg.get('cam_short'): one()\n"}.items() if not sees(s)]
+    miss += [n for n, s in {
+        "alias in a loop": "        for g in [seg]: g['tone'] = 1\n", "alias in a tuple": "        g, h = seg, 1; k = 'tone'; g[k] = 1\n", "alias by choice": "        g = seg if a.shot else {}; k = 'tone'; g[k] = 1\n",
+        "through spec": "        k = 'tone'; spec['segs'][0][k] = 1\n", "spec handed on": "        prep(spec, 'tone')\n", "in a list": "        prep([seg], 'tone')\n", "merged in place": "        seg.__ior__({'tone': 1})\n",
+        "nested value": "        seg['x']['tone'] = 1\n", "a method": "        Limb(seg)\n"}.items() if not sees(top + s + "        if seg.get('tone'): one()\ndef prep(g, k): g[k] = 1\nclass Limb:\n    def __init__(self, s): s['tone'] = 1\n")]
+    cam = top + "        c = cam_of(seg, 'x')\n{}        if c.get('dof'): one()\ndef prep(g, k): g[k] = 1\n"
+    miss += [n for n, s in {"camera handed on": "        prep(c, 'dof')\n", "camera renamed": "        q = c; k = 'dof'; q[k] = 1\n"}.items() if not sees(cam.format(s))]
+    miss += ["another list"] if not sees(top + "        pass\n    for seg in other: paint(1, seg)\ndef paint(u, seg):\n    if seg.get('tone'): one()\n") else []
+    T.check("scope: an untouched camera still switches code off", not sees(cam.format("")))
+    for line in ("st = {}; st['cut'] = 1; st['ghosts'] = 1", "g = seg; g['cut'] = 2", "D.limb_params(seg)", "Limb(seg)", "import disc as DD; DD.x(seg)", "for g in [seg]: g.update(cut=1)"):
+        e = (("def adult_disc(", f"def arm_bones(scene, coll, seg):\n    {line}\n    return 1\n\n\ndef adult_disc("), hook)
+        T.check(f"scope: a new builder with `{line[:24]}…` changes no other shot's key", after(*e) == [True] * 3, after(*e))
+    v = json.loads(W.voice.read_text(encoding="utf-8")); v["episode"] = "S1E03"; (W.home / "v3.json").write_text(json.dumps(v), encoding="utf-8")
+    import lookkey as KK, rq as RQ
+    said = []
+    for kind in ("draft", "still", "final"):
+        try:
+            RQ.check_job(SW, {"cut": "lesson", "shot": "S13", "kind": kind, "timings": str(W.home / "v3.json")}, W.home); said.append("")
+        except RQ.Refuse as e:
+            said.append(str(e))
+    T.check("another episode's voice is refused for every kind of job", all("S1E03" in x for x in said) and "S1E03" in KK.final_voice_problem(SW, "lesson", W.home / "v3.json"), said)
+    T.check("scope: 30 ways to reach code that a key once missed", not miss, miss)
+    ok = top + "        if seg.get('tone'): one()\n        paint(1, seg)\ndef paint(u, seg):\n    if seg.get('tone'): one()\n"
+    T.check("scope: a segment handed on untouched still switches code off", not sees(ok))
+    T.check("scope: how files are read, how the render starts and an option's default count", all(after(e) == [False] * 3 for e in (
+        ("def jload(", "def jload(more=1, *, p=None, q=None): pass\ndef jload("), ("            blender_main(args)", "            args.seed += 1; blender_main(args)"), ('"--seed", type=int, default=17', '"--seed", type=int, default=18'))))
+    T.check("scope: a new option no shot reads changes no key", after(('    p.add_argument("--plan"', '    p.add_argument("--grain", type=int, default=3)\n    p.add_argument("--plan"')) == [True] * 3)
+    x = p.parent / "cells.py"; x.write_text("def go(): pass\n", encoding="utf-8")
+    p.write_text(was + "\n\ndef late():\n    import cells as Q\n    Q.go()\n", encoding="utf-8")
+    try:
+        key("S13"); said = ""
+    except ValueError as e:
+        said = str(e)
+    finally:
+        p.write_text(was, encoding="utf-8"); x.unlink()
+    T.check("scope: a new file next to shots.py is refused in plain words", "cells.py" in said, said)
+    import lookkey as K
+    rj = SW.EP / "render.json"; rb = rj.read_bytes(); d = json.loads(rb.decode("utf-8")); extra = SW.REPO / "extra.json"; extra.write_text("1", encoding="utf-8")
+    d["shots"]["S13"]["files"] = ["extra.json"]; rj.write_text(json.dumps(d), encoding="utf-8")
+    a0 = (K.signature(SW), key("S13")); extra.write_text("22", encoding="utf-8"); a1 = (K.signature(SW), key("S13")); rj.write_bytes(rb); extra.unlink()
+    T.check("an edit to a file listed in render.json `files` changes the key and is noticed by a running queue", a0[0] != a1[0] and a0[1] != a1[1])
+    for label, body in (("getattr", "        getattr(a, 'x')\n"), ("a module name that is not there", "        S.gone()\n")):
+        whole = C._hash(tuple(src(body).items()), "embryo", json.dumps(f.segs))
+        T.check(f"scope: {label} → the whole files count", whole[0].startswith("whole:") and whole[1], whole)
 
 
 def main():
@@ -200,9 +307,12 @@ def main():
     disc = W.shots.with_name("disc.py")
     was = disc.read_bytes()
     disc.write_bytes(was + b"\n# x\n")
+    same = key()
+    disc.write_bytes(was.replace(b"MARKED_R, GHOST_R = ", b"MARKED_R, GHOST_R = 0.5, 0.5 #", 1))
     b = key()
     disc.write_bytes(was)
-    T.check("look key: an edit to the render code changes it", b != a and key() == a)
+    T.check("look key: an edit to render code the shot uses changes it, a comment does not", same == a and b != a and key() == a)
+    scope_tests(T, W, SW, key)
     T.check("final voice: the scratch timings, a missing line and an approximate method are refused; the final file passes",
             all((K.final_voice_problem(SW, "lesson", SW.TIMINGS), K.final_voice_problem(SW, "lesson", None))) and K.final_voice_problem(SW, "lesson", W.voice) is None)
     bad = json.loads(W.voice.read_text(encoding="utf-8"))
@@ -450,7 +560,7 @@ def main():
     nums = sorted(map(int, pj["anchors"]["frames"]))
     os.replace(fd / f"{nums[0]:05d}.png", w / f"{nums[0]:05d}.png")
     part.unlink()
-    (w / "commit.json").write_text(json.dumps({"id": "deadbeef", "dir": fd.relative_to(W.home / "renders/queue/S1E01").as_posix(), "frame_key": key8, "frames": nums, "part": pj}))
+    (w / "commit.json").write_text(json.dumps({"id": "deadbeef", "dir": fd.relative_to(W.home / "renders/queue").as_posix(), "frame_key": key8, "frames": nums, "part": pj}))
     n = len(W.rendered())
     W.add("draft", "S13")
     W.start("--until-empty").wait(120)
@@ -605,6 +715,51 @@ def main():
     import page
     hot = page.render(page.samples()["paused"])
     T.check("page: the cool-down and the heat pauses of the last 24 hours are shown", "Cooling down." in hot and "At least 47 s more, and until 74" in hot and "1 heat pause, hottest 89" in hot, hot[:300])
+
+    # ---- another episode, a published episode (EPT, D-147)
+    W = World(T.tmp, "episodes")
+    two = W.repo / "content/E/episodes/S1E09"
+    shutil.copytree(W.ep, two)
+    W.cmd("--add", "--episode", "S1E09", "--cut", "lesson", "--kind", "draft", "--shot", "S13", "--step", "30")
+    W.cmd("--add", "--cut", "lesson", "--kind", "draft", "--shot", "S13", "--step", "30")
+    W.start("--until-empty").wait(120)
+    js = W.state()["jobs"]
+    T.check("two episodes in one queue: own ids, own folders, the earlier episode first", {i: j["status"] for i, j in js.items()} == {"S1E09-lesson-S13-lesson-draft": "done", "S1E01-lesson-S13-lesson-draft": "done"}
+            and all((W.home / "renders/queue" / e / "lesson-cam_lesson-draft-640x360/clips/S13.mp4").exists() for e in ("S1E01", "S1E09"))
+            and js["S1E01-lesson-S13-lesson-draft"]["finished_t"] < js["S1E09-lesson-S13-lesson-draft"]["finished_t"], (W.out()[-600:], js))
+    k0 = {i: j["look_key"] for i, j in js.items()}
+    p2 = two / "render.json"
+    d = json.loads(p2.read_text(encoding="utf-8"))
+    d["shots"]["S13"]["segs"][0]["glow"] = 0.71
+    p2.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    W.start("--until-empty").wait(120)
+    k1 = {i: j["look_key"] for i, j in W.state()["jobs"].items()}
+    T.check("an edit in one episode changes the look of that episode's shot only", {i for i in k0 if k0[i] != k1[i]} == {"S1E09-lesson-S13-lesson-draft"}, (k0, k1))
+    n = len(W.rendered())
+    log = W.home / "renders/queue/S1E09/lesson-cam_lesson-draft-640x360/shots-log.json"
+    was = log.read_bytes()
+    d["shots"]["S13"]["segs"][0]["glow"] = 0.72
+    p2.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    W.settings(settled=["S1E09"])
+    W.start("--until-empty").wait(120)
+    kept = len(W.rendered()) == n and W.job("S1E09")["status"] == "done" and log.read_bytes() == was
+    W.settings()
+    W.start("--until-empty").wait(120)
+    T.check("a published (settled) episode is never taken back by an edit; without the setting it renders again", kept and len(W.rendered()) > n, (kept, n, len(W.rendered())))
+    S9 = K.load_shots(W.shots).of("S1E09")
+    fin = [rq.std_size(S9, {"episode": e, "cam": "lesson", "kind": "final", "preview": False}) for e in ("S1E01", "S1E09")]
+    T.check("a final is 1080p for S1E01 and 720p for every other episode; --size 1080 is the exception per shot (RS1.q1)", fin == [[1920, 1080], [1280, 720]], fin)
+    r = W.cmd("--add", "--episode", "S1E77", "--cut", "lesson", "--kind", "draft")
+    T.check("an episode without render.json is refused in plain words", r[0] == 2 and "S1E77 has no render.json" in r[1], r)
+    for v in (["s1e01"], ["S1E1x"], [1]):
+        (W.home / "bad").mkdir(exist_ok=True); (W.home / "bad/settings.json").write_text(json.dumps({"settled": v}), encoding="utf-8")
+        try:
+            rq.settings(W.home / "bad", True); v = None
+        except rq.Refuse:
+            pass
+        T.check("a wrong episode id in `settled` is refused", v is not None)
+    T.check("published episodes by default: S1E01; the Windows slow mode is switched off by default", rq.SETTINGS["settled"] == ["S1E01"] and rq.SETTINGS["unthrottle"] is True)
+    T.check("Windows' slow mode can be switched off for a process (RS1)", X.unthrottle(os.getpid()) is True)
 
     # ---- failures
     W = World(T.tmp, "fail")
