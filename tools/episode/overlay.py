@@ -22,7 +22,8 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             {cut: {label: box | "disc"}} (the labelled structure's box for MM2 when the renderer's subject box is only the middle of a
             close-up), and `<cut>` {…} overrides for one cut. Lesson labels keep TAG_CLEAR off the stamp/bar/tag row; strings are live by
             frame (half a frame each side) and an idea title starting < EDGE_TITLE from a cut starts on the cut (no blinks).
-  strings   day/stage stamp (from the anchors, so a count-back shows; "Adult" on the adult shot), scale bar ("0.1 mm"), one honesty
+  strings   day/stage stamp (from the anchors, so a count-back shows; "Adult" on the adult shot; render.json overlay.stamps {shot: "text"}
+            only where the picture has no age, V06 23 Dec 2026), scale bar ("0.1 mm"), one honesty
             tag per shot (render.json overlay.tag, else the shot sheet's tag/tag_also by the §15 order), media tag on non-3D shots,
             Lesson idea title (top-left; "Clinical link" on clinical shots; none on host shots), Part chip (render.json overlay.part),
             legend chip (render.json shot overlay.legend, segment mode only).
@@ -434,8 +435,13 @@ def regions(W, H, cut, legend=False, media=False):
     return [s * W, s * H, (1 - s) * W, B["label_bottom"] * H], [[r[0] * W, r[1] * H, r[2] * W, r[3] * H] for r in res]
 
 
+def no_age(fr):
+    """V06: day 0 with no stage and no size = the renderer had no age to write (a 2D diagram), not fertilization day."""
+    return fr.get("day") == 0 and not fr.get("stage") and fr.get("size_mm") is None
+
+
 def stamp_text(fr):
-    if not fr:
+    if not fr or no_age(fr):
         return None
     if (fr.get("stage") or "").lower() == "adult" or (fr.get("day") == 0 and fr.get("size_mm") is None and fr.get("stage")):
         return "Adult"
@@ -771,12 +777,19 @@ def build(cut, render, shots_dir, epdir, only=None):
                              else f"no place outside it within {DIST:.0%}") + ") — ctx_ok; G-Art checks the dimming")
             ov["labels"].append(lb); sp["labels"].append(lb); prev[text] = lb
         # strings: stamp (+ scale bar), tag, media, title, part, legend
+        # V06 (R1b.q9, D-104 (4)): top-level render.json overlay.stamps {shot: "text"} = the stamp of a shot whose picture has no day (S21, a 2D diagram, has no `shots` entry). It never
+        # replaces a real day/stage (B2), so a shot that has one is an error; a shot with no age and no text gets no stamp and a warning.
+        fixed = (rov.get("stamps") or {}).get(sid)
+        if fixed and any(stamp_text(frames[k]) for k in fkeys):
+            errs.append(f"{sid}: overlay.stamps '{fixed}' on a shot that has its own day/stage — remove it (B2)"); fixed = None
+        if fkeys and not fixed and any(no_age(frames[k]) for k in fkeys):
+            warns.append(f"{sid}: the picture has no day, stage or size — no stamp drawn; set render.json overlay.stamps if it shows an embryo or fetus (B2)")
         if not fkeys:
             last_stamp = None
         if fkeys:
             runs, run_t, run_s = [], None, None
             for i, k in enumerate(fkeys + [None]):
-                txt = stamp_text(frames[k]) if k is not None else None
+                txt = (fixed or stamp_text(frames[k])) if k is not None else None
                 if txt != run_s:
                     if run_s:
                         runs.append([run_s, run_t, i])
@@ -1270,6 +1283,19 @@ def selftest():
     st = [s for s in run("short", rd, sd, ep, dry=True)["overlay"]["strings"] if s["text"].startswith("Day")]
     T.check("a short first run with NEW text (not the last shot's stamp) is kept",
             [s["text"] for s in st] == ["Day 15", "Day 14", "Day 16"] and abs(st[1]["t1"] - st[1]["t0"] - 1 / 30) < 2e-3, st)
+    # 2d. V06 (R1b.q9): a picture with no age (S21, a 2D diagram: day 0, no stage, no size) never reads "Day 0"; overlay.stamps gives its text
+    for why, sov_, age, want, err in (("no age, no overlay.stamps → no stamp, a warning", None, (0, "", None), [], None),
+                                      ("no age + overlay.stamps → that text for the whole shot", {"stamps": {"D1": "Fetus / newborn"}}, (0, "", None), [("Fetus / newborn", 0.0, 2.0)], None),
+                                      ("a real day keeps its stamp; overlay.stamps on it is an error (B2)", {"stamps": {"D1": "Fetus / newborn"}}, (17, "CS07", 1.5), [("Day 17 · CS07", 0.0, 2.0)], "overlay.stamps"),
+                                      ("day 0 with a size (fertilization) still reads Day 0", None, (0, "", 0.1), [("Day 0", 0.0, 2.0)], None)):
+        ep, rd, sd = world("lesson", 640, 360, {"D1": []}, n=(60,), rov=sov_)
+        an = R.jload(sd / "frames/D1/anchors.json"); an["mm_per_unit"] = None
+        for f in an["frames"].values():
+            f["day"], f["stage"], f["size_mm"] = age
+        (sd / "frames/D1/anchors.json").write_text(json.dumps(an))
+        r = run("lesson", rd, sd, ep, dry=True); st = [(s["text"], s["t0"], s["t1"]) for s in r["overlay"]["strings"] if s["kind"] == "stamp"]
+        T.check(f"stamp: {why}", st == want and any(err in e for e in r["errors"]) if err else st == want and not r["errors"]
+                and any("no stamp drawn" in w for w in r["overlay"]["warnings"]) == (not want), (st, r["errors"], r["overlay"]["warnings"]))
     # 3. render.json overlay.tag overrides the order (S14: Time compressed while the day counts back)
     ep, rd, sd = world("lesson", 640, 360, {"C1": ["Mesoderm"]}, tag="Exaggerated for clarity", tag2="Time compressed", sov={"tag": "Time compressed", "lead": True})
     o = run("lesson", rd, sd, ep, dry=True)["overlay"]
