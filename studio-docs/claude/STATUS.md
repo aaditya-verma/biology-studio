@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 23 Dec 2026 · Bio · Build · episode tools (EPT: tools take any episode, D-147, S1E08/11/13/15 scripts logged, lock released). Before: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: free
+- Build lock: Aaditya · `Bio · Build · V5b placenta scenes (part 2)` · 23 Dec 2026, 17:18 IST
 
 ## Now
 - **The video tools now take any episode (EPT, D-147)** (23 Dec): builder, docs, look ids, render queue, labels, packer, host kit and animatic take `--episode`; S1E01's output is byte-identical. A shot's look id covers only the code that shot uses, so preparing one episode no longer voids another's finished shots. New finals render at 720p (about 2× faster; 1080p by choice per hero shot). A two-shot test episode runs in CI. G-Eng pass (fresh reviewer, 3 rounds). No app change.
