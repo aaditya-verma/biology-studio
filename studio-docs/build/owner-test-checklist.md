@@ -22,6 +22,12 @@ Hard-refresh first so **v48** loads (Settings › Version).
 - *(Uterine cavity at month 4: answered 23 Dec 2026 — stays drawn open, D-148 a. T30 is kept for the S1E03 animatic check, S1E03V.)*
 - **Result T31:** ☐ pass ☐ notes · fps ___ / ___ · sides clear ☐ · tap names ☐ · 4 → 2 layers ☐ · pins ☐ · sideways ☐
 
+## T30. S1E03 Notochord: watch the animatic *(~5 min: phone)* — PASS 23 Dec 2026 (S1E03V, scratch voice)
+1. **General** (3:09): pause at 0:08 and say what the episode will answer. Pass = the rod, plus how it formed or what it did.
+2. Watch the rest: note the time of anything unclear, slow or wrong. Is the plate-to-rod roll clear?
+3. **Short** (0:50): twice, once with the sound off.
+- **Result T30:** ☑ pass · owner, 23 Dec 2026, in chat: "Animatic OK — go to final voice and Blender shots" · opening-test answer not written down · known art item for a later look pass: the plate looks thick and rounds into a rod instead of curling
+
 ## T29. Watch the Lesson in the app (T-L3F3) *(~5 min: phone)* — OPEN (L3F part 3, app **v47**, 23 Dec 2026)
 Hard-refresh first so **v47** loads (Settings › Version). Sound on.
 1. **Today › Watch:** three buttons, **Lesson ▶ · General ▶ · Short ▶**. Tap **Lesson ▶**, then Play (5:21, voice Mary).

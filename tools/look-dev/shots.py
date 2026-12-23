@@ -52,7 +52,7 @@ MARKED_TINT, MARKED_TINT_IN = "meso", "mesoderm"      # EDIT (R1b.q6, D-129 e): 
 AXES = {"embryo": (("cranial", (0, 1, 0)), ("dorsal", (0, 0, 1)), ("left", (-1, 0, 0))), "adult": (("cranial", (0, 0, 1)), ("dorsal", (0, -1, 0)), ("left", (-1, 0, 0)))}
 
 
-ADULT_BUILDS = {"adult_disc"}      # EDIT: builders that show a standing adult (body axes, no embryo millimetre scale)
+ADULT_BUILDS = {"adult_disc", "disc_core"}      # EDIT: builders that show a standing adult (body axes, no embryo millimetre scale)
 EXTRA_LAYERS = {}                  # EDIT: builder → {layer: [object names]} for the graded layers only that builder has (as LAYERS; an edit to LAYERS changes every look id)
 
 
@@ -528,6 +528,8 @@ def blender_main(a):
         # EDIT: a new kind of shot = its own function + one `elif build == "…"` here (never an edit inside embryo_seg): then no other shot's look id changes
         if build == "adult_disc":
             built = adult_disc(scene, subj, seg)
+        elif build == "disc_core":
+            built = embryo_seg(scene, subj, seg, R, D, info, (sa, sb), a.seed) if seg.get("scene") else disc_core(scene, subj, seg)      # a segment with a scene file = the embryo, cut to before the disc (S1E03 SS6)
         elif build != "embryo":
             raise SystemExit(f"[r1a] FAILED: {a.shot}: no builder {build!r}")
         else:
@@ -1079,6 +1081,57 @@ def adult_disc(scene, coll, seg):
         x, y = outline(u, 1.0)
         return np.array([(a_, b_, z_) for a_, b_ in zip(x, y) for z_ in (-gap - 0.9, gap + 0.5)], float)
     return update, fit_pts, lambda st: {"nucleus": (0.45, 0.25, gap * 0.8), "annulus": (1.9, 0.3, gap * 0.6)}, lambda st, ctr: Vector((0, 0.5, gap * 0.7)), 1.5
+
+
+DISC_CORE = {"dark": (0.22, 0.23, 0.27), "mid": (0.42, 0.44, 0.50), "light": (0.72, 0.74, 0.80),      # EDIT: the core's own pearly grey, no germ-layer colour
+             "ring_at": 1.12, "ring_r": 0.085, "halo_r": 0.125, "ring_z": 0.10}                       # EDIT: ring path (x the core's outline), tube sizes and height over the core's rim (cm)
+
+
+def disc_core(scene, coll, seg):
+    """The adult disc of `adult_disc` (same geometry, so it follows any later change there) with a neutral, ringed core (S1E03 N3): only bits of the
+    notochord remain in it, so the core never takes a germ-layer colour. seg `ring: false` leaves the ring out. fit: `segment` = both vertebrae,
+    `core` = the ringed core, else as adult_disc. 1 unit = 1 cm."""
+    import numpy as np
+    from mathutils import Vector
+    update, fit_disc, anchors_at, _focus, unit = adult_disc(scene, coll, seg)
+    core = bpy.data.objects["NotoCells"]
+    core.name = "DiscCore"                                         # not a graded layer: the masked grade leaves it alone
+    core.data.materials.clear()
+    core.data.materials.append(S.tissue_material("disc_core", DISC_CORE["dark"], DISC_CORE["mid"], DISC_CORE["light"], 3.0))
+    V = np.empty(len(core.data.vertices) * 3)
+    core.data.vertices.foreach_get("co", V)
+    V = V.reshape(16, -1, 3)                                       # adult_disc lathes the core as 16 rings, widest first
+    mid = V[0].mean(0)
+    path = mid + (V[0] - mid) * np.array([DISC_CORE["ring_at"], DISC_CORE["ring_at"], 0.0])
+    path[:, 2] = np.quantile(V[..., 2], 0.8) + DISC_CORE["ring_z"]
+    if seg.get("ring", True):
+        for name, rgb, r, dz in (("RingHalo", (1.0, 0.93, 0.95), DISC_CORE["halo_r"], -0.03), ("Ring", S.hex_lin(S.TOKENS_ALL["accent"]), DISC_CORE["ring_r"], 0.03)):
+            n, k = len(path), 12
+            out = path - mid
+            out[:, 2] = 0
+            out /= np.linalg.norm(out, axis=1, keepdims=True)
+            a = np.linspace(0, 2 * np.pi, k, endpoint=False)
+            P = path[:, None] + out[:, None] * (r * np.cos(a))[None, :, None]
+            P[..., 2] += r * np.sin(a) * 0.5 + dz
+            i, j = np.meshgrid(np.arange(n), np.arange(k), indexing="ij")
+            F = np.stack([i * k + j, ((i + 1) % n) * k + j, ((i + 1) % n) * k + (j + 1) % k, i * k + (j + 1) % k], -1).reshape(-1, 4)
+            ob = S.mesh_obj(scene, coll, name, P.reshape(-1, 3), F, S.flat_emission(name, rgb, 1.0))
+            ob.visible_shadow = ob.visible_diffuse = ob.visible_glossy = ob.visible_transmission = False
+    top = float(V[..., 2].max())
+
+    def fit_pts(kind, day, pan=0.0):
+        if kind == "core":
+            return np.vstack([path, path * np.array([1.0, 1.0, 0.0])])
+        P = fit_disc(kind, day, pan)
+        if kind == "segment":
+            z = [o.data.vertices for o in (bpy.data.objects["VertebraLow"], bpy.data.objects["VertebraUp"])]
+            lo, hi = min(v.co.z for v in z[0]), max(v.co.z for v in z[1])
+            P[:, 2] = np.where(P[:, 2] < 0, lo, hi)
+        return P
+
+    def anchors(st):
+        return {**anchors_at(st), "nucleus": (float(mid[0]) + 0.45, float(mid[1]) + 0.2, top - 0.02)}
+    return update, fit_pts, anchors, lambda st, ctr: Vector((float(mid[0]), float(mid[1]), top)), unit
 
 
 if __name__ == "__main__":
