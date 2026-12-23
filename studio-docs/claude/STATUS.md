@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: free (released by `Bio · Build · L3F play files (part 3)`, 23 Dec 2026 04:30 IST, before CI green — owner order)
+- Build lock: Aaditya · `Bio · Build · episode tools` · 23 Dec 2026, 11:50 IST
 
 ## Now
 - **App v47 — the Lesson plays in the app (L3F3)** (23 Dec): Today › Watch and Learn › Ch 5 show **Lesson ▶** beside General ▶ and Short ▶ (5:21, Mary, stops after each idea, two questions). G-Eng, G-Learn, G-A11y pass (fresh reviewers); a small player follow-up (card *Watch it* → the Lesson's right idea, the video's name) is logged for the next lock Fix. Also: the S1E03 script is logged (S1E03P done), and two Desk answers are in (D-146: docs-only commits may run the layout check on Progress only; the render queue gets a heat cap in EPT). **Your turn: T29** (~5 min, phone).

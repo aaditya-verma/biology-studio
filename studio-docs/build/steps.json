@@ -3994,6 +3994,7 @@
    ],
    "inputs": [],
    "est": {"chats": 2},
+   "runs": [{"chat": "Bio · Build · episode tools", "by": "Aaditya", "start": "2026-12-23 11:50", "outcome": "partial", "note": "route A (Claude Code desktop, new laptop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-ept, not repo\\biology-studio; pre-commit hook on; lock lane); open run; start HEAD 7cf67f6 (CI green); render queue idle, no runner alive; S1E01 published cuts on F: hash-checked 17/17 before any look change"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -4090,8 +4091,8 @@
     {"id": "S1E03P.q1", "kind": "ask", "ask": "Optional, not blocking, ~20 min: read the scripts of block 1 (S1E02–S1E07) for science and teaching", "for": "prof", "status": "open", "asked_in": "Bio · Ideation · S1 episode schedule", "asked": "2026-12-22", "answer": null}
    ],
    "est": {"chats": 1},
-   "run": {"on": "Cowork", "why": "script from reviewed cards: no app code, GPU or lock; the P1 script ran here too", "override": true},
-   "runs": [{"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 10:38", "end": "2026-12-22 10:50", "note": "Cowork, run 1: both scripts, brief, storyboard, table read; G-Sci, G-Learn, G-Story pass (fresh reviewers); nothing pushed — hand-off README; logged by L3F3", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 19:58", "end": "2026-12-22 20:04", "note": "Cowork, run 2 (check against the updated prompt): no spoken line changed; added the Larsen flag (N7) and the SS6 picture note; G-Sci run 2 pass", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 20:04", "end": "2026-12-22 20:10", "note": "Cowork, run 3 (softer wording, owner): G17, G18, R06 reworded, two 0.4 s pauses in respell.json; G-Learn + G-Story pass", "by": "Aaditya", "outcome": "done"}]
+   "runs": [{"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 10:38", "end": "2026-12-22 10:50", "note": "Cowork, run 1: both scripts, brief, storyboard, table read; G-Sci, G-Learn, G-Story pass (fresh reviewers); nothing pushed — hand-off README; logged by L3F3", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 19:58", "end": "2026-12-22 20:04", "note": "Cowork, run 2 (check against the updated prompt): no spoken line changed; added the Larsen flag (N7) and the SS6 picture note; G-Sci run 2 pass", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Episode · S1E03 script", "start": "2026-12-22 20:04", "end": "2026-12-22 20:10", "note": "Cowork, run 3 (softer wording, owner): G17, G18, R06 reworded, two 0.4 s pauses in respell.json; G-Learn + G-Story pass", "by": "Aaditya", "outcome": "done"}],
+   "run": {"on": "Cowork", "why": "script from reviewed cards: no app code, GPU or lock; the P1 script ran here too", "override": true}
   },
   {
    "id": "S1E03V",
