@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp (R1b done, Lesson v06, app v49, D-149, lock released). Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) (D-148, app v48, T31, lock released). Before: 23 Dec 2026 · Bio · Build · episode tools (EPT: tools take any episode, D-147, S1E08/11/13/15 scripts logged, lock released). Before: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: free (released by `Bio · Fix · Lesson v06 day stamp`, 23 Dec 2026, 22:23 IST, before CI green — owner order)
+- Build lock: Aaditya · Bio · Fix · R11 incorporate (E00–E05) · 24 Dec 2026, 00:11 IST
 
 ## Now
 - **App v49 — the corrected Lesson plays (R1b done, D-149)** (23 Dec): Lesson v06 shows **Fetus / newborn** at 4:12–4:29 (v05 said "Day 0"); voice and captions unchanged. G-Sci, G-Art, G-Eng pass. Published on F: and the release; S1E01 is finished. **Your turn: T29** (~5 min, phone, on v49).

@@ -2743,7 +2743,7 @@
    "title": "XR11b-1 Larsen 4e cites — cards E00–E05",
    "type": "Fix",
    "chat": "Bio · Fix · R11 incorporate (E00–E05)",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["L3F3"],
    "unblocks": ["XR11B2", "C3A"],
    "lock": true,
@@ -2766,7 +2766,7 @@
     {"id": "XR11B1.q4", "kind": "ask", "ask": "Optional, not blocking, ~15 min: review the three-book table (Langman, Moore, Larsen) — r11-larsen-results §3, sent by the owner", "for": "prof", "status": "open", "asked_in": "Bio · Build · L3F play files (part 2)", "asked": "2026-12-21", "answer": null}
    ],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Fix · R11 incorporate (E00–E05)", "by": "Aaditya", "start": "2026-12-24 00:11", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-xr11, pre-commit hook on; lock lane, no GPU); open run; start HEAD 1b37a43"}],
    "run": {"on": "Code", "why": "takes the build lock: changes cards, checkers and docs, runs the checks, pushes"}
   },
   {
