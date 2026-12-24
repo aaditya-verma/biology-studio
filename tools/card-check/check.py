@@ -20,7 +20,7 @@ import argparse, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from citations import ROOT, DOCS, build_sources, validate_citation, suggest_mark, link_errors, source_index_md, NOTE_BAD  # noqa: E402
+from citations import ROOT, DOCS, build_sources, validate_citation, suggest_mark, link_errors, source_index_md, parse_registry, NOTE_BAD  # noqa: E402
 
 # EDIT: limits (card-spec §3) — mirror CARD_RULES in src/js/15-cards.js
 VERBS = ["explain", "describe", "identify", "label", "locate", "order", "compare", "distinguish", "predict", "name", "trace", "relate"]
@@ -823,7 +823,13 @@ def selftest(a):
         ok = case["expect"] in codes and case.get("not") not in codes   # "not": a code this case must not raise (XR11B1)
         bad += not ok
         print(f"{'✓' if ok else '✗'} {case['name']:<34} expect {case['expect']:<12}{' not ' + case['not'] if case.get('not') else ''} got {', '.join(codes) or '—'}")
-    print(f"{'PASS' if not bad else 'FAIL'}: selftest {len(st['cases']) - bad}/{len(st['cases'])}")
+    n = len(st["cases"]) + 1
+    rg = st["registry"]   # XR11B2: a registry row keeps "_" in its link, takes its species token, and shows neither in the title
+    row = parse_registry("## Tier 1\n" + rg["row"])[0]
+    got = {k: row[k] for k in rg["expect"]}
+    bad += got != rg["expect"]
+    print(f"{'✓' if got == rg['expect'] else '✗'} registry row: link, species, title      got {got}")
+    print(f"{'PASS' if not bad else 'FAIL'}: selftest {n - bad}/{n}")
     return 1 if bad else 0
 
 

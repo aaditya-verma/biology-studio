@@ -12,13 +12,13 @@
  },
  "body": {
   "general": "What does the innermost germ layer, endoderm, become? It lines the gut [f1]. It also lines the airways [f2]. It lines the bladder and the tube that drains it, the urethra [f3]. It lines the middle-ear air space, the tympanic cavity, and the auditory tube that links it to the throat [f4]. It makes the working cells of the thyroid, parathyroids, liver and pancreas [f5]. It also forms the supporting framework of the tonsils and thymus [f6].",
-  "mbbs": "Endoderm forms the epithelial lining of the gut tube [f1]. It lines the respiratory tract [f2]. It lines the urinary bladder and urethra [f3]. It lines the tympanic cavity and auditory tube [f4]. It forms the parenchyma of the thyroid, parathyroids, liver and pancreas [f5]. It forms the reticular stroma of the tonsils and thymus [f6]. The yolk sac, lined by endoderm, gives early nutrition [f7]. It makes the first, short-lived blood cells [f8]. Its back wall houses primordial germ cells before they migrate to the gonads [f9]."
+  "mbbs": "Endoderm forms the epithelial lining of the gut tube [f1]. It lines the respiratory tract [f2]. It lines the urinary bladder and urethra [f3]. It lines the tympanic cavity and auditory tube [f4]. It forms the parenchyma of the thyroid, parathyroids, liver and pancreas [f5]. It forms the reticular stroma of the tonsils and thymus [f6]. The yolk sac, lined by endoderm, may help feed the embryo early on [f7]. It makes the first, short-lived blood cells [f8]. Its back wall houses primordial germ cells before they migrate to the gonads [f9]."
  },
  "facts": [
   {
    "id": "f1",
    "text": "Endoderm lines the gut tube.",
-   "cite": "E06.03, E06.06 · R10 ch5 p72",
+   "cite": "E06.03, E06.06 · R10 ch5 p72, R11 ch4 p105",
    "mark": "✔",
    "where": "main"
   },
@@ -59,7 +59,7 @@
   },
   {
    "id": "f7",
-   "text": "The yolk sac provides early nutrition.",
+   "text": "The yolk sac may help feed the embryo early on.",
    "cite": "E06.03",
    "mark": "✔",
    "where": "main"
@@ -67,7 +67,7 @@
   {
    "id": "f8",
    "text": "The yolk sac makes the first, short-lived blood cells.",
-   "cite": "E06.03 · R05o",
+   "cite": "E06.03 · R05o, R11 ch13 p389",
    "mark": "✔",
    "where": "main"
   },
@@ -191,8 +191,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B2 G-Learn reviewer agent (round 2)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -214,14 +214,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 4, batch A)). Pass."
+   "notes": "Changed since the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)): f7 and the MBBS body say the yolk sac \"may help feed\" the embryo (the book's hedge); whole card read again. Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B2 G-Sci reviewer agent (round 2)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -264,7 +264,7 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 4, batch A)). Pass."
+   "notes": "Changed since the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)): f7 and the MBBS body say the yolk sac \"may help feed\" the embryo (the book's hedge); R11 cites read on their pages in Larsen 4e. Pass."
   },
   "G-A11y": {
    "result": "pass",
@@ -392,6 +392,36 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f1, f8 — marks unchanged (D-122, D-150)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "f7 + body.mbbs: the yolk sac \"may help feed\" the embryo, as the book hedges it (E06.03; owner, DSK.q-WORDS)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the edits — passes cleared (G-Learn, G-Sci)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites, wording)",
+   "by": "Learning designer · XR11B2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites, wording)",
+   "by": "Research librarian · XR11B2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
   }
  ]
 }

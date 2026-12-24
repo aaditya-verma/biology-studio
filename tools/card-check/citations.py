@@ -41,7 +41,7 @@ def _cut(t, n):
 def _title(src, cited):
     """the source cell without its link tokens (doi, PMID, PMC, url …) — the citation as we wrote it. A row with no DOI/PMID
     (an atlas, database, site, book) keeps only its name: the text before the first ' (' or sentence end (G-Learn r1)."""
-    keep = [seg for seg in re.split(r"\s+·\s+", src) if not re.match(r"^(doi:|PMID|PMC|url\b|https?://)", seg.strip(), re.I)]
+    keep = [seg for seg in re.split(r"\s+·\s+", src) if not re.match(r"^(doi:|PMID|PMC|url\b|species\b|https?://)", seg.strip(), re.I)]
     t = re.sub(r"\s*doi:\s*10\.\S+", "", " · ".join(keep)).strip()
     if not cited:
         t = re.split(r"\s\(|\.\s", t)[0]
@@ -113,7 +113,7 @@ def parse_registry(md):
         pmid = re.search(r"PMID\s*(\d+)", src)
         doi = doi.group(1).rstrip(".,;") if doi else None
         pmid = pmid.group(1) if pmid else None
-        web = URL_RE.search(src)
+        web = URL_RE.search(re.sub(r"[*`]", "", cells[0]))   # XR11B2 (G-A11y): from the raw cell — _plain() drops "_", which broke links that hold one
         pub = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else None
         url = f"https://doi.org/{doi_url(doi)}" if doi else pub or (web.group(1).rstrip(".,;") if web else None)   # SR1: DOI first, else PubMed, else the row's checked web url
         cited = bool(doi or pmid)

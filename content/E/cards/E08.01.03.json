@@ -18,7 +18,7 @@
   {
    "id": "f1",
    "text": "Birth comes about 266 days (38 weeks) after fertilization.",
-   "cite": "E08.01, E08.10 · R05ap",
+   "cite": "E08.01, E08.10 · R05ap, R11 ch6 p167",
    "mark": "✔✔",
    "where": "main",
    "note": "R05ap: median 268 d ovulation → birth"
@@ -213,8 +213,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "FA G-Learn reviewer agent (round 2)",
-   "date": "17 Dec 2026",
+   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -235,14 +235,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Changed lines: MBBS sentence 12, f12, f13, q3 answer (D-044 b option 2). Round 1 pass with two wording fixes, applied; round 2 pass."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 17 Dec 2026 (FA G-Learn reviewer agent (round 2)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Embryologist reviewer",
-   "agent": "FA G-Sci reviewer agent (round 2)",
-   "date": "17 Dec 2026",
+   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -292,7 +292,7 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "D-044 (b) option 2 checked against R05ar, R05as and the book: about 5 days in main, the book's 1–2 days in More. All lines signed again."
+   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 17 Dec 2026 (FA G-Sci reviewer agent (round 2)). Pass."
   },
   "G-A11y": {
    "result": "pass",
@@ -415,6 +415,31 @@
    "date": "17 Dec 2026",
    "ev": "G-A11y pass (rendered, round 2)",
    "by": "QA & accessibility · FA G-A11y reviewer agent (round 2)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f1 — marks unchanged (D-122, D-150); no text change",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites only)",
+   "by": "Learning designer · XR11B2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites only)",
+   "by": "Research librarian · XR11B2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
   }
  ]
 }

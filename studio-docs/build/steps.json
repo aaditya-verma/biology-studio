@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "purpose": "Progress map data — the owner doc for step status, dependencies, gates, owner checks and owner inputs (D-040) and the schedule — calendar, queue, est, uses, runs (D-063). Scope, done-means and prompts: build/master-plan.md §12–§13. Parked idea text: build/ideas-backlog.md. Checked by tools/tracker/check.py; drawn by the app at #progress.",
- "updated": "24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) — XR11B1 done (R11 = Larsen 4e, 24 cites, D-150, app v50); lock released. Before: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp — R1b done (R1b.q9 = A, Lesson v06 published, D-149); L3F3 play file → v06 (app v49); lock released. Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) — V5b → owner check T31 (D-148, app v48; G-Art waits for phone fps), V5b.q1 answered (A), XR11B1 + row 9, lock released. Before: 23 Dec 2026 · Bio · Build · episode tools — EPT done (D-147, G-Eng pass, lock released); S1E08P, S1E11P, S1E13P, S1E15P done; R1b → owner check (R1b.q9). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink — LOB: overlay.py fixes (derived anchors, no blinks, ring clearance), Lesson v04 built, G-Art failed 3 rounds (1 MUST, S10 corner text over the ring) → not published, R1b.q8 open; app v46 (CI fix, Scenes row wraps); lock released. Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes — part 1 shipped (v45, D-143): engine + sc-E08.03.01; gates pass; part 2 next. Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows — S1S: 80 Season 1 rows (S1E02–S1E19 P/V/R/L + M for 09/11/13/18, EPT, C3A–C3C), queue reordered, GATE est.days 5 (day 1 = 20 Dec), EPT prompt, D-142. Before: 22 Dec 2026 · Bio · Build · DL2 desktop shell — DL2 → owner check T27 (D-140, app v43, gates pass, lock released). Before: 21 Dec 2026 · Bio · Fix · Watch entry — WEN → owner check T26 (D-139, app v41, gates pass); DL1 + DL2 rows, DL2 before V5b; S1E01 voice Mary (D-138); D-137 b–d confirmed. Before: 21 Dec 2026 · Bio · Fix · pre-commit hook — PCH done (D-137, G-Eng pass). Before: 21 Dec 2026 · Bio · Fix · VPZ viewer pan + zoom — VPZ → owner check T25 (D-136, app v40, gates pass). Before: 21 Dec 2026 · Bio · Fix · V5a layout CI — V5LF done (D-135, app v39, gates pass, lock released). Before: 20 Dec 2026 · Bio · Fix · ticker app timeline — LTT done (D-134, gates pass, lock released). Before: 20 Dec 2026 · Bio · Build · V5a cards + drills — V5a part 2 done (app v38), owner check T24. Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene — D16 done (checks green on bbd659c, lock released). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene — D16 row (done; lock held until CI), S15P row (planned), R1a to-do closed, R1b D16 to-do. Before: 20 Dec 2026 · Bio · Fix · SS4 overlay anchor — SS4A row (done; lock released after CI). Before: 18 Dec 2026 · Bio · Fix · S1E01 host shots — HSF done: kit v8 renders S01, S24 and SS1's cut-in (N1 closed), R1b to-do updated. Before: 18 Dec 2026 · Bio · Fix · S1E01 wording + owner checks — T22 pass (R1a done), T4 part A pass (P1 + P1F done), P1.q2 answered and applied. Before: 18 Dec 2026 · Bio · Fix · V5 rows — new tentative lock-lane steps V5a–V5e (Ch 6–8 scenes, after GATE and K4; prompt null), D-125. Before: 17 Dec 2026 · Bio · Content · flag answers — FD + FA done (picks D-039 … D-094 applied, 29 X1/X2 inputs answered). Before: 16 Dec 2026 · Bio · Fix · render queue — D-123: new lock-lane step RQ (queue runner, after LD1, before R1b; inputs RQ.q1–q3), R1b needs RQ, R1a + R1b to-dos. Before: 16 Dec 2026 · Bio · Fix · H2b row — new tentative lock-lane step H2b (Reviewer guided first session; prompt null), H2.q3 waits for it. Before: 16 Dec 2026 · Bio · Build · M1b v8 install — M1V8 done (gates pass, D-121 decided, M1V8.q3 answered; R1b host-shot to-do). Before: 9 Dec 2026 · Bio · Build · R1T render tools — R1T done (nine render tools, D-112 confirmed by the owner, G-Eng + G-Learn pass); new tentative lock-lane Fix R1F (queue after V4 — it waits on LD1); R1 needs R1F; run closed, CI green on cef3186, lock released. Before: 28 Nov 2026 · Bio · Fix · GPU first — GPF done (run closed, CI green on a1e6f7f, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first — D-110: queue GPU first (… W6, M1V8, R1T, V4, SR2, FA, L3, GATE …), new R1T row (R1 tools, lock lane), R1 → lock false + needs R1T, tool to-dos moved R1 → R1T, (d) drive checks on M1V8 + R1, GPF row (inputs GPF.q1–q4). Before: 27 Nov 2026 · Bio · Build · W6 desk — W6 built → owner check T13d (Desk tab, tentative Plan rows, check.py tentative rule, app v24, D-109; gates pass; run closed, lock released). Before: 27 Nov 2026 · Bio · Fix · title guard — TTG added and done (W-title-token warning, --todo-tokens, G-Eng pass, run closed, lock released). Before: 26 Nov 2026 · Bio · Fix · video craft — D-107: P1F row, R1 (G-Learn, needs P1F, to-dos), L3 to-dos, P1 note + to-do. Before: 26 Nov 2026 · Bio · Build · U3b look screens — open run. Before: 25 Nov 2026 · Bio · Fix · P1 restart recovery — second chat closed (lock released), W6.q1 = Desk DSK.q1 answered (D-105), P1 note = Desk VC.q9. Before: 25 Nov 2026 · Bio · Fix · P1 restart recovery — P1 ② run note (PC restart came after the run closed). Before: 25 Nov 2026 · Bio · Episode · S1E01 animatic — P1 ② done (owner check T4 part A, gates, run closed, P1.q2, D-104). Before: 24 Nov 2026 · Bio · Episode · S1E01 commit — P1 ① in (status in progress, runs, gates, D-102, D-103, P1.q1). Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — sheet2d.py retired (M1V8 to-do). Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — W5.q1 closed. Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — W5 done (G-Eng pass, run closed, lock released), W5.q1 open. Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — W5 prompt, D-101, W5.q1; W5b added (planned, tentative). Before: 24 Nov 2026 · Bio · Fix · tentative rows — W5, W6, V4, SR2 added (planned, tentative, D-099), queued (W5 W6 after U3, V4 SR2 after FA); U3 to-do (U3a/U3b split note). Before: 22 Nov 2026 · Bio · Research · X3b commit (Code) — X3b done (G-Sci pass, runs closed, 2 full texts R05oq + R05pu, no new sources, no new ⚑, no mark changes; notes under D-095 d, D-093 e, D-044 a); X1.02–X1.04 full-text to-dos point at X3b. Before: 22 Nov 2026 · Bio · Fix · map CI compare — MAPF done (G-Eng pass, run closed, tolerant CI map compare, UTF-8 map tools), lock released. Before: 22 Nov 2026 · Bio · Research · X3a commit (Code) — X3a done (G-Sci pass, run closed, no new sources, no new ⚑; E17.02.01 cs 16-21); X3b added (planned, needs X1.04 + X3a, D-096); FD needs X1.21 only (D-097). Before: 22 Nov 2026 · Bio · Research · X3a commit (Code, queue item 4) — X1.04 done (G-Sci pass, run closed, R05pn–R05qg + R05ph reused, D-095 decided, inputs X1.04.q1–q2 answered, E04.04.03 Days 11–13); X1.13.q2 closed (book renamed). Before: 22 Nov 2026 · Bio · Research · X3a commit (Code, queue item 3) — X1.03 done (G-Sci pass, run closed, R05ox–R05pm, D-094, E00 marks, inputs X1.03.q1–q4). Before: 22 Nov 2026 · Bio · Research · X3a commit (Code, queue item 2) — X1.02 done (G-Sci pass, run closed, R05ob–R05ow, D-093, inputs X1.02.q1–q2). Before: 22 Nov 2026 · Bio · Research · X3a commit (Code, queue item 1) — X1.01 done (G-Sci pass, run closed, R05na–R05oa, D-092, inputs X1.01.q1–q2). Before: 22 Nov 2026 · Bio · Research · X2 Part 2b commit (scheduled task) — X2c done (G-Sci pass, run closed, R05mq–R05mz, no D-entry, no owner inputs). Before: 22 Nov 2026 · Bio · Fix · split-screen test badge — U2F done (G-Eng + G-A11y pass, run closed, app v20; D-089 live progress tool + RULES I9), U2 T13b now on v20, lock released. Before: 22 Nov 2026 · Bio · Research · X1 Ch 21 commit (scheduled task) — X1.21 done (G-Sci pass, run closed, input X1.21.q1 D-088 b), no X1.22 (last chapter), I1 Ch 21 locator gaps, FD carries D-088. Before: 22 Nov 2026 · Bio · Build · SR1 sources menu (link prep, no lock) — SR1 to-do: R02/R06/R08 urls in the registry. Before: 22 Nov 2026 · Bio · Build · SR1 sources menu (scheduling) — SR1.q1 answered: keep SR1 after U2, before U3. Before: 22 Nov 2026 · Bio · Build · SR1 sources menu (scheduling) — SR1 added (planned, lock lane after U2, needs U2 (CIG, K1, K2, L2 already in), check T14, input SR1.q1 order vs U3). Before: 22 Nov 2026 · Bio · Fix · CI guard — CIG done (G-Eng pass, run closed, D-083). Before: 22 Nov 2026 · Bio · Research · X1 Ch 15 — X1.15 done (G-Sci pass, run, D-074 input), X1.16 added (ready), I1 Ch 15 locator gaps, X1.13.q2 note. Before: 22 Nov 2026 · Bio · Research · X1 Ch 14 — X1.14 done (G-Sci pass, run, D-072 input), X1.15 added (ready), I1 Ch 14 locator gaps. Before: 22 Nov 2026 · Bio · Fix · merge 22 Nov — D-071 Embryo map restored: K2–K4 added (planned; K2 queued after L2, K3 + K4 last). Before: 22 Nov 2026 · Bio · Fix · L2 merge — L2 joined with X1 Ch 12/13; L2 decision renumbered D-067 → D-070 (L2, IB01, IB03); merge run on L2. Before: 22 Nov 2026 · Bio · Build · L2 lessons — L2 owner check (T9, gates pass, run), IB01 + IB03 done, inputs L2.q1–q2. Before: 22 Nov 2026 · Bio · Research · X1 Ch 13 — X1.13 done (G-Sci pass, run, D-068 + D-069 inputs), X1.14 added (ready), I1 Ch 13 locator gaps. Before: 22 Nov 2026 · Bio · Research · X1 Ch 12 — X1.12 done (G-Sci pass, run, D-067 input), X1.13 added (ready), I1 Ch 12 locator gap. Before: 22 Nov 2026 · Bio · Research · X1 Ch 11 — X1.11 done (G-Sci pass, run, D-066 input), X1.12 added (ready), I1 Ch 11 locator gaps. Before: 21 Nov 2026 · Bio · Build · W2 scheduler — schema 2 (calendar, queue, est, uses, runs), W2 + X1.10 rows, T6 → T11, D-063. Before: 21 Nov 2026 · Bio · Build · M1b v7c results",
+ "updated": "24 Dec 2026 · Bio · Fix · R11 incorporate (E06–E08) — XR11B2 done (Larsen on Ch 6–8: 39 cites, D-151, D-152, app v51); desk answers logged; lock released. Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) — XR11B1 done (R11 = Larsen 4e, 24 cites, D-150, app v50); lock released. Before: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp — R1b done (R1b.q9 = A, Lesson v06 published, D-149); L3F3 play file → v06 (app v49); lock released. Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) — V5b → owner check T31 (D-148, app v48; G-Art waits for phone fps), V5b.q1 answered (A), XR11B1 + row 9, lock released. Before: 23 Dec 2026 · Bio · Build · episode tools — EPT done (D-147, G-Eng pass, lock released); S1E08P, S1E11P, S1E13P, S1E15P done; R1b → owner check (R1b.q9). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink — LOB: overlay.py fixes (derived anchors, no blinks, ring clearance), Lesson v04 built, G-Art failed 3 rounds (1 MUST, S10 corner text over the ring) → not published, R1b.q8 open; app v46 (CI fix, Scenes row wraps); lock released. Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes — part 1 shipped (v45, D-143): engine + sc-E08.03.01; gates pass; part 2 next. Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows — S1S: 80 Season 1 rows (S1E02–S1E19 P/V/R/L + M for 09/11/13/18, EPT, C3A–C3C), queue reordered, GATE est.days 5 (day 1 = 20 Dec), EPT prompt, D-142. Before: 22 Dec 2026 · Bio · Build · DL2 desktop shell — DL2 → owner check T27 (D-140, app v43, gates pass, lock released). Before: 21 Dec 2026 · Bio · Fix · Watch entry — WEN → owner check T26 (D-139, app v41, gates pass); DL1 + DL2 rows, DL2 before V5b; S1E01 voice Mary (D-138); D-137 b–d confirmed. Before: 21 Dec 2026 · Bio · Fix · pre-commit hook — PCH done (D-137, G-Eng pass). Before: 21 Dec 2026 · Bio · Fix · VPZ viewer pan + zoom — VPZ → owner check T25 (D-136, app v40, gates pass). Before: 21 Dec 2026 · Bio · Fix · V5a layout CI — V5LF done (D-135, app v39, gates pass, lock released). Before: 20 Dec 2026 · Bio · Fix · ticker app timeline — LTT done (D-134, gates pass, lock released). Before: 20 Dec 2026 · Bio · Build · V5a cards + drills — V5a part 2 done (app v38), owner check T24. Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene — D16 done (checks green on bbd659c, lock released). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene — D16 row (done; lock held until CI), S15P row (planned), R1a to-do closed, R1b D16 to-do. Before: 20 Dec 2026 · Bio · Fix · SS4 overlay anchor — SS4A row (done; lock released after CI). Before: 18 Dec 2026 · Bio · Fix · S1E01 host shots — HSF done: kit v8 renders S01, S24 and SS1's cut-in (N1 closed), R1b to-do updated. Before: 18 Dec 2026 · Bio · Fix · S1E01 wording + owner checks — T22 pass (R1a done), T4 part A pass (P1 + P1F done), P1.q2 answered and applied. Before: 18 Dec 2026 · Bio · Fix · V5 rows — new tentative lock-lane steps V5a–V5e (Ch 6–8 scenes, after GATE and K4; prompt null), D-125. Before: 17 Dec 2026 · Bio · Content · flag answers — FD + FA done (picks D-039 … D-094 applied, 29 X1/X2 inputs answered). Before: 16 Dec 2026 · Bio · Fix · render queue — D-123: new lock-lane step RQ (queue runner, after LD1, before R1b; inputs RQ.q1–q3), R1b needs RQ, R1a + R1b to-dos. Before: 16 Dec 2026 · Bio · Fix · H2b row — new tentative lock-lane step H2b (Reviewer guided first session; prompt null), H2.q3 waits for it. Before: 16 Dec 2026 · Bio · Build · M1b v8 install — M1V8 done (gates pass, D-121 decided, M1V8.q3 answered; R1b host-shot to-do). Before: 9 Dec 2026 · Bio · Build · R1T render tools — R1T done (nine render tools, D-112 confirmed by the owner, G-Eng + G-Learn pass); new tentative lock-lane Fix R1F (queue after V4 — it waits on LD1); R1 needs R1F; run closed, CI green on cef3186, lock released. Before: 28 Nov 2026 · Bio · Fix · GPU first — GPF done (run closed, CI green on a1e6f7f, lock released). Before: 28 Nov 2026 · Bio · Fix · GPU first — D-110: queue GPU first (… W6, M1V8, R1T, V4, SR2, FA, L3, GATE …), new R1T row (R1 tools, lock lane), R1 → lock false + needs R1T, tool to-dos moved R1 → R1T, (d) drive checks on M1V8 + R1, GPF row (inputs GPF.q1–q4). Before: 27 Nov 2026 · Bio · Build · W6 desk — W6 built → owner check T13d (Desk tab, tentative Plan rows, check.py tentative rule, app v24, D-109; gates pass; run closed, lock released). Before: 27 Nov 2026 · Bio · Fix · title guard — TTG added and done (W-title-token warning, --todo-tokens, G-Eng pass, run closed, lock released). Before: 26 Nov 2026 · Bio · Fix · video craft — D-107: P1F row, R1 (G-Learn, needs P1F, to-dos), L3 to-dos, P1 note + to-do. Before: 26 Nov 2026 · Bio · Build · U3b look screens — open run. Before: 25 Nov 2026 · Bio · Fix · P1 restart recovery — second chat closed (lock released), W6.q1 = Desk DSK.q1 answered (D-105), P1 note = Desk VC.q9. Before: 25 Nov 2026 · Bio · Fix · P1 restart recovery — P1 ② run note (PC restart came after the run closed). Before: 25 Nov 2026 · Bio · Episode · S1E01 animatic — P1 ② done (owner check T4 part A, gates, run closed, P1.q2, D-104). Before: 24 Nov 2026 · Bio · Episode · S1E01 commit — P1 ① in (status in progress, runs, gates, D-102, D-103, P1.q1). Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — sheet2d.py retired (M1V8 to-do). Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — W5.q1 closed. Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — W5 done (G-Eng pass, run closed, lock released), W5.q1 open. Before: 24 Nov 2026 · Bio · Build · W5 dispatcher — W5 prompt, D-101, W5.q1; W5b added (planned, tentative). Before: 24 Nov 2026 · Bio · Fix · tentative rows — W5, W6, V4, SR2 added (planned, tentative, D-099), queued (W5 W6 after U3, V4 SR2 after FA); U3 to-do (U3a/U3b split note). Before: 22 Nov 2026 · Bio · Research · X3b commit (Code) — X3b done (G-Sci pass, runs closed, 2 full texts R05oq + R05pu, no new sources, no new ⚑, no mark changes; notes under D-095 d, D-093 e, D-044 a); X1.02–X1.04 full-text to-dos point at X3b. Before: 22 Nov 2026 · Bio · Fix · map CI compare — MAPF done (G-Eng pass, run closed, tolerant CI map compare, UTF-8 map tools), lock released. Before: 22 Nov 2026 · Bio · Research · X3a commit (Code) — X3a done (G-Sci pass, run closed, no new sources, no new ⚑; E17.02.01 cs 16-21); X3b added (planned, needs X1.04 + X3a, D-096); FD needs X1.21 only (D-097). Before: 22 Nov 2026 · Bio · Research · X3a commit (Code, queue item 4) — X1.04 done (G-Sci pass, run closed, R05pn–R05qg + R05ph reused, D-095 decided, inputs X1.04.q1–q2 answered, E04.04.03 Days 11–13); X1.13.q2 closed (book renamed). Before: 22 Nov 2026 · Bio · Research · X3a commit (Code, queue item 3) — X1.03 done (G-Sci pass, run closed, R05ox–R05pm, D-094, E00 marks, inputs X1.03.q1–q4). Before: 22 Nov 2026 · Bio · Research · X3a commit (Code, queue item 2) — X1.02 done (G-Sci pass, run closed, R05ob–R05ow, D-093, inputs X1.02.q1–q2). Before: 22 Nov 2026 · Bio · Research · X3a commit (Code, queue item 1) — X1.01 done (G-Sci pass, run closed, R05na–R05oa, D-092, inputs X1.01.q1–q2). Before: 22 Nov 2026 · Bio · Research · X2 Part 2b commit (scheduled task) — X2c done (G-Sci pass, run closed, R05mq–R05mz, no D-entry, no owner inputs). Before: 22 Nov 2026 · Bio · Fix · split-screen test badge — U2F done (G-Eng + G-A11y pass, run closed, app v20; D-089 live progress tool + RULES I9), U2 T13b now on v20, lock released. Before: 22 Nov 2026 · Bio · Research · X1 Ch 21 commit (scheduled task) — X1.21 done (G-Sci pass, run closed, input X1.21.q1 D-088 b), no X1.22 (last chapter), I1 Ch 21 locator gaps, FD carries D-088. Before: 22 Nov 2026 · Bio · Build · SR1 sources menu (link prep, no lock) — SR1 to-do: R02/R06/R08 urls in the registry. Before: 22 Nov 2026 · Bio · Build · SR1 sources menu (scheduling) — SR1.q1 answered: keep SR1 after U2, before U3. Before: 22 Nov 2026 · Bio · Build · SR1 sources menu (scheduling) — SR1 added (planned, lock lane after U2, needs U2 (CIG, K1, K2, L2 already in), check T14, input SR1.q1 order vs U3). Before: 22 Nov 2026 · Bio · Fix · CI guard — CIG done (G-Eng pass, run closed, D-083). Before: 22 Nov 2026 · Bio · Research · X1 Ch 15 — X1.15 done (G-Sci pass, run, D-074 input), X1.16 added (ready), I1 Ch 15 locator gaps, X1.13.q2 note. Before: 22 Nov 2026 · Bio · Research · X1 Ch 14 — X1.14 done (G-Sci pass, run, D-072 input), X1.15 added (ready), I1 Ch 14 locator gaps. Before: 22 Nov 2026 · Bio · Fix · merge 22 Nov — D-071 Embryo map restored: K2–K4 added (planned; K2 queued after L2, K3 + K4 last). Before: 22 Nov 2026 · Bio · Fix · L2 merge — L2 joined with X1 Ch 12/13; L2 decision renumbered D-067 → D-070 (L2, IB01, IB03); merge run on L2. Before: 22 Nov 2026 · Bio · Build · L2 lessons — L2 owner check (T9, gates pass, run), IB01 + IB03 done, inputs L2.q1–q2. Before: 22 Nov 2026 · Bio · Research · X1 Ch 13 — X1.13 done (G-Sci pass, run, D-068 + D-069 inputs), X1.14 added (ready), I1 Ch 13 locator gaps. Before: 22 Nov 2026 · Bio · Research · X1 Ch 12 — X1.12 done (G-Sci pass, run, D-067 input), X1.13 added (ready), I1 Ch 12 locator gap. Before: 22 Nov 2026 · Bio · Research · X1 Ch 11 — X1.11 done (G-Sci pass, run, D-066 input), X1.12 added (ready), I1 Ch 11 locator gaps. Before: 21 Nov 2026 · Bio · Build · W2 scheduler — schema 2 (calendar, queue, est, uses, runs), W2 + X1.10 rows, T6 → T11, D-063. Before: 21 Nov 2026 · Bio · Build · M1b v7c results",
  "owner": "Aaditya",
  "collaborator": "Professor",
  "calendar": {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "off": [], "note": "Your time for chats per day, Mon…Sun, in minutes (EDIT; W2.q1). Dates are estimates: they move with today, status and runs."},
@@ -1094,7 +1094,7 @@
    "prompt": null,
    "log": "22 Nov 2026 · X2a Research · Ch 5–9 open to-dos: Ch 5 nothing closable (3 open); Ch 6 four AN ≈ closed from NMC Vol I (E06.02.05 AN52.7, E06.03.01 AN52.4, E06.03.03 AN52.6/25.2/43.4); Ch 7 pleuroperitoneal fold week 5 ✔✔ (R05lg), central tendon demoted to ✔ + ✚ mouse (R05lh; R05aa row fixed too); Ch 8 INTERGROWTH-21st (R05li–R05lk) week-12 CRL ✔✔, polyhydramnios diabetes share ✔✔ (R05ll), postpartum preeclampsia ✚ (R05lm); Ch 9 3 % major ✔✔ (R05ln), 3+ minor → 19.6 % ✔✔ (R05lp), CVS limb signal ✔✔ (R05lq–R05ls), radiation window ✚ (R05lu), alcohol–Shh ✚ animal (R05lv), R05bw full text read; E09.01.01 + E09.02.02 → ⚑; 16 sources R05lg–R05lv → D-090 a–c + notes d–f. G-Sci pass with fixes, 16 MUST + 17 SHOULD, all applied",
    "todo": [
-    "Ch 5–6: R01 look check (needs R01 plate PDFs); Tier 2 R11 (Larsen): Ch 5 done in XR11B1 (24 Dec 2026), Ch 6 in XR11B2",
+    "Ch 5–6: R01 look check (needs R01 plate PDFs); Tier 2 R11 (Larsen): done for Ch 5 (XR11B1) and Ch 6 (XR11B2), 24 Dec 2026",
     "Ch 5: I1 locator fix for E05.01/02 (I1's work)",
     "Ch 6/8: re-check the AN52.7 / AN52.4 / AN52.6 / AN25.2 / AN43.4 mappings and the AN81 closure in a chat with NMC Vol I (reviewer could not see the PDF)",
     "Ch 7: Tier 1 day for the pleuropericardial folds (stays ≈); Tier 2 R11 on the central-tendon split (R10 done in XR10: Moore has the septum transversum)",
@@ -1978,7 +1978,7 @@
    "chat": "Bio · Build · R1b render",
    "status": "done",
    "needs": ["P1", "M1", "P1F", "R1T", "R1F", "R1a", "RQ", "HSF"],
-   "unblocks": ["L3F3", "EPT", "S1E03R"],
+   "unblocks": ["L3F3", "EPT", "S1E03R", "S1E19V"],
    "lock": false,
    "gates": {"G-Eng": "pass", "G-A11y": "pass", "G-Learn": "pass"},
    "check": null,
@@ -1987,7 +1987,7 @@
    "log": "23 Dec 2026 · S1E01 render closed: Short v03, General v01, Lesson v06 published and in the app (v49); R1b.q9 = A, D-149 · by Aaditya",
    "todo": [
     "DONE (23 Dec 2026, `Bio · Fix · Lesson v06 day stamp`, R1b.q9 = A, D-149): Lesson v06 PUBLISHED - S21's stamp 4:11.9-4:29.3 reads Fetus / newborn (was Day 0) through the new overlay-only render.json overlay.stamps; 45 look ids identical, General/Short tracks identical, every other Lesson clip, the audio, captions, chapters and transcript byte-identical to v05; G-Sci + G-Art r1 PASS, G-Eng PASS; F: hash-checked, Drive has the side files + manifest (videos over the connector's ~7 MB cap), release media-S1E01-lesson-v06 (sha256 6923a4f1b5e7)",
-    "From G-Sci v06 (SHOULD, older than v06; next Lesson overlay change): 0:25-0:31 the recalled Primitive node label points at the surface right above the notochord on the day-18 cross-section; the node lies caudal to it - drop the carried label there (overlay-only). NITs: 0:39-0:48 Epiblast on the ectoderm-coloured layer (day 17); S21 tag Not to scale would be more exact than Simplified; S15-S16 read CS07-08 on day 17, CS07 elsewhere. G-Art NITs: 4:12-4:16 the longer stamp chip touches the placenta tip; 4:18-4:29 the teratoma chip covers 1-2 tumour cells",
+    "From G-Sci v06 (SHOULD, older than v06; next Lesson overlay change): 0:25-0:31 the recalled Primitive node label points at the surface right above the notochord on the day-18 cross-section; the node lies caudal to it - drop the carried label there (overlay-only; accepted by the owner, 24 Dec 2026: the label = Notochord; checked on the clip; flags.md F05). NITs: 0:39-0:48 Epiblast on the ectoderm-coloured layer (day 17); S21 tag Not to scale would be more exact than Simplified; S15-S16 read CS07-08 on day 17, CS07 elsewhere. G-Art NITs: 4:12-4:16 the longer stamp chip touches the placenta tip; 4:18-4:29 the teratoma chip covers 1-2 tumour cells",
     "QC of the published cuts (23 Dec 2026, fresh reviewer, by EPT): G-Eng General v01 PASS, Short v03 PASS, **Lesson v05 FAIL (1 MUST): S21's stamp reads \"Day 0\" beside a fetus, 4:12-4:29** (stamp_text in tools/episode/overlay.py prints day 0 when a shot has no stage; D-104 decided \"End of week 4\" → \"Fetus / newborn\"). G-A11y PASS on all three (0 MUST). G-Learn was signed in each manifest. Row is `owner check`, not `done`, because a failed gate cannot be closed as done; EPT and L3F3 are unblocked either way",
     "SHOULDs from the same QC: the Short's burned captions fell back to Arial Bold (renditions.py subtitles= has no fontsdir; libass needs a TTF/OTF of Atkinson Hyperlegible Next) — build should fail on a fallback; s21_diagram.py (Lesson S21) exists only in Studio home out/render/S1E01-mary-lesson/s21, commit it; captions: hold cues ≥ 1 s, merge one-word leftovers",
     "DONE (23 Dec 2026, S10C `Bio · Fix · Lesson S10 corner text`, R1b.q8 = B, D-145): Lesson v05 PUBLISHED - overlay-only corner_fade in S10 (Part chip + day stamp fade together 120.7-121.0 s, off to 123.5 s, back by 123.8 s); look keys identical, General/Short plans byte-identical, v04 vs v05 frames differ only 120.73-123.77 s (rest ≥ 46 dB encoder noise), audio/captions/chapters/transcript identical; render_check auto PASS, signed with G-Learn r3's verdicts (words unchanged, so no new G-Learn); G-Art fresh r1 PASS (3 NITs: 120.97 s chip ghost ~15 % for 1-2 frames, ring 15 px from the title, 20 px from the bar chip). F:\\BiologyStudio\\renders\\E\\S1E01 hash-checked; Drive renders/E/S1E01 has the side files + manifest (the connector refuses files over ~7 MB: master + 720p are on F: only, upload by hand if wanted); release media-S1E01-lesson-v05 (sha256 aa4333e5738f, checked by download). Next: L3F3 wires v05",
@@ -2341,10 +2341,16 @@
     "Engine: new `neural` and `somites` parts; scene sc-E06.01.02, days 18–30 → cards E06.01.01, E06.01.02, E06.01.03, E06.01.04, E06.02.02, E06.02.04",
     "First real `rotate` drill (from C2); flat back with \"body curling not shown\" — G-Sci confirms",
     "Each card edited (scene + drills) clears its passes → G-Sci + G-Learn again (card-spec §5); Measure fps on the phone (C4) before G-Art; new owner check (next free T-id) → then set `check`",
-    "From S1E11P (storyboard N4, N9, N10): a cut across one fixed arm-level somite (about pair 9 or 10), a closed block at day 24, split by day 30, never splitting at day 22; if cheap, a ball-to-ring new somite and unsegmented head somitomeres; one answer for day 28, CS12 or CS13"
+    "From S1E11P (storyboard N4, N9, N10): a cut across one fixed arm-level somite (about pair 9 or 10), a closed block at day 24, split by day 30, never splitting at day 22; if cheap, a ball-to-ring new somite and unsegmented head somitomeres; one answer for day 28, CS12 or CS13",
+    "Ready prompt: Studio home handoff\\v5cde\\README.md Prompt 1; scene rows: v5cde-scene-facts-draft.md (gated on paper, 24 Dec 2026)",
+    "Real ids for the research pack rows: R05xx-3 = R05qi (O'Rahilly & Müller 1989), R05xx-4 = R05qj (Nakatsu 2000); both abstract only",
+    "From flags.md: day 28 = CS12, 26–29 pairs, ≈ 5 mm (F10); arm-level somite = pair 9 or 10, closed at day 24, split by day 30, G-Sci confirms the day (F11); second join from day 24 at 14 or more pairs, unlabelled, backwards only, G-Sci confirms (F08)"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "V5c.q1", "kind": "decide", "ask": "Day 28: stamp it Carnegie stage 12 in every scene?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "CS12 (DSK.q-V5D28). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null}
+   ],
    "est": {"chats": 2},
+   "runs": [{"chat": "Bio · Research · V5c–V5e scene facts", "start": "2026-12-24 02:28", "end": "2026-12-24 02:49", "note": "Cowork, overnight mode: scene facts draft, 3 paper gates pass with fixes; nothing pushed; Studio home handoff\\v5cde; logged by XR11B2", "by": "Aaditya", "outcome": "done"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -2367,10 +2373,15 @@
     "Drills: `folded`, `rotate` (side view), label, order, day",
     "Each card edited (scene + drills) clears its passes → G-Sci + G-Learn again (card-spec §5); Measure fps on the phone (C4) before G-Art; new owner check (next free T-id) → then set `check`",
     "From S1E13P: keep the amnion through day 35, open at the gap (N4); check the pancreatic buds against ch15 §1 (N10); show the allantois at day 28 (N11)",
-    "Card E06.03.03 f7 says flatly that the yolk sac gives early nutrition; G-Sci reads the book as more cautious: re-check, 'may help with' (S1E13P)"
+    "Done in XR11B2: card E06.03.03 f7 now says the yolk sac 'may help feed' the embryo (S1E13P)",
+    "Ready prompt: Studio home handoff\\v5cde\\README.md Prompt 2; scene rows: v5cde-scene-facts-draft.md (gated on paper, 24 Dec 2026)",
+    "From flags.md: pancreatic buds on day 35 are ✔ [E15.06 Fig 15.19] (F14); the allantois runs into the cloaca at day 28 (F15)."
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "V5d.q1", "kind": "decide", "ask": "Body folding: heart in the mesoderm colour, or neutral grey?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "Mesoderm colour, with a gap and outline between it and the plate (DSK.q-V5HEART). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null}
+   ],
    "est": {"chats": 2},
+   "runs": [{"chat": "Bio · Research · V5c–V5e scene facts", "start": "2026-12-24 02:28", "end": "2026-12-24 02:49", "note": "Cowork, overnight mode: scene facts draft, 3 paper gates pass with fixes; nothing pushed; Studio home handoff\\v5cde; logged by XR11B2", "by": "Aaditya", "outcome": "done"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -2393,10 +2404,21 @@
     "Scenes sc-E06.00.01 → cards E06.00.01, E08.01.03 · sc-E07.05.01 → E07.05.01",
     "Finger and toe rays or eye pigment, if shown, sit on the book days (D-039 b)",
     "Each card edited (scene + drills) clears its passes → G-Sci + G-Learn again (card-spec §5); Measure fps on the phone (C4) before G-Art; new owner check (next free T-id) → then set `check`",
-    "From S1E08P: correct scene rows E3 (day 35: paddle-shaped arm buds, no hand plate yet) and E4 ('more human' face); add storyboard need N6 to the scope (studio-docs/episodes/S1E08/storyboard.md)"
+    "From S1E08P: correct scene rows E3 (day 35: paddle-shaped arm buds, no hand plate yet) and E4 ('more human' face); add storyboard need N6 to the scope (studio-docs/episodes/S1E08/storyboard.md)",
+    "Ready prompt: Studio home handoff\\v5cde\\README.md Prompt 3; scene rows: v5cde-scene-facts-draft.md (gated on paper, 24 Dec 2026)",
+    "Card E07.05.01 says 'by week 7', and day 46 (canals still open) falls inside week 7. Settle one reading, e.g. 'by the end of week 7', across the card, E07.04.02 f12 and S1E18 G08/R03/M2 before the scene ships (D-152)",
+    "Real id for the research pack row: R05xx-12 = R05qh (Kanahashi 2023, read in full; counts per stage are in the registry). It gives stages, not days",
+    "From flags.md: row E3 paddle-shaped arm buds, no hand plate; row E4 'face more human' (F17); part colours: D-151"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "V5e.q1", "kind": "decide", "ask": "Diaphragm: show the two channels closed at day 49, and add a key at day 46 with them still open?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "Both keys (DSK.q-V5D3). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null},
+    {"id": "V5e.q2", "kind": "decide", "ask": "Diaphragm part colours: olive plate, pale lilac folds and tendon, violet muscle, light green for the food pipe's sheet?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "Yes, as a scoped exception, not a softer §11 (owner, DSK.q-V5COL, 24 Dec 2026). D-151", "status": "closed", "d": null},
+    {"id": "V5e.q3", "kind": "decide", "ask": "Diaphragm from below: which way up?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "A: back at the top everywhere, app and both videos (owner, DSK.q-V5VIEW, 24 Dec 2026)", "status": "closed", "d": null},
+    {"id": "V5e.q4", "kind": "decide", "ask": "No source gives the width of the chest cut. Mark its scale bar 'size illustrative'?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "Yes, and keep the embryo's size in the stamp (DSK.q-V5SCALE). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null},
+    {"id": "V5e.q5", "kind": "decide", "ask": "Growth strip, head size: if a label gives a fraction, name the measure?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "Yes, name it (DSK.q-V5HEAD). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null}
+   ],
    "est": {"chats": 2},
+   "runs": [{"chat": "Bio · Research · V5c–V5e scene facts", "start": "2026-12-24 02:28", "end": "2026-12-24 02:49", "note": "Cowork, overnight mode: scene facts draft, 3 paper gates pass with fixes; nothing pushed; Studio home handoff\\v5cde; logged by XR11B2", "by": "Aaditya", "outcome": "done"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -2755,7 +2777,7 @@
    "todo": [
     "✅ claude/drafts/r11-larsen-results.md is in the repo, row 9 added to its §3 table; the Professor can review it (XR11B1.q4, optional)",
     "Next X research pass, Tier 1 checks where Larsen differs: streak lifespan (E05.01.02 f4, E05.05.01 f3), sacrococcygeal teratoma origin (E05.01.02 f5), notochord cells in the adult disc (E05.02.01 f7); joins XR10's timing queue",
-    "Not done here, next X research pass: the 12 Tier 1 paper leads in r11-larsen-results §4 (read each abstract; animal studies never lift a mark)",
+    "✅ The Tier 1 leads for Ch 6–8 in r11-larsen-results §4 were read in XR11B2 (5 rows kept as reading). Left for the next X research pass: R05xx-1 and R05xx-9, for Ch 5 lines",
     "S1E01 script.json + video-checks.json keep the cites from before XR11B1 (published video, its manifest hashes the file): a rebuild shows cite differences only; rebuild at the next script change",
     "S1E03 + S1E08 script.json rebuilt, cites only; S1E03 look ids the same before and after. S1E03R chat: pull after the render queue is done",
     "Tools, later lock-lane Fix (G-Eng NIT, older): both card checkers take any words after a cross-chapter ref on the source side (E06.06 · E10 banana)",
@@ -2776,24 +2798,31 @@
    "title": "XR11b-2 Larsen 4e cites — cards E06–E08",
    "type": "Fix",
    "chat": "Bio · Fix · R11 incorporate (E06–E08)",
-   "status": "in progress",
+   "status": "done",
    "needs": ["XR11B1"],
    "unblocks": ["C3B"],
    "lock": true,
-   "gates": {"G-Sci": "open", "G-Learn": "open", "G-Eng": "open"},
+   "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Eng": "pass", "G-A11y": "pass"},
    "check": null,
-   "decisions": ["D-043", "D-122"],
+   "decisions": ["D-043", "D-122", "D-150", "D-151", "D-152"],
    "prompt": null,
-   "log": "—",
+   "log": "24 Dec 2026 · Larsen 4e cited on 39 lines of 20 Ch 6–8 cards, no mark raised; 'closed by week 7' kept with its sources; 4 marks lowered; 12 Tier 1 rows; queued desk answers logged (D-151, D-152); app v51 · by Aaditya",
    "todo": [
-    "Prompt: r11-larsen-results.md §7, cards E06–E08 only; the registry row, locator form and DECISIONS entry come from XR11b-1",
-    "A fresh G-Sci agent re-reads every proposed locator on its page before it is written; marks stay as they are (D-122)",
-    "From XR11b-1: expect about a third of the proposed cites to fall or move; two fresh G-Sci passes (before writing, then on the result). After the cards are reviewed again, rebuild script.json of every episode that cites them (tools/episode/build.py --episode <id>; CI compares S1E03), copy script.json only, not S1E01",
-    "Close the R11 parts of dossiers ch06–ch08 (central tendon: Moore + Larsen both say septum transversum, D-150 f)"
+    "s1-research-pack.md is not on the laptop, only in the claude.ai Project: its rows were rebuilt from the papers. If you want the file in the repo, save it to Studio home handoff",
+    "Not read: the corrections to Nonaka 1998 (Cell 1999;99(1)) and Honein 2001 (JAMA 2001;286:2236)",
+    "S1E01 script.json keeps the cites from before XR11B1 (published video); rebuild at its next script change",
+    "Next X research pass, Tier 1 checks where Larsen differs: cloaca origin (E06.03.02 f7), midgut return (E08.05.01 f7), chorionic cavity (E08.05.01 f6)"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "XR11B2.q1", "kind": "decide", "ask": "Add the two mouse node-hair papers (Nonaka 2005 and 1998) to the registry, so S1E04's mouse shot can be drawn?", "asked_in": "Bio · Research · S1 script flags", "asked": "2026-12-24", "answer": "A: yes, add both papers (owner, DSK.q-CILIA, 24 Dec 2026). Done here: 2005 read in full, 1998 abstract only (the row says so)", "status": "closed", "d": null},
+    {"id": "XR11B2.q2", "kind": "decide", "ask": "Card E07.05.01 f3 (and S1E18 G08 + R03) say the chest–belly channels close by week 7; Langman gives no closing date. Correct them?", "asked_in": "Bio · Research · S1 script flags", "asked": "2026-12-24", "answer": "Kept, by your rule in the XR11B2 prompt (it replaces your first answer of 02:55, 'yes, correct'): Larsen says the canals are closed by the 7th week; Moore has the fusion in week 6. Shown as added depth, mark ✔. Langman gives no date, and some sources run later. Details: D-152", "status": "closed", "d": null},
+    {"id": "XR11B2.q3", "kind": "decide", "ask": "Four small card wordings: E06.03.03 f7 'may help feed'; E06.02.07 and .08 drop 'small'; E06.01.05 'In the skin'; E05.06.01 f2 adds the direction of growth. OK?", "asked_in": "Bio · Research · S1 script flags", "asked": "2026-12-24", "answer": "A: yes, all four (owner, DSK.q-WORDS, 24 Dec 2026). E06.03.03 f7 done here; E05.06.01 goes to C3A, the other three to C3B", "status": "closed", "d": null},
+    {"id": "XR11B2.q4", "kind": "decide", "ask": "Colour rule (visual-style §11): relax it for new Hox and diaphragm colours in shots that show no layer colours?", "asked_in": "Bio · Research · S1 script flags", "asked": "2026-12-24", "answer": "A: yes, scoped narrowly so it can't weaken the colour rule elsewhere (owner, DSK.q-SEGCOL, 24 Dec 2026). D-151; §11 text unchanged", "status": "closed", "d": null},
+    {"id": "XR11B2.q5", "kind": "decide", "ask": "Add the missing sources (research pack) in XR11B2, or let V5c and V5e add their own rows?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "XR11B2 adds them (DSK.q-V5REG). Done here, from PubMed and the papers: the pack file itself is not on the laptop. Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null},
+    {"id": "XR11B2.q6", "kind": "decide", "ask": "Card E07.05.01: f4, f9 and m1 are ✔✔ on mouse data, f11 is ✔✔ on a source that gives deaths, not the mechanism. Lower them to ✔?", "asked_in": "Bio · Content · C3B + C3C cards draft", "asked": "2026-12-22", "answer": "Yes: ✔✔ → ✔ on f4, f9, f11 and m1; f10 stays ✔✔ (owner, DSK.q-C3BC). Done here", "status": "closed", "d": null}
+   ],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · R11 incorporate (E06–E08)", "by": "Aaditya", "start": "2026-12-24 10:18", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-xr11b2, pre-commit hook on; lock lane, no GPU); open run; start HEAD 31f54ce"}],
+   "runs": [{"chat": "Bio · Fix · R11 incorporate (E06–E08)", "by": "Aaditya", "start": "2026-12-24 10:18", "end": "2026-12-24 12:37", "outcome": "done", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-xr11b2, pre-commit hook on; lock lane, no GPU); overnight owner mode; open run 18c8d03; start HEAD 31f54ce"}, {"chat": "Bio · Research · S1 script flags", "start": "2026-12-24 02:32", "end": "2026-12-24 02:53", "note": "Cowork, overnight mode: 30 script flags, G-Sci + G-A11y pass on paper; owner answers 02:55; nothing pushed; Studio home handoff\\s1-flags", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Review · S1 consistency pass", "start": "2026-12-24 03:05", "end": "2026-12-24 03:23", "note": "Cowork, overnight mode: 21 issues, G-Sci, G-Learn, G-Story pass on paper; nothing pushed; end time approximate; Studio home handoff\\s1-consistency", "by": "Aaditya", "outcome": "done"}],
    "run": {"on": "Code", "why": "takes the build lock: changes cards, checkers and docs, runs the checks, pushes"}
   },
   {
@@ -2818,7 +2847,9 @@
     "4 · A \"Filtered: … ✕\" line above the map list while filters are on (owner yes; leftover T2.3 filters confused the T2.4 run)",
     "5 · Debug overlay on phone: collapsible to a pill (it covers the top third)",
     "6 · Tablet landscape: the left chapter list scrolls to and highlights the open chapter",
-    "7 · Remember deck: \"32 due · 8 in this run\" instead of \"32 due\" + \"Start (8)\""
+    "7 · Remember deck: \"32 due · 8 in this run\" instead of \"32 due\" + \"Start (8)\"",
+    "8 · From XR11B2's G-A11y: the ✔ key says 'no Tier 1 match yet' on lines that do cite a Tier 1 source (E06.03.03 f8; E07.05.01 f4, f9, f11): say 'book; not fully confirmed by a Tier 1 source'. Give each mark a spoken name. On E08.04.01 two 'Unlocks' buttons overlap on phones",
+    "9 · Two timing races seen in XR11B2 on a busy laptop: the layout check's practice-card flow must wait until the card index has loaded before it reads the to-do count (tools/layout-check guide_flows); a resize while scripts still load throws 'BM is not defined' (07-dshell.js cmdPaint, called from deviceApply)"
    ],
    "inputs": [],
    "est": {"chats": 1},
@@ -4030,7 +4061,8 @@
    "log": "—",
    "todo": [
     "Tentative (D-099 a): cards E05.00.01, E05.00.02, E05.03.01, E05.03.02, E05.04.02, E05.05.02, E05.05.03, E05.05.04, E05.06.01",
-    "Facts from the chapter dossier §3; committed after GATE so the recall test is not disturbed (owner, 22 Dec 2026)"
+    "Facts from the chapter dossier §3; committed after GATE so the recall test is not disturbed (owner, 22 Dec 2026)",
+    "E05.06.01 f2: add the direction of growth, base to tip, before the commit; gates again on that card (DSK.q-WORDS; flags.md F19)"
    ],
    "inputs": [],
    "est": {"chats": 2},
@@ -4052,7 +4084,8 @@
    "log": "—",
    "todo": [
     "Tentative (D-099 a): cards E06.01.05, E06.01.06, E06.01.07, E06.02.07, E06.02.08, E06.04.01",
-    "Facts from the chapter dossier §3; committed after GATE so the recall test is not disturbed (owner, 22 Dec 2026)"
+    "Facts from the chapter dossier §3; committed after GATE so the recall test is not disturbed (owner, 22 Dec 2026)",
+    "Before the commit: E06.02.07 + E06.02.08 'a sac below the embryo' (drop 'small'); E06.01.05 'In the skin'; gates again on those cards (DSK.q-WORDS; flags.md F13)"
    ],
    "inputs": [],
    "est": {"chats": 1},
@@ -4074,7 +4107,8 @@
    "log": "—",
    "todo": [
     "Tentative (D-099 a): cards E07.03.02, E07.04.01, E07.04.02, E07.05.02",
-    "Facts from the chapter dossier §3; committed after GATE so the recall test is not disturbed (owner, 22 Dec 2026)"
+    "Facts from the chapter dossier §3; committed after GATE so the recall test is not disturbed (owner, 22 Dec 2026)",
+    "E07.04.02 f12: the placeholders are now R05qk (Gasser 1975, p111 + p172) and R05ql (Mall 1910, p540). Neither book says 'slit' or 'between CS16 and CS19'; safe wording: narrows during week 6, closed by the end of week 7. On E07.05.01, drop 'pericardioperitoneal canal' as a new term once E07.04.01 ships"
    ],
    "inputs": [],
    "est": {"chats": 1},
@@ -4145,7 +4179,7 @@
    "chat": "Bio · Build · S1E03 render",
    "status": "in progress",
    "needs": ["S1E03V", "R1b"],
-   "unblocks": ["S1E03L", "S1E05R"],
+   "unblocks": ["S1E03L", "S1E05R", "S1E19V"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
    "check": null,
@@ -4180,7 +4214,11 @@
    "todo": [
     "Tentative (D-099 a): 1 chat to wire the videos + catalog row, 1 kept for a tool or content Fix this episode needs"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "S1E03L.q1", "kind": "decide", "ask": "Let the app's \"Up next\" follow the release order for the first six episodes (01, 03, 05, 02, 04, 06)?", "asked_in": "Bio · Review · S1 consistency pass", "asked": "2026-12-24", "answer": "Yes; no script change (DSK.q-S1ORDER). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null},
+    {"id": "S1E03L.q2", "kind": "decide", "ask": "End cards that show an embryo need the day and scale (B2). Add the stamp from S1E02 on, and to S1E03 only if its overlay is still open?", "asked_in": "Bio · Review · S1 consistency pass", "asked": "2026-12-24", "answer": "Yes; S1E01 stays as shipped (DSK.q-S1ENDCARD). For S1E03R; logged here because that row has an open run. Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null},
+    {"id": "S1E03L.q3", "kind": "decide", "ask": "S1E03's General measures about 190.5 s, 0.5 s over target. Accept it?", "asked_in": "Bio · Review · S1 consistency pass", "asked": "2026-12-24", "answer": "Accept and log it (DSK.q-S1LEN). For S1E03R; logged here because that row has an open run. Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null}
+   ],
    "est": {"chats": 2},
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
@@ -4226,7 +4264,8 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E00.01.04 day 16–17; new: entry zones along the streak",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E05 (passed on paper, 24 Dec 2026)"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -4319,7 +4358,8 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E05.02.01 (plate already in it) + the S1E01 disc; new: the two two-layer membranes",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E02 (passed on paper, 24 Dec 2026)"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -4410,7 +4450,10 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E00.01.01 + sc-E00.01.04; new: signal fields and node cilia (no app scene planned)",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E04 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F01, F02 in Studio home handoff\\s1-flags\\flags.md",
+    "Mouse node shot S14 is unblocked: draw it from R05qm (Nonaka 2005, mouse, read in full); R05qn (1998) is abstract only, and never cite it for the turning direction. Say 'mouse'. The 26.6° lean was measured on cilia that can't move; 'clockwise seen from the ventral side' is our inference"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -4501,7 +4544,9 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E00.01.02 + the disc days 15–18, S21 teratoma diagram; new: mirrored-organs diagram",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E06 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F03 in Studio home handoff\\s1-flags\\flags.md"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -4592,7 +4637,9 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E08.04.02 (V5b) as the end state; new: primary → secondary → tertiary villus",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E07 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F04 in Studio home handoff\\s1-flags\\flags.md"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -4694,7 +4741,8 @@
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E06.00.01 (V5e)",
     "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
-    "Clear N1–N10 (studio-docs/episodes/S1E08/storyboard.md); apply the owner's answers S1E08P.q2–q6"
+    "Clear N1–N10 (studio-docs/episodes/S1E08/storyboard.md); apply the owner's answers S1E08P.q2–q6",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E08 (passed on paper, 24 Dec 2026)"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -4708,7 +4756,7 @@
    "chat": "Bio · Build · S1E08 render",
    "status": "planned",
    "needs": ["S1E08V", "S1E07R"],
-   "unblocks": ["S1E08L", "S1E09R"],
+   "unblocks": ["S1E08L", "S1E09R", "S1E19V"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
    "check": null,
@@ -4785,7 +4833,9 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E06.01.02 (V5c)",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E09 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F06, F07, F25 in Studio home handoff\\s1-flags\\flags.md"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -4799,7 +4849,7 @@
    "chat": "Bio · Build · S1E09 render",
    "status": "planned",
    "needs": ["S1E09V", "S1E08R"],
-   "unblocks": ["S1E09L", "S1E09M"],
+   "unblocks": ["S1E09L", "S1E09M", "S1E19V"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
    "check": null,
@@ -4832,7 +4882,9 @@
    "todo": [
     "Tentative (D-099 a): 1 chat to wire the videos + catalog row, 1 kept for a tool or content Fix this episode needs"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "S1E09L.q1", "kind": "decide", "ask": "Tag E06.01.04 (S1E09) and E07.01.01 (S1E18) \"support\" for the General until their Lessons ship?", "asked_in": "Bio · Review · S1 consistency pass", "asked": "2026-12-24", "answer": "Yes; core again once S1E09M and S1E18M ship (DSK.q-S1CORE). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null}
+   ],
    "est": {"chats": 2},
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
@@ -4898,7 +4950,9 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E06.01.02 (V5c); new: open-tube defects",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E10 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F09, F25 in Studio home handoff\\s1-flags\\flags.md"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -4912,7 +4966,7 @@
    "chat": "Bio · Build · S1E10 render",
    "status": "planned",
    "needs": ["S1E10V", "S1E09M"],
-   "unblocks": ["S1E10L", "S1E11R"],
+   "unblocks": ["S1E10L", "S1E11R", "S1E19V"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
    "check": null,
@@ -4998,7 +5052,8 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E07.01.01 (V5a) + sc-E06.01.02 (V5c); first Blender build of the loft",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E11 (passed on paper, 24 Dec 2026)"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -5111,7 +5166,9 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E07.01.01 (V5a); new: blood islands and first vessels",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E12 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F12, F30 in Studio home handoff\\s1-flags\\flags.md"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -5211,7 +5268,9 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E06.03.01 (V5d) + sc-E07.01.01",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E13 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F14, F15 in Studio home handoff\\s1-flags\\flags.md"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -5225,7 +5284,7 @@
    "chat": "Bio · Build · S1E13 render",
    "status": "planned",
    "needs": ["S1E13V", "S1E12R"],
-   "unblocks": ["S1E13L", "S1E13M"],
+   "unblocks": ["S1E13L", "S1E13M", "S1E19V"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
    "check": null,
@@ -5325,7 +5384,10 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E06.01.02 (V5c); new: Hox colour bands (no app scene planned)",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E14 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F24 (answered by D-151) in Studio home handoff\\s1-flags\\flags.md",
+    "Part colours: D-151 only (diaphragm + Hox, no layer or placenta colour in the frame; pattern + label + legend chip); visual-style §11 is unchanged"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -5426,7 +5488,8 @@
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E07.01.01 (V5a), days 19–28",
     "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
-    "Clear N1–N11; reuse the Blender trunk loft from S1E11V; GLOSSARY lines to add: Lateral plate, Body cavity, Somatopleure, Splanchnopleure (S1E15P)"
+    "Clear N1–N11; reuse the Blender trunk loft from S1E11V; GLOSSARY lines to add: Lateral plate, Body cavity, Somatopleure, Splanchnopleure (S1E15P)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E15 (passed on paper, 24 Dec 2026)"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -5440,7 +5503,7 @@
    "chat": "Bio · Build · S1E15 render",
    "status": "planned",
    "needs": ["S1E15V", "S1E14R"],
-   "unblocks": ["S1E15L", "S1E16R"],
+   "unblocks": ["S1E15L", "S1E16R", "S1E19V"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
    "check": null,
@@ -5516,7 +5579,9 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E07.01.01 day 28; new: body wall defects diagram",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E16 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F22 in Studio home handoff\\s1-flags\\flags.md"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -5584,12 +5649,20 @@
    "todo": [
     "Tentative: General + Short scripts, cited, with storyboard, shot list and table read",
     "Cards: E07.04.01, E07.04.02 (both new, C3C)",
-    "The pleuropericardial membranes have no Tier 1 day (≈ blocks final, B1): find one first, or say no day"
+    "The pleuropericardial membranes have no Tier 1 day (≈ blocks final, B1): find one first, or say no day",
+    "Script gated on paper (24 Dec 2026), files in Studio home handoff\\s1e17: after C3C, follow its README's lock-lane paste-in to copy them in and close this row"
    ],
    "inputs": [
-    {"id": "S1E17P.q1", "kind": "ask", "ask": "Optional, not blocking, ~20 min: read the scripts of block 4 (S1E17–S1E19) for science and teaching", "for": "prof", "status": "open", "asked_in": "Bio · Ideation · S1 episode schedule", "asked": "2026-12-22", "answer": null}
+    {"id": "S1E17P.q1", "kind": "ask", "ask": "Optional, not blocking, ~20 min: read the scripts of block 4 (S1E17–S1E19) for science and teaching", "for": "prof", "status": "open", "asked_in": "Bio · Ideation · S1 episode schedule", "asked": "2026-12-22", "answer": null},
+    {"id": "S1E17P.q2", "kind": "decide", "ask": "Which story format should this episode use?", "asked_in": "Bio · Episode · S1E17 script", "asked": "2026-12-24", "answer": "A mystery: the wall with two gaps. Recommended, not yet confirmed by you; open to change (README Q-a)", "status": "answered", "d": null},
+    {"id": "S1E17P.q3", "kind": "decide", "ask": "What does the stamp show while the membranes are on screen?", "asked_in": "Bio · Episode · S1E17 script", "asked": "2026-12-24", "answer": "The week and size of the embryo in the frame, e.g. \"Week 6 · ≈ 9–14 mm\"; \"Not to scale\" only where the size doesn't apply (owner, 24 Dec 2026) (README Q-b)", "status": "closed", "d": null},
+    {"id": "S1E17P.q4", "kind": "decide", "ask": "Say \"over weeks 6 and 7\" in the voice?", "asked_in": "Bio · Episode · S1E17 script", "asked": "2026-12-24", "answer": "No, keep \"later\"; the weeks stay in More (owner, 24 Dec 2026) (README Q-c)", "status": "closed", "d": null},
+    {"id": "S1E17P.q5", "kind": "decide", "ask": "Say where the central tendon comes from?", "asked_in": "Bio · Episode · S1E17 script", "asked": "2026-12-24", "answer": "No; the book's answer goes in the description. Recommended, not yet confirmed by you; open to change (README Q-d)", "status": "answered", "d": null},
+    {"id": "S1E17P.q6", "kind": "decide", "ask": "Name the pericardioperitoneal canals in the General?", "asked_in": "Bio · Episode · S1E17 script", "asked": "2026-12-24", "answer": "No, \"channels\"; the cards teach the name. Recommended, not yet confirmed by you; open to change (README Q-e)", "status": "answered", "d": null},
+    {"id": "S1E17P.q7", "kind": "decide", "ask": "Same story in the Short?", "asked_in": "Bio · Episode · S1E17 script", "asked": "2026-12-24", "answer": "No; only the first wall and its two gaps. Recommended, not yet confirmed by you; open to change (README Q-f)", "status": "answered", "d": null}
    ],
    "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Episode · S1E17 script", "start": "2026-12-24 00:18", "end": "2026-12-24 00:38", "note": "Cowork, away mode: script gated, waits for cards E07.04.01/.02; nothing pushed; Studio home handoff\\s1e17", "by": "Aaditya", "outcome": "done"}],
    "run": {"on": "Cowork", "why": "script from reviewed cards: no app code, GPU or lock; the P1 script ran here too", "override": true}
   },
   {
@@ -5609,7 +5682,9 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E06.03.01 (V5d); new: pleuropericardial membranes (no app scene planned)",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E17 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F18 in Studio home handoff\\s1-flags\\flags.md; D-152 replaces its rewording ('closed by week 7' stays; S1E17 is right as written)"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -5623,7 +5698,7 @@
    "chat": "Bio · Build · S1E17 render",
    "status": "planned",
    "needs": ["S1E17V", "S1E16R"],
-   "unblocks": ["S1E17L", "S1E18R"],
+   "unblocks": ["S1E17L", "S1E18R", "S1E19V"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
    "check": null,
@@ -5677,10 +5752,21 @@
    "todo": [
     "Tentative: General + Short scripts, cited, with storyboard, shot list and table read",
     "Cards: E07.05.01, E07.01.01 · E07.05.02 (new, C3C)",
-    "Follows D-043 (c) for the four parts"
+    "Follows D-043 (c) for the four parts",
+    "Script gated on paper (24 Dec 2026), files in Studio home handoff\\s1e18: after C3C, follow its README's lock-lane paste-in to copy them in and close this row"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "S1E18P.q1", "kind": "decide", "ask": "Which story format should this episode use?", "asked_in": "Bio · Episode · S1E18 script", "asked": "2026-12-24", "answer": "A mystery: follow the nerve. Recommended, not yet confirmed by you; open to change (README Q-a)", "status": "answered", "d": null},
+    {"id": "S1E18P.q2", "kind": "decide", "ask": "How to open?", "asked_in": "Bio · Episode · S1E18 script", "asked": "2026-12-24", "answer": "On S1E17's gaps, then the nerve question. Recommended, not yet confirmed by you; open to change (README Q-b)", "status": "answered", "d": null},
+    {"id": "S1E18P.q3", "kind": "decide", "ask": "Use the long names in the General?", "asked_in": "Bio · Episode · S1E18 script", "asked": "2026-12-24", "answer": "No; the Lesson names them. Recommended, not yet confirmed by you; open to change (README Q-c)", "status": "answered", "d": null},
+    {"id": "S1E18P.q4", "kind": "decide", "ask": "Say that many books give the septum for the central tendon?", "asked_in": "Bio · Episode · S1E18 script", "asked": "2026-12-24", "answer": "Not in the General; the Lesson says it (slot M4), with a Check. Recommended, not yet confirmed by you; open to change (README Q-d)", "status": "answered", "d": null},
+    {"id": "S1E18P.q5", "kind": "decide", "ask": "Say the hernia can be fatal, how common it is, and that it favours the left?", "asked_in": "Bio · Episode · S1E18 script", "asked": "2026-12-24", "answer": "Not in the General; the Lesson says it once, plainly (M8, M9). Recommended, not yet confirmed by you; open to change (README Q-e)", "status": "answered", "d": null},
+    {"id": "S1E18P.q6", "kind": "decide", "ask": "An invented case for the hernia?", "asked_in": "Bio · Episode · S1E18 script", "asked": "2026-12-24", "answer": "Only in the Lesson (M9), outcome left open. Recommended, not yet confirmed by you; open to change (README Q-f)", "status": "answered", "d": null},
+    {"id": "S1E18P.q7", "kind": "decide", "ask": "Say why the left side?", "asked_in": "Bio · Episode · S1E18 script", "asked": "2026-12-24", "answer": "No; no card fact gives a reason. Recommended, not yet confirmed by you; open to change (README Q-g)", "status": "answered", "d": null},
+    {"id": "S1E18P.q8", "kind": "decide", "ask": "Use four new colours for the diaphragm's parts?", "asked_in": "Bio · Episode · S1E18 script", "asked": "2026-12-24", "answer": "Yes (owner, DSK.q-V5COL, 24 Dec 2026). D-151 (README Q-h)", "status": "closed", "d": null}
+   ],
    "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Episode · S1E18 script", "start": "2026-12-24 00:19", "end": "2026-12-24 00:34", "note": "Cowork, away mode: script gated, waits for card E07.05.02; nothing pushed; Studio home handoff\\s1e18", "by": "Aaditya", "outcome": "done"}],
    "run": {"on": "Cowork", "why": "script from reviewed cards: no app code, GPU or lock; the P1 script ran here too", "override": true}
   },
   {
@@ -5690,7 +5776,7 @@
    "chat": "Bio · Build · S1E18 scenes",
    "status": "planned",
    "needs": ["S1E18P", "EPT", "V5e"],
-   "unblocks": ["S1E18R", "S1E19V"],
+   "unblocks": ["S1E18R"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Story": "open", "G-Art": "open", "G-A11y": "open"},
    "check": null,
@@ -5700,7 +5786,11 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: sc-E07.05.01 (V5e) + sc-E07.01.01; new: hernia",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Before the animatic: apply Studio home handoff\\s1-consistency\\paste-in.md § S1E18 (passed on paper, 24 Dec 2026)",
+    "Script flags: read only F18, F22, F23, F24 in Studio home handoff\\s1-flags\\flags.md; D-152 replaces F18's rewording, D-151 answers F24",
+    "CANAL kept (D-152): G08, R03 and Lesson slot M2 keep 'by week seven', cited as added depth to R11 ch11 p332 and R10 ch8 p146, mark ✔. This replaces their rewording in handoff\\s1-consistency\\paste-in.md C01 and flags F18. Never 'in week seven' or a day",
+    "Part colours: D-151 only (diaphragm + Hox, no layer or placenta colour in the frame; pattern + label + legend chip); visual-style §11 is unchanged"
    ],
    "inputs": [],
    "uses": ["gpu"],
@@ -5714,7 +5804,7 @@
    "chat": "Bio · Build · S1E18 render",
    "status": "planned",
    "needs": ["S1E18V", "S1E17R"],
-   "unblocks": ["S1E18L", "S1E18M"],
+   "unblocks": ["S1E18L", "S1E18M", "S1E19V"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
    "check": null,
@@ -5790,10 +5880,22 @@
    "log": "—",
    "todo": [
     "Tentative: General + Short scripts, cited, with storyboard, shot list and table read",
-    "Cards: the core cards of S1E01–S1E18"
+    "Cards: the core cards of S1E01–S1E18",
+    "Script gated on paper (24 Dec 2026), files in Studio home handoff\\s1e19: after C3C, follow its README's lock-lane paste-in to copy them in and close this row",
+    "Out of date in handoff\\s1e19\\README.md (line 54): the canals' 'by week 7' was not reworded; D-152 keeps it"
    ],
-   "inputs": [],
+   "inputs": [
+    {"id": "S1E19P.q1", "kind": "decide", "ask": "Which story format should this episode use?", "asked_in": "Bio · Episode · S1E19 script", "asked": "2026-12-24", "answer": "You tell the story. Recommended, not yet confirmed by you; open to change (README Q-a)", "status": "answered", "d": null},
+    {"id": "S1E19P.q2", "kind": "decide", "ask": "Which threads go in?", "asked_in": "Bio · Episode · S1E19 script", "asked": "2026-12-24", "answer": "One chain only: layers, rod, tube, fold, rooms. Recommended, not yet confirmed by you; open to change (README Q-b)", "status": "answered", "d": null},
+    {"id": "S1E19P.q3", "kind": "decide", "ask": "Ask for the three layers before naming them?", "asked_in": "Bio · Episode · S1E19 script", "asked": "2026-12-24", "answer": "Yes; G-Learn signed it for a recap. Recommended, not yet confirmed by you; open to change (README Q-c)", "status": "answered", "d": null},
+    {"id": "S1E19P.q4", "kind": "decide", "ask": "Include birth defects?", "asked_in": "Bio · Episode · S1E19 script", "asked": "2026-12-24", "answer": "Yes, two: spina bifida by name, the diaphragm's weak patch without its long name. Recommended, not yet confirmed by you; open to change (README Q-d)", "status": "answered", "d": null},
+    {"id": "S1E19P.q5", "kind": "decide", "ask": "Name the septum transversum?", "asked_in": "Bio · Episode · S1E19 script", "asked": "2026-12-24", "answer": "Yes, once (G17), as \"that wall\". Recommended, not yet confirmed by you; open to change (README Q-e)", "status": "answered", "d": null},
+    {"id": "S1E19P.q6", "kind": "decide", "ask": "Close with a recap or one more recall?", "asked_in": "Bio · Episode · S1E19 script", "asked": "2026-12-24", "answer": "Both. Recommended, not yet confirmed by you; open to change (README Q-f)", "status": "answered", "d": null},
+    {"id": "S1E19P.q7", "kind": "decide", "ask": "How to name Season 2?", "asked_in": "Bio · Episode · S1E19 script", "asked": "2026-12-24", "answer": "Its roadmap question only: \"where does it all begin?\". Recommended, not yet confirmed by you; open to change (README Q-g)", "status": "answered", "d": null},
+    {"id": "S1E19P.q8", "kind": "decide", "ask": "Should the Short ask questions too?", "asked_in": "Bio · Episode · S1E19 script", "asked": "2026-12-24", "answer": "No; five steps, no pauses. Recommended, not yet confirmed by you; open to change (README Q-h)", "status": "answered", "d": null}
+   ],
    "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Episode · S1E19 script", "start": "2026-12-24 03:04", "end": "2026-12-24 03:23", "note": "Cowork, overnight mode: script gated, waits for cards E07.04.01 and E07.05.02; nothing pushed; Studio home handoff\\s1e19", "by": "Aaditya", "outcome": "done"}],
    "run": {"on": "Cowork", "why": "script from reviewed cards: no app code, GPU or lock; the P1 script ran here too", "override": true}
   },
   {
@@ -5802,7 +5904,7 @@
    "type": "Build",
    "chat": "Bio · Build · S1E19 scenes",
    "status": "planned",
-   "needs": ["S1E19P", "EPT", "S1E18V"],
+   "needs": ["S1E19P", "EPT", "R1b", "S1E03R", "S1E08R", "S1E09R", "S1E10R", "S1E13R", "S1E15R", "S1E17R", "S1E18R"],
    "unblocks": ["S1E19R"],
    "lock": false,
    "gates": {"G-Sci": "open", "G-Story": "open", "G-Art": "open", "G-A11y": "open"},
@@ -5813,7 +5915,8 @@
    "todo": [
     "Tentative: animatic (scratch voice), then Blender shots and Cycles stills",
     "Scenes: end states of S1E01–S1E18, no new geometry",
-    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)"
+    "Owner check: animatic on the phone, ~5 min (next free T-id → set `check`)",
+    "Needs the finished shots of 9 episodes: S1E01 (R1b, done), S1E03, S1E08, S1E09, S1E10, S1E13, S1E15, S1E17, S1E18 (Studio home handoff\\s1e19\\README.md); no new geometry, so nothing starts before all nine have rendered"
    ],
    "inputs": [],
    "uses": ["gpu"],

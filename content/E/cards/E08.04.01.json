@@ -32,35 +32,35 @@
   {
    "id": "f3",
    "text": "Between the chorionic and decidual plates lie the intervillous spaces, which are filled with maternal blood.",
-   "cite": "E08.04",
+   "cite": "E08.04 · R11 ch6 p171",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f4",
    "text": "The intervillous spaces come from lacunae in the syncytiotrophoblast and are lined by fetal syncytium.",
-   "cite": "E08.04",
+   "cite": "E08.04 · R11 ch6 p171",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f5",
    "text": "The fetus's villous trees grow into these pools of maternal blood.",
-   "cite": "E08.04 · R10 ch7 p109",
+   "cite": "E08.04 · R10 ch7 p109, R11 ch6 p167",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f6",
    "text": "In months 4 and 5, decidual septa grow into the intervillous spaces but do not reach the chorionic plate.",
-   "cite": "E08.04",
+   "cite": "E08.04 · R11 ch6 p171",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f7",
    "text": "The septa divide the placenta into compartments, the cotyledons, which stay connected because the septa stop short.",
-   "cite": "E08.04 · R10 ch7 p111",
+   "cite": "E08.04 · R10 ch7 p111, R11 ch6 p171",
    "mark": "✔",
    "where": "main"
   },
@@ -295,8 +295,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "V5b2 G-Sci reviewer agent (round 1 + delta round 2)",
-   "date": "23 Dec 2026",
+   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -351,14 +351,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "V5b part 2 (Try it + 3D drills): facts, misconceptions, adult and clinical unchanged; every pin, frame and drill answer checked against the scene geometry on its show day. Round 1 findings (drill why, wording, scene facts) fixed and re-read in round 2."
+   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 23 Dec 2026 (V5b2 G-Sci reviewer agent (round 1 + delta round 2)). Pass."
   },
   "G-Learn": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "V5b2 G-Learn + G-A11y reviewer agent (round 1 + delta round 2)",
-   "date": "23 Dec 2026",
+   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -382,7 +382,7 @@
     "shows_up": "ok",
     "q4": "ok"
    },
-   "notes": "V5b part 2: no earlier question or why settles a later drill in array order (D-065). Round 1 must-fixes (q3 why, frame texts, q5 before q4, plain wording) applied and re-read in round 2."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 23 Dec 2026 (V5b2 G-Learn + G-A11y reviewer agent (round 1 + delta round 2)). Pass."
   },
   "G-A11y": {
    "result": "pass",
@@ -505,6 +505,31 @@
    "date": "23 Dec 2026",
    "ev": "V5b part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, round 2); status draft → reviewed",
    "by": "Lead engineer · Bio · Build · V5b placenta scenes (part 2)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f3, f4, f5, f6, f7 — marks unchanged (D-122, D-150); no text change",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites only)",
+   "by": "Learning designer · XR11B2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites only)",
+   "by": "Research librarian · XR11B2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
   }
  ],
  "scene": {

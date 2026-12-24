@@ -2314,6 +2314,64 @@ Barton SC, Surani MA, Norris ML. Role of paternal and maternal genomes in mouse 
 - [DOI ↗](https://doi.org/10.1038/311374a0) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/6482961/) · Tier 1 · mouse · © Springer Nature → facts only
 - Dossiers: [ch04-second-week](dossiers/ch04-second-week.md)
 
+### R05qh
+Kanahashi T, Imai H, Otani H, et al. Three-dimensional morphogenesis of the human diaphragm during the late embryonic and early fetal period: Analysis using T1-weighted and diffusion tensor imaging. — *3D scans of human embryos: the two chest–belly canals are open at stage 17 and closed in every embryo scanned at stage 20.*
+- [DOI ↗](https://doi.org/10.1111/joa.13760) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/36053545/) · Tier 1 · human · © Anatomical Society / Wiley (PMC) → facts only
+- Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
+- Cards: E07.05.01
+
+### R05qi
+O'Rahilly R, Müller F. Bidirectional closure of the rostral neuropore in the human embryo. Am J Anat 1989;184:259–68. — *Human embryos: the head-end opening of the neural tube closes from both sides within hours, about a day before the tail-end one.*
+- [DOI ↗](https://doi.org/10.1002/aja.1001840402) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/2756902/) · Tier 1 · human · © Wiley → facts only
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+
+### R05qj
+Nakatsu T, Uwabe C, Shiota K. Neural tube closure in humans initiates at multiple sites: evidence from human embryos and implications for the pathogenesis of neural tube defects. — *Human embryos: the neural tube starts to close at more than one place, and not at the tail end.*
+- [DOI ↗](https://doi.org/10.1007/s004290050332) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/10909899/) · Tier 1 · human · © Springer → facts only
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+
+### R05qk
+Atlas of Human Embryos. — *Section-by-section drawings of human embryos; we use it for when the heart and lung cavities part.*
+- [Web ↗](https://www.ehd.org/classics/gasser_ch7.php) · Tier 1 · human · © Gasser → facts only
+- Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
+
+### R05ql
+Manual of Human Embryology, ch 13: The development of the coelom and diaphragm. — *A classic from 1910 on how the body cavities divide, from human embryos measured by length.*
+- [Web ↗](https://archive.org/details/b3136164x_0001) · Tier 1 · human · Public domain in the US (1910) → facts only
+- Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
+
+### R05qm
+Nonaka S, Yoshiba S, Watanabe D, et al. De novo formation of left-right asymmetry by posterior tilt of nodal cilia. PLoS Biol 2005;3:e268. — *Mouse study: the tiny hairs of the node lean towards the tail end as they spin, which makes the fluid flow left.*
+- [DOI ↗](https://doi.org/10.1371/journal.pbio.0030268) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/16035921/) · Tier 1 · mouse · CC BY 4.0 → facts only (no figure reused)
+
+### R05qn
+Nonaka S, Tanaka Y, Okada Y, et al. Randomization of left-right asymmetry due to loss of nodal cilia generating leftward flow of extraembryonic fluid in mice lacking KIF3B motor protein. — *Mouse study: without the node's tiny hairs, left and right are set at random. We have read only its summary.*
+- [DOI ↗](https://doi.org/10.1016/s0092-8674(00)81705-5) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9865700/) · Tier 1 · mouse · © Cell Press → facts only
+
+### R05qo
+Ueno N, Greene ND. Planar cell polarity genes and neural tube closure. Birth Defects Res C 2003;69:318–24. — *Review of animal work: genes that line cells up in one direction are needed for the neural tube to close.*
+- [DOI ↗](https://doi.org/10.1002/bdrc.10029) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/14745972/) · Tier 1 · mouse, frog, zebrafish · © Wiley → facts only
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+
+### R05qp
+García-Castro MI, Marcelle C, Bronner-Fraser M. Ectodermal Wnt function as a neural crest inducer. Science 2002;297:848–51. — *Bird embryos: a WNT signal from the ectoderm is needed to make neural crest cells.*
+- [DOI ↗](https://doi.org/10.1126/science.1070824) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/12161657/) · Tier 1 · chick · © AAAS → facts only
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+
+### R05qq
+Dockter JL. Sclerotome induction and differentiation. Curr Top Dev Biol 2000;48:77–127. — *Review: signals from the notochord and neural tube turn part of each somite into sclerotome.*
+- [DOI ↗](https://doi.org/10.1016/s0070-2153(08)60755-3) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/10635458/) · Tier 1 · © Elsevier → facts only
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+
+### R05qr
+Ackerman KG, Herron BJ, Vargas SO, et al. Fog2 is required for normal diaphragm and lung development in mice and humans. PLoS Genet 2005;1:58–65. — *Mice and one child: a fault in the FOG2 gene gives an abnormal diaphragm and small lungs.*
+- [DOI ↗](https://doi.org/10.1371/journal.pgen.0010010) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/16103912/) · Tier 1 · human, mouse · CC BY 4.0 → facts only
+
+### R05qs
+Honein MA, Paulozzi LJ, Mathews TJ, et al. Impact of folic acid fortification of the US food supply on the occurrence of neural tube defects. JAMA 2001;285:2981–6. — *US births: neural tube defects fell by 19 % after folic acid was added to flour; other causes may have helped.*
+- [DOI ↗](https://doi.org/10.1001/jama.285.23.2981) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11410096/) · Tier 1 · human · © AMA → facts only
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+
 ### R10
 Moore, Persaud & Torchia, The Developing Human, 10e. — *Second opinion on any book fact; clinical correlates*
 - [Web ↗](https://shop.elsevier.com/books/the-developing-human/moore/978-0-323-31338-4) · Tier 2 · human · © Elsevier → facts only, in our own words
@@ -2323,8 +2381,8 @@ Moore, Persaud & Torchia, The Developing Human, 10e. — *Second opinion on any 
 ### R11
 Schoenwolf et al., Larsen's Human Embryology, 4e. — *A second textbook: where it states the same fact, we give its chapter and page. It dates from 2009, so we do not use it for newer molecular findings.*
 - [Web ↗](https://shop.elsevier.com/books/larsens-human-embryology/schoenwolf/978-0-443-06811-9) · Tier 2 · human · © Elsevier → facts only, in our own words
-- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
-- Cards: E00.01.01, E00.01.04, E00.01.05, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.05.01
+- Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E00.01.01, E00.01.04, E00.01.05, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.05.01, E06.01.01, E06.01.02, E06.01.04, E06.02.01, E06.02.02, E06.02.04, E06.02.05, E06.02.06, E06.03.01, E06.03.02, E06.03.03, E07.01.01, E07.02.01, E07.03.01, E07.05.01, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01
 
 ### R12
 Gilbert, Developmental Biology 6e. — *Mechanisms (signalling, gastrulation movements) — mostly non-human models*

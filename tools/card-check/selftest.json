@@ -1,6 +1,7 @@
 {
  "note": "Broken copies of the base card; each must raise its code (python: check.py --selftest; app: --parity runs the same cases). EDIT: add a case per new rule; `not` = a code the case must not raise (a good locator on a line broken in another way).",
  "base": "E05.01.01",
+ "registry": {"row": "| R05zz | *Test atlas* (Someone A; 1975) · species mouse, frog · url https://example.org/a_b_c.php | Test row | facts only |", "expect": {"url": "https://example.org/a_b_c.php", "species": ["mouse", "frog"], "title": "Test atlas."}},
  "cases": [
   {
    "name": "verb not allowed",

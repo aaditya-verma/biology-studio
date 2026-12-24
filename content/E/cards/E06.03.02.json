@@ -18,21 +18,21 @@
   {
    "id": "f1",
    "text": "Folding takes in more and more endoderm, forming the gut tube.",
-   "cite": "E06.03",
+   "cite": "E06.03 · R11 ch4 p101",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f2",
    "text": "The gut tube has three parts: foregut, midgut and hindgut.",
-   "cite": "E06.03",
+   "cite": "E06.03 · R11 ch4 p101",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f3",
    "text": "The midgut stays joined to the yolk sac by the vitelline duct.",
-   "cite": "E06.03 · R10 ch5 p88",
+   "cite": "E06.03 · R10 ch5 p88, R11 ch4 p101",
    "mark": "✔",
    "where": "main"
   },
@@ -46,14 +46,14 @@
   {
    "id": "f5",
    "text": "The oropharyngeal membrane closes the head end of the foregut and ruptures in week 4.",
-   "cite": "E06.03 · R06 CS11",
+   "cite": "E06.03 · R06 CS11, R11 ch4 p106",
    "mark": "✔✔",
    "where": "main"
   },
   {
    "id": "f6",
    "text": "The cloacal membrane closes the hindgut and breaks down in week 7, opening the anus.",
-   "cite": "E06.03",
+   "cite": "E06.03 · R11 ch4 p106",
    "mark": "✔",
    "where": "main"
   },
@@ -177,8 +177,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -199,14 +199,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 1, batch B)). Pass."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -244,7 +244,7 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 1, batch B)). Pass."
+   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
   },
   "G-A11y": {
    "result": "pass",
@@ -317,6 +317,31 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f1, f2, f3, f5, f6 — marks unchanged (D-122, D-150); no text change",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites only)",
+   "by": "Learning designer · XR11B2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites only)",
+   "by": "Research librarian · XR11B2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
   }
  ]
 }
