@@ -59,6 +59,8 @@
   --chrome:color-mix(in srgb,var(--L0) 88%,transparent); --blur:14px;
   --pill-on:color-mix(in srgb,var(--accent) 16%,transparent);   /* EDIT (D-087): the nav pill behind the current item's icon (with ink label + aria-current, never alone) */
   --focus:3px solid var(--accent);   /* #994774 light / #C77BA2 dark, 3 px (U2) */
+  /* EDIT (V6, D-154): the sliding switch .tgl — on = accent fill + edge, thumb right and bigger; off = L3 + control border, thumb left and small. Never blue (= epiblast, ectoderm, fetal blood) */
+  --tgl-w:52px; --tgl-h:32px; --tgl-on:var(--accent); --tgl-edge:var(--accent-text); --tgl-on-thumb:var(--accent-ink); --tgl-off:var(--L3); --tgl-off-thumb:var(--muted);
   /* EDIT: progress map status looks (W1) — state colours mixed light, so text stays ink; patterns carry the meaning with the word */
   --st-acc:color-mix(in srgb,var(--accent) 10%,var(--surface));   /* owner check = rose: the only tinted status ("look here", yours) */
   /* EDIT: 3D stage background (V1) — always the dark surface D-031 was measured on */
@@ -491,15 +493,8 @@ html.dev-pl .vw-day{flex-wrap:wrap;row-gap:0} html.dev-pl .vw-day>.vw-range{orde
 .vw[data-tab="layers"] [data-sec="layers"],.vw[data-tab="cut"] [data-sec="cut"],.vw[data-tab="view"] [data-sec="view"],.vw[data-tab="about"] [data-sec="about"],.vw[data-tab="debug"] [data-sec="debug"]{display:block}
 .vw-h{display:none;font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 6px}
 .vw-tg{display:flex;flex-wrap:wrap;gap:8px}   /* D-087: ≥ 2× the on-ring (3 px) + room, so neighbouring rings never touch */
-/* toggle = switch (U2): role=switch + aria-checked; off = L3 + control border; on = ink fill + plum ring + ✓ (no plum fill) */
 .vw-t{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);cursor:pointer;font-weight:600;color:var(--ink);max-width:100%}
 .vw-t:hover{background:var(--surface-2)}
-.vw-t[aria-checked="true"]{background:var(--ink);color:var(--L0);border:1px solid var(--ink);outline:2px solid var(--accent-text);outline-offset:1px}   /* D-087: the on-ring = 2 px outline at 1 px offset (3 px, fits the 8 px gap) — was a 4 px box-shadow spread */
-.vw-t[aria-checked="true"]:hover{background:var(--ink)}
-.vw-t[aria-checked="false"]{color:var(--muted);background:var(--L3)}
-.vw-t[aria-checked="false"] .sw{opacity:.35}
-.vw-t[aria-checked="true"]::after{content:"✓"/"";color:var(--L0);font-weight:800}   /* decorative: the name stays the label (G-A11y) */
-.vw-t[aria-checked="true"]:focus-visible{outline:var(--focus);outline-offset:3px}   /* focus = the 3 px focus ring (2.4.7); ink fill + ✓ still say "on" */
 .vw .seg{margin-top:10px}
 html.dev-p.can-back:not(.dock-fold) .vw:not(.inl) .vw-tabs{margin-left:72px}
 html.dev-p .vw:not(.inl) .vw-tabs button{padding:0 8px;min-width:var(--tap)}   /* U3b: the four tabs fit beside the dock on 360–430 px phones at 100 % (were 12 px a side → About scrolled out); big text still scrolls, never wraps */   /* G-Art: the tab row starts right of the floating Back dock (no tab under it at rest) */
@@ -1259,28 +1254,10 @@ html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-sht{grid-column:3;display:
 @media (prefers-reduced-motion:no-preference){.vw-sht svg{transition:transform .2s}}
 html:is(.dev-p,.dev-tp) .vw.fold .vw-sb{display:none}
 html.dev-p .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(220px,50dvh,560px))} html.dev-tp .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(340px,56dvh,900px))}   /* folded: the stage takes the screen down to the day row (13-viewer.js scFoldH) */
-.vw-ops{display:grid;gap:10px}
-.vw-lr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-width:0}
-.vw-ln{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-width:0;flex:1 1 8em;overflow-wrap:break-word}
-.vw .seg.vw-op{margin-top:0;flex:0 1 auto}
-.vw-op button{padding:0 10px;font-size:var(--fs-sm)}
-.vw-lr.off .vw-ln{color:var(--muted)} .vw-lr.off .vw-ln .sw{opacity:.35}
-.vw-ops+.vw-hint{margin-top:8px}
-.vw-sec[data-sec="layers"] .vw-tg{margin-top:12px}
 .vw-panel{position:relative}   /* V4: the screen-reader label list (#vwLblList, .sr = absolute) stays inside the side panel's scroll box — it made the laptop page ~870 px taller than the screen */
 @media (forced-colors:active){.seg button[aria-selected="true"],.seg button[aria-pressed="true"],.seg button[aria-current="true"]{outline:2px solid CanvasText;outline-offset:-4px;text-decoration:underline 3px} .seg button:focus-visible{outline:3px solid Highlight;outline-offset:-3px} .vw-grip span{background:CanvasText}}   /* G-A11y r2: focus still wins over the chosen-step outline; the grip stays visible */   /* V4 (G-A11y): the chosen step / tab stays visible in forced colours (chip + underline are dropped there) */
-/* V4 (G-Art r1): one-line layer rows where the panel allows (tablet + desktop), a full-width even pill on phone portrait, steps stacked when even that can't fit (big text), a Guides sub-heading */
-html:is(.dev-tp,.dev-tl,.dev-d) .vw-lr{gap:4px 8px}
-html.dev-tp .vw-ln{flex:1 0 auto;max-width:100%}   /* tablet portrait: the wide panel fits name + pill on one line (else the pill drops under it — never a mid-word break) */
-html:is(.dev-tp,.dev-tl,.dev-d) .vw-op button{padding:0 8px}
-html:is(.dev-tl,.dev-d) .vw-ops{gap:6px}
-html:is(.dev-p,.dev-pl,.dev-tl,.dev-d) .vw .seg.vw-op{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr)}   /* narrow panels: every row = name over a full-width even pill (consistent rows, G-Art) */
-html .vw .seg.vw-op.stack{display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--r);grid-column:1/-1;flex:1 1 100%}   /* beats the phone 3-column rule */
-.vw-op.stack button{border-radius:var(--r-sm);white-space:normal;text-align:start}
-.vw-sub{font-size:var(--fs-sm);color:var(--ink);margin:12px 0 0;font-weight:600}   /* G-Art r2: one level under the section heads (sentence case, ink, no caps) */
+.vw-sub{font-size:var(--fs-sm);color:var(--ink);margin:12px 0 4px;font-weight:600}   /* G-Art r2: one level under the section heads (sentence case, ink, no caps) */
 html:is(.dev-p,.dev-pl,.dev-tp) .vw:not(.inl) .vw-h{display:block;position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* G-A11y r2 (1.3.1): with tabs the section heads are hidden on screen but stay in the outline (h1 → h2 → h3 Guides) */
-html.dev-tp .vw-ops.wrap .seg.vw-op{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr)}   /* G-Art r2: if any row wraps (big text), every row = name over a full-width even pill */
-html.dev-tp .vw-ops.wrap .vw-ln{flex-basis:100%}
 
 /* ---------- K5 map views (D-114; src/js/22-mapviews.js; design-plan §4.3 + §2): Mosaic · River · Bloom · Metro · Constellation ---------- */
 .bm.bm-v{display:block}
@@ -1743,3 +1720,41 @@ html:is(.d-m,.d-l) .settings{grid-template-rows:auto 1fr} html:is(.d-m,.d-l) .se
 html.dev-d #dbg{top:auto;right:auto;left:calc(var(--rail-w) + 8px);bottom:8px;max-width:min(560px,60vw)}
 /* V5b (D-125 e): segment mode's legend line in the Layers sheet — swatch + name, wraps on narrow sheets */
 .vw-legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 8px}.vw-legend ul{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:0;padding:0}.vw-lg{display:inline-flex;align-items:center;gap:6px}
+/* ── V6 viewer switches (D-154; design-plan §4.6) ── the reusable switch: <button role="switch" aria-checked class="tgl-b"> around <i class="tgl">, or .tgl-row = name + switch, the whole row the button.
+   State = thumb side + thumb size + fill (never colour alone, B3). EDIT: --tgl-* tokens in :root */
+.tgl{display:block;box-sizing:border-box;flex:none;width:var(--tgl-w);height:var(--tgl-h);border-radius:999px;border:2px solid var(--line-strong);background:var(--tgl-off);position:relative}
+.tgl::after{content:"";position:absolute;left:4px;top:50%;width:calc(var(--tgl-h) - 12px);height:calc(var(--tgl-h) - 12px);border-radius:50%;background:var(--tgl-off-thumb);transform:translate(0,-50%)}
+[role=switch][aria-checked="true"]>.tgl{background:var(--tgl-on);border-color:var(--tgl-edge)}
+[role=switch][aria-checked="true"]>.tgl::after{background:var(--tgl-on-thumb);transform:translate(calc(var(--tgl-w) - var(--tgl-h)),-50%) scale(1.2)}
+.tgl-b{display:grid;place-items:center;width:max(var(--tap),calc(var(--tgl-w) + 4px));min-height:var(--tap);padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:var(--r-sm)}
+.tgl-row{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--tap);padding:0 4px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;text-align:start;cursor:pointer;border-radius:var(--r-sm)}
+.tgl-row>.nm{flex:1 1 0;min-width:0;overflow-wrap:break-word}
+.tgl-row[aria-checked="false"]>.sw{opacity:.35}
+html.in-mouse :is(.tgl-b,.tgl-row):hover .tgl{border-color:var(--ink)}
+:is(.tgl-b,.tgl-row):focus-visible{outline:var(--focus);outline-offset:-1px}
+:is(.tgl-b,.tgl-row)[disabled]{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:no-preference){.tgl,.tgl::after{transition:transform .15s,background-color .15s}}
+@media (forced-colors:active){.tgl{border-color:ButtonText;background:ButtonFace} .tgl::after{background:ButtonText} [role=switch][aria-checked="true"]>.tgl{background:Highlight;border-color:Highlight} [role=switch][aria-checked="true"]>.tgl::after{background:HighlightText} :is(.tgl-b,.tgl-row,.vw-ln):focus-visible{outline-color:CanvasText}}
+/* the viewer's layer rows: name (= focus) │ See-through │ Show, one line each; column heads once at the top. Too narrow for a name (big text, a thin strip): the name takes its own line, the switches keep their columns */
+.vw-lay{container-type:inline-size} .vw-ops,.vw-gds{--c-min:calc(var(--tgl-w) + 8px);--c-see:max(var(--c-min),4.75rem);--c-show:max(var(--c-min),3rem)}
+.vw-lh,.vw-lr{display:grid;grid-template-columns:minmax(0,1fr) minmax(var(--c-min),var(--c-see)) minmax(var(--c-min),var(--c-show));align-items:center}
+.vw-lh{font-size:var(--fs-xs);color:var(--muted);text-align:center;padding-bottom:6px;box-shadow:0 1px 0 var(--line)} .vw-lrst{justify-self:start;margin:0 8px 0 0}
+.vw-lr{border-top:1px solid var(--line)} .vw-lr>.tgl-b{justify-self:center}
+.vw-ln{display:flex;align-items:center;gap:8px;min-width:0;min-height:var(--tap);padding:2px 2px 2px 4px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;line-height:1.25;text-align:start;cursor:pointer;border-radius:var(--r-sm)}
+.vw-ln .nm{min-width:0;overflow-wrap:break-word;text-underline-offset:5px} html.in-mouse .vw-ln:hover .nm{text-decoration:underline 1px}
+.vw-ln[aria-pressed="true"] .nm{text-decoration:underline 3px var(--accent-text)!important}
+.vw-ln:focus-visible{outline:var(--focus);outline-offset:-1px}
+.vw-lr.off .vw-ln{color:var(--muted)} .vw-lr.off .vw-ln .sw{opacity:.35}
+.vw-ops>.vw-hint{margin:0;padding-top:8px;border-top:1px solid var(--line)}
+.vw-gds .tgl-row,.vw-srs .tgl-row{border-top:1px solid var(--line);border-radius:0} .vw-gds .tgl-row{padding-right:calc((var(--c-show) - var(--tgl-w)) / 2)}
+.vw-srs .tgl-row:first-child{border-top:0} .vw-sec[data-sec=layers] .vw-legend{margin-bottom:12px}
+.vw-ops,.vw-gds,.vw-srs{max-width:40rem} html.dev-d :is(.vw-lay,.vw-srs){--tgl-w:44px;--tgl-h:26px}   /* mouse rows are 36 px: a smaller switch keeps air between them (G-Art) */
+@container (max-width:19rem){.vw-ops,.vw-gds{--tgl-w:44px;--tgl-h:28px;--c-min:48px;--c-see:max(48px,3rem);--c-show:max(48px,2.1rem)} .vw-ln{gap:6px;padding:2px 0}}   /* a narrow panel (360 px phone, phone landscape, 1024 px tablet): smaller switches, "See-/through" on two lines, the name keeps one line */
+/* the heads stay in view while the rows scroll (G-A11y); --lh-top = what is already stuck above them, --lh-r = the Reset line that may scroll away when stacked. Off at big text on a short window: the rows need the room */
+.vw-lh{--lh-r:0px} html:not(.big-text) .vw-lh{position:sticky;z-index:1;top:calc(var(--lh-top,0px) - var(--lh-r));background:var(--surface)}
+.vw-lh:has(.vw-lrst:focus-visible){--lh-r:0px!important} html.dev-pl .vw-tabs{z-index:2}   /* the tabs cover the Reset line, but never while the keyboard is on it (2.4.11) */
+.vw-panel{--lh-top:calc(var(--top-h) + env(safe-area-inset-top))} html:is(.dev-tl,.dev-d) .vw-panel{--lh-top:calc(4px - var(--pad))} html.dev-pl .vw-panel{--lh-top:var(--tap)}
+.vw-panel :is(.vw-ln,.tgl-b){scroll-margin-top:calc(var(--lh-top) + var(--pad) + 3.5rem)} .vw-panel :is(.vw-lrst,.tgl-row){scroll-margin-top:calc(var(--lh-top) + var(--pad) + 12px)}   /* a focused control is never under the tabs or the heads (2.4.11) */
+/* EDIT: the stack limit = two switch columns + swatch + the longest one-word name (Cytotrophoblast, 7.4rem) */
+@container (max-width:calc(70px + 10.5rem)){.vw-lh{--lh-r:calc(max(var(--tap),2.75rem) + 6px);grid-template-rows:calc(max(var(--tap),2.75rem) + 6px) auto} .vw-lrst{align-self:start} .vw-lh>.vw-lrst,.vw-lr>.vw-ln{grid-column:1/-1} .vw-lh>.vw-lrst+span,.vw-lr>.vw-ln+.tgl-b{grid-column:2}}
+@container (min-width:42rem){.vw-ops:not(:only-child){float:left;width:calc(60% - 12px)} .vw-gds{float:right;width:calc(40% - 12px)} .vw-gds .vw-sub{margin-top:0;min-height:var(--tap);display:flex;align-items:center}}

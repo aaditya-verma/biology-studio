@@ -142,7 +142,18 @@ function appTests(){
      &&scOpVal(S,'c','see')===CONFIG.viewer.seeThrough&&scOpVal(S,'c','solid')===1&&scOpVal(S,'a','see')<SC_SOLID&&CONFIG.viewer.seeThrough<SC_SOLID
      &&scTissue(S.layers[0])&&!scTissue(S.layers[3])&&scOpNow(S,{opac:{a:1}},'a')===1&&scOpNow(S,{},'b')===0.9);
    t('V4 keeps opac on remount',(()=>{const fn=String(scMount);return /setScene\(S,\{[^}]*opac:st\.opac/.test(fn);})());
-   t('V4 strings',['hide','see','solid'].every(k=>typeof STR.vw.op[k]==='string')&&typeof STR.vw.opGroup==='function'&&STR.vw.sheet&&STR.vw.sheetShow&&STR.vw.sheetHide);}
+   t('V6 strings',['see','show','guides','layHint','focusEnd','layReset','layResetDone','focusOff','sheet','sheetShow','sheetHide'].every(k=>typeof STR.vw[k]==='string')&&STR.vw.seeL('Syncytium')==='Syncytium: see-through'&&STR.vw.showL('Syncytium')==='Syncytium: show'&&/Syncytium/.test(STR.vw.focusL('Syncytium')+STR.vw.focusOn('Syncytium')+STR.vw.focusHint('Syncytium')));
+   // V6 (D-154): two switches per layer. S starts a see-through, b + c solid, h hidden; g = a guide; d = a drill-only layer
+   const X={layers:[...S.layers,{id:'h',token:'endo',on:false},{id:'d',token:'ctx',drill:true}]},put=(st,n)=>({layersOn:{...Object.fromEntries(X.layers.map(l=>[l.id,scOn(X,st,l.id)])),...n.on},opac:n.opac,focus:n.focus}),
+     go6=(st,...A)=>A.reduce((s,[k,id])=>put(s,scLayNext(X,s,k,id)),st),lv=st=>['a','b','c','h'].map(i=>scLv(X,st,i)).join(),s0='see,solid,solid,hide';
+   t('V6 levels at the start',lv({})===s0,lv({}));
+   t('V6 See-through: off = Solid, on = see-through, on a hidden layer it also shows it',lv(go6({},['see','a']))==='solid,solid,solid,hide'&&lv(go6({},['see','b']))==='see,see,solid,hide'&&lv(go6({},['see','h']))==='see,solid,solid,see');
+   t('V6 Show brings back the last state',lv(go6({},['see','b'],['show','b']))==='see,hide,solid,hide'&&lv(go6({},['see','b'],['show','b'],['show','b']))==='see,see,solid,hide'&&lv(go6({},['show','h']))==='see,solid,solid,solid');
+   const f1=go6({},['see','c'],['focus','b']),f2=go6(f1,['focus','a']);
+   t('V6 focus: that layer solid, the others see-through; the same name = back',lv(f1)==='see,solid,see,see'&&lv(f2)==='solid,see,see,see'&&lv(go6(f2,['focus','a']))==='see,solid,see,hide'&&go6(f2,['focus','a']).focus===null);
+   t('V6 a switch ends the focus and keeps what is shown',(s=>lv(s)==='see,solid,see,hide'&&s.focus===null)(go6(f1,['show','h'])));
+   t('V6 focus leaves guides + drill-only layers alone',!('g' in scLayNext(X,{},'focus','a').on)&&!('d' in scLayNext(X,{},'focus','a').on)&&!('d' in scLayNext(X,{},'lreset').on));
+   t('V6 Reset = the scene\'s own start values',(s=>lv(s)===s0&&!Object.keys(s.opac).length&&!s.focus)(go6(f2,['see','b'],['lreset'])));}
   // VPZ (D-136): pan + zoom-to-point math — a point under the finger stays put (±1 px), a drag moves the model with it, the clamp keeps ≥ 20 % on the stage
   {const fr={l:-4,r:4,t:2.25,b:-2.25,W:800,H:450},pt=(f,tg,sx,sy)=>[tg[0]+f.l+sx/f.W*(f.r-f.l),tg[1]+f.t-sy/f.H*(f.t-f.b)],sc=(f,k)=>({...f,l:f.l*k,r:f.r*k,t:f.t*k,b:f.b*k});
    let worst=0;for(const [z0,z1,sx,sy] of [[1,2,100,80],[1,4,790,440],[2,1.2,0,0],[3,0.5,400,225],[1,10,650,30]]){const d=vzPivot(fr,z0,z1,sx,sy),f1=sc(fr,z0/z1),w0=pt(fr,[0,0],sx,sy),w1=pt(f1,d,sx,sy),ppu=f1.W/(f1.r-f1.l);worst=Math.max(worst,Math.hypot(w1[0]-w0[0],w1[1]-w0[1])*ppu);}

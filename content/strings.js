@@ -48,7 +48,9 @@ const STR={
     cutLoft:'This view is already a cross-section, so there is no cut to move.',   // EDIT (V5a part 2, owner phone test)
     cutSac:'This view is already cut open, so there is no cut to move.', legend:'Colours:',   // EDIT (V5b): a sac scene; segment mode's legend line (D-125 e)
     heads:{layers:'Layers',cut:'Labels & cut',view:'View',about:'About this scene',debug:'Debug'},
-    op:{hide:'Hidden',see:'See-through',solid:'Solid'}, opGroup:l=>l+': how it shows', opHint:'See-through lets you see the layers under it. Labels behind a layer hide only when it is Solid.',   // V4 (V4.q2)
+    see:'See-through', show:'Show', seeL:l=>l+': see-through', showL:l=>l+': show', focusL:l=>l+': focus',   // EDIT (V6, D-154): the layer rows' two switches; ...L = screen-reader names
+    layHint:'Tap a name to focus it: the other layers turn see-through. Labels behind a layer hide only when it is solid.', focusHint:l=>l+' in focus. Tap its name again to go back.',
+    focusOn:l=>l+' in focus, other layers see-through', focusOff:'Focus off, layers as before', focusEnd:'Focus off', seeShown:l=>l+' shown, see-through', layReset:'Reset layers', layResetDone:'Layers back to the start view',
     guides:'Guides', sheet:'Controls', sheetShow:'Show controls', sheetHide:'Hide controls',   // V4 (V4.q1): the controls sheet on phone + tablet portrait
     labels:'Labels', cut:'Cut', cutAxis:'Cut direction', cutAxes:{x:'Cross-section',y:'Lengthwise'}, cutAt:'Cut position',
     views:{three:'3/4 view',top:'From the back',side:'From the side',cut:'Face the cut',reset:'Reset'},

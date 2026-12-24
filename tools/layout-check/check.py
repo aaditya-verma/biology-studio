@@ -414,6 +414,7 @@ async def run(a):
         # TBF (T17–T20 tablet run): fold kept across a turn, tablet portrait Mosaic 3 across in book order, no stray " · " before chips
         if not a.only or a.only.startswith(("viewer", "map", "card")):
             await tbf_flows(browser, base, report)
+            await v6_flows(browser, base, report)
             await dl2_flows(browser, base, report)
         if not a.only or a.only == "today":   # RBL
             await resize_load_flows(browser, base, report, holds=RESIZE_LOAD_PREVIEW if a.preview else None)
@@ -1323,6 +1324,90 @@ async def dl2_flows(browser, base, report):
         st = await page.evaluate("({d:[...document.querySelectorAll('.d-only')].filter(e=>e.getClientRects().length).length,q:[...document.querySelectorAll('input[type=search]')].filter(e=>e.getClientRects().length).map(e=>e.id),tier:DEV.tier})")
         ok(f"touch shows none of it ({vw}x{vh})", st["d"] == 0 and st["q"] == ["bmq"] and st["tier"] == "", st)
         await ctx.close()
+
+
+async def v6_flows(browser, base, report):
+    """V6 (D-154): the viewer's layer rows — two switches per layer, focus, reset, guides, L + C keys, session state, drills and
+    stills untouched; and the row layout (audit, taps, one line or stacked, never clipped) on the scene with the longest names,
+    which the SCREENS list does not open."""
+    report.setdefault("flows", [])
+
+    def ok(name, cond, info=""):   # failed flows become issues at the end of run()
+        report["flows"].append({"flow": "V6 " + name, "ok": bool(cond), "seen": str(info)[:300]})
+    READY = "window.BOOTED && window.VW_READY===true && document.querySelector('#vw [data-lr]')"
+    LV = "()=>Object.fromEntries([...document.querySelectorAll('#vw [data-lr]')].map(r=>[r.dataset.lr,['focus','see','show'].map(k=>{const b=r.querySelector('[data-vw='+k+']');return (b.getAttribute('aria-checked')||b.getAttribute('aria-pressed'))==='true'?1:0}).join('')]))"
+    ENG = "()=>{const s=SC.eng.state();return {on:s.layersOn,op:s.opac,az:s.az,zoom:s.zoom,day:s.day,cut:s.cut.on}}"
+    ctx = await browser.new_context(viewport={"width": 1280, "height": 800}); page = await ctx.new_page(); errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+    await page.goto(f"{base}?test=1&debug=0#scene=sc-E08.04.02"); await page.wait_for_function(READY, timeout=30000)
+    b = lambda act, lid: f"#vw [data-vw={act}][data-l={lid}]"
+    s0, e0 = await page.evaluate(LV), await page.evaluate(ENG)
+    names = await page.evaluate("[...document.querySelectorAll('#vw [role=switch]')].map(x=>x.getAttribute('aria-label')||x.textContent.trim())")
+    ok("every switch is a role=switch with its own name", "Syncytium: see-through" in names and "Syncytium: show" in names and len(set(names)) == len(names), names)
+    await page.focus(b("see", "syncytium")); await page.keyboard.press("Space"); s1, e1 = await page.evaluate(LV), await page.evaluate(ENG)
+    ok("See-through by keyboard: the layer turns see-through in the 3D, camera + day stay, focus stays", s1["syncytium"] == "011" and 0 < e1["op"]["syncytium"] < 0.6 and (e1["az"], e1["zoom"], e1["day"]) == (e0["az"], e0["zoom"], e0["day"]) and await page.evaluate("document.activeElement.dataset.vw") == "see", [s1, e1])
+    await page.click(b("show", "syncytium")); s2, e2 = await page.evaluate(LV), await page.evaluate(ENG)
+    await page.click(b("show", "syncytium")); s3 = await page.evaluate(LV)
+    ok("Show off hides it, Show on brings back see-through", s2["syncytium"] == "000" and e2["on"]["syncytium"] is False and s3 == s1, [s2, s3])
+    await page.click(b("focus", "cyto")); s4 = await page.evaluate(LV); h4 = await page.evaluate("document.querySelector('#vwLayHint').textContent"); await page.wait_for_timeout(80)
+    say = await page.evaluate("document.querySelector('#vwLive').textContent")
+    ok("a tap on a name: that layer solid, the others see-through, said aloud", s4["cyto"] == "101" and all(v == "011" for k, v in s4.items() if k != "cyto") and "in focus" in h4 and "in focus" in say, [s4, h4, say])
+    await page.evaluate("render()"); await page.wait_for_function(READY, timeout=30000)
+    ok("focus survives a re-render (rotate, theme)", await page.evaluate(LV) == s4)
+    await page.focus(b("see", "core")); await page.evaluate("render()"); await page.wait_for_function(READY, timeout=30000)
+    fk = await page.evaluate("(document.activeElement.dataset.vw||'')+' '+(document.activeElement.dataset.l||'')")
+    ok("keyboard focus stays on its switch after a re-render", fk == "see core", fk)
+    await page.click(b("focus", "cyto"))
+    ok("the same name again = back to the view before", await page.evaluate(LV) == s1, await page.evaluate(LV))
+    await page.click(b("focus", "core")); await page.click("#vw [data-vw=lreset]"); s5, e5 = await page.evaluate(LV), await page.evaluate(ENG)
+    ok("Reset layers = the scene's own start values", s5 == s0 and e5["op"] == {} and e5["on"] == e0["on"], [s5, e5])
+    await page.click(b("show", "core")); await page.click(b("see", "core")); await page.wait_for_timeout(80); say = await page.evaluate("document.querySelector('#vwLive').textContent")
+    ok("See-through on a hidden layer says that it also shows it", "shown, see-through" in say, say)
+    await page.click(b("focus", "cyto")); await page.click(b("see", "core")); await page.wait_for_timeout(80); say = await page.evaluate("document.querySelector('#vwLive').textContent")
+    ok("a switch that ends the focus says so", say == "Focus off", say)
+    mz = await page.evaluate("(()=>{const L=()=>[...document.querySelectorAll('#vw [data-lr] button')].map(x=>x.getAttribute('aria-checked')||x.getAttribute('aria-pressed')).join(),a=L()+JSON.stringify(SC.eng.state().opac);SC.meas=1;document.querySelectorAll('#vw [data-lr] button').forEach(x=>x.click());SC.meas=0;return a===L()+JSON.stringify(SC.eng.state().opac)})()")
+    ok("layer taps are ignored while Measure runs", mz)
+    await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#scene=sc-E08.04.01"); await page.wait_for_function(READY, timeout=30000)
+    s6 = await page.evaluate(LV); await page.click(b("focus", "villi")); await page.click("#vw [data-vw=lreset]"); s7 = await page.evaluate(LV)
+    ok("Reset keeps a layer the scene starts see-through (not all Solid)", s6 == s7 and s6["amnion"] == "011" and s6["blood"] == "011" and s6["plate"] == "001", [s6, s7])
+    await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#scene=sc-E00.01.01"); await page.wait_for_function(READY, timeout=30000)
+    G = "()=>Object.fromEntries([...document.querySelectorAll('#vw [data-vw=layer]')].map(x=>[x.dataset.l,x.getAttribute('aria-checked')+'/'+SC.eng.state().layersOn[x.dataset.l]]))"
+    await page.click(b("layer", "sagittal")); g1 = await page.evaluate(G); await page.click(b("focus", "epiblast")); g2 = await page.evaluate(G)
+    ok("a guide row switches its guide; focus leaves guides alone", g1["sagittal"] == "true/true" and g1["frontal"] == "false/false" and g1 == g2, [g1, g2])
+    await page.focus("#vwStage"); await page.keyboard.press("l"); await page.keyboard.press("c")
+    k = await page.evaluate("({l:SC.labels,la:document.querySelector('[data-vw=labels]').getAttribute('aria-checked'),c:SC.eng.state().cut.on,ca:document.querySelector('[data-vw=cut]').getAttribute('aria-checked'),r:document.querySelector('#vwCut').disabled})")
+    ok("keys L and C move the Labels and Cut switches", k == {"l": False, "la": "false", "c": True, "ca": "true", "r": False}, k)
+    d = await page.evaluate("(()=>{const f=()=>JSON.stringify([SC.eng.state().opac,SC.eng.state().layersOn]),a=f(),u=SC.eng.snapshot({},160,90);return a.length>40&&!!u&&a===f()})()")
+    ok("a still leaves the learner's layers as they were", d)
+    # a focused layer never reaches a card's drill; back in the scene the rows are as they were
+    await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0&fixture=drills#scene=sc-E05.02.01"); await page.wait_for_function(READY, timeout=30000)
+    l0 = await page.evaluate(LV); lid = list(l0)[0]; await page.click(b("focus", lid)); l1 = await page.evaluate(LV)
+    await page.evaluate("location.hash='card=E05.02.01'"); await page.wait_for_function("window.LN_READY==='card=E05.02.01' && window.VW_READY===true", timeout=30000)
+    await page.click("[data-ln=start]"); await page.wait_for_function("window.VW_READY===true && !!SC.drill", timeout=30000)
+    dr = await page.evaluate("({type:SC.drill.type,op:SC.eng.state().opac||{}})")
+    await page.evaluate("location.hash='scene=sc-E05.02.01'"); await page.wait_for_function("!SC.drill && !!document.querySelector('.vw:not(.drill):not(.inl)') && "+READY, timeout=30000); l2 = await page.evaluate(LV)
+    ok("a drill uses the scene's own values, and the learner's focus is back afterwards", not dr["op"] and l1 != l0 and l2 == l1, [dr, l1, l2])
+    ok("no page error", not errs, errs)
+    await ctx.close()
+
+    async def look(vw, vh, touch, text, sc="sc-E08.04.02"):
+        ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=touch, is_mobile=touch)
+        await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
+        page = await ctx.new_page(); await page.goto(f"{base}?test=1&debug=0#scene={sc}"); await page.wait_for_function(READY, timeout=60000); await page.wait_for_timeout(200)
+        r = await page.evaluate("""()=>{const o=[],P=document.querySelector('.vw-ops').getBoundingClientRect(),tap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'));
+          document.querySelectorAll('.vw-ops button').forEach(b=>{const q=b.getBoundingClientRect(),n=b.getAttribute('aria-label')||b.textContent;if(q.width+.5<tap||q.height+.5<tap)o.push('small '+n);if(q.left<P.left-1||q.right>P.right+1)o.push('out '+n);});
+          document.querySelectorAll('.vw-ln .nm').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth)o.push('clipped '+e.textContent);});
+          const H=[...document.querySelectorAll('.vw-lh span')].map(e=>e.getBoundingClientRect()),R=document.querySelector('.vw-lr').querySelectorAll('.tgl');H.forEach((h,i)=>{const t=R[i].getBoundingClientRect();if(Math.abs((h.left+h.right)/2-(t.left+t.right)/2)>6)o.push('head '+i+' off its column');});
+          return {o,h:Math.round(P.height),lh:document.querySelector('.vw-lr').getBoundingClientRect().height|0,audit:layoutAudit()}}""")
+        cov = await page.evaluate("""()=>{const B=[...document.querySelectorAll('[data-sec=layers] button')].filter(b=>b.offsetWidth),o=[];
+          const go=b=>{b.focus();const q=b.getBoundingClientRect();for(const y of [q.top+5,(q.top+q.bottom)/2]){const e=document.elementFromPoint(q.left+q.width/2,y);if(!e||!b.contains(e)){o.push((b.getAttribute('aria-label')||b.textContent.trim())+' '+Math.round(q.top));break;}}};
+          B.forEach(go);B.slice().reverse().forEach(go);return o}""")
+        ok(f"a focused control is never covered ({sc}, {vw}x{vh}, {text} % text)", not cov, cov)
+        if text == 100 and sc == "sc-E08.04.02": ok(f"one line per layer at 100 % text ({vw}x{vh})", r["lh"] <= 56, r["lh"])
+        ok(f"layer rows fit ({sc}, {vw}x{vh}, {text} % text)", not r["o"] and not r["audit"], r)
+        await ctx.close()
+    for vw, vh, touch in [(360, 640, True), (844, 390, True), (820, 1180, True), (1024, 768, True), (1440, 900, False)]:
+        await asyncio.gather(*[look(vw, vh, touch, x) for x in (100, 125, 200)], look(vw, vh, touch, 200 if vh < 700 else 125, "sc-E00.01.01"))
 
 
 async def tbf_flows(browser, base, report):

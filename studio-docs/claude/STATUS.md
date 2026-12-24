@@ -3,9 +3,10 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 24 Dec 2026 · Bio · Fix · S1E03 play files (S1E03L: S1E03 plays in the app, D-153, app v53, T32, lock released). Before: 24 Dec 2026 · Bio · Fix · Today resize before load (RBL done, app v52, lock released). Before: 24 Dec 2026 · Bio · Fix · S1E03 closing title (S1E03T done: new closing title for the S1E03 General, lock released). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E06–E08) (XR11B2 done (Larsen on Ch 6–8: 39 cites, D-151, D-152, app v51), lock released). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) (XR11B1 done, app v50, D-150, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp (R1b done, Lesson v06, app v49, D-149, lock released). Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) (D-148, app v48, T31, lock released). Before: 23 Dec 2026 · Bio · Build · episode tools (EPT: tools take any episode, D-147, S1E08/11/13/15 scripts logged, lock released). Before: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: Aaditya · Bio · Build · V6 viewer switches · 24 Dec 2026, 21:49 IST
+- Build lock: free
 
 ## Now
+- **App v54 — two switches per layer in the 3D viewer (V6, D-154)** (24 Dec): each layer is one line with **See-through** and **Show**, so the list is about 30 % shorter on a phone. Tap a name to see that layer solid and the rest faded; **Reset layers** brings back the scene's start view. Drills, stills and videos are unchanged. G-Eng, G-A11y, G-Art pass (fresh reviewers). **Your turn: T33** (~5 min, phone).
 - **App v53 — S1E03 Notochord plays in the app (S1E03L, D-153)** (24 Dec): Today › Watch and Learn › Ch 5 show **General ▶** (3:09, stops after each idea, two questions) and **Short ▶** (0:52). When a video ends, a card offers what is next: a Short leads to its full episode, then **Up next** in release order (01, 03, 05, 02, 04, 06); nothing starts by itself. A card's *Watch it* now opens the idea that teaches it. G-Learn, G-Eng, G-A11y pass (fresh reviewers). **Your turn: T32** (~5 min, phone).
 - **App v52 — turning or resizing while the app loads no longer breaks Today (RBL)** (24 Dec): the redraw now waits until the app has loaded; a light/dark switch during load had the same fault and is fixed too. Layouts unchanged. The layout check now resizes during load: 500 loads, 0 errors. G-Eng, G-A11y pass. Nothing for you to test.
 - **S1E03 General: the closing title is now "The clue, solved" (S1E03T)** (24 Dec): the old one, "Back to our question", said the same words as the voice. Title data only: voice, pictures and the published Short unchanged. G-Learn, G-A11y, G-Story pass. **The General is now published (S1E03R, 24 Dec), with the Short.** In the app since v53 (S1E03L).
@@ -29,6 +30,7 @@
 - **A commit can no longer leave sources.json stale (PCH, D-137, confirmed)** (21 Dec).
 
 ## Waiting on you
+- **T33** (two switches per layer, ~5 min, phone).
 - **T32** (S1E03 in the app, ~5 min, phone) · **S1E03L.q4** (which video the Notochord card opens; A keep recommended).
 - **T31** (the placenta in 3D, ~8 min, phone; step 1 closes the design gate).
 - **S1E08P.q2–q6**, **S1E13P.q4** (script picks) · **EPT.q2** (test every-2nd-frame rendering?).
@@ -37,12 +39,12 @@
 
 ## Next (in order)
 <!-- next:auto -->
-Schedule (auto · check.py --next · est. from 24 Dec; order fixed, dates move):
-- Lock: V5c [Code] ~25 Dec next → V5d [Code] ~26 Dec → V5e [Code] ~26 Dec → MBL [Code] ~28 Dec
-- GPU: S1E08V [Code] ~26 Dec next → S1E11V [Code] ~27 Dec → S1E13V [Code] ~27 Dec → S1E15V [Code] ~28 Dec
-- You (no lock): H1·T5 [Cowork] ~24 Dec now → H2·T10 [Cowork] ~24 Dec now → K1·T2 [Cowork] ~24 Dec now → +8 more now → GATE [Cowork] ~29 Dec next → S1E05P [Cowork] ~1 Jan → S1E02P [Cowork] ~2 Jan → S1E04P [Cowork] ~2 Jan
-- Critical path: GATE (ends ~29 Dec)
-- Your inputs first: T2 (unblocks 110) · T5 (unblocks 110) · M1.q4 (unblocks 73)
+Schedule (auto · check.py --next · est. from 25 Dec; order fixed, dates move):
+- Lock: V5c [Code] ~26 Dec next → V5d [Code] ~26 Dec → V5e [Code] ~26 Dec → MBL [Code] ~29 Dec
+- GPU: S1E08V [Code] ~27 Dec next → S1E11V [Code] ~27 Dec → S1E13V [Code] ~28 Dec → S1E15V [Code] ~29 Dec
+- You (no lock): H1·T5 [Cowork] ~25 Dec now → H2·T10 [Cowork] ~25 Dec now → K1·T2 [Cowork] ~25 Dec now → +9 more now → GATE [Cowork] ~30 Dec next → S1E05P [Cowork] ~1 Jan → S1E02P [Cowork] ~2 Jan → S1E04P [Cowork] ~2 Jan
+- Critical path: GATE (ends ~30 Dec)
+- Your inputs first: T2 (unblocks 111) · T5 (unblocks 111) · M1.q4 (unblocks 73)
 - Professor (optional, 7): H2b.q1 · K1.q1 · XR11B1.q4
 - Run in: V5c → Code (takes the build lock: changes app or tools, runs the checks, pushes) · S1E08V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
 - Lock: free
