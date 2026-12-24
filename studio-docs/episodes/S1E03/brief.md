@@ -42,7 +42,7 @@
 | i01 Trace it back | Say what the rod was just before it was a rod | G18 |
 | i02 Plate to rod | Put the steps in order | card E05.02.01 (q2) |
 | i03 Foreman, not brick | Say that the notochord signals the spine to form and does not become it | G19 |
-| i04 Back to our question | Say where the last bits are in adults | card E05.02.01 (q1) |
+| i04 The clue, solved | Say where the last bits are in adults | card E05.02.01 (q1) |
 
 ## Fact rules met
 - Every fact line cites E05.02.01 f1–f7 and nothing else.
