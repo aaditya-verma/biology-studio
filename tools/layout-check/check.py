@@ -76,10 +76,12 @@ SCREENS = {
     # L3 episode player (D-127) on the testing-only fixtures (?fixture=player: script.json times, a fake media clock — never real video); last, one reload
     "player-lesson": "ep=S1E01&cut=lesson&t=60", "player-lesson-pause": "ep=S1E01&cut=lesson&idea=i03&at=panel",
     "player-check": "ep=S1E01&cut=lesson&at=check", "player-short": "ep=S1E01&cut=short&t=20", "player-general": "ep=S1E01&cut=general&t=14",
+    # S1E03L: S1E03's three-option Check; the end card (Up next · a Short's full episode)
+    "player-check-mcq": "ep=S1E03&cut=general&at=check", "player-end": "ep=S1E01&cut=general&at=end", "player-end-short": "ep=S1E03&cut=short&at=end",
     # WEN: the Watch entry with every cut published (the fixtures); today + cards above show what is published now
     "today-watch": "today", "cards-watch": "cards",
 }
-PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general")
+PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general", "player-check-mcq", "player-end", "player-end-short")
 WATCH_SCREENS = ("today-watch", "cards-watch")   # in every full run since DL2 (CI limit 120 min)
 REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
 
@@ -401,6 +403,8 @@ async def run(a):
             await learn_flows(browser, base, report)
         if not a.only or a.only.startswith(("card", "drill")):
             await drill_flows(browser, base, report, a.preview)
+        if not a.only or a.only.startswith("player"):   # S1E03L
+            await player_flows(browser, base, report)
         if not a.only or a.only.startswith(("review", "rcard", "rtour", "updates")):
             await review_flows(browser, base, report)
         if not a.only or a.only.startswith(("guide", "rpractice", "review")):   # H2b: the guide rule on 13 sizes (portrait + landscape, 125 %) + the guide's flows
@@ -842,6 +846,48 @@ async def drill_flows(browser, base, report, preview):
     rel = await page.evaluate("({held:SC.ptr.size,az:SC.eng.state().az})")
     ok("drag ends on release (no pointer held, a plain move doesn't turn the model)", rel["held"] == 0 and abs(rel["az"] - az0) < 0.01 and not errs, {**rel, "az0": az0, "errs": errs})
     ok("WebGL context loss: redraws after restore", lost and mid and not st["lost"] and not st["msg"] and n1 > 0.8 * n0 and not errs, {"n0": n0, "n1": n1, **st, "errs": errs})
+    await ctx.close()
+
+
+async def player_flows(browser, base, report):
+    """S1E03L: the end of a video, on the fake clock: the card comes into view (also from full screen), hides on a seek and on Watch again, keeps the transcript line
+    you are on, never comes back on a reopened video, does not wait for a hanging index; every Watch it link opens the idea that teaches its card (real play files)."""
+    ok = lambda name, good, detail=None: (report["flows"].append({"name": "player: " + name, "ok": bool(good)}), good or report["issues"].append({"kind": "flow", "what": "player: " + name + " " + json.dumps(detail), "at": "flow"}))
+    pos = "(()=>{const x=document.querySelector('#plEnd'),r=x.getBoundingClientRect(),a=document.activeElement.getBoundingClientRect();return {on:!x.classList.contains('hidden'),top:r.top,bottom:r.bottom,h:innerHeight,fs:!!document.fullscreenElement,at:document.activeElement.id,ay:a.top,ab:a.bottom};})()"
+    seen = lambda s: s["on"] and s["top"] >= 0 and s["bottom"] <= s["h"] and not s["fs"]
+    async def finish(page):
+        await page.evaluate("plSeek(PL.play.duration-0.05);PL.media.play()")
+        await page.wait_for_function("PL.media.ended", timeout=15000); await page.wait_for_timeout(1300)
+        return await page.evaluate(pos)
+    for vw, vh in [(390, 844), (844, 390), (1000, 700)]:
+        ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=vw < 900, is_mobile=vw < 900)
+        page = await ctx.new_page(); errs = []; page.on("pageerror", lambda e: errs.append(str(e))); at = f" at {vw}x{vh}"
+        url = f"{base}?test=1&debug=0&fixture=player#ep=S1E03&cut=general"
+        await page.goto(url); await page.wait_for_function("window.PL_READY==='ep=S1E03&cut=general'", timeout=30000)
+        await page.evaluate("document.querySelector('#plPlay').focus()"); s = await finish(page)
+        ok("the end card comes into view, focus stays on Play and on screen" + at, seen(s) and s["at"] == "plPlay" and s["ay"] >= 0 and s["ab"] <= s["h"], s)
+        await page.evaluate("plSeek(5)"); s = await page.evaluate(pos); ok("a seek back hides it" + at, not s["on"], s)
+        await page.evaluate("scrollTo(0,0)"); await page.click("[data-pl=fs]"); await page.wait_for_timeout(500); fs = (await page.evaluate(pos))["fs"]; s = await finish(page)
+        ok("full screen ends, then the card is in view" + at, fs and seen(s), {**s, "was_fs": fs})
+        await page.click("[data-pl=again]"); await page.wait_for_timeout(900); s = {**await page.evaluate(pos), "playing": await page.evaluate("!PL.media.paused"), "live": await page.inner_text("#plLive"), "seen": await page.evaluate("(()=>{const r=document.querySelector('#plStage').getBoundingClientRect();return (Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height;})()")}
+        ok("Watch again plays, hides the card and its message, shows the video, Play has focus and is on screen" + at, s["playing"] and not s["live"].strip() and s["seen"] >= 0.5 and not s["on"] and s["at"] == "plPlay" and s["ay"] >= 0 and s["ab"] <= s["h"], s)
+        await page.evaluate("PL.media.pause();plSeek(PL.play.duration-0.05);scrollTo(0,0);window._b=[...document.querySelectorAll('#plTr button')].pop();_b.focus({preventScroll:true});_b.scrollIntoView({block:'center'})"); await page.wait_for_timeout(700)   # the transcript has followed the voice already
+        await page.evaluate("document.documentElement.style.overflowAnchor='none'")   # browsers without scroll anchoring
+        y0 = (await page.evaluate(pos))["ay"]; s = await finish(page)
+        await page.evaluate("plEnd(false)"); await page.wait_for_timeout(200); y2 = (await page.evaluate(pos))["ay"]
+        ok("reading the transcript: the focused line does not move when the card opens or closes" + at, s["on"] and abs(s["ay"] - y0) < 3 and abs(y2 - y0) < 3, {**s, "y0": y0, "closed": y2})
+        ok("no page error" + at, not errs, errs); await ctx.close()
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}); page = await ctx.new_page()
+    await page.goto(f"{base}?test=1&debug=0&fixture=player#ep=S1E03&cut=general"); await page.wait_for_function("window.PL_READY==='ep=S1E03&cut=general'", timeout=30000)
+    await page.evaluate("PL.watch=null;PL.watchP=new Promise(()=>{});0"); await finish(page); await page.wait_for_timeout(900); s = await page.evaluate(pos)
+    ok("a hanging index: the card shows without Up next", s["on"] and "S1E03" in await page.inner_text("#plEndT"), s)
+    await page.evaluate("plEnd(false);plEnd(true);window.PL_READY='';location.hash='#ep=S1E03&cut=general&t=0'"); await page.wait_for_function("window.PL_READY==='ep=S1E03&cut=general&t=0'", timeout=15000); await page.wait_for_timeout(1900)
+    s = await page.evaluate(pos); ok("a reopened video never shows the old end card", not s["on"], s)
+    await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#today"); await page.wait_for_function("window.PL_WATCH===true", timeout=30000)
+    got = await page.evaluate("""plCardMap().then(m=>{const k=state.settings.level,o={};for(const L of ['mbbs','general']){state.settings.level=L;for(const id of Object.keys(m).sort())o[L+' '+id]=plWatchFor(id).idea;}state.settings.level=k;return o;})""")
+    want = {"mbbs E05.01.01": "S1E01.L.i01", "mbbs E05.01.02": "S1E01.L.i02", "mbbs E05.01.03": "S1E01.L.i03", "mbbs E05.01.04": "S1E01.L.i04", "mbbs E05.02.01": "S1E03.G.i02",
+            "general E05.01.02": "S1E01.G.i01", "general E05.01.03": "S1E01.G.i02", "general E05.01.04": "S1E01.G.i03", "general E05.02.01": "S1E03.G.i02"}   # EDIT: when an episode or CONFIG.player.teaches changes
+    ok("Watch it opens the idea that teaches the card, per Level", all(got.get(k) == v for k, v in want.items()), got)
     await ctx.close()
 
 

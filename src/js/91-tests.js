@@ -324,5 +324,24 @@ function appTests(){
       PL.watch=[];box.innerHTML=plEntryHost('today')+plEntryHost('learn','E05');t('watch entry: nothing published = nothing shown',box.querySelectorAll('.hidden').length===2&&!links().length);
       t('watch entry: words for every cut, a chapter for every episode',CONFIG.player.cuts.every(c=>E.cuts[c])&&CONFIG.player.eps.every(e=>CONFIG.learn.groups.includes(CONFIG.player.chapter[e])));
     }finally{PL.watch=keepW;} }
+  t('watch it: CONFIG.player.teaches names an idea of a published episode and a card, or null (no link)',Object.entries(CONFIG.player.teaches).every(([i,c])=>CONFIG.player.eps.includes(i.split('.')[0])&&(c===null||plCardId(c))));
+  // S1E03L (D-153): Up next in release order, the end card, the best Watch it link
+  { const keepW=PL.watch,keepM=PL.cardMap,keepS=JSON.stringify(state.settings),box=document.createElement('div'),A={ep:'S1E01',title:'Gastrulation',cuts:['lesson','general','short']},B={ep:'S1E03',title:'Noto <b>',cuts:['general','short']},Z={ep:'S1E05',title:'Later',cuts:['short']};
+    const end=(p,L,bad)=>{const r=plEndHtml({cards:{core:['E05.02.01']},...p},L,bad);box.innerHTML=r.html;return [...box.querySelectorAll('a')].map(a=>a.getAttribute('href')).join();};
+    try{const O=CONFIG.player.order;t('up next: release order (01 → 03 → 05 → 02 → 04 → 06), every episode in it once',O.join()==='S1E01,S1E03,S1E05,S1E02,S1E04,S1E06'&&CONFIG.player.eps.every(e=>O.filter(x=>x===e).length===1));
+      t('up next: the next published episode; an unpublished one is skipped; none after the newest',plNextEp('S1E01',[A,B]).ep==='S1E03'&&plNextEp('S1E01',[A,Z]).ep==='S1E05'&&plNextEp('S1E03',[A,B])===null&&plNextEp('S1E99',[A,B])===null);
+      state.settings.level='mbbs';t('up next: same cut if it has one, else your Level’s, else the General',plCutFor(B.cuts,'short')==='short'&&plCutFor(A.cuts,'nope')==='lesson'&&plCutFor(B.cuts,'lesson')==='general'&&plCutFor(Z.cuts,'general')==='short');
+      t('end card: a long cut → Up next + its core card; titles escaped',end({episode:'S1E01',cut:'general'},[A,B])==='#ep=S1E03&cut=general,#card=E05.02.01'&&/Up next: Noto <b>/.test(box.querySelector('h2').textContent)&&!box.querySelector('b'),box.innerHTML.slice(0,200));
+      t('end card: a Short → the full episode first, then Up next',end({episode:'S1E01',cut:'short',cards:{}},[A,B])==='#ep=S1E01&cut=lesson,#ep=S1E03&cut=short');
+      t('end card: the newest episode says so; after a failed load it makes no claim',end({episode:'S1E03',cut:'general'},[A,B])==='#card=E05.02.01'&&box.querySelector('h2').textContent===STR.player.end.last&&(end({episode:'S1E03',cut:'general'},[],true),box.querySelector('h2').textContent!==STR.player.end.last));
+      const o=(cut,idea,tier,core)=>({ep:'E',cut,idea,tier,core}),w=L=>{PL.cardMap={x:L};return plWatchFor('x').idea;};
+      t('watch it: the card’s own episode, then your cut, then teaching idea → parts intro → recap; first of the best',w([o('lesson','sup',0,false),o('general','own',0,true),o('general','own2',0,true)])==='own'&&w([o('general','g',0,true),o('lesson','recap',2,true),o('lesson','parts',1,true)])==='parts'&&w([o('lesson','parts',1,true),o('lesson','teach',0,true)])==='teach');
+      {const keep={...PL},hid=['pl','plEnd','plCtl','plStage','plPlay','plLive'].map(i=>document.getElementById(i)).filter(Boolean),rt=ROUTE.name;hid.forEach(e=>{e.dataset.tid=e.id;e.id='';});   // the draw step and its guards; the whole flow (real ended event, full screen, scroll) is player_flows in tools/layout-check/check.py
+       const d=document.createElement('div');d.id='pl';d.innerHTML='<div id="plStage"></div><div id="plCtl"><button id="plPlay"></button></div><section id="plEnd" class="hidden"></section><p id="plLive"></p>';document.body.appendChild(d);const x=d.querySelector('#plEnd'),shown=()=>!x.classList.contains('hidden');
+       try{ROUTE.name='ep';const pf={episode:'S1E01',cut:'general',duration:10,ideas:[],lines:[],checks:[],cards:{core:['E05.01.01']}};Object.assign(PL,{play:pf,ep:'S1E01',el:d,media:null,watch:[A,B],watchBad:false,watchP:Promise.resolve()});
+        plEndDraw(pf);const q=PL.atEnd=true;plEndDraw(pf);const a=shown();plEnd(false);const b=shown();plEndDraw(pf);const c=shown();PL.atEnd=true;plEndDraw({...pf});t('end card: shows at the end, hides after it, never draws late or for another video',q&&a&&!b&&!c&&!shown(),[a,b,c].join());
+       }finally{d.remove();hid.forEach(e=>{e.id=e.dataset.tid;delete e.dataset.tid;});ROUTE.name=rt;Object.keys(PL).forEach(k=>{PL[k]=keep[k];});}}
+      t('route: &at=end is testing only',FLAGS.test?hashOf(parseHash('#ep=S1E03&cut=short&at=end'))==='ep=S1E03&cut=short&at=end':true);
+    }finally{PL.watch=keepW;PL.cardMap=keepM;state.settings=JSON.parse(keepS);} }
   dlog('test',out.filter(x=>!x.ok).length+' failed of '+out.length);return out;
 }

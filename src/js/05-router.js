@@ -39,7 +39,7 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
   if(name==='updates'){const n=+p.get('updates');r.page=n>=1?Math.floor(n):1;}
   if(name==='guide'){const n=+p.get('guide');r.ch=Number.isInteger(n)&&n>=1&&n<=STR.rv.guide.length?n:0;}   // H2b: #guide = where she left off · #guide=4 = chapter 4
   if(name==='ep'){r.id=p.get('ep');if(!r.id||!/^S\d+E\d\d$/.test(r.id))return {name:'lessons',raw:h};const c=p.get('cut');if(CONFIG.player.cuts.includes(c))r.cut=c;   // L3 player (D-127)
-    const i=p.get('idea');if(i&&/^(S\d+E\d\d\.[A-Z]\.)?i\d\d$/.test(i))r.idea=i;const tq=p.get('t');if(tq!=null&&tq!==''&&isFinite(+tq)&&+tq>=0)r.t=+(+tq).toFixed(1);const at=p.get('at');if(FLAGS.test&&(at==='panel'||at==='check'))r.at=at;}
+    const i=p.get('idea');if(i&&/^(S\d+E\d\d\.[A-Z]\.)?i\d\d$/.test(i))r.idea=i;const tq=p.get('t');if(tq!=null&&tq!==''&&isFinite(+tq)&&+tq>=0)r.t=+(+tq).toFixed(1);const at=p.get('at');if(FLAGS.test&&(at==='panel'||at==='check'||at==='end'))r.at=at;}
   if(name==='res'){const v=p.get('res');r.view=RES_TABS.includes(v)?v:'book';const i=p.get('id');if(i&&/^R\d\d[a-z]{0,2}$/.test(i)){r.id=i;if(!v)r.view='research';}}   // SR1 Resources (#res=research&id=R05f)
   if(name==='x'){r.x=p.get('x')||CONFIG.xt.x;r.y=p.get('y')||CONFIG.xt.y;if(p.get('cell'))r.cell=p.get('cell');}
   return r;}

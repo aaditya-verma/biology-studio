@@ -1569,6 +1569,9 @@ html.dev-pl .pl-short .pl-main,html.dev-tl .pl-short .pl-main,html.dev-d .pl-sho
 html .pl-stage{scroll-margin-top:calc(var(--top-h) + 8px)}   /* L3F: scrolled into view (a tap Check), the picture stays clear of the top bar */
 html.dev-p .pl-panel{scroll-margin-bottom:calc(var(--bar-h) + 72px)}   /* clear of the bar and the Back dock */
 html.dev-p #plPaceH{display:none}   /* the hint is in Settings › Study; a short head lets the video + panel fit */
+/* end of a video (S1E03L, D-153): Up next, in the flow under the controls on every class */
+.pl-end{display:flex;flex-direction:column;gap:6px;margin:0;scroll-margin-block:calc(var(--top-h) + 8px) 12px} .pl-end h2{margin:0;font-size:var(--fs-h2)} .pl-end p{margin:0} .pl-end .pl-pacts{margin-top:4px} .pl-end .btn{white-space:normal;text-align:center;max-width:100%}
+html.dev-p .pl-end{scroll-margin-bottom:calc(var(--bar-h) + 72px)}   /* clear of the bar and the Back dock */
 html.dev-p .pl-cuts{gap:6px}
 html.dev-p .pl-cuts .seg button{font-size:var(--fs-sm);padding-inline:10px}
 html.dev-pl .pl-stage{max-height:calc(100dvh - 16px);scroll-margin-top:calc(var(--top-h) + 8px)}

@@ -120,6 +120,7 @@ IDEAS = {"general": [
     dict(id="S1E03.G.i04", frm="G16", to="G20", objective="Say where the last bits of the notochord are in adults.", check_by="E05.02.01", title="The clue, solved"),
 ]}
 RETIRED, SHOTS_RETIRED = [], []
+PANEL_Q = {"general": "How did the notochord form, and what was it for?"}   # EDIT: the pause panel's question when the spoken one has no noun of its own (app text only, play_pack.py; G-Learn, S1E03L)
 VCHECKS = {
   "G18": {"kind": "mcq", "card": "E05.02.01", "q": "q2", "options": ["Flat plate", "Nerve cord", "Ball of cells"], "answer": 0,
           "panel": "What was the rod just before it was a rod?", "why": "The cells first lie inside the endoderm as a flat plate. Then the plate lifts off and rolls into a solid rod."},

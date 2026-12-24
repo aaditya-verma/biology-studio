@@ -440,7 +440,7 @@ const STR={
     right:'Right.', notQuite:'Not quite.', before:(ok,n)=>`Before: ${ok} of ${n} right.`,
     primerT:'Meet the parts — tap one to open its card', skip:'Know these? Skip ▸',
     trT:'Transcript', ready:p=>`Ready to watch ${p}%`, readyHint:'Share of this episode’s cards you have Understood (core cards count double). It never blocks you.',
-    watchIt:'Watch it ▸', watchLead:(ep,c)=>`${ep} · ${c}: opens the idea that teaches this card.`,
+    watchIt:'Watch it ▸', watchLead:(ep,c)=>`${ep} · ${c}: opens the idea that teaches this card.`, watchLeadP:(ep,c)=>`${ep} · ${c}: opens “Meet the parts”, which introduces part of this card.`,
     fixB:'⚑ Something off here?', fixLead:'What looks wrong at this moment? We save the episode, version, time and idea with your note.', fixSend:'Open the feedback form ▸', fixCancel:'Cancel',
     fixNone:'(no note)', fixSent:'Opened the feedback form on GitHub. Send it there.',
     noAuto:'Episodes never start by themselves.', rmNote:'Reduce motion is on: episodes never start by themselves. This episode has no reduced-motion version yet.',
@@ -449,6 +449,11 @@ const STR={
     statsLine:(o,r,rp,ok,n,sk)=>`opened ${o}× · ${r} idea ${r===1?'break':'breaks'} reached · ${rp} ${rp===1?'replay':'replays'} · quick checks ${ok} of ${n} right${sk?' · parts intro skipped':''}`,
     // Watch entry on Today + Learn (WEN)
     entry:{t:'Watch', cuts:{lesson:'Lesson',general:'General',short:'Short'}, row:ep=>`${ep} · Watch`, group:(ep,t)=>`Watch ${ep}${t?': '+t:''}`, btnL:(c,ep,t)=>`${c}: watch ${ep}${t?' '+t:''}`},
+    // End of a video (S1E03L, D-153): Up next in release order; never starts by itself
+    end:{done:(ep,c)=>`${ep} · ${c} finished`, next:t=>`Up next: ${t}`, watch:(c,ep)=>`Watch ${ep} · ${c} ▸`, last:'That was the newest episode', lastLead:'The next episode is still being made.',
+      full:'Now the full episode', fullLead:'The same story, slower, with questions to try.', fullB:c=>`Watch the full episode (${c}) ▸`, then:t=>`After that: ${t}`, again:'Watch again ↺', card:'Check yourself', cardL:'Check yourself: open this episode’s main card',
+      live:(ep,h)=>`${ep} finished. ${h?h+'. ':''}The buttons are below the video.`},
+    vidName:(t,c)=>`${t}, ${c} video`,
     fxBadge:'Test media', fxHint:'Testing only: times from the script, a fake clock, no real video.', fxStage:'Test media — no video (fixture)'},
   // Desktop shell (DL2, D-140; src/js/07-dshell.js + 24-dpanes.js) — EDIT: words only
   dk:{researched:'researched', tdStart:'Start', tdPlan:'Plan and lessons', tdMore:'Watch, next up and the book', card3d:'3D and video', searchShort:'Search', contents:'Contents', scenes:'3D scenes', scenesN:n=>'3D scenes · '+n, collapse:'Collapse sidebar (remembered on this device)', expand:'Expand sidebar', collapseS:'Collapse',

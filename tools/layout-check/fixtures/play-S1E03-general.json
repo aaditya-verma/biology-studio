@@ -1,0 +1,311 @@
+{
+ "spec": 1,
+ "episode": "S1E03",
+ "title": "Notochord",
+ "cut": "general",
+ "version": null,
+ "fixture": true,
+ "question": "How did the notochord form, and what was it for?",
+ "frame": "16:9",
+ "duration": 188.9,
+ "ideas": [
+  {
+   "id": "S1E03.G.i01",
+   "title": "Trace it back",
+   "next_q": "How did cells become a rod?",
+   "objective": "Say what the rod was just before it was a rod.",
+   "check_by": "G18",
+   "from": "G01",
+   "to": "G08",
+   "start": 0.0,
+   "pause_at": 55.1,
+   "end": 55.4
+  },
+  {
+   "id": "S1E03.G.i02",
+   "title": "Plate to rod",
+   "next_q": "What was the rod for?",
+   "objective": "Put the steps in order: in at the node, along the midline, plate, rod.",
+   "check_by": "E05.02.01",
+   "from": "G09",
+   "to": "G12",
+   "start": 55.4,
+   "pause_at": 97.9,
+   "end": 98.2
+  },
+  {
+   "id": "S1E03.G.i03",
+   "title": "Foreman, not brick",
+   "next_q": "So what is our answer?",
+   "objective": "Say that the notochord signals the spine to form and does not become it.",
+   "check_by": "G19",
+   "from": "G13",
+   "to": "G15",
+   "start": 98.2,
+   "pause_at": 131.0,
+   "end": 131.3
+  },
+  {
+   "id": "S1E03.G.i04",
+   "title": "The clue, solved",
+   "next_q": "",
+   "objective": "Say where the last bits of the notochord are in adults.",
+   "check_by": "E05.02.01",
+   "from": "G16",
+   "to": "G20",
+   "start": 131.3,
+   "pause_at": null,
+   "end": 188.9
+  }
+ ],
+ "primer": {
+  "start": 11.1,
+  "end": 25.3,
+  "parts": [
+   {
+    "term": "notochord",
+    "card": "E05.02.01",
+    "line": "G03",
+    "start": 13.9
+   },
+   {
+    "term": "endoderm",
+    "card": "E00.01.04",
+    "line": "G04",
+    "start": 17.1
+   },
+   {
+    "term": "primitive node",
+    "card": "E05.01.02",
+    "line": "G05",
+    "start": 19.9
+   }
+  ]
+ },
+ "checks": [
+  {
+   "line": "G18",
+   "kind": "mcq",
+   "prompt": "Quick check. What came just before the rod: a flat plate, a nerve cord, or a ball of cells?",
+   "options": [
+    "Flat plate",
+    "Nerve cord",
+    "Ball of cells"
+   ],
+   "answer": 0,
+   "why": "The cells first lie inside the endoderm as a flat plate. Then the plate lifts off and rolls into a solid rod.",
+   "cite": "E05.02",
+   "card": "E05.02.01",
+   "panel": "What was the rod just before it was a rod?",
+   "at": 156.9,
+   "reveal_at": 160.6,
+   "region": null
+  },
+  {
+   "line": "G19",
+   "kind": "mcq",
+   "prompt": "And what did the rod do for the spine: turn into it, send it signals, or feed it?",
+   "options": [
+    "Turn into it",
+    "Send signals",
+    "Feed it"
+   ],
+   "answer": 1,
+   "why": "The notochord signals the spine to form. It does not become the bones: in adults only bits of it remain, in the disc cores.",
+   "cite": "E05.02 · E10",
+   "card": "E05.02.01",
+   "panel": "What did the notochord do for the spine?",
+   "at": 173.0,
+   "reveal_at": 176.7,
+   "region": null
+  }
+ ],
+ "lines": [
+  {
+   "id": "G01",
+   "start": 0.0,
+   "end": 10.1,
+   "text": "A spinal disc's soft core holds bits of a rod from the embryo's third week. How did it form, and what was it for?",
+   "idea": "S1E03.G.i01"
+  },
+  {
+   "id": "G02",
+   "start": 11.1,
+   "end": 13.6,
+   "text": "To answer that, meet three parts.",
+   "idea": "S1E03.G.i01"
+  },
+  {
+   "id": "G03",
+   "start": 13.9,
+   "end": 16.8,
+   "text": "The notochord: our rod, along the midline.",
+   "idea": "S1E03.G.i01"
+  },
+  {
+   "id": "G04",
+   "start": 17.1,
+   "end": 19.6,
+   "text": "The endoderm: the embryo's bottom layer.",
+   "idea": "S1E03.G.i01"
+  },
+  {
+   "id": "G05",
+   "start": 19.9,
+   "end": 23.3,
+   "text": "The primitive node: one spot on that midline.",
+   "idea": "S1E03.G.i01"
+  },
+  {
+   "id": "G06",
+   "start": 25.3,
+   "end": 32.0,
+   "text": "Follow the clue back to day eighteen. Here is the rod, cut across: solid right through.",
+   "idea": "S1E03.G.i01"
+  },
+  {
+   "id": "G07",
+   "start": 33.0,
+   "end": 40.1,
+   "text": "Now go back further. No rod yet, just a flat plate of cells, lying inside the endoderm.",
+   "idea": "S1E03.G.i01"
+  },
+  {
+   "id": "G08",
+   "start": 41.6,
+   "end": 53.3,
+   "text": "And before the plate? Cells on the move. They went in at the node and travelled straight towards the head end. So how did they become a rod?",
+   "idea": "S1E03.G.i01"
+  },
+  {
+   "id": "G09",
+   "start": 55.4,
+   "end": 62.1,
+   "text": "Now run it forward. In at the node, along the midline, then flat in the endoderm.",
+   "idea": "S1E03.G.i02"
+  },
+  {
+   "id": "G10",
+   "start": 63.1,
+   "end": 75.7,
+   "text": "Then comes the big move. The plate peels away from the bottom layer and rolls up, like a mat. Unlike a mat, it has no spiral inside: it is solid.",
+   "idea": "S1E03.G.i02"
+  },
+  {
+   "id": "G11",
+   "start": 77.7,
+   "end": 86.1,
+   "text": "Which end is ready first? Our book says the head end, by about day seventeen. The tail end comes later.",
+   "idea": "S1E03.G.i02"
+  },
+  {
+   "id": "G12",
+   "start": 87.1,
+   "end": 96.8,
+   "text": "Newer human evidence gives a different order, and later days. It is on the notochord card. Either way, you get a solid rod.",
+   "idea": "S1E03.G.i02"
+  },
+  {
+   "id": "G13",
+   "start": 98.2,
+   "end": 104.1,
+   "text": "So what was the rod for? Signalling. Its signals help get the spine built.",
+   "idea": "S1E03.G.i03"
+  },
+  {
+   "id": "G14",
+   "start": 105.6,
+   "end": 118.2,
+   "text": "Think of a foreman on a building site: giving directions, but not one of the bricks. The rod has no plan, just signals, and it does not turn into bone.",
+   "idea": "S1E03.G.i03"
+  },
+  {
+   "id": "G15",
+   "start": 119.7,
+   "end": 129.4,
+   "text": "And later? By adulthood only bits are left, in the soft middle of every spinal disc: the nucleus pulposus. That is our clue.",
+   "idea": "S1E03.G.i03"
+  },
+  {
+   "id": "G16",
+   "start": 131.3,
+   "end": 140.5,
+   "text": "So, back to our question. Cells that went in at the node became a rod, and it helped get the spine built.",
+   "idea": "S1E03.G.i04"
+  },
+  {
+   "id": "G17",
+   "start": 141.6,
+   "end": 146.6,
+   "text": "Only traces of that rod are thought to remain, in the discs.",
+   "idea": "S1E03.G.i04"
+  },
+  {
+   "id": "G18",
+   "start": 148.6,
+   "end": 156.6,
+   "text": "Quick check. What came just before the rod: a flat plate, a nerve cord, or a ball of cells?",
+   "idea": "S1E03.G.i04"
+  },
+  {
+   "id": "G18a",
+   "start": 160.6,
+   "end": 163.1,
+   "text": "A flat plate, inside the endoderm.",
+   "idea": "S1E03.G.i04"
+  },
+  {
+   "id": "G19",
+   "start": 165.1,
+   "end": 172.7,
+   "text": "And what did the rod do for the spine: turn into it, send it signals, or feed it?",
+   "idea": "S1E03.G.i04"
+  },
+  {
+   "id": "G19a",
+   "start": 176.7,
+   "end": 180.9,
+   "text": "It sent signals. It did not turn into the bones.",
+   "idea": "S1E03.G.i04"
+  },
+  {
+   "id": "G20",
+   "start": 182.9,
+   "end": 187.9,
+   "text": "Next: can the place a cell goes in decide what it becomes?",
+   "idea": "S1E03.G.i04"
+  }
+ ],
+ "labels": [
+  {
+   "term": "notochord",
+   "t": 13.9
+  },
+  {
+   "term": "primitive node",
+   "t": 19.9
+  },
+  {
+   "term": "nucleus pulposus",
+   "t": 119.7
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [
+   "E05.02.01"
+  ],
+  "support": [
+   "E00.01.04",
+   "E05.01.02"
+  ]
+ },
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": false
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

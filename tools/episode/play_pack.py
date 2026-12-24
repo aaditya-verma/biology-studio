@@ -203,24 +203,29 @@ def pack(script, vchecks, man, mix, timings, overlay, chapters_vtt, cut=None, id
         labels = sorted({((l.get("term") or "").lower(), round(l.get("t_full", l.get("t_in", 0)), 3)) for l in (overlay or {}).get("labels", []) if l.get("term") and not l.get("carry_of")}, key=lambda x: x[1])
     frame = "9:16" if cut == "short" else "16:9"
     play = {"spec": 1, "episode": script.get("episode", EP), "title": script.get("title", ""), "cut": cut, "version": None if fixture else man["version"],
-            "fixture": fixture, "question": question_of(tl), "frame": frame, "duration": round(dur, 3),
+            "fixture": fixture, "question": data_value(script.get("episode", EP), "PANEL_Q", {}).get(cut) or question_of(tl), "frame": frame, "duration": round(dur, 3),
             "ideas": ideas, "primer": primer, "checks": checks, "lines": out_lines, "labels": [{"term": n, "t": t} for n, t in labels],
             "tool": "tools/episode/play_pack.py"}
     # B5: the cards this cut links (primer parts + ideas' check_by cards + Check cards) — core (×2) per the episode brief, the rest support (×1)
     linked = [q["card"] for q in (primer or {}).get("parts", [])] + [d["check_by"] for d in ideas if re.match(r"^E\d\d\.\d\d\.\d\d$", d["check_by"] or "")] + [c["card"] for c in checks]
-    linked = list(dict.fromkeys(linked)); core = [c for c in core_cards() if c in linked]
+    linked = list(dict.fromkeys(linked)); core = [c for c in core_cards(script.get("episode", EP)) if c in linked]   # S1E03L: the packed episode's CORE, not S1E01's
     play["cards"] = {"core": core, "support": [c for c in linked if c not in core]}
     return play, errs
 
 
-def core_cards(episode=EP):
-    """The episode brief's core cards (B5) from the data module's CORE."""
+def data_value(episode, name, default):
+    """One value of the episode's data module (<episode>_data.py); default when the module or the value is missing."""
     import importlib.util
     f = HERE / f"{episode.lower()}_data.py"
     if not f.exists():
-        return []
+        return default
     spec = importlib.util.spec_from_file_location("d", f); D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
-    return list(getattr(D, "CORE", []))
+    return getattr(D, name, default)
+
+
+def core_cards(episode=EP):
+    """The episode brief's core cards (B5) from the data module's CORE."""
+    return list(data_value(episode, "CORE", []))
 
 
 def media_of(man, folder):
@@ -416,6 +421,9 @@ def selftest():
     T.check("ideas fix applied (check_by, next_q)", fx2["ideas"][1]["check_by"] == "C1" and fx2["ideas"][1]["next_q"] == "Q?", fx2["ideas"][1])
     fx, fe = pack(script, vc, None, None, None, None, None, cut="lesson")
     T.check("fixture: _break as pause, made-up box marked fixture", not fe and fx["fixture"] and fx["ideas"][0]["pause_at"] == 18.5 and fx["checks"][0]["region"]["fixture"], fe)
+    s3 = json.loads(json.dumps(script).replace("S1E01", "S1E03").replace('"C1"', '"E05.02.01"')); c3 = pack(s3, None, None, None, None, None, None, cut="lesson")[0]["cards"]
+    T.check("core cards come from the packed episode's own data module (S1E03: E05.02.01)", c3["core"] == ["E05.02.01"] and core_cards("S1E01") != core_cards("S1E03"), c3)
+    T.check("PANEL_Q names the subject when the spoken question does not; else the spoken question", pack(json.loads(json.dumps(s3).replace('"lesson"', '"general"')), None, None, None, None, None, None, cut="general")[0]["question"].startswith("How did the notochord") and play["question"] == "How does that happen?")
     # a full run on files: sha mismatch is refused, then a good run writes play/ + index.json, and a second, different write is refused (H7)
     vid = d / "lesson-v01-720p.mp4"; vid.write_bytes(b"fake video"); (d / "lesson-v01.vtt").write_text("WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.000\nHi\n", encoding="utf-8")
     (d / "lesson-v01.chapters.vtt").write_text(chap, encoding="utf-8")

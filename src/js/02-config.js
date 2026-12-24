@@ -49,9 +49,12 @@ const CONFIG={
   // the video is a GitHub Release asset: host + tag + '/' + file (720p everywhere until 1080p is Measured, L3.q6). ?test=1&fixture=player plays
   // the fixtures (script.json `_break` times, a fake media clock) — never shown as real.
   player:{
-    dir:'content/E/episodes/', eps:['S1E01'], cuts:['lesson','general','short'],
-    chapter:{S1E01:'E05'},                    // EDIT (WEN): the Learn chapter that shows an episode's Watch row; which cuts show = its play/index.json
-    fixtureTitle:'Gastrulation',              // testing only: the title in ?fixture=player (the real one is in play/index.json)
+    dir:'content/E/episodes/', eps:['S1E01','S1E03'], cuts:['lesson','general','short'],
+    order:['S1E01','S1E03','S1E05','S1E02','S1E04','S1E06'],   // EDIT (S1E03L, DSK.q-S1ORDER, D-153): release order — Up next at the end of a video; an episode shows only once it is in `eps` and has a published cut
+    chapter:{S1E01:'E05',S1E03:'E05'},        // EDIT (WEN): the Learn chapter that shows an episode's Watch row; which cuts show = its play/index.json
+    teaches:{'S1E01.L.i03':'E05.01.03','S1E01.L.i04':'E05.01.04','S1E01.G.i03':'E05.01.04','S1E03.G.i01':null},   // EDIT (S1E03L, G-Learn): Watch it — the card an idea teaches, where the card its Check tests is not the one it teaches best; null = links no card (S1E03 idea 1 asks the question, idea 2 answers it)
+    endWait:1500,   // EDIT: ms the end card waits for the list of episodes before it shows without Up next
+    fixtureTitle:{S1E01:'Gastrulation',S1E03:'Notochord'}, fixtureCuts:{S1E03:['general','short']},   // testing only (?fixture=player): titles (the real ones are in play/index.json) + the cuts an episode has fixtures for (none listed = all)
     host:'https://github.com/aaditya-verma/biology-studio/releases/download/',   // EDIT: video host base URL (D-127 a)
     fixture:'tools/layout-check/fixtures/play-%e-%c.json',
     zoom:{max:4, dbl:2, keyStep:0.1, tapMs:320, tapPx:24, dragPx:6},   // EDIT (VPZ, D-136): picture zoom 1×–max · double-tap ×dbl · arrows move keyStep of the frame · double-tap window · a move under dragPx is still a tap

@@ -1,0 +1,84 @@
+{
+ "spec": 1,
+ "episode": "S1E03",
+ "title": "Notochord",
+ "cut": "short",
+ "version": null,
+ "fixture": true,
+ "question": "How did bits of a rod from the embryo end up in a spinal disc?",
+ "frame": "9:16",
+ "duration": 52.5,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 6.3,
+   "text": "How did bits of a rod from the embryo end up in a spinal disc?",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 7.1,
+   "end": 15.1,
+   "text": "Rewind to week three. The rod's cells go in at one spot, then travel straight towards the head end.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 16.1,
+   "end": 22.8,
+   "text": "Next they lie flat: a plate of cells, tucked inside the bottom layer of the embryo.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 24.3,
+   "end": 31.4,
+   "text": "Then the plate peels away and rolls up like a mat, into one solid rod: the notochord.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 32.9,
+   "end": 40.0,
+   "text": "Its job? Sending signals that help get the spine built. But it never turns into the bones.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 41.5,
+   "end": 47.4,
+   "text": "From plate, to rod, to a trace in the core of your spinal discs.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 49.4,
+   "end": 51.5,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [
+  {
+   "term": "notochord",
+   "t": 24.3
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}
