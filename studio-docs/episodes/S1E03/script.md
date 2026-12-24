@@ -56,7 +56,7 @@ Primer (14.2 s): notochord (G03, `E05.02.01`, meso, outlined) · endoderm (G04, 
 
 **Close**
 
-- ▸ **S1E03.G.i04** Back to our question · 57.6 s · objective: Say where the last bits of the notochord are in adults. · check by `E05.02.01`
+- ▸ **S1E03.G.i04** The clue, solved · 57.6 s · objective: Say where the last bits of the notochord are in adults. · check by `E05.02.01`
 - **G16** `2:11` · S14 — So, back to our question. Cells that went in at the node became a rod, and it helped get the spine built.  
   ↳ `E05.02.01#f1` [E05.02] ✔✔; `E05.02.01#f3` [E05.02] ✔✔; `E05.02.01#f5` [E05.02, E05.07] ✔
 - **G17** `2:22` · S15 — Only traces of that rod are thought to remain, in the discs.  

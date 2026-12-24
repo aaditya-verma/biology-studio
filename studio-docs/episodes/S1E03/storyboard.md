@@ -21,7 +21,7 @@
 | S1E03.G.i01 | Trace it back | G01–G08 | S01–S07 | 55.4 s | 0:55 | How did cells become a rod? |
 | S1E03.G.i02 | Plate to rod | G09–G12 | S08–S10 | 42.8 s | 1:38 | What was the rod for? |
 | S1E03.G.i03 | Foreman, not brick | G13–G15 | S11–S13 | 33.1 s | 2:11 | So what is our answer? |
-| S1E03.G.i04 | Back to our question | G16–G20 | S14–S18 | 57.6 s | end | — |
+| S1E03.G.i04 | The clue, solved | G16–G20 | S14–S18 | 57.6 s | end | — |
 
 Primer: 14.2 s, with a 2 s hold at the end.
 

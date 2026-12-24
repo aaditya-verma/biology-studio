@@ -117,7 +117,7 @@ IDEAS = {"general": [
     dict(id="S1E03.G.i01", frm="G01", to="G08", objective="Say what the rod was just before it was a rod.", check_by="G18", title="Trace it back", next_q="How did cells become a rod?"),
     dict(id="S1E03.G.i02", frm="G09", to="G12", objective="Put the steps in order: in at the node, along the midline, plate, rod.", check_by="E05.02.01", title="Plate to rod", next_q="What was the rod for?"),
     dict(id="S1E03.G.i03", frm="G13", to="G15", objective="Say that the notochord signals the spine to form and does not become it.", check_by="G19", title="Foreman, not brick", next_q="So what is our answer?"),
-    dict(id="S1E03.G.i04", frm="G16", to="G20", objective="Say where the last bits of the notochord are in adults.", check_by="E05.02.01", title="Back to our question"),
+    dict(id="S1E03.G.i04", frm="G16", to="G20", objective="Say where the last bits of the notochord are in adults.", check_by="E05.02.01", title="The clue, solved"),
 ]}
 RETIRED, SHOTS_RETIRED = [], []
 VCHECKS = {
