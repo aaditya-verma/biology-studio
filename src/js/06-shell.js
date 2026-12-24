@@ -22,7 +22,7 @@ function themeMode(){return (state&&state.settings.theme)||(()=>{try{return loca
 function applyTheme(){const m=themeMode(),dark=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme=dark?'dark':'light';const meta=$('meta[name=theme-color]');if(meta)meta.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
 function setTheme(m){state.settings.theme=m;state.settings.t=Date.now();try{localStorage.setItem(CONFIG.keys.theme,m);}catch(_){}applyTheme();stSave();render();}
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeMode()==='system'){applyTheme();render();}});}catch(_){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeMode()==='system'){applyTheme();if(DEV.ready)render();}   /* RBL: while loading only the colours change; the first render follows */ });}catch(_){}
 
 /* H2: Reviewer mode adds Review after Cards (6 items, labels shrink like testing mode); testing mode keeps its own nav (Review by address) */
 const rvNavOn=()=>!FLAGS.test&&!!(state&&state.review&&state.review.on);

@@ -411,6 +411,8 @@ async def run(a):
         if not a.only or a.only.startswith(("viewer", "map", "card")):
             await tbf_flows(browser, base, report)
             await dl2_flows(browser, base, report)
+        if not a.only or a.only == "today":   # RBL
+            await resize_load_flows(browser, base, report, holds=RESIZE_LOAD_PREVIEW if a.preview else None)
         # real mode (no ?test): saving survives a reload; Back at home stays in the app (C8)
         report.setdefault("flows", [])
         ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
@@ -1337,6 +1339,109 @@ async def tbf_flows(browser, base, report):
     await ctx.close()
 
 
+RESIZE_LOAD = [   # EDIT (RBL): (name, from, to, touch, class wanted after the resize)
+    ("desktop → narrow", (1440, 900), (700, 900), False, "dev-tp"), ("narrow → desktop", (700, 900), (1440, 900), False, "dev-d"),
+    ("phone turn", (390, 844), (844, 390), True, "dev-pl"), ("tablet turn", (820, 1180), (1180, 820), True, "dev-tl"),
+    ("system light → dark", (1440, 900), None, False, "dev-d"),   # no resize: the device theme flips while the app loads (G-Eng r1)
+]
+RESIZE_LOAD_PREVIEW = ["10-today", "11-bookmap", "saved state"]   # EDIT: --preview holds only these
+# storage held: indexedDB.open answers only after __idbGo() (all scripts are in, boot waits for the saved state)
+IDB_HOLD = """(()=>{const o=IDBFactory.prototype.open;let go;const gate=new Promise(r=>go=r);window.__idbGo=()=>go();window.__idbHit=0;
+  IDBFactory.prototype.open=function(...a){window.__idbHit++;const f={};gate.then(()=>{const q=o.apply(this,a);for(const k of ['success','error','upgradeneeded','blocked'])
+    q.addEventListener(k,e=>{f.error=k==='error'?q.error:null;f.result=k==='error'?undefined:q.result;f.transaction=q.transaction;if(f['on'+k])f['on'+k](e);});});return f;};})()"""
+
+
+async def resize_load_flows(browser, base, report, rounds=1, holds=None, jobs=4):
+    """RBL: resize, turn or flip the system theme WHILE the app loads. Every script after 03-device.js is held back in turn (then the saved state, then the content files);
+    the window changes class while it waits, and only then does it load. No lucky timing: the resize timer has run (the new class is on <html>)
+    before the script is let go. Wanted: the right class at once, no script error, and the finished Today screen passes the audit."""
+    import re
+    report.setdefault("flows", [])
+    names = re.findall(r'<script src="(src/js/[^"?]+)', (ROOT / "index.html").read_text(encoding="utf-8"))
+    names = names[names.index("src/js/03-device.js") + 1:] + ["saved state", "content/E/"]
+    if holds:
+        names = [n for n in names if any(h in n for h in holds)]
+    if not names:
+        raise SystemExit("--hold matches no script")
+    sem, bad, seen = asyncio.Semaphore(jobs), {}, {}
+
+    async def one(name, a, b, touch, want, hold):
+        async with sem:
+            errs, gate, hit = [], asyncio.Event(), asyncio.Event()
+            ctx = await browser.new_context(color_scheme="light", viewport={"width": a[0], "height": a[1]}, screen={"width": a[0], "height": a[1]}, has_touch=touch, is_mobile=touch)
+            try:
+                page = await ctx.new_page()
+                page.on("pageerror", lambda e: errs.append(str(e)))
+                page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                idb = hold == "saved state"
+                if idb:
+                    await ctx.add_init_script(IDB_HOLD)
+                else:
+                    async def wait(route, *_):
+                        hit.set(); await gate.wait(); await route.continue_()
+                    await page.route(lambda u: hold in u, wait)
+                await page.goto(f"{base}{'' if idb else '?test=1&debug=0'}#today", wait_until="commit")   # testing mode keeps no saved state, so that case runs without it
+                if idb:
+                    await page.wait_for_function("window.__idbHit>0", timeout=40000, polling=50)
+                else:
+                    await asyncio.wait_for(hit.wait(), 40)
+                    # the browser asks for files ahead of time: wait until the page itself has reached the held tag, so every file before it has run (G-Eng r1)
+                    await page.wait_for_function("h=>typeof DEV!=='undefined'&&(!h.endsWith('.js')||[...document.scripts].pop().src.includes(h))", arg=hold, timeout=40000, polling=50)
+                if b:
+                    await page.set_viewport_size({"width": b[0], "height": b[1]})
+                    await page.wait_for_function(f"document.documentElement.classList.contains('{want}')", timeout=10000, polling=50)   # the resize timer ran while the file was held
+                else:
+                    await page.emulate_media(color_scheme="dark")
+                    if await page.evaluate("typeof applyTheme==='function'"):   # 06-shell.js has run: its listener must have answered; before that, boot sets the theme
+                        await page.wait_for_function("document.documentElement.dataset.theme==='dark'", timeout=10000, polling=50)
+                early = await page.evaluate("!window.BOOTED")
+                if idb:
+                    await page.evaluate("window.__idbGo()")
+                gate.set()
+                await page.wait_for_function("window.BOOTED && MAPD && MAPD.M && window.PL_WATCH===true && !!document.querySelector('[data-entry] .pl-ebtns')", timeout=40000, polling=50)
+                await page.wait_for_timeout(1300)   # past CONFIG.device.settleMs
+                st = await page.evaluate("({cls:DEV.cls,ready:DEV.ready,screen:document.documentElement.dataset.screen,theme:document.documentElement.dataset.theme,held:DEV.held})")
+                if not early and hold != "content/E/":
+                    errs.append("the app had already started: nothing was held")
+                if st["cls"] != want or not st["ready"] or st["screen"] != "today" or st["theme"] != ("light" if b else "dark"):
+                    errs.append("state " + json.dumps(st))
+                errs += [f"audit {i['kind']}: {i['what']}" for i in await page.evaluate("layoutAudit()")]
+            except Exception as e:
+                errs.append("load " + str(e).split("\n")[0])
+            finally:
+                gate.set()
+                await ctx.close()
+            seen[name] = seen.get(name, 0) + 1
+            if errs:
+                bad.setdefault(name, []).append(f"{hold.split('/')[-1] or hold}: {errs[0][:120]}")
+
+    for r in range(rounds):
+        await asyncio.gather(*(one(*c, h) for c in RESIZE_LOAD for h in names))
+        if rounds > 1:
+            print(f"resize while loading: round {r + 1}/{rounds}, {sum(seen.values())} loads, {sum(map(len, bad.values()))} bad", flush=True)
+    for name, *_ in RESIZE_LOAD:
+        report["flows"].append({"flow": f"RBL resize while loading: {name}, {seen[name]} loads", "ok": not bad.get(name), "seen": str(bad.get(name, ""))[:300]})
+
+
+async def resize_load_only(rounds, holds):
+    """--resize-load N: only the RBL flow, N rounds."""
+    from playwright.async_api import async_playwright
+    srv, base = serve(); report = {}
+    async with async_playwright() as p:
+        kw = {"args": ["--no-sandbox"] + os.environ.get("CHROME_ARGS", "").split()}
+        if os.environ.get("CHROME"):
+            kw["executable_path"] = os.environ["CHROME"]
+        browser = await p.chromium.launch(**kw)
+        await resize_load_flows(browser, base, report, rounds, holds)
+        await browser.close()
+    srv.shutdown()
+    for f in report["flows"]:
+        print("ok " if f["ok"] else "BAD", f["flow"], f["seen"])
+    n = sum(not f["ok"] for f in report["flows"])
+    print(f"{'FAIL' if n else 'PASS'}: resize while loading")
+    return 1 if n else 0
+
+
 async def tracker_flows(browser, base, report, vps):
     """W1: the step page keeps its place on rotate; the Map with Done + Ideas shown has no layout issue on any class."""
     report.setdefault("flows", [])
@@ -1458,10 +1563,16 @@ def main():
     ap.add_argument("--font", help="stress test: render with this font family (e.g. \"DejaVu Sans Mono\") — CI fonts can be wider than yours (V2)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, open nothing")
     ap.add_argument("--selftest", action="store_true", help="run each new audit check (D-087) on its v18 case (must fail) and v19 case (must pass)")
+    ap.add_argument("--resize-load", type=int, metavar="N", help="RBL: only the resize-while-loading flow, N rounds")
+    ap.add_argument("--hold", help="with --resize-load: only these files, comma-separated (e.g. 10-today,11-bookmap)")
     ap.add_argument("--out", default=str(ROOT / "out" / "layout-check"))
     a = ap.parse_args()
     if a.selftest:
         return asyncio.run(selftest())
+    if (a.resize_load is not None and a.resize_load < 1) or (a.hold and a.resize_load is None):
+        ap.error("--resize-load needs 1 round or more; --hold goes with --resize-load N")
+    if a.resize_load and not a.dry_run:
+        return asyncio.run(resize_load_only(a.resize_load, a.hold.split(",") if a.hold else None))
     vps = viewports(a.preview)
     if a.dry_run:
         print(f"{len(vps)} viewports:", ", ".join(f"{w}x{h}->{expected_class(k, w, h)}" for k, w, h in vps))
@@ -1469,6 +1580,8 @@ def main():
             print(f"{len(REAL)} real tablets:", ", ".join(f"{w}x{h} on {sw}x{sh} ({why})->{expected_class(k, w, h, sw, sh)}" for k, w, h, sw, sh, why in REAL))
         print(f"big text {BIG_TEXT} on:", ", ".join(f"{w}x{h}" for k, w, h in BIG))
         print("screens:", ", ".join(SCREENS if not a.only else [a.only]))
+        if a.resize_load or not a.only or a.only == "today":
+            print(f"resize while loading (RBL, Today): {', '.join(c[0] for c in RESIZE_LOAD)}; held: {a.hold or (', '.join(RESIZE_LOAD_PREVIEW) if a.preview else 'every script after 03-device.js, the saved state, the content files')}; rounds: {a.resize_load or 1}")
         return 0
     r = asyncio.run(run(a))
     n = len(r["issues"])

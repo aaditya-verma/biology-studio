@@ -1,9 +1,11 @@
 /* Biology Studio — device + input classes (§8a, RULES C13). Owner doc: build/design-plan.md §2 (class rule, D-087).
    Sets one of dev-p / dev-pl / dev-tp / dev-tl / dev-d, in-touch / in-mouse and (split screen) in-split on <html>, on load, rotate and resize.
    U2 part 2 (D-087): on touch, phone vs tablet comes from the SCREEN's short side (system bars, page zoom and split screen shrink the window,
-   not the device); orientation comes from the window. Changing class never re-renders or reloads: layouts switch in CSS, so place is kept. */
+   not the device); orientation comes from the window. Changing class never re-renders or reloads: layouts switch in CSS, so place is kept.
+   RBL: a resize while the app still loads sets the classes at once, but listeners wait for deviceReady() (99-boot.js) — they use files that load later.
+   Debug: ?debug=device logs each held call; the overlay's device line shows how many were held. */
 'use strict';
-const DEV={cls:'',input:'',split:false,sw:0,sh:0,listeners:[],tier:'',tierListeners:[]};
+const DEV={cls:'',input:'',split:false,sw:0,sh:0,listeners:[],tier:'',tierListeners:[],ready:false,held:0};
 function deviceClass(w,h,fine,sw,sh){  // pure, so the tests and tools/layout-check can call it · w,h = window · sw,sh = screen (default: the window)
   const C=CONFIG.device,land=w>h,win=Math.min(w,h);
   if(fine){   // a mouse/trackpad: desktop windows resize freely, so the window decides (unchanged from A0)
@@ -26,9 +28,14 @@ function deskTier(w,h,ts,fold){const C=CONFIG.desk,e=w/Math.max(1,(ts||1)/C.text
   return {tier:t,cls:o,nav};}
 const DESK_CLS=['d-s','d-m','d-l','d-xs','d-stack','d-short','d-wrap','sb-rail','d-rail'];
 const sideFolded=()=>{try{return localStorage.getItem(CONFIG.keys.sideFold)==='1';}catch(_){return false;}};
+/* RBL: before boot the listeners are skipped, not queued: the first render() paints the bar, panes and cues for the class set by then.
+   EDIT: a new onDevice/onTier listener must not be the only place its part is first drawn. */
+function devTell(L,now,was){if(!DEV.ready){if(!was)return;DEV.held++;dlog('device','loading: class set, redraw left to the first render',was||'—','→',now||'—');return;}
+  L.forEach(f=>{try{f(now,was);}catch(e){console.error(e);}});}
+function deviceReady(){DEV.ready=true;}   // 99-boot.js, once the shell is built and right before the first render
 function deskApply(){const h=document.documentElement,on=DEV.cls==='dev-d',T=deskTier(innerWidth,innerHeight,parseFloat(getComputedStyle(h).fontSize)/16,sideFolded()),was=DEV.tier;
   DESK_CLS.forEach(c=>h.classList.toggle(c,on&&T.cls.includes(c)));DEV.tier=on?T.tier:'';
-  if(was!==DEV.tier){dlog('device','tier',was||'—','→',DEV.tier||'—');DEV.tierListeners.forEach(f=>{try{f(DEV.tier,was);}catch(e){console.error(e);}});}}
+  if(was!==DEV.tier){dlog('device','tier',was||'—','→',DEV.tier||'—');devTell(DEV.tierListeners,DEV.tier,was);}}
 const onTier=f=>DEV.tierListeners.push(f);
 function deviceApply(){
   const fine=matchMedia('(pointer: fine)').matches,hover=matchMedia('(hover: hover)').matches;const sw=screen.width||innerWidth,sh=screen.height||innerHeight;
@@ -38,7 +45,7 @@ function deviceApply(){
   if(cls===DEV.cls&&input===DEV.input&&split===DEV.split){deskApply();return;}
   h.classList.remove('dev-p','dev-pl','dev-tp','dev-tl','dev-d','in-mouse','in-touch');h.classList.add(cls,input);h.classList.toggle('in-split',split);
   const was=DEV.cls;DEV.cls=cls;DEV.input=input;DEV.split=split;deskApply();dlog('device',was||'start','→',cls,input,devLine());
-  DEV.listeners.forEach(f=>{try{f(cls,was);}catch(e){console.error(e);}});
+  devTell(DEV.listeners,cls,was);
 }
 const devLine=()=>DEV.cls+(DEV.tier?' '+DEV.tier:'')+' · screen '+DEV.sw+'×'+DEV.sh+' · window '+innerWidth+'×'+innerHeight+(DEV.split?' · split':'');   // overlay + Settings › Version (D-087)
 const onDevice=f=>DEV.listeners.push(f);

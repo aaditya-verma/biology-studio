@@ -11,6 +11,7 @@ function appTests(){
   const ds=[[937,550,1000,640,'dev-tl',0],[1000,560,1080,640,'dev-tl',0],[900,560,1000,640,'dev-tl',0],[560,900,640,1000,'dev-tp',0],[625,1000,800,1280,'dev-tp',0],
     [640,800,1280,800,'dev-tp',1],[1180,740,820,1180,'dev-tl',0],[740,1100,820,1180,'dev-tp',0],[800,640,800,1280,'dev-tl',1],[390,780,390,844,'dev-p',0],[844,340,844,390,'dev-pl',0],[400,800,1280,800,'dev-tp',1]];
   ds.forEach(([w,h,sw,sh,e,sp])=>t('device '+w+'×'+h+' on screen '+sw+'×'+sh,deviceClass(w,h,false,sw,sh)===e&&deviceSplit(w,h,false,sw,sh)===!!sp,deviceClass(w,h,false,sw,sh)+(deviceSplit(w,h,false,sw,sh)?' split':'')));
+  t('device listeners wait for boot, then run',DEV.ready===true&&(()=>{const h=DEV.held;let n=0;DEV.ready=false;devTell([()=>n++],'a','b');DEV.ready=true;const a=n+(DEV.held===h+1?0:9);devTell([()=>n++],'a','b');DEV.held=h;return a===0&&n===1;})(),'');   // RBL
   t('device mouse narrow window = window rule',deviceClass(500,800,true,1920,1080)==='dev-p'&&!deviceSplit(500,800,true,1920,1080));
   // DL2 (D-140): desktop tiers, the sidebar fold, one search
   { const T=(w,h,ts,f)=>deskTier(w,h,ts||1,!!f),has=(x,c)=>x.cls.includes(c);
