@@ -4236,7 +4236,10 @@
    "decisions": ["D-113", "D-140"],
    "prompt": null,
    "log": "24 Dec 2026 · app v52: a resize, a turn or a light/dark switch while the app loads no longer throws (redraws wait for the first full draw); layout check now resizes during load · G-Eng (r2), G-A11y pass · by Aaditya",
-   "todo": ["Later, a small Fix (older, not from this change): on desktop, text typed in the top search box while saved data loads is wiped at the first draw (src/js/07-dshell.js cmdPaint). Idea: cmdSearchWire copies the box's text into BM.q first", "Not tested: a real phone or tablet turned while loading, a screen reader"],
+   "todo": [
+    "Later, a small Fix (older, not from this change): on desktop, text typed in the top search box while saved data loads is wiped at the first draw (src/js/07-dshell.js cmdPaint). Idea: cmdSearchWire copies the box's text into BM.q first",
+    "Not tested: a real phone or tablet turned while loading, a screen reader"
+   ],
    "inputs": [],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · Today resize before load", "by": "Aaditya", "start": "2026-12-24 16:27", "end": "2026-12-24 18:40", "outcome": "done", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-todayfix, pre-commit hook on; lock lane, no GPU); open run; start HEAD 13f1bd2; full layout check 10,972 checks, 0 issues (in-app 283/283, rotate 21/21, flows 220/220); 500 resize-during-load runs, 0 errors; render-queue selftest pass on its own"}],
@@ -4247,14 +4250,14 @@
    "title": "S1E03 in the app — Notochord",
    "type": "Fix",
    "chat": "Bio · Fix · S1E03 play files",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["S1E03R"],
    "unblocks": [],
    "lock": true,
    "gates": {"G-Eng": "open", "G-Learn": "open", "G-A11y": "open"},
    "check": null,
    "decisions": ["D-099", "D-105", "D-107", "D-123"],
-   "prompt": null,
+   "prompt": "S1E03L S1E03 play files",
    "log": "—",
    "todo": [
     "Tentative (D-099 a): 1 chat to wire the videos + catalog row, 1 kept for a tool or content Fix this episode needs"
@@ -4265,6 +4268,7 @@
     {"id": "S1E03L.q3", "kind": "decide", "ask": "S1E03's General measures about 190.5 s, 0.5 s over target. Accept it?", "asked_in": "Bio · Review · S1 consistency pass", "asked": "2026-12-24", "answer": "Accept and log it (DSK.q-S1LEN). For S1E03R; logged here because that row has an open run. Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null}
    ],
    "est": {"chats": 2},
+   "runs": [{"chat": "Bio · Fix · S1E03 play files", "by": "Aaditya", "start": "2026-12-24 18:52", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-s1e03l, pre-commit hook on; lock lane, away mode, no GPU); open run; start HEAD a1f5bbe"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
