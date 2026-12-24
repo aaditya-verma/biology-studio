@@ -273,8 +273,9 @@ def _loc_ok(loc):
 
 
 def _src_loc_ok(loc):
-    """a source locator: the shared ones, or a textbook's chapter + printed page (R10 ch4 p52 — XR10, D-122)."""
-    return _loc_ok(loc) or bool(re.match(r"^ch\d{1,2} p\d{1,4}$", loc))
+    """a source locator: the shared ones, or a textbook's chapter + printed page (R10 ch4 p52 — XR10, D-122),
+    or its unnumbered introduction (R11 Intro p10 — XR11B1, D-150)."""
+    return _loc_ok(loc) or bool(re.match(r"^(?:ch\d{1,2}|Intro) p\d{1,4}$", loc))
 
 
 def parse_cite(cite):

@@ -18,21 +18,21 @@
   {
    "id": "f1",
    "text": "By the end of week 3 the embryo has three germ layers: ectoderm, mesoderm and endoderm.",
-   "cite": "E05.01 · R05b",
+   "cite": "E05.01 · R05b, R11 ch3 p69",
    "mark": "✔✔",
    "where": "main"
   },
   {
    "id": "f2",
    "text": "Ectoderm is the top (dorsal) layer.",
-   "cite": "E05.01",
+   "cite": "E05.01 · R11 ch3 p71",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f3",
    "text": "Mesoderm is the middle layer, between ectoderm and endoderm.",
-   "cite": "E05.01 · R10 ch4 p66",
+   "cite": "E05.01 · R10 ch4 p66, R11 ch3 p78",
    "mark": "✔",
    "where": "main"
   },
@@ -130,8 +130,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B1 G-Learn reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -150,14 +150,14 @@
     "r2": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 20 Nov 2026 (C1 G-Learn reviewer agent (round 3)). Pass."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B1 G-Sci reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -188,14 +188,14 @@
     "r1": "ok",
     "r2": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 20 Nov 2026 (C1 G-Sci reviewer agent (round 3)). Pass."
+   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B1 G-A11y reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -203,7 +203,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 20 Nov 2026 (C1 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "Delta review: only cites changed since the version passed on 16 Dec 2026 (XR10 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (all 9 cards rendered). Pass."
   }
  },
  "log": [
@@ -301,6 +301,36 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f1, f2, f3 — marks unchanged (D-122, D-150); no text change",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E00–E05)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E00–E05)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites only)",
+   "by": "Learning designer · XR11B1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites only)",
+   "by": "Research librarian · XR11B1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-A11y pass (delta: R11 cites only)",
+   "by": "QA & accessibility · XR11B1 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E00–E05)"
   }
  ]
 }

@@ -1,11 +1,12 @@
-# Status — updated 23 Dec 2026
+# Status — updated 24 Dec 2026
 
-*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp (R1b done, Lesson v06, app v49, D-149, lock released). Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) (D-148, app v48, T31, lock released). Before: 23 Dec 2026 · Bio · Build · episode tools (EPT: tools take any episode, D-147, S1E08/11/13/15 scripts logged, lock released). Before: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
+*(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) (XR11B1 done, app v50, D-150, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp (R1b done, Lesson v06, app v49, D-149, lock released). Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) (D-148, app v48, T31, lock released). Before: 23 Dec 2026 · Bio · Build · episode tools (EPT: tools take any episode, D-147, S1E08/11/13/15 scripts logged, lock released). Before: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: Aaditya · Bio · Fix · R11 incorporate (E00–E05) · 24 Dec 2026, 00:11 IST
+- Build lock: free (released by `Bio · Fix · R11 incorporate (E00–E05)`, 24 Dec 2026, 05:49 IST, before CI green — owner order)
 
 ## Now
+- **App v50 — 24 card facts now also point to a third textbook (XR11B1, D-150)** (24 Dec): Larsen 4e on 9 cards of Ch 5 and Part 0; marks unchanged. 11 of the 35 proposed lines fell because no single page says the whole line. New cards for Ch 9–21 check Moore and Larsen from the start. G-Sci, G-Learn, G-Eng, G-A11y pass. Nothing for you to test.
 - **App v49 — the corrected Lesson plays (R1b done, D-149)** (23 Dec): Lesson v06 shows **Fetus / newborn** at 4:12–4:29 (v05 said "Day 0"); voice and captions unchanged. G-Sci, G-Art, G-Eng pass. Published on F: and the release; S1E01 is finished. **Your turn: T29** (~5 min, phone, on v49).
 - **App v48 — the placenta in 3D (V5b part 2, D-148)** (23 Dec): two new scenes, *Inside the placenta* (month 4 → term) and *The placental membrane* (four layers become two), and five new drills on the Ch 8 cards; tap a structure to see its name; phones show about four labels at a time. G-Sci, G-Learn, G-Eng, G-A11y pass; G-Art passes the pictures and waits only for your phone speed. **Your turn: T31** (~8 min, phone; step 1 first).
 - **The video tools now take any episode (EPT, D-147)** (23 Dec): builder, docs, look ids, render queue, labels, packer, host kit and animatic take `--episode`; S1E01's output is byte-identical. A shot's look id covers only the code that shot uses, so preparing one episode no longer voids another's finished shots. New finals render at 720p (about 2× faster; 1080p by choice per hero shot). A two-shot test episode runs in CI. G-Eng pass (fresh reviewer, 3 rounds). No app change.
@@ -31,16 +32,16 @@
 
 ## Next (in order)
 <!-- next:auto -->
-Schedule (auto · check.py --next · est. from 23 Dec; order fixed, dates move):
-- Lock: XR11B1 [Code] ~24 Dec next → XR11B2 [Code] ~24 Dec → V5c [Code] ~25 Dec → V5d [Code] ~25 Dec
-- GPU: S1E03R [Code] ~26 Dec next → S1E08V [Code] ~27 Dec → S1E11V [Code] ~27 Dec → S1E13V [Code] ~2 Jan
-- You (no lock): H1·T5 [Cowork] ~23 Dec now → H2·T10 [Cowork] ~23 Dec now → K1·T2 [Cowork] ~23 Dec now → +7 more now → GATE [Cowork] ~28 Dec next → S1E05P [Cowork] ~30 Dec → S1E02P [Cowork] ~31 Dec → S1E04P [Cowork] ~31 Dec
-- Critical path: GATE (ends ~28 Dec)
-- Your inputs first: T2 (unblocks 113) · T5 (unblocks 113) · M1.q4 (unblocks 76)
+Schedule (auto · check.py --next · est. from 24 Dec; order fixed, dates move):
+- Lock: XR11B2 [Code] ~25 Dec next → V5c [Code] ~25 Dec → V5d [Code] ~26 Dec → V5e [Code] ~26 Dec
+- GPU: S1E03R [Code] ~27 Dec now → S1E08V [Code] ~27 Dec next → S1E11V [Code] ~28 Dec → S1E13V [Code] ~2 Jan → S1E05V [Code] ~2 Jan
+- You (no lock): H1·T5 [Cowork] ~24 Dec now → H2·T10 [Cowork] ~24 Dec now → K1·T2 [Cowork] ~24 Dec now → +7 more now → GATE [Cowork] ~29 Dec next → S1E05P [Cowork] ~31 Dec → S1E02P [Cowork] ~1 Jan → S1E04P [Cowork] ~1 Jan
+- Critical path: GATE (ends ~29 Dec)
+- Your inputs first: T2 (unblocks 112) · T5 (unblocks 112) · M1.q4 (unblocks 75)
 - Professor (optional, 7): H2b.q1 · K1.q1 · XR11B1.q4
-- Run in: XR11B1 → Code (takes the build lock: changes cards, checkers and docs, runs the checks, pushes) · S1E03R → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Run in: XR11B2 → Code (takes the build lock: changes cards, checkers and docs, runs the checks, pushes) · S1E08V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
 - Lock: free
 <!-- /next:auto -->
-1. Lock lane: **XR11b-1** `Bio · Fix · R11 incorporate (E00–E05)` → **XR11b-2** (Larsen 4e cites; owner, DSK.q-R11) → **C3A → C3B → C3C** (cards, after GATE).
+1. Lock lane: **XR11b-2** `Bio · Fix · R11 incorporate (E06–E08)` (Larsen 4e cites; owner, DSK.q-R11) → **C3A → C3B → C3C** (cards, after GATE).
 2. GPU lane: **S1E03V** `Bio · Build · S1E03 scenes` (prompt in master plan §13) → **S1E03R**; never two GPU steps at once.
 3. No lane: **S1E04P** `Bio · Episode · S1E04 script` (Cowork; prompt in Studio home `handoff\s1e02\README.md`).

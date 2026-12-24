@@ -820,9 +820,9 @@ def selftest(a):
     for case in st["cases"]:
         c = apply_case(base, case)
         codes = sorted({i["code"] for i in card_check(c, c.get("id"), ctx) if i["lvl"] == "E"})
-        ok = case["expect"] in codes
+        ok = case["expect"] in codes and case.get("not") not in codes   # "not": a code this case must not raise (XR11B1)
         bad += not ok
-        print(f"{'✓' if ok else '✗'} {case['name']:<34} expect {case['expect']:<12} got {', '.join(codes) or '—'}")
+        print(f"{'✓' if ok else '✗'} {case['name']:<34} expect {case['expect']:<12}{' not ' + case['not'] if case.get('not') else ''} got {', '.join(codes) or '—'}")
     print(f"{'PASS' if not bad else 'FAIL'}: selftest {len(st['cases']) - bad}/{len(st['cases'])}")
     return 1 if bad else 0
 

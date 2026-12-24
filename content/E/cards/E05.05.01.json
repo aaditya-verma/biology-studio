@@ -39,7 +39,7 @@
   {
    "id": "f5",
    "text": "So the embryo develops head end first.",
-   "cite": "E05.05",
+   "cite": "E05.05 · R11 ch3 p78",
    "mark": "✔",
    "where": "main"
   },
@@ -175,8 +175,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 4, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR11B1 G-Learn reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -198,14 +198,14 @@
     "r2": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round-3 fixes landed: streak and gastrulating glossed at General (q2, q3, m1, r1, r2 clear); General 88/90, longest sentence 25. No why answers a later Check (q4 runs first). Pass."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 4, batch A)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 4, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR11B1 G-Sci reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -237,14 +237,14 @@
     "r1": "ok",
     "r2": "ok"
    },
-   "notes": "Round-3 glosses (streak = groove where cells move in; gastrulating) right and carried by f2/f3; sizes/days carried by f4 (✔✔ Tbl 6.4, Fig 6.1 · R06, R08). Nothing left."
+   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 4, batch A)). Pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "agent": "XR11B1 G-A11y reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -252,7 +252,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Day drill q4 alt 22 words, describes shape and size, no day given; other checks mcq. No colour-only cues. Audit: no findings."
+   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (all 9 cards rendered). Pass."
   }
  },
  "log": [
@@ -455,6 +455,36 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f5 — marks unchanged (D-122, D-150); no text change",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E00–E05)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci, G-A11y)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E00–E05)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites only)",
+   "by": "Learning designer · XR11B1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites only)",
+   "by": "Research librarian · XR11B1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-A11y pass (delta: R11 cites only)",
+   "by": "QA · XR11B1 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E00–E05)"
   }
  ]
 }

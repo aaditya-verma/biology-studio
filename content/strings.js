@@ -405,7 +405,7 @@ const STR={
       '⚑':'The book and newer research differ. Usually the card gives the book’s answer (the exam answer), with the newer evidence under More. Some cards give the newer answer; then the book’s answer, the one for exams, is under More. We record why.',
       '✚':'Beyond the book: depth from a Tier 1 source, shown only under More (or at the deepest level); the Research view labels it "beyond the book". When the evidence is not from humans, the line names the species.','≈':'Not yet cited or not sure. A card with this mark stays a draft.',
       'ⓘ':'How the app works — on guide cards only, not science.'},
-    citeHow:'How to read a cite: [E05.02 · R06 CS6] = book section E05.02, checked against source R06 at Carnegie stage 6. [E05.01 · R10 ch4 p52] = the same fact is also in textbook R10, chapter 4, page 52 (its own chapter numbers). Tap a section to open it in the Book map, or a source to see what it is.'},
+    citeHow:'How to read a cite: [E05.02 · R06 CS6] = book section E05.02, checked against source R06 at Carnegie stage 6. [E05.01 · R10 ch4 p52, R11 ch3 p78] = the same fact is also in two other textbooks: R10, chapter 4, page 52, and R11, chapter 3, page 78 (their own chapter numbers). Tap a section to open it in the Book map, or a source to see what it is.'},
   // K5 map views (D-114; src/js/22-mapviews.js)
   mv:{views:{chapter:'Chapters',week:'By week',layer:'By layer'}, tabsL:'Book map or Explore', tabMap:'Map', tabExplore:'Explore', exploreL:'Explore view', detail:'Details',
     st:{due:'Due',mast:'Mastered',prog:'In progress',none:'Not started'},

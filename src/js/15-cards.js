@@ -40,7 +40,7 @@ const cRefs=s=>[...String(s).matchAll(REF_RX())].flatMap(m=>m[1].split(',').map(
 /* ---------- citations (card-spec §4; tools/card-check/citations.py) ---------- */
 const SEC_RX=/^(E\d\d)(?:\.(\d\d))?(?:\s+(.+))?$/, SRC_RX=/^(R\d\d[a-z]{0,2})(?:\s+(.+))?$/;
 const locOk=l=>l==null||/^(CC|MR|Tbl \d+\.\d+|Fig \d+\.\d+|CS\d{1,2}(?:[–-]\d{1,2})?|p \d+)$/.test(l);
-const srcLocOk=l=>locOk(l)||/^ch\d{1,2} p\d{1,4}$/.test(l);   // a textbook's chapter + printed page (R10 ch4 p52 — XR10, D-122)
+const srcLocOk=l=>locOk(l)||/^(?:ch\d{1,2}|Intro) p\d{1,4}$/.test(l);   // a textbook's chapter + printed page (R10 ch4 p52 — XR10, D-122) or its unnumbered introduction (R11 Intro p10 — XR11B1, D-150)
 function parseCite(cite){
   if(typeof cite!=='string'||!cite.trim())throw new Error('empty citation');
   const c=cite.trim().replace(/^\[+|\]+$/g,'').trim();

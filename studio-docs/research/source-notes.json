@@ -7,6 +7,7 @@
   "R06": "The standard definition of the 23 Carnegie stages of the human embryo.",
   "R07": "An anatomy ontology: which structure develops from which, and at what stage. We use it to link concepts in the Book map.",
   "R08": "The museum that holds the Carnegie embryo collection; its stage table gives the length and age range for each stage.",
+  "R11": "A second textbook: where it states the same fact, we give its chapter and page. It dates from 2009, so we do not use it for newer molecular findings.",
   "R30": "India's medical curriculum for anatomy; we tag each concept with the competency codes it covers."
  }
 }

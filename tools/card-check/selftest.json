@@ -1,5 +1,5 @@
 {
- "note": "Broken copies of the base card; each must raise its code (python: check.py --selftest; app: --parity runs the same cases). EDIT: add a case per new rule.",
+ "note": "Broken copies of the base card; each must raise its code (python: check.py --selftest; app: --parity runs the same cases). EDIT: add a case per new rule; `not` = a code the case must not raise (a good locator on a line broken in another way).",
  "base": "E05.01.01",
  "cases": [
   {
@@ -1345,6 +1345,29 @@
     "facts.0.cite": "E05.01 · R10 ch4"
    },
    "expect": "E-cite"
+  },
+  {
+   "name": "introduction locator on a book section (XR11B1)",
+   "set": {
+    "facts.0.cite": "E05.01 Intro p10"
+   },
+   "expect": "E-cite"
+  },
+  {
+   "name": "introduction locator without its page (XR11B1)",
+   "set": {
+    "facts.0.cite": "E05.01 · R11 Intro"
+   },
+   "expect": "E-cite"
+  },
+  {
+   "name": "✔✔ on R11 Intro p10 alone: the locator parses, the mark fails (XR11B1)",
+   "set": {
+    "facts.0.cite": "E05.01 · R11 Intro p10",
+    "facts.0.mark": "✔✔"
+   },
+   "expect": "E-mark",
+   "not": "E-cite"
   },
   {
    "name": "✔✔ on a Tier 2 textbook alone (XR10)",
