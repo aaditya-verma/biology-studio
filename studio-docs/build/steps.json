@@ -5,7 +5,7 @@
  "owner": "Aaditya",
  "collaborator": "Professor",
  "calendar": {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "off": [], "note": "Your time for chats per day, Mon…Sun, in minutes (EDIT; W2.q1). Dates are estimates: they move with today, status and runs."},
- "queue": ["S1E03P", "DL2F", "R1b", "L3F3", "EPT", "S1E03V", "S1E03R", "S1E03T", "V5b", "XR11B1", "XR11B2", "C3A", "C3B", "C3C", "W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "OWA", "LTT", "WEN", "L3F", "DL2", "GATE", "K3", "K4", "V5a", "V5c", "V5d", "V5e", "W5b", "S1E03L", "S1E05P", "S1E05V", "S1E05R", "S1E05L", "S1E02P", "S1E02V", "S1E02R", "S1E02L", "S1E04P", "S1E04V", "S1E04R", "S1E04L", "S1E06P", "S1E06V", "S1E06R", "S1E06L", "S1E07P", "S1E07V", "S1E07R", "S1E07L", "S1E08P", "S1E08V", "S1E08R", "S1E08L", "S1E09P", "S1E09V", "S1E09R", "S1E09L", "S1E09M", "S1E10P", "S1E10V", "S1E10R", "S1E10L", "S1E11P", "S1E11V", "S1E11R", "S1E11L", "S1E11M", "S1E12P", "S1E12V", "S1E12R", "S1E12L", "S1E13P", "S1E13V", "S1E13R", "S1E13L", "S1E13M", "S1E14P", "S1E14V", "S1E14R", "S1E14L", "S1E15P", "S1E15V", "S1E15R", "S1E15L", "S1E16P", "S1E16V", "S1E16R", "S1E16L", "S1E17P", "S1E17V", "S1E17R", "S1E17L", "S1E18P", "S1E18V", "S1E18R", "S1E18L", "S1E18M", "S1E19P", "S1E19V", "S1E19R", "S1E19L"],
+ "queue": ["S1E03P", "DL2F", "R1b", "L3F3", "EPT", "S1E03V", "S1E03R", "S1E03T", "RBL", "V5b", "XR11B1", "XR11B2", "C3A", "C3B", "C3C", "W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "OWA", "LTT", "WEN", "L3F", "DL2", "GATE", "K3", "K4", "V5a", "V5c", "V5d", "V5e", "W5b", "S1E03L", "S1E05P", "S1E05V", "S1E05R", "S1E05L", "S1E02P", "S1E02V", "S1E02R", "S1E02L", "S1E04P", "S1E04V", "S1E04R", "S1E04L", "S1E06P", "S1E06V", "S1E06R", "S1E06L", "S1E07P", "S1E07V", "S1E07R", "S1E07L", "S1E08P", "S1E08V", "S1E08R", "S1E08L", "S1E09P", "S1E09V", "S1E09R", "S1E09L", "S1E09M", "S1E10P", "S1E10V", "S1E10R", "S1E10L", "S1E11P", "S1E11V", "S1E11R", "S1E11L", "S1E11M", "S1E12P", "S1E12V", "S1E12R", "S1E12L", "S1E13P", "S1E13V", "S1E13R", "S1E13L", "S1E13M", "S1E14P", "S1E14V", "S1E14R", "S1E14L", "S1E15P", "S1E15V", "S1E15R", "S1E15L", "S1E16P", "S1E16V", "S1E16R", "S1E16L", "S1E17P", "S1E17V", "S1E17R", "S1E17L", "S1E18P", "S1E18V", "S1E18R", "S1E18L", "S1E18M", "S1E19P", "S1E19V", "S1E19R", "S1E19L"],
  "surfaces": {"on": ["Code", "Cowork", "split"], "traits": ["tests", "connectors", "artifacts", "owner"], "rules": [{"if": {"uses": "prof"}, "on": ["Cowork", "Code"], "warn": ["Code"], "why": "the Professor's chats: Cowork by default, Code allowed with a warning (W3.q1)"}, {"if": {"uses": "gpu"}, "on": "Code", "hard": true, "why": "renders on the laptop GPU: desktop app with the laptop shell on"}, {"if": {"trait": "tests"}, "on": "Code", "hard": true, "why": "runs the tests and repo tools"}, {"if": {"files_over": 15}, "on": "Code", "hard": true, "why": "touches more than 15 files"}, {"if": {"lock": true}, "on": "Code", "hard": true, "why": "takes the build lock: changes app or tools, runs the checks, pushes"}, {"if": {"trait": "connectors"}, "on": "Cowork", "split": true, "why": "needs connectors (PubMed, Drive, GitHub web, …)"}, {"if": {"trait": "artifacts"}, "on": "Cowork", "split": true, "why": "makes or reads an artifact or design canvas"}, {"if": {"trait": "owner"}, "on": "Cowork", "split": true, "why": "an owner check or review with you"}, {"if": {"type": ["Build", "Fix", "Content", "Episode"]}, "on": "Code", "why": "edits repo files and runs the validators before the commit (a tie goes to Code — W3 answer 2)"}, {"if": {"type": ["Research", "Ideation", "Review"]}, "on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough (a tie goes to Cowork — W3 answer 2)"}], "note": "Where each chat runs (W3 D-080, W3F). Code · Cowork · split (a Code part + a Cowork part joined by run.handoff). The first matching rule gives the suggestion; a `hard` rule (GPU, tests, > 15 files, the lock) makes Code required — Cowork is then an error; a hard rule + a `split` rule (connectors, artifacts, owner) → split. `warn` = allowed but warned (the Professor on Code). Steps add `traits`/`files` to their `run` so the rules can see them. EDIT here; check.py --write fills a missing `run`."},
  "steps": [
   {
@@ -1880,7 +1880,7 @@
    "chat": "Bio · Build · DL2 desktop shell",
    "status": "owner check",
    "needs": ["DL1"],
-   "unblocks": ["DL2F"],
+   "unblocks": ["DL2F", "RBL"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
    "check": {"id": "T27", "state": "open"},
@@ -4220,6 +4220,26 @@
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · S1E03 closing title", "by": "Aaditya", "start": "2026-12-24 12:43", "end": "2026-12-24 16:24", "outcome": "done", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-s1e03title, pre-commit hook on; lock lane, no GPU); open run 4a85d14; start HEAD 0a6d522; 41 of 41 local CI steps pass; full layout check 10,972 checks, 0 issues (in-app 282/282, rotate 21/21, flows 215/215, selftest 64/64)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes the episode's title data, runs the checks, pushes"}
+  },
+  {
+   "id": "RBL",
+   "title": "Resize before load — turning or resizing while the app loads never throws",
+   "type": "Fix",
+   "chat": "Bio · Fix · Today resize before load",
+   "status": "in progress",
+   "needs": ["DL2"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open", "G-A11y": "open"},
+   "check": null,
+   "decisions": ["D-113", "D-140"],
+   "prompt": null,
+   "log": "—",
+   "todo": [],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · Today resize before load", "by": "Aaditya", "start": "2026-12-24 16:27", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-todayfix, pre-commit hook on; lock lane, no GPU); open run; start HEAD 13f1bd2"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes app and layout check, runs the checks, pushes"}
   },
   {
    "id": "S1E03L",
