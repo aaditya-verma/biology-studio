@@ -1,7 +1,17 @@
 {
  "note": "Broken copies of the base card; each must raise its code (python: check.py --selftest; app: --parity runs the same cases). EDIT: add a case per new rule; `not` = a code the case must not raise (a good locator on a line broken in another way).",
  "base": "E05.01.01",
- "registry": {"row": "| R05zz | *Test atlas* (Someone A; 1975) · species mouse, frog · url https://example.org/a_b_c.php | Test row | facts only |", "expect": {"url": "https://example.org/a_b_c.php", "species": ["mouse", "frog"], "title": "Test atlas."}},
+ "registry": {
+  "row": "| R05zz | *Test atlas* (Someone A; 1975) · species mouse, frog · url https://example.org/a_b_c.php | Test row | facts only |",
+  "expect": {
+   "url": "https://example.org/a_b_c.php",
+   "species": [
+    "mouse",
+    "frog"
+   ],
+   "title": "Test atlas."
+  }
+ },
  "cases": [
   {
    "name": "verb not allowed",
@@ -1032,6 +1042,48 @@
       "Ectoderm"
      ],
      "alt": "A lengthwise cut with two pins in the lower layers."
+    }
+   },
+   "expect": "E-check"
+  },
+  {
+   "name": "drill moves a pair cut",
+   "set": {
+    "checks.2": {
+     "id": "q3",
+     "prompt": "Drill.",
+     "why": "Because.",
+     "tests": "objective",
+     "type": "label",
+     "show": {
+      "day": 22,
+      "cut": {
+       "axis": "x",
+       "at": 0,
+       "on": true,
+       "pair": 12
+      }
+     },
+     "pins": [
+      {
+       "at": "neural-cut",
+       "answer": 0
+      },
+      {
+       "at": "notochord-cut",
+       "answer": 1
+      }
+     ],
+     "options": [
+      "Neural fold",
+      "Notochord",
+      "Somite"
+     ],
+     "alt": "A cross-section with two pins."
+    },
+    "scene": {
+     "id": "sc-E06.01.02",
+     "day": 16
     }
    },
    "expect": "E-check"

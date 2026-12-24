@@ -15,6 +15,8 @@
    organ's segments.json entry (S._organ, attached by the viewer); `sac` part — the loft outline format in the cut plane [x, z], each outline revolved
    about z (shells cut open on y = 0) or extruded across it as a slab (sacShapes(), shared with the tests; scene-check mirrors it); `villi` part —
    instanced tufts rooted along a stretch of a sac/loft outline (villiRoots(), shared with the tests + scene-check's count).
+   V5c: `neural` + `somites` parts — the neural plate rolled into the tube by its fusion fronts, the pairs beside it (neuroState(), neuralSection(),
+   somiteAt(), shared with the tests); a cut fixed at one somite pair (`cut.pair`); loose cells (crest, sclerotome) as instanced spheres (addCells()).
    EDIT: lights + materials in makeRenderer(); pattern drawings in PATTERNS; budgets in CONFIG.viewer (02-config.js). */
 import * as THREE from '../../lib/three-r170/three.module.min.js';
 
@@ -388,6 +390,173 @@ function treeGeo() {   // V5b part 2: a villous tree along +y, length 1 — stem
   return TREE;
 }
 
+/* ---------- neural + somites (spec §6, V5c): the back from above. `neural` rolls the neural plate into the tube: every cross-section is a band of fixed
+   width (the plate's) whose total bend runs from `fold` (open) to a full circle (closed), so the same tissue is plate, valley and tube. Where it is closed
+   is set by the fusion fronts: the neck site (both ways) and the second site at the front end (backwards only), each held back until its pair count.
+   `somites` lays the pairs beside it, always `gap` clear of the widest point of the tube. One state for both: neuroState(). ---------- */
+export function pairCount(scene, day) {   // eased between keys; 0 until `start_day` (the first pair never shows early)
+  const s = keyState(scene, day), M = scene.parts.find(p => p.kind === 'somites'), n = s.params.pairs || 0, t = M && M.start_day;
+  if (!(t > s.a.day && t < s.b.day)) return n;
+  const pa = keyState(scene, s.a.day).params.pairs || 0, pb = keyState(scene, s.b.day).params.pairs || 0;
+  return lerp(pa, pb, smooth((s.day - t) / (s.b.day - t)));
+}
+export function neuroState(scene, day) {
+  const N = scene.parts.find(p => p.kind === 'neural') || {}, M = scene.parts.find(p => p.kind === 'somites') || {}, ks = keyState(scene, day), p = ks.params, L = p.length_units, pairs = pairCount(scene, day);
+  const cd = N.crest_start_day; if (cd > ks.a.day && cd < ks.b.day) p.crest = lerp(keyState(scene, ks.a.day).params.crest ?? 0, keyState(scene, ks.b.day).params.crest ?? 0, smooth((day - cd) / (ks.b.day - cd)));   // no crest cell before this day inside its step
+  const pairX = i => (p.som_first - 0.5) * L - (i - 1) * p.som_pitch, sOf = x => x / L + 0.5;
+  const n1 = N.site_min_pairs ?? 5, n2 = N.second_min_pairs ?? 14, site = sOf(pairX(N.site_pair || 5)), g1 = smooth((pairs - n1) / 1.5), g2 = smooth(pairs - n2), J = [];
+  const near = [[site, smooth((pairs - n1 + 1.5) / 1.5)], [1, p.front_second < 1 ? smooth((pairs - n2 + 1.5) / 1.5) : 0]];   // just before a site joins, the folds there lean together (never touching), so nothing jumps
+  if (g1 > 0) J.push([lerp(site, p.front_tail, g1), lerp(site, p.front_head, g1)]);
+  if (g2 > 0 && p.front_second < 1) J.push([lerp(1, p.front_second, g2), 1.01]);
+  if (J.length === 2 && J[0][1] >= J[1][0] - 1e-6) J.splice(0, 2, [Math.min(J[0][0], J[1][0]), 1.01]);   // the two fronts have met: the head neuropore is shut
+  let gap = null; if (p.gap_len > 0) { gap = [p.gap_at - p.gap_len / 2, p.gap_at + p.gap_len / 2];   // one stretch left open inside the closed tube (0 = none)
+    const K = J.splice(0); for (const [a, b] of K) { if (b <= gap[0] || a >= gap[1]) J.push([a, b]); else { if (a < gap[0]) J.push([a, gap[0]]); if (b > gap[1]) J.push([gap[1], b]); } } }
+  const ends = [p.plate_tail || 0, N.head_end ?? 0.985];
+  const closed = s => J.some(([a, b]) => s >= a - 1e-9 && s <= b + 1e-9);
+  /* how far shut the folds are at s (1 = joined): they part over `zone` ahead of a front; an opening between two fronts is a lens, no wider than its length allows */
+  const close = s => { if (closed(s)) return 1; let c = 1 - smooth(dist(s) / (N.zone || 3)); for (const [x, q] of near) if (!J.some(j => x >= j[0] && x <= j[1]) && !(gap && x >= gap[0] && x <= gap[1])) c = Math.max(c, 0.92 * q * (1 - smooth(Math.abs(s - x) * L / (N.zone || 3))));
+    const l = J.filter(j => j[1] < s).sort((a, b) => b[1] - a[1])[0], r = J.filter(j => j[0] > s).sort((a, b) => a[0] - b[0])[0]; if (!l || !r) return c;
+    const w = r[0] - l[1], lens = 1 - Math.min(1, w * L / (2 * (N.zone || 3))) * Math.sin(Math.PI * (s - l[1]) / w); return r[1] > 1 && !(gap && l[1] <= gap[0] + 1e-9 && r[0] <= gap[1] + 1e-9) ? lerp(c, lens, g2) : lens; };
+  const dist = s => closed(s) ? 0 : J.reduce((m, [a, b]) => Math.min(m, Math.abs(s - a) * L, Math.abs(s - b) * L), Infinity);   // units to the nearest front
+  return { p, L, pairs, pairX, sOf, J, gap, ends, site, closed, dist, close, N, M };
+}
+const NH = 10;   // points per half of the neural band — EDIT
+export function neuralSection(st, s) {   // one cross-section at share s of the body: {pts closed band, ext widest |y|, top, edge [y, z] of the left margin, c closed 0–1, zone …}
+  const { p, L, N } = st, [e0, e1] = st.ends; if (s < e0 - 1e-6 || s > e1 + 1e-6) return null;
+  const d = Math.max(0, Math.min(s - e0, e1 - s)) * L, er = N.end_units || 2, k = 1 - Math.min(1, d / er), tap = Math.max(0.18, Math.sqrt(1 - k * k));
+  const bump = (c, w) => Math.exp(-(((s - c) / w) ** 2)), sw = p.swell || 0;
+  const w = p.plate_w * tap * lerp(1, p.head_w, smooth((s - 0.6) / 0.28)) * (1 + sw * (0.34 * bump(0.95, 0.035) + 0.16 * bump(0.855, 0.03) + 0.06 * bump(0.77, 0.035) - 0.2 * bump(0.9, 0.016) - 0.18 * bump(0.812, 0.016)));   // EDIT: the three brain swellings
+  const c = st.close(s), f = p.fold + (1 - p.fold) * c, phi = 2 * Math.PI * f, h = (N.hinge ?? 0.5) * (1 - c), t = Math.min(N.thick || 0.4, 0.27 * w), half = w / 2;
+  const F = u => (1 - h) * u + h * (1 - Math.exp(-u / 0.14)) / (1 - Math.exp(-1 / 0.14)), C = [[0, 0, 0]]; let y = 0, z = 0;
+  for (let i = 1; i <= NH; i++) { for (let q = 0; q < 4; q++) { const a = phi / 2 * F((i - 1 + (q + 0.5) / 4) / NH); y += Math.cos(a) * half / NH / 4; z += Math.sin(a) * half / NH / 4; } C.push([Math.max(0, y), z, phi / 2 * F(i / NH)]); }
+  const out = C.map(([a, b, th]) => [Math.max(0, a + Math.sin(th) * t / 2), b - Math.cos(th) * t / 2]), inn = C.map(([a, b, th]) => [Math.max(0, a - Math.sin(th) * t / 2), b + Math.cos(th) * t / 2]), m = ([a, b]) => [-a, b];
+  const pts = [...out.slice(1).reverse().map(m), ...out, ...inn.slice().reverse(), ...inn.slice(1).map(m)];
+  return { pts, out, ext: Math.max(...out.map(q => q[0])), top: Math.max(...out.map(q => q[1]), ...inn.map(q => q[1])), edge: [C[NH][0], C[NH][1]], c, f, t, w, floor: inn[0][1], mid: [C[NH >> 1][0], C[NH >> 1][1]] };
+}
+/* the paraxial mesoderm beside the neural band at share s: centre + half-sizes (left side) */
+export function paraxialAt(st, s, hs = 0) {   // hs: half the piece's own length (share) — it clears the widest tube along all of it
+  const sec = neuralSection(st, Math.max(st.ends[0], Math.min(st.ends[1], s))), size = st.p.som_size || 1, ry = 0.5 * size, rz = 0.42 * size, f = smooth((sec.f - 0.12) / 0.12), up = smooth((sec.f - 0.24) / 0.12);
+  const wide = hs ? Math.max(...[-1, -0.5, 0.5, 1].map(q => (neuralSection(st, Math.max(st.ends[0], Math.min(st.ends[1], s + q * hs))) || sec).ext), sec.ext) : sec.ext;
+  return { y: lerp(0.62, wide + (st.M.gap || 0.5), f) + ry, z: lerp(-0.3 - rz, Math.max(rz * 0.6, sec.top * 0.42), up), ry, rz, sec };
+}
+const NSO = 20, DM = 0.77;   // points per block section; the direction (rad, from + y toward + z) its dermomyotome faces
+/* one somite (left side): its section and what has become of it. age = pairs formed after it: a new block hollows out (a ring of cells round a small space), the
+   space closes, then the lower inner wall loosens and the cells leave (`split`), and the rest stays as a curved plate above */
+export function somiteAt(st, i) {
+  const grow = clamp01(st.pairs - i + 1), age = st.pairs - i, x = st.pairX(i), hx = 0.4 * st.p.som_pitch * (0.35 + 0.65 * grow), q = paraxialAt(st, st.sOf(x), hx / st.L), S = st.M.split || [6, 24];
+  const split = smooth((age - S[0]) / (S[1] - S[0])), space = smooth((age - 0.4) / 1.1) * (1 - smooth((age - 3) / 2.5)), pts = [], f = (v, e) => Math.sign(v) * Math.abs(v) ** e;
+  for (let j = 0; j < NSO; j++) { const a = 2 * Math.PI * j / NSO, u = [f(Math.cos(a), 0.8), f(Math.sin(a), 0.8)];
+      const b = ((a - DM + 3 * Math.PI) % (2 * Math.PI)) - Math.PI, o = Math.abs(b) <= Math.PI / 2, h = DM + Math.sign(b || 1) * 1.75 * (o ? Math.abs(b) / (Math.PI / 2) : 2 - Math.abs(b) / (Math.PI / 2)), R = o ? 1.02 : 0.62;   // the curved plate left above: an arc round the block's upper outer side (EDIT: 1.75 rad each way, inner radius 0.62)
+      pts.push([q.y + q.ry * lerp(u[0], R * Math.cos(h), split), q.z + q.rz * lerp(u[1], R * Math.sin(h), split)]); }
+  return { i, x, hx, grow, age, split, space: grow >= 1 ? space : 0, pts, ...q };
+}
+/* surface ectoderm (left half): from the band's margin — or, over the closed tube, from the midline — out over the somites to the cut edge of the sheet */
+export function surfaceSection(st, s) {
+  const sec = s >= st.ends[0] && s <= st.ends[1] ? neuralSection(st, s) : null, g = st.N.skin_gap || 0.55, q = paraxialAt(st, s), c = sec ? sec.c : 0, ext = sec ? sec.ext : 0, top = sec ? sec.top : 0;
+  const body = smooth((st.p.som_first + 0.42 * st.p.som_pitch / st.L + 0.05 - s) / 0.05) * smooth(s / 0.032), W = Math.max((st.p.sheet_w || 4) * Math.sqrt(Math.max(0, 1 - Math.abs(2 * s - 1) ** 3.2)), lerp(ext + 0.4, q.y + q.ry + 0.5, body));   // body: 1 all along the paraxial mesoderm, so the skin always arches over it
+  const tip = sec ? sec.out[NH] : [0, 0], P0 = sec ? [lerp(tip[0], 0, smooth(c)), lerp(tip[1], top + g, smooth(c))] : [0, 0];   // from the outer lip of the fold, so its rim never stands outside the skin
+  const y1 = lerp(ext + 0.9, q.y + 0.1, body), z1 = Math.max(0, lerp(0.25 * top, q.z + q.rz + 0.5, body)), P2 = [Math.min(Math.max(y1 + 0.2, lerp(ext + 1.6, q.y + q.ry + 0.45, body)), W - 0.05), Math.max(0, z1 * 0.6)], zc = top / 2;
+  const sh = [lerp(lerp(P0[0], y1, 0.45), (ext + 0.75 * g) * 0.74, c), lerp(lerp(P0[1], z1, 0.35), zc + (top / 2 + g) * 0.76, c)];
+  const K = [P0, sh, [Math.min(Math.max(y1, sh[0] + 0.15), P2[0] - 0.05), Math.max(z1, 0)], P2, [W, 0]], n = 22, C = []; for (let i = 1; i < K.length; i++) K[i][0] = Math.max(K[i][0], K[i - 1][0] + 0.02);   // always five knots: none drops out, so the sheet never jumps
+  const Q = [[lerp(K[0][0], -K[1][0], c), lerp(K[0][1], K[1][1], c)], ...K, K[K.length - 1]], cr = (a, b, d, e, t) => 0.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t ** 3);
+  for (let i = 0; i <= n; i++) { const u = Math.min(K.length - 1 - 1e-6, i / n * (K.length - 1)), j = Math.floor(u), t = u - j; C.push([0, 1].map(d => cr(Q[j][d], Q[j + 1][d], Q[j + 2][d], Q[j + 3][d], t))); }
+  if (sec && c < 1) { const O = sec.out; for (const o of C) { let top0 = -Infinity; for (let i = 1; i < O.length; i++) { const a = O[i - 1], b = O[i], lo = Math.min(a[0], b[0]), hi = Math.max(a[0], b[0]); if (o[0] >= lo && o[0] <= hi) top0 = Math.max(top0, hi - lo < 1e-6 ? Math.max(a[1], b[1]) : a[1] + (b[1] - a[1]) * (o[0] - a[0]) / (b[0] - a[0])); } if (o[1] < top0 + 0.12) o[1] += (top0 + 0.12 - o[1]) * smooth((o[0] - tip[0]) / 0.12); } }   // a fold leaning in never rises through the skin over its shoulder
+  const th = (st.N.skin || 0.09) / 2, A = [], B = [];
+  C.forEach((o, i) => { const a = C[Math.max(0, i - 1)], b = C[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ny = -(b[1] - a[1]) / l * th, nz = (b[0] - a[0]) / l * th; A.push([Math.max(0, o[0] + ny), o[1] + nz]); B.push([Math.max(0, o[0] - ny), o[1] - nz]); });
+  return { pts: [...A, ...B.reverse()], line: C, W };
+}
+/* loose cells: neural crest (two routes) and sclerotome. Each cell k has a fixed place in the queue (hash), so the same cells move on as the param grows. */
+const alongLine = (P, t) => { let L = 0; const D = [0]; for (let i = 1; i < P.length; i++) D.push(L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1], P[i][2] - P[i - 1][2])); const q = clamp01(t) * L; let i = 1; while (i < P.length - 1 && D[i] < q) i++;
+  const f = (q - D[i - 1]) / ((D[i] - D[i - 1]) || 1); return [0, 1, 2].map(d => lerp(P[i - 1][d], P[i][d], f)); };
+export function crestCells(st, every = 1) {   // every: only one pair in `every` carries drawn cells (whole view: so dark gaps stay between them)
+    // [[x, y, z] …] — only beside a closed trunk tube, never in the head
+  const g = st.p.crest || 0, out = []; if (g < 0.02) return out; const n = st.N.crest_cells || 3, from = st.N.crest_from_pair || 8, lag = st.N.crest_lag || 6;
+  for (let i = from; i <= Math.floor(st.pairs - lag); i++) { const so = somiteAt(st, i), s = st.sOf(so.x), sec = so.sec, own = smooth((st.pairs - lag - i) / 3); if (!st.closed(s)) continue; const ph = st.p.som_pitch, g2 = st.N.skin_gap || 0.55, sk = surfaceSection(st, s).line;
+    for (const side of [1, -1]) for (let r = 0; r < 2; r++) for (let k = 0; k < n; k++) { const e = hash(i * 7 + r, k + (side > 0 ? 0 : 5)), t = g * own * ((k + 0.35 + 0.5 * e) / n); if ((i - from + r * (every >> 1)) % every) continue;
+      const x = so.x + ph * (r ? 0.12 + 0.2 * e : -0.35 + 0.7 * e), a = [x, 0.16, sec.top + g2 * 0.5], under = j => [x, sk[j][0], sk[j][1] - 0.24];
+      const path = r ? [a, [x, (sec.ext + so.y - so.ry) / 2, sec.top * 0.8], [x, (sec.ext + so.y - so.ry) / 2, so.z + 0.1], [x, so.y - so.ry * 0.35, so.z - so.rz * 0.35]]   // through the front half of the somite
+        : [a, under(6), under(11), under(16)];   // under the skin
+      const q = alongLine(path, t); out.push([q[0], side * q[1], q[2]]); } }
+  return out;
+}
+export function sclerotomeCells(st) {   // from the loosened wall to the notochord and the sides of the tube
+  const out = [], n = st.M.cells || 9, zn = notoZ(st);
+  for (let i = 1; i <= Math.floor(st.pairs); i++) { const so = somiteAt(st, i); if (so.split < 0.08) continue;
+    for (const side of [1, -1]) for (let k = 0; k < n; k++) { const e = hash(i * 3 + k, k + 11), x = so.x + so.hx * (1.7 * hash(i + k * 5, 2) - 0.85), t = so.split * ((k + 0.4) / n), up = k % 3 === 2;
+      const gy = (so.sec.ext + so.y - so.ry) / 2, a = [x, so.y - so.ry * 0.25, so.z - so.rz * 0.3];
+      const path = up ? [a, [x, gy + 0.05, so.z], [x, gy, so.z + so.rz * 0.8 * e]] : [a, [x, gy + 0.05, so.z - so.rz * 0.8], [x, 0.62, zn + 0.05 - 0.2 * e], [x, 0.3 * e, zn - 0.44]];
+      const q = alongLine(path, t); out.push([q[0], side * q[1], q[2]]); } }
+  return out;
+}
+const notoZ = st => -(st.N.thick || 0.4) / 2 - 0.42;
+/* rings of equal-length closed sections along x → indexed surface; `acc` gathers many of them into one geometry (group 0 = surface, 1 = cut face) */
+function ringAcc() { return { pos: [], uv: [], idx: [], cap: [], line: [] }; }
+function addRings(A, xs, polys, o = {}) {   // o.cutStart: the first ring is a cut face; o.hole: [[y, z] …] a space in that face; o.lines: 'ends' outlines every ring in o.at
+  const n = polys[0].length, b0 = A.pos.length / 3, push = (x, q, u, v) => { A.pos.push(x, q[0], q[1]); A.uv.push(u / PW, v / PW); return A.pos.length / 3 - 1; };
+  xs.forEach((x, i) => { let run = 0; for (let j = 0; j <= n; j++) { const q = polys[i][j % n]; if (j) run += Math.hypot(q[0] - polys[i][j - 1][0], q[1] - polys[i][j - 1][1]); push(x, q, x, run); } });
+  for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < n; j++) { const a = b0 + i * (n + 1) + j, b = a + 1, c = a + n + 1, d = c + 1; A.idx.push(a, c, b, b, c, d); }
+  const V2 = P => P.map(([y, z]) => new THREE.Vector2(y, z)), face = (x, P, hole, to) => { const H = hole ? [V2(hole)] : [], tri = THREE.ShapeUtils.triangulateShape(V2(P), H), all = hole ? P.concat(hole) : P, b = A.pos.length / 3; all.forEach(q => push(x, q, q[0], q[1])); for (const t of tri) to.push(b + t[0], b + t[1], b + t[2]); };
+  face(xs[0], polys[0], o.hole, o.cutStart ? A.cap : A.idx); face(xs[xs.length - 1], polys[polys.length - 1], null, A.idx);
+  for (const i of o.at || (o.cutStart ? [0, xs.length - 1] : [0, xs.length - 1])) for (let j = 0; j < n; j++) { const p = polys[i][j], q = polys[i][(j + 1) % n]; A.line.push(xs[i], p[0], p[1], xs[i], q[0], q[1]); }
+}
+function accGeo(A) { const g = new THREE.BufferGeometry(), n = A.idx.length; g.setAttribute('position', new THREE.Float32BufferAttribute(A.pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(A.uv, 2)); g.setIndex(A.idx.concat(A.cap));
+  g.addGroup(0, n, 0); if (A.cap.length) g.addGroup(n, A.cap.length, 1); g.computeVertexNormals(); return g; }
+const lineGeo = P => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+const mirrorY = P => P.map(([y, z]) => [-y, z]);
+/* everything the two parts draw at a day → [{name, layer, geo, line}] + cells + anchors. cut = null or {x0, x1}: only this stretch, x0 = the cut face */
+export function neuroPieces(scene, part, day, cut) {
+  const st = neuroState(scene, day), M = part.layers || {}, out = [], A = {}, L = st.L, x0 = cut ? cut.x0 : -Infinity, x1 = cut ? cut.x1 : Infinity, sOf = st.sOf, face = cut ? x0 - 0.02 : 0;
+  const span = (a, b, n) => { const lo = Math.max(a, x0), hi = Math.min(b, x1); if (hi - lo < 0.02) return null; return Array.from({ length: n + 1 }, (_, i) => lo + (hi - lo) * i / n); }, cutAt = xs => !!cut && Math.abs(xs[0] - x0) < 1e-6;
+  const put = (name, layer, acc) => { if (acc.idx.length) out.push({ name, layer, geo: accGeo(acc), line: lineGeo(acc.line) }); };
+  if (part.kind === 'neural') {
+    const [e0, e1] = st.ends, X = s => (s - 0.5) * L, n = cut ? 10 : part.rings || 84;
+    let xs = span(X(e0), X(e1), n);
+    if (xs && M.neural) { const S = xs.map(x => neuralSection(st, Math.max(e0, Math.min(e1, sOf(x))))), acc = ringAcc(); addRings(acc, xs, S.map(q => q.pts), { cutStart: cutAt(xs), at: cut ? [0] : [0, xs.length - 1] });
+      for (let i = 0; i < xs.length - 1; i++) for (const sd of S[i].c > 0.985 && S[i + 1].c > 0.985 ? [1] : [1, -1]) acc.line.push(xs[i], sd * S[i].edge[0], S[i].edge[1] + (S[i].c > 0.5 ? S[i].t / 2 : 0), xs[i + 1], sd * S[i + 1].edge[0], S[i + 1].edge[1] + (S[i + 1].c > 0.5 ? S[i + 1].t / 2 : 0));   // the margins of the folds; one line where they have joined = the seam
+      put('neural', M.neural, acc);
+      const at = (s, f) => { const q = neuralSection(st, s), r = q && f(q); return r ? [X(s), ...r] : null; }, tops = q => [0, q.top];
+      if (cut) { const q = S[0]; if (cutAt(xs)) { A['neural-cut'] = [face, q.mid[0], q.mid[1]]; A['groove-cut'] = q.c < 0.5 ? [face, -0.22, q.floor + 0.2] : null;   // in the groove, just off the midline: its leader never shares the notochord's
+      } }
+      else { const openMid = (a, b) => b - a > 0.012 ? (a + b) / 2 : null, J = st.J.filter(j => !st.gap || true).slice().sort((a, b) => a[0] - b[0]);
+        A.neural = at(0.5, q => q.c > 0.5 ? tops(q) : [0, q.floor]);
+        A.groove = at(0.5, q => q.c < 0.4 ? [0, q.floor] : null);
+        A['neural-fold'] = at(J.length ? Math.min(0.9, (J[0][1] + (J[1] ? J[1][0] : e1)) / 2) : 0.6, q => q.c < 0.9 ? [q.edge[0], q.edge[1]] : null);
+        A.brain = at(0.93, tops); A.cord = at(0.64, tops); A.join = J.length ? at(Math.max(J[0][0], Math.min(J[0][1], st.site)), tops) : null;
+        if (J.length) { const last = J[J.length - 1], h = last[1] >= 1 ? (J.length > 1 ? openMid(J[J.length - 2][1], last[0]) : null) : openMid(last[1], e1), tl = openMid(e0, J[0][0]);
+          if (h != null && !(st.gap && Math.abs(h - st.p.gap_at) < 0.02)) A['neuropore-head'] = at(h, q => [0, q.edge[1]]); if (tl != null) A['neuropore-tail'] = at(tl, q => [0, lerp(q.floor, q.edge[1], 0.5)]);
+          if (last[1] >= 1 && J.length > 1 && !st.gap) A['join-second'] = at((last[0] + e1) / 2, tops); }
+        if (st.gap && st.J.some(j => Math.abs(j[1] - st.gap[0]) < 1e-6) && st.J.some(j => Math.abs(j[0] - st.gap[1]) < 1e-6)) A.gap = at(st.p.gap_at, q => [0, q.floor]);   // only a stretch shut on both sides is a gap
+        for (const k of Object.keys(A)) if (A[k] && A[k].some(v => v == null || !Number.isFinite(v))) A[k] = null; } }
+    if (M.surface && (xs = span(-L / 2, L / 2, cut ? 10 : part.rings || 84))) { const S = xs.map(x => surfaceSection(st, sOf(x))), acc = ringAcc();
+      for (const m of [0, 1]) { addRings(acc, xs, S.map(q => m ? mirrorY(q.pts) : q.pts), { cutStart: cutAt(xs), at: cut ? [0] : [] }); if (!cut) for (let i = 0; i < xs.length - 1; i++) { const a = S[i], b = S[i + 1], sd = m ? -1 : 1; acc.line.push(xs[i], sd * a.W, 0, xs[i + 1], sd * b.W, 0); } }
+      put('surface', M.surface, acc); const j = cut ? 0 : Math.round(xs.length * 0.36), l = S[j].line; A[cut ? 'surface-cut' : 'surface'] = [cut ? face : xs[j], cut ? l[14][0] : -l[19][0], cut ? l[14][1] : l[19][1]]; }
+    if (M.notochord && (xs = span(X(Math.max(e0, 0.02)), X(part.noto_to ?? 0.84), cut ? 4 : 24))) { const r = part.noto_radius || 0.2, z = notoZ(st), P = Array.from({ length: 12 }, (_, i) => [r * Math.cos(Math.PI * i / 6), z + r * Math.sin(Math.PI * i / 6)]), acc = ringAcc(); addRings(acc, xs, xs.map(() => P), { cutStart: cutAt(xs), at: [0] }); put('notochord', M.notochord, acc); if (cut) A['notochord-cut'] = [face, 0, z]; }
+    if (M.endoderm && (xs = span(-L / 2 * 0.985, L / 2 * 0.985, cut ? 4 : 40))) { const acc = ringAcc(), z = part.endo_z ?? -1.5; addRings(acc, xs, xs.map(x => { const w = surfaceSection(st, sOf(x)).W * 0.96; return [[-w, z], [0, z], [w, z], [w, z + 0.1], [0, z + 0.1], [-w, z + 0.1]]; }), { cutStart: cutAt(xs), at: [0] }); put('endoderm', M.endoderm, acc); if (cut) A['endoderm-cut'] = [face, surfaceSection(st, sOf(xs[0])).W * 0.85, z + 0.05]; }
+    if (M.crest) { const C = crestCells(st, cut ? 1 : part.crest_every || 1).filter(q => q[0] > x0 + 0.05 && q[0] < x1); if (C.length) { out.push({ name: 'crest', layer: M.crest, cells: C, r: part.crest_radius || 0.17, min: part.crest_min_px || 0, halo: true });
+      const b = cut ? C.slice().sort((a, c) => (c[2] - a[2]) || (a[0] - c[0]))[0] : C[Math.floor(C.length / 2)]; A[cut ? 'crest-cut' : 'crest'] = b; } }
+  } else {
+    const n = Math.ceil(st.pairs - 1e-6), acc = ringAcc(), sc = [0.82, 1, 1, 0.82], shrink = (P, c, k) => P.map(q => [c[0] + k * (q[0] - c[0]), c[1] + k * (q[1] - c[1])]);
+    /* the uncut band's front end: it draws back over one pair's stretch while the newest block grows out of it, so nothing jumps and the face is never empty */
+    const pit = st.p.som_pitch, m0 = Math.max(1, n), g0 = n ? smooth(st.pairs - n + 1) : 0, bandHi = st.pairX(m0) + (0.44 - g0) * pit;
+    for (let i = 1; i <= n; i++) { const so = somiteAt(st, i); if (so.grow < 0.12 || (cut && so.x - so.hx < x0 && bandHi > x0 + 0.04) || so.x + so.hx <= x0 + 0.02 || so.x - so.hx >= x1) continue; const c = [so.y, so.z], on = cut && so.x - so.hx < x0;
+      let xs = [-1, -0.78, 0.78, 1].map(k => so.x + k * so.hx), P = sc.map(k => shrink(so.pts, c, k * (0.4 + 0.6 * so.grow))); if (on) { const keep = xs.map((x, j) => j).filter(j => xs[j] > x0 + 0.02); xs = [x0, ...keep.map(j => xs[j])]; P = [shrink(so.pts, c, 0.4 + 0.6 * so.grow), ...keep.map(j => P[j])]; }
+      const hole = on && so.space > 0.08 ? Array.from({ length: 12 }, (_, j) => [so.y + 0.42 * so.space * so.ry * Math.cos(Math.PI * j / 6), so.z + 0.42 * so.space * so.rz * Math.sin(Math.PI * j / 6)]) : null;
+      for (const m of [0, 1]) { const f = q => m ? mirrorY(q) : q; addRings(acc, xs, P.map(f), { cutStart: !!on, hole: hole && f(hole), at: on ? [0] : [1, 2] });
+        if (on) { const w = 0.42 * so.space, sd = m ? -1 : 1; for (let j = 0; j < NSO; j++) { const q = so.pts[j], a = 2 * Math.PI * j / NSO, v = -0.72 * Math.cos(a) - 0.69 * Math.sin(a); if (so.split > 0.1 && v > -0.15) continue;   // the walls between the block's cells; they go where the wall has loosened
+              const k = so.split > 0.1 ? 0.62 : Math.max(w, 0.16); acc.line.push(x0 - 0.012, sd * q[0], q[1], x0 - 0.012, sd * (so.y + k * (q[0] - so.y)), so.z + k * (q[1] - so.z)); } if (hole) for (let j = 0; j < 12; j++) { const p = hole[j], q = hole[(j + 1) % 12]; acc.line.push(x0 - 0.012, sd * p[0], p[1], x0 - 0.012, sd * q[0], q[1]); } } }
+      if (on) { const nm = so.split > 0.6 ? 'dermomyotome' : 'somite-cut', q = nm === 'dermomyotome' ? [so.y + 0.82 * so.ry * Math.cos(DM), so.z + 0.82 * so.rz * Math.sin(DM)] : [so.y, so.z + 0.6 * so.rz]; A[nm] = [face, ...q]; if (hole) A['somite-space'] = [face, so.y, so.z]; if (so.split > 0.3) A['wall-cut'] = [face, so.y - so.ry * 0.35, so.z - so.rz * 0.45]; }
+      if (!cut && so.grow >= 1) { const p = [so.x, -so.y, so.z + so.rz]; if (i === 1) A['somite-first'] = p; if (i === Math.floor(st.pairs)) A['somite-new'] = [so.x, so.y, so.z + so.rz]; if (i === Math.max(1, Math.round(st.pairs * 0.55))) A.somite = p; if (i === (st.N.site_pair || 5)) A['somite-fifth'] = p; } }
+    put('somites', M.somites, acc);
+    /* not yet cut into blocks: one band each side, from behind the newest pair to near the tail end */
+    if (M.somites) { const hi = bandHi, lo = (Math.max(st.ends[0] + 0.03, 0.035) - 0.5) * L, xs = hi - lo > 0.6 ? span(lo, hi, cut ? 4 : 16) : null;
+      if (xs) { const b = ringAcc(), sec = xs.map(x => { const q = paraxialAt(st, sOf(x)), k = 0.35 + 0.65 * smooth(Math.min(x - lo, hi - x) / 0.5 + 0.35); return Array.from({ length: 16 }, (_, j) => [q.y + q.ry * 0.92 * k * Math.cos(Math.PI * j / 8), q.z + q.rz * 0.72 * k * Math.sin(Math.PI * j / 8)]); }); for (const m of [0, 1]) addRings(b, xs, m ? sec.map(mirrorY) : sec, { cutStart: cutAt(xs), at: [0, xs.length - 1] }); put('paraxial', M.somites, b);
+        const x = cut ? xs[0] : (lo + hi) / 2, q = paraxialAt(st, sOf(x)); if (!cut || cutAt(xs)) A[cut ? 'paraxial-cut' : 'paraxial'] = [cut ? face : x, cut ? q.y : -q.y, cut ? q.z : q.z + q.rz * 0.7]; } }
+    if (M.sclerotome) { const C = sclerotomeCells(st).filter(q => q[0] > x0 + 0.03 && q[0] < x1); if (C.length) { out.push({ name: 'sclerotome', layer: M.sclerotome, cells: C, r: part.cell_radius || 0.13, min: 0 }); if (cut) { const q9 = neuralSection(st, sOf(x0)), far = q => Math.abs(q[1] - q9.ext - 0.35) + Math.abs(q[2] - q9.top * 0.35) + (q[0] - x0); A['sclerotome-cut'] = C.slice().sort((a, b) => far(a) - far(b))[0]; } } }
+  }
+  for (const k of Object.keys(A)) if (!A[k]) delete A[k];
+  return { pieces: out, anchors: A, st };
+}
+
 /* ---------- tracer (spec §6, V3): where the marked cell is at a day. Path keys {day, x, y, in}: x, y = shares of the disc's half-length /
    half-width at that day (so it keeps its place as the disc grows), in = the layer it sits in (depth = that slab's middle; streak = just below the
    epiblast under the groove — going in).
@@ -440,7 +609,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 400); cam.up.set(0, 0, 1);
   const V = { scene: null, day: 0, layersOn: {}, cut: { on: false, axis: 'y', at: -0.3 }, az: -90, el: 55, zoom: 1, tgt: [0, 0, 0], fitU: 6,
     T: null, mats: {}, edgeMats: {}, objs: [], anchors: {}, dirty: true, w: 1, h: 1, cont: false, raf: 0, onFrame: null,
-    ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], front: new Set(), trace: null, tracer: null, opac: {}, hull: {}, hullK: {} };
+    ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], cells: [], front: new Set(), trace: null, tracer: null, opac: {}, hull: {}, hullK: {} };
 
   function tokenOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId), t = L ? L.token : 'guide'; if (/^s-/.test(t)) segTok(t); if (!V.T[t]) return 'guide';
     if (!L || !(L.shade || L.pattern)) return t;
@@ -484,14 +653,30 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   function clear() {
     V.tracer = null;
     for (const o of V.objs) { root.remove(o); o.traverse(c => { if (c.isInstancedMesh) c.dispose(); if (c.geometry && !c.userData.keepGeo) c.geometry.dispose(); if (c.material && c.userData.ownMat) [].concat(c.material).forEach(m => m.dispose()); }); }
-    V.objs = []; V.anchors = {}; V.hoverables = [];
+    V.objs = []; V.anchors = {}; V.hoverables = []; V.cells = [];
   }
+  /* V5c: the fixed cut of a `pair` scene — the face through one somite pair, whatever the day (spec §3 `cut.pair`); null = no cut */
+  function neuroCut(S, u) { const c = V.cut; if (!c.on || !(c.pair > 0)) return null; const x0 = neuroState(S, V.day).pairX(c.pair); return { x0, x1: x0 + (c.slab_mm > 0 ? c.slab_mm / u : Infinity) }; }
+  /* V5c: loose cells (crest, sclerotome): one instanced mesh; `halo` = a second one behind it in the stage colour, so a dark gap parts each cell from the tissue behind it
+     (crest on tube is the weakest colour pair); sized per frame in scaleCells() so they stay at least `min` px across */
+  function addCells(pc) {
+    const g = new THREE.SphereGeometry(1, pc.halo ? 12 : 6, pc.halo ? 8 : 4), mk = m => { const im = new THREE.InstancedMesh(g, m, pc.cells.length); im.renderOrder = pc.halo ? 7 : 4; im.visible = V.layersOn[pc.layer] !== false; im.frustumCulled = false; addObj(im, pc.layer); return im; };
+    let halo = null; if (pc.halo) { halo = mk(new THREE.MeshBasicMaterial({ color: new THREE.Color(V.T.bg), side: THREE.BackSide, transparent: true })); halo.userData.ownMat = true; halo.userData.halo = true; }
+    let cm = treeMat(pc.layer); if (pc.halo) { cm = cm.clone(); cm.transparent = true; }   // drawn after the see-through skin, which would wash the cell and its dark gap out (G-A11y: ≥ 3:1)
+    const im = mk(cm); if (pc.halo) im.userData.ownMat = true; im.userData.tips = pc.cells.map(q => new THREE.Vector3(...q)); V.cells.push({ im, halo, P: pc.cells, r: pc.r, min: pc.halo && skinSolid() ? 0 : pc.min, k: 0 }); if (halo && (skinSolid() || opacityOf(pc.layer) < 1)) halo.visible = false;   // a rim behind a see-through cell would show as a black hole (V6 focus)
+    scaleCells();
+  }
+  const skinSolid = () => { const n = V.scene.parts.find(p => p.kind === 'neural'), id = n && (n.layers || {}).surface; return !!id && !V.cut.on && V.layersOn[id] !== false && opacityOf(id) >= 1; };   // a solid skin hides the crest: cells keep their true size, so none pushes through it
+  function scaleCells() { if (!V.cells.length) return; const ppu = pxPerUnit(), m = new THREE.Matrix4(), d = cam.getWorldDirection(new THREE.Vector3()).negate();   // d: toward the viewer — the halo sits forward in its cell, so the tissue never cuts the ring
+    for (const c of V.cells) { const r = Math.max(c.r, c.min / 2 / ppu), h = r + 2.2 / ppu, key = [r, h, d.x, d.y, d.z].map(v => v.toFixed(4)).join('|'); if (c.k === key || !Number.isFinite(r)) continue; c.k = key;   // EDIT: halo width 2.2 px
+      c.P.forEach((q, i) => { m.makeScale(r, r, r).setPosition(q[0], q[1], q[2]); c.im.setMatrixAt(i, m); if (c.halo) { m.makeScale(h, h, h).setPosition(q[0] + d.x * 0.8 * r, q[1] + d.y * 0.8 * r, q[2] + d.z * 0.8 * r); c.halo.setMatrixAt(i, m); } });
+      for (const im of [c.im, c.halo]) if (im) { im.instanceMatrix.needsUpdate = true; im.computeBoundingBox(); im.computeBoundingSphere(); } } }
   function addObj(o, layer) { o.userData.layer = layer; root.add(o); V.objs.push(o); return o; }
 
   /* rebuild every part for the current day + cut (cheap: a few thousand triangles) */
   function build() {
     clear(); V.outl = {}; if (!V.scene) return;
-    const S = V.scene, u = S.units.mm_per_unit; V.disc = null; PW = S.units.pattern_mm > 0 ? S.units.pattern_mm / u : 0.6; const cutU = V.cut.slab_mm > 0 ? { ...V.cut, slab: V.cut.slab_mm / u } : V.cut; V.fitU = keyState(S, V.day).fit_mm / u;   // per-key fit (spec §4)
+    const S = V.scene, u = S.units.mm_per_unit; V.disc = null; PW = S.units.pattern_mm > 0 ? S.units.pattern_mm / u : 0.6; const cutU = V.cut.slab_mm > 0 ? { ...V.cut, slab: V.cut.slab_mm / u } : V.cut; V.fitU = (V.cut.on && V.cut.pair > 0 && V.cut.fit_mm > 0 ? V.cut.fit_mm : keyState(S, V.day).fit_mm) / u;   // per-key fit (spec §4); a pair cut frames its own section (§3)
     for (const part of S.parts) {
       if (part.kind === 'disc') {
         const p = delayed(S, V.day, part), D = discPieces(part, p, cutU);
@@ -553,6 +738,17 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
         const im = new THREE.InstancedMesh(part.shape === 'tree' ? treeGeo() : tuftGeo(), part.shape === 'tree' ? treeMat(part.layer) : mat(part.layer), M.length); im.userData.keepGeo = true; M.forEach((m4, i) => im.setMatrixAt(i, m4)); im.computeBoundingBox(); im.computeBoundingSphere();
         im.renderOrder = 3; im.visible = V.layersOn[part.layer] !== false; addObj(im, part.layer);
         im.userData.tips = M.map(m4 => new THREE.Vector3(0, 1, 0).applyMatrix4(m4));   // tuft tips join the model outline (labels sit off them); per mesh, so a hidden villi layer drops its own (G-Eng)
+      } else if (part.kind === 'neural' || part.kind === 'somites') {   // V5c: the back (spec §6) — one state, two parts
+        const nc = neuroCut(S, u), R = neuroPieces(S, part, V.day, nc);
+        if (nc) { const d = [-nc.x0, 0, -0.35]; for (const pc of R.pieces) { if (pc.cells) pc.cells = pc.cells.map(q => q.map((v, i) => v + d[i])); else { pc.geo.translate(...d); pc.line.translate(...d); } }   // the cut face sits at the scene origin, so the camera turns about it (EDIT: 0.35 = the section's middle height)
+          for (const k of Object.keys(R.anchors)) R.anchors[k] = R.anchors[k].map((v, i) => v + d[i]); }
+        for (const pc of R.pieces) {
+          if (pc.cells) { addCells(pc); continue; }
+          const m = new THREE.Mesh(pc.geo, [mat(pc.layer), capMat(pc.layer)]); m.renderOrder = pc.name === 'surface' ? 6 : 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer); V.hoverables.push(m);
+          const e = new THREE.LineSegments(pc.line, edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
+        }
+        const by = part.layers || {}, own = k => /^crest/.test(k) ? by.crest : /^surface/.test(k) ? by.surface : /^notochord/.test(k) ? by.notochord : /^endoderm/.test(k) ? by.endoderm : /^sclerotome/.test(k) ? by.sclerotome : part.kind === 'neural' ? by.neural : by.somites;
+        for (const [k, p] of Object.entries(R.anchors)) if (own(k)) V.anchors[k] = { layer: own(k), p };
       } else if (part.kind === 'tracer') {
         if (V.trace !== part.id) continue;   // drill-only (spec §5 drill layers): the path is the answer, so never in Try it or stills
         const at = traceAt(S, part.id, V.day); if (!at) continue;
@@ -652,7 +848,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     if (V.cont) { if (V.orbit) { V.az += V.orbit * 16 / 1000 * 12; } V.dirty = true; }
     if (V.dirty && !V.lost) {
       placeCamera(); if (V.tracer) { const ppu = pxPerUnit(), s = Math.max(V.tracer.r, V.tracer.min / ppu); V.tracer.g.scale.setScalar(s); V.tracer.ring.scale.setScalar(Math.max(1.22, 1 + 2.5 / (s * ppu))); }   // at least min_px on screen (the drill adds the part's disclaimer); EDIT: ring 22 % / ≥ 2.5 px
-      renderer.render(scene3, cam); V.dirty = false;
+      scaleCells(); renderer.render(scene3, cam); V.dirty = false;
       if (V.onFrame) V.onFrame();
       const now = performance.now(); if (V.cont) { if (V.lastT) V.ft.push(now - V.lastT); V.lastT = now; }
     }
@@ -677,9 +873,9 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     setDay(d) { const K = V.scene.days; V.day = Math.max(K[0].day, Math.min(K[K.length - 1].day, d)); build(); kick(); },
     setOpacity(id, op) { const v = op == null ? null : Math.max(0.05, Math.min(1, +op)); if ((V.opac[id] ?? null) === v) return;   // unchanged: no rebuild (G-Eng r2)
       if (v == null) delete V.opac[id]; else V.opac[id] = v; disposeMats(); build(); kick(); },   // V4: per-layer See-through / Solid (null = the scene's own value)
-    setLayer(id, on) { V.layersOn[id] = on; for (const o of V.objs) if (o.userData.layer === id) o.visible = on; kick(); },
+    setLayer(id, on) { V.layersOn[id] = on; for (const o of V.objs) if (o.userData.layer === id) o.visible = on; if (V.cells.length) build(); kick(); },   // loose cells: a solid skin shown or hidden changes how they are drawn
     setCut(c) { Object.assign(V.cut, c); build(); kick(); },
-    view(az, el, zoom) { if (az != null) V.az = az; if (el != null) V.el = Math.max(-89, Math.min(89, el)); if (zoom != null) V.zoom = Math.max(0.35, Math.min(10, zoom)); build(); kick(); },
+    view(az, el, zoom) { if (az != null) V.az = az; if (el != null) V.el = Math.max(-89, Math.min(89, el)); if (zoom != null) V.zoom = Math.max(0.35, Math.min(10, zoom)); if (!V.scene || !V.scene.parts.every(p => p.kind === 'neural' || p.kind === 'somites')) build(); kick(); },   // V5c: those two parts look the same from everywhere, so a camera move needs no rebuild
     orbitBy(dAz, dEl) { V.az += dAz; V.el = Math.max(-89, Math.min(89, V.el + dEl)); kick(); api.rebuildSoon(); },
     rebuildSoon() { clearTimeout(V.rb); V.rb = setTimeout(() => { build(); kick(); }, 120); },   // rim-facing anchors follow the camera
     zoomBy(f) { V.zoom = Math.max(0.35, Math.min(10, V.zoom * f)); kick(); },
@@ -720,7 +916,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       V.hullK[c] = k; V.hull[c] = hull2(P); return V.hull[c]; },
     axisDirs, onFrame(f) { V.onFrame = f; }, render: kick,
     pick(x, y) { const r = new THREE.Raycaster(), v = new THREE.Vector2(x / V.w * 2 - 1, -(y / V.h) * 2 + 1); r.setFromCamera(v, cam);
-      const hits = r.intersectObjects(V.hoverables.concat(V.objs.filter(o => o.isInstancedMesh)).filter(m => m.visible), false).filter(h => !(h.face && Array.isArray(h.object.material) && h.object.material[h.face.materialIndex] === noCap)), hit = hits.find(h => !h.object.userData.clear) || hits[0]; return hit ? hit.object.userData.layer : null; },
+      const hits = r.intersectObjects(V.hoverables.concat(V.objs.filter(o => o.isInstancedMesh && !o.userData.halo)).filter(m => m.visible), false).filter(h => !(h.face && Array.isArray(h.object.material) && h.object.material[h.face.materialIndex] === noCap)), hit = hits.find(h => !h.object.userData.clear) || hits[0]; return hit ? hit.object.userData.layer : null; },
     info() { const i = renderer.info.render; return { triangles: i.triangles, calls: i.calls, dpr: renderer.getPixelRatio(), px: Math.round(V.w * renderer.getPixelRatio()) + '×' + Math.round(V.h * renderer.getPixelRatio()) }; },
     setDebug(on) { V.dbg = on; build(); kick(); },
     /* benchmark (?debug=viewer › Measure): render continuously with a slow orbit; frame times → fps */
@@ -737,7 +933,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       V.day = st.day ?? keep.day; V.layersOn = { ...keep.layersOn, ...(st.layersOn || {}) }; V.trace = null;   // a still never draws a marked cell (V3: the path is the answer)
       V.cut = st.cut ? { ...st.cut } : { ...keep.cut };   // DSC: the still's own cut, whole (was inside the comment above since U3b, so stills never drew it; whole so no live slab_mm leaks in — G-Eng r1); restored below
       V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1; V.tgt = tgtOf(st.tgt);   // VPZ: a still looks at the scene origin unless its state names a target
-      build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); renderer.render(scene3, cam);
+      build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); scaleCells(); renderer.render(scene3, cam);
       const ppm = pxPerUnit() / V.scene.units.mm_per_unit, illus = illustrative(V.scene, V.day);
       let url; if (decorate) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0, w, h); decorate(g, { w, h, pxPerMm: ppm, illus }); url = c2.toDataURL('image/png'); }
       else url = canvas.toDataURL('image/png');

@@ -1,0 +1,626 @@
+{
+ "spec": 1,
+ "id": "sc-E06.01.02",
+ "version": 1,
+ "book": "E",
+ "cards": [
+  "E06.01.02",
+  "E06.01.01",
+  "E06.01.03",
+  "E06.01.04",
+  "E06.02.02",
+  "E06.02.04"
+ ],
+ "title": "Plate to tube",
+ "summary": "The back of the embryo from above, days 18–30: the neural plate folds and joins into the neural tube, while pairs of somites line up beside it.",
+ "units": {
+  "mm_per_unit": 0.1
+ },
+ "days": [
+  {
+   "day": 18,
+   "stage": "CS08",
+   "size_mm": 1.25,
+   "cite": "E06.01 · R06 CS8, R08 (1–1.5 mm)",
+   "mark": "✔✔",
+   "fit_mm": 1.3,
+   "params": {
+    "length_units": 12.5,
+    "pairs": 0,
+    "plate_w": 3.2,
+    "head_w": 1.45,
+    "plate_tail": 0.24,
+    "fold": 0.05,
+    "swell": 0,
+    "front_tail": 0.52,
+    "front_head": 0.52,
+    "front_second": 1,
+    "som_first": 0.66,
+    "som_pitch": 0.5,
+    "som_size": 0.85,
+    "sheet_w": 3.4,
+    "crest": 0,
+    "gap_at": 0.4,
+    "gap_len": 0
+   }
+  },
+  {
+   "day": 20,
+   "stage": "CS09",
+   "size_mm": 2.0,
+   "cite": "E06.01, E06.02 Tbl 6.2 · R06 CS9, R08, R05m",
+   "mark": "✔✔",
+   "fit_mm": 2.1,
+   "params": {
+    "length_units": 20.0,
+    "pairs": 3,
+    "plate_w": 2.9,
+    "head_w": 1.6,
+    "plate_tail": 0.12,
+    "fold": 0.24,
+    "swell": 0,
+    "front_tail": 0.5,
+    "front_head": 0.5,
+    "front_second": 1,
+    "som_first": 0.66,
+    "som_pitch": 1.0,
+    "som_size": 0.9,
+    "sheet_w": 3.4,
+    "crest": 0,
+    "gap_at": 0.4,
+    "gap_len": 0
+   }
+  },
+  {
+   "day": 22,
+   "stage": "CS10",
+   "size_mm": 3.0,
+   "cite": "E06.01, E06.06 Tbl 6.4 · R05l, R06 CS10, R05m",
+   "mark": "✔✔",
+   "fit_mm": 3.1,
+   "params": {
+    "length_units": 30.0,
+    "pairs": 8,
+    "plate_w": 3.8,
+    "head_w": 1.7,
+    "plate_tail": 0.06,
+    "fold": 0.42,
+    "swell": 0.1,
+    "front_tail": 0.425,
+    "front_head": 0.64,
+    "front_second": 1,
+    "som_first": 0.66,
+    "som_pitch": 1.2,
+    "som_size": 1.05,
+    "sheet_w": 3.7,
+    "crest": 0,
+    "gap_at": 0.4,
+    "gap_len": 0
+   }
+  },
+  {
+   "day": 24,
+   "stage": "CS11",
+   "size_mm": 3.75,
+   "cite": "E06.01, E18.00 · R05l, R06 CS11, R05qi (D-079 d)",
+   "mark": "⚑",
+   "fit_mm": 3.9,
+   "params": {
+    "length_units": 37.5,
+    "pairs": 15,
+    "plate_w": 4.4,
+    "head_w": 1.75,
+    "plate_tail": 0.03,
+    "fold": 0.44,
+    "swell": 0.5,
+    "front_tail": 0.24,
+    "front_head": 0.8,
+    "front_second": 0.93,
+    "som_first": 0.7,
+    "som_pitch": 1.15,
+    "som_size": 1.15,
+    "sheet_w": 4.1,
+    "crest": 0,
+    "gap_at": 0.4,
+    "gap_len": 0
+   }
+  },
+  {
+   "day": 25,
+   "stage": "CS11",
+   "size_mm": 4.0,
+   "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS11, R06 CS11",
+   "mark": "✔✔",
+   "fit_mm": 4.2,
+   "params": {
+    "length_units": 40.0,
+    "pairs": 19,
+    "plate_w": 4.8,
+    "head_w": 1.8,
+    "plate_tail": 0.02,
+    "fold": 0.44,
+    "swell": 0.8,
+    "front_tail": 0.16,
+    "front_head": 0.88,
+    "front_second": 0.88,
+    "som_first": 0.7,
+    "som_pitch": 1.12,
+    "som_size": 1.2,
+    "sheet_w": 4.3,
+    "crest": 0,
+    "gap_at": 0.4,
+    "gap_len": 0
+   }
+  },
+  {
+   "day": 28,
+   "stage": "CS12",
+   "size_mm": 5.0,
+   "cite": "E06.01, E06.02 Tbl 6.2 · R06 CS12, R08 CS12, R05m",
+   "mark": "✔✔",
+   "fit_mm": 5.2,
+   "params": {
+    "length_units": 50.0,
+    "pairs": 27,
+    "plate_w": 5.6,
+    "head_w": 1.9,
+    "plate_tail": 0.015,
+    "fold": 0.44,
+    "swell": 1,
+    "front_tail": 0.015,
+    "front_head": 0.88,
+    "front_second": 0.88,
+    "som_first": 0.72,
+    "som_pitch": 1.15,
+    "som_size": 1.3,
+    "sheet_w": 4.8,
+    "crest": 0.3,
+    "gap_at": 0.4,
+    "gap_len": 0
+   }
+  },
+  {
+   "day": 30,
+   "stage": "CS13",
+   "size_mm": 5.5,
+   "cite": "E06.01, E06.02 Tbl 6.2 · R05m, R06 CS13",
+   "mark": "✔✔",
+   "fit_mm": 5.7,
+   "params": {
+    "length_units": 55.0,
+    "pairs": 34,
+    "plate_w": 6.0,
+    "head_w": 1.95,
+    "plate_tail": 0.015,
+    "fold": 0.44,
+    "swell": 1,
+    "front_tail": 0.015,
+    "front_head": 0.88,
+    "front_second": 0.88,
+    "som_first": 0.72,
+    "som_pitch": 1.1,
+    "som_size": 1.35,
+    "sheet_w": 5.1,
+    "crest": 1,
+    "gap_at": 0.4,
+    "gap_len": 0
+   }
+  }
+ ],
+ "start_day": 22,
+ "layers": [
+  {
+   "id": "surface",
+   "token": "ecto",
+   "opacity": 0.2,
+   "label": "Surface ectoderm"
+  },
+  {
+   "id": "neural",
+   "token": "ecto",
+   "label": "Neural plate + tube"
+  },
+  {
+   "id": "notochord",
+   "token": "meso",
+   "label": "Notochord"
+  },
+  {
+   "id": "somites",
+   "token": "meso",
+   "label": "Somites"
+  },
+  {
+   "id": "sclerotome",
+   "token": "meso",
+   "label": "Sclerotome"
+  },
+  {
+   "id": "endoderm",
+   "token": "endo",
+   "label": "Endoderm"
+  },
+  {
+   "id": "crest",
+   "token": "crest",
+   "label": "Neural crest cells"
+  }
+ ],
+ "parts": [
+  {
+   "kind": "neural",
+   "layers": {
+    "neural": "neural",
+    "surface": "surface",
+    "notochord": "notochord",
+    "endoderm": "endoderm",
+    "crest": "crest"
+   },
+   "site_pair": 5,
+   "site_min_pairs": 5,
+   "second_min_pairs": 14,
+   "thick": 0.5,
+   "zone": 2.6,
+   "skin_gap": 0.6,
+   "noto_radius": 0.22,
+   "endo_z": -1.2,
+   "hinge": 0.5,
+   "rings": 84,
+   "crest_cells": 2,
+   "crest_from_pair": 8,
+   "crest_lag": 6,
+   "crest_radius": 0.17,
+   "crest_min_px": 7,
+   "crest_every": 4,
+   "crest_start_day": 27
+  },
+  {
+   "kind": "somites",
+   "layers": {
+    "somites": "somites",
+    "sclerotome": "sclerotome"
+   },
+   "gap": 0.5,
+   "start_day": 19,
+   "split": [6,24],
+   "cells": 12,
+   "cell_radius": 0.13
+  }
+ ],
+ "labels": [
+  {
+   "layer": "neural",
+   "at": "neural",
+   "text": "Neural plate",
+   "days": [18,19.5],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "neural-fold",
+   "text": "Neural fold",
+   "days": [19.6,21.9],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "neural-fold",
+   "text": "Neural fold",
+   "days": [21.91,24.3],
+   "priority": 2
+  },
+  {
+   "layer": "neural",
+   "at": "groove",
+   "text": "Neural groove",
+   "days": [19.6,21.6],
+   "priority": 2
+  },
+  {
+   "layer": "neural",
+   "at": "join",
+   "text": "First join",
+   "days": [20,23.4],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "neuropore-head",
+   "text": "Head neuropore",
+   "days": [20,25],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "neuropore-tail",
+   "text": "Tail neuropore",
+   "days": [20,28],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "brain",
+   "text": "Brain swellings",
+   "days": [25,30],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "cord",
+   "text": "Neural tube",
+   "days": [25,30],
+   "priority": 2
+  },
+  {
+   "layer": "somites",
+   "at": "somite-new",
+   "text": "Newest pair",
+   "days": [20,27.9],
+   "priority": 3
+  },
+  {
+   "layer": "somites",
+   "at": "somite",
+   "text": "Somites",
+   "days": [19.6,30],
+   "priority": 2
+  },
+  {
+   "layer": "somites",
+   "at": "paraxial",
+   "text": "Paraxial mesoderm",
+   "days": [18,21.4],
+   "priority": 3
+  },
+  {
+   "layer": "crest",
+   "at": "crest",
+   "text": "Neural crest cells",
+   "days": [27,30],
+   "priority": 1
+  },
+  {
+   "layer": "surface",
+   "at": "surface",
+   "text": "Surface ectoderm",
+   "days": [18,30],
+   "priority": 5
+  },
+  {
+   "layer": "neural",
+   "at": "neural-cut",
+   "text": "Neural plate",
+   "days": [18,19.5],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "neural-cut",
+   "text": "Neural fold",
+   "days": [19.6,22.69],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "neural-cut",
+   "text": "Neural tube",
+   "days": [22.7,30],
+   "priority": 1
+  },
+  {
+   "layer": "neural",
+   "at": "groove-cut",
+   "text": "Neural groove",
+   "days": [19.6,22.4],
+   "priority": 3
+  },
+  {
+   "layer": "somites",
+   "at": "paraxial-cut",
+   "text": "Paraxial mesoderm",
+   "days": [18,22.6],
+   "priority": 2
+  },
+  {
+   "layer": "somites",
+   "at": "somite-cut",
+   "text": "Somite",
+   "days": [22.4,30],
+   "priority": 2
+  },
+  {
+   "layer": "somites",
+   "at": "dermomyotome",
+   "text": "Dermomyotome",
+   "days": [26,30],
+   "priority": 2
+  },
+  {
+   "layer": "sclerotome",
+   "at": "sclerotome-cut",
+   "text": "Sclerotome",
+   "days": [26,30],
+   "priority": 2
+  },
+  {
+   "layer": "crest",
+   "at": "crest-cut",
+   "text": "Neural crest cells",
+   "days": [27,30],
+   "priority": 2
+  },
+  {
+   "layer": "notochord",
+   "at": "notochord-cut",
+   "text": "Notochord",
+   "days": [18,30],
+   "priority": 3
+  },
+  {
+   "layer": "surface",
+   "at": "surface-cut",
+   "text": "Surface ectoderm",
+   "days": [18,30],
+   "priority": 4
+  },
+  {
+   "layer": "endoderm",
+   "at": "endoderm-cut",
+   "text": "Endoderm",
+   "days": [18,30],
+   "priority": 5
+  }
+ ],
+ "facts": [
+  {
+   "text": "The neural plate is a thicker stretch of ectoderm lying over the notochord, broad at the head end, with a shallow groove along its midline.",
+   "cite": "E06.01 · R06 CS8",
+   "mark": "✔✔"
+  },
+  {
+   "text": "The plate grows longer and narrower because its cells crowd in toward the midline.",
+   "cite": "E06.01",
+   "mark": "✔"
+  },
+  {
+   "text": "Its edges rise as neural folds, with the neural groove between them.",
+   "cite": "E06.01 · R06 CS9",
+   "mark": "✔✔"
+  },
+  {
+   "text": "The folds first join in the neck region, level with about the fifth somite pair, and the join runs on toward the head and toward the tail.",
+   "cite": "E06.01 · R05l, R06 CS10",
+   "mark": "✔✔"
+  },
+  {
+   "text": "A second join starts at the front of the forebrain and runs backwards only. Sources differ on its direction; we follow the one that studied human embryos. It is drawn from 14 pairs of somites, about day 24.",
+   "cite": "E06.01, E18.00 · R05l, R06 CS11, R05qi",
+   "mark": "⚑"
+  },
+  {
+   "text": "The open ends are the neuropores. The head one shuts at about day 25, the tail one at about day 28.",
+   "cite": "E06.01, E06.06 Tbl 6.4 · R06 CS11, CS12",
+   "mark": "✔✔"
+  },
+  {
+   "text": "Once closed, the tube has a broad head end with the brain swellings and a narrow part behind it, the future spinal cord.",
+   "cite": "E06.01",
+   "mark": "✔"
+  },
+  {
+   "text": "Somites form in pairs beside the tube, from the head end backwards: about 3 pairs at day 20, 8 at day 22, 15 at day 24, 19 at day 25, 27 at day 28 and 34 at day 30.",
+   "cite": "E06.02 Tbl 6.2 · R06 CS9–CS13",
+   "mark": "✔✔"
+  },
+  {
+   "text": "A new somite is a block whose cells stand in a ring round a small space.",
+   "cite": "E06.02 · R06 CS10",
+   "mark": "✔"
+  },
+  {
+   "text": "Its lower inner wall then loosens, and the rest of the block stays above as the dermomyotome.",
+   "cite": "E06.02, E10.00",
+   "mark": "✔"
+  },
+  {
+   "text": "The loosened cells are the sclerotome. They move round the neural tube and notochord.",
+   "cite": "E06.02 · R05m",
+   "mark": "✔✔"
+  },
+  {
+   "text": "In the trunk, neural crest cells leave the top of the tube after it has closed. They take two routes: under the skin, and through the front half of each somite.",
+   "cite": "E06.01, E06.02",
+   "mark": "✔"
+  }
+ ],
+ "camera": {
+  "azimuth_deg": -68,
+  "elevation_deg": 50,
+  "fit_mm": 3.1,
+  "phone": {
+   "zoom": 1.0,
+   "shift": 0.04
+  }
+ },
+ "views": [
+  {
+   "id": "back",
+   "label": "Back view",
+   "azimuth_deg": -90,
+   "elevation_deg": 86
+  },
+  {
+   "id": "head",
+   "label": "Head end",
+   "azimuth_deg": -25,
+   "elevation_deg": 35
+  },
+  {
+   "id": "tail",
+   "label": "Tail end",
+   "azimuth_deg": -155,
+   "elevation_deg": 35
+  },
+  {
+   "id": "face",
+   "label": "Cut face",
+   "azimuth_deg": 180,
+   "elevation_deg": 12
+  }
+ ],
+ "cut": {
+  "axis": "x",
+  "at": 0,
+  "on": false,
+  "pair": 9,
+  "slab_mm": 0.25,
+  "fit_mm": 1.15
+ },
+ "disclaimers": [
+  "colours illustrative",
+  "layer thickness not to scale",
+  "body curling not shown: the back is drawn flat",
+  "crest cells drawn larger and fewer: in the whole view only at every fourth somite pair; in life they leave all along the trunk",
+  "trunk crest only: head crest leaves before the tube closes",
+  "tube and surface ectoderm share a colour, as do notochord and somites: labels and outlines tell them apart",
+  "widths illustrative; the drawn length is the embryo's length at that stage, not its uncurled length",
+  "primitive streak, lateral mesoderm and head mesoderm not shown",
+  "gut folding not shown: the endoderm is drawn as a flat sheet",
+  "notochord drawn as a rod from day 18 (at first it sits in the roof of the endoderm)",
+  "the cut follows one somite pair; when that pair changes is not known to the day"
+ ],
+ "stills": [
+  18,
+  20,
+  22,
+  24,
+  25,
+  28,
+  30,
+  {
+   "day": 18,
+   "cut": true
+  },
+  {
+   "day": 20,
+   "cut": true
+  },
+  {
+   "day": 22,
+   "cut": true
+  },
+  {
+   "day": 24,
+   "cut": true
+  },
+  {
+   "day": 28,
+   "cut": true
+  },
+  {
+   "day": 30,
+   "cut": true
+  }
+ ],
+ "debug": false
+}

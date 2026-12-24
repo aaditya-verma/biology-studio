@@ -202,6 +202,9 @@ function cardCheck(card,stem,ctx){
 
 /* ---------- 3D drills (card-spec §2a) — mirror of drill_rules() in tools/card-check/check.py (--parity) ---------- */
 const DRILL_TYPES=['rotate','day','frames','label','folded','trace'];
+/* V5c: anchors of the neural + somites parts by layer (scene-spec §7) — mirrored in scene-check + card-check */
+const NEURO_ANCHORS={neural:{neural:['neural','groove','neural-fold','neuropore-head','neuropore-tail','join','join-second','brain','cord','gap','neural-cut','groove-cut'],surface:['surface','surface-cut'],notochord:['notochord-cut'],endoderm:['endoderm-cut'],crest:['crest','crest-cut']},
+  somites:{somites:['somite','somite-first','somite-fifth','somite-new','paraxial','somite-cut','somite-space','wall-cut','dermomyotome','paraxial-cut'],sclerotome:['sclerotome-cut']}};
 function sceneAnchors(S){const out=new Set();
   for(const p of S.parts||[]){const k=p.kind;
     if(k==='disc')Object.keys(p.layers||{}).forEach(x=>out.add(x));
@@ -210,7 +213,8 @@ function sceneAnchors(S){const out=new Set();
     else if(k==='planes')(p.planes||[]).forEach(pl=>out.add('plane-'+pl.id));
     else if(k==='ruler')out.add('ruler');
     else if(k==='tracer')out.add('tracer-'+p.id);
-    else if(k==='loft'||k==='sac')(p.outlines||[]).forEach(o=>out.add(String(o.id)));}   // V5a part 2: loft outline ids (pieces + spaces), scene-spec §7; V5b: sac outlines too
+    else if(k==='loft'||k==='sac')(p.outlines||[]).forEach(o=>out.add(String(o.id)));
+    else if(k==='neural'||k==='somites')for(const [l,A] of Object.entries(NEURO_ANCHORS[k]))if((p.layers||{})[l])A.forEach(x=>out.add(x));}   // V5a part 2: loft outline ids (pieces + spaces), scene-spec §7; V5b: sac outlines too
   return out;}
 /* loftPresent: does loft outline `id` have a shape on `day`? (= loftShapeAt() in 14-scene3d.mjs; = loft_present() in card-check) — null: not a loft outline */
 function loftPresent(S,id,day){for(const p of S.parts||[]){if(p.kind!=='loft'&&p.kind!=='sac')continue;   // V5b: sac outlines ease the same way
@@ -236,6 +240,7 @@ function showRules(sh,S,qid,E,where='show'){const D=CARD_RULES.drill;
   if('view' in sh&&S&&cdViewOf(sh.view,S)===null)E('E-drill',qid,`${where}.view ${sh.view} is not a view of ${S.id}`);
   const z=sh.zoom===undefined?1:sh.zoom;if(!(cdNum(z)&&z>=D.zoom[0]&&z<=D.zoom[1]))E('E-check',qid,`${where}.zoom outside ${D.zoom[0]}–${D.zoom[1]}`);
   const c=sh.cut;if(c!==undefined&&c!==null&&!(typeof c==='object'&&['x','y'].includes(c.axis)&&cdNum(c.at)&&c.at>=-0.9&&c.at<=0.9&&typeof c.on==='boolean'))E('E-check',qid,`${where}.cut must be {axis x|y, at −0.9…0.9, on}`);
+  else if(c&&S&&S.cut&&S.cut.pair>0&&(c.axis!=='x'||c.at!==0||Object.keys(c).some(k=>!['axis','at','on'].includes(k))))E('E-check',qid,`${where}.cut in a pair-cut scene: only {axis x, at 0, on}`);   // V5c
   else if(c!==undefined&&c!==null&&'slab_mm' in c&&!(cdNum(c.slab_mm)&&c.slab_mm>=0.002&&c.slab_mm<=0.5&&c.axis==='x'))E('E-check',qid,`${where}.cut.slab_mm must be 0.002–0.5 on a cross-section (axis x)`);
   const ly=sh.layers;if(ly!==undefined&&ly!==null){if(typeof ly!=='object'||Array.isArray(ly)||Object.values(ly).some(v=>typeof v!=='boolean'))E('E-check',qid,`${where}.layers must map layer ids to true/false`);
     else if(S){const ids=new Set((S.layers||[]).map(l=>l.id));for(const k of Object.keys(ly))if(!ids.has(k))E('E-drill',qid,`${where}.layers: ${k} is not a layer of ${S.id}`);}}}

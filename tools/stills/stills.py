@@ -43,7 +43,8 @@ def plan(a):
             continue
         S = json.loads((ROOT / "content" / a.book / "scenes" / f"{s['id']}.json").read_text(encoding="utf-8"))
         days = S.get("stills") or [k["day"] for k in S["days"]]
-        out += [(s["id"], d) for d in (days[:1] if a.preview else days)]
+        for d in (days[:1] if a.preview else days):   # V5c: {"day", "cut": true} = that day with the scene's pair cut on (spec §3)
+            out.append((s["id"], d["day"], bool(d.get("cut"))) if isinstance(d, dict) else (s["id"], d, False))
     return out
 
 
@@ -79,7 +80,7 @@ async def run(a, items):
     budget = 150000
     rep = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "items": [], "errors": []}
     async with async_playwright() as p:
-        kw = {"args": ["--no-sandbox"]}
+        kw = {"args": ["--no-sandbox"] + os.environ.get("CHROME_ARGS", "").split()}   # CHROME_ARGS as in layout-check: e.g. --disable-gpu while a render queue runs (I12)
         if os.environ.get("CHROME"):
             kw["executable_path"] = os.environ["CHROME"]
         br = await p.chromium.launch(**kw)
@@ -89,7 +90,7 @@ async def run(a, items):
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
         first = True
-        for sid, day in items:
+        for sid, day, cut in items:
             url = f"{base}?still=1&test=1&debug=0#scene={sid}&day={fmt(day)}"
             if first:
                 await page.goto(url)
@@ -97,11 +98,11 @@ async def run(a, items):
             else:
                 await page.evaluate(f"location.hash='#scene={sid}&day={fmt(day)}'")
             await page.wait_for_function(f"window.VW_READY===true && ROUTE.id==='{sid}'", timeout=30000)
-            await page.evaluate(f"SC.eng.setDay({day}); scDay({day},true); SC.eng.render()")
+            await page.evaluate(f"SC.eng.setDay({day}); scDay({day},true); if(SC.eng.state().cut.pair>0){{SC.eng.setCut({{on:{str(cut).lower()}}});const h=scHome(scCur());SC.eng.view(h.azimuth_deg,h.elevation_deg,1);}} SC.eng.render()")
             await page.wait_for_timeout(250)
             budget = await page.evaluate("CONFIG.viewer.budget.phoneTris")
             info = await page.evaluate("SC.eng.info()")
-            name = f"{sid}_d{fmt(day)}.png"
+            name = f"{sid}_d{fmt(day)}{'_cut' if cut else ''}.png"
             data = await page.evaluate("SC.canvas.toDataURL('image/png')")   # the WebGL pixels only (overlay is DOM; preserveDrawingBuffer in still mode)
             (out / name).write_bytes(base64.b64decode(data.split(",", 1)[1]))
             await page.locator("#vwStage").screenshot(path=str(out / "look" / name))
@@ -158,7 +159,7 @@ def main():
     a = ap.parse_args()
     items = plan(a)
     if a.dry_run:
-        print(f"{len(items)} still(s): " + ", ".join(f"{s} d{fmt(d)}" for s, d in items))
+        print(f"{len(items)} still(s): " + ", ".join(f"{s} d{fmt(d)}{' cut' if c else ''}" for s, d, c in items))
         return 0
     rep = asyncio.run(run(a, items))
     bad = [i for i in rep["items"] if not i.get("ok")] + rep["errors"]

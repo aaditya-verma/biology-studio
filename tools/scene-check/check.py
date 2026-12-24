@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # EDIT: allowed values (keep in step with docs/scene-spec.md)
 TOKENS = {"epi", "hypo", "ecto", "meso", "endo", "crest", "ctx", "guide"}   # no "accent": never a fill (B3) — use "ring": true (D-036)
 MARKS = {"✔✔", "✔", "⚑", "✚", "≈"}
-KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft", "sac", "villi"}   # V5b: sac + villi
+KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft", "sac", "villi", "neural", "somites"}   # V5b: sac + villi; V5c: neural + somites
 SAC_SIZE = (0.7, 1.3)   # V5b: the `size: true` outline's longest extent / stamp size (spec §9)
 VILLI_TREE_MAX, VILLI_TRIS = 500, {"tuft": 60, "tree": 152}   # V5b part 2: trees per part; triangles per instance (treeGeo / tuftGeo in 14-scene3d.mjs)
 VILLI_TRI_MAX = 120000   # all villi parts together at the densest key (H8: 150k scene cap)
@@ -494,6 +494,148 @@ def check_sized(K, outlines, mm, has_drawn, err, say):
         say(f"day {kk['day']}: sized outline {ext:.2f} mm · cited {want} mm")
 
 
+# V5c: anchors of the neural + somites parts by layer (scene-spec §7) — mirror of NEURO_ANCHORS in src/js/15-cards.js
+NEURO_ANCHORS = {
+    "neural": {"neural": ["neural", "groove", "neural-fold", "neuropore-head", "neuropore-tail", "join", "join-second", "brain", "cord", "gap", "neural-cut", "groove-cut"],
+               "surface": ["surface", "surface-cut"], "notochord": ["notochord-cut"], "endoderm": ["endoderm-cut"], "crest": ["crest", "crest-cut"]},
+    "somites": {"somites": ["somite", "somite-first", "somite-fifth", "somite-new", "paraxial", "somite-cut", "somite-space", "wall-cut", "dermomyotome", "paraxial-cut"],
+                "sclerotome": ["sclerotome-cut"]}}
+NEURO_PARAMS = {"plate_w": (1, 12), "head_w": (1, 3), "plate_tail": (0, 0.6), "fold": (0, 0.6), "swell": (0, 1), "front_tail": (0, 1), "front_head": (0, 1), "front_second": (0.5, 1),
+                "gap_at": (0, 1), "gap_len": (0, 0.6), "sheet_w": (1, 12), "crest": (0, 1), "pairs": (0, 35), "som_first": (0.3, 0.9), "som_pitch": (0.2, 3), "som_size": (0.3, 3)}   # EDIT (spec §6)
+PARAMS.update(NEURO_PARAMS)
+NEURO_NUM = {"site_pair": (1, 35), "site_min_pairs": (1, 35), "second_min_pairs": (14, 35), "thick": (0.1, 1.5), "zone": (0.5, 12), "skin_gap": (0.2, 2), "noto_radius": (0.05, 0.6), "endo_z": (-4, -0.6), "hinge": (0, 1),
+             "rings": (24, 120), "crest_cells": (1, 6), "crest_from_pair": (8, 35), "crest_lag": (1, 30), "crest_radius": (0.05, 0.4), "crest_min_px": (0, 14), "crest_every": (1, 8), "crest_start_day": (15, 60)}
+SOMITE_NUM = {"gap": (0.3, 2), "cells": (1, 20), "cell_radius": (0.04, 0.4)}
+
+
+# ---------- mirror of neuroState in src/js/14-scene3d.mjs (V5c) ----------
+def neuro_state(S, day, gap=True):   # gap=False: the closed runs as if gap_len were 0
+    N = next(p for p in S["parts"] if p.get("kind") == "neural")
+    M = next((p for p in S["parts"] if p.get("kind") == "somites"), {})
+    K, cur, full = S["days"], {}, []
+    for k in K:
+        cur = {**cur, **(k.get("params") or {})}
+        full.append((k["day"], cur))
+    i = max([j for j, (d, _) in enumerate(full) if d <= day + 1e-9] or [0])
+    (d0, a), (d1, b) = full[i], full[min(i + 1, len(full) - 1)]
+    t = 0 if d1 == d0 else _smooth((day - d0) / (d1 - d0))
+    p = {k: _lerp(a[k], b.get(k, a[k]), t) for k in a}
+    st = M.get("start_day")
+    if isinstance(st, (int, float)) and d0 < st < d1:
+        p["pairs"] = _lerp(a["pairs"], b["pairs"], _smooth((day - st) / (d1 - st)))
+    L, n = p["length_units"], p.get("pairs", 0)
+    px = lambda i: (p["som_first"] - 0.5) * L - (i - 1) * p["som_pitch"]
+    site = px(N.get("site_pair", 5)) / L + 0.5
+    n1, n2 = N.get("site_min_pairs", 5), N.get("second_min_pairs", 14)
+    g1, g2, J = _smooth((n - n1) / 1.5), _smooth(n - n2), []
+    if g1 > 0:
+        J.append([_lerp(site, p["front_tail"], g1), _lerp(site, p["front_head"], g1)])
+    if g2 > 0 and p["front_second"] < 1:
+        J.append([_lerp(1, p["front_second"], g2), 1.01])
+    if len(J) == 2 and J[0][1] >= J[1][0] - 1e-6:
+        J = [[min(J[0][0], J[1][0]), 1.01]]
+    if gap and p.get("gap_len", 0) > 0:
+        ga, gb, out = p["gap_at"] - p["gap_len"] / 2, p["gap_at"] + p["gap_len"] / 2, []
+        for a_, b_ in J:
+            if b_ <= ga or a_ >= gb: out.append([a_, b_])
+            else:
+                if a_ < ga: out.append([a_, ga])
+                if b_ > gb: out.append([gb, b_])
+        J = out
+    return {"p": p, "L": L, "pairs": n, "px": px, "J": J, "site": site, "N": N, "M": M}
+
+
+def check_neuro(S, lo, hi, err, say):
+    N = [p for p in S["parts"] if p.get("kind") == "neural"]
+    M = [p for p in S["parts"] if p.get("kind") == "somites"]
+    if len(N) > 1 or len(M) > 1:
+        err("neural / somites: one part of each at most (spec §9)")
+        return
+    if M and not (N and S["parts"].index(N[0]) < S["parts"].index(M[0])):
+        err("somites: needs a neural part before it (it reads its sections)")
+        return
+    if not N:
+        return
+    for part, num in ((N[0], NEURO_NUM), *(((M[0], SOMITE_NUM),) if M else ())):
+        for f, (a, b) in num.items():
+            if f in part and not (isinstance(part[f], (int, float)) and not isinstance(part[f], bool) and a <= part[f] <= b):
+                err(f"{part['kind']}: {f} = {part[f]} outside {a}–{b}" + (" (D-079 d: the second site only from 14 pairs)" if f == "second_min_pairs" else ""))
+    if M:
+        sp = M[0].get("split", [6, 24])
+        if not (isinstance(sp, list) and len(sp) == 2 and all(isinstance(v, (int, float)) for v in sp) and 0 < sp[0] < sp[1]):
+            err("somites: split must be [from, to] ages in pairs, from < to")
+        if "start_day" in M[0] and not (isinstance(M[0]["start_day"], (int, float)) and lo <= M[0]["start_day"] <= hi):
+            err("somites: start_day outside the scene's days")
+    need = ["length_units", *NEURO_PARAMS]
+    miss = [f for f in need if f not in (S["days"][0].get("params") or {})]
+    if miss:
+        err(f"neural: the first key must set every param — missing {' '.join(miss)}")
+        return
+    cur, prev = {}, None
+    for k in S["days"]:
+        cur = {**cur, **(k.get("params") or {})}
+        if any(not isinstance(cur[f], (int, float)) for f in need):
+            return
+        geo = cur["length_units"] * S["units"].get("mm_per_unit", 0.1)
+        if isinstance(k.get("size_mm"), (int, float)) and abs(geo - k["size_mm"]) / k["size_mm"] > SIZE_TOL:
+            err(f"day {k['day']}: neural length {geo:.3f} mm vs stamp {k['size_mm']} mm (> ±{int(SIZE_TOL * 100)} %)")
+        if cur["pairs"] != int(cur["pairs"]):
+            err(f"day {k['day']}: pairs must be a whole number at a key")
+        if prev and cur["pairs"] < prev["pairs"]:
+            err(f"day {k['day']}: the pair count falls ({prev['pairs']} → {cur['pairs']})")
+        joined = cur["pairs"] >= N[0].get("site_min_pairs", 5)
+        site = cur["som_first"] - (N[0].get("site_pair", 5) - 1) * cur["som_pitch"] / cur["length_units"]
+        if joined and not cur["front_tail"] <= site <= cur["front_head"]:
+            err(f"day {k['day']}: the first site ({site:.2f}) must lie between its two fronts ({cur['front_tail']}–{cur['front_head']})")
+        if prev and joined and prev["pairs"] >= N[0].get("site_min_pairs", 5) and (cur["front_tail"] > prev["front_tail"] + 1e-9 or cur["front_head"] < prev["front_head"] - 1e-9 or cur["front_second"] > prev["front_second"] + 1e-9):
+            err(f"day {k['day']}: a fusion front runs back (a joined stretch never opens again)")
+        if cur["front_second"] < 1 and cur["pairs"] < N[0].get("second_min_pairs", 14):
+            err(f"day {k['day']}: front_second < 1 with {cur['pairs']} pairs — the second site starts at 14 (D-079 d)")
+        if cur["crest"] > 0 and cur["front_tail"] > cur["plate_tail"]:
+            err(f"day {k['day']}: crest > 0 while the tail neuropore is open (spec §9)")
+        prev = cur
+    D = " ".join(str(d).lower() for d in S.get("disclaimers") or [])
+    if "curl" not in D:
+        err("neural: a disclaimer must say that body curling is not shown (B2)")
+    if (N[0].get("layers") or {}).get("crest") and "crest cells drawn larger" not in D:
+        err("neural: a disclaimer must say `crest cells drawn larger` (B2)")
+    if not M:
+        return
+    for k in S["days"]:   # one open stretch must lie inside a closed one, shut on both sides
+        st = neuro_state(S, k["day"], False)
+        p = st["p"]
+        if p["gap_len"] > 0 and not any(a < p["gap_at"] - p["gap_len"] / 2 and p["gap_at"] + p["gap_len"] / 2 < min(b, 0.98) for a, b in st["J"]):
+            err(f"day {k['day']}: the gap (gap_at, gap_len) must lie inside a closed stretch of the tube")
+    d, last = lo, -1
+    while d <= hi + 1e-9:
+        st = neuro_state(S, d)
+        n, p, L = st["pairs"], st["p"], st["L"]
+        if d < M[0].get("start_day", lo) - 1e-9 and n > 1e-9:
+            err(f"day {d}: {n:.2f} pairs before start_day")
+        if n < last - 1e-9:
+            err(f"day {d}: the pair count falls")
+        last = n
+        for i in range(1, math.ceil(n - 1e-6) + 1):
+            x, hx = st["px"](i), 0.4 * p["som_pitch"]
+            if i == math.ceil(n - 1e-6) and x - hx < -L / 2:
+                err(f"day {d}: pair {i} lies past the tail end")
+        d = round(d + 0.25, 4)
+    say(f"somites: {last:.0f} pairs at the end; clear of the tube by construction (gap ≥ 0.3; the app test measures the drawn blocks)")
+
+
+def check_pair_cut(S, cu, err):
+    if not any(p.get("kind") == "somites" for p in S["parts"]):
+        err("cut.pair: only in a scene with a somites part (spec §3)")
+    if cu.get("axis") != "x" or cu.get("at") != 0:
+        err("cut.pair: axis must be x and at 0")
+    if not (isinstance(cu.get("pair"), int) and not isinstance(cu["pair"], bool) and 1 <= cu["pair"] <= 35):
+        err("cut.pair must be 1–35")
+    if not (isinstance(cu.get("slab_mm"), (int, float)) and 0.02 <= cu["slab_mm"] <= 2):
+        err("cut.pair: slab_mm 0.02–2 needed")
+    if not (isinstance(cu.get("fit_mm"), (int, float)) and cu["fit_mm"] > 0):
+        err("cut.pair: fit_mm > 0 needed")
+
+
 def check_scene(path, S, concepts, dbg):
     E, W = [], []
     say = (lambda m: print("   ·", m)) if dbg else (lambda m: None)
@@ -722,6 +864,16 @@ def check_scene(path, S, concepts, dbg):
                 check_sized(K, [dict(o, _sac=True) for o in p.get("outlines") or []], mm, False, err, say)
         elif k == "villi":
             villi_tris += check_villi(S, p, layer_ids, drill_layers, mm, err, say) or 0
+        elif k in NEURO_ANCHORS:   # V5c
+            for piece, lid in (p.get("layers") or {}).items():
+                if piece not in NEURO_ANCHORS[k]:
+                    err(f"{k}: unknown piece `{piece}`")
+                elif lid not in layer_ids:
+                    err(f"{k}: piece {piece} → layer `{lid}` not in layers")
+                elif lid in drill_layers:
+                    err(f"{k}: piece {piece} → drill-only layer `{lid}`")
+                else:
+                    anchors |= set(NEURO_ANCHORS[k][piece])
         elif k == "axes":
             if p.get("layer") not in layer_ids:
                 err("axes: layer missing")
@@ -808,9 +960,17 @@ def check_scene(path, S, concepts, dbg):
     cu = S["cut"]
     if cu.get("axis") not in ("x", "y") or not (isinstance(cu.get("at"), (int, float)) and -0.9 <= cu["at"] <= 0.9):
         err("cut: axis x|y and at −0.9…0.9")
+    if "pair" in cu:
+        check_pair_cut(S, cu, err)
     if not S["disclaimers"]:
         err("disclaimers: at least one (B2 — e.g. 'colours illustrative')")
+    check_neuro(S, lo, hi, err, say)
     for d in S.get("stills", days):
+        if isinstance(d, dict):   # V5c: {day, cut: true}
+            if set(d) != {"day", "cut"} or d["cut"] is not True or "pair" not in cu:
+                err(f"stills {d}: must be a day, or {{day, cut: true}} in a scene with cut.pair")
+                continue
+            d = d["day"]
         if not lo <= d <= hi:
             err(f"stills day {d} outside {lo}–{hi}")
     if S["debug"] is not False:
@@ -973,7 +1133,45 @@ def selftest(book):
         good = (not E) if want is None else any(want in e for e in E)
         ok += good
         print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
-    n = len(cases) + len(loft_cases) + len(sac_cases) + len(organ_cases)
+    # V5c: the back from above — neural + somites, pair cut (spec §3, §6, §9)
+    src5 = ROOT / "content" / book / "scenes" / "sc-E06.01.02.json"
+    S5 = src5.read_text(encoding="utf-8")
+    part = lambda S, k: next(p for p in S["parts"] if p.get("kind") == k)
+    day = lambda S, d: next(k for k in S["days"] if k["day"] == d)["params"]
+    neuro_cases = [
+        ("neural original passes", lambda S: None, None),
+        ("second site before 14 pairs (part)", lambda S: part(S, "neural").__setitem__("second_min_pairs", 12), "only from 14 pairs"),
+        ("second site before 14 pairs (key)", lambda S: day(S, 22).__setitem__("front_second", 0.93), "starts at 14"),
+        ("second site that runs back", lambda S: day(S, 28).__setitem__("front_second", 0.95), "runs back"),
+        ("first site outside its fronts", lambda S: day(S, 22).__setitem__("front_tail", 0.6), "must lie between"),
+        ("somites touching the tube", lambda S: part(S, "somites").__setitem__("gap", 0.1), "gap = 0.1 outside"),
+        ("36 pairs", lambda S: day(S, 30).__setitem__("pairs", 36), "outside 0–35"),
+        ("the count falls", lambda S: day(S, 25).__setitem__("pairs", 14), "count falls"),
+        ("half a pair at a key", lambda S: day(S, 22).__setitem__("pairs", 8.5), "whole number"),
+        ("crest from an open tube", lambda S: day(S, 25).__setitem__("crest", 0.2), "tail neuropore is open"),
+        ("last pair past the tail", lambda S: day(S, 30).__setitem__("som_pitch", 1.3), "past the tail end"),
+        ("length far from the stamp", lambda S: day(S, 24).__setitem__("length_units", 60), "vs stamp"),
+        ("first key incomplete", lambda S: day(S, 18).pop("gap_len"), "missing gap_len"),
+        ("no curling disclaimer", lambda S: S.__setitem__("disclaimers", ["colours illustrative", "crest cells drawn larger"]), "body curling"),
+        ("somites before neural", lambda S: S["parts"].reverse(), "needs a neural part before it"),
+        ("pair cut without a slab", lambda S: S["cut"].pop("slab_mm"), "slab_mm"),
+        ("pair cut lengthwise", lambda S: S["cut"].__setitem__("axis", "y"), "axis must be x"),
+        ("cut still without a pair cut", lambda S: S["cut"].pop("pair"), "must be a day, or"),
+        ("gap past the head end", lambda S: day(S, 28).update(gap_at=0.9, gap_len=0.24), "inside a closed stretch"),
+        ("gap where the tube is still open", lambda S: day(S, 22).update(gap_at=0.25, gap_len=0.05), "inside a closed stretch"),
+        ("unknown piece", lambda S: part(S, "neural")["layers"].__setitem__("brain", "neural"), "unknown piece"),
+    ]
+    for name, f, want in neuro_cases:
+        S = json.loads(S5)
+        f(S)
+        try:
+            E, _ = check_scene(src5, S, None, False)
+        except Exception as ex:
+            E = [f"crash {type(ex).__name__}: {ex}"]
+        good = (not E) if want is None else any(want in e for e in E)
+        ok += good
+        print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
+    n = len(cases) + len(loft_cases) + len(sac_cases) + len(organ_cases) + len(neuro_cases)
     print(f"selftest: {ok}/{n}")
     return 0 if ok == n else 1
 

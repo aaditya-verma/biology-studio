@@ -62,7 +62,7 @@ function scViewer(v,S,o={}){
   const swc=l=>tok(l.token)+scShade(l);   // V5b part 2: shade + pattern on the swatch too
   const on=id=>scOn(S,st,id);
   const lofty=scLofty(S);if(lofty&&st.cut&&st.cut.on)st.cut={...st.cut,on:false};   // V5a part 2: a loft scene already is a cross-section — the scene cut does nothing there (spec §6), so no cut controls
-  const cut=st.cut||S.cut,dbg=dbgOn('viewer'),tr=scTr(),disc=scDiscs(S),R0=tr?tr.d0:d0,R1=tr?tr.d1:d1;   // V3: a trace drill scrubs its path's days
+  const pairCut=S.cut.pair>0;const cut=st.cut||S.cut,dbg=dbgOn('viewer'),tr=scTr(),disc=scDiscs(S),R0=tr?tr.d0:d0,R1=tr?tr.d1:d1;   // V3: a trace drill scrubs its path's days
   const facts=S.facts.map(f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${esc(f.cite)}]</span> <b class="mark" title="${esc(STR.marks[f.mark]||'')}">${esc(f.mark)}</b></li>`).join('');
   $$('.vw-keys').forEach(k=>k._ro&&k._ro.disconnect());   // G-Eng: old day rows' observers go with them
   v.innerHTML=`<div class="vw${o.inline?' inl':''}${o.drill?' drill dt-'+esc(o.drill.type):''}${!o.inline&&!o.drill&&SC.fold?' fold':''}" id="vw" data-id="${esc(S.id)}" data-tab="${esc(SC.tab)}">
@@ -101,7 +101,7 @@ function scViewer(v,S,o={}){
         <p class="xs mut vw-hint" id="vwLayHint">${esc(STR.vw.layHint)}</p></div>
       ${lay.some(l=>!l.drill&&!scTissue(l))?`<div class="vw-gds"><h3 class="vw-sub">${esc(STR.vw.guides)}</h3>${lay.filter(l=>!l.drill&&!scTissue(l)).map(l=>scSwRow('layer',l.label,on(l.id),` data-l="${esc(l.id)}"`,`<span class="sw ${swc(l)}" aria-hidden="true"></span>`)).join('')}</div>`:''}</div></div>
     <div class="vw-sec" data-sec="cut" role="tabpanel" id="vwP-cut" aria-labelledby="vwT-cut"><h2 class="vw-h">${esc(lofty?STR.vw.headsLoftCut:STR.vw.heads.cut)}</h2>
-      <div class="vw-srs">${scSwRow('labels',STR.vw.labels,SC.labels)}${lofty?'':scSwRow('cut',STR.vw.cut,!!cut.on)}</div>${lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(S.parts.some(p=>p.kind==='sac')?STR.vw.cutSac:STR.vw.cutLoft)}</p>`:`
+      <div class="vw-srs">${scSwRow('labels',STR.vw.labels,SC.labels)}${lofty?'':scSwRow('cut',STR.vw.cut,!!cut.on,pairCut?' aria-describedby="vwCutNote"':'')}</div>${lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(S.parts.some(p=>p.kind==='sac')?STR.vw.cutSac:STR.vw.cutLoft)}</p>`:pairCut?`<p class="sm mut vw-hint" id="vwCutNote">${esc(STR.vw.cutPair(S.cut.pair))}</p>`:`
       <div class="seg" role="group" aria-label="${esc(STR.vw.cutAxis)}">${['x','y'].map(a=>`<button type="button" data-vw="axis" data-a="${a}" aria-current="${cut.axis===a}">${esc(STR.vw.cutAxes[a])}</button>`).join('')}</div>
       <label class="vw-range wide"><span class="sm">${esc(STR.vw.cutAt)}</span><input type="range" id="vwCut" min="-0.9" max="0.9" step="0.05" value="${cut.at}" aria-valuetext="${esc(STR.vw.cutText(cut.axis,cut.at))}" ${cut.on?'':'disabled'}></label>`}</div>
     <div class="vw-sec" data-sec="view" role="tabpanel" id="vwP-view" aria-labelledby="vwT-view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc((S.orient&&STR.vw.viewsO[k])||STR.vw.views[k])}</span></button>`).join('')}
@@ -218,13 +218,13 @@ function scMount(S,st){
    A rotate or a new text size is a new stage size → a new key, measured at the day shown (as before V5LF). */
 const scFitOk=S=>!SC.drill&&!(SC.st[S.id]&&SC.st[S.id].zoomed)&&!document.documentElement.classList.contains('still');
 const scZoomed=()=>{const S=scCur();if(S&&SC.st[S.id])SC.st[S.id].zoomed=true;};
-const scFitKey=S=>{const st=$('#vwStage');return S.id+'|'+DEV.cls+'|'+(st?Math.round(st.clientWidth)+'x'+Math.round(st.clientHeight):'')+'|'+getComputedStyle(document.documentElement).fontSize;};   // + text size: the notes plate wraps more at 200 %   // per stage size: the full viewer and a card's Try it differ, rotate refits
+const scFitKey=S=>{const st=$('#vwStage');return S.id+(scPairOn(S)?'+cut':'')+'|'+DEV.cls+'|'+(st?Math.round(st.clientWidth)+'x'+Math.round(st.clientHeight):'')+'|'+getComputedStyle(document.documentElement).fontSize;};   // + text size: the notes plate wraps more at 200 %   // per stage size: the full viewer and a card's Try it differ, rotate refits
 function scZoom0(S){const f=SC.fit&&SC.fit[scFitKey(S)];return f?f.zoom:scStart(S).zoom;}
 function scShift0(S){const f=SC.fit&&SC.fit[scFitKey(S)];return f?f.shift:scStart(S).shift;}
 function scFit(S,fresh){const E=SC.eng;const t0=E&&E.setTarget?E.state().tgt:null;if(t0)E.setTarget(null);try{scFit0(S,fresh);}finally{if(t0)E.setTarget(t0);}}   // VPZ: the start framing is measured about the scene origin, whatever the learner moved
 function scFit0(S,fresh){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!stage)return;const key=scFitKey(S),F=CONFIG.viewer.fit,fit=SC.fit||(SC.fit={});{const ks=Object.keys(fit);if(ks.length>40)delete fit[ks[0]];}
   if(fit[key]&&!(fresh&&Math.abs(fit[key].day-E.state().day)>1e-6)){E.setShift(fit[key].shift);E.view(null,null,fit[key].zoom);return;}
-  const W=stage.clientWidth,H=stage.clientHeight,c=S.camera,ss=scStart(S),was=E.state(),z0=ss.zoom,s0=ss.shift,box=()=>{const P=E.outline();if(!P||P.length<3)return null;const xs=P.map(p=>p.x),ys=P.map(p=>p.y);return {l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};};
+  const W=stage.clientWidth,H=stage.clientHeight,c=scHome(S),ss=scStart(S),was=E.state(),z0=ss.zoom,s0=ss.shift,box=()=>{const P=E.outline();if(!P||P.length<3)return null;const xs=P.map(p=>p.x),ys=P.map(p=>p.y);return {l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};};
   E.view(c.azimuth_deg,c.elevation_deg,z0);E.setShift(s0);   // measure at the scene's own start view, whatever the learner turned it to
   const b=box();if(!b||!W||!H){E.view(was.az,was.el,was.zoom);E.setShift(scShift0(S));return;}const fw=(b.r-b.l)/W,fh=(b.b-b.t)/H,goal=F.min*1.1;   // aim at 55 %: the audit's 50 % is a floor, not a target (sub-pixel borders)
   const sr=stage.getBoundingClientRect(),top=Math.max(F.top,...['#vwStamp','#vwDisc'].map(s=>$(s)).filter(el=>el&&el.offsetParent!==null).map(el=>el.getBoundingClientRect().bottom-sr.top+6)),bot=Math.min(H-F.bottom,...['#vwGiz','#vwScale'].map(s=>$(s)).filter(el=>el&&el.offsetParent!==null).map(el=>el.getBoundingClientRect().top-sr.top-6));   // G-Art r1: the corner gizmo + scale bar bound the band too (the orientation cue is never under the model)   // the free band: below the stamp + notes line as drawn (gizmo + scale bar sit in the bottom corners)
@@ -235,7 +235,7 @@ function scFit0(S,fresh){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!
   dlog('viewer','start framing',key,'zoom',z0.toFixed(2),'→',z.toFixed(2),'shift',s0.toFixed(2),'→',sh.toFixed(2),'model',Math.round(fw*100)+'%×'+Math.round(fh*100)+'%');}
 /* U3b: true while the stage shows the scene's own start view (no drill, camera angles + zoom untouched) — the layout audit's frame-small check */
 function scAtStart(){const S=scCur(),E=SC.eng;if(!S||!E||SC.drill)return false;const s=E.state();
-  return Math.abs(s.az-S.camera.azimuth_deg)<0.5&&Math.abs(s.el-S.camera.elevation_deg)<0.5&&Math.abs(s.zoom-scZoom0(S))<1e-3&&(!E.atHome||E.atHome());}
+  const h=scHome(S);return Math.abs(s.az-h.azimuth_deg)<0.5&&Math.abs(s.el-h.elevation_deg)<0.5&&Math.abs(s.zoom-scZoom0(S))<1e-3&&(!E.atHome||E.atHome());}
 /* L1F: start framing. Phone portrait uses the scene's camera.phone {zoom, shift} (scene-spec §3) while the learner has not zoomed; other classes 1 / 0 */
 function scStart(S){const p=DEV.cls==='dev-p'&&S.camera&&S.camera.phone,c=(v,a,b)=>Math.max(a,Math.min(b,+v||0));return p?{zoom:c(p.zoom||1,1,4),shift:c(p.shift,0,0.3),pan:c(p.pan,-0.3,0.3)}:{zoom:1,shift:0,pan:0};}
 /* L1F (T8): a drill on a scene with a ruler opens with the embryo + the whole ruler clear of the stamp, notes plate, gizmo and scale bar
@@ -310,6 +310,10 @@ function scOverlay(){
   const W=stage.clientWidth,H=stage.clientHeight,A=E.anchors(!SC.drill||SC.drill.labels),st=E.state(),day=st.day;   // occlusion raycasts only when labels can show (G-Eng)
   const rel=el=>{if(!el||el.offsetParent===null)return null;const a=el.getBoundingClientRect(),b=stage.getBoundingClientRect();return {l:a.left-b.left-4,t:a.top-b.top-4,r:a.right-b.left+4,b:a.bottom-b.top+4};};
   {const rb=$('#vwReset');if(rb){const hide=!!SC.drill||(!E.atHome||E.atHome())&&Math.abs(st.zoom-scZoom0(S))<1e-3;if(hide&&document.activeElement===rb)$('#vwStage').focus({preventScroll:true});rb.classList.toggle('hidden',hide);}}   // VPZ: Reset view shows once the view is moved or zoomed
+  /* scale bar — before the labels, which keep clear of it (V5c: a cut changes the bar's length at once): a round length ~ 60–130 px (B2) */
+  const dp=$('#vwDisc'),dr=dp&&dp.offsetParent!==null?dp.getBoundingClientRect():null,sr0=stage.getBoundingClientRect(),room=dr&&dr.bottom>sr0.bottom-60?Math.max(30,sr0.right-dr.right-40):130;   // L1F: a notes plate at the bottom leaves the bar this much room
+  const ppm=E.pxPerMm(),nice=CONFIG.viewer.scaleSteps.filter(m=>m*ppm<=Math.min(130,room)).pop()||CONFIG.viewer.scaleSteps[0],sb=$('#vwScale');
+  if(sb){sb.querySelector('i').style.width=Math.round(nice*ppm)+'px';const il=!!(E.illustrative&&E.illustrative());sb.classList.toggle('illus',il);sb.querySelector('span').textContent=il?STR.vw.illus:STR.vw.mm(nice);}   // V5b part 2 (Q9): no cited size → no number
   const blocked=['#vwStamp','#vwDisc','#vwGiz','#vwScale','#vwReset'].map(s=>rel($(s))).filter(Boolean),placed=[],lines=[],seen=[];
   /* V5a part 2 (owner phone test): when the page scrolls, the sticky header covers the stage's top — that band is an obstacle, and a structure
      under it gets no label (no label clipped by the header). EDIT: the header selector */
@@ -388,11 +392,7 @@ function scOverlay(){
     if(led){const [p0,p1]=lead(ok),ex=p1.x,ey=p1.y;segs.push([p0,p1]);const cell=!!(a&&a.tracer),dl=Math.hypot(ex-x,ey-y)||1,sx=cell?x+(ex-x)*Math.min(1,CONFIG.viewer.frame.cellGap/dl):x,sy=cell?y+(ey-y)*Math.min(1,CONFIG.viewer.frame.cellGap/dl):y;   // V3: the leader stops at the marked cell's ring (no dot on it — G-Art)
       const ln=`x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"`;lines.push(`<line class="hl" ${ln}/><line ${ln}/>`+(cell?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`));}}
   const svg=$('#vwLead');if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=lines.join('');}
-  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):STR.vw.viewText(st.az,st.el,lofty?null:st.cut))+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
-  /* scale bar: a round length ~ 60–130 px (B2) */
-  const dp=$('#vwDisc'),dr=dp&&dp.offsetParent!==null?dp.getBoundingClientRect():null,sr0=stage.getBoundingClientRect(),room=dr&&dr.bottom>sr0.bottom-60?Math.max(30,sr0.right-dr.right-40):130;   // L1F: a notes plate at the bottom leaves the bar this much room
-  const ppm=E.pxPerMm(),nice=CONFIG.viewer.scaleSteps.filter(m=>m*ppm<=Math.min(130,room)).pop()||CONFIG.viewer.scaleSteps[0],sb=$('#vwScale');
-  if(sb){sb.querySelector('i').style.width=Math.round(nice*ppm)+'px';const il=!!(E.illustrative&&E.illustrative());sb.classList.toggle('illus',il);sb.querySelector('span').textContent=il?STR.vw.illus:STR.vw.mm(nice);}   // V5b part 2 (Q9): no cited size → no number
+  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):STR.vw.viewText(st.az,st.el,lofty?null:st.cut))+(S.parts.some(p=>p.kind==='somites')&&SC.mod?' '+STR.vw.pairs(Math.floor(SC.mod.pairCount(S,day)+1e-6)):'')+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
   scGizmo(E.axisDirs(),S.orient);
   if(dbgOn('viewer')){const i=E.info(),tc=scTr()&&A['tracer-'+scTr().trace];DBG.viewer=`viewer ${S.id} · tris ${i.triangles} · calls ${i.calls} · ${i.px} @${i.dpr} · three r${SC.mod.REVISION}`+' · '+scLayDbg(S)+(tc?` · trace ${scTr().trace} d${fmtDay(day)} in ${tc.in}`:'');}   // V3: the marked cell's layer (I5)
 }
@@ -456,9 +456,13 @@ function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.dr
   const r=SC.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,id=E.pick(x,y);
   if(!id){el.classList.add('hidden');return;}const l=S.layers.find(q=>q.id===id);el.textContent=l?l.label:id;el.classList.remove('hidden');
   el.style.transform=`translate(${Math.round(Math.min(x+14,r.width-el.offsetWidth-6))}px,${Math.round(Math.max(6,y-el.offsetHeight-10))}px)`;}
-function scView(k){const S=scCur(),E=SC.eng;if(!S||!E)return;const c=S.camera,V={three:[c.azimuth_deg,c.elevation_deg],top:[-90,89],side:[S.orient&&S.parts.some(p=>p.kind==='loft')?0:-90,0],cut:null,reset:[c.azimuth_deg,c.elevation_deg]}[k];
+/* V5c: where Reset view goes — a scene with a fixed pair cut (scene-spec §3 `cut.pair`) faces its section while the cut is on */
+const SC_FACE=[180,20];
+function scPairOn(S){const E=SC.eng;return !!(S&&S.cut&&S.cut.pair>0&&E&&E.state().cut.on);}
+function scHome(S){return scPairOn(S)?{azimuth_deg:SC_FACE[0],elevation_deg:SC_FACE[1]}:S.camera;}
+function scView(k,say){const S=scCur(),E=SC.eng;if(!S||!E)return;const c=scHome(S),V={three:[c.azimuth_deg,c.elevation_deg],top:[-90,89],side:[S.orient&&S.parts.some(p=>p.kind==='loft')?0:-90,0],cut:null,reset:[c.azimuth_deg,c.elevation_deg]}[k];
   let t=V;if(k==='cut'){const cu=E.state().cut;t=cu.axis==='x'?[180,20]:[-90,20];}
-  if(k==='reset'&&SC.st[S.id]){clearTimeout(SC.kt);SC.st[S.id].zoomed=false;if(scFitOk(S))scFit(S);if(!SC.drill)E.setShift(scShift0(S));vzSay(STR.vw.resetDone);if(document.activeElement===$('#vwReset'))$('#vwStage').focus({preventScroll:true});}   // G-A11y #1: the chip hides — focus stays in the viewer   // Reset view: back to the start framing for this stage size (+ VPZ: the target goes home)
+  if(k==='reset'&&SC.st[S.id]){clearTimeout(SC.kt);SC.st[S.id].zoomed=false;if(scFitOk(S))scFit(S);if(!SC.drill)E.setShift(scShift0(S));vzSay(say||STR.vw.resetDone);if(document.activeElement===$('#vwReset'))$('#vwStage').focus({preventScroll:true});}   // G-A11y #1: the chip hides — focus stays in the viewer   // Reset view: back to the start framing for this stage size (+ VPZ: the target goes home)
   const z=k==='reset'?scZoom0(S):null,s0=E.state(),g0=k==='reset'&&s0.tgt&&E.setTarget?s0.tgt:null;if(motionReduced()){if(g0)E.setTarget(null);E.view(t[0],t[1],z);scSave();return;}
   const a0=s0.az,e0=s0.el,da=((t[0]-a0+540)%360)-180,de=t[1]-e0,z0=s0.zoom,T0=performance.now(),dur=CONFIG.viewer.tweenMs;
   const step=n=>{const u=Math.min(1,(n-T0)/dur),k2=u*u*(3-2*u);if(g0)E.setTarget(u<1?g0.map(v=>v*(1-k2)):null);E.view(a0+da*k2,e0+de*k2,z!=null?z0+(z-z0)*k2:null);if(u<1)requestAnimationFrame(step);else scSave();};requestAnimationFrame(step);}
@@ -490,7 +494,7 @@ document.addEventListener('click',e=>{
   if(a==='see'||a==='show'||a==='focus'||a==='lreset'){scLayDo(S,a,b.dataset.l);return;}   // V6
   if(a==='layer'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setLayer(b.dataset.l,on);scSave();return;}
   if(a==='labels'){SC.labels=!SC.labels;b.setAttribute('aria-checked',SC.labels);scOverlay();return;}
-  if(a==='cut'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setCut({on});const cs=$('#vwCut');if(cs)cs.disabled=!on;scSave();return;}
+  if(a==='cut'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setCut({on});const cs=$('#vwCut');if(cs)cs.disabled=!on;if(S.cut.pair>0){scSave();scView('reset',on?STR.vw.cutPair(S.cut.pair):STR.vw.cutOff);return;}scSave();return;}
   if(a==='axis'){E.setCut({axis:b.dataset.a});const cs=$('#vwCut');if(cs)cs.setAttribute('aria-valuetext',STR.vw.cutText(b.dataset.a,+cs.value));$$('[data-vw=axis]').forEach(x=>x.setAttribute('aria-current',x===b));scSave();return;}
   if(a==='view'){scView(b.dataset.v);return;} if(a==='zin'){vzZoomAt(1.25);scSave();return;} if(a==='zout'){vzZoomAt(0.8);scSave();return;}   // VPZ: about the stage centre
   if(a==='turn'){const d=b.dataset.d,T=CONFIG.viewer.turn;E.orbitBy(d==='l'?-T.az:d==='r'?T.az:0,d==='u'?T.el:d==='d'?-T.el:0);scSave();return;}

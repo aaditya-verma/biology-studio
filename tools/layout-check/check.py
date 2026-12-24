@@ -52,7 +52,7 @@ SCREENS = {
     "today": "today", "map": "map", "chapter": "map=E05", "concept": "concept=E05.02.01",
     "crosstab": "x=layer&y=day", "cell": "x=layer&y=day&cell=meso%7CWk%203", "settings": "settings", "colours": "colours",
     "scenes": "scene", "viewer": "scene=sc-E00.01.04&day=16", "viewer-axes": "scene=sc-E00.01.01&day=17",
-    "viewer-2": "scene=sc-E00.01.02", "viewer-noto": "scene=sc-E05.02.01&day=17", "viewer-tube": "scene=sc-E07.01.01&day=20", "viewer-tube-28": "scene=sc-E07.01.01&day=28",   # V5a: the loft scene (cross-section) at its split day and closed day   # U3b: every scene at its start view (framing, labels off the model)
+    "viewer-2": "scene=sc-E00.01.02", "viewer-noto": "scene=sc-E05.02.01&day=17", "viewer-tube": "scene=sc-E07.01.01&day=20", "viewer-tube-28": "scene=sc-E07.01.01&day=28", "viewer-back": "scene=sc-E06.01.02&day=22", "viewer-back-30": "scene=sc-E06.01.02&day=30",   # V5a: the loft scene (cross-section) at its split day and closed day   # U3b: every scene at its start view (framing, labels off the model)
     "studio": "studio", "studio-card": "studio=E05.01.01", "studio-learn": "studio=E05.01.01&gate=G-Learn", "calib": "calib",
     "progress": "progress", "progress-board": "progress=board", "progress-plan": "progress=plan", "progress-inputs": "progress=inputs",
     "progress-desk": "progress=desk&desk=fresh", "progress-desk-stale": "progress=desk&desk=stale", "progress-desk-empty": "progress=desk&desk=empty",   # W6 Desk tab on the demo snapshots (tools/layout-check/fixtures/desk-*.json; never the network)
@@ -373,6 +373,20 @@ async def run(a):
             if not ok:
                 report["issues"].append({"kind": "rotate", "what": "viewer " + json.dumps(st), "at": f"{vw}x{vh}"})
         await ctx.close()
+        # V5c: the fixed pair cut — on: faces the section, framed, no overlay or label clash; off: the whole back again
+        if not a.only or a.only.startswith("viewer"):
+            for vw, vh, touch in [(360, 640, True), (640, 360, True), (800, 1280, True), (1280, 720, False)]:
+                ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=touch, is_mobile=touch, reduced_motion="reduce")
+                page = await ctx.new_page()
+                await page.goto(f"{base}?debug=0#scene=sc-E06.01.02&day=28"); await page.wait_for_function("window.VW_READY===true && ROUTE.id==='sc-E06.01.02'", timeout=30000)
+                seen = []
+                for on in (True, False):
+                    await page.evaluate("document.querySelector('[data-vw=cut]').click()"); await page.wait_for_timeout(400)
+                    st = await page.evaluate("({on:SC.eng.state().cut.on,az:Math.round(SC.eng.state().az),start:scAtStart(),bad:layoutAudit().map(i=>i.kind+': '+i.what)})")
+                    seen.append(st)
+                ok = seen[0]["on"] and seen[0]["az"] == 180 and seen[0]["start"] and not seen[1]["on"] and seen[1]["az"] != 180 and seen[1]["start"] and not seen[0]["bad"] and not seen[1]["bad"]
+                report.setdefault("flows", []).append({"flow": f"V5c the pair cut frames its section, and off again ({vw}x{vh})", "ok": bool(ok), "seen": seen})
+                await ctx.close()
         # V5LF: an open at another day of the same scene (address day 20 → day 28, as the full run's screen order does) frames that day — the model
         # shrinks as the trunk folds, so a kept day-20 fit left day 28 at 40 % × 44 % (frame-small on CI only; --only runs open each day fresh)
         if not a.only or a.only.startswith("viewer"):

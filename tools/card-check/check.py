@@ -368,6 +368,14 @@ def card_check(card, stem, ctx):
 DRILL_TYPES = ("rotate", "day", "frames", "label", "folded", "trace")
 
 
+# V5c: anchors of the neural + somites parts by layer (scene-spec §7) — mirror of NEURO_ANCHORS in src/js/15-cards.js
+NEURO_ANCHORS = {
+    "neural": {"neural": ["neural", "groove", "neural-fold", "neuropore-head", "neuropore-tail", "join", "join-second", "brain", "cord", "gap", "neural-cut", "groove-cut"],
+               "surface": ["surface", "surface-cut"], "notochord": ["notochord-cut"], "endoderm": ["endoderm-cut"], "crest": ["crest", "crest-cut"]},
+    "somites": {"somites": ["somite", "somite-first", "somite-fifth", "somite-new", "paraxial", "somite-cut", "somite-space", "wall-cut", "dermomyotome", "paraxial-cut"],
+                "sclerotome": ["sclerotome-cut"]}}
+
+
 def scene_anchors(S):
     """Anchors a scene draws (scene-spec §7) — mirror of sceneAnchors() in src/js/15-cards.js."""
     out = set()
@@ -391,6 +399,8 @@ def scene_anchors(S):
             out.add("tracer-" + str(p.get("id")))
         elif k in ("loft", "sac"):   # V5a part 2: each outline id (pieces and spaces) is an anchor (scene-spec §7); V5b: sac outlines too
             out |= {str(o.get("id")) for o in p.get("outlines", []) if isinstance(o, dict)}
+        elif k in NEURO_ANCHORS:   # V5c
+            out |= {a for l, A in NEURO_ANCHORS[k].items() if (p.get("layers") or {}).get(l) for a in A}
     return out
 
 
@@ -485,6 +495,8 @@ def show_rules(sh, S, qid, E, where="show"):
     c = sh.get("cut")
     if c is not None and not (isinstance(c, dict) and c.get("axis") in ("x", "y") and num(c.get("at")) and -0.9 <= c["at"] <= 0.9 and isinstance(c.get("on"), bool)):
         E("E-check", qid, f"{where}.cut must be {{axis x|y, at −0.9…0.9, on}}")
+    elif c and S and (S.get("cut") or {}).get("pair") and (c["axis"] != "x" or c["at"] != 0 or set(c) - {"axis", "at", "on"}):   # V5c
+        E("E-check", qid, f"{where}.cut in a pair-cut scene: only {{axis x, at 0, on}}")
     elif c is not None and "slab_mm" in c and not (num(c["slab_mm"]) and 0.002 <= c["slab_mm"] <= 0.5 and c.get("axis") == "x"):
         E("E-check", qid, f"{where}.cut.slab_mm must be 0.002–0.5 on a cross-section (axis x)")
     ly = sh.get("layers")

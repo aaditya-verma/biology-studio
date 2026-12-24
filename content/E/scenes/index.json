@@ -59,6 +59,23 @@
    ]
   },
   {
+   "id": "sc-E06.01.02",
+   "title": "Plate to tube",
+   "summary": "The back of the embryo from above, days 18–30: the neural plate folds and joins into the neural tube, while pairs of somites line up beside it.",
+   "cards": [
+    "E06.01.02",
+    "E06.01.01",
+    "E06.01.03",
+    "E06.01.04",
+    "E06.02.02",
+    "E06.02.04"
+   ],
+   "days": [
+    18,
+    30
+   ]
+  },
+  {
    "id": "sc-E07.01.01",
    "title": "A tube on a tube",
    "summary": "A slice across the trunk, days 18–28: three mesoderm strips, the lateral plate splits around a new cavity, and the side folds close the body around the gut.",
