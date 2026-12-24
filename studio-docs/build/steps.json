@@ -2776,7 +2776,7 @@
    "title": "XR11b-2 Larsen 4e cites — cards E06–E08",
    "type": "Fix",
    "chat": "Bio · Fix · R11 incorporate (E06–E08)",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["XR11B1"],
    "unblocks": ["C3B"],
    "lock": true,
@@ -2793,7 +2793,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Fix · R11 incorporate (E06–E08)", "by": "Aaditya", "start": "2026-12-24 10:18", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-xr11b2, pre-commit hook on; lock lane, no GPU); open run; start HEAD 31f54ce"}],
    "run": {"on": "Code", "why": "takes the build lock: changes cards, checkers and docs, runs the checks, pushes"}
   },
   {
