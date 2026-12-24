@@ -4147,20 +4147,21 @@
    "needs": ["S1E03V", "R1b"],
    "unblocks": ["S1E03L", "S1E05R"],
    "lock": false,
-   "gates": {"G-Sci": "open", "G-Learn": "open", "G-Story": "open", "G-Art": "open", "G-Eng": "open", "G-A11y": "open"},
+   "gates": {"G-Sci": "pass", "G-Learn": "open", "G-Story": "pass", "G-Art": "pass", "G-Eng": "open", "G-A11y": "pass"},
    "check": null,
    "decisions": ["D-099", "D-105", "D-107", "D-123"],
    "prompt": null,
-   "log": "—",
+   "log": "24 Dec 2026 · Short v01 published (F:, Drive, release media-S1E03-short-v01), all six gates pass · General v01 built and reviewed, not published: one closing title repeats the voice (MM5) · by Aaditya",
    "todo": [
-    "Finals wait in the queue with their gates passed: start the runner at night, Short first; then host shots → mix, captions, overlay, renditions → sign → publish",
-    "Read handoff\\s1e03v\\README.md first: overlay checks from G-Sci and G-A11y, host plan, motion and flash checks on the finals",
-    "Lower est.days as nights finish: the tracker counts them from today"
+    "DONE: 24 finals, host shots, mix, captions, overlay; Short 0:52 through all six gates and published",
+    "General 3:09: G-Learn and G-Eng wait only on the closing title. Lock-lane fix first: Bio · Fix · S1E03 closing title (\"Back to our question\" → \"The clue, solved\")",
+    "Then rebuild, sign and publish the General: handoff\\s1e03r\\README.md, \"Finish the General\"; S1E03L after that",
+    "Listen once to the General at 0:09–0:12 and 0:19–0:23: two lines were slowed by tool, not heard by ear yet"
    ],
    "inputs": [],
    "uses": ["gpu"],
-   "est": {"chats": 2, "days": 3},
-   "runs": [{"chat": "Bio · Build · S1E03 render", "by": "Aaditya", "start": "2026-12-23 20:46", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-s1e03r, pre-commit hook on; GPU lane, no lock); open run; start HEAD bf7affc; 24 finals with both gates passed, queue started 22:27 IST, Short first, 720p; disks healthy, no disk errors in 3 days"}],
+   "est": {"chats": 2, "days": 1},
+   "runs": [{"chat": "Bio · Build · S1E03 render", "by": "Aaditya", "start": "2026-12-23 20:46", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone E:\\Projects\\biology_studio\\repo\\bio-s1e03r, pre-commit hook on; GPU lane, no lock); open run; start HEAD bf7affc; 24 finals with both gates passed, queue started 22:27 IST, Short first, 720p; disks healthy, no disk errors in 3 days; end: Short published, General built but held on one title", "end": "2026-12-24 10:00"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {
