@@ -1,6 +1,6 @@
 # R11 Larsen 4e — cross-check results (XR11a)
 
-*(Purpose: the XR11a line-by-line check of the Ch 0–8 cards against Larsen 4e — input for XR11B1 + XR11B2 and the Professor's three-book table (§3). Updated: 24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) — copied in from the owner's Downloads; row 9 added to §3; one short quoted phrase put in our own words. The locators in Appendix A are proposals: a cite is written only after G-Sci confirms it on the page.)*
+*(Purpose: the XR11a line-by-line check of the Ch 0–8 cards against Larsen 4e — input for XR11B1 + XR11B2 and the Professor's three-book table (§3). **Both steps are done (24 Dec 2026)**: what was really cited is in dossiers ch05–ch08, notes X-R11. Updated: 24 Dec 2026 · Bio · Fix · R11 incorporate (E06–E08) (§3 row 3, §4 outcome; D-152). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) — copied in from the owner's Downloads; row 9 added to §3; one short quoted phrase put in our own words. The locators in Appendix A are proposals: a cite is written only after G-Sci confirms it on the page.)*
 
 *(Research results, 21 Dec 2026 · chat `Bio · Research · XR11 Larsen cross-check` (Cowork, no lock, no commits). Plan: `claude/drafts/r11-larsen-draft.md`. Feeds `Bio · Fix · R11 incorporate` (XR11b). Owner answers were blank in the prompt, so this run used the recommended ones: **R11.q1 = 4e**, **q2 = yes** (hook patterns only), **q3 = yes** (Professor reviews §3). Change any of them before XR11b if you want.)*
 
@@ -46,7 +46,7 @@ For the Professor (R11.q3). Larsen is the 3rd opinion. Nothing here changes a ca
 |---|---|---|---|---|---|
 | 1 | Streak lifespan (E05.01.02 f4, E05.05.01 f3) | Adds cells to end of week 4 | Mesoderm to early wk 4; gone by end wk 4 (ch4 p54) | 10–20 % of length by day 22, appears gone by day 26; tail bud takes over from ~day 20 (ch3 p97) | All three disagree on the detail → Tier 1 (R06 CS10–12) |
 | 2 | Cloaca origin (E06.03.02 f7) | Part of allantois taken in | Dilated end of hindgut (ch5 p74) | Expansion of hindgut above cloacal membrane (ch14 p472) | 2 books vs Langman. Teaching note; consider ⚑ only if Tier 1 agrees (R05 cloaca rows, Ch 15 set) |
-| 3 | Pleuroperitoneal closure (E07.05.01 f3) | By week 7 | Week 6 (ch8 p146) | Weeks 5–7 in text (ch11 p333); table says canals close day 52 (Intro p11) | Larsen contradicts itself → Tier 1 (R05ai has CS17–18 for the bursa) |
+| 3 | Pleuroperitoneal closure (E07.05.01 f3) | No closing date; thin membranes by week 7 | Week 6 (ch8 p146); summary has canals in week 7 (p151) | Closed by the 7th week in text (ch11 p332); table says day 52 (Intro p11) | Card keeps "by week 7" (D-152 b). Human scans: all closed by CS20 (R05qh) |
 | 4 | Midgut return (E08.05.01 f7) | ~Week 12 | Week 10 (ch11 p224) / "11th" (ch8 p144) | During week 10 (ch14 p456) / weeks 10–12 (ch14 p437) | Both 2nd books contradict themselves → Tier 1 (R05 Kyoto midgut rows) |
 | 5 | Central tendon (E07.05.01 f4; steps.json Ch 7 to-do) | Pleuroperitoneal membranes | Septum transversum (ch5 p70) | Septum transversum (ch11 p333) | Book answer stays (D-043 c). The note can now say "Moore and Larsen give the septum transversum"; R05aa (mouse) backs Langman |
 | 6 | Tonsil/thymus stroma (E06.03.03 f6) | Stroma | Parenchyma framework | Pouches → tonsil, thymus; no tissue split (ch16 p545) | No action |
@@ -82,11 +82,13 @@ These are aimed at the molecular Tier D lines that neither Moore nor Larsen conf
 | R05xx-7 | Dockter 2000, *Curr Top Dev Biol* 48:77 (10635458) | Review | E06.02.04 f9 | ✚ Shh/noggin → Pax1 sclerotome |
 | R05xx-8 | Borycki & Emerson 2000, *Curr Top Dev Biol* 48:165 (10635460) | Review | E06.02.04 f10 | ✚ Wnt/Shh/BMP control of Myf5/MyoD |
 | R05xx-9 | Stemple 2005, *Development* 132:2503 (15890825) | Review | E05.02.01 f5, f7 | Notochord signalling; may speak to the fate of nucleus pulposus cells (§3) |
-| R05xx-10 **H** | Holder et al. 2007, *Am J Hum Genet* 80:825 (17436238) | Human | E07.05.01 f9 | ✚ human CDH genetics (f9 is already ✔✔) |
+| R05xx-10 **H** | Holder et al. 2007, *Am J Hum Genet* 80:825 (17436238) | Human | E07.05.01 f9 | ✚ human CDH genetics (f9 is ✔ since XR11B2) |
 | R05xx-11 **H** | Ackerman et al. 2005, *PLoS Genet* (16103912) | Human + mouse | E07.05.01 f9 | ✚ FOG2 in human diaphragm defects |
 | R05xx-12 **H** | Honein et al. 2001, *JAMA* 285:2981 (11410096) | Human | E06.01.03 f6 | Second source for folate fortification (R05v covers it); low value |
 
 Leads I did not take: about 30 left–right asymmetry and segmentation-clock reviews (no Ch 0–8 line needs them), and O'Rahilly & Müller 2002, which is already **R05l**. **Before XR11b writes any row, read each abstract** and keep only the ones that support a line's exact claim. I'd expect 4–6 rows to survive. They need real ids from the next free R05 slot (after R05qg).
+
+**Outcome for Ch 6–8 (24 Dec 2026, XR11B2, D-152 f):** five rows kept as reading, no card cites them: R05xx-4 = R05qo, R05xx-5 = R05qp, R05xx-7 = R05qq, R05xx-11 = R05qr, R05xx-12 = R05qs. Left out because the abstract does not back the line: R05xx-2, -3, -6 and -10; R05xx-8 has no abstract in PubMed. Rows 1 and 9 are for Ch 5 lines and were not checked here.
 
 ## 5. Story-hook bank (patterns only, our own words)
 Larsen opens each chapter with a short case ("Clinical Taster"). Moore uses clinical correlates with numbers (rates, sex ratios). For each Ch 0–8 topic, here is the **kind** of hook. Every case we use is invented. Larsen names one real child (ch3); we never do that.

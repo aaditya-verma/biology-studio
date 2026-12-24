@@ -46,14 +46,14 @@
   {
    "id": "f5",
    "text": "The muscle precursors and the dermatome together form the dermomyotome.",
-   "cite": "E06.02 · R10 ch14 p337",
+   "cite": "E06.02 · R10 ch14 p337, R11 ch8 p222",
    "mark": "✔",
    "where": "main"
   },
   {
    "id": "f6",
    "text": "The dermomyotome forms the dermis of the back and the muscles of the back and body wall.",
-   "cite": "E06.02",
+   "cite": "E06.02 · R11 ch8 p217",
    "mark": "✔",
    "where": "main"
   },
@@ -202,8 +202,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -226,14 +226,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 7, batch A)). Pass."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -277,7 +277,7 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 7, batch A)). Pass."
+   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
   },
   "G-A11y": {
    "result": "pass",
@@ -465,6 +465,31 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f5, f6 — marks unchanged (D-122, D-150); no text change",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites only)",
+   "by": "Learning designer · XR11B2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites only)",
+   "by": "Research librarian · XR11B2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
   }
  ]
 }

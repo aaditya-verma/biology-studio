@@ -39,7 +39,7 @@
   {
    "id": "f4",
    "text": "Between the two layers lies the intraembryonic cavity, the future body cavity, at first open to the extraembryonic cavity.",
-   "cite": "E06.02",
+   "cite": "E06.02 · R11 ch4 p106",
    "mark": "✔",
    "where": "main"
   },
@@ -60,7 +60,7 @@
   {
    "id": "f7",
    "text": "The visceral layer and the endoderm together form the gut wall.",
-   "cite": "E06.02 · E07",
+   "cite": "E06.02 · E07, R11 ch14 p462",
    "mark": "✔",
    "where": "main"
   },
@@ -214,8 +214,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "V5a2 G-Sci reviewer agents (round 1 + delta rounds 2–3)",
-   "date": "20 Dec 2026",
+   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -255,14 +255,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "V5a part 2 (Try it + 3D drill on sc-E07.01.01): body, facts, misconceptions, adult and Remember byte-identical to before and re-checked vs Langman E06.02, E07.01–E07.03, E07.06; every pin, tracer end and drill answer checked against the scene geometry on its show day. Delta rounds 2–3 re-checked the reworded drill lines."
+   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 20 Dec 2026 (V5a2 G-Sci reviewer agents (round 1 + delta rounds 2–3)). Pass."
   },
   "G-Learn": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "V5a2 G-Learn reviewer agents (rounds 1–3)",
-   "date": "20 Dec 2026",
+   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -285,7 +285,7 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "V5a part 2: the new drill can only be answered by looking at the 3D slice (D-065: right option not in prompt/alt, no earlier why settles a later check, array order). Round 1 failed E07.01.01 q5 + E07.02.02 trace/q2, round 2 E07.02.02 q2; fixed and re-read in round 3."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 20 Dec 2026 (V5a2 G-Learn reviewer agents (rounds 1–3)). Pass."
   },
   "G-A11y": {
    "result": "pass",
@@ -488,6 +488,31 @@
    "date": "20 Dec 2026",
    "ev": "V5a part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, every line ok); status draft → reviewed",
    "by": "Lead engineer · Bio · Build · V5a cards + drills"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f4, f7 — marks unchanged (D-122, D-150); no text change",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites only)",
+   "by": "Learning designer · XR11B2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites only)",
+   "by": "Research librarian · XR11B2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
   }
  ],
  "scene": {

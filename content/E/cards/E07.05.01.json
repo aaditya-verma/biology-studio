@@ -18,7 +18,7 @@
   {
    "id": "f1",
    "text": "The septum transversum leaves two pericardioperitoneal canals beside the foregut, so the chest and belly cavities still connect.",
-   "cite": "E07.04, E07.05 · R06 CS13",
+   "cite": "E07.04, E07.05 · R06 CS13, R11 ch11 p333",
    "mark": "✔✔",
    "where": "main",
    "note": "R06 CS13: canals"
@@ -33,16 +33,16 @@
   {
    "id": "f3",
    "text": "By week 7 the folds are thin pleuroperitoneal membranes that fuse with the oesophageal mesentery and the septum transversum, closing the canals.",
-   "cite": "E07.05",
+   "cite": "E07.05 · R10 ch8 p146, R11 ch11 p332",
    "mark": "✔",
    "where": "main",
-   "note": "timing consistent with R05ai: the diaphragm cuts off the infracardiac bursa by CS17–18 (42–48 d)"
+   "note": "Added depth: Langman gives no closing date (p102–103; Fig 7.7B shows the septum transversum, not an opening). Larsen: canals closed by the 7th week (R11 ch11 p332). Moore: membranes fuse with the oesophageal mesentery and the septum in week 6 (R10 ch8 p146), though its summary still has the canals in week 7 (p151). Larsen's own table is later: day 52, week 8 (R11 Intro p11). Human scans: open at CS17, closed in every embryo by CS20 (R05qh). D-152"
   },
   {
    "id": "f4",
    "text": "The fused pleuroperitoneal membranes make the central tendon; their rim is connective tissue that guides incoming muscle cells.",
    "cite": "E07.05 · R05aa",
-   "mark": "✔✔",
+   "mark": "✔",
    "where": "main",
    "note": "R05aa: mouse lineage tracing, full text; D-043 (c)"
   },
@@ -78,7 +78,7 @@
    "id": "f9",
    "text": "In congenital diaphragmatic hernia, muscle usually fails to fill part of a pleuroperitoneal membrane because its connective-tissue scaffold fails.",
    "cite": "E07.05 CC · R05aa",
-   "mark": "✔✔",
+   "mark": "✔",
    "where": "main",
    "note": "mouse: Gata4 loss in fold-derived fibroblasts gives muscle-free weak patches and hernias"
   },
@@ -94,7 +94,7 @@
    "id": "f11",
    "text": "Organs pushed into the chest keep the lungs small (lung hypoplasia), which is often fatal.",
    "cite": "E07.05 CC · R05ac",
-   "mark": "✔✔",
+   "mark": "✔",
    "where": "main",
    "note": "R05ac: mortality about 38 % across 19 countries"
   },
@@ -112,6 +112,14 @@
    "cite": "· R05aa",
    "mark": "✚",
    "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Langman gives no closing date for the canals. In human scans they were open at Carnegie stage 17 and closed in every embryo scanned at stage 20.",
+   "cite": "· R05qh",
+   "mark": "✚",
+   "where": "more",
+   "note": "counts per stage in the registry row; the paper gives stages, not days (D-152)"
   }
  ],
  "terms": {
@@ -132,7 +140,7 @@
    "wrong": "The septum transversum forms the central tendon (the 'four parts' list in many books).",
    "right": "In Langman 14e the fused pleuroperitoneal membranes make the central tendon; the septum transversum is the base they grow over.",
    "cite": "E07.05 · R05aa",
-   "mark": "✔✔"
+   "mark": "✔"
   },
   {
    "id": "m2",
@@ -190,7 +198,7 @@
     "Pleuroperitoneal membranes seal off the canals",
     "The diaphragm sinks to its adult level"
    ],
-   "why": "Week 5 folds become week 7 membranes that seal the canals; only then is the diaphragm finished at its adult level, its rim filled with C3–C5 muscle.",
+   "why": "Week 5 folds become membranes that seal the canals by week 7; only then is the diaphragm finished at its adult level, its rim filled with C3–C5 muscle.",
    "tests": "objective"
   }
  ],
@@ -235,8 +243,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B2 G-Learn reviewer agent (round 2)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -260,14 +268,14 @@
     "r4": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 4, batch B)). Pass."
+   "notes": "Changed since the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)): marks of f4, f9, f11, m1 lowered to ✔, f14 added, the f3 note and one check's why reworded; whole card read again. Pass."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "XR11B2 G-Sci reviewer agent (round 2)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -315,9 +323,10 @@
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
-    "r4": "ok"
+    "r4": "ok",
+    "f14": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 4, batch B)). Pass."
+   "notes": "Changed since the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)): marks of f4, f9, f11, m1 lowered to ✔, f14 added, the f3 note and one check's why reworded; f3's \"by week 7\" checked in Larsen 4e and Moore 10e, f14 against R05qh. Pass."
   },
   "G-A11y": {
    "result": "pass",
@@ -455,6 +464,51 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f1 — marks unchanged (D-122, D-150)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "f4, f9, f11, m1: ✔✔ → ✔ (owner, DSK.q-C3BC): R05aa is mouse data, R05ac gives deaths, not the mechanism; f10 stays ✔✔",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "f3: \"closing the canals\" by week 7 kept, now cited to R10 + R11 as added depth (owner, DSK.q-CANAL; D-152); text and mark unchanged; the old R05ai note goes",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "f14 added (✚, More): human scans on when the canals close, and that Langman gives no date, so the reader sees the limit of f3 (R05qh; G-A11y round 1; D-152)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "q3 why: \"week 7 membranes that seal\" → \"membranes that seal … by week 7\" (never \"in week 7\", D-152 b; G-Sci round 1)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the edits — passes cleared (G-Learn, G-Sci)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites, wording, marks, f14)",
+   "by": "Learning designer · XR11B2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites, wording, marks, f14)",
+   "by": "Research librarian · XR11B2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
   }
  ]
 }

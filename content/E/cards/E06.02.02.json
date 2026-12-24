@@ -32,7 +32,7 @@
   {
    "id": "f3",
    "text": "The first pair of somites appears in the occipital region at about day 20.",
-   "cite": "E06.02 · R08 CS9, R05m",
+   "cite": "E06.02 · R08 CS9, R05m, R11 ch3 p87",
    "mark": "✔✔",
    "where": "main"
   },
@@ -83,7 +83,7 @@
   {
    "id": "f10",
    "text": "Each somite later divides into parts that build vertebrae, ribs, back and body-wall muscles, and dermis.",
-   "cite": "E06.02",
+   "cite": "E06.02 · R11 ch8 p217",
    "mark": "✔",
    "where": "main"
   },
@@ -223,8 +223,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C2 G-Sci reviewer agent (round 5, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR11B2 G-Sci reviewer agent (round 2)",
+   "date": "24 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -273,14 +273,14 @@
     "r3": "ok",
     "r4": "ok"
    },
-   "notes": "Round-4 fix landed: general.3 refs f1,f2. ⚑ f8/f9 give the book 42–44 with D-039; 38–39 newer evidence in More (f11); ✚ f12 labelled. Nothing left."
+   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 5, batch A)). Pass."
   },
   "G-Learn": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "C2 G-Learn reviewer agent (round 5, batch A)",
-   "date": "21 Nov 2026",
+   "agent": "XR11B2 G-Learn reviewer agent (round 2)",
+   "date": "24 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -304,7 +304,7 @@
     "r4": "ok",
     "shows_up": "ok"
    },
-   "notes": "Fresh read after the f1,f2 ref edit: objective, Checks, refutations, glosses (paraxial mesoderm, occipital, crown–rump, neural tube) and shows_up all sound. No fixes."
+   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 5, batch A)). Pass."
   },
   "G-A11y": {
    "result": "pass",
@@ -422,6 +422,31 @@
    "date": "21 Nov 2026",
    "ev": "G-A11y pass (layoutAudit 6 sizes × 100/125 %, reading + mid-Check: 0 findings)",
    "by": "QA · C2 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "R11 (Larsen 4e) cites added to f3, f10 — marks unchanged (D-122, D-150); no text change",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "card reopened by the cite edits — passes cleared (G-Learn, G-Sci)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Learn pass (delta: R11 cites only)",
+   "by": "Learning designer · XR11B2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "G-Sci pass (delta: R11 cites only)",
+   "by": "Research librarian · XR11B2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "24 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
   }
  ]
 }
