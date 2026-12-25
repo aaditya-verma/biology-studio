@@ -2309,7 +2309,7 @@
    "todo": [
     "DONE 20 Dec (part 1, app v37): spec + engine `loft` + fetal stamp, scene-check, scene sc-E07.01.01 (days 18–28, new day-22 key CS10), stills + layout; scene gates pass (D-130 d)",
     "DONE 20 Dec (part 2, app v38): D-125 f loft tracer (spec, scene-check, card-check + app mirror, engine); 7 cards → sc-E07.01.01 + drills (label ×4, frames, day + folded, trace); re-gated G-Sci + G-Learn (3 rounds) + G-A11y by fresh reviewers → reviewed; owner phone fixes (loft Labels tab, tick gap 12 px, header band; audit slider-crowd + label-clip) (D-133); T24 written",
-    "Owner: run T24 (phone fps Measure on day 28 → pipeline-reference row; D-133)",
+    "Owner: finish T24 (step 4 fps DONE 25 Dec 2026: sc-E07.01.01 60 avg / 55.6 5th pct, tablet; D-133 still to decide)",
     "SHOULD carries (part 1): labels keep their side across days; leaders on the near half (d22 Visceral layer crosses the midline); halo on leaders; live region names visible structures; merge mirrored draw calls before bigger lofts; animatic.mjs stamp for fetal scenes; fetal-stamp unit test (week round vs floor); day-24 size cite (E06.03) to confirm",
     "SHOULD carries (part 2): E07.01.01 q5 why \"at this level\" + \"opens wide\"; q5 day-24 item drop \"but … still\"; E07.02.02 q2 \"continues over\", trace why hints q3; E06.02.05 q4 prompt names an option, add somites/notochord to terms.known; E07.02.01 \"intraembryonic\" in General body; screen reader hears \"Labels\" 3× (tab, heading, switch) + aria-describedby to the note; `.vw-keys` observers kept after leaving the viewer; cases.html header.top global",
     "SHOULD carries (G-Art, part 2): leader lines cross on days 21–28 (d24 Intermediate leader runs through the somite; 14 labels on desktop) — fewer labels per day or an uncross step; phone d21 Intraembryonic cavity label points at the cropped edge; days 18–20 in the card panel sit in the top ~45 %; phone tab row cuts the last tab (Abou…), may predate"
@@ -2328,7 +2328,7 @@
    "needs": ["V5a"],
    "unblocks": ["S1E07V"],
    "lock": true,
-   "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Eng": "pass", "G-Art": "open", "G-A11y": "pass"},
+   "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
    "check": {"id": "T31", "state": "open"},
    "decisions": ["D-036", "D-044", "D-046", "D-054", "D-058", "D-075", "D-113", "D-125", "D-143", "D-148"],
    "prompt": "V5b placenta scenes",
@@ -2336,7 +2336,7 @@
    "todo": [
     "DONE part 1 (v45, D-143): segment mode + `placenta` organ (4 segments, colours re-checked), `sac` + `villi` parts, scene sc-E08.03.01 (cards E08.03.01, E08.05.01), stills baselined",
     "DONE part 2 (v48, D-148): sc-E08.04.01 Inside the placenta (branched villi, ≤ 76k triangles, H8 cap 150k) → E08.04.01; sc-E08.04.02 The placental membrane (µm scale, size illustrative, Q9) → E08.04.02; 5 new drills on E08.03.01, E08.05.01, E08.04.01 and E08.04.02 (all reviewed again); Ch 8 lesson rebuilt (3 sittings)",
-    "G-Art: the pictures pass (3 rounds, 23 Dec 2026); the gate stays open until the owner's phone fps (T31 step 1, C4) is ≥ 30, then set pass and write the pipeline-reference row",
+    "DONE G-Art: closed 25 Dec 2026 by the owner on fps (sc-E08.04.01 57.5 avg / 40 5th pct, tablet, T31 step 1). T31 steps 2–5 still open",
     "From part 1's backlog, done: phone ≤ 4-label cap, embryo tint, branched villi, revolve seam, day step 3–5× faster. Left: label side lock, limb buds, fixed corner slots for labels on phones (a 4th layer name on sc-E08.04.02 day 28), reuse the InstancedMesh during Play (only if fps is short), scene-check refuses a tracer in a sac-only scene",
     "At 740×360 two answered label drills leave one name out of the picture (E08.04.01 q4, E08.03.01 q4); the Check feedback names it (G-Eng, optional)",
     "Research to-dos (D-143, not blocking final): Tier 1 date for chorion laeve–parietalis fusion; placental/membrane morphometry (months 4–5 layers stay 'size illustrative')"
@@ -2384,7 +2384,7 @@
    "needs": ["V5a"],
    "unblocks": ["V5d", "S1E09V", "S1E10V", "S1E11V", "S1E14V"],
    "lock": true,
-   "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Eng": "pass", "G-Art": "open", "G-A11y": "pass"},
+   "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
    "check": {"id": "T34", "state": "open"},
    "decisions": ["D-036", "D-039", "D-054", "D-058", "D-075", "D-079", "D-113", "D-125", "D-155", "D-156"],
    "prompt": "V5c cards + drills",
@@ -2392,7 +2392,7 @@
    "todo": [
     "DONE part 1 (v55, D-155): `neural` + `somites` parts, cut fixed at somite pair 9, scene sc-E06.01.02 \"Plate to tube\" (days 18–30, flat back, \"body curling not shown\"), stills baselined",
     "DONE part 2 (v56, D-156): eight drills on E06.01.01–04, E06.02.02, E06.02.04; a marked crest cell; E06.01.02 follows D-079 (d); Ch 6 lesson rebuilt; the 3D engine tests now run in every layout check",
-    "G-Art: the pictures pass; the gate stays open until the owner's phone fps (T34 step 1, C4) is ≥ 30, then set pass and fill the pipeline-reference row",
+    "DONE G-Art: closed 25 Dec 2026 by the owner on fps (sc-E06.01.02 60 avg / 52.9 5th pct, tablet, T34 step 1). T34 steps 2–6 still open",
     "Later, optional: the cut's zoom stays fitted to the day it was switched on at (small on phones when stepping back to day 22; G-A11y SHOULD); day-21 back view, First join's line crosses the Tail neuropore dot (G-Art SHOULD); the skin edge moves quickly near days 23.60–23.65 (G-Eng SHOULD); crest cells on a real phone at day 30: thin further if they merge",
     "Not drawn, logged: a ball-to-ring new somite and unsegmented head somitomeres (S1E11P's \"if cheap\"); the second join is drawn but unlabelled (flag F08); pair 1 starting to split at day 22; a third fusion site (R05qj); crest shown on one pair in four in the whole view (the scene says so)",
     "Later, optional (part 2): somites small in phone landscape on E06.02.02; the tail tip starts under the day stamp on E06.01.03 q5 at 360×640 big text; E06.01.02 f8 could cite R05qj (abstract only); the notes plate dims the lower body wall in E07.01.01's day drill on phones",
@@ -2414,7 +2414,7 @@
    "needs": ["V5c"],
    "unblocks": ["S1E13V", "S1E17V"],
    "lock": true,
-   "gates": {"G-Sci": "pass", "G-Learn": "open", "G-Eng": "pass", "G-Art": "open", "G-A11y": "pass"},
+   "gates": {"G-Sci": "pass", "G-Learn": "open", "G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
    "check": {"id": "T35", "state": "open"},
    "decisions": ["D-036", "D-054", "D-058", "D-075", "D-113", "D-125", "D-157"],
    "prompt": "V5d cards + drills",
@@ -2423,7 +2423,7 @@
     "Part 1 done 25 Dec 2026: scene sc-E06.03.01, app v57, D-157, T35. Part 2 = cards + drills on E06.03.01, E06.03.02, E06.03.03 (master plan §13, Ready prompt — V5d cards + drills)",
     "Drills: `folded`, order, label, day. No `trace` (a curved slice carries no marked cell), no `rotate` to another side (one flat slice)",
     "Each card edited clears its passes → G-Sci + G-Learn again (card-spec §5); extend T35 with the drills",
-    "G-Art stays open for the phone fps: T35 step 1",
+    "DONE G-Art for the scene: closed 25 Dec 2026 by the owner on fps (sc-E06.03.01 60 avg / 54.1 5th pct, tablet, T35 step 1). Part 2 still needs a G-Art look at its drills. T35 steps 2–6 still open",
     "C3 drafts: none for E06.03.01–03 on 25 Dec 2026; check handoff\\c3a and handoff\\c3bc again",
     "Logged SHOULDs: at 360 px prefer the spot under the yolk sac for the ring's name (days 28, 30, 31, 35); names that still drop at 150–200 % text; the C3–C5 bracket without its name on small phones; tissue notches at days 19–20. A card or drill that asks for the pancreatic buds needs a view where both names show"
    ],
