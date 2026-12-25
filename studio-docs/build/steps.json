@@ -1792,12 +1792,12 @@
    "log": "build-log 25 Dec 2026 · PCT (D-158)",
    "todo": [
     "DONE: the panel, its weights file, selftest and page check; CI runs all three",
-    "Not on 8802 yet: that page lives in repo\\biology-studio\\out\\live (I8 'never touch'). One command adds it, see tools/live/README.md § How far along; then restart 8802 once",
+    "DONE on 8802 (owner yes, 25 Dec 2026): status_refresh.py draws the panel from GitHub main; old file kept beside it as status_refresh.py.before-progress.bak",
     "Later: the 8802 page re-sends the whole panel (~190 KB) every 5 s; skip the swap when nothing changed",
     "Every row and every planned step counts; weights in build/progress-weights.json; tool tools/live/progress.py"
    ],
    "inputs": [
-    {"id": "PCT.q1", "kind": "decide", "ask": "Add the % panel to the live status page (8802)? It changes one file in repo\\biology-studio\\out\\live, then restarts the page once.", "asked_in": "Bio · Build · Ticker completion %", "asked": "2026-12-25", "answer": null, "status": "open", "d": null}
+    {"id": "PCT.q1", "kind": "decide", "ask": "Add the % panel to the live status page (8802)? It changes one file in repo\\biology-studio\\out\\live, then restarts the page once.", "asked_in": "Bio · Build · Ticker completion %", "asked": "2026-12-25", "answer": "Yes: added and 8802 restarted, 25 Dec 2026, 18:16 IST", "status": "answered", "d": null}
    ],
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Build · Ticker completion %", "by": "Aaditya", "start": "2026-12-25 16:04", "end": "2026-12-25 17:42", "outcome": "done", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-pct, pre-commit hook on; lock lane, away mode, no GPU); built and gated in a scratch folder while waiting for the lock; G-Eng 3 rounds, G-A11y 2 rounds, fresh reviewers, both pass; full local checks pass; lock released before CI green (owner order); start HEAD dd7d181"}],
