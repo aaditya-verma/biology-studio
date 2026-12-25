@@ -10,7 +10,7 @@ const CONFIG={
   nav:['today','cards','map','scene','res','settings'],   // EDIT: order of the main nav (SR1, D-098: Resources before Settings — in the More sheet on phone portrait)
   navBar:['today','cards','map','scene'],     // EDIT (U2, D-077): the phone-portrait floating bar = these 4 + More; every other item goes in the More sheet
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
-  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore','ep'],   // first key of the hash; see src/js/05-router.js
+  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore','ep','board'],   // first key of the hash; see src/js/05-router.js
   home:'today',
   mapv:{tile:{big:24,wide:13},lastWeek:8},   // EDIT (K5, D-114): Mosaic tile sizes by concept count (≥ big → 2×2, ≥ wide → 2×1); River weeks 1–lastWeek, then Fetal
   leaveWindowMs:2000,                         // Android Back at home: a second press within this leaves
@@ -20,10 +20,10 @@ const CONFIG={
   // EDIT (DL2, D-140): desktop — tier starts (window px), rail / sidebar widths (px; keep --rail-w in app.css in step), and the screens whose panes must fill the window
   desk:{dm:1440,dl:1920,narrow:1200,wrap:1100,stack:1000,short:800,textFree:1.25,rail:72,sideM:220,sideL:232,cardRail:1360,
     unlocks:8,unlocksShort:5,minUsed:0.85,minUsedW:1440,
-    fill:['today','cards','map','concept','x','explore','scene','card','lessons','lesson','settings']},
+    fill:['today','cards','map','concept','x','explore','scene','card','lessons','lesson','settings','board']},
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
-  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player'],
+  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board'],
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
   viewer:{
@@ -95,6 +95,12 @@ const CONFIG={
     lessons:['E00','E05','E06','E07','E08'],
     lessonDir:'content/E/lessons/',
     mix:{n:8,minCards:4,minChapters:2,perCard:2,restDays:1,keep:60,recallDays:30,types:['mcq','order']}   // Mixed review (IB03): questions per run · Understood cards + chapters needed · most questions per card · prefer cards Understood ≥ restDays ago · runs kept · recall window · Check types asked (drills stay on their card)
+  },
+  // EDIT (CB1; docs/board-spec.md): chapter boards — one page of diagrams per chapter, #board=E06[&stop=5][&mode=test]
+  boards:{
+    dir:'content/E/boards/',
+    list:['E06'],                             // boards that exist (testing mode opens all of them)
+    live:[]                                   // boards learners see = status shipped (tools/board-check compares the two); any other chapter opens as before (C1)
   },
   // EDIT (L2): Today plans (IB01; design plan §4.1) — On the go ≤ 5 min · Study 15–30 min
   today:{goPrompts:8,promptS:15,checkS:120,goMax:5,studyMin:15,studyMax:30},   // checkS = the estimate for one Check

@@ -127,6 +127,8 @@ call :run "tracker check - steps.json" tools\tracker\check.py || exit /b 1
 call :run "tracker selftest" tools\tracker\check.py --selftest || exit /b 1
 call :run "lesson-check" tools\lesson-check\check.py || exit /b 1
 call :run "lesson-check selftest" tools\lesson-check\check.py --selftest || exit /b 1
+call :run "board-check" tools\board-check\check.py || exit /b 1
+call :run "board-check selftest" tools\board-check\check.py --selftest || exit /b 1
 call :run "lock guard selftest" tools\ci\lock_guard.py --selftest || exit /b 1
 echo [sync] Guard: all checks passed.
 exit /b 0

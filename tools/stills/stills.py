@@ -97,7 +97,7 @@ async def run(a, items):
                 first = False
             else:
                 await page.evaluate(f"location.hash='#scene={sid}&day={fmt(day)}'")
-            await page.wait_for_function(f"window.VW_READY===true && ROUTE.id==='{sid}'", timeout=30000)
+            await page.wait_for_function(f"window.VW_READY===true && ROUTE.id==='{sid}' && !!SC.loaded['{sid}']", timeout=60000)   # loaded: on a busy laptop READY is still the last scene's (CB1)
             await page.evaluate(f"SC.eng.setDay({day}); scDay({day},true); if(SC.eng.state().cut.pair>0){{SC.eng.setCut({{on:{str(cut).lower()}}});const h=scHome(scCur());SC.eng.view(h.azimuth_deg,h.elevation_deg,1);}} SC.eng.render()")
             await page.wait_for_timeout(250)
             budget = await page.evaluate("CONFIG.viewer.budget.phoneTris")

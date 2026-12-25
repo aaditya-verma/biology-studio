@@ -58,6 +58,10 @@ jobs:
         run: |
           python tools/lesson-check/check.py
           python tools/lesson-check/check.py --selftest
+      - name: Board check (CB1) — chapter boards point to card facts + selftest
+        run: |
+          python tools/board-check/check.py
+          python tools/board-check/check.py --selftest
       - name: Episode tools selftests (P1F builder + R1T render tools, D-107/D-110 b) — synthetic fixtures, no real audio/video in the repo
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null

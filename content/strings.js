@@ -269,6 +269,15 @@ const STR={
     today:{deckT:'Remember', cardsT:'Cards', cont:'Continue', start:'Start with Part 0', review:'Review now', all:'All cards', compact:(n,t)=>'Cards '+n+'/'+t},
     day:d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'}), todayW:'today', tomorrow:'tomorrow'},
   // Lessons, Today plans, Mixed review (L2, D-070; src/js/20-lessons.js; docs/lesson-spec.md)
+  /* EDIT (CB1): chapter boards (25-board.js). Titles, prompts and labels of a stop live in content/E/boards/<ch>.json; facts come from the cards. */
+  bd:{title:'Board', crumb:ch=>ch+' board', shown:'shown', qT:'Question', rightPic:l=>'The right picture: '+l+'.', swState:(l,on)=>l+': '+(on?'on':'off')+'.', swOff:l=>/ open$/.test(l)?l.replace(/ open$/,' closed.'):l+': off.', hiddenAt:{head:'Head end label: hidden',tail:'Tail end label: hidden'}, lead:(ch,n)=>ch+' · '+n+' diagrams', draft:'Draft', mode:'Mode', modes:{learn:'Learn',test:'Test me'}, stops:'Diagrams', panel:'Fact and cards', done:'answered right',
+    loading:'Loading the board…', fail:'Could not load the board.', reload:'Try again', noFact:r=>'This fact is missing from its card: '+r,
+    factT:'The fact', from:t=>'From the card '+t, mixup:'Mix-up:', pickFirst:'Tap a picture to see its fact.', more:'More', cardsT:'Cards behind this diagram',
+    openCard:'Open the card', open3d:d=>d==null?'3D':'3D, day '+d, watch:'Watch', normal3d:'The 3D shows the normal embryo.',
+    askTest:'Labels are off. Answer, then see why.', hidden:'hidden', tapPic:'Tap a picture to answer.', practice:'Practice only: a card’s own Check sets Understood.', retry:'Try again', next:'Next diagram',
+    tissues:'Tissues', pics:'Pictures', picOk:'This one is right', picNo:'Not this one', headEnd:'Head end', tailEnd:'Tail end', keyNeural:'Neural plate and tube', keySomites:'Somites',
+    stamp:d=>'Day '+d+' · Seen from the back · Diagram, not to scale', stampChain:'Diagram, not to scale',
+    altBack:(d,o)=>'The embryo seen from the back on day '+d+', head on the left. '+({none:'The neural tube is closed from end to end.',head:'The neural tube is open at the head end.',tail:'The neural tube is open at the tail end.',both:'The neural tube is closed in the middle and open at both ends.'})[o]},
   ls:{pathT:'Lessons', pathLead:'One lesson per chapter, in sittings of up to 15 minutes. Each card: read it, do its Check, try the 3D where there is one, then say its Remember answers.',
     loading:'Loading lessons…', loadFail:'Could not load this lesson.', noLesson:ch=>'No lesson for '+ch+' yet.',
     chShort:ch=>ch==='E00'?'Part 0':'Ch '+(+ch.slice(1)), chLine:(s,m,c)=>c+' cards · '+s+(s===1?' sitting':' sittings')+' · about '+m+' min',
