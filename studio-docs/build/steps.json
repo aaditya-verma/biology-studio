@@ -2477,7 +2477,7 @@
    "chat": "Bio · Fix · Look and act together",
    "status": "owner check",
    "needs": ["V5d"],
-   "unblocks": [],
+   "unblocks": ["CIS"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-A11y": "pass", "G-Art": "pass"},
    "check": {"id": "T37", "state": "open"},
@@ -2504,6 +2504,29 @@
    "est": {"chats": 1},
    "runs": [{"chat": "Bio · Fix · Look and act together", "by": "Aaditya", "start": "2026-12-25 23:30", "end": "2026-12-26 04:56", "outcome": "done", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-lat, pre-commit hook on; lock lane, away mode, no GPU); drafted from 25 Dec while waiting for the lock; full layout check 13,870 checks, 0 issues (in-app 348/348, rotate 21/21, flows 892/892, colour 1104/1104; the first full run found 135 issues, fixed); layout selftest 76/76; card_drills 459/480 on 23 cards (16 = E07.02.02, 5 = names that do not fit on 740x360); all other CI steps pass locally; GPU off; lock released before CI green (owner order)"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
+  },
+  {
+   "id": "CIS",
+   "title": "CIS faster CI — the full layout check runs in parallel jobs",
+   "type": "Fix",
+   "chat": "Bio · Fix · CI layout check split",
+   "status": "in progress",
+   "needs": ["LAT"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open"},
+   "check": null,
+   "decisions": ["D-135", "D-146"],
+   "prompt": null,
+   "log": "—",
+   "todo": [
+    "The full layout check took 105 of CI's 120 minutes (LAT's lock commit, 26 Dec 2026): split it over parallel jobs, every check still exactly once",
+    "Keep the 120-minute limit, --only progress for docs-only commits, and the one-run local check"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [{"chat": "Bio · Fix · CI layout check split", "by": "Aaditya", "start": "2026-12-26 05:20", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-cis, pre-commit hook on; lock lane, away mode, no GPU); drafted and reviewed while waiting for the lock, nothing pushed until then"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes tools and CI, runs the checks, pushes"}
   },
   {
    "id": "CB1",
