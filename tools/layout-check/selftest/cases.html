@@ -99,6 +99,13 @@ button{font:inherit}
 <section id="sideways-v19" data-desk style="width:400px"><div style="width:300px;overflow-x:auto"><span style="display:block">Next up</span></div></section>
 <section id="one-search-v18" data-desk data-want-search style="width:400px"><input type="search" aria-label="Search" style="width:150px"><input type="search" aria-label="Search the map" style="width:150px"></section>
 <section id="one-search-v19" data-desk data-want-search style="width:400px"><input type="search" aria-label="Search" style="width:150px"></section>
+<!-- LAT (RULES C13 "Look and act together"): -v18 = the visual scrolls away from its control, -v19 = it stays pinned -->
+<section id="look-apart-v18"><div data-look-box><div data-look-v style="height:500px;background:#14161A"></div><div style="height:900px"></div><button type="button" class="btn" data-look-c>+</button></div></section>
+<section id="look-apart-under-v18"><div data-look-box><div data-look-v style="height:100vh;background:#14161A;position:sticky;top:0;z-index:2"></div><button type="button" class="btn" data-look-c>+</button><div style="height:900px"></div></div></section>
+<section id="look-apart-under-v19"><div data-look-box><div data-look-v style="height:500px;background:#14161A;position:sticky;top:0;z-index:2"></div><button type="button" class="btn" data-look-c>+</button><div style="height:900px"></div></div></section>
+<section id="look-apart-v19"><div data-look-box><div data-look-v style="height:500px;background:#14161A;position:sticky;top:0"></div><div style="height:900px"></div><button type="button" class="btn" data-look-c>+</button></div></section>
+<section id="pin-hidden-v18"><div id="lnCard"><div class="vw drill"><div class="vw-stage" style="height:500px"><span class="vw-pin" style="position:absolute;left:20px;top:20px">1</span></div></div><div style="height:900px"></div><div id="lnCheck"><select data-lnpin="0" aria-label="Pin 1"><option>Choose</option></select></div></div></section>
+<section id="pin-hidden-v19"><div id="lnCard"><div class="vw drill" style="position:sticky;top:0"><div class="vw-stage" style="height:500px"><span class="vw-pin" style="position:absolute;left:20px;top:20px">1</span></div></div><div style="height:900px"></div><div id="lnCheck"><select data-lnpin="0" aria-label="Pin 1"><option>Choose</option></select></div></div></section>
 <script>/* U3b: the fixture outline (the viewer's stageModel hands the engine's) */
 function stageModel(st){const h=st.dataset.hull;if(!h)return null;return {hull:h.split(' ').map(p=>{const[x,y]=p.split(',').map(Number);return {x,y};}),start:st.dataset.start==='1'};}</script>
 <script src="../../../src/js/90-layout-audit.js"></script>

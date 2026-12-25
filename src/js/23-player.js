@@ -205,9 +205,10 @@ function plSave(){if(!PL.play||!PL.media)return;const S=plSv(PL.ep),k=plIdeaAt(P
   if(k>=0&&!(PL.open&&PL.open.kind==='break'))S.idea=PL.play.ideas[k].id;S.tt=Date.now();stSave();}
 
 /* ---------- panel (idea break · in-video Check) ---------- */
-function plPanel(s){const p=$('#plPanel'),E=STR.player;PL.open=s;if(!p)return;const st=$('#plStage');
+function plPanel(s){const p=$('#plPanel'),E=STR.player,was=!!PL.open;PL.open=s;if(!p)return;const st=$('#plStage');
   st&&st.classList.toggle('pl-held',!!s);if(!s&&st)st.classList.remove('pl-left');st&&st.classList.toggle('pl-tapping',!!(s&&s.kind==='check'&&s.c.kind==='spatial'));
-  if(!s){p.classList.add('hidden');p.innerHTML='';PL.stopAt=null;plCcApply();return;}
+  if(!s){p.classList.add('hidden');p.innerHTML='';PL.stopAt=null;plCcApply();
+    if(was&&st&&!document.fullscreenElement){if(st.getBoundingClientRect().top<(parseFloat(getComputedStyle(st).scrollMarginTop)||0)-1)st.scrollIntoView({block:'start',behavior:'instant'});const pb=$('#plPlay');pb&&pb.scrollIntoView({block:'nearest',behavior:'instant'});}return;}   // LAT (G-A11y): the question closes → the video comes back into view, and Play (it takes the focus) with it
   const play=PL.play,I=play.ideas||[];let h;
   if(s.kind==='break'){const d=I[s.k],nx=I[s.k+1];
     h=`<div class="grip" aria-hidden="true"><span></span></div><p class="xs mut pl-q">${esc(play.question)}</p>
@@ -227,7 +228,7 @@ function plPanel(s){const p=$('#plPanel'),E=STR.player;PL.open=s;if(!p)return;co
   p.innerHTML=h;p.classList.remove('hidden');plCcApply();
   const bx=s.kind==='check'&&s.c.region&&s.c.region.box;st&&st.classList.toggle('pl-left',!!bx&&bx[0]+bx[2]>1);   // the panel moves to the side away from the tap box
   const inflow=getComputedStyle(p).position==='static',sm=motionReduced()||(FLAGS.test&&ROUTE.at)?'auto':'smooth';   // G-Art: the panel's actions on screen (in-flow sheet) or the stage at the top (phone landscape)
-  if(inflow&&bx&&st)st.scrollIntoView({block:'start',behavior:sm});   // L3F: a tap Check needs the whole picture on screen, the panel follows under it
+  if(inflow&&st&&(bx||DEV.cls!=='dev-tp'))st.scrollIntoView({block:'start',behavior:sm});   // L3F: a tap Check needs the whole picture on screen, the panel follows under it (LAT: every panel on a phone, so the pinned video never covers the question)
   else if(inflow)p.scrollIntoView({block:'nearest',behavior:sm});else if(DEV.cls==='dev-pl'&&st)st.scrollIntoView({block:'start',behavior:sm});
   if(!(FLAGS.test&&ROUTE.at)){const n=s.kind==='check'?$('#plPanel [data-pl=ans]'):$('#plNext');n&&n.focus({preventScroll:true});}}
 /* a spatial Check's tap in picture units → the option tapped; -1 = a miss (one box only); null = not on any layer, so not an answer (region.layers) */

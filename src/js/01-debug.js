@@ -1,5 +1,5 @@
 /* Biology Studio — debug flags, tagged logs and the overlay (RULES I5). Owner doc: build/design-plan.md §7.
-   Flags: ?test=1 (testing mode: ✎ edit hooks, overlay — tap it to shrink, nothing saved) · ?debug=1 (all areas) or ?debug=map,viewer,studio,tracker,learn,review,board,layout,store,router,device,test (board, CB1: stop id, type, state, fact shown, answers) (learn: card id, status, level, deck size + due) (review: source live/fixture/cache, issues, last check + HTTP status, rate left, cache age + a Debug section on #review) (guide, H2b: chapter, done/paused/skipped, doing, time in the tour, practice state, username check + HTTP status, the Say hello issue's number + a Debug section on #guide: saved guide state, Reset the guide, Jump to chapter) (player, L3: cut, version, fake clock or video, pace, host, idea id, next stop + pause_at, Δ between the stop and the frame it was seen on, rVFC or rAF, rung, buffered s) (tracker: load time, issues, lock age + a Debug section on #progress/#step; viewer: fps, triangles, draw calls + Measure fps; studio: loads, card-check counts, gate decisions, exports + overlay line).
+   Flags: ?test=1 (testing mode: ✎ edit hooks, overlay — tap it to shrink, nothing saved) · ?debug=1 (all areas) or ?debug=map,viewer,studio,tracker,learn,review,board,layout,look,store,router,device,test (look, LAT: share of the visual on screen at each press; board, CB1: stop id, type, state, fact shown, answers) (learn: card id, status, level, deck size + due) (review: source live/fixture/cache, issues, last check + HTTP status, rate left, cache age + a Debug section on #review) (guide, H2b: chapter, done/paused/skipped, doing, time in the tour, practice state, username check + HTTP status, the Say hello issue's number + a Debug section on #guide: saved guide state, Reset the guide, Jump to chapter) (player, L3: cut, version, fake clock or video, pace, host, idea id, next stop + pause_at, Δ between the stop and the frame it was seen on, rVFC or rAF, rung, buffered s) (tracker: load time, issues, lock age + a Debug section on #progress/#step; viewer: fps, triangles, draw calls + Measure fps; studio: loads, card-check counts, gate decisions, exports + overlay line).
    Flags also survive in sessionStorage (Settings › Testing mode). Off by default; never on in published output. */
 'use strict';
 const FLAGS=(()=>{
@@ -16,13 +16,13 @@ function dlog(area,...a){if(dbgOn(area))console.log('['+area+']',...a);}
 function setFlags(o){Object.assign(FLAGS,o);try{sessionStorage.setItem('biostudio.flags',JSON.stringify({test:FLAGS.test,debug:[...FLAGS.debug].join(',')}));}catch(_){}}
 
 /* overlay: version, route + ids, fps, state size, device class, viewport, dpr, pointer */
-const DBG={el:null,fps:0,frames:0,t0:0,timer:0,extra:'',viewer:'',studio:'',tracker:'',learn:'',review:'',guide:'',lessons:'',player:'',watch:'',board:'',ladder:''};
+const DBG={el:null,fps:0,frames:0,t0:0,timer:0,extra:'',viewer:'',studio:'',tracker:'',learn:'',review:'',guide:'',lessons:'',player:'',watch:'',board:'',look:'',ladder:''};
 function dbgStart(){
   if(!FLAGS.debug.size)return;
   if(!DBG.el){DBG.el=document.createElement('div');DBG.el.id='dbg';DBG.el.setAttribute('aria-hidden','true');document.body.appendChild(DBG.el);
     /* tap or click shrinks it to one line so it never hides the page (T3c note, L1); the choice lasts this session */
     try{if(sessionStorage.getItem('biostudio.dbgmin')==='1')DBG.el.classList.add('min');}catch(_){}
-    DBG.el.title='Tap to shrink or expand';DBG.el.addEventListener('click',()=>{const m=DBG.el.classList.toggle('min');try{sessionStorage.setItem('biostudio.dbgmin',m?'1':'0');}catch(_){}});}
+    DBG.el.title='Tap to shrink or expand';DBG.el.addEventListener('click',()=>{const m=DBG.el.classList.toggle('min');DBG.min=m?'1':'0';try{sessionStorage.setItem('biostudio.dbgmin',m?'1':'0');}catch(_){}});}
   if(FLAGS.boxes)document.documentElement.classList.add('dbg-boxes');
   const tick=t=>{DBG.frames++;if(!DBG.t0)DBG.t0=t;if(t-DBG.t0>=1000){DBG.fps=Math.round(DBG.frames*1000/(t-DBG.t0));DBG.frames=0;DBG.t0=t;}if(DBG.el)requestAnimationFrame(tick);};
   requestAnimationFrame(tick);
@@ -46,6 +46,7 @@ function dbgPaint(){
   const d=typeof DEV!=='undefined'?DEV:{};let size='—';
   try{size=typeof state!=='undefined'?(JSON.stringify(state).length/1024).toFixed(1)+' KB':'—';}catch(_){}
   const r=typeof ROUTE!=='undefined'?ROUTE:{};
+  let mn=DBG.min||null;try{mn=mn||sessionStorage.getItem('biostudio.dbgmin');}catch(_){}if(mn===null)DBG.el.classList.toggle('min',!!document.querySelector('#view :is(.vw-stage,.bd-svg,.pl-view)'));   // LAT: one line beside a visual, until you tap it
   DBG.el.textContent=[appVerLine(),
     'route  #'+(location.hash.slice(1)||'—'),
     'ids    '+(r.id||r.ch||'—'),
@@ -61,6 +62,7 @@ function dbgPaint(){
     dbgOn('guide')&&typeof ROUTE!=='undefined'&&['guide','rpractice','review','rcard','updates'].includes(ROUTE.name)?DBG.guide:'',
     dbgOn('player')&&typeof ROUTE!=='undefined'&&ROUTE.name==='ep'?DBG.player:'',
     dbgOn('player')&&typeof ROUTE!=='undefined'&&['today','cards'].includes(ROUTE.name)?DBG.watch:'',
+    dbgOn('look')?DBG.look:'',
     dbgOn('board')&&typeof ROUTE!=='undefined'&&ROUTE.name==='board'?DBG.board:'',
     dbgOn('layout')&&d.cls==='dev-d'&&typeof deskLine==='function'?deskLine():'',   // DL2 (D-140): tier · window · text · pane widths · % used
     dbgOn('layout')&&DBG.ladder?'ladder '+DBG.ladder:'',

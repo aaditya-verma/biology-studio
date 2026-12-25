@@ -406,5 +406,13 @@ function appTests(){
     t('board: the text alternative follows the drawing',/closed from end to end/.test(bdAlt(28,[.03,.97]))&&/open at the head/.test(bdAlt(28,[.24,.97]))&&/open at the tail/.test(bdAlt(28,[.03,.76]))&&/both ends/.test(bdAlt(23,[.2,.52])));
     t('board: no bad numbers in the drawing',[18,23,28].every(d=>!/NaN|undefined|Infinity/.test(JSON.stringify(bdBack(d,75,1.35,[.2,.5])))));
     t('board: --paper set',/^#[0-9A-F]{6}$/i.test(getComputedStyle(document.documentElement).getPropertyValue('--paper').trim())); }
+  // LAT (RULES C13 "Look and act together"): Try it fills its panel round the corner notes; the shares add up
+  { const q=(w,h)=>[{x:200-w/2,y:150-h/2},{x:200+w/2,y:150-h/2},{x:200+w/2,y:150+h/2},{x:200-w/2,y:150+h/2}],F=CONFIG.viewer.fill,f=(P,B)=>fillZoom(P,B,400,300,1,0),K=CONFIG.look;
+    const a=f(q(100,50),[]);t('look: a small model grows to the set share of the panel',a&&Math.abs(a.zoom-F.w*4)<1e-6&&Math.abs(a.shift)<1e-6,JSON.stringify(a));
+    const n={l:0,t:0,r:160,b:120},b=f(q(100,50),[n]);t('look: it stops short of a corner note, or moves clear of it',b&&b.zoom>1&&(200-50*b.zoom>=n.r||(0.5+b.shift)*300-25*b.zoom>=n.b),JSON.stringify(b));
+    t('look: a model that already fills the panel stays',f(q(360,200),[])===null);
+    const o=f(q(420,100),[]);t('look: one wider than the panel comes back inside it',o&&420*o.zoom<=400*CONFIG.viewer.fit.maxW+1,JSON.stringify(o));
+    t('look: picture + answers leave each other room on one column',K.pin+K.answers<1&&K.pinDone>=K.pin&&K.minStage>=120&&K.sheet<=.6&&K.sheetLow<=.65&&K.sheetTab<=.5&&K.pairs.every(p=>p.min>=.5));
+    const g=lookArea();t('look: the free screen lies between header and bar',g.top>=0&&g.bot<=innerHeight&&g.bot>g.top); }
   dlog('test',out.filter(x=>!x.ok).length+' failed of '+out.length);return out;
 }

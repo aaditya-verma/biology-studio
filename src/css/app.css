@@ -161,7 +161,7 @@ input[type=search],input[type=text],select{min-height:var(--tap);border:1px soli
 .seg.ovf-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
 .seg.ovf-l.ovf-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 /* D-087: a side panel with more below shows a fade + "More ↓" (sticky at its bottom; decorative — the content is all in the page) */
-.cue{display:none}
+.cue{display:none} .vw-panel.cue-on>.cue{bottom:calc(-1 * var(--vw-pp,6px));z-index:2}   /* flush with the panel's edge: no cut-off row under the cue (G-Art 2) */
 .cue-on>.cue{display:flex;justify-content:flex-end;align-items:flex-end;position:sticky;bottom:0;height:44px;margin-top:-44px;pointer-events:none;
   padding:0 4px 4px;background:linear-gradient(transparent,var(--surface) 40%);font-size:var(--fs-xs);font-weight:700;color:var(--muted)}   /* G-Art: the label sits on the solid part, never on text */
 .seg button{white-space:nowrap;min-height:var(--tap);padding:0 12px;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;color:var(--muted);font-weight:600}
@@ -466,9 +466,9 @@ html.dev-d .settings{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vw-terms dt{font-weight:700;margin-top:6px} .vw-terms dd{margin:0 0 4px}
 html.dev-p .vw-stage{height:clamp(220px,50dvh,560px)}
 @media (max-height:700px){html.dev-p .vw-stage{height:44dvh}}
-html.dev-pl .vw-tabs{position:sticky;top:-10px;z-index:1;background:var(--surface);gap:0}
+html.dev-pl .vw-tabs{gap:0}
 html.dev-pl .vw-tabs button{padding:0 4px;font-size:var(--fs-xs);min-width:0}
-.vw-giz{position:absolute;left:8px;bottom:8px;width:88px;height:88px}
+.vw-giz{position:absolute;left:8px;bottom:8px;width:88px;height:88px;pointer-events:none} .vw-giz.s{width:60px;height:60px} .vw-giz.off{display:none}   /* 13-viewer.js scGizFit: a short stage shrinks, then drops, the compass before it covers the notes button */
 .vw-reset{position:absolute;right:10px;top:10px;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line-strong);background:rgb(20 22 26 / .88);color:var(--ink);font:inherit;font-size:var(--fs-sm);cursor:pointer}   /* VPZ (D-136): top-right — the stamp + notes own the top-left, the gizmo + scale bar the bottom corners; ≥ 44 px */
 .vw-reset:focus-visible{outline:var(--focus);outline-offset:2px}
 .vw-stage:has(.vw-reset:not(.hidden)) .vw-stamp{max-width:calc(100% - 156px)} .vw-stage:has(.vw-reset:not(.hidden)) .vw-disc{max-width:min(64%,420px,calc(100% - 156px))}   /* VPZ (G-Eng): the stamp + notes never run under the shown chip */
@@ -511,7 +511,6 @@ html.dev-pl .vw-day{flex-wrap:wrap;row-gap:0} html.dev-pl .vw-day>.vw-range{orde
 .vw-t{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);cursor:pointer;font-weight:600;color:var(--ink);max-width:100%}
 .vw-t:hover{background:var(--surface-2)}
 .vw .seg{margin-top:10px}
-html.dev-p.can-back:not(.dock-fold) .vw:not(.inl) .vw-tabs{margin-left:72px}
 html.dev-p .vw:not(.inl) .vw-tabs button{padding:0 8px;min-width:var(--tap)}   /* U3b: the four tabs fit beside the dock on 360–430 px phones at 100 % (were 12 px a side → About scrolled out); big text still scrolls, never wraps */   /* G-Art: the tab row starts right of the floating Back dock (no tab under it at rest) */
 .vw-facts{padding-left:1.1em;max-width:var(--measure)} .vw-facts li{margin:4px 0}
 .vw-hint{margin-top:10px}
@@ -522,7 +521,6 @@ html.dev-tl .vw-list,html.dev-d .vw-list{grid-template-columns:repeat(auto-fill,
 html.dev-p .vw{gap:0}
 html.dev-p .vw-stage{border-radius:var(--r) var(--r) 0 0;border-bottom:0}
 html.dev-p .vw-panel{border-radius:0 0 var(--r) var(--r);border-top:0;position:relative;padding-top:18px}
-html.dev-p .vw-panel::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;border-radius:2px;background:var(--line-strong);transform:translateX(-50%)}
 html.dev-p .vw-head h1{font-size:var(--fs)}
 /* phone landscape: full-height canvas │ side strip */
 html.dev-pl .vw{grid-template-columns:minmax(0,1fr) minmax(230px,36%);gap:var(--gap)}
@@ -862,7 +860,6 @@ html.dev-d .tr-dk-cols{columns:3}
 .vw.inl{grid-template-columns:minmax(0,1fr)!important;gap:0}
 .vw.inl .vw-stage{border-radius:var(--r) var(--r) 0 0;border-bottom:0;height:clamp(220px,40dvh,460px)}
 .vw.inl .vw-panel{height:auto!important;overflow:visible;border-radius:0 0 var(--r) var(--r);border-top:0;padding:8px var(--pad) 10px}
-.vw.inl .vw-panel::before{display:none}
 .vw.inl .vw-head{gap:8px;align-items:center}
 .vw.inl .vw-it{font-size:var(--fs);margin:0}
 .vw-inl-act{gap:10px;align-items:center;flex-wrap:wrap;margin-top:2px}
@@ -882,7 +879,7 @@ html .vw.drill .vw-disc{top:auto;bottom:10px;max-width:calc(100% - 130px)}   /* 
 /* phone landscape: while a drill is open the 3D column is sticky and exactly one screen tall, so the stage stays beside the selects (G-Art, G-A11y) */
 html.dev-pl .ln-media:has(.ln-try.drill) .ln-watch,html.dev-pl .ln-try.drill>.row{display:none}   /* drills: the gizmo moves top-right, clear of the ruler + pins (G-Art) */
 .vw-turn{gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
-.vw-turn .btn{flex:0 0 auto}
+.vw-turn .btn{flex:0 0 auto;margin-top:0;margin-bottom:0} .vw .vw-turn{align-items:center}
 .vw-pin{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px/1 var(--font);
   color:var(--ink);background:rgb(20 22 26 / .9);border:2px solid var(--accent-on-dark);pointer-events:none}
 .vw-lb[data-pinno]::before{content:attr(data-pinno) / '';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;border:2px solid var(--accent-on-dark);font-weight:800;font-size:max(var(--fs-min),.75em);line-height:1}   /* L1F: a pinned label placed away from its pin carries the pin's number */
@@ -901,7 +898,7 @@ html.dev-pl .ln-media:has(.ln-try.drill) .ln-watch,html.dev-pl .ln-try.drill>.ro
 .ln-frames li{align-items:center}
 .ln-frames .ln-fig{flex:1 1 auto;max-width:240px}
 .ln-pins{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
-.ln-pin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ln-pin{display:flex;align-items:center;gap:8px;flex-wrap:wrap} html.dev-pl:not(.big-text) .ln-pin{flex-wrap:nowrap;gap:6px} html.dev-pl:not(.big-text) .ln-pin>:not(select){flex:none} html.dev-pl:not(.big-text) .ln-pin select{flex:0 1 auto;min-width:0}
 .ln-pin select{min-height:var(--tap);min-width:10em;max-width:100%;font:inherit;padding:4px 8px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
 .ln-pnum{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;border:2px solid var(--accent-text);flex:none}
 .ln-fold{list-style:none;padding:0;margin:4px 0 10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
@@ -975,7 +972,6 @@ html.dev-tl .ln-card{grid-template-columns:minmax(0,1fr) minmax(0,min(46%,68ch))
 html.dev-d .ln-card{grid-template-columns:minmax(360px,1fr) minmax(0,min(62ch,44%)) minmax(190px,230px);grid-template-areas:"media head rail" "media text rail";grid-template-rows:auto 1fr}
 /* the 3D column is exactly one screen tall and sticky; the stage takes what the title, day row and Watch it leave — fits at any text size */
 html.dev-tl .ln-media,html.dev-d .ln-media{position:sticky;top:calc(var(--top-h) + env(safe-area-inset-top) + 8px);height:calc(100dvh - var(--top-h) - env(safe-area-inset-top) - 8px - var(--pad))}
-@media (max-height:700px){html.dev-tl .ln-media,html.dev-d .ln-media{height:auto;min-height:calc(100dvh - var(--top-h) - env(safe-area-inset-top) - 8px - var(--pad));position:static}}   /* D-087: short windows (system bars, 150/200 % text) — the column grows instead of the stage sitting on the panel */
 html.dev-tl .ln-try,html.dev-d .ln-try{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 html.dev-tl #lnVw,html.dev-d #lnVw{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 html.dev-tl .vw.inl,html.dev-d .vw.inl{flex:1 1 auto;min-height:0;grid-template-rows:minmax(200px,1fr) auto;align-items:stretch}   /* D-087: the stage's 200 px floor is the track's, so it never overflows onto the panel */
@@ -1151,15 +1147,6 @@ html.dev-tp .ls-les{max-width:var(--measure);margin:0 auto}
   html.dev-tp .vw-day{flex-wrap:wrap;row-gap:0} html.dev-tp .vw-day>.vw-range{order:-1;flex:1 1 100%}   /* G-Art: the slider gets its own row */
 }
 @media (max-width:479px){html.dev-tp .crumbs>button,html.dev-tp .crumbs>span{display:none} html.dev-tp .testflag{position:relative;padding:0 4px} html.dev-tp .testflag .tf-i{font-size:var(--fs-sm)} html.dev-tp .testflag .tf-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}   /* G-Art r2: the title gets the room; U2F: the badge word is screen-reader-only here (same declarations as .sr above; keep in step), never font-size:0 (layout audit text-small) */   /* G-Art: a very narrow tablet window shows only the current title */
-/* G-Art (D-087): big text (≥ 175 %) on a short tablet/desktop window — the full 3D viewer stacks the panel under the stage (one column) */
-html.big-text.dev-tl .vw:not(.inl),html.big-text.dev-d .vw:not(.inl){grid-template-columns:minmax(0,1fr)}
-html.big-text.dev-tl .vw:not(.inl) .vw-stage,html.big-text.dev-d .vw:not(.inl) .vw-stage{height:clamp(240px,70dvh,700px)}
-html.big-text.dev-tl .vw:not(.inl) .vw-panel,html.big-text.dev-d .vw:not(.inl) .vw-panel{height:auto;overflow:visible}
-html.big-text.dev-tl .vw:not(.inl) .vw-tabs,html.big-text.dev-d .vw:not(.inl) .vw-tabs{display:grid}
-html.big-text.dev-tl .vw:not(.inl) .vw-sec,html.big-text.dev-d .vw:not(.inl) .vw-sec{display:none}
-html.big-text.dev-tl .vw[data-tab="layers"] [data-sec="layers"],html.big-text.dev-tl .vw[data-tab="cut"] [data-sec="cut"],html.big-text.dev-tl .vw[data-tab="view"] [data-sec="view"],html.big-text.dev-tl .vw[data-tab="about"] [data-sec="about"],
-html.big-text.dev-d .vw[data-tab="layers"] [data-sec="layers"],html.big-text.dev-d .vw[data-tab="cut"] [data-sec="cut"],html.big-text.dev-d .vw[data-tab="view"] [data-sec="view"],html.big-text.dev-d .vw[data-tab="about"] [data-sec="about"]{display:block}
-html.big-text.dev-tl .vw:not(.inl) .vw-h,html.big-text.dev-d .vw:not(.inl) .vw-h{display:none}
 
 /* ---------- SR1 sources + Resources (D-098; src/js/21-sources.js; design-plan §4.12) ---------- */
 /* a source chip sits inline in a cite (inline <a> — the WCAG 2.5.8 inline exception, like the fact refs); a book section is a plain link */
@@ -1260,18 +1247,12 @@ html.dev-tp .res-tools-mk,html.dev-tl .res-tools-mk,html.dev-d .res-tools-mk{gri
 @media (max-width:699px){html.dev-tp .tr-dk-cols{columns:1}}
 /* ── V4 viewer controls (D-113) ── add-only: the controls sheet on phone + tablet portrait (V4.q1) + per-layer Hidden · See-through · Solid (V4.q2) */
 .vw-grip,.vw-sht{display:none}
-html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-panel{padding-top:2px}
-html.dev-p .vw:not(.inl):not(.drill) .vw-panel::before{display:none}   /* the drawn grip becomes the real one below */
-html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-gripr{display:grid;grid-template-columns:var(--tap) 1fr var(--tap);align-items:center;margin:0 -6px}   /* G-Art: grip + toggle = one sheet control row */
-html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-grip{grid-column:2;display:grid;place-items:center;align-self:stretch;cursor:grab;touch-action:none}
 .vw-grip span{width:42px;height:5px;border-radius:3px;background:var(--line-strong)}
-html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.drill) .vw-sht{grid-column:3;display:inline-grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}   /* ghost chevron: a container control, not a day button */
 .vw-sht:hover{background:var(--surface-2);color:var(--ink)}
 .vw-sht svg{width:max(20px,1.125rem);height:max(20px,1.125rem)}
 .vw-sht svg{transform:rotate(90deg)} .vw-sht[aria-expanded="true"] svg{transform:rotate(-90deg)}   /* folded: ⌃ opens it; open: ⌄ folds it */
 @media (prefers-reduced-motion:no-preference){.vw-sht svg{transition:transform .2s}}
 html:is(.dev-p,.dev-tp) .vw.fold .vw-sb{display:none}
-html.dev-p .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(220px,50dvh,560px))} html.dev-tp .vw.fold .vw-stage{height:var(--vw-fold-h,clamp(340px,56dvh,900px))}   /* folded: the stage takes the screen down to the day row (13-viewer.js scFoldH) */
 .vw-panel{position:relative}   /* V4: the screen-reader label list (#vwLblList, .sr = absolute) stays inside the side panel's scroll box — it made the laptop page ~870 px taller than the screen */
 @media (forced-colors:active){.seg button[aria-selected="true"],.seg button[aria-pressed="true"],.seg button[aria-current="true"]{outline:2px solid CanvasText;outline-offset:-4px;text-decoration:underline 3px} .seg button:focus-visible{outline:3px solid Highlight;outline-offset:-3px} .vw-grip span{background:CanvasText}}   /* G-A11y r2: focus still wins over the chosen-step outline; the grip stays visible */   /* V4 (G-A11y): the chosen step / tab stays visible in forced colours (chip + underline are dropped there) */
 .vw-sub{font-size:var(--fs-sm);color:var(--ink);margin:12px 0 4px;font-weight:600}   /* G-Art r2: one level under the section heads (sentence case, ink, no caps) */
@@ -1507,6 +1488,7 @@ html.dev-p .rv-hsheet{max-height:92dvh}
 .pl-side{min-width:0}
 .pl-tr{display:flex;flex-direction:column;gap:2px}
 .pl-gh{position:sticky;top:0;z-index:1;margin:0;background:var(--L0);display:flex;align-items:center;gap:4px}
+html.dev-pl .pl-gh{top:var(--top-h)}   /* here the transcript scrolls with the page: its headings park under the header, not behind it (2.4.11) */
 .pl-gh .lrow{font-size:var(--fs-sm);font-weight:700}
 .pl-grp.on .pl-gh .nm{color:var(--accent-text)}
 .pl-lines{margin:0 0 8px;padding-left:1.4em;font-size:var(--fs-sm);line-height:1.5}
@@ -1771,7 +1753,7 @@ html.in-mouse :is(.tgl-b,.tgl-row):hover .tgl{border-color:var(--ink)}
 /* the heads stay in view while the rows scroll (G-A11y); --lh-top = what is already stuck above them, --lh-r = the Reset line that may scroll away when stacked. Off at big text on a short window: the rows need the room */
 .vw-lh{--lh-r:0px} html:not(.big-text) .vw-lh{position:sticky;z-index:1;top:calc(var(--lh-top,0px) - var(--lh-r));background:var(--surface)}
 .vw-lh:has(.vw-lrst:focus-visible){--lh-r:0px!important} html.dev-pl .vw-tabs{z-index:2}   /* the tabs cover the Reset line, but never while the keyboard is on it (2.4.11) */
-.vw-panel{--lh-top:calc(var(--top-h) + env(safe-area-inset-top))} html:is(.dev-tl,.dev-d) .vw-panel{--lh-top:calc(4px - var(--pad))} html.dev-pl .vw-panel{--lh-top:var(--tap)}
+.vw-panel{--lh-top:calc(var(--top-h) + env(safe-area-inset-top))} html:is(.dev-tl,.dev-d) .vw-panel{--lh-top:calc(4px - var(--pad))}
 .vw-panel :is(.vw-ln,.tgl-b){scroll-margin-top:calc(var(--lh-top) + var(--pad) + 3.5rem)} .vw-panel :is(.vw-lrst,.tgl-row){scroll-margin-top:calc(var(--lh-top) + var(--pad) + 12px)}   /* a focused control is never under the tabs or the heads (2.4.11) */
 /* EDIT: the stack limit = two switch columns + swatch + the longest one-word name (Cytotrophoblast, 7.4rem) */
 @container (max-width:calc(70px + 10.5rem)){.vw-lh{--lh-r:calc(max(var(--tap),2.75rem) + 6px);grid-template-rows:calc(max(var(--tap),2.75rem) + 6px) auto} .vw-lrst{align-self:start} .vw-lh>.vw-lrst,.vw-lr>.vw-ln{grid-column:1/-1} .vw-lh>.vw-lrst+span,.vw-lr>.vw-ln+.tgl-b{grid-column:2}}
@@ -1817,3 +1799,87 @@ div.bd-g{cursor:default} div.bd-g:hover{background:var(--L1)} .bd-g.on{border:2p
 @container (min-width:46em){html:is(.dev-tl,.dev-d) .bd{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"head head" "stops stops" "stage panel"} html:is(.dev-tl,.dev-d) .bd-panel{grid-template-columns:minmax(0,1fr)}}
 @container (min-width:66em){html.dev-d .bd{grid-template-columns:14em minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"head head head" "stops stage panel"} html.dev-d .bd-stops ol{grid-template-columns:minmax(0,1fr)}}
 @media (forced-colors:active){.bd-stops button[aria-current],.bd-g.on,:is(.bd-g,button.bd-b,.bd-pic)[aria-pressed="true"]{border:4px double Highlight} .bd :is(button,a,summary):focus-visible{outline:3px solid Highlight!important;outline-offset:2px} .bd-svg,.bd .sw,.bd-defs{forced-color-adjust:none}}
+
+/* ── LAT "Look and act together" (RULES C13, design-plan §2; owner, 25 Dec 2026) ── a visual and the controls being used stay on screen together.
+   EDIT: the shares live in CONFIG.look (02-config.js); 13-viewer.js scFoldH and 18-learn.js lnPinFit turn them into the variables used here.
+   A · full 3D viewer, phone + tablet portrait: the viewer is one screen — the stage on top, the controls sheet over the lower part (drag, fold, scrolls inside) */
+html:is(.dev-p,.dev-tp) .vw:not(.inl){height:var(--vw-h,calc(100dvh - var(--top-h) - 120px));grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:0}
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-stage{height:auto;min-height:0;border-radius:var(--r) var(--r) 0 0;border-bottom:0}
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-panel{display:flex;flex-direction:column;box-sizing:border-box;height:var(--sheet-h,var(--sheet-max,50dvh));max-height:var(--sheet-max,50dvh);overflow:hidden;padding:0 var(--pad) 6px;border-radius:0 0 var(--r) var(--r);border-top:1px solid var(--line-strong)}
+html:is(.dev-p,.dev-tp) .vw.fold .vw-panel{height:auto;overflow:auto}
+html:is(.dev-p,.dev-tp):not(.big-text) .vw.fold .vw-sb{display:block}   /* a folded sheet always shows its tabs, on a short phone too (G-Art 1) */
+@media (max-height:700px){html.dev-p .vw:not(.inl):not(.fold) .vw-keys,html.dev-p .vw:not(.inl) .vw-head .edit{display:none} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-head{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-day{margin-top:18px;padding-right:var(--tap)} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-gripr{height:18px} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-grip{height:18px} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-sht{margin-top:18px} html.dev-p .vw:not(.inl):not(.fold) .vw-tabs{margin:4px 0}}   /* a short phone with the sheet open: the title goes (screen readers keep it), the day row and the fold button share a line, and the room goes to the layers */
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-panel>*{flex:none}
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-gripr{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) var(--tap);height:var(--tap)}   /* the whole title row is the grip */
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-grip{grid-area:1/1/2/3;display:grid;justify-items:center;align-items:start;padding-top:5px;cursor:grab;touch-action:none}
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-sht:focus-visible{outline-offset:-3px} html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-sht{grid-area:1/2/2/3;display:inline-grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-head{min-height:var(--tap);padding:10px calc(var(--tap) - 4px) 0 0} html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-head h1{font-size:var(--fs);line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.vw-head :is(button,a){position:relative;z-index:2}
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.vw-all) .vw-sb{flex:1 1 auto;min-height:0;display:flex;flex-direction:column} html:is(.dev-p,.dev-tp) .vw.fold .vw-sec{display:none!important}
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-tabs{flex:none;margin:4px 0 8px}
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.vw-all) .vw-sec{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+html:is(.dev-p,.dev-tp) .vw.vw-all .vw-panel{display:block;overflow:auto;overscroll-behavior:contain}
+html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-panel{--lh-top:0px} html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-panel .vw-ln{scroll-margin-top:calc(44px + .5rem)}   /* the heads row is all that sticks here: a bigger margin pushed a row past the end of a short list */
+/* the full viewer and an open drill on a phone use the header's Back (as the guide does): nothing floats over the sheet or the answers */
+html.dev-p:has(#view :is(.vw:not(.inl),.ln-pinb,.bd,.pl-panel:not(.hidden))) :is(.dock,.dkfold){display:none} html.dev-p:has(#view :is(.vw:not(.inl),.ln-pinb,.bd,.pl-panel:not(.hidden))) #backb:not(.hidden){display:inline-flex} html.dev-p.can-back:has(#view :is(.vw:not(.inl),.ln-pinb,.bd,.pl-panel:not(.hidden))) #view{padding-bottom:calc(var(--bar-h) + 26px + var(--pad) + env(safe-area-inset-bottom))}
+/* B · two columns: the day row stays docked at the top of the side panel while the panel scrolls */
+html:is(.dev-pl,.dev-tl,.dev-d) .vw:not(.inl) .vw-panel{--vw-pp:var(--pad)} html.dev-pl .vw:not(.inl) .vw-panel{--vw-pp:10px}
+html:is(.dev-pl:not(.big-text),.dev-tl,.dev-d) .vw:not(.inl) .vw-day{position:sticky;top:calc(-1 * var(--vw-pp));z-index:3;background:var(--surface);padding-top:6px;box-shadow:0 1px 0 var(--line)}
+html:is(.dev-pl,.dev-tl,.dev-d) #vwSheetB :is(button,a,input,select,summary,textarea,[tabindex]):not(.vw-ln,.tgl-b,.vw-lrst,.tgl-row){scroll-margin-top:calc(var(--day-h,60px) + 12px)}   /* Shift+Tab: never under the docked day row (2.4.11, G-A11y 1) */
+html:is(.dev-pl:not(.big-text),.dev-tl,.dev-d) .vw:not(.inl) .vw-panel{--lh-top:calc(var(--day-h,60px) - var(--vw-pp))} html.dev-pl.big-text .vw:not(.inl) .vw-panel{--lh-top:0px}
+html.big-text:is(.dev-tl,.dev-d) .vw:not(.inl){grid-template-columns:minmax(0,1fr) minmax(300px,46%)}
+/* C · a card's 3D column on short tablet / desktop windows: only Try it sticks (one screen tall); Watch it moves into the text column */
+@media (max-height:700px){
+  html.dev-tl .ln-card:not(.no-3d){grid-template-areas:"media head" "media watch" "media text";grid-template-rows:auto auto 1fr}
+  html.dev-d .ln-card:not(.no-3d){grid-template-areas:"media head rail" "media watch rail" "media text rail";grid-template-rows:auto auto 1fr}
+  html:is(.dev-tl,.dev-d) .ln-card:not(.no-3d) .ln-media{display:contents}
+  html:is(.dev-tl,.dev-d) .ln-card:not(.no-3d) .ln-try{grid-area:media;align-self:start;position:sticky;top:calc(var(--top-h) + env(safe-area-inset-top) + 8px);height:calc(100dvh - var(--top-h) - env(safe-area-inset-top) - 8px - var(--pad))}
+  html:is(.dev-tl,.dev-d) .ln-card:not(.no-3d) .ln-watch{grid-area:watch;align-self:start}
+  html:is(.dev-tl,.dev-d) .vw.inl{grid-template-rows:minmax(120px,1fr) auto} html:is(.dev-tl,.dev-d) .vw.inl .vw-stage{min-height:120px}
+  /* Try it: the day row, then the title beside Open full 3D, so the 3D gets the rest of the column (owner T24) */
+  html:is(.dev-tl,.dev-d) .vw.inl:not(.drill) .vw-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding-block:6px}
+  html:is(.dev-tl,.dev-d) .vw.inl:not(.drill) .vw-panel>*{grid-column:1/-1} html:is(.dev-tl,.dev-d) .vw.inl:not(.drill) .vw-head{grid-area:2/1} html:is(.dev-tl,.dev-d) .vw.inl:not(.drill) .vw-inl-act{grid-area:2/2;margin:0} html:is(.dev-tl,.dev-d) .vw.inl:not(.drill) .vw-inl-act .xs{display:none}
+  html:is(.dev-tl,.dev-d) .ln-try.drill>.row,html:is(.dev-tl,.dev-d) .vw.drill .vw-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+:root{--pin-top:calc(var(--top-h) + env(safe-area-inset-top))} html.d-stack{--pin-top:0px}   /* where a pinned visual stops: under the header (a stacked desktop's header scrolls away) */
+/* D · drills on one column (phone + tablet portrait): the stage, its turn / day rows and the target stay pinned under the header; question + answers scroll below */
+.ln-pinb:focus{outline:none} .ln-pinb:focus-visible{outline:var(--focus);outline-offset:-3px}
+html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb{position:sticky;top:var(--pin-top);z-index:5;background:var(--surface);margin:0 calc(-1 * var(--pad));padding:4px var(--pad) 6px;box-shadow:0 1px 0 var(--line-strong);scroll-margin-top:var(--pin-top)}
+html .ln-pinb.unpin.unpin{position:static} html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .ln-dvw{margin:0} html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .ln-dvw:empty{display:block;height:var(--ln-stage,36dvh)}
+html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .vw.inl .vw-stage{height:var(--ln-stage,36dvh)}
+html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .vw-panel{padding:4px 8px} html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .vw-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb.ln-dr{grid-template-columns:minmax(0,1fr);gap:4px} html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .ln-fig{display:flex;align-items:center;gap:10px;max-width:none} html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .ln-fig img{width:96px;flex:none}
+#lnCheck :is(button,select,summary,.ln-q,.ln-fb,.ln-fig img):not(.ln-pinb *){scroll-margin-top:calc(var(--pin-h,0px) + var(--pin-top) + 10px)}   /* a focused answer is never under the pinned block (2.4.11) */
+/* the hidden drill heading keeps its words for screen readers; its ✎ hook is on the full 3D view */
+html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .vw-head .edit{display:none} @media (max-height:700px){html:is(.dev-tl,.dev-d) .vw.drill .vw-head .edit{display:none}}
+html.dev-p .ln-pinb .vw-turn{gap:4px;margin-top:0} html.dev-p .ln-pinb .vw-turn .btn.sm{padding-inline:10px;white-space:nowrap}   /* a 360 px phone keeps the turn row on one line */
+/* the debug box (testing mode) never sits on a visual: while one is on the page it moves to the bottom right, over the answers' column, one line until tapped (01-debug.js; owner T24) */
+html:has(#view :is(.vw-stage,.bd-svg,.pl-view)) #dbg{top:auto;left:auto;right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));max-height:28dvh;overflow:auto} html:has(#view :is(.vw-stage,.bd-svg,.pl-view)) #dbg.min{max-height:1.45em;overflow:hidden}
+html.dev-p:has(#view :is(.vw-stage,.bd-svg,.pl-view)) #dbg{bottom:calc(var(--bar-h) + 26px + env(safe-area-inset-bottom))}
+html.dev-p.bar-away:has(#view :is(.vw-stage,.bd-svg,.pl-view)) #dbg{bottom:calc(8px + env(safe-area-inset-bottom))}
+/* a pinned trace drill: turn row and day row take one line each, so the picture keeps the room (the word Turn goes, its group keeps the name for screen readers) */
+html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-turn{flex-wrap:nowrap;gap:4px} html.dev-p .ln-pinb .dt-trace .vw-turn>.vw-dl{display:none} html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-turn .btn{padding-inline:8px;white-space:nowrap}
+html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-day{flex-wrap:nowrap;gap:4px;margin-top:4px;padding-top:4px;align-items:center} html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-day>.vw-range{order:0;flex:1 1 0;min-width:0} html.dev-p .ln-pinb .dt-trace .vw-day>.vw-dl{min-width:0}
+/* E · picture drills: every picture fits on screen with its own buttons, and a set of three at once where the screen allows */
+.ln-frames .ln-fig{max-width:clamp(150px,calc((100dvh - var(--top-h) - 120px) / 2),240px)}
+html.dev-p .ln-fold .seg{flex-wrap:wrap;overflow:visible;border-radius:var(--r-in)} html.dev-p .ln-fold .ln-fig{max-width:clamp(150px,calc((100dvh - var(--top-h) - 17rem) * 1.5),300px)}   /* larger text: the answers wrap instead of running off the edge, and the picture shares the short screen with them */
+/* F · chapter boards: a figure that fits (bd-fit, 25-board.js) stays while its switches and answers scroll */
+.bd.bd-fit.bd-one{display:flex;flex-direction:column;align-items:stretch} .bd.bd-fit.bd-one .bd-stage{display:contents}
+.bd.bd-fit.bd-one .bd-paper{position:sticky;top:calc(var(--pin-top) + 4px);z-index:5} .bd.bd-fit.bd-one :is(.bd-ctl,.bd-panel) :is(button,a,summary){scroll-margin-top:calc(var(--pin-top) + var(--bd-h,0px) + 16px)!important}
+.bd.bd-fit:not(.bd-one) .bd-stage{position:sticky;top:calc(var(--pin-top) + 8px)}
+.bd.bd-fit .bd-svg{max-height:var(--bd-svg,none)} .bd.bd-fit.bd-tall:not(.bd-one) .bd-stage{position:static;align-self:stretch} .bd.bd-fit.bd-tall:not(.bd-one) .bd-paper{position:sticky;top:calc(var(--pin-top) + 4px);z-index:5}
+.bd.bd-fit.bd-tall :is(.bd-ctl,.bd-panel) :is(button,a,summary){scroll-margin-top:calc(var(--pin-top) + var(--bd-h,0px) + 16px)!important}
+.bd.bd-fit.bd-bare .bd-paper{display:contents} .bd.bd-fit.bd-bare .bd-paper>.bd-svg{position:sticky;top:calc(var(--pin-top) + 4px);z-index:5;background:var(--paper);border-radius:var(--r-in);flex:none}
+/* G · player on one column: the held frame stays pinned while a Check's answers scroll; the transcript scrolls in its own box, so a jump keeps the video in view */
+:is(html:is(.dev-p,.dev-tp) .pl-stage:has(.pl-panel:not(.hidden)),html.dev-p .pl-stage:has(.pl-primer:not(.hidden))):not(:fullscreen)::before{display:none}
+:is(html:is(.dev-p,.dev-tp) .pl-stage:has(.pl-panel:not(.hidden)),html.dev-p .pl-stage:has(.pl-primer:not(.hidden))):not(:fullscreen)>.pl-view{position:sticky;inset:auto;top:calc(var(--top-h) + env(safe-area-inset-top) + 4px);z-index:2}
+html:is(.dev-p,.dev-tp) :is(.pl-panel,.pl-panel button,.pl-panel a){scroll-margin-top:calc(var(--top-h) + min(56.25vw,100dvh) + 16px)} html:is(.dev-pl,.dev-tl) :is(.pl-panel button,.pl-panel a){scroll-margin-top:calc(var(--top-h) + 8px)}   /* a focused answer never sits under the pinned video */
+html .pl :where(button,a,input,summary,[tabindex]){scroll-margin-top:calc(var(--top-h) + 8px)}   /* Shift+Tab: nothing in the player lands under the header (2.4.11); the panel's own rules above ask for more */
+/* a phone or tablet on its side: video beside the question, never under it; the video stays while the question scrolls, and the transcript (it tells the answer) waits below until the question closes */
+html.dev-tl .pl:not(.pl-short) .pl-main:has(.pl-panel:not(.hidden)):not(:has(.pl-stage:fullscreen)){grid-template-columns:minmax(0,1fr)} html.dev-tl .pl:not(.pl-short) .pl-main:has(.pl-panel:not(.hidden)):not(:has(.pl-stage:fullscreen)) .pl-side{position:static}
+html:is(.dev-pl,.dev-tl) .pl:not(.pl-short) .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden)){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;align-items:start;overflow:visible;aspect-ratio:auto;max-height:none;background:transparent}
+html:is(.dev-pl,.dev-tl) .pl:not(.pl-short) .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))::before{display:none}
+html:is(.dev-pl,.dev-tl) .pl:not(.pl-short) .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden))>.pl-view{position:sticky;inset:auto;top:calc(var(--top-h) + 4px);aspect-ratio:16/9;height:auto;background:var(--stage-bg,#14161A);border-radius:var(--r-in)}
+html:is(.dev-pl,.dev-tl) .pl:not(.pl-short) .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden)) .pl-panel{position:static;width:auto;max-height:none;margin-top:0}
+html.dev-p .pl-bar :is(button,input){scroll-margin-bottom:72px}   /* Play clear of the floating Back dock */
+html:is(.dev-p,.dev-tp) .pl-tr{max-height:max(180px,calc(100dvh - var(--top-h) - 56.25vw - 300px));overflow:auto;overscroll-behavior:contain}

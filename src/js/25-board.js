@@ -112,14 +112,21 @@ function bdPanel(s,test){
 /* ---------- paint ---------- */
 const bdTest=()=>ROUTE.mode==='test';
 function bdPaint(){const s=bdStop(ROUTE),t=bdTest(),T=BDT[s.type],v=bdView(s,t),hide=t&&bdAns(s).pick===null,ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.fk;
-  const fig=$('#bdFig'),ctl=$('#bdCtl'),pan=$('#bdPanel');if(!fig)return;
+  const fig=$('#bdFig'),ctl=$('#bdCtl'),pan=$('#bdPanel'),y=window.scrollY;if(!fig)return;
   const c=t?'':T.ctl(s,v);fig.innerHTML=T.fig(s,v,s.type==='pick'?t:hide,t);ctl.innerHTML=c;ctl.classList.toggle('hidden',!c);pan.innerHTML=bdPanel(s,t);
   $$('.bd-stops [data-no]').forEach(b=>{const x=bdStops(ROUTE.ch).find(y=>bdNo(y)===+b.dataset.no),done=BD.ok.has(x.id);b.querySelector('.tick').textContent=done?'✓':'';b.querySelector('.sr').textContent=done?', '+STR.bd.done:'';});
   if(fk&&document.activeElement!==ae){const n=document.querySelector(`#view [data-fk="${CSS.escape(fk)}"]`);if(n)n.focus({preventScroll:true});}
+  bdFit();if(window.scrollY!==y)window.scrollTo({top:y,behavior:'instant'});   // measuring shortens the page for a moment: the switch stays under the finger (LAT G-Eng 1)
   DBG.board='board  '+s.id+' · '+s.type+' · '+(t?'test '+JSON.stringify(bdAns(s)):'learn '+JSON.stringify(v)+' → '+(bdNow(s)||'—'))+' · right '+BD.ok.size+'/'+bdStops(ROUTE.ch).length+' · '+BD.files[ROUTE.ch].status;dbgPaint();cueSoon();}
+/* LAT (RULES C13 "Look and act together"): a drawn figure that leaves room for its switches and answers stays on screen (app.css .bd-fit). Lists, trees and picture picks are their own controls */
+function bdFit(){const b=$('#bd'),f=$('#bdFig');if(!b||!f)return;b.classList.remove('bd-fit','bd-one','bd-tall','bd-bare');b.style.removeProperty('--bd-svg');const a=lookArea(),U=a.bot-a.top,st=b.querySelector('.bd-stage'),pn=$('#bdPanel'),sv=[...f.children].find(e=>e.matches('.bd-svg'));   // the drawn figure itself; a picture pick's small drawings are its answers
+  const one=pn.getBoundingClientRect().top>=st.getBoundingClientRect().bottom-2,tall=one||st.offsetHeight>U-8;let fit=!!sv;   // tall: its switches don't fit under the figure, so the figure pins and they scroll
+  if(sv&&tall){const h=sv.getBoundingClientRect().height,rest=f.offsetHeight-h,room=U*CONFIG.look.boardPin,bare=rest+Math.min(h,CONFIG.look.boardMin)>room,cap=bare?Math.max(80,Math.min(room,U*0.4)):Math.max(CONFIG.look.boardMin,room-rest);b.style.setProperty('--bd-svg',cap+'px');b.classList.toggle('bd-bare',bare);}   // bare: at very big text only the drawing pins, its key and day line scroll
+  b.toggleAttribute('data-look',!!sv);b.classList.toggle('bd-fit',fit);b.classList.toggle('bd-one',one);b.classList.toggle('bd-tall',tall);b.style.setProperty('--bd-h',Math.round(b.classList.contains('bd-bare')?sv.getBoundingClientRect().height:f.offsetHeight)+'px');dlog('look','board figure',f.offsetHeight,'px of',Math.round(U),fit?'pinned':'not pinned');}
+addEventListener('resize',()=>{if(ROUTE.name==='board')requestAnimationFrame(()=>{const y=window.scrollY;bdFit();if(window.scrollY!==y)window.scrollTo({top:y,behavior:'instant'});});});
 function bdSay(t){const l=$('#bdLive');if(!l)return;l.textContent='';clearTimeout(BD.sayT);BD.sayT=setTimeout(()=>{l.textContent=t;},30);}   // one live region that outlives the repaints; cleared first so the same words are read again
 /* after an answer: bring the why into view, but never push the focused answer under the header (WCAG 2.4.11) */
-function bdReveal(a){const w=$('.bd-why'),h=$('header.top');if(!w||!a||!h)return;const pad=DEV.cls==='dev-p'?150:16,need=w.getBoundingClientRect().bottom-(innerHeight-pad),room=a.getBoundingClientRect().top-Math.max(0,h.getBoundingClientRect().bottom)-10;
+function bdReveal(a){const w=$('.bd-why'),h=$('header.top');if(!w||!a||!h)return;const pad=DEV.cls==='dev-p'?150:16,need=w.getBoundingClientRect().bottom-(innerHeight-pad),room=a.getBoundingClientRect().top-Math.max(0,h.getBoundingClientRect().bottom)-10-($('#bd').matches('.bd-fit:is(.bd-one)')?parseFloat($('#bd').style.getPropertyValue('--bd-h'))||0:0);
   const y=Math.min(need,room);if(y>0||room<0)scrollBy(0,room<0?room:y);}
 const bdSayFact=(ref,pre)=>{const f=bdFact(ref);bdSay((pre?pre+' ':'')+(f?f.text:''));};
 function bdMove(o){const r={name:'board',ch:ROUTE.ch,stop:ROUTE.stop,mode:ROUTE.mode,...o};go(r,{replace:true});}   // a stop or mode change replaces the address: Back leaves the board, and coming back finds the same stop + mode

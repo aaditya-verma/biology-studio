@@ -23,9 +23,18 @@ const CONFIG={
     fill:['today','cards','map','concept','x','explore','scene','card','lessons','lesson','settings','board']},
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
-  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board'],
+  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look'],
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
+  look:{   // EDIT (LAT, RULES C13 "Look and act together"): shares of the free height
+    pin:0.4, pinTab:0.45, pinDone:0.46, answers:0.32, minStage:120, pinRoom:64,          // one column: the pinned drill stage (phone · tablet portrait · once answered), the least share left to the question + answers, least stage px
+    sheet:0.56, sheetLow:0.64, low:700, sheetTab:0.42, sheetBody:96, minBox:300,        // the 3D viewer's controls sheet: at most this share of the viewer (phone · tablet), least px for a tab's content (grows with the text), least viewer px
+    boardPin:0.55, boardMin:96,                                               // a board figure is pinned when it takes at most this share of the free height
+    /* layout-check: visual v and each control c of the pair must be on screen together (min = share of the visual that must show); in = look for v + c inside each of these */
+    pairs:[{n:'3D viewer',in:'.vw:not(.inl):not(.drill)',v:'.vw-stage',c:'.vw-panel :is(button,input)',min:.5},{n:'Try it',in:'.vw.inl',v:'.vw-stage',c:'.vw-panel :is(button,input)',min:.85},
+      {n:'drill',in:'#lnCard:has(.vw.drill)',v:'#vwStage',c:'#lnCheck :is([data-ln=pick],[data-ln=rcheck],[data-ln=lcheck],[data-lnpin])',min:.85},{n:'picture',in:':is(.ln-frames,.ln-fold) li',v:'.ln-fig img',c:'button',min:.85},
+      {n:'board',in:'.bd[data-look]',v:'.bd-svg',c:':is(#bdCtl button,#bdPanel .ln-opt)',min:.85},{n:'player',in:'.pl',v:'#plView',c:':is(#plCtl .pl-bar button,#plCtl .pl-bar input,#plPanel button)',min:.5},{n:'test',in:'[data-look-box]',v:'[data-look-v]',c:'[data-look-c]',min:.5}]
+  },
   viewer:{
     scenesUrl:'content/E/scenes/',            // EDIT: scene files (docs/scene-spec.md)
     segmentsUrl:'content/E/segments.json',    // EDIT (V5b): segment-mode organs (scene-spec §3 `mode`, §10)
@@ -33,6 +42,7 @@ const CONFIG={
     dprCap:2,                                 // §2 rule 7
     turn:{az:15,el:12}, lostMs:1500, drillShift:0.1, pinOffset:12,pinFar:90, lblPhone:{w:480,max:4}, tapMs:2500,   // V5b part 2: pinFar = px a pin with its answered label may stand from its dot; lblPhone = about this many scene labels on a stage narrower than w px (priority 1 always; axis labels and drill pins not counted); tapMs = how long a tapped name stays
     lblGaps:[10,26,48], keyGap:12,   // keyGap (V5a part 2, owner phone test): px kept between two shown day-tick labels (d18–d22 crowded at 6 px); the layout audit uses it too
+    fill:{w:0.8,h:0.84,gap:8,want:0.6,small:270},   // EDIT (LAT, owner T24): a card's Try it fills its panel: the model may take this share of the stage's width / height, gap px clear of the corner notes; want = the share the layout check asks for (fit.min on a stage under small px tall: its corner notes take the room)
     fit:{min:0.5,maxW:0.9,maxH:0.8,top:8,bottom:12,maxZoom:4}, frame:{padTop:30,pad:8,pin:34,maxIn:2.5,traceMaxIn:4,trace:26,slicePl:0.7,curvedP:1.1,curvedPl:0.6,cellGap:11},   // curvedP / curvedPl = a curved slice's label drill on a phone, portrait / landscape: share of the zoom that leaves pin px round the pins, never past maxIn (V5d: at 1.1 / 0.6 every answered label finds a spot off its own dot at 100 % text; at 125 % on the smallest phones one may be left to the selects under the picture); slicePl = a slice's label drill in phone landscape zooms to this share of the free height, so the answered labels fit (V5c); frame (L1F): room kept around the embryo + ruler when a drill frames itself (px; padTop fits the ruler's '1 mm' label; pin = room around each pinned structure in a label drill)
       // EDIT (V2): drill turn buttons (°), wait before 'The 3D stopped', drill framing (share of the stage height), pin offset (px)
     still:{w:360,h:240}, tolDefault:25,       // EDIT (V2): drill stills (px), rotate tolerance when a card sets none (card-spec §2a)

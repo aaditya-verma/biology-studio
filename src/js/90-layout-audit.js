@@ -53,6 +53,7 @@ function layoutAudit(root){
     if(!(hit&&!el.contains(hit)&&!hit.contains(el)))return;const bar=bars.find(b=>b.contains(hit));if(!bar)return;
     // a bar at a screen edge only counts if scrolling can't uncover the control (bottom bar at page end, top bar at page top)
     const br=bar.getBoundingClientRect(),sc=document.scrollingElement,atEnd=sc.scrollTop+H>=sc.scrollHeight-1,atTop=sc.scrollTop<=0;
+    if(bar.matches('.bd-paper,.bd-svg,.ln-pinb')&&!atTop&&br.top<H/2)return;   // LAT: a pinned visual works like the header: scrolling back brings the control out (look-apart checks both fit at once)
     if(br.top>H/2&&!atEnd)return;if(br.bottom<H/2&&!atTop&&getComputedStyle(bar).position!=='sticky')return;if(br.bottom<H/2&&getComputedStyle(bar).position==='sticky'&&!atTop)return;
     issues.push({kind:'fixed-over',what:name(el)+' covered by '+name(bar)});});
   // 7. L1F (T7): a word split across two lines in a list-row title or an h1 ("Gast/rulati/on" on tablet portrait) — titles wrap on words; a break at a hyphen or dash is a word break, not mid-word
@@ -138,10 +139,36 @@ function layoutAudit2(root,ctrls,TAP,clipTo,vis,name){
   // 14. guide-cover (H2b, D-126): the guided tour's strip never covers the target it rings (the strip is in the same box as the target: compare within root)
   root.querySelectorAll('[data-gd-target]').forEach(t=>{if(!vis(t))return;const box=t.closest('[data-gd-box]')||document;const s=box.querySelector('.gd-strip');if(!s||!vis(s))return;
     if(ov(s.getBoundingClientRect(),t.getBoundingClientRect(),0.5))out.push({kind:'guide-cover',what:name(t)+' under '+name(s)});});
+  out.push(...layoutAuditLook(root,vis,name));
   if(document.documentElement.classList.contains('dev-d')||root.matches&&root.matches('[data-desk]'))out.push(...layoutAuditDesk(root,vis,name));
   return out;
 }
 /* 15–18. desktop only (DL2, D-140): width-used · pane-empty · sideways · one-search. A selftest case marks itself data-desk and is measured in its own box. */
+/* LAT (RULES C13 "Look and act together"): look-apart = a visual and one of the controls that change it can't be on screen together (or the control hides more of the
+   visual than its pair allows). For each pair of CONFIG.look.pairs: bring the visual to the top, scroll the control into view the shortest way, then measure how much of
+   the visual still shows — inside its scroll boxes, under the header, above the floating bar. Scroll positions are put back. EDIT: CONFIG.look.pairs */
+function lookSeen(el){const r=el.getBoundingClientRect();if(!r.width||!r.height)return 0;let L=Math.max(0,r.left),T=Math.max(0,r.top),R=Math.min(document.documentElement.clientWidth,r.right),B=Math.min(innerHeight,r.bottom);
+  for(let p=el.parentElement;p&&p!==document.body&&p!==document.documentElement;p=p.parentElement){const s=getComputedStyle(p);if(s.overflowX!=='visible'||s.overflowY!=='visible'){const q=p.getBoundingClientRect();L=Math.max(L,q.left);T=Math.max(T,q.top);R=Math.min(R,q.right);B=Math.min(B,q.bottom);}}
+  document.querySelectorAll('header.top,.nav,.dock,.ln-pinb,.bd-paper,.bd-svg,.pl-view,[data-look-v]').forEach(b=>{if(b.contains(el)||el.contains(b))return;const pin=!b.matches('header.top,.nav,.dock');const s=getComputedStyle(b),q=b.getBoundingClientRect();if(s.display==='none'||!/fixed|sticky/.test(s.position)||!q.width||q.right<=L||q.left>=R)return;
+    if(pin&&q.top>innerHeight/2)return;if(q.width<(R-L)*.5)return;if(q.top<=T+(pin?12:1)&&q.bottom>T)T=Math.min(B,q.bottom);else if(q.bottom>=B-1&&q.top<B)B=Math.max(T,q.top);});
+  return Math.max(0,R-L)*Math.max(0,B-T)/(r.width*r.height);}
+function layoutAuditLook(root,vis,name){const out=[],P=typeof CONFIG!=='undefined'&&CONFIG.look?CONFIG.look.pairs:[{n:'test',in:'[data-look-box]',v:'[data-look-v]',c:'[data-look-c]',min:.5}],keep=new Map(),se=document.scrollingElement;
+  const save=el=>{for(let p=el;p;p=p.parentElement)if(!keep.has(p)&&(p===se||p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1))keep.set(p,[p.scrollLeft,p.scrollTop]);};
+  if(document.querySelector('dialog[open]'))return out;save(se);
+  P.forEach(q=>{const boxes=[...root.querySelectorAll(q.in)];if(root.matches(q.in))boxes.push(root);boxes.forEach(b=>{const v=b.querySelector(q.v);if(!v||!vis(v))return;let worst=null;
+    b.querySelectorAll(q.c).forEach(c=>{if(!vis(c)||c.disabled||c.matches('.edit')||v.contains(c)||c.closest('[hidden],.sr'))return;save(c);save(v);v.scrollIntoView({block:'start',behavior:'instant'});c.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+      const sv=lookSeen(v),sc=lookSeen(c);if((sv+.01<q.min||sc<.85)&&(!worst||sv<worst.sv))worst={sv,sc,c};});
+    if(worst)out.push({kind:'look-apart',what:q.n+': with '+name(worst.c)+' in view ('+Math.round(100*worst.sc)+' %), '+name(v)+' shows '+Math.round(100*worst.sv)+' % (want ≥ '+Math.round(100*q.min)+' %)'});});});
+  /* pin-hidden: with each Pin dropdown of a label drill in view, every numbered pin shows in full, and the debug box (when on) is off the picture */
+  root.querySelectorAll('.vw.drill .vw-stage').forEach(st=>{const pins=[...st.querySelectorAll('.vw-pin')],box=st.closest('#lnCard'),dbg=document.querySelector('#dbg');if(!pins.length||!box||!vis(st))return;const bad=new Map();
+    const at=w=>pins.forEach((p,i)=>{const r=p.getBoundingClientRect(),d=dbg&&vis(dbg)?dbg.getBoundingClientRect():null,off=p.classList.contains('hidden')||lookSeen(p)<.97,un=d&&r.left<d.right&&r.right>d.left&&r.top<d.bottom&&r.bottom>d.top;if((off||un)&&!bad.has(i))bad.set(i,'pin '+(i+1)+(off?' is off screen':' sits under the debug box')+' with '+w);});
+    save(st);st.scrollIntoView({block:'start',behavior:'instant'});
+    box.querySelectorAll('#lnCheck [data-lnpin],#lnCheck [data-ln=lcheck]').forEach(c=>{if(!vis(c))return;save(c);c.scrollIntoView({block:'nearest',behavior:'instant'});at(c.dataset.lnpin!=null?'the Pin '+(+c.dataset.lnpin+1)+' dropdown in view':'the Check button in view');});
+    bad.forEach(w=>out.push({kind:'pin-hidden',what:w}));});
+  keep.forEach((p,el)=>{if(el.scrollLeft!==p[0]||el.scrollTop!==p[1])el.scrollTo({left:p[0],top:p[1],behavior:'instant'});});return out;}
+/* ?debug=look: every press says how much of its visual is on screen (overlay line + console) */
+if(typeof dbgOn==='function'&&dbgOn('look'))document.addEventListener('click',e=>{const q=CONFIG.look.pairs.find(q=>e.target.closest(q.in)&&e.target.closest(q.c)),v=q&&e.target.closest(q.in).querySelector(q.v);if(!v)return;
+  const s=lookSeen(v);DBG.look='look  '+q.n+' · visual '+Math.round(100*s)+' % on screen '+(s+.01>=q.min?'✓':'✗ want '+Math.round(100*q.min)+' %');dlog('look',DBG.look);dbgPaint();},true);
 function layoutAuditDesk(root,vis,name){const out=[],box=root.matches('[data-desk]')?root:null,D=typeof CONFIG!=='undefined'?CONFIG.desk:{minUsed:.85,minUsedW:1440,fill:[]};
   if((()=>{try{return document.querySelector('dialog[open]:modal');}catch(_){return document.querySelector('dialog[open]');}})()&&!box)return out;   // the page behind a dialog is not on show
   const W=box?box.getBoundingClientRect().width:innerWidth,fill=box||(typeof ROUTE!=='undefined'&&D.fill.includes(ROUTE.name));
