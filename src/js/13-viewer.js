@@ -248,14 +248,16 @@ function scFrameDrill(){const E=SC.eng,d=SC.drill,stage=$('#vwStage');if(!E||!d|
   if(d.trace&&b){const d0=st.day,P=[];for(const k of d.steps){E.setDay(k);const a=E.anchors(false)['tracer-'+d.trace];if(a)P.push(a.s);}E.setDay(d0);   // V3 (G-Art): frame the cell's whole path (every key day) + room around it, so its layers read
     const m=Math.max(CONFIG.viewer.frame.trace,0.14*Math.min(b.W,b.H));   /* margin from the short side (phone landscape is ~190 px tall) */if(P.length)b={...b,l:Math.min(...P.map(q=>q.x))-m,r:Math.max(...P.map(q=>q.x))+m,t:Math.min(...P.map(q=>q.y))-m,b:Math.max(...P.map(q=>q.y))+m};
     {const cx=b.W/2,hw=Math.max(cx-b.l,b.r-cx);b={...b,l:cx-hw,r:cx+hw};}}   // V5a part 2 (G-Art MUST): drills don't pan, so zoom keeps the stage centre — fit the path's far side about it (a loft cell rides out at the plate's edge)
-  if(!b||!b.W||!b.H)return;const S0=scCur(),pc=!!(S0&&S0.cut&&S0.cut.pair>0),slice=pc&&st.cut.on,plc=!!(d.pins&&slice&&DEV.cls==='dev-pl');   /* V5c (G-Art): a pair-cut scene (scene-spec §3): slice = its section, else the whole back; plc = a slice's label drill in phone landscape: the corner boxes leave the bands, with room kept for the answered labels (frame.slicePl) */
+  if(!b||!b.W||!b.H)return;const S0=scCur(),pc=!!(S0&&S0.cut&&S0.cut.pair>0),slice=pc&&st.cut.on,plc=!!(d.pins&&slice&&DEV.cls==='dev-pl'),cvp=!!(d.pins&&S0&&(DEV.cls==='dev-p'||DEV.cls==='dev-pl')&&scFold(S0));   /* V5c (G-Art): a pair-cut scene (scene-spec §3): slice = its section, else the whole back; plc = a slice's label drill in phone landscape: the corner boxes leave the bands, with room kept for the answered labels (frame.slicePl). V5d (G-Art): cvp = a curved slice's label drill on a phone: corner boxes leave the bands, and the room round the pins stays about frame.pin px on screen (curvedP > 1 trims it) instead of growing with the zoom, so the small stage zooms in as the big ones do */
   if(d.pins){const A=E.anchors(false),P=d.pins.map(p=>A[p.at]).filter(Boolean).map(a=>a.s),m=CONFIG.viewer.frame.pin;   // label drills: frame the pinned structures (+ room for their pins), not the whole cut face
     if(P.length)b={...b,l:Math.min(pc&&!slice?b.l:1e9,...P.map(q=>q.x-m)),r:Math.max(pc&&!slice?b.r:-1e9,...P.map(q=>q.x+m)),t:Math.min(...P.map(q=>q.y))-m+CONFIG.viewer.frame.padTop,b:Math.max(...P.map(q=>q.y))+m-CONFIG.viewer.frame.pad};if(P.length){const cx=b.W/2,hw=Math.max(cx-b.l,b.r-cx);b={...b,l:cx-hw,r:cx+hw};}}
   const sr=stage.getBoundingClientRect(),rel=el=>{if(!el||el.offsetParent===null)return null;const a=el.getBoundingClientRect();return {t:a.top-sr.top-6,b:a.bottom-sr.top+6};};
-  const ov=(d.trace||plc?['#vwStamp','#vwDisc']:['#vwStamp','#vwDisc','#vwGiz','#vwScale']).map(x=>rel($(x))).filter(Boolean),H=b.H,W=b.W;   // V3 (G-Art): a trace frames by the full-width bands only — the gizmo and scale bar are corner boxes (phone landscape had a 40 px band); layout-check checks the cell stays clear of them
+  const ov=(d.trace||plc||cvp?['#vwStamp','#vwDisc']:['#vwStamp','#vwDisc','#vwGiz','#vwScale']).map(x=>rel($(x))).filter(Boolean),H=b.H,W=b.W;   // V3 (G-Art): a trace frames by the full-width bands only — the gizmo and scale bar are corner boxes (phone landscape had a 40 px band); layout-check checks the cell stays clear of them
   const up=r=>(r.t+r.b)/2<H/2,top=Math.max(8,...ov.filter(up).map(r=>r.b)),bot=Math.min(H-8,...ov.filter(r=>!up(r)).map(r=>r.t));   // an overlay belongs to the band its middle is in
   const padT=d.trace?CONFIG.viewer.frame.pad:CONFIG.viewer.frame.padTop,padO=CONFIG.viewer.frame.pad,bw=b.r-b.l+2*padO,bh=b.b-b.t+padT+padO;
-  const k=Math.min(d.trace?CONFIG.viewer.frame.traceMaxIn:CONFIG.viewer.frame.maxIn,(W-16)/bw,Math.max(40,bot-top)/bh)*(plc?CONFIG.viewer.frame.slicePl:1),z=Math.max(0.35,b.zoom*k),y0=(0.5+b.shift)*H,cy=(b.t-padT+b.b+padO)/2,cy2=y0+(cy-y0)*(z/b.zoom);
+  let k=Math.min(d.trace?CONFIG.viewer.frame.traceMaxIn:CONFIG.viewer.frame.maxIn,(W-16)/bw,Math.max(40,bot-top)/bh)*(plc?CONFIG.viewer.frame.slicePl:1);
+  if(cvp){const m=CONFIG.viewer.frame.pin;k=Math.max(k,Math.min(CONFIG.viewer.frame.maxIn,(W-16-2*m)/Math.max(1,bw-2*m),Math.max(40,bot-top-2*m)/Math.max(1,bh-2*m))*CONFIG.viewer.frame[DEV.cls==='dev-pl'?'curvedPl':'curvedP']);k=Math.min(CONFIG.viewer.frame.maxIn,k);}
+  const z=Math.max(0.35,b.zoom*k),y0=(0.5+b.shift)*H,cy=(b.t-padT+b.b+padO)/2,cy2=y0+(cy-y0)*(z/b.zoom);
   const sh=Math.max(-0.45,Math.min(0.45,b.shift+((top+bot)/2-cy2)/H));
   d.shift=sh;d.home={...h,zoom:z};SC.frames[d.key]={zoom:z,shift:sh};{const ks=Object.keys(SC.frames);if(ks.length>20)delete SC.frames[ks[0]];}   // keep the last 20 (G-Eng nit)
   E.setShift(sh);E.view(null,null,z);scSave();
@@ -332,19 +334,21 @@ function scOverlay(){
      Once a label drill is answered, each pin carries its structure's label right beside it: pin + label are placed as one box, before any other label. */
   const pinAt={},PZ=22,late=[],PP=(SC.drill&&SC.drill.pins||[]).map(p=>A[p.at]&&A[p.at].s);   /* V5b part 2: no pin or label box covers another pinned structure (its pin could then find no free spot) */
   SC.lbl.forEach(it=>{it.done=null;if(it.el)delete it.el.dataset.pinno;});
-  let far=false;const pinPass=alone=>(SC.drill&&SC.drill.pins||[]).forEach((p,i)=>{const el=$(`.vw-pin[data-pin="${i}"]`),a=A[p.at];if(!el)return;
+  let far=false;const foldS=scFold(S),pinPass=alone=>(SC.drill&&SC.drill.pins||[]).forEach((p,i)=>{const el=$(`.vw-pin[data-pin="${i}"]`),a=A[p.at];if(!el)return;
     if(!a){el.classList.add('hidden');return;}el.classList.remove('hidden');el.classList.toggle('on',SC.pinFocus===i);
     const lab=lblOn&&SC.lbl.find(it=>it.at===p.at&&it.el&&(!it.days||(day>=it.days[0]-1e-6&&day<=it.days[1]+1e-6)));
     if(lab)lab.el.classList.remove('hidden');const lw=lab?lab.el.offsetWidth+4:0,lh=lab?lab.el.offsetHeight:0,BW=PZ+lw,BH=Math.max(PZ,lh);
     const x=a.s.x,y=a.s.y,o=CONFIG.viewer.pinOffset;
     /* nearest free spot: pin centres on a 10 px grid around the structure (never on it), nearest first; the label goes right of the pin, or left of it */
     const grid=scPinGrid(W,H,o+PZ/2);   // nearest first, over the whole stage (cached per stage size — G-Eng)
-    const free=(bw,bh)=>{let first=null;for(const[dx,dy]of grid){if(bw>PZ&&Math.hypot(dx,dy)>CONFIG.viewer.pinFar)break;   /* V5b part 2 (G-Art): a pin + label box stays near its dot; farther off, the pin stays beside the dot and the label goes alone, numbered */
+    const free=(bw,bh)=>{let first=null,soft=null;for(const[dx,dy]of grid){if(bw>PZ&&Math.hypot(dx,dy)>CONFIG.viewer.pinFar)break;   /* V5b part 2 (G-Art): a pin + label box stays near its dot; farther off, the pin stays beside the dot and the label goes alone, numbered */
       const cx=x+dx,cy=y+dy;for(const side of bw>PZ?['r','l']:['r']){const l=side==='r'?cx-PZ/2:cx-bw+PZ/2,t=cy-bh/2,r={l,t,r:l+bw,b:t+bh,side};
         if(r.l<4||r.t<Math.max(4,cov+4)||r.r>W-4||r.b>H-4)continue;if(!first)first=r;if(hit(r)||onArrow(r))continue;if(PP.some((s,j)=>s&&j!==i&&inR(s,{l:l-3,t:t-3,r:r.r+3,b:r.b+3})))continue;const c={x:cx,y:cy};
-        if(segs.some(([q0,q1])=>cross({x,y},c,q0,q1))||placed.some(q=>segHitsRect({x,y},c,q)))continue;return {r,first};}}return {r:null,first};};
+        if(segs.some(([q0,q1])=>cross({x,y},c,q0,q1))||placed.some(q=>segHitsRect({x,y},c,q)))continue;
+        if(foldS&&bw>PZ&&inR({x,y},{l:side==='r'?cx+PZ/2:l,t,r:side==='r'?r.r:cx-PZ/2,b:r.b})){soft=soft||r;continue;}   // V5d part 2 (G-Art): on a folding slice an answered label stands off its own dot; a spot that covers it is only the fallback
+        return {r,first};}}return {r:soft,first};};
     let f=alone?{r:null}:free(BW,BH),both=!!(lab&&f.r);if(lab&&!f.r||alone)f=free(PZ,PZ);   // no room for pin + label: the pin alone (its label then goes with the others)
-    const bw=both?BW:PZ,bh=both?BH:PZ,ok=f.r||f.first||{l:Math.max(4,Math.min(W-bw-4,x+o)),t:Math.max(cov+4,Math.min(H-bh-4,y-o-bh)),side:'r'};ok.r=ok.l+bw;ok.b=ok.t+bh;   // a pin always shows (it is the question)
+    const bw=both?BW:PZ,bh=both?BH:PZ,ok=f.r||f.first||{l:Math.max(4,Math.min(W-bw-4,x+o)),t:Math.max(cov+4,Math.min(H-bh-4,y-o-bh)),side:'r'};ok.r=ok.l+bw;ok.b=ok.t+bh;if(foldS&&!f.r&&!alone&&lblOn)far=true;   // V5d: no free spot for a pin once labels are in → pins first, then the labels. A pin always shows (it is the question)
     if(dbgOn('viewer')&&!f.r)dlog('viewer','pin',i+1,'had no free spot');
     const pl=ok.side==='l'?ok.r-PZ:ok.l,pt=ok.t+(bh-PZ)/2;placed.push({l:ok.l-3,t:ok.t-3,r:ok.r+3,b:ok.b+3});pinAt[p.at]={l:pl,t:pt,r:pl+PZ,b:pt+PZ};const c={x:pl+PZ/2,y:pt+PZ/2};segs.push([{x,y},c]);if(Math.hypot(c.x-x,c.y-y)>CONFIG.viewer.pinFar)far=true;
     el.style.transform=`translate(${Math.round(pl)}px,${Math.round(pt)}px)`;lines.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${c.y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`);
@@ -354,7 +358,7 @@ function scOverlay(){
   if(far&&lblOn){SC.lbl.forEach(it=>{it.done=null;});for(const q of [placed,lines,seen,segs,late])q.length=0;pinPass(true);}   // V5b part 2 (G-Art, phone landscape): labels crowded a pin away from its dot → every pin first, as before the answer, then the labels, numbered
   /* last resort (tight stages, 125 % text): a pinned label with no room beside its pin goes to the nearest free spot, carrying the pin's number */
   for(const {lab,n,c} of late){lab.el.dataset.pinno=n;const w=lab.el.offsetWidth,h=lab.el.offsetHeight;let r=null;
-    for(const[dx,dy]of scPinGrid(W,H,0)){const q={l:c.x+dx-w/2,t:c.y+dy-h/2};q.r=q.l+w;q.b=q.t+h;if(q.l<4||q.t<4||q.r>W-4||q.b>H-4||hit(q)||onArrow(q)||segs.some(([p0,p1])=>segHitsRect(p0,p1,q)))continue;r=q;break;}
+    for(const shy of foldS?[true,false]:[false]){if(r)break;for(const[dx,dy]of scPinGrid(W,H,0)){const q={l:c.x+dx-w/2,t:c.y+dy-h/2};q.r=q.l+w;q.b=q.t+h;if(shy&&PP.some(s=>s&&inR(s,{l:q.l-3,t:q.t-3,r:q.r+3,b:q.b+3})))continue;if(q.l<4||q.t<4||q.r>W-4||q.b>H-4||hit(q)||onArrow(q)||segs.some(([p0,p1])=>segHitsRect(p0,p1,q)))continue;r=q;break;}}
     if(!r){delete lab.el.dataset.pinno;continue;}   // still no room: the Check feedback names it (Pin n: …)
     placed.push({l:r.l-3,t:r.t-3,r:r.r+3,b:r.b+3});lab.el.style.transform=`translate(${Math.round(r.l)}px,${Math.round(r.t)}px)`;lab.done=SC.drill.key;seen.push(lab.text);}
   const pinned=it=>lblOn&&SC.drill&&pinAt[it.at];

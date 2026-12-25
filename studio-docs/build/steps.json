@@ -5,7 +5,7 @@
  "owner": "Aaditya",
  "collaborator": "Professor",
  "calendar": {"day_min": [180, 180, 180, 180, 180, 360, 360], "chat_min": 60, "check_min": 15, "input_min": 10, "off": [], "note": "Your time for chats per day, Mon…Sun, in minutes (EDIT; W2.q1). Dates are estimates: they move with today, status and runs."},
- "queue": ["S1E03P", "DL2F", "R1b", "L3F3", "EPT", "S1E03V", "S1E03R", "S1E03T", "RBL", "V5b", "XR11B1", "XR11B2", "C3A", "C3B", "CB2", "C3C", "CB4", "W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "OWA", "LTT", "PCT", "WEN", "L3F", "DL2", "GATE", "K3", "K4", "V5a", "S1E03L", "V6", "V5c", "V5d", "CB1", "V5e", "CB3", "W5b", "S1E05P", "S1E05V", "S1E05R", "S1E05L", "S1E02P", "S1E02V", "S1E02R", "S1E02L", "S1E04P", "S1E04V", "S1E04R", "S1E04L", "S1E06P", "S1E06V", "S1E06R", "S1E06L", "S1E07P", "S1E07V", "S1E07R", "S1E07L", "S1E08P", "S1E08V", "S1E08R", "S1E08L", "S1E09P", "S1E09V", "S1E09R", "S1E09L", "S1E09M", "S1E10P", "S1E10V", "S1E10R", "S1E10L", "S1E11P", "S1E11V", "S1E11R", "S1E11L", "S1E11M", "S1E12P", "S1E12V", "S1E12R", "S1E12L", "S1E13P", "S1E13V", "S1E13R", "S1E13L", "S1E13M", "S1E14P", "S1E14V", "S1E14R", "S1E14L", "S1E15P", "S1E15V", "S1E15R", "S1E15L", "S1E16P", "S1E16V", "S1E16R", "S1E16L", "S1E17P", "S1E17V", "S1E17R", "S1E17L", "S1E18P", "S1E18V", "S1E18R", "S1E18L", "S1E18M", "S1E19P", "S1E19V", "S1E19R", "S1E19L"],
+ "queue": ["S1E03P", "DL2F", "R1b", "L3F3", "EPT", "S1E03V", "S1E03R", "S1E03T", "RBL", "V5b", "XR11B1", "XR11B2", "C3A", "C3B", "CB2", "C3C", "CB4", "W2", "C2", "L2", "K2", "V3", "W3", "W3F", "CIG", "U1", "U2", "U2F", "MAPF", "WCON", "SR1", "U3", "W5", "U3b", "W6", "R1T", "LD1", "M1V8", "V4", "DSC", "K5", "TBF", "R1F", "SR2", "RQ", "FA", "HSF", "RQC", "L3", "OWA", "LTT", "PCT", "WEN", "L3F", "DL2", "GATE", "K3", "K4", "V5a", "S1E03L", "V6", "V5c", "V5d", "CB1", "V5e", "LAT", "CB3", "W5b", "S1E05P", "S1E05V", "S1E05R", "S1E05L", "S1E02P", "S1E02V", "S1E02R", "S1E02L", "S1E04P", "S1E04V", "S1E04R", "S1E04L", "S1E06P", "S1E06V", "S1E06R", "S1E06L", "S1E07P", "S1E07V", "S1E07R", "S1E07L", "S1E08P", "S1E08V", "S1E08R", "S1E08L", "S1E09P", "S1E09V", "S1E09R", "S1E09L", "S1E09M", "S1E10P", "S1E10V", "S1E10R", "S1E10L", "S1E11P", "S1E11V", "S1E11R", "S1E11L", "S1E11M", "S1E12P", "S1E12V", "S1E12R", "S1E12L", "S1E13P", "S1E13V", "S1E13R", "S1E13L", "S1E13M", "S1E14P", "S1E14V", "S1E14R", "S1E14L", "S1E15P", "S1E15V", "S1E15R", "S1E15L", "S1E16P", "S1E16V", "S1E16R", "S1E16L", "S1E17P", "S1E17V", "S1E17R", "S1E17L", "S1E18P", "S1E18V", "S1E18R", "S1E18L", "S1E18M", "S1E19P", "S1E19V", "S1E19R", "S1E19L"],
  "surfaces": {"on": ["Code", "Cowork", "split"], "traits": ["tests", "connectors", "artifacts", "owner"], "rules": [{"if": {"uses": "prof"}, "on": ["Cowork", "Code"], "warn": ["Code"], "why": "the Professor's chats: Cowork by default, Code allowed with a warning (W3.q1)"}, {"if": {"uses": "gpu"}, "on": "Code", "hard": true, "why": "renders on the laptop GPU: desktop app with the laptop shell on"}, {"if": {"trait": "tests"}, "on": "Code", "hard": true, "why": "runs the tests and repo tools"}, {"if": {"files_over": 15}, "on": "Code", "hard": true, "why": "touches more than 15 files"}, {"if": {"lock": true}, "on": "Code", "hard": true, "why": "takes the build lock: changes app or tools, runs the checks, pushes"}, {"if": {"trait": "connectors"}, "on": "Cowork", "split": true, "why": "needs connectors (PubMed, Drive, GitHub web, …)"}, {"if": {"trait": "artifacts"}, "on": "Cowork", "split": true, "why": "makes or reads an artifact or design canvas"}, {"if": {"trait": "owner"}, "on": "Cowork", "split": true, "why": "an owner check or review with you"}, {"if": {"type": ["Build", "Fix", "Content", "Episode"]}, "on": "Code", "why": "edits repo files and runs the validators before the commit (a tie goes to Code — W3 answer 2)"}, {"if": {"type": ["Research", "Ideation", "Review"]}, "on": "Cowork", "why": "reads sources and writes docs; no app code or tests, route B (sync.bat) is enough (a tie goes to Cowork — W3 answer 2)"}], "note": "Where each chat runs (W3 D-080, W3F). Code · Cowork · split (a Code part + a Cowork part joined by run.handoff). The first matching rule gives the suggestion; a `hard` rule (GPU, tests, > 15 files, the lock) makes Code required — Cowork is then an error; a hard rule + a `split` rule (connectors, artifacts, owner) → split. `warn` = allowed but warned (the Professor on Code). Steps add `traits`/`files` to their `run` so the rules can see them. EDIT here; check.py --write fills a missing `run`."},
  "steps": [
   {
@@ -2380,23 +2380,24 @@
    "title": "V5c scenes — neural tube + somites",
    "type": "Build",
    "chat": "Bio · Build · V5c cards + drills",
-   "status": "owner check",
+   "status": "done",
    "needs": ["V5a"],
    "unblocks": ["V5d", "S1E09V", "S1E10V", "S1E11V", "S1E14V"],
    "lock": true,
    "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
-   "check": {"id": "T34", "state": "open"},
+   "check": {"id": "T34", "state": "pass", "since": "2026-12-25", "by": "Aaditya", "note": "tablet, v57, both ways up"},
    "decisions": ["D-036", "D-039", "D-054", "D-058", "D-075", "D-079", "D-113", "D-125", "D-155", "D-156"],
    "prompt": "V5c cards + drills",
    "log": "build-log 25 Dec 2026 · V5c done (app v56) + V5c part 1 (app v55)",
    "todo": [
     "DONE part 1 (v55, D-155): `neural` + `somites` parts, cut fixed at somite pair 9, scene sc-E06.01.02 \"Plate to tube\" (days 18–30, flat back, \"body curling not shown\"), stills baselined",
     "DONE part 2 (v56, D-156): eight drills on E06.01.01–04, E06.02.02, E06.02.04; a marked crest cell; E06.01.02 follows D-079 (d); Ch 6 lesson rebuilt; the 3D engine tests now run in every layout check",
-    "DONE G-Art: closed 25 Dec 2026 by the owner on fps (sc-E06.01.02 60 avg / 52.9 5th pct, tablet, T34 step 1). T34 steps 2–6 still open",
+    "DONE G-Art: closed 25 Dec 2026 by the owner on fps (sc-E06.01.02 60 avg / 52.9 5th pct, tablet, T34 step 1). T34 pass (owner, tablet, 25 Dec 2026)",
     "Later, optional: the cut's zoom stays fitted to the day it was switched on at (small on phones when stepping back to day 22; G-A11y SHOULD); day-21 back view, First join's line crosses the Tail neuropore dot (G-Art SHOULD); the skin edge moves quickly near days 23.60–23.65 (G-Eng SHOULD); crest cells on a real phone at day 30: thin further if they merge",
     "Not drawn, logged: a ball-to-ring new somite and unsegmented head somitomeres (S1E11P's \"if cheap\"); the second join is drawn but unlabelled (flag F08); pair 1 starting to split at day 22; a third fusion site (R05qj); crest shown on one pair in four in the whole view (the scene says so)",
     "Later, optional (part 2): somites small in phone landscape on E06.02.02; the tail tip starts under the day stamp on E06.01.03 q5 at 360×640 big text; E06.01.02 f8 could cite R05qj (abstract only); the notes plate dims the lower body wall in E07.01.01's day drill on phones",
-    "V5d, V5e and the S1E09–S1E14 scenes reuse `gap_at` + `gap_len` (one open stretch) and the pair cut"
+    "V5d, V5e and the S1E09–S1E14 scenes reuse `gap_at` + `gap_len` (one open stretch) and the pair cut",
+    "From T34 (owner, 25 Dec 2026): (a) E06.01.03 q5 and E06.02.02 q4 do not fit one screen in tablet landscape → step LAT; (b) E06.01.01 q4: pin 3 is drawn in the start view (measured at the owner's size), but it sits close to pin 1 on the orange block and is easy to miss → LAT; question fairness goes to the Professor"
    ],
    "inputs": [
     {"id": "V5c.q1", "kind": "decide", "ask": "Day 28: stamp it Carnegie stage 12 in every scene?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "CS12 (DSK.q-V5D28). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null}
@@ -2410,28 +2411,29 @@
    "title": "V5d scene — body folding",
    "type": "Build",
    "chat": "Bio · Build · V5d cards + drills",
-   "status": "in progress",
+   "status": "done",
    "needs": ["V5c"],
    "unblocks": ["S1E13V", "S1E17V"],
    "lock": true,
-   "gates": {"G-Sci": "pass", "G-Learn": "open", "G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
-   "check": {"id": "T35", "state": "open"},
-   "decisions": ["D-036", "D-054", "D-058", "D-075", "D-113", "D-125", "D-157"],
+   "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Eng": "pass", "G-Art": "pass", "G-A11y": "pass"},
+   "check": {"id": "T35", "state": "pass", "since": "2026-12-25", "by": "Aaditya", "note": "scene, tablet, v57; the five part 2 drills (v59) came after this run and are checked by the owner with step LAT"},
+   "decisions": ["D-036", "D-054", "D-058", "D-075", "D-113", "D-125", "D-157", "D-160"],
    "prompt": "V5d cards + drills",
-   "log": "—",
+   "log": "build-log 25 Dec 2026 · V5d done (app v59) + V5d part 1 (app v57)",
    "todo": [
-    "Part 1 done 25 Dec 2026: scene sc-E06.03.01, app v57, D-157, T35. Part 2 = cards + drills on E06.03.01, E06.03.02, E06.03.03 (master plan §13, Ready prompt — V5d cards + drills)",
-    "Drills: `folded`, order, label, day. No `trace` (a curved slice carries no marked cell), no `rotate` to another side (one flat slice)",
-    "Each card edited clears its passes → G-Sci + G-Learn again (card-spec §5); extend T35 with the drills",
-    "DONE G-Art for the scene: closed 25 Dec 2026 by the owner on fps (sc-E06.03.01 60 avg / 54.1 5th pct, tablet, T35 step 1). Part 2 still needs a G-Art look at its drills. T35 steps 2–6 still open",
-    "C3 drafts: none for E06.03.01–03 on 25 Dec 2026; check handoff\\c3a and handoff\\c3bc again",
-    "Logged SHOULDs: at 360 px prefer the spot under the yolk sac for the ring's name (days 28, 30, 31, 35); names that still drop at 150–200 % text; the C3–C5 bracket without its name on small phones; tissue notches at days 19–20. A card or drill that asks for the pancreatic buds needs a view where both names show"
+    "DONE part 1 (v57, D-157): scene sc-E06.03.01 \"The body folds\" (days 18–35)",
+    "DONE part 2 (v59, D-160): five drills on E06.03.01 (order, which day), E06.03.02 (label, wide open or thin duct), E06.03.03 (label); phone framing and label places for a curved slice; Ch 6 lesson rebuilt",
+    "DONE G-Art: the scene closed 25 Dec 2026 by the owner on fps (sc-E06.03.01 60 avg / 54.1 5th pct, tablet, T35 step 1); the part 2 drills pass a fresh G-Art reviewer (round 2). T35 pass (owner, tablet, 25 Dec 2026)",
+    "Later, optional (part 2): at 125 % text on the smallest phones one answered label may be named only by its select (Foregut, 360×640) or touch its dot; the day stamp line wraps at 360×640, 125 % in every day drill; the pin 2 badge covers the allantois at 390×844 on E06.03.02 q4 (G-Sci SHOULD)",
+    "Logged SHOULDs, part 1: at 360 px prefer the spot under the yolk sac for the ring's name (days 28, 30, 31, 35); names that still drop at 150–200 % text; the C3–C5 bracket without its name on small phones; tissue notches at days 19–20",
+    "Tablet landscape: the 3D and the question do not fit one screen on these drills (shared layout) → step LAT, with the 9 older small-phone views G-Eng found. The five drills are not yet tested by the owner",
+    "Not asked in a drill: the two pancreatic buds on a pin (a phone cannot place a fourth label on that slice); the liver bud's first day (sources disagree, D-074 e)"
    ],
    "inputs": [
     {"id": "V5d.q1", "kind": "decide", "ask": "Body folding: heart in the mesoderm colour, or neutral grey?", "asked_in": "Bio · Research · V5c–V5e scene facts", "asked": "2026-12-24", "answer": "Mesoderm colour, with a gap and outline between it and the plate (DSK.q-V5HEART). Recommended, not yet confirmed by you; open to change", "status": "answered", "d": null}
    ],
    "est": {"chats": 2},
-   "runs": [{"chat": "Bio · Research · V5c–V5e scene facts", "start": "2026-12-24 02:28", "end": "2026-12-24 02:49", "note": "Cowork, overnight mode: scene facts draft, 3 paper gates pass with fixes; nothing pushed; Studio home handoff\\v5cde; logged by XR11B2", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Build · V5d body folding", "by": "Aaditya", "start": "2026-12-25 12:27", "outcome": "partial", "note": "part 1 (scene sc-E06.03.01); route A (Claude Code desktop, fresh clean clone repo\\bio-v5d, pre-commit hook on; lock lane, away mode, no GPU); start HEAD 03d0a11; done: scene, spec, engine, checkers, app v57, D-157, T35; gates see review log; lock released before CI green (owner order); part 2 next", "end": "2026-12-25 16:00"}, {"chat": "Bio · Build · V5d cards + drills", "by": "Aaditya", "start": "2026-12-25 21:21", "outcome": "partial", "note": "part 2 (scene + drills on E06.03.01–03); route A (Claude Code desktop, fresh clean clone repo\\bio-v5d2; lock lane, away mode, no GPU); start HEAD 465a60c"}],
+   "runs": [{"chat": "Bio · Research · V5c–V5e scene facts", "start": "2026-12-24 02:28", "end": "2026-12-24 02:49", "note": "Cowork, overnight mode: scene facts draft, 3 paper gates pass with fixes; nothing pushed; Studio home handoff\\v5cde; logged by XR11B2", "by": "Aaditya", "outcome": "done"}, {"chat": "Bio · Build · V5d body folding", "by": "Aaditya", "start": "2026-12-25 12:27", "outcome": "partial", "note": "part 1 (scene sc-E06.03.01); route A (Claude Code desktop, fresh clean clone repo\\bio-v5d, pre-commit hook on; lock lane, away mode, no GPU); start HEAD 03d0a11; done: scene, spec, engine, checkers, app v57, D-157, T35; gates see review log; lock released before CI green (owner order); part 2 next", "end": "2026-12-25 16:00"}, {"chat": "Bio · Build · V5d cards + drills", "by": "Aaditya", "start": "2026-12-25 21:21", "outcome": "done", "note": "part 2 (scene + drills on E06.03.01–03); route A (Claude Code desktop, fresh clean clone repo\\bio-v5d2, pre-commit hook on; lock lane, away mode, no GPU); drafted while CB1 held the lock; app v59, D-160, T35 closed by the owner; G-Sci, G-Learn, G-Eng, G-Art, G-A11y pass (scene fps closed by the tablet run of the owner); lock released before CI green (owner order)", "end": "2026-12-25 21:38"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
@@ -2441,7 +2443,7 @@
    "chat": "Bio · Build · V5e growth strip",
    "status": "planned",
    "needs": ["V5a"],
-   "unblocks": ["S1E08V", "S1E18V"],
+   "unblocks": ["LAT", "S1E08V", "S1E18V"],
    "lock": true,
    "gates": {"G-Sci": "open", "G-Learn": "open", "G-Eng": "open", "G-Art": "open", "G-A11y": "open"},
    "check": null,
@@ -2469,6 +2471,34 @@
    ],
    "est": {"chats": 2},
    "runs": [{"chat": "Bio · Research · V5c–V5e scene facts", "start": "2026-12-24 02:28", "end": "2026-12-24 02:49", "note": "Cowork, overnight mode: scene facts draft, 3 paper gates pass with fixes; nothing pushed; Studio home handoff\\v5cde; logged by XR11B2", "by": "Aaditya", "outcome": "done"}],
+   "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
+  },
+  {
+   "id": "LAT",
+   "title": "LAT look and act together — 3D and its controls on one screen",
+   "type": "Fix",
+   "chat": "Bio · Fix · Look and act together",
+   "status": "planned",
+   "needs": ["V5e"],
+   "unblocks": [],
+   "lock": true,
+   "gates": {"G-Eng": "open", "G-A11y": "open", "G-Art": "open"},
+   "check": null,
+   "decisions": ["D-033", "D-161"],
+   "prompt": "Look and act together",
+   "log": "—",
+   "todo": [
+    "Scope (owner, T34 + T35, 25 Dec 2026): every 3D drill fits its picture, question and controls on one screen, on every device, both ways up (RULES C13, D-161)",
+    "Cause found by V5d part 2 at 1024×553 on a 1024×640 screen (class dev-tl): app.css rule `@media (max-height:700px)` sets the 3D column to `position:static`, and the question starts 588 px down, below the 3D, so the 3D scrolls away. The phone-landscape layout (dev-pl) at the same window size fits: 3D left and sticky, question right",
+    "Seen on E06.01.01 q4, E06.01.03 q5, E06.02.02 q4, E06.03.01 q4 + q5, E06.03.02 q4 + q5, E06.03.03 q4: the layout is shared, so every drill has it. The picture lists (order, wide open or closed) are longer than one screen in phone landscape too",
+    "E06.01.01 q4: move pin 3 away from pin 1 (drawn, but easy to miss)",
+    "Layout check: add the real tablet window (1024×553 on a 1024×640 screen) to card_drills.py and fail when the 3D and the controls are not on screen together",
+    "Older: 9 of 154 label-drill views on small phones fail card_drills.py (E06.02.01, E08.03.01, E08.04.01, E08.04.02)",
+    "Owner check (next free T-id): also the five V5d drills on E06.03.01–03, not yet tested by the owner"
+   ],
+   "inputs": [],
+   "est": {"chats": 1},
+   "runs": [],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {

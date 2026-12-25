@@ -155,6 +155,39 @@
    "answer": 1,
    "why": "The middle-ear cavity and the auditory tube are endoderm-lined.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "The head is on the right. Two pins mark parts that grow from endoderm. The other marks the septum transversum, the mesoderm (middle layer) plate the liver grows into. Label all three.",
+   "show": {
+    "day": 35,
+    "view": "slice"
+   },
+   "pins": [
+    {
+     "at": "cord-5",
+     "answer": 1
+    },
+    {
+     "at": "septum-mid",
+     "answer": 3
+    },
+    {
+     "at": "lung-b",
+     "answer": 0
+    }
+   ],
+   "options": [
+    "Lung buds",
+    "Liver cords",
+    "Pancreas buds",
+    "Septum transversum",
+    "Heart"
+   ],
+   "alt": "Day 35 slice along the middle, head on the right. Pin 1: one of many small clumps lying inside a plate. Pin 2: the plate itself. Pin 3: a round bud just under the gut, nearer the head.",
+   "why": "The lung buds lie nearest the head, just above the heart. Liver cells form small cords inside the septum transversum, the mesoderm plate. The pancreas buds lie further toward the tail. Lung, liver and pancreas buds all grow from endoderm.",
+   "tests": "objective"
   }
  ],
  "adult": "In the adult, endoderm is the lining of the gut, airways and bladder [f1,f2,f3].",
@@ -191,8 +224,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 2)",
-   "date": "24 Dec 2026",
+   "agent": "V5d part 2 G-Learn reviewer agent (round 3)",
+   "date": "25 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -207,6 +240,7 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
     "m1": "ok",
     "m2": "ok",
     "r1": "ok",
@@ -214,14 +248,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Changed since the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)): f7 and the MBBS body say the yolk sac \"may help feed\" the embryo (the book's hedge); whole card read again. Pass."
+   "notes": "Round 2 and wording check: three pins, each answer taught by the card; its shorter prompt still names the septum transversum plate; Pancreas buds confirmed."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 2)",
-   "date": "24 Dec 2026",
+   "agent": "V5d part 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -264,14 +298,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Changed since the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)): f7 and the MBBS body say the yolk sac \"may help feed\" the embryo (the book's hedge); R11 cites read on their pages in Larsen 4e. Pass."
+   "notes": "Round 2: body, facts and other lines identical to HEAD; the lung buds lie just above the heart and both pancreas buds further toward the tail."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5d part 2 G-Art + G-A11y reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -279,7 +313,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "Round 2: all three labels show and keep off their dots at 100 % at every size."
   }
  },
  "log": [
@@ -422,6 +456,30 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "V5d part 2: Try it = sc-E06.03.01 (day 35) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5d cards + drills"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass (3D drills + Try it)",
+   "by": "Learning designer · V5d part 2 G-Learn reviewer agent (round 3)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass (3D drills + Try it)",
+   "by": "Research librarian · V5d part 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Build · V5d cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.03.01",
+  "day": 35
+ }
 }

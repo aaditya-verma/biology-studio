@@ -135,6 +135,65 @@
    "why": "Only the part taken in becomes gut; the rest stays outside, joined to the gut by the vitelline duct.",
    "tests": "objective",
    "refutes": "m1"
+  },
+  {
+   "id": "q4",
+   "type": "frames",
+   "prompt": "Each picture is a slice along the middle of the body, head on the right. Put them in the order they happen.",
+   "options": [
+    {
+     "text": "The body is a flat strip between two sacs, one above it and one below it.",
+     "show": {
+      "day": 18,
+      "view": "slice"
+     }
+    },
+    {
+     "text": "The strip bulges upward. The head end has swung under; the tail end is only starting to.",
+     "show": {
+      "day": 22,
+      "view": "slice"
+     }
+    },
+    {
+     "text": "The body is a loose C. A wide channel joins it to the sac below.",
+     "show": {
+      "day": 28,
+      "view": "slice",
+      "layers": {
+       "level": false
+      }
+     }
+    },
+    {
+     "text": "The body is a tight C. Only a long, thin stalk joins it to a small sac.",
+     "show": {
+      "day": 35,
+      "view": "slice"
+     }
+    }
+   ],
+   "why": "The flat disc bulges into the amniotic cavity. Head and tail swing underneath, and the body curls into a C. As it folds, the link to the yolk sac narrows to a thin stalk, the vitelline duct.",
+   "tests": "objective"
+  },
+  {
+   "id": "q5",
+   "type": "day",
+   "prompt": "Look at how far the body has curled. Which day is this?",
+   "show": {
+    "day": 35,
+    "view": "slice"
+   },
+   "options": [
+    18,
+    22,
+    28,
+    35
+   ],
+   "answer": 3,
+   "alt": "A slice along the middle of the body. Head and tail curl toward each other in a tight C. A long, thin stalk runs from the belly to a small sac. The day stamp is hidden.",
+   "why": "The body is tightly C-shaped by days 31–35. On day 18 it is still a flat disc, on day 22 the tail end has barely begun to swing under, and on day 28 the C is looser.",
+   "tests": "objective"
   }
  ],
  "adult": "The closed side folds become the front wall of the chest and belly, with the navel as the last opening [f4,f5].",
@@ -174,8 +233,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5d part 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -190,20 +249,22 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
+    "q5": "ok",
     "m1": "ok",
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
+   "notes": "Round 2: q4 (order by days) and q5 (which day) test the objective on the pictures; the round 1 wordings are fixed."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5d part 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -242,14 +303,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
+   "notes": "Round 2: body, facts and other lines identical to HEAD; q4 and q5 match the scene at days 18, 22, 28 and 35, each with one true answer."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5d part 2 G-Art + G-A11y reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -257,7 +318,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "Round 2: frames and day drill read at 7 sizes, 100/125 %; alt text on every picture; works by keyboard."
   }
  },
  "log": [
@@ -395,6 +456,30 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "V5d part 2: Try it = sc-E06.03.01 (day 18) + 3D drill q4 frames, q5 day; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5d cards + drills"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass (3D drills + Try it)",
+   "by": "Learning designer · V5d part 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass (3D drills + Try it)",
+   "by": "Research librarian · V5d part 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Build · V5d cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.03.01",
+  "day": 18
+ }
 }

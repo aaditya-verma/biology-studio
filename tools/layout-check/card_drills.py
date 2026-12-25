@@ -17,6 +17,8 @@ import check as LC  # noqa: E402
 ROOT, OUT = LC.ROOT, LC.ROOT / "out" / "card-drills"
 DRILLS = ("rotate", "day", "label", "trace", "frames", "folded")
 MORE = [("phone", 360, 640), ("phone", 740, 360)]   # EDIT: the smallest phone, both ways up
+FOLDS = {p.stem for p in (ROOT / "content" / "E" / "scenes").glob("sc-*.json") if '"curved"' in p.read_text(encoding="utf-8")}   # scenes on a curved path (scene-spec §6)
+OWNDOT = """(()=>{const A=SC.eng.anchors(false),s=document.querySelector('#vwStage').getBoundingClientRect();return SC.lbl.filter(it=>SC.drill&&it.done===SC.drill.key&&A[it.at]&&!it.el.classList.contains('hidden')).filter(it=>{const r=it.el.getBoundingClientRect(),d=A[it.at].s,x=d.x+s.left,y=d.y+s.top;return x>r.left&&x<r.right&&y>r.top&&y<r.bottom;}).map(it=>it.text);})()"""
 PINS = "[...document.querySelectorAll('.vw-pin')].map(p=>!p.classList.contains('hidden'))"
 
 
@@ -70,6 +72,9 @@ async def one(browser, base, size, text, cards, only, rows):
                 await page.evaluate("document.querySelector('#lnQ').scrollIntoView({block:'start'})"); await page.wait_for_timeout(150)
                 n = await page.evaluate("SC.lbl.filter(it=>SC.drill&&it.done===SC.drill.key&&it.el.offsetParent!==null&&!it.el.classList.contains('hidden')).length")
                 if n < len(q["pins"]) - (text != 100): bad.append(f"answered labels drawn {n}/{len(q['pins'])}")
+                if text == 100 and C["scene"]["id"] in FOLDS:   # V5d part 2 (G-Art): an answered label never covers its own dot (folding slices, 100 % text)
+                    cov = await page.evaluate(OWNDOT)
+                    if cov: bad.append(f"answered label covers its own dot: {cov}")
                 iss += [dict(x, kind="answered " + x["kind"]) for x in await page.evaluate("layoutAudit()")]
                 await page.screenshot(path=str(shot).replace(".png", "_done.png"))
             if ty in ("trace", "day"):   # the right option scores
