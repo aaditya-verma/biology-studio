@@ -70,6 +70,9 @@ SCREENS = {
     # K5 map views (D-114): Mosaic (+ a picked chapter), River, By layer (Bloom), Explore Bloom + Metro
     "map-pick": "map&pick=E13", "map-week": "map&v=week", "map-week4": "map&v=week&wk=4", "map-layer": "map&v=layer", "explore": "explore",
     "explore-node": "explore&node=meso.cv", "metro": "explore=metro", "metro-line": "explore=metro&line=cv",
+    # CB1 chapter boards (docs/board-spec.md): one stop per type, Learn; two in Test me (answered states: board_flows)
+    "board-chain": "board=E06&stop=1", "board-fate": "board=E06&stop=5", "board-switch": "board=E06&stop=6", "board-pick": "board=E06&stop=7",
+    "board-test": "board=E06&stop=5&mode=test", "board-test-pick": "board=E06&stop=7&mode=test",
     # H2 Reviewer mode — opened with the demo issues (?fixture=review, never GitHub); keep these last (the page reloads once with the fixture)
     "review": "review", "review-news": "review=news", "review-mine": "review=mine", "rcard": "rcard=E05.01.02", "rcard-draft": "rcard=E06.02.01",
     "rtour": "rtour", "rtour-3": "rtour=3", "updates": "updates",
@@ -289,6 +292,8 @@ async def run(a):
                                 await page.goto(f"{base}?test=1&debug=0#{route}")
                                 await page.reload()
                                 await page.wait_for_function(f"window.BOOTED && {lsd}", timeout=40000)
+                        if route.startswith("board="):   # CB1: the board, its cards and scenes loaded + drawn
+                            await page.wait_for_function(f"window.BD_READY==={json.dumps(route)}", timeout=20000)
                         if route.startswith(("progress", "step")):   # progress map: wait for steps.json + draw (W1)
                             await page.wait_for_function(f"window.TR_READY==={json.dumps(route)}", timeout=20000)
                         cls = await page.evaluate("[...document.documentElement.classList].find(c=>c.startsWith('dev-'))")
@@ -472,6 +477,8 @@ async def run(a):
             await subject_flows(browser, base, report)   # V5d
             await v6_flows(browser, base, report)
             await dl2_flows(browser, base, report)
+        if not a.only or a.only.startswith("board"):   # CB1
+            await board_flows(browser, base, report)
         if not a.only or a.only == "today":   # RBL
             await resize_load_flows(browser, base, report, holds=RESIZE_LOAD_PREVIEW if a.preview else None)
         # real mode (no ?test): saving survives a reload; Back at home stays in the app (C8)
@@ -1380,6 +1387,135 @@ async def dl2_flows(browser, base, report):
         st = await page.evaluate("({d:[...document.querySelectorAll('.d-only')].filter(e=>e.getClientRects().length).length,q:[...document.querySelectorAll('input[type=search]')].filter(e=>e.getClientRects().length).map(e=>e.id),tier:DEV.tier})")
         ok(f"touch shows none of it ({vw}x{vh})", st["d"] == 0 and st["q"] == ["bmq"] and st["tier"] == "", st)
         await ctx.close()
+
+
+async def board_flows(browser, base, report):
+    """CB1 (docs/board-spec.md): every move of the four diagram types, Test me right + wrong, keyboard, spoken words, Back keeps stop + mode,
+    nothing saved, a learner gets the chapter page; and the moved + answered states audited on phone, tablet and desktop at 100 and 200 % text."""
+    report.setdefault("flows", [])
+
+    def ok(name, cond, info=""):
+        report["flows"].append({"flow": "board " + name, "ok": bool(cond), "seen": str(info)[:300]})
+
+    async def opn(page, route):
+        await page.evaluate(f"location.hash={json.dumps(route)}"); await page.wait_for_function(f"window.BD_READY==={json.dumps(route)}", timeout=20000)
+
+    async def said(page, want):
+        try:
+            await page.wait_for_function(f"document.querySelector('#bdLive').textContent.includes({json.dumps(want)})", timeout=3000)
+        except Exception:
+            pass
+        return await page.evaluate("document.querySelector('#bdLive').textContent")
+    REF = "document.querySelector('#bdPanel .bd-fact')?.dataset.ref"
+    ctx = await browser.new_context(viewport={"width": 1280, "height": 800}); page = await ctx.new_page(); errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+    await page.goto(f"{base}?test=1&debug=0#board=E06"); await page.wait_for_function("window.BD_READY==='board=E06'", timeout=30000)
+    before = await page.evaluate("JSON.stringify([state.cards,state.deck])")
+    G3 = "document.querySelector('#bdPanel [data-go^=\"scene=\"]')?.dataset.go"
+    ok("chain: 3D opens the stop's day", await page.evaluate(G3) == "scene=sc-E06.01.02&day=18", await page.evaluate(G3)); n0 = await page.evaluate("[HIST.n,history.length]")
+    r0 = await page.evaluate(REF); await page.focus("[data-bd=sw]"); await page.keyboard.press("Space"); r1 = await page.evaluate(REF); say = await said(page, "BMP4 turns it into epidermis")
+    ok("chain: the switch by keyboard changes the fact, keeps focus, says the fact", r0 == "E06.01.01#f3" and r1 == "E06.01.01#f2" and "epidermis" in say and await page.evaluate("document.activeElement.dataset.bd") == "sw", [r0, r1, say])
+    same = await page.evaluate("[...document.querySelectorAll('#bdPanel .bd-fact')].every(e=>{const [i,f]=e.dataset.ref.split('#');return e.querySelector('.bd-ft').textContent===LN.open[i].facts.find(x=>x.id===f).text})")
+    ok("the fact shown is the card's own text", same)
+    await page.click("[data-bd=stop][data-no='5']"); await page.wait_for_function("window.BD_READY==='board=E06&stop=5'"); await page.click("[data-bd=grp][data-v=crest]"); a = await page.evaluate(REF); await page.click("[data-bd=br][data-v='1']"); b = await page.evaluate(REF)
+    await page.click("[data-bd=grp][data-v=meso]"); g3 = await page.evaluate(G3); c = await page.evaluate(REF)
+    ok("fate: a new tissue starts at its first branch; 3D = the scene of the fact's card", c == "E06.02.04#f3" and (g3 or "").startswith("scene=sc-"), [c, g3])
+    ok("fate: a tissue, then a branch, each show their fact", a == "E06.01.04#f3" and b == "E06.01.04#f8", [a, b])
+    await page.click("[data-bd=stop][data-no='6']"); await page.wait_for_function("window.BD_READY==='board=E06&stop=6'")
+    SW = "[...document.querySelectorAll('[data-bd=sw]')].map(x=>x.getAttribute('aria-checked')).join()"
+    s = [await page.evaluate(SW)]
+    for x in ("head", "tail", "tail"):
+        await page.click(f"[data-bd=sw][data-v={x}]"); s.append(await page.evaluate(SW))
+    ok("switch: one on at a time, both off = closed", s == ["false,false", "true,false", "false,true", "false,false"], s)
+    ok("a stop change adds no step to Back", n0 == await page.evaluate("[HIST.n,history.length]"))
+    ok("More holds the beyond-the-diagram fact", await page.evaluate("[...document.querySelectorAll('.bd-more .bd-fact')].map(e=>e.dataset.ref).join()") == "E06.01.03#f1,E06.01.03#f7,E06.00.01#f5")
+    ok("the 3D button says the 3D is the normal embryo", "normal embryo" in await page.evaluate("document.querySelector('#bdPanel').textContent"))
+    await page.click("[data-bd=mode][data-v=test]"); await page.wait_for_function("window.BD_READY==='board=E06&stop=6&mode=test'")
+    h = await page.evaluate("[document.querySelector('#bdFig').textContent.includes('Anencephaly'),!!document.querySelector('#bdPanel .bd-fact, #bdPanel [data-go]'),!!document.querySelector('[data-bd=sw]')]")
+    ok("Test me hides the answer, the fact, the card buttons and the switches", h == [False, False, False], h)
+    for n, ans in ((1, "Epidermis"), (5, "Vertebrae")):
+        await opn(page, f"board=E06&stop={n}&mode=test"); f1 = await page.evaluate("document.querySelector('#bdFig').textContent"); live = await page.evaluate("document.querySelectorAll('#bdFig button, #bdFig [aria-pressed]').length")
+        await page.click(f"[data-bd=opt][data-v='{0 if n == 1 else 1}']"); f2 = await page.evaluate("document.querySelector('#bdFig').textContent"); l2 = await page.evaluate("document.querySelectorAll('#bdFig button').length")
+        ok(f"Test me stop {n}: the answer is hidden, then shown; nothing in the diagram is a button", ans not in f1 and "Neural plate" not in f1 and ans in f2 and live == l2 == 0, [f1, f2, live, l2])
+    await page.evaluate("BD.ok.clear();BD.test={}"); await opn(page, "board=E06&stop=6&mode=test")
+    await page.click("[data-bd=opt][data-v='0']"); w = await page.evaluate("[document.querySelectorAll('.ln-opt.ok').length,document.querySelectorAll('.ln-opt.no').length,document.querySelector('#bdPanel .bd-fact').dataset.ref,BD.ok.size]"); say = await said(page, "The right answer: Anencephaly")
+    ok("a wrong answer shows the right one and the fact, no tick", w == [1, 1, "E06.01.03#f5", 0] and "right answer" in say, [w, say])
+    await page.click("[data-bd=retry]"); await page.click("[data-bd=opt][data-v='1']"); n = await page.evaluate("[BD.ok.size,document.querySelector('.bd-stops [data-no=\"6\"] .tick').textContent]")
+    ok("Try again, then right: the stop gets its tick", n == [1, "✓"], n)
+    await page.click("[data-bd=next]"); await page.wait_for_function("window.BD_READY==='board=E06&stop=7&mode=test' && document.activeElement.id==='bdT'", timeout=5000)
+    await page.click("[data-bd=pic][data-v=b]"); await page.click("#bdPanel [data-go^='scene=']"); await page.wait_for_function("ROUTE.name==='scene'", timeout=10000)
+    await page.evaluate("history.back()"); await page.wait_for_function("ROUTE.name==='board' && !!document.querySelector('#bdT')", timeout=10000)
+    ok("Back from the 3D: same stop, mode and answer", await page.evaluate("location.hash==='#board=E06&stop=7&mode=test' && document.querySelectorAll('.bd-pic.ok').length===1"))
+    ok("practice only: no card status or deck entry changed", before == await page.evaluate("JSON.stringify([state.cards,state.deck])"))
+    await opn(page, "board=E06&stop=7"); await page.click("[data-bd=pic][data-v=a]")
+    ok("pick: a wrong picture shows the mix-up and the card's correction", await page.evaluate("(()=>{const m=LN.open['E06.01.02'].misconceptions[0];return document.querySelector('.bd-wrong').textContent.includes(m.wrong)&&document.querySelector('#bdPanel .bd-ft').textContent===m.right})()"))
+    await page.evaluate("location.hash='#board=E06&stop=2'"); await page.wait_for_function("window.BD_READY==='board=E06&stop=1'", timeout=5000); ok("no such stop: the address names the one shown", True)
+    ok("no page errors", not errs, errs)
+    await ctx.close()
+
+    async def broken(pat, name):   # a failed load says so and Try again recovers (or, for the scene list, the board works and the 3D button comes back on the next visit)
+        c = await browser.new_context(viewport={"width": 1280, "height": 800}); p = await c.new_page(); hit = {"on": True}
+
+        async def h(r):
+            await (r.fulfill(status=503, body="x") if hit["on"] else r.continue_())
+        await p.route(pat, h); await p.goto(f"{base}?test=1&debug=0#board=E06"); sc = "scenes" in pat
+        try:
+            await p.wait_for_function("window.BD_READY==='board=E06'" if sc else "!!document.querySelector('[data-bd=reload]')", timeout=8000); hit["on"] = False
+            if sc:
+                await p.evaluate("location.hash='#map'"); await p.wait_for_timeout(200); await p.evaluate("window.BD_READY='';location.hash='#board=E06'")
+            else:
+                await p.click("[data-bd=reload]")
+            await p.wait_for_function("window.BD_READY==='board=E06' && !!document.querySelector('#bdPanel [data-go^=\"scene=\"]')", timeout=8000); good, e = True, ""
+        except Exception as x:
+            good, e = False, str(x)[:200]
+        ok(f"{name} fails to load: said, then recovers", good, e); await c.close()
+    await asyncio.gather(broken("**/map.json*", "the map"), broken("**/boards/E06.json*", "the board file"), broken("**/scenes/index.json*", "the scene list"))
+
+    async def seen(w, h, big=False, tap=False):   # 2.4.11: after an answer and after Try again the focused control is not under the header
+        c = await browser.new_context(viewport={"width": w, "height": h}, has_touch=w < 900, is_mobile=w < 900); p = await c.new_page(); bad = []
+        await p.goto(f"{base}?test=1&debug=0#board=E06"); await p.wait_for_function("window.BD_READY==='board=E06'", timeout=30000)
+        if big:
+            await p.add_style_tag(content="html{font-size:200%!important}"); await p.evaluate("window.dispatchEvent(new Event('resize'))"); await p.wait_for_timeout(600)
+        for n in (1, 5, 6, 7):
+            await opn(p, f"board=E06&stop={n}&mode=test"); await p.focus("#bdPanel .ln-opt, #bdFig .bd-pic")
+            if tap:   # Safari: a tapped button does not take focus
+                y = await p.evaluate("(()=>{const q=()=>document.querySelector('#bdPanel .ln-opt, #bdFig .bd-pic');q().scrollIntoView({block:'center'});q().blur();const s=scrollY;q().click();return [s,scrollY,Math.round(q().getBoundingClientRect().top-Math.max(0,document.querySelector('header.top').getBoundingClientRect().bottom))]})()")
+                if y[1] < y[0] - 1 or y[2] < 0:
+                    bad.append([n, "tap", y])
+                continue
+            for key in ("answer", "retry"):
+                if key == "retry":
+                    await p.focus("[data-bd=retry]")
+                await p.keyboard.press("Enter"); await p.wait_for_timeout(80)
+                y = await p.evaluate("(()=>{const a=document.activeElement.getBoundingClientRect();return [document.activeElement.dataset.bd,Math.round(a.top-Math.max(0,document.querySelector('header.top').getBoundingClientRect().bottom)),Math.round(innerHeight-a.top)]})()")
+                if y[0] not in ("opt", "pic") or y[1] < 0 or y[2] < 40:
+                    bad.append([n, key, y])
+        ok(f"focus stays in sight after an answer and Try again {w}x{h}{' 200 %' if big else ''}{' (tap without focus)' if tap else ''}", not bad, bad); await c.close()
+    await asyncio.gather(seen(390, 844), seen(320, 568), seen(844, 390), seen(1280, 720, big=True), seen(390, 844, tap=True))
+    ctx = await browser.new_context(viewport={"width": 1280, "height": 800}, forced_colors="active"); page = await ctx.new_page()
+    await page.goto(f"{base}?test=1&debug=0#board=E06&stop=6"); await page.wait_for_function("window.BD_READY==='board=E06&stop=6'", timeout=30000)
+    fc = await page.evaluate("(()=>{const o=()=>getComputedStyle(document.querySelector('.bd-stops [aria-current]')).outlineStyle;const a=o();document.querySelector('.bd-stops [aria-current]').focus();return [a,getComputedStyle(document.querySelector('.bd-key .sw')).forcedColorAdjust]})()"); await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab")
+    fo = await page.evaluate("[document.activeElement.getAttribute('aria-current'),getComputedStyle(document.activeElement).outlineStyle]")
+    ok("forced colours: the key keeps its colours, a selected stop shows focus", fc == ["none", "none"] and fo == ["step", "solid"], [fc, fo]); await ctx.close()
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); page = await ctx.new_page()
+    await page.goto(f"{base}#board=E06&stop=5"); await page.wait_for_function("window.BOOTED && MAPD.M && !!document.querySelector('#view h1')", timeout=20000)
+    ok("a learner gets the chapter page while the board is a draft (C1)", await page.evaluate("CONFIG.boards.live.includes('E06') || (ROUTE.name==='map' && ROUTE.ch==='E06' && !document.querySelector('#bd'))"))
+    await ctx.close()
+
+    async def states(w, h, text):   # sizes in parallel, 3 at a time
+        async with sem:
+            touch = w < 1280
+            c = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": w, "height": h}, has_touch=touch, is_mobile=touch); p = await c.new_page()
+            await p.goto(f"{base}?test=1&debug=0#board=E06"); await p.wait_for_function("window.BD_READY==='board=E06'", timeout=30000)
+            if text != 100:
+                await p.add_style_tag(content=f"html{{font-size:{text}%!important}}"); await p.evaluate("deviceApply()"); await p.wait_for_timeout(150)
+            bad = []
+            for route, sel in (("board=E06&stop=1", "[data-bd=sw]"), ("board=E06&stop=5", "[data-bd=grp][data-v=endo]"), ("board=E06&stop=6", "[data-bd=sw][data-v=tail]"), ("board=E06&stop=7", "[data-bd=pic][data-v=a]"),
+                               ("board=E06&stop=1&mode=test", "[data-bd=opt][data-v='1']"), ("board=E06&stop=5&mode=test", "[data-bd=opt][data-v='1']"), ("board=E06&stop=6&mode=test", "[data-bd=opt][data-v='0']"), ("board=E06&stop=7&mode=test", "[data-bd=pic][data-v=c]")):
+                await opn(p, route); await p.click(sel); await p.wait_for_timeout(60); bad += [f"{route}: {i['kind']} {i['what']}" for i in await p.evaluate("layoutAudit()")]
+            ok(f"moved + answered states {w}x{h} {text}%", not bad, bad[:3]); await c.close()
+    sem = asyncio.Semaphore(3)
+    await asyncio.gather(*[states(w, h, t) for w, h in ((360, 640), (844, 390), (820, 1180), (1180, 820), (1440, 900)) for t in (100, 200)])
 
 
 async def v6_flows(browser, base, report):

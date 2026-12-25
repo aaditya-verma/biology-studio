@@ -1,5 +1,5 @@
 /* Biology Studio — debug flags, tagged logs and the overlay (RULES I5). Owner doc: build/design-plan.md §7.
-   Flags: ?test=1 (testing mode: ✎ edit hooks, overlay — tap it to shrink, nothing saved) · ?debug=1 (all areas) or ?debug=map,viewer,studio,tracker,learn,review,layout,store,router,device,test (learn: card id, status, level, deck size + due) (review: source live/fixture/cache, issues, last check + HTTP status, rate left, cache age + a Debug section on #review) (guide, H2b: chapter, done/paused/skipped, doing, time in the tour, practice state, username check + HTTP status, the Say hello issue's number + a Debug section on #guide: saved guide state, Reset the guide, Jump to chapter) (player, L3: cut, version, fake clock or video, pace, host, idea id, next stop + pause_at, Δ between the stop and the frame it was seen on, rVFC or rAF, rung, buffered s) (tracker: load time, issues, lock age + a Debug section on #progress/#step; viewer: fps, triangles, draw calls + Measure fps; studio: loads, card-check counts, gate decisions, exports + overlay line).
+   Flags: ?test=1 (testing mode: ✎ edit hooks, overlay — tap it to shrink, nothing saved) · ?debug=1 (all areas) or ?debug=map,viewer,studio,tracker,learn,review,board,layout,store,router,device,test (board, CB1: stop id, type, state, fact shown, answers) (learn: card id, status, level, deck size + due) (review: source live/fixture/cache, issues, last check + HTTP status, rate left, cache age + a Debug section on #review) (guide, H2b: chapter, done/paused/skipped, doing, time in the tour, practice state, username check + HTTP status, the Say hello issue's number + a Debug section on #guide: saved guide state, Reset the guide, Jump to chapter) (player, L3: cut, version, fake clock or video, pace, host, idea id, next stop + pause_at, Δ between the stop and the frame it was seen on, rVFC or rAF, rung, buffered s) (tracker: load time, issues, lock age + a Debug section on #progress/#step; viewer: fps, triangles, draw calls + Measure fps; studio: loads, card-check counts, gate decisions, exports + overlay line).
    Flags also survive in sessionStorage (Settings › Testing mode). Off by default; never on in published output. */
 'use strict';
 const FLAGS=(()=>{
@@ -16,7 +16,7 @@ function dlog(area,...a){if(dbgOn(area))console.log('['+area+']',...a);}
 function setFlags(o){Object.assign(FLAGS,o);try{sessionStorage.setItem('biostudio.flags',JSON.stringify({test:FLAGS.test,debug:[...FLAGS.debug].join(',')}));}catch(_){}}
 
 /* overlay: version, route + ids, fps, state size, device class, viewport, dpr, pointer */
-const DBG={el:null,fps:0,frames:0,t0:0,timer:0,extra:'',viewer:'',studio:'',tracker:'',learn:'',review:'',guide:'',lessons:'',player:'',watch:'',ladder:''};
+const DBG={el:null,fps:0,frames:0,t0:0,timer:0,extra:'',viewer:'',studio:'',tracker:'',learn:'',review:'',guide:'',lessons:'',player:'',watch:'',board:'',ladder:''};
 function dbgStart(){
   if(!FLAGS.debug.size)return;
   if(!DBG.el){DBG.el=document.createElement('div');DBG.el.id='dbg';DBG.el.setAttribute('aria-hidden','true');document.body.appendChild(DBG.el);
@@ -61,6 +61,7 @@ function dbgPaint(){
     dbgOn('guide')&&typeof ROUTE!=='undefined'&&['guide','rpractice','review','rcard','updates'].includes(ROUTE.name)?DBG.guide:'',
     dbgOn('player')&&typeof ROUTE!=='undefined'&&ROUTE.name==='ep'?DBG.player:'',
     dbgOn('player')&&typeof ROUTE!=='undefined'&&['today','cards'].includes(ROUTE.name)?DBG.watch:'',
+    dbgOn('board')&&typeof ROUTE!=='undefined'&&ROUTE.name==='board'?DBG.board:'',
     dbgOn('layout')&&d.cls==='dev-d'&&typeof deskLine==='function'?deskLine():'',   // DL2 (D-140): tier · window · text · pane widths · % used
     dbgOn('layout')&&DBG.ladder?'ladder '+DBG.ladder:'',
     DBG.extra].filter(Boolean).join('\n');

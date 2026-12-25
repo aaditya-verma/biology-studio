@@ -393,5 +393,18 @@ function appTests(){
        }finally{d.remove();hid.forEach(e=>{e.id=e.dataset.tid;delete e.dataset.tid;});ROUTE.name=rt;Object.keys(PL).forEach(k=>{PL[k]=keep[k];});}}
       t('route: &at=end is testing only',FLAGS.test?hashOf(parseHash('#ep=S1E03&cut=short&at=end'))==='ep=S1E03&cut=short&at=end':true);
     }finally{PL.watch=keepW;PL.cardMap=keepM;state.settings=JSON.parse(keepS);} }
+  // CB1 chapter boards: addresses, who may open one, practice only, the drawing, one switch at a time
+  { const L=CONFIG.boards.live,T=FLAGS.test,ex=h=>hashOf(parseHash('#'+h));
+    try{FLAGS.test=true;['board=E06','board=E06&stop=5','board=E06&stop=7&mode=test'].forEach(h=>t('route '+h,ex(h)===h,ex(h)));
+      t('board: bad stop / mode dropped; no such board → the chapter; bad chapter → the map',ex('board=E06&stop=-1&mode=x')==='board=E06'&&ex('board=E05')==='map=E05'&&ex('board=<b>')==='map');
+      t('board: Up → its chapter, Map lit',JSON.stringify(upOf(parseHash('#board=E06&stop=5')))==='{"name":"map","ch":"E06"}'&&navOf(parseHash('#board=E06'))==='map');
+      FLAGS.test=false;CONFIG.boards.live=[];t('board: a learner gets the chapter page until the board is live (C1)',ex('board=E06&stop=5')==='map=E06');CONFIG.boards.live=['E06'];t('board: live = opens for a learner',ex('board=E06')==='board=E06');
+    }finally{FLAGS.test=T;CONFIG.boards.live=L;}
+    t('board: Learn and Test me words exist',['swState','rightPic','crumb'].every(k=>typeof STR.bd[k]==='function')&&STR.bd.hiddenAt.head&&STR.bd.hiddenAt.tail);
+    const e=(a,b)=>bdBack(28,75,1.35,[a,b]).open.map(x=>x.at).join();
+    t('board: the drawing opens only the end outside the closed stretch',e(.03,.97)===''&&e(.24,.97)==='head'&&e(.03,.86)==='tail'&&e(.2,.52)==='head,tail');
+    t('board: the text alternative follows the drawing',/closed from end to end/.test(bdAlt(28,[.03,.97]))&&/open at the head/.test(bdAlt(28,[.24,.97]))&&/open at the tail/.test(bdAlt(28,[.03,.76]))&&/both ends/.test(bdAlt(23,[.2,.52])));
+    t('board: no bad numbers in the drawing',[18,23,28].every(d=>!/NaN|undefined|Infinity/.test(JSON.stringify(bdBack(d,75,1.35,[.2,.5])))));
+    t('board: --paper set',/^#[0-9A-F]{6}$/i.test(getComputedStyle(document.documentElement).getPropertyValue('--paper').trim())); }
   dlog('test',out.filter(x=>!x.ok).length+' failed of '+out.length);return out;
 }

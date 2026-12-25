@@ -1,0 +1,103 @@
+{
+  "spec": 1, "id": "E06.B", "book": "E", "ch": "E06", "version": 1, "status": "draft",
+  "stops": [
+    {
+      "id": "E06.B.s1", "type": "chain", "title": "Skin or neural plate?",
+      "ask": "Switch the blockers off. What does the ectoderm become?",
+      "switch": {"label": "Blockers", "start": "on"},
+      "show": {"on": "E06.01.01#f3", "off": "E06.01.01#f2"},
+      "nodes": [
+        {"id": "source", "label": "Notochord", "layer": "meso", "fact": "E06.01.01#f3"},
+        {"id": "block", "label": "Noggin, chordin, follistatin", "fact": "E06.01.01#f3", "on": {"note": "Present"}, "off": {"note": "Missing", "faded": true}},
+        {"id": "signal", "label": "BMP4", "fact": "E06.01.01#f3", "on": {"note": "Blocked", "faded": true}, "off": {"note": "Active"}},
+        {"id": "result", "layer": "ecto", "on": {"label": "Neural plate", "fact": "E06.01.01#f1"}, "off": {"label": "Epidermis (skin)", "fact": "E06.01.01#f2"}}
+      ],
+      "links": [
+        {"id": "l1", "fact": "E06.01.01#f3", "on": {"kind": "go", "verb": "releases"}, "off": {"kind": "none", "verb": "no longer releases"}},
+        {"id": "l2", "fact": "E06.01.01#f3", "on": {"kind": "stop", "verb": "block"}, "off": {"kind": "none", "verb": "no longer block"}},
+        {"id": "l3", "fact": "E06.01.01#f2", "on": {"kind": "go", "verb": "so ectoderm becomes"}, "off": {"kind": "go", "verb": "so ectoderm becomes"}}
+      ],
+      "more": ["E06.01.01#f4", "E06.01.04#f10"],
+      "cards": ["E06.01.01", "E06.01.04"],
+      "scene": {"id": "sc-E06.01.02", "day": 18, "normal": true},
+      "test": [
+        {"id": "E06.B.s1.t1", "kind": "mcq", "state": "off", "fact": "E06.01.01#f2",
+         "prompt": "With the blockers gone and the signal active, what does this ectoderm become?",
+         "options": ["Epidermis (skin)", "Neural plate", "Somites"], "answer": 0}
+      ]
+    },
+    {
+      "id": "E06.B.s5", "type": "fate", "title": "Who becomes what",
+      "ask": "Pick a tissue, then tap a branch.",
+      "groups": [
+        {"id": "ecto", "layer": "ecto", "label": "Ectoderm", "branches": [
+          {"id": "b1", "from": "Neural plate", "to": "Brain, spinal cord", "fact": "E06.01.01#f1"},
+          {"id": "b2", "from": "With BMP4", "to": "Epidermis (skin)", "fact": "E06.01.01#f2"},
+          {"id": "b3", "from": "Ectoderm also makes", "to": "Pituitary, tooth enamel", "fact": "E06.01.01#f6"}]},
+        {"id": "crest", "layer": "crest", "label": "Neural crest", "branches": [
+          {"id": "b1", "from": "Dorsal route", "to": "Melanocytes", "fact": "E06.01.04#f3"},
+          {"id": "b2", "from": "Ventral route", "to": "Ganglia, Schwann cells", "fact": "E06.01.04#f8"},
+          {"id": "b3", "from": "Other crest cells", "to": "Face bones", "fact": "E06.01.04#f7"}]},
+        {"id": "meso", "layer": "meso", "label": "Mesoderm", "branches": [
+          {"id": "b1", "from": "Sclerotome", "to": "Vertebrae and ribs", "fact": "E06.02.04#f3"},
+          {"id": "b2", "from": "Dermomyotome", "to": "Back dermis, muscles", "fact": "E06.02.04#f6"},
+          {"id": "b3", "from": "Intermediate mesoderm", "to": "Kidney units, gonads", "fact": "E06.02.01#f5"},
+          {"id": "b4", "from": "Lateral plate, parietal", "to": "Limb bones, sternum", "fact": "E06.02.06#f6"},
+          {"id": "b5", "from": "Lateral plate, visceral", "to": "Gut wall, with endoderm", "fact": "E06.02.06#f7"}]},
+        {"id": "endo", "layer": "endo", "label": "Endoderm", "branches": [
+          {"id": "b1", "from": "Lines", "to": "Gut tube", "fact": "E06.03.03#f1"},
+          {"id": "b2", "from": "Lines", "to": "Respiratory tract", "fact": "E06.03.03#f2"},
+          {"id": "b3", "from": "Lines", "to": "Bladder and urethra", "fact": "E06.03.03#f3"},
+          {"id": "b4", "from": "Working cells of", "to": "Thyroid, liver, pancreas", "fact": "E06.03.03#f5"}]}
+      ],
+      "start": "meso",
+      "more": ["E06.01.04#f6"],
+      "cards": ["E06.01.01", "E06.01.04", "E06.02.01", "E06.02.04", "E06.02.06", "E06.03.03"],
+      "scene": {"from": "card"},
+      "test": [
+        {"id": "E06.B.s5.t1", "kind": "mcq", "state": "meso", "fact": "E06.02.04#f3",
+         "prompt": "Which part of the somite forms the vertebrae and ribs?",
+         "options": ["Dermomyotome", "Sclerotome", "Dermatome"], "answer": 1}
+      ]
+    },
+    {
+      "id": "E06.B.s6", "type": "switch", "title": "When an end stays open",
+      "ask": "Switch one end open. What can it lead to?",
+      "draw": "neural-back", "day": 28,
+      "base": {"label": "Both ends closed", "set": {"closed": [0.03, 0.97]}, "fact": "E06.01.03#f2"},
+      "switches": [
+        {"id": "head", "label": "Head end open", "set": {"closed": [0.24, 0.97]}, "fact": "E06.01.03#f5",
+         "labels": [{"at": "head", "text": "Anencephaly", "fact": "E06.01.03#f5"}]},
+        {"id": "tail", "label": "Lower end open", "set": {"closed": [0.03, 0.86]}, "fact": "E06.01.03#f5",
+         "labels": [{"at": "tail", "text": "Spina bifida", "fact": "E06.01.03#f5"}]}
+      ],
+      "more": ["E06.01.03#f1", "E06.01.03#f7", "E06.00.01#f5"],
+      "cards": ["E06.01.03", "E06.00.01"],
+      "scene": {"id": "sc-E06.01.02", "day": 28, "normal": true},
+      "test": [
+        {"id": "E06.B.s6.t1", "kind": "mcq", "state": "head", "fact": "E06.01.03#f5",
+         "prompt": "If the head end fails to close, what is the result?",
+         "options": ["Spina bifida", "Anencephaly", "It closes later"], "answer": 1}
+      ]
+    },
+    {
+      "id": "E06.B.s7", "type": "pick", "title": "Which picture is right?",
+      "ask": "Tap each picture. Where does the tube start to close?",
+      "draw": "neural-back", "day": 23,
+      "pics": [
+        {"id": "a", "set": {"closed": [0.03, 0.5]}, "fact": "E06.01.02#m1"},
+        {"id": "b", "set": {"closed": [0.2, 0.52]}, "fact": "E06.01.02#f4", "right": true},
+        {"id": "c", "set": {"closed": [0.03, 0.97]}, "fact": "E06.01.02#m1"}
+      ],
+      "more": ["E06.01.02#f6"],
+      "cards": ["E06.01.02"],
+      "scene": {"id": "sc-E06.01.02", "day": 23},
+      "test": [
+        {"id": "E06.B.s7.t1", "kind": "pick", "fact": "E06.01.02#f4",
+         "prompt": "Which picture shows how the tube starts to close?", "answer": "b"}
+      ]
+    }
+  ],
+  "retired": [],
+  "review": {}
+}

@@ -408,6 +408,15 @@ After the gate: roadmap waves (X1 + C1 + episodes per chapter), D1 Drive sync, G
 > **Rules for every push:** Never edit tools/look-dev/, content/E/episodes/*/render.json or tools/render-queue/ — the open renders depend on them (look ids). No GPU while a render queue is running: browser and layout checks with `--disable-gpu`, no Blender unless the queue is idle. Before every push, run the full local checks CI runs (cards, scenes, tracker, stills; full layout-check when app screens change), no `--only`; a commit with only docs or steps.json may run `layout-check --only progress`. Any DECISIONS.md edit → run `card-check --write-sources` before committing. No book text or figures.
 > **End duties** per INSTRUCTIONS §4: steps.json, STATUS, build log, DECISIONS, owner docs, gates, lock released, next prompt + chat name, usage check.
 
+**Ready prompt — CB2 Ch 6 board** (step **CB2**, Build; chat `Bio · Build · CB2 Ch 6 board`; written 25 Dec 2026 by `Bio · Build · CB1 board engine`; lock lane, no GPU while a queue renders):
+> Build step CB2: the full Ch 6 board, then turn it on.
+> **Start checks:** `git fetch` in a fresh clean clone at `repo\bio-cb2`. Stop if the lock is not free, CB1 or C3B is not done, GATE is not closed, or CI is red. Take the lock, open the run, push.
+> **Read:** STATUS, RULES, the CB2 row, `docs/board-spec.md`, design-plan §4.13, Studio home `handoff\chapter-boards\README.md` §2–§9, and the G-Sci notes in the CB1 build-log line.
+> **Build:** spec first: types `day` and `slice`, then the three drawings and the missing stops until every Tier A card of Ch 6 is on one. Saved practice progress (`state.boards`, RULES A1; never the card's state, CB1.q1). Links from the chapter page and Learn. G-Sci reads every stop and every drawing state, then `board-check --sign`; last, add E06 to `CONFIG.boards.live`.
+> **Gates:** G-Sci, G-Learn, G-Art, G-Eng, G-A11y, fresh reviewers; then a new owner check.
+> **Rules for every push:** Never edit tools/look-dev/, content/E/episodes/*/render.json or tools/render-queue/ (look ids). Full local checks before each push, GPU off.
+> **End duties** per INSTRUCTIONS §4: steps.json, STATUS, build log, DECISIONS, owner docs, gates, lock released, next prompt + chat name, usage check.
+
 **Ready prompt — V5e growth strip** (step **V5e**, Build; chat `Bio · Build · V5e growth strip`; written 24 Dec 2026 by `Bio · Research · V5c–V5e scene facts`; lock lane, no GPU while a queue renders; the draft is now in `claude/drafts/v5cde-scene-facts-draft.md`):
 > Build step V5e, part 1: scenes `sc-E07.05.01` and `sc-E06.00.01`. Part 2 (cards + drills) is its own chat.
 > **Start checks:** `git fetch` in a fresh clean clone at `repo\bio-v5e`. Stop if the lock is not free, V5a or V5d is not on main (owner check pending is fine), or CI is red. Take the lock, open the run, push.

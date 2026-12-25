@@ -3,6 +3,7 @@
    · #scene · #scene=sc-E00.01.04&day=16 · #day=16 (V1) · #studio · #studio=E05.01.01[&gate=G-Learn] · #calib (S1, testing mode)
    · #progress · #progress=board · #progress=plan (W2) · #progress=inputs · #progress=desk (W6) · #step=C1 (W1 progress map) · #cards · #card=E05.01.01 · #deck (L1 learning core; later: #ep=…&t=)
    · #lessons · #lesson=E05 · #card=E05.01.01&lesson=E05&step=check · #mix · #mix=go · #deck=go (L2 lessons, Today plans, Mixed review — docs/lesson-spec.md)
+   · #board=E06[&stop=5][&mode=test] (CB1 chapter board, docs/board-spec.md; opens the chapter page until the board is live)
    · #res · #res=book|research|curriculum|tools|marks · #res=research&id=R05f · #map=E05&sec=E05.02 (SR1 Resources + book cites, D-098)
    · #review · #review=news · #review=mine · #rcard=E06.02.01 · #rtour · #rtour=2 · #updates · #updates=2 (H2 Reviewer mode) · #guide · #guide=4 · #rpractice (H2b guided tour + its practice card) · #ep=S1E01[&cut=lesson|general|short][&idea=S1E01.L.i03|i03][&t=95] (L3 player; testing only &at=panel|check opens the idea panel / a Check, layout-check). Back/Forward = the browser's history; Up = the parent address.
    Android Back stays in the app: the first history entry is a base #today; Back at home asks once, a second press within 2 s leaves.
@@ -31,6 +32,8 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
     const ls=p.get('lesson'),sk=p.get('step');if(ls&&CONFIG.learn.lessons.includes(ls)){r.lesson=ls;if(['read','check','scene','drill','remember'].includes(sk))r.step=sk;}   // L1 reader; a bad id → the card list · L2: opened from a lesson
     const fv=p.get('facts');if(CONFIG.learn.srcViews.includes(fv))r.facts=fv;}   // SR2 (D-115): &facts=research opens the card in that view for this visit (links, layout-check); not saved as the setting, nor in last.route
   if(name==='lesson'){r.ch=p.get('lesson');if(!r.ch||!/^E\d\d$/.test(r.ch))return {name:'lessons',raw:h};}
+  if(name==='board'){r.ch=p.get('board')||null;if(!bdSeen(r.ch))return /^E\d\d$/.test(r.ch||'')?{name:'map',raw:h,ch:r.ch}:{name:'map',raw:h};   // CB1: no board for this reader yet → the chapter page, as before (C1)
+    const st=+p.get('stop');if(Number.isInteger(st)&&st>0)r.stop=st;if(p.get('mode')==='test')r.mode='test';}
   if(name==='mix')r.view=p.get('mix')==='go'?'go':'run';
   if(name==='deck')r.view=p.get('deck')==='go'?'go':'all';
   if(name==='review'){const v=p.get('review');r.view=['news','mine'].includes(v)?v:'todo';}   // H2 Reviewer mode
@@ -50,6 +53,7 @@ function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&se
   case 'day':return 'day='+r.day;
   case 'studio':return r.id?'studio='+r.id+(r.gate&&r.gate!=='G-Sci'?'&gate='+r.gate:''):'studio';
   case 'card':return 'card='+r.id+(r.lesson?'&lesson='+r.lesson+(r.step?'&step='+r.step:''):'')+(r.facts?'&facts='+r.facts:'');
+  case 'board':return 'board='+r.ch+(r.stop?'&stop='+r.stop:'')+(r.mode==='test'?'&mode=test':'');
   case 'lesson':return 'lesson='+r.ch;case 'mix':return r.view==='go'?'mix=go':'mix';case 'deck':return r.view==='go'?'deck=go':'deck';
   case 'review':return r.view&&r.view!=='todo'?'review='+r.view:'review';case 'rcard':return 'rcard='+r.id;
   case 'rtour':return r.step&&r.step>1?'rtour='+r.step:'rtour';case 'updates':return r.page&&r.page>1?'updates='+r.page:'updates';
@@ -61,6 +65,7 @@ function upOf(r){switch(r.name){case 'res':return r.view!=='book'||r.id?{name:'r
   case 'concept':return {name:'map',ch:r.ch};case 'map':return r.ch||r.v||r.pick?{name:'map'}:{name:'today'};case 'explore':return r.view==='metro'||r.node?{name:'explore'}:{name:'map'};
   case 'x':return {name:'map'};case 'scene':return r.id?{name:'scene'}:{name:'today'};case 'day':return {name:'scene'};case 'colours':return {name:'settings'};
   case 'studio':return r.id?{name:'studio'}:{name:'today'};case 'calib':return {name:'studio'};case 'step':return {name:'progress'};case 'card':return r.lesson?{name:'lesson',ch:r.lesson}:{name:'cards'};case 'deck':return {name:'today'};
+  case 'board':return {name:'map',ch:r.ch};
   case 'lesson':return {name:'lessons'};case 'ep':return {name:'lessons'};case 'lessons':case 'mix':return {name:'today'};
   case 'rcard':case 'rtour':case 'updates':case 'guide':case 'rpractice':return {name:'review'};default:return r.name===CONFIG.home?null:{name:CONFIG.home};}}
 function go(r,opts={}){const h='#'+(typeof r==='string'?r:hashOf(r));HIST.push=!opts.replace;
