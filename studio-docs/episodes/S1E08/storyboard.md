@@ -4,6 +4,8 @@
 
 ## Shots V5e doesn't plan (read first)
 
+**Update 25 Dec 2026 (V5e part 1, app v60, D-162):** scene `sc-E06.00.01` is built (days 21, 28, 35, 56, 84, 140, 196, 266). N6 is in its shapes: groove, tapering tail, paddle buds without rays, face, separate fingers and toes. Between the key days the stamp reads *shape in between*. The lines below were written before that; N7 and N8 stay with S1E08V, and close-ups still need finer Blender geometry.
+
 V5e's growth strip shows one body at a time, on days 21, 28, 35 and 56, then on fetal weeks. This episode also needs:
 
 | Missing | Shots | Ask V5e, or build in S1E08V? |
