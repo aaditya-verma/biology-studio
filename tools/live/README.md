@@ -29,5 +29,14 @@ The hub opens with a panel: one row per day — the date, what you will see in t
 - `python tools/live/timeline.py` (writes the page and prints the rows) · `--dry-run` · `--debug` · `--only <step or date>` · `--today YYYY-MM-DD` · `--check` (the data file; CI) · `--selftest` · `--page-check [--shots DIR]` (every layout-check size, light + dark, 100/125/200 % text, debug on and off; Chromium with `--disable-gpu`). Page debug: `?debug=timeline` (or `?debug=1`) shows why each row has its state and logs the data as `[timeline]`.
 - The whole-studio status ticker (`out/live/status-ticker.html`, a local file outside the repo) can show the same panel: `import` `tools/live/timeline.py` from origin/main's docs root and put `timeline.hub_panel()` in its page.
 
+## How far along (PCT)
+A panel for the status page (8802): one % for all the work, then Season / Infra → lane → step type → step, plus *Your inputs*. Nothing is typed by hand.
+- **Code** `tools/live/progress.py` · **weights** `studio-docs/build/progress-weights.json` (hours per step type, each with its why; a step's own `est` wins; a render night counts as 2 h) · **data** `steps.json`, `curriculum/roadmap.md`, `content/E` (counts only, a cross-check).
+- **A step's %:** done, or built and waiting for your check = 100 (the check is its own step). Not started = 0. Started = (finished parts + the open part) ÷ parts; the open part is its live sub-steps (4 of 8 = half), else half. A started step with nothing to go on = 50. Never above 90 until it is closed. A run by another chat type (research on a build row) is not a part.
+- **Planned:** roadmap work with no step yet counts at the default weights and is marked planned. It disappears as rows are added; a new cards row finds its season by "Ch N" in its title.
+- **Last 7 days:** hours of steps and checks closed in the window ÷ all hours. Answered questions carry no date, so they are left out.
+- `--dry-run` · `--debug` · `--only <id>` · `--json` · `--today` · `--check` · `--selftest` · `--page-check [--scheme light|dark] [--page FILE]`. Page debug: `?debug=progress` (why each step has its %).
+- **On the status page:** `status_refresh.py` lives outside git (`repo\biology-studio\out\live`). `python tools/live/progress.py --hook <that file>` adds the panel once (`--dry-run` first; the old file is kept as `.before-progress.bak`), then restart the 8802 task. After that, code, weights and data follow GitHub main; no further edits there.
+
 ## EDIT
 `REFRESH`, `TAIL`, `SHOTS`, `TICK` and `IDLE` at the top of `live.py`; `SHIPPED`, `CACHE_S` and `STATES` at the top of `timeline.py`; the rows in `studio-docs/build/app-timeline.json`.

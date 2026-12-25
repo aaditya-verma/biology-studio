@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "purpose": "Weights for the How far along panel (PCT). One place to edit them. Read by tools/live/progress.py; how it works: tools/live/README.md. A step's own est in steps.json always wins; these numbers are used only when a step has none, and for roadmap work that has no step yet. Unit: hours of work.",
+ "updated": "25 Dec 2026 · Bio · Build · Ticker completion %",
+ "kinds": {
+  "research": {"name": "Research", "hours": 1, "why": "One chapter dossier or fact check: about one chat."},
+  "script": {"name": "Scripts", "hours": 1, "why": "One episode script with its gates: one chat (every S1 script row says 1)."},
+  "cards": {"name": "Cards", "hours": 1, "why": "One batch of cards, or one cite pass over a batch: about one chat."},
+  "scene": {"name": "Scenes", "hours": 2.5, "why": "3D scenes for one episode: 2 to 3 chats in the S1 rows, so 2.5."},
+  "render": {"name": "Renders", "hours": 2, "nights": 3, "why": "One episode: two chats plus three laptop nights (every S1 render row says 2 + 3)."},
+  "play": {"name": "Play files", "hours": 2, "why": "Put one episode in the app and check it: 2 chats in the S1 rows."},
+  "app": {"name": "App and tools", "hours": 1.5, "why": "One app or tool build: the S1 rows range from 1 to 3 chats."},
+  "fix": {"name": "Lock fixes", "hours": 1, "why": "One small fix on the build lock: one chat."},
+  "plan": {"name": "Planning", "hours": 0.5, "why": "Ideas, rules and design talks: about half an hour."},
+  "gate": {"name": "Use gates", "hours": 0.5, "wait_days": 7, "why": "A season's use gate: a short review after 7 days of normal use."},
+  "idea": {"name": "Ideas", "hours": 1, "why": "Backlog ideas. Their S / M / L size sets the hours (see size_hours)."},
+  "owner_check": {"name": "Your checks", "hours": 0.25, "why": "One T-number: 15 minutes, as in the calendar of steps.json."},
+  "owner_question": {"name": "Your questions", "hours": 0.17, "why": "One question or small action (DSK questions too): 10 minutes, as in the calendar."},
+  "prof": {"name": "The Professor's inputs", "hours": 0.17, "why": "Optional reads and answers from the Professor: counted in the total, not in Your inputs."}
+ },
+ "size_hours": {"S": 1, "M": 2, "L": 4, "why": "Hours for a backlog idea by its size."},
+ "night_hours": {"value": 2, "why": "One render night counts as 2 hours of work: it runs without you but still has to be started, watched and checked."},
+ "wait_day_hours": {"value": 0.25, "why": "One day of waiting or normal use (a use gate) counts as 15 minutes."},
+ "cards_per_batch": {"value": 8, "why": "Cards written per chat; turns the cards still missing from a later season into planned batches."},
+ "in_progress": {"value": 50, "why": "A started step with no sub-steps and no parts shows this %."},
+ "open_cap": {"value": 90, "why": "A step that is not closed never shows more than this, even when all its parts are done."},
+ "planned_episode": {"value": ["script", "scene", "render", "play"], "why": "What each roadmap episode needs while it has no steps yet."},
+ "planned_season": {"value": ["gate"], "why": "What each roadmap season needs once, while it has no step yet."},
+ "kind_rules": [
+  {"kind": "gate", "ids": "GATE|S\\d+GATE"},
+  {"kind": "script", "ids": "S\\d+E\\d+P|P1F?"},
+  {"kind": "render", "ids": "S\\d+E\\d+[RM]|R1b|HSF"},
+  {"kind": "scene", "ids": "S\\d+E\\d+V|V2|V5[a-z]|R1a|LD1"},
+  {"kind": "play", "ids": "S\\d+E\\d+L|L3F3?"},
+  {"kind": "cards", "ids": "C\\d[A-Z]?|XR\\d+(B\\d)?|FA"},
+  {"kind": "research", "types": ["Research"]},
+  {"kind": "plan", "types": ["Ideation"]},
+  {"kind": "idea", "types": ["Idea"]},
+  {"kind": "fix", "types": ["Fix"]},
+  {"kind": "script", "types": ["Episode"]},
+  {"kind": "cards", "types": ["Content"]},
+  {"kind": "app", "types": ["Build", "Review"]}
+ ],
+ "season_rules": [
+  {"season": 1, "ids": "GATE|C[123][A-Z]?|XR\\d+(B\\d)?|FA|FD|S1S|V2|V5[a-z]|V5LF|P1F?|LD1|LDE|R1[A-Za-z]|HSF|OSB|SPM|SS4A|D16|S15P|M1b|M1V8|L3F3?", "why": "Season 1 work whose id does not say S1. Ids like S2E04V and X1.13 find their season by themselves; everything else is Infra."}
+ ]
+}
