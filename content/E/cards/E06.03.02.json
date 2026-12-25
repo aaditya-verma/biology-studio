@@ -139,6 +139,84 @@
    "why": "Only part of the yolk sac is taken in; the midgut stays tied to the rest by the vitelline duct.",
    "tests": "objective",
    "refutes": "m1"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "Label the three parts of the gut and the channel that links it to the yolk sac. The head is on the right.",
+   "show": {
+    "day": 28,
+    "view": "slice",
+    "layers": {
+     "level": false
+    }
+   },
+   "pins": [
+    {
+     "at": "hindgut",
+     "answer": 2
+    },
+    {
+     "at": "duct",
+     "answer": 3
+    },
+    {
+     "at": "foregut",
+     "answer": 0
+    },
+    {
+     "at": "midgut",
+     "answer": 1
+    }
+   ],
+   "options": [
+    "Foregut",
+    "Midgut",
+    "Hindgut",
+    "Vitelline duct",
+    "Allantois"
+   ],
+   "alt": "Pin 1: the pocket at the tail end. Pin 2: the passage leading down to the sac. Pin 3: the long pocket at the head end. Pin 4: the space between the pockets, above the passage.",
+   "why": "The foregut lies at the head end, the hindgut at the tail end and the midgut between them. The midgut is the part still joined to the yolk sac, by the vitelline duct.",
+   "tests": "objective"
+  },
+  {
+   "id": "q5",
+   "type": "folded",
+   "prompt": "How is the middle of the gut joined to the yolk sac in each slice?",
+   "options": [
+    "Wide open",
+    "By a thin duct"
+   ],
+   "items": [
+    {
+     "show": {
+      "day": 24,
+      "view": "slice"
+     },
+     "answer": 0,
+     "text": "The space under the body opens straight down into a large sac. The opening is nearly as wide as the sac."
+    },
+    {
+     "show": {
+      "day": 35,
+      "view": "slice"
+     },
+     "answer": 1,
+     "text": "A small sac hangs below the curled body, at the end of a narrow passage."
+    },
+    {
+     "show": {
+      "day": 22,
+      "view": "slice"
+     },
+     "answer": 0,
+     "text": "The body is only gently curved, and most of its underside opens into a large sac."
+    }
+   ],
+   "why": "At first the midgut opens widely into the yolk sac. As the body folds, the link narrows into a long, thin vitelline duct. The rest of the yolk sac stays outside.",
+   "tests": "objective",
+   "refutes": "m1"
   }
  ],
  "adult": "The tube becomes the digestive tract, opening at the mouth end in week 4 and at the anus in week 7 [f5,f6].",
@@ -177,8 +255,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5d part 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -193,20 +271,22 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
+    "q5": "ok",
     "m1": "ok",
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
+   "notes": "Round 2: q5 now refutes m1 on the day it shows; q4 names only parts the card teaches."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5d part 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -244,14 +324,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
+   "notes": "Round 2: body, facts and other lines identical to HEAD; q5 item 1 fixed; Allantois is wrong for all four pins of q4."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5d part 2 G-Art + G-A11y reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -259,7 +339,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "Round 2: every answered label keeps off its own dot at 100 %; at 360x640 125 % Foregut may be named by its select only (scene-spec 8a)."
   }
  },
  "log": [
@@ -342,6 +422,30 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "V5d part 2: Try it = sc-E06.03.01 (day 28) + 3D drill q4 label, q5 folded; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5d cards + drills"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass (3D drills + Try it)",
+   "by": "Learning designer · V5d part 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass (3D drills + Try it)",
+   "by": "Research librarian · V5d part 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Build · V5d cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.03.01",
+  "day": 28
+ }
 }
