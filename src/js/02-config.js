@@ -33,7 +33,7 @@ const CONFIG={
     dprCap:2,                                 // §2 rule 7
     turn:{az:15,el:12}, lostMs:1500, drillShift:0.1, pinOffset:12,pinFar:90, lblPhone:{w:480,max:4}, tapMs:2500,   // V5b part 2: pinFar = px a pin with its answered label may stand from its dot; lblPhone = about this many scene labels on a stage narrower than w px (priority 1 always; axis labels and drill pins not counted); tapMs = how long a tapped name stays
     lblGaps:[10,26,48], keyGap:12,   // keyGap (V5a part 2, owner phone test): px kept between two shown day-tick labels (d18–d22 crowded at 6 px); the layout audit uses it too
-    fit:{min:0.5,maxW:0.9,maxH:0.8,top:8,bottom:12,maxZoom:4}, frame:{padTop:30,pad:8,pin:34,maxIn:2.5,traceMaxIn:4,trace:26,cellGap:11},   // frame (L1F): room kept around the embryo + ruler when a drill frames itself (px; padTop fits the ruler's '1 mm' label; pin = room around each pinned structure in a label drill)
+    fit:{min:0.5,maxW:0.9,maxH:0.8,top:8,bottom:12,maxZoom:4}, frame:{padTop:30,pad:8,pin:34,maxIn:2.5,traceMaxIn:4,trace:26,slicePl:0.7,cellGap:11},   // slicePl = a slice's label drill in phone landscape zooms to this share of the free height, so the answered labels fit (V5c); frame (L1F): room kept around the embryo + ruler when a drill frames itself (px; padTop fits the ruler's '1 mm' label; pin = room around each pinned structure in a label drill)
       // EDIT (V2): drill turn buttons (°), wait before 'The 3D stopped', drill framing (share of the stage height), pin offset (px)
     still:{w:360,h:240}, tolDefault:25,       // EDIT (V2): drill stills (px), rotate tolerance when a card sets none (card-spec §2a)
     budget:{phoneTris:150000,phoneFps:30},    // H8 until Measured

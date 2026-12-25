@@ -180,6 +180,29 @@
    "why": "Somite counts date weeks 3–4; in month 2 crown–rump length (head-to-bottom length) is used.",
    "tests": "objective",
    "refutes": "m3"
+  },
+  {
+   "id": "q4",
+   "type": "day",
+   "prompt": "Count the somite pairs beside the neural tube. Which day is this?",
+   "show": {
+    "day": 24,
+    "view": "back",
+    "layers": {
+     "surface": false,
+     "endoderm": false
+    }
+   },
+   "options": [
+    20,
+    22,
+    24,
+    28
+   ],
+   "answer": 2,
+   "alt": "The back of the embryo from above, with fifteen pairs of blocks in two rows beside the neural tube. The day stamp is hidden.",
+   "why": "There are 15 pairs. The first came at about day 20 and about three are added a day, which brings you to about day 24.",
+   "tests": "objective"
   }
  ],
  "adult": "Each somite goes on to help build vertebrae, ribs, back and body-wall muscles, and dermis (deep skin) [f10].",
@@ -219,12 +242,44 @@
   "date": "21 Nov 2026"
  },
  "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "V5c part 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "m3": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Round 2: prompt names the neural tube; at 360x640 with 125% text both somite rows are clear of the notes plate."
+  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 2)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -273,45 +328,14 @@
     "r3": "ok",
     "r4": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 5, batch A)). Pass."
-  },
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 2)",
-   "date": "24 Dec 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "m1": "ok",
-    "m2": "ok",
-    "m3": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "r4": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 5, batch A)). Pass."
+   "notes": "Round 2: only the q4 prompt wording changed; 15 pairs on day 24 fits Table 6.2 (13-17)."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "QA",
-   "agent": "C2 G-A11y reviewer agent (round 1)",
-   "date": "21 Nov 2026",
+   "role": "QA & accessibility",
+   "agent": "V5c part 2 G-Art + G-A11y reviewer agent (round 3)",
+   "date": "25 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -319,7 +343,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "No scene, Try it Coming soon; no unlabelled visual. Checks mcq/order only. No colour-only cues. Audit: no findings."
+   "notes": "M4 fixed at 125% text."
   }
  },
  "log": [
@@ -447,6 +471,15 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "V5c part 2: Try it = sc-E06.01.02 (day 24) + 3D drill q4 day; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5c cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.01.02",
+  "day": 24
+ }
 }

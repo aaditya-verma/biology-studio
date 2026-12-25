@@ -1,7 +1,7 @@
 {
  "spec": 1,
  "id": "sc-E06.01.02",
- "version": 1,
+ "version": 2,
  "book": "E",
  "cards": [
   "E06.01.02",
@@ -244,6 +244,13 @@
    "id": "crest",
    "token": "crest",
    "label": "Neural crest cells"
+  },
+  {
+   "id": "tracer",
+   "token": "ctx",
+   "ring": true,
+   "drill": true,
+   "label": "Marked cell"
   }
  ],
  "parts": [
@@ -285,6 +292,35 @@
    "split": [6,24],
    "cells": 12,
    "cell_radius": 0.13
+  },
+  {
+   "kind": "tracer",
+   "id": "t-crest",
+   "layer": "tracer",
+   "pair": 9,
+   "radius_mm": 0.017,
+   "min_px": 8,
+   "disclaimer": "marked cell drawn larger; its days are illustrative",
+   "path": [
+    {
+     "day": 28,
+     "x": 0.3,
+     "y": 1,
+     "in": "tube-roof"
+    },
+    {
+     "day": 29,
+     "x": 0.3,
+     "y": 1,
+     "in": "beside-tube"
+    },
+    {
+     "day": 30,
+     "x": 0.3,
+     "y": 1,
+     "in": "somite-front"
+    }
+   ]
   }
  ],
  "labels": [
@@ -450,6 +486,13 @@
    "priority": 2
   },
   {
+   "layer": "tracer",
+   "at": "tracer-t-crest",
+   "text": "Marked cell",
+   "days": [28,30],
+   "priority": 1
+  },
+  {
    "layer": "notochord",
    "at": "notochord-cut",
    "text": "Notochord",
@@ -493,7 +536,7 @@
    "mark": "✔✔"
   },
   {
-   "text": "A second join starts at the front of the forebrain and runs backwards only. Sources differ on its direction; we follow the one that studied human embryos. It is drawn from 14 pairs of somites, about day 24.",
+   "text": "A second join starts at the front of the forebrain and runs backwards only. Sources differ on its direction; we follow the one that studied human embryos. Its day is our reading: we draw it from 14 pairs of somites, about day 24, when the front end starts to close.",
    "cite": "E06.01, E18.00 · R05l, R06 CS11, R05qi",
    "mark": "⚑"
   },

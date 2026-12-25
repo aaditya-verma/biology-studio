@@ -13,7 +13,7 @@
   {"date": "2026-12-24", "what": "The General video plays in the app", "steps": ["R1b", "L3F"], "shipped": "2026-12-22"},
   {"date": "2026-12-25", "what": "The Lesson video plays in the app (since v47; Lesson v06 since v49)", "steps": ["R1b", "L3F3"], "shipped": "2026-12-23"},
   {"date": "2026-12-25", "what": "S1E03 Notochord plays in the app (General and Short), with an end card that offers the next video", "steps": ["S1E03L"], "shipped": "2026-12-24"},
-  {"date": "2026-12-25", "what": "New 3D scenes: neural tube and somites", "steps": ["V5c"]},
+  {"date": "2026-12-25", "what": "New 3D scenes: neural tube and somites", "steps": ["V5c"], "shipped": "2026-12-25"},
   {"date": "2026-12-26", "what": "New 3D scene: body folding", "steps": ["V5d"]},
   {"date": "2026-12-26", "what": "New 3D scenes: growth strip and diaphragm — the Ch 6–8 set is done", "steps": ["V5e"]},
   {"date": "2026-12-27", "what": "The 7-day use gate ends (your recall Checks)", "steps": ["GATE"]},

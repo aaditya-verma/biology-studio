@@ -164,6 +164,48 @@
    ],
    "why": "The ball first becomes a hollow ring; in week 4 its lower inner wall loosens, and those cells wrap the neural tube.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "This somite has split. Label its two parts and the structures they lie beside.",
+   "show": {
+    "day": 30,
+    "view": "face",
+    "cut": {
+     "axis": "x",
+     "at": 0,
+     "on": true
+    }
+   },
+   "pins": [
+    {
+     "at": "sclerotome-cut",
+     "answer": 1
+    },
+    {
+     "at": "notochord-cut",
+     "answer": 3
+    },
+    {
+     "at": "dermomyotome",
+     "answer": 0
+    },
+    {
+     "at": "neural-cut",
+     "answer": 2
+    }
+   ],
+   "options": [
+    "Dermomyotome",
+    "Sclerotome",
+    "Neural tube",
+    "Notochord (rod)",
+    "Endoderm"
+   ],
+   "alt": "Pin 1: loose cells between a block and the midline. Pin 2: a small round structure in the midline, under pin 4. Pin 3: a curved plate, up and to the side. Pin 4: a large midline ring.",
+   "why": "The loose cells are the sclerotome, wrapping round the neural tube and notochord. The curved plate left above them is the dermomyotome.",
+   "tests": "objective"
   }
  ],
  "adult": "Sclerotome becomes vertebrae and ribs [f3]; dermomyotome becomes back dermis and the muscles of the back, body wall and limbs [f6,f7].",
@@ -202,8 +244,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -218,6 +260,7 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
     "m1": "ok",
     "m2": "ok",
     "m3": "ok",
@@ -226,14 +269,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
+   "notes": "Round 2: notochord is glossed in its option and the alt no longer echoes it. Pins read on a phone."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -277,14 +320,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
+   "notes": "Round 2: q4 option 'Notochord (rod)' and the new alt are true; all four pins sit on the right structures."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5c part 2 G-Art + G-A11y reviewer agent (round 3)",
+   "date": "25 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -292,7 +335,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "Options fit at 125%."
   }
  },
  "log": [
@@ -490,6 +533,15 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "V5c part 2: Try it = sc-E06.01.02 (day 30) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5c cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.01.02",
+  "day": 30
+ }
 }

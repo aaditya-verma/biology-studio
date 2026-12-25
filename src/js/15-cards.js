@@ -7,6 +7,7 @@ const CARD_RULES={
   verbs:['explain','describe','identify','label','locate','order','compare','distinguish','predict','name','trace','relate'],
   spatial:['identify','label','locate','order'],
   types:['mcq','order','rotate','day','frames','label','folded','trace'], spatialTypes:['order','frames','label','rotate'],   // card-spec §2a (V2 drills, D-054; trace V3, D-075)
+  traceNeuro:['tube-roof','beside-tube','somite-front'],   // … in a neural scene (V5c part 2; = TRACE_NEURO in 14-scene3d.mjs)
   traceIn:['epiblast','streak','mesoderm','endoderm'],   // where a trace path can end (scene-spec §6 tracer; = TRACE_IN in 14-scene3d.mjs)   // card-spec §2a (V2 drills, D-054)
   drill:{altWords:40,frameWords:25,tol:[10,45],tolDefault:25,zoom:[0.5,6],pins:[2,4],items:[2,5],labelWords:3},
   budget:{general:90,school:110,neet:140,mbbs:160,pg:200}, required:['general','mbbs'],
@@ -225,7 +226,7 @@ function loftPresent(S,id,day){for(const p of S.parts||[]){if(p.kind!=='loft'&&p
     let u=b===a?0:(day-a)/(b-a);u=u*u*(3-2*u);const A=at(a),B=at(b);if(A&&B)return true;const k=A?1-u:u;return !!(A||B)&&k>=0.02;}
   return null;}
 /* loftIds: the loft's outline ids when the scene has no disc (a tracer rides a loft outline, scene-spec §6) — else null */
-function loftIds(S){const P=S?S.parts||[]:[];if(P.some(p=>p.kind==='disc'))return null;const L=P.find(p=>p.kind==='loft');return L?(L.outlines||[]).map(o=>String(o.id)):null;}
+function loftIds(S){const P=S?S.parts||[]:[];if(P.some(p=>p.kind==='disc'))return null;const L=P.find(p=>p.kind==='loft');return L?(L.outlines||[]).map(o=>String(o.id)):P.some(p=>p.kind==='neural')?CARD_RULES.traceNeuro:null;}   // V5c part 2: a neural scene's own places
 /* same maths as viewAngle() in 14-scene3d.mjs (the engine may not be loaded in Studio) */
 function cdViewAngle(a1,e1,a2,e2){const B=(az,el)=>{const a=az*Math.PI/180,e=el*Math.PI/180,b=[Math.cos(e)*Math.cos(a),Math.cos(e)*Math.sin(a),Math.sin(e)],n=Math.hypot(b[1],b[0])||1,r=[-b[1]/n,b[0]/n,0];
   return [r,[b[1]*r[2]-b[2]*r[1],b[2]*r[0]-b[0]*r[2],b[0]*r[1]-b[1]*r[0]],b];};const A=B(a1,e1),C=B(a2,e2);let tr=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)tr+=A[i][j]*C[i][j];
@@ -240,7 +241,7 @@ function showRules(sh,S,qid,E,where='show'){const D=CARD_RULES.drill;
   if('view' in sh&&S&&cdViewOf(sh.view,S)===null)E('E-drill',qid,`${where}.view ${sh.view} is not a view of ${S.id}`);
   const z=sh.zoom===undefined?1:sh.zoom;if(!(cdNum(z)&&z>=D.zoom[0]&&z<=D.zoom[1]))E('E-check',qid,`${where}.zoom outside ${D.zoom[0]}–${D.zoom[1]}`);
   const c=sh.cut;if(c!==undefined&&c!==null&&!(typeof c==='object'&&['x','y'].includes(c.axis)&&cdNum(c.at)&&c.at>=-0.9&&c.at<=0.9&&typeof c.on==='boolean'))E('E-check',qid,`${where}.cut must be {axis x|y, at −0.9…0.9, on}`);
-  else if(c&&S&&S.cut&&S.cut.pair>0&&(c.axis!=='x'||c.at!==0||Object.keys(c).some(k=>!['axis','at','on'].includes(k))))E('E-check',qid,`${where}.cut in a pair-cut scene: only {axis x, at 0, on}`);   // V5c
+  else if(c&&S&&S.cut&&S.cut.pair>0&&(c.axis!=='x'||c.at!==0||Object.keys(c).some(k=>!['axis','at','on','slab_mm'].includes(k))))E('E-check',qid,`${where}.cut in a pair-cut scene: only {axis x, at 0, on, slab_mm}`);   // V5c
   else if(c!==undefined&&c!==null&&'slab_mm' in c&&!(cdNum(c.slab_mm)&&c.slab_mm>=0.002&&c.slab_mm<=0.5&&c.axis==='x'))E('E-check',qid,`${where}.cut.slab_mm must be 0.002–0.5 on a cross-section (axis x)`);
   const ly=sh.layers;if(ly!==undefined&&ly!==null){if(typeof ly!=='object'||Array.isArray(ly)||Object.values(ly).some(v=>typeof v!=='boolean'))E('E-check',qid,`${where}.layers must map layer ids to true/false`);
     else if(S){const ids=new Set((S.layers||[]).map(l=>l.id));for(const k of Object.keys(ly))if(!ids.has(k))E('E-drill',qid,`${where}.layers: ${k} is not a layer of ${S.id}`);}}}

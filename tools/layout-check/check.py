@@ -9,6 +9,7 @@ L1F: + D-053 fold (Check hides the card text; Read again ends the run unscored),
     V3 (D-075): the trace drill on E05.01.03 at 5 classes × 100/125 % — the marked cell on the stage and clear of the overlays at its start and end,
     its label shown, ▶ steps over the path's keys to the endoderm, the stamp unmasked, the right answer scores; reduced-motion Play steps key to key;
     rotate mid-drill keeps the day.
+    V5c part 2: the in-app tests also run on a 3D scene page, so the engine tests are no longer skipped (the report counts them).
     U2 part 2 (D-087): + real-tablet sizes where the window is smaller than the screen (system bars, page zoom, split screen; `screen` emulated, so
     the class must come from the screen's short side), + 150 % / 200 % text, + the six new in-app audit checks (ctrl-overlap, ring-touch, pill-wrap,
     slider-label, stage-collide, no-scroll-cue; V5a part 2: slider-crowd, label-clip (viewer screens re-audited with the stage top scrolled under the header)); --selftest runs each against its v18 case (must fail) and its v19 case (must pass).
@@ -101,6 +102,24 @@ def screen_of(w, h):
         if (rw, rh) == (w, h):
             return sw, sh
     return None
+
+
+TEST_SCENE = "sc-E00.01.04"   # EDIT (V5c part 2): the scene the in-app tests run on — its engine tests need this scene loaded
+
+
+async def scene_tests(browser, base):
+    """V5c part 2: appTests() skips its 3D engine tests while no scene is open, so run it on a scene page too. → (all results, how many are engine-only).
+    On a page of its own: the screens of the matrix keep their order and state."""
+    ctx = await browser.new_context(viewport={"width": 1280, "height": 800})
+    page = await ctx.new_page()
+    await page.goto(f"{base}?test=1&debug=0#today")
+    await page.wait_for_function("window.BOOTED && MAPD && (MAPD.M || MAPD.err)", timeout=40000)
+    flat = await page.evaluate("SC.mod ? null : appTests()")
+    await page.evaluate(f"location.hash='#scene={TEST_SCENE}'")
+    await page.wait_for_function(f"window.VW_READY===true && ROUTE.id==='{TEST_SCENE}' && !!SC.mod && !!SC.loaded['{TEST_SCENE}']", timeout=60000)
+    full = await page.evaluate("appTests()")
+    await ctx.close()
+    return full, len(full) - len(flat) if flat is not None else 0
 
 
 def viewports(preview):
@@ -213,7 +232,7 @@ async def run(a):
                                 await page.wait_for_function(f"window.ST_READY==={json.dumps(route)}", timeout=40000)
                         if route.startswith(("cards", "card=", "deck")):   # L1: cards loaded + drawn; a card also waits for its inline 3D
                             await page.wait_for_function(f"window.LN_READY==={json.dumps(route.split('&')[0] if route.startswith('card=') else route.split('=')[0] if route.startswith('deck') else route)}", timeout=20000)
-                            if route.startswith("card=") and "E06" not in route.split("&")[0]:   # no-scene cards (D-058) have no 3D to wait for
+                            if route.startswith("card=") and route.split("&")[0] != "card=E06.00.01":   # the one no-scene card in SCREENS (D-058) has no 3D to wait for; other Ch 6 cards do since V5a + V5c
                                 await page.wait_for_function("window.VW_READY===true", timeout=30000)
                                 await page.wait_for_timeout(80)
                             if "lesson=" in route:   # L2: the lesson bar is drawn
@@ -342,7 +361,19 @@ async def run(a):
                             await page.screenshot(path=str(path))
                             shots.setdefault(cls + " dark", []).append((f"{w}×{h} {sname}", path))
                     if report["tests"] is None:
-                        report["tests"] = await page.evaluate("appTests()")
+                        report["tests"] = await page.evaluate("appTests()")   # as before, on the last screen of the first size (state left by every screen)
+                        try:
+                            full, n3d = await scene_tests(browser, base)
+                        except Exception as e:   # the run goes on and still writes its report; the issue below fails it (G-Eng)
+                            full, n3d = [], 0
+                            print(f"[tests] scene page stopped: {type(e).__name__}: {str(e)[:200]}", flush=True)
+                        have = {t["name"] for t in report["tests"]}   # one line per test: one that passed here but fails on the scene page fails
+                        bad = {t["name"]: t for t in full if not t["ok"]}
+                        report["tests"] = [bad.get(t["name"], t) for t in report["tests"]] + [t for t in full if t["name"] not in have]
+                        report["tests3d"] = n3d
+                        if n3d < 1:
+                            report["issues"].append({"kind": "app-test", "what": "the 3D engine tests did not run on the scene page", "at": "?test=1"})
+                        print(f"[tests] {sum(t['ok'] for t in report['tests'])}/{len(report['tests'])} in-app tests, {n3d} of them 3D engine tests", flush=True)
                     await ctx.close()
         # rotate keeps place (§8a rule 2): phone portrait → landscape → portrait on a concept + scrolled chapter
         ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
@@ -1356,6 +1387,12 @@ async def v6_flows(browser, base, report):
     await page.goto(f"{base}?test=1&debug=0#scene=sc-E08.04.02"); await page.wait_for_function(READY, timeout=30000)
     b = lambda act, lid: f"#vw [data-vw={act}][data-l={lid}]"
     s0, e0 = await page.evaluate(LV), await page.evaluate(ENG)
+    async def spoken(want):   # the live line is emptied, then written 30 ms later; a CPU-only rebuild can hold that back (V5c full run: 80 ms was too short), so wait for the words, up to 3 s
+        try:
+            await page.wait_for_function(f"document.querySelector('#vwLive').textContent.includes({json.dumps(want)})", timeout=3000)
+        except Exception:
+            pass   # not said: the check below fails
+        return await page.evaluate("document.querySelector('#vwLive').textContent")
     names = await page.evaluate("[...document.querySelectorAll('#vw [role=switch]')].map(x=>x.getAttribute('aria-label')||x.textContent.trim())")
     ok("every switch is a role=switch with its own name", "Syncytium: see-through" in names and "Syncytium: show" in names and len(set(names)) == len(names), names)
     await page.focus(b("see", "syncytium")); await page.keyboard.press("Space"); s1, e1 = await page.evaluate(LV), await page.evaluate(ENG)
@@ -1363,8 +1400,7 @@ async def v6_flows(browser, base, report):
     await page.click(b("show", "syncytium")); s2, e2 = await page.evaluate(LV), await page.evaluate(ENG)
     await page.click(b("show", "syncytium")); s3 = await page.evaluate(LV)
     ok("Show off hides it, Show on brings back see-through", s2["syncytium"] == "000" and e2["on"]["syncytium"] is False and s3 == s1, [s2, s3])
-    await page.click(b("focus", "cyto")); s4 = await page.evaluate(LV); h4 = await page.evaluate("document.querySelector('#vwLayHint').textContent"); await page.wait_for_timeout(80)
-    say = await page.evaluate("document.querySelector('#vwLive').textContent")
+    await page.click(b("focus", "cyto")); s4 = await page.evaluate(LV); h4 = await page.evaluate("document.querySelector('#vwLayHint').textContent"); say = await spoken("in focus")
     ok("a tap on a name: that layer solid, the others see-through, said aloud", s4["cyto"] == "101" and all(v == "011" for k, v in s4.items() if k != "cyto") and "in focus" in h4 and "in focus" in say, [s4, h4, say])
     await page.evaluate("render()"); await page.wait_for_function(READY, timeout=30000)
     ok("focus survives a re-render (rotate, theme)", await page.evaluate(LV) == s4)
@@ -1375,9 +1411,9 @@ async def v6_flows(browser, base, report):
     ok("the same name again = back to the view before", await page.evaluate(LV) == s1, await page.evaluate(LV))
     await page.click(b("focus", "core")); await page.click("#vw [data-vw=lreset]"); s5, e5 = await page.evaluate(LV), await page.evaluate(ENG)
     ok("Reset layers = the scene's own start values", s5 == s0 and e5["op"] == {} and e5["on"] == e0["on"], [s5, e5])
-    await page.click(b("show", "core")); await page.click(b("see", "core")); await page.wait_for_timeout(80); say = await page.evaluate("document.querySelector('#vwLive').textContent")
+    await page.click(b("show", "core")); await page.click(b("see", "core")); say = await spoken("shown, see-through")
     ok("See-through on a hidden layer says that it also shows it", "shown, see-through" in say, say)
-    await page.click(b("focus", "cyto")); await page.click(b("see", "core")); await page.wait_for_timeout(80); say = await page.evaluate("document.querySelector('#vwLive').textContent")
+    await page.click(b("focus", "cyto")); await page.click(b("see", "core")); say = await spoken("Focus off")
     ok("a switch that ends the focus says so", say == "Focus off", say)
     mz = await page.evaluate("(()=>{const L=()=>[...document.querySelectorAll('#vw [data-lr] button')].map(x=>x.getAttribute('aria-checked')||x.getAttribute('aria-pressed')).join(),a=L()+JSON.stringify(SC.eng.state().opac);SC.meas=1;document.querySelectorAll('#vw [data-lr] button').forEach(x=>x.click());SC.meas=0;return a===L()+JSON.stringify(SC.eng.state().opac)})()")
     ok("layer taps are ignored while Measure runs", mz)
@@ -1658,7 +1694,7 @@ def write_md(r, out, nvp, themes, texts, screens):
     ok_tests = sum(t["ok"] for t in r["tests"] or [])
     lines = [f"# Layout check — {r['started']}", "",
              f"{nvp} viewports × {len(themes)} themes × {len(texts)} text sizes × {len(screens)} screens = {len(r['runs'])} checks.",
-             f"In-app tests: {ok_tests}/{len(r['tests'] or [])} · rotate: {sum(x['ok'] for x in r['rotate'])}/{len(r['rotate'])} · flows: {sum(x['ok'] for x in r.get('flows', []))}/{len(r.get('flows', []))} · colour re-checks: {sum(c['ok'] for c in r['colours'])}/{len(r['colours'])}",
+             f"In-app tests: {ok_tests}/{len(r['tests'] or [])} ({r.get('tests3d', 0)} of them 3D engine tests) · rotate: {sum(x['ok'] for x in r['rotate'])}/{len(r['rotate'])} · flows: {sum(x['ok'] for x in r.get('flows', []))}/{len(r.get('flows', []))} · colour re-checks: {sum(c['ok'] for c in r['colours'])}/{len(r['colours'])}",
              "", "**Issues:** " + (", ".join(f"{k} {v}" for k, v in sorted(kinds.items())) if kinds else "none ✅"), ""]
     for i in r["issues"][:200]:
         lines.append(f"- `{i['kind']}` {i['what']} — {i['at']}")

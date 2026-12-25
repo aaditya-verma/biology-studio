@@ -10,6 +10,7 @@
    a trace drill names it (state.trace), over the tissue, ctx fill + accent ring (B3), at least min_px on screen.
    V5a (D-125 d, D-130): `loft` part — closed section outlines keyed by day, eased point by point, extruded along a straight path into a slab
    (loftShapes(), shared with the tests; scene-check mirrors it); spaces (draw:false) are anchors only. stampOf() reads fetal keys (stage null + week, D-125 b).
+   V5c part 2: a `tracer` in a neural scene rides one somite pair's level — traceNeuroPos(); scene-check + card-check mirror its places (TRACE_NEURO).
    V5a part 2 (D-125 f): a `tracer` in a loft scene (no disc) rides a loft outline's anchor — traceLoftPos(); scene-check + card-check mirror it.
    V5b (D-125 e, D-143): segment mode — a layer token `s-<organ>-<seg>` reads --s-<organ>-<seg>(-edge, -text) off the stage and its pattern from the
    organ's segments.json entry (S._organ, attached by the viewer); `sac` part — the loft outline format in the cut plane [x, z], each outline revolved
@@ -573,13 +574,27 @@ export function traceLoftPos(scene, loft, k, day) {   // → [y, z] (units) or n
   const ol = (loft.outlines || []).find(o => o.id === k.in), pts = ol && loftShapeAt(scene, ol, day); if (!pts) return null;
   const [y, z] = loftAnchor(pts, typeof k.at === 'number' ? k.at : (ol.anchor ?? 'centroid')); return [k.y < 0 ? -y : y, z];
 }
+/* In a `neural` scene (V5c part 2): the cell belongs to one somite pair (`pair`, the scene's cut pair) and `in` names a place at that level. x = share of
+   the head-side half of the block's length (0 = the cut face, 1 = its front end), y = the side (< 0 = right). Read at the current day, so it rides the closing. */
+export const TRACE_NEURO = ['tube-roof', 'beside-tube', 'somite-front'];
+export function traceNeuroPos(scene, part, k, day) {   // → [x, y, z] (units, whole-view place) or null while that pair is not formed
+  const st = neuroState(scene, day), i = part.pair; if (!(i >= 1) || st.pairs < i) return null;
+  const so = somiteAt(st, i), sec = neuralSection(st, st.sOf(so.x)); if (!sec) return null;
+  const mid = (sec.ext + so.y - so.ry) / 2, [y, z] = { 'tube-roof': [0, sec.top - sec.t / 2], 'beside-tube': [mid, sec.top * 0.55], 'somite-front': [so.y - so.ry * 0.35, so.z - so.rz * 0.35] }[k.in] || [0, sec.top];
+  return [so.x + Math.max(0, k.x) * so.hx, k.y < 0 ? -y : y, z];
+}
 export function traceAt(scene, id, day) {
   const part = scene.parts.find(p => p.kind === 'tracer' && p.id === id), disc = scene.parts.find(p => p.kind === 'disc');
   const loft = disc ? null : scene.parts.find(p => p.kind === 'loft');
-  if (!part || !(disc || loft) || !(part.path || []).length) return null;
+  const neuro = !disc && !loft && scene.parts.some(p => p.kind === 'neural');
+  if (!part || !(disc || loft || neuro) || !(part.path || []).length) return null;
   const P = part.path, d = Math.max(P[0].day, Math.min(P[P.length - 1].day, day));
   let i = 0; while (i < P.length - 2 && d > P[i + 1].day) i++;
   const a = P[i], b = P[Math.min(i + 1, P.length - 1)], span = b.day - a.day, t = span > 0 ? smooth((d - a.day) / span) : 0;
+  if (neuro) {
+    const A = traceNeuroPos(scene, part, a, day), B = traceNeuroPos(scene, part, b, day); if (!A || !B) return null;
+    return { x: lerp(A[0], B[0], t), y: lerp(A[1], B[1], t), z: lerp(A[2], B[2], t), fx: lerp(a.x, b.x, t), fy: lerp(a.y, b.y, t), in: t < 0.5 ? a.in : b.in, a: a.in, b: b.in, t, end: P[P.length - 1].in, neuro: true };
+  }
   if (loft) {
     const A = traceLoftPos(scene, loft, a, day), B = traceLoftPos(scene, loft, b, day), Q = A || B, R = B || A; if (!Q) return null;
     const half = (loft.path && loft.path.length_mm || 0.1) / scene.units.mm_per_unit / 2, fx = lerp(a.x, b.x, t);
@@ -752,6 +767,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       } else if (part.kind === 'tracer') {
         if (V.trace !== part.id) continue;   // drill-only (spec §5 drill layers): the path is the answer, so never in Try it or stills
         const at = traceAt(S, part.id, V.day); if (!at) continue;
+        const tc = at.neuro && neuroCut(S, u); if (tc) { at.x -= tc.x0; at.z -= 0.35; }   // V5c part 2: the same shift as the cut tissue (above)
         const r = (part.radius_mm || 0.006) / u, g = new THREE.Group(); g.position.set(at.x, at.y, at.z);
         const fillM = mat(part.layer).clone(); Object.assign(fillM, { transparent: true, opacity: 1, depthTest: false, depthWrite: false, side: THREE.FrontSide });   // over the tissue: it never hides inside a layer; transparent pass, so it draws after the translucent epiblast (G-Art)
         const ringM = new THREE.MeshBasicMaterial({ color: new THREE.Color(V.T.accent.edge), side: THREE.BackSide, transparent: true, opacity: 1, depthTest: false, depthWrite: false });   // inverted hull = the accent ring (B3: a ring, never a fill)
@@ -875,7 +891,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       if (v == null) delete V.opac[id]; else V.opac[id] = v; disposeMats(); build(); kick(); },   // V4: per-layer See-through / Solid (null = the scene's own value)
     setLayer(id, on) { V.layersOn[id] = on; for (const o of V.objs) if (o.userData.layer === id) o.visible = on; if (V.cells.length) build(); kick(); },   // loose cells: a solid skin shown or hidden changes how they are drawn
     setCut(c) { Object.assign(V.cut, c); build(); kick(); },
-    view(az, el, zoom) { if (az != null) V.az = az; if (el != null) V.el = Math.max(-89, Math.min(89, el)); if (zoom != null) V.zoom = Math.max(0.35, Math.min(10, zoom)); if (!V.scene || !V.scene.parts.every(p => p.kind === 'neural' || p.kind === 'somites')) build(); kick(); },   // V5c: those two parts look the same from everywhere, so a camera move needs no rebuild
+    view(az, el, zoom) { if (az != null) V.az = az; if (el != null) V.el = Math.max(-89, Math.min(89, el)); if (zoom != null) V.zoom = Math.max(0.35, Math.min(10, zoom)); if (!V.scene || !V.scene.parts.every(p => ['neural', 'somites', 'tracer'].includes(p.kind))) build(); kick(); },   // V5c: those parts look the same from everywhere, so a camera move needs no rebuild
     orbitBy(dAz, dEl) { V.az += dAz; V.el = Math.max(-89, Math.min(89, V.el + dEl)); kick(); api.rebuildSoon(); },
     rebuildSoon() { clearTimeout(V.rb); V.rb = setTimeout(() => { build(); kick(); }, 120); },   // rim-facing anchors follow the camera
     zoomBy(f) { V.zoom = Math.max(0.35, Math.min(10, V.zoom * f)); kick(); },

@@ -158,6 +158,32 @@
    "answer": 2,
    "why": "Crest that travels under the skin makes pigment cells; the others come from crest that goes deeper.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "trace",
+   "prompt": "Follow the marked cell in this slice across the trunk. Where does it end up?",
+   "tracer": "t-crest",
+   "show": {
+    "day": 28,
+    "view": "face",
+    "cut": {
+     "axis": "x",
+     "at": 0,
+     "on": true
+    }
+   },
+   "ends": "somite-front",
+   "options": [
+    "In the neural tube (the big ring)",
+    "In a somite (block beside the tube)",
+    "In the notochord (rod under the tube)",
+    "Just under the skin (top layer)"
+   ],
+   "answer": 1,
+   "alt": "The cell starts at the top of the closed tube. It slips out, moves down through the gap beside the tube, then turns outward into the paired block next to it.",
+   "why": "This trunk crest cell leaves the top of the closed tube and takes the deeper (ventral) route. It enters the front half of the somite, the block beside the tube. Cells on this route make nerve clusters (ganglia), nerve-wrapping cells (Schwann cells) and more.",
+   "tests": "objective"
   }
  ],
  "adult": "Crest cells become pigment cells, nerve clusters (ganglia), nerve-wrapping cells (Schwann cells) and the inner adrenal gland (adrenal medulla) [f3,f8].",
@@ -195,8 +221,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -211,6 +237,7 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
     "m1": "ok",
     "m2": "ok",
     "r1": "ok",
@@ -218,14 +245,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
+   "notes": "Round 2: the skin route is now a real rival, so the 3D decides. Options and why are in plain words."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -269,14 +296,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
+   "notes": "Round 2: other lines identical to HEAD. 'Just under the skin' is the real other route, but this cell drops beside the tube and turns into the somite well below the skin, so q4 has one answer."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5c part 2 G-Art + G-A11y reviewer agent (round 3)",
+   "date": "25 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -284,7 +311,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "Options wrap at 125%, none cut. Optional: the alt's 'paired block next to it' is now close to the option 'block beside the tube'; accepted, the path is the content of this drill."
   }
  },
  "log": [
@@ -442,6 +469,15 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "V5c part 2: Try it = sc-E06.01.02 (day 28) + 3D drill q4 trace; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5c cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.01.02",
+  "day": 28
+ }
 }

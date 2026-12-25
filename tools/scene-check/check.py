@@ -35,6 +35,7 @@ LOFT_PATHS = {"straight"}   # EDIT (V5a): "curved" (fold_head / fold_tail) comes
 MAX_TOGGLE_LAYERS = 8   # D-125 g (D-113 Layers sheet on a phone)
 LOFT_SECTION = (0.15, 1.15)   # section width / stamp size allowed in a scene with no disc (spec §9)
 TRACE_IN = {"epiblast", "streak", "mesoderm", "endoderm"}   # EDIT (V3): where a marked cell can be (spec §6 tracer)
+TRACE_NEURO = ["tube-roof", "beside-tube", "somite-front"]   # EDIT (V5c part 2): places in a neural scene, in the order of the ventral route — mirror of TRACE_NEURO in src/js/14-scene3d.mjs
 TRACE_STEP = 0.05   # days between path samples
 DISC_PIECES = {"epiblast", "hypoblast", "mesoderm", "endoderm", "streak", "node"}
 PARAMS = {"length_units": (1e-6, 1e4), "width_ratio": (0.05, 1), "pear": (0, 0.6), "tip_frac": (0, 1), "meso": (0, 1), "endo": (0, 1),
@@ -391,7 +392,47 @@ def check_tracer_loft(S, p, loft, lo, hi, err, say):
     say(f"tracer {tid}: {len(P)} keys on the loft, {n} samples inside")
 
 
-def check_tracer(S, p, disc, layer_by_id, lo, hi, err, say, loft=None):
+def check_tracer_neuro(S, p, err, say):
+    """V5c part 2: a marked crest cell in a neural scene. It belongs to one somite pair (the scene's cut pair), starts in the tube's roof, moves
+    only onward along the ventral route, and — sampled every 0.05 day — the pair is formed and the tube shut at that level the whole time
+    (trunk crest leaves after closure: E06.01)."""
+    tid, P, i = str(p.get("id", "")), p["path"], p.get("pair")
+    if not (isinstance(i, int) and not isinstance(i, bool) and 1 <= i <= 35):
+        err(f"tracer {tid}: pair 1–35 needed (the somite pair whose level it rides)")
+        return
+    cp = (S.get("cut") or {}).get("pair")
+    if cp and cp != i:
+        err(f"tracer {tid}: pair {i} is not the cut's pair {cp} (the cell would sit off the face)")
+    bad = [q for q in P if q.get("in") not in TRACE_NEURO]
+    for q in bad:
+        err(f"tracer {tid}: day {q['day']}: in `{q.get('in')}` not one of {' '.join(TRACE_NEURO)}")
+    if any(q["x"] < 0 for q in P):
+        err(f"tracer {tid}: x must be 0–1 in a neural scene (the front half of the pair, behind the cut face)")
+    if bad:
+        return
+    if P[0]["in"] != "tube-roof":
+        err(f"tracer {tid}: the path must start in the tube-roof (crest comes from the edges of the folds)")
+    if any(TRACE_NEURO.index(b["in"]) < TRACE_NEURO.index(a["in"]) for a, b in zip(P, P[1:])):
+        err(f"tracer {tid}: the path turns back")
+    if not (any(q.get("kind") == "neural" for q in S["parts"]) and any(q.get("kind") == "somites" for q in S["parts"])):
+        err(f"tracer {tid}: a neural scene's tracer needs its somites part")
+        return
+    d, n = P[0]["day"], 0
+    while d <= P[-1]["day"] + 1e-9:
+        st = neuro_state(S, d)
+        s = st["px"](i) / st["L"] + 0.5
+        if st["pairs"] < i:
+            err(f"tracer {tid}: day {round(d, 2)}: pair {i} is not formed yet")
+            return
+        if not any(a <= s <= b for a, b in st["J"]):
+            err(f"tracer {tid}: day {round(d, 2)}: the tube is still open at pair {i} (trunk crest leaves after closure)")
+            return
+        n += 1
+        d += TRACE_STEP
+    say(f"tracer {tid}: {len(P)} keys at pair {i}, {n} samples beside a closed tube")
+
+
+def check_tracer(S, p, disc, layer_by_id, lo, hi, err, say, loft=None, neuro=False):
     tid = str(p.get("id", ""))
     if not re.match(r"^t-[a-z0-9-]+$", tid):
         err(f"tracer {tid}: id must be t-<lower-case letters, digits, dashes>")
@@ -423,12 +464,16 @@ def check_tracer(S, p, disc, layer_by_id, lo, hi, err, say, loft=None):
         prev = d
         if not lo - 1e-9 <= d <= hi + 1e-9:
             err(f"tracer {tid}: path day {d} outside the scene's days {lo}–{hi}")
-        if loft is None and q.get("in") not in TRACE_IN:
+        if loft is None and not neuro and q.get("in") not in TRACE_IN:
             err(f"tracer {tid}: day {d}: in `{q.get('in')}` not one of {' '.join(sorted(TRACE_IN))}")
         for ax in ("x", "y"):
             if not (isinstance(q.get(ax), (int, float)) and -1 <= q[ax] <= 1):
                 err(f"tracer {tid}: day {d}: {ax} must be −1…1 (share of the half-length / half-width)")
     if any(not isinstance(q.get(ax), (int, float)) for q in P for ax in ("x", "y")):
+        return
+    if neuro:
+        if all(P[i + 1]["day"] > P[i]["day"] for i in range(len(P) - 1)):
+            check_tracer_neuro(S, p, err, say)
         return
     if loft is not None and not disc:
         if all(P[i + 1]["day"] > P[i]["day"] for i in range(len(P) - 1)):
@@ -836,15 +881,16 @@ def check_scene(path, S, concepts, dbg):
             before = [q for q in S["parts"][:S["parts"].index(p)] if q.get("kind") == "disc"]
             lofts = [q for q in S["parts"][:S["parts"].index(p)] if q.get("kind") == "loft"]
             any_disc = any(q.get("kind") == "disc" for q in S["parts"])
+            neuros = not any_disc and not lofts and any(q.get("kind") == "neural" for q in S["parts"][:S["parts"].index(p)])
             if any_disc and not before:
                 err("tracer: needs a disc part before it (a scene with a disc traces on the disc)")
             elif not any_disc and not lofts and any(q.get("kind") == "sac" for q in S["parts"]):
                 err("tracer: a scene with only sac parts cannot carry a tracer (spec §9)")
-            elif not before and not lofts:
+            elif not before and not lofts and not neuros:
                 err("tracer: needs a disc or a loft part before it (it reads the outline, layer depths and streak — or the loft's outlines)")
             tracer_ids.append(p.get("id"))
             anchors.add("tracer-" + str(p.get("id")))
-            check_tracer(S, p, before[0] if before else None, layer_by_id, lo, hi, err, say, loft=None if any_disc else (lofts[0] if lofts else None))
+            check_tracer(S, p, before[0] if before else None, layer_by_id, lo, hi, err, say, loft=None if any_disc else (lofts[0] if lofts else None), neuro=neuros)
         elif k == "loft":
             new = check_loft(S, p, layer_ids, drill_layers, anchors, err, say)
             anchors |= new
@@ -1160,6 +1206,15 @@ def selftest(book):
         ("gap past the head end", lambda S: day(S, 28).update(gap_at=0.9, gap_len=0.24), "inside a closed stretch"),
         ("gap where the tube is still open", lambda S: day(S, 22).update(gap_at=0.25, gap_len=0.05), "inside a closed stretch"),
         ("unknown piece", lambda S: part(S, "neural")["layers"].__setitem__("brain", "neural"), "unknown piece"),
+        # V5c part 2: the marked crest cell
+        ("crest tracer at another pair", lambda S: part(S, "tracer").__setitem__("pair", 12), "not the cut's pair"),
+        ("crest tracer without a pair", lambda S: part(S, "tracer").pop("pair"), "pair 1–35 needed"),
+        ("crest tracer in an unknown place", lambda S: part(S, "tracer")["path"][-1].__setitem__("in", "endoderm"), "not one of tube-roof"),
+        ("crest tracer that starts outside the tube", lambda S: part(S, "tracer")["path"][0].__setitem__("in", "beside-tube"), "must start in the tube-roof"),
+        ("crest tracer that turns back", lambda S: part(S, "tracer")["path"][-1].__setitem__("in", "tube-roof"), "turns back"),
+        ("crest tracer before the tube shuts", lambda S: part(S, "tracer")["path"][0].__setitem__("day", 22.6), "still open at pair"),
+        ("crest tracer before its pair", lambda S: part(S, "tracer")["path"][0].__setitem__("day", 21), "not formed yet"),
+        ("crest tracer in front of the cut face", lambda S: part(S, "tracer")["path"][0].__setitem__("x", -0.5), "x must be 0–1"),
     ]
     for name, f, want in neuro_cases:
         S = json.loads(S5)

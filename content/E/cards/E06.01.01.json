@@ -127,6 +127,43 @@
    "answer": 1,
    "why": "They bind and block BMP4, so the ectoderm keeps its default neural fate.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "label",
+   "prompt": "Label this slice across the back: the tissue that sends the signal, and the two things the top layer becomes.",
+   "show": {
+    "day": 18,
+    "view": "face",
+    "cut": {
+     "axis": "x",
+     "at": 0,
+     "on": true
+    }
+   },
+   "pins": [
+    {
+     "at": "notochord-cut",
+     "answer": 2
+    },
+    {
+     "at": "surface-cut",
+     "answer": 1
+    },
+    {
+     "at": "neural-cut",
+     "answer": 0
+    }
+   ],
+   "options": [
+    "Neural plate",
+    "Future skin (epidermis)",
+    "Notochord",
+    "Endoderm"
+   ],
+   "alt": "Day 18 slice across the back. Pin 1: a small round rod in the midline. Pin 2: the thin outer part of the top layer. Pin 3: the thick middle part of the top layer, right above the rod.",
+   "why": "The rod is the notochord. The top layer right above it has thickened into the neural plate. Further out, BMP4 is not blocked, so the top layer (surface ectoderm) stays thin and becomes skin (epidermis).",
+   "tests": "objective"
   }
  ],
  "adult": "The neural plate goes on to build the brain and spinal cord [f1].",
@@ -163,8 +200,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Learn reviewer agent (round 4)",
+   "date": "25 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -179,20 +216,21 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
     "m1": "ok",
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
+   "notes": "Round 2: the skin label is now a term the card teaches, and the three pins read clearly on a phone."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Sci reviewer agent (round 4)",
+   "date": "25 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -230,14 +268,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
+   "notes": "Round 2: body, facts and other lines still identical to HEAD. q4 now says 'Future skin (epidermis)', which fits f2; one true answer per pin."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5c part 2 G-Art + G-A11y reviewer agent (round 3)",
+   "date": "25 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -245,7 +283,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "Longest option fits its select at 360x640 125% (202 of 238 px); each select drops under its pin name."
   }
  },
  "log": [
@@ -368,6 +406,15 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "V5c part 2: Try it = sc-E06.01.02 (day 18) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5c cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.01.02",
+  "day": 18
+ }
 }

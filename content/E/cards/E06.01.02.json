@@ -11,8 +11,8 @@
   "text": "Describe how the flat neural plate becomes a closed tube."
  },
  "body": {
-  "general": "How does a flat sheet roll itself into a tube? This process, neurulation, rolls the flat neural plate into the neural tube [f1]. First the plate grows longer as its cells crowd toward the midline [f2]. Its edges rise as ridges, the neural folds, with a groove between them [f3]. The folds first meet in the future neck, beside the fifth somite [f4]. Somites are paired blocks of tissue beside the tube [f9]. From there the seam zips toward head and tail [f4]. For a while each end stays open; these openings are the neuropores [f5].",
-  "mbbs": "Neurulation converts the neural plate into the neural tube [f1]. The plate lengthens by convergent extension, with cells moving toward the midline [f2]. Planar cell polarity signalling drives this lengthening [f2]. Its lateral edges rise as neural folds around a midline neural groove, around days 19–20 [f3]. The folds first fuse in the future neck, at about the fifth somite pair [f4]. Somites are paired blocks of paraxial mesoderm beside the tube [f9]. Fusion then proceeds both cranially and caudally, like a zip [f4]. Until closure is complete, the tube opens to the amniotic cavity through the cranial and caudal neuropores [f5]."
+  "general": "How does a flat sheet roll itself into a tube? Neurulation rolls the flat neural plate into the neural tube [f1]. First the plate lengthens as cells crowd toward the midline [f2]. Its edges rise as ridges, the neural folds, with a groove between them [f3]. They first meet in the future neck, beside the fifth somite [f4]. Somites are paired blocks beside the tube [f9]. From there the seam zips toward head and tail [f4]. A second seam runs back from the front end to meet it [f6]. Until closed, the open ends are the neuropores [f5].",
+  "mbbs": "Neurulation converts the neural plate into the neural tube [f1]. The plate lengthens by convergent extension, with cells moving toward the midline [f2]. Planar cell polarity signalling drives this lengthening [f2]. Its lateral edges rise as neural folds around a midline neural groove, around days 19–20 [f3]. The folds first fuse in the future neck, at about the fifth somite pair [f4]. Somites are paired blocks of paraxial mesoderm beside the tube [f9]. Fusion then proceeds both cranially and caudally, like a zip [f4]. A second fusion site, at the front of the forebrain, zips caudally only [f6]. Until closure is complete, the tube opens to the amniotic cavity through the cranial and caudal neuropores [f5]."
  },
  "facts": [
   {
@@ -61,14 +61,24 @@
   },
   {
    "id": "f6",
-   "text": "A human embryo study found a second fusion site at the front of the forebrain, which zips backward only.",
-   "cite": "· R05l",
-   "mark": "✚",
-   "where": "more"
+   "text": "A second meeting point, at the front of the forebrain, zips backward only.",
+   "cite": "E18.00 · R05l",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-079",
+   "note": "R05l: 98 human embryos; second site β in the forebrain, spreading backward only"
+  },
+  {
+   "id": "f10",
+   "text": "Langman has this second site zipping both forward and backward. The card follows a study of human embryos instead.",
+   "cite": "E18.00 · R05l",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-079"
   },
   {
    "id": "f8",
-   "text": "The same study found no convincing sign of the mouse's extra fusion sites in humans; others dispute this.",
+   "text": "One human embryo study found no convincing sign of the mouse's extra fusion sites in humans; others dispute this.",
    "cite": "· R05l",
    "mark": "✚",
    "where": "more"
@@ -143,6 +153,116 @@
    "answer": 0,
    "why": "The neuropores are the two ends of the tube, at head and tail, still open while the rest closes.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "frames",
+   "prompt": "These slices are all taken at the same level of the back. Put them in the order they happen.",
+   "options": [
+    {
+     "text": "The thick middle part of the top layer lies almost flat.",
+     "show": {
+      "day": 18,
+      "view": "face",
+      "cut": {
+       "axis": "x",
+       "at": 0,
+       "on": true,
+       "slab_mm": 0.02
+      },
+      "zoom": 1.6
+     }
+    },
+    {
+     "text": "Two raised edges stand up, with an open valley between them.",
+     "show": {
+      "day": 22,
+      "view": "face",
+      "cut": {
+       "axis": "x",
+       "at": 0,
+       "on": true,
+       "slab_mm": 0.02
+      },
+      "zoom": 1.6
+     }
+    },
+    {
+     "text": "A closed ring lies under a thin, unbroken top layer.",
+     "show": {
+      "day": 28,
+      "view": "face",
+      "cut": {
+       "axis": "x",
+       "at": 0,
+       "on": true,
+       "slab_mm": 0.02
+      },
+      "zoom": 1.6
+     }
+    }
+   ],
+   "why": "The flat neural plate comes first. Its edges rise as neural folds around the neural groove, then the folds join and leave a closed neural tube under the thin top layer (surface ectoderm).",
+   "tests": "objective"
+  },
+  {
+   "id": "q5",
+   "type": "folded",
+   "prompt": "These slices show the same level on different days. Is the neural tube closed there?",
+   "options": [
+    "Closed",
+    "Still open"
+   ],
+   "items": [
+    {
+     "show": {
+      "day": 22,
+      "view": "face",
+      "cut": {
+       "axis": "x",
+       "at": 0,
+       "on": true,
+       "slab_mm": 0.02
+      },
+      "zoom": 1.6
+     },
+     "answer": 1,
+     "text": "A deep valley with high raised edges, and a clear gap between them at the top."
+    },
+    {
+     "show": {
+      "day": 24,
+      "view": "face",
+      "cut": {
+       "axis": "x",
+       "at": 0,
+       "on": true,
+       "slab_mm": 0.02
+      },
+      "zoom": 1.6
+     },
+     "answer": 0,
+     "text": "A complete ring, with the thin top layer running unbroken above it."
+    },
+    {
+     "show": {
+      "day": 20,
+      "view": "face",
+      "cut": {
+       "axis": "x",
+       "at": 0,
+       "on": true,
+       "slab_mm": 0.02
+      },
+      "zoom": 1.6
+     },
+     "answer": 1,
+     "text": "A shallow valley with low edges, and nothing across the top."
+    }
+   ],
+   "why": "The tube is closed once the folds have joined and the thin top layer (surface ectoderm) runs unbroken above it. Closure reaches each level at its own time, because the seam zips along from where the folds first met.",
+   "tests": "objective",
+   "refutes": "m1"
   }
  ],
  "adult": "The neural tube becomes the brain and spinal cord [f1].",
@@ -180,8 +300,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Learn reviewer agent (round 3)",
+   "date": "25 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -196,20 +316,22 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
+    "q5": "ok",
     "m1": "ok",
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
+   "notes": "Round 3: surface ectoderm is now glossed in both why lines. The day-22 stills show a clear open valley on a phone, and General is 90 words and flows well."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5c part 2 G-Sci reviewer agent (round 3)",
+   "date": "25 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -227,6 +349,7 @@
     "body.general.6": "ok",
     "body.general.7": "ok",
     "body.general.8": "ok",
+    "body.general.9": "ok",
     "body.mbbs.1": "ok",
     "body.mbbs.2": "ok",
     "body.mbbs.3": "ok",
@@ -235,6 +358,7 @@
     "body.mbbs.6": "ok",
     "body.mbbs.7": "ok",
     "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
     "f1": "ok",
     "f2": "ok",
     "f3": "ok",
@@ -242,6 +366,7 @@
     "f5": "ok",
     "f9": "ok",
     "f6": "ok",
+    "f10": "ok",
     "f8": "ok",
     "f7": "ok",
     "m1": "ok",
@@ -250,14 +375,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
+   "notes": "Round 2: body and facts as passed in round 1 (f6, f8, f10 checked against Langman ch 18 and the R05l abstract). The thin-slab stills show the cut face alone: open on days 18, 20 and 22, closed on 24 and 28. Day 22 is the right day to keep."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5c part 2 G-Art + G-A11y reviewer agent (round 3)",
+   "date": "25 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -265,7 +390,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "M5 fixed: no picture text repeats an option."
   }
  },
  "log": [
@@ -448,6 +573,15 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "V5c part 2: Try it = sc-E06.01.02 (day 22) + 3D drill q4 frames, q5 folded; f6 follows the owner's pick D-079 (d) (⚑, second site in the body), f10 = the book's version in More (D-124); status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5c cards + drills"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.01.02",
+  "day": 22
+ }
 }

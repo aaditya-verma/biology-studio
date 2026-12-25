@@ -27,6 +27,7 @@ VERBS = ["explain", "describe", "identify", "label", "locate", "order", "compare
 SPATIAL = {"identify", "label", "locate", "order"}
 TYPES = ["mcq", "order", "rotate", "day", "frames", "label", "folded", "trace"]   # card-spec §2a (V2 drills, D-054; trace V3, D-075)
 TRACE_IN = ("epiblast", "streak", "mesoderm", "endoderm")   # where a tracer path can end (scene-spec §6 tracer)
+TRACE_NEURO = ["tube-roof", "beside-tube", "somite-front"]   # … in a neural scene (V5c part 2) — mirror of TRACE_NEURO in src/js/14-scene3d.mjs
 SPATIAL_TYPES = {"order", "frames", "label", "rotate"}
 DRILL = {"alt_words": 40, "frame_words": 25, "tol": (10, 45), "tol_default": 25, "zoom": (0.5, 6), "pins": (2, 4), "items": (2, 5), "label_words": 3}
 BUDGET = {"general": 90, "school": 110, "neet": 140, "mbbs": 160, "pg": 200}
@@ -444,7 +445,9 @@ def loft_ids(S):
     if any(p.get("kind") == "disc" for p in parts):
         return None
     L = next((p for p in parts if p.get("kind") == "loft"), None)
-    return [str(o.get("id")) for o in L.get("outlines", []) if isinstance(o, dict)] if L else None
+    if L:
+        return [str(o.get("id")) for o in L.get("outlines", []) if isinstance(o, dict)]
+    return TRACE_NEURO if any(p.get("kind") == "neural" for p in parts) else None   # V5c part 2: a neural scene's own places
 
 
 def view_angle(a1, e1, a2, e2):
@@ -495,8 +498,8 @@ def show_rules(sh, S, qid, E, where="show"):
     c = sh.get("cut")
     if c is not None and not (isinstance(c, dict) and c.get("axis") in ("x", "y") and num(c.get("at")) and -0.9 <= c["at"] <= 0.9 and isinstance(c.get("on"), bool)):
         E("E-check", qid, f"{where}.cut must be {{axis x|y, at −0.9…0.9, on}}")
-    elif c and S and (S.get("cut") or {}).get("pair") and (c["axis"] != "x" or c["at"] != 0 or set(c) - {"axis", "at", "on"}):   # V5c
-        E("E-check", qid, f"{where}.cut in a pair-cut scene: only {{axis x, at 0, on}}")
+    elif c and S and (S.get("cut") or {}).get("pair") and (c["axis"] != "x" or c["at"] != 0 or set(c) - {"axis", "at", "on", "slab_mm"}):   # V5c
+        E("E-check", qid, f"{where}.cut in a pair-cut scene: only {{axis x, at 0, on, slab_mm}}")
     elif c is not None and "slab_mm" in c and not (num(c["slab_mm"]) and 0.002 <= c["slab_mm"] <= 0.5 and c.get("axis") == "x"):
         E("E-check", qid, f"{where}.cut.slab_mm must be 0.002–0.5 on a cross-section (axis x)")
     ly = sh.get("layers")

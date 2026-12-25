@@ -863,7 +863,7 @@ html.dev-d .tr-dk-cols{columns:3}
 .vw.drill .vw-giz{top:8px;right:8px;left:auto;bottom:auto}
 .vw.drill .vw-disc,.vw.drill .vw-stamp{max-width:calc(100% - 112px)}
 .vw.drill .vw-stamp{font-size:var(--fs-xs)}   /* L1F: one line beside the gizmo on a 360 px phone, so the top band stays free for pins + labels */   /* the notes plate stops short of the gizmo */
-html .vw.drill:not(.dt-day) .vw-disc{top:auto;bottom:10px;max-width:calc(100% - 130px)}   /* drills: the notes plate sits bottom-left (free once the gizmo moves), so pins on the top layer stay clear */
+html .vw.drill .vw-disc{top:auto;bottom:10px;max-width:calc(100% - 130px)}   /* drills: the notes plate sits bottom-left (free once the gizmo moves), so pins on the top layer stay clear */
 /* phone landscape: while a drill is open the 3D column is sticky and exactly one screen tall, so the stage stays beside the selects (G-Art, G-A11y) */
 html.dev-pl .ln-media:has(.ln-try.drill) .ln-watch,html.dev-pl .ln-try.drill>.row{display:none}   /* drills: the gizmo moves top-right, clear of the ruler + pins (G-Art) */
 .vw-turn{gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
@@ -945,6 +945,9 @@ html.dev-pl #vwFull{width:var(--tap);padding:0;justify-content:center}
 html.dev-pl .vw.drill .vw-turn{flex-wrap:nowrap;gap:4px;margin-top:0}
 html.dev-pl .vw.drill .vw-turn .btn.sm{padding-left:10px;padding-right:10px;white-space:nowrap}
 html.dev-pl .vw.drill .vw-panel{padding-top:6px;padding-bottom:6px}
+/* V5c: the trace drill has a turn row AND a day row. Phone landscape: slider + ◀ ▶ Play share one row, so the stage keeps its height; a 360 px phone: the slider gets its own row (≥ 44 px at big text) */
+html.dev-pl .vw.dt-trace .vw-day{flex-wrap:nowrap;margin-top:4px;padding-top:4px} html.dev-pl .vw.dt-trace .vw-day>.vw-range{order:0;flex:1 1 0}
+@media (max-width:380px){html.dev-p .vw.dt-trace .vw-day{flex-wrap:wrap;row-gap:0} html.dev-p .vw.dt-trace .vw-day>.vw-range{order:-1;flex:1 1 100%}}
 html.dev-pl #vwFull .vf-t,html.dev-pl .vw.drill .vw-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* phone landscape: Watch it ('Coming soon' until L3) is left out so the stage gets the height (design plan §2) */
 html.dev-pl .ln-try>.row{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the Try it heading stays for screen readers */
 html.dev-pl .vw.inl .vw-head,html.dev-pl .vw-inl-act .xs,html.dev-pl .ln-try .row .xs,html.dev-pl .ln-watch .xs{display:none}
@@ -1357,7 +1360,7 @@ html.dev-pl .mv-bloomw{max-width:min(480px,calc(100dvh - var(--top-h) - 24px))}
 .mv-side{display:none}
 .mv-cf{margin:4px 0 0;flex-wrap:wrap;border-radius:var(--r-in)}
 .mv-cols{display:flex;justify-content:space-between;margin:6px 0 0}
-.mv-sky{position:relative;height:calc(var(--rows) * 6.4rem);min-height:7.5rem;margin:6px 0 3.4rem}   /* room under the last row for a 3-line label */
+.mv-sky{position:relative;height:calc(var(--rows) * 7.4rem);min-height:7.5rem;margin:6px 0 3.4rem}   /* a row holds the star + a 4-line label (V5c); room under the last row for a 3-line label */
 .mv-sky>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mv-sky .k1{stroke:var(--line-strong);stroke-width:2;vector-effect:non-scaling-stroke}
 .mv-sky .k2{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.6}

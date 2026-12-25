@@ -48,7 +48,7 @@ Sources: R08 NMHM stage table (lengths, both age columns, features; fetched 19 N
 - The plate lengthens by convergent extension — cells crowd in toward the midline — driven by planar cell polarity signalling. `[E06.01]` **✔** (+ R05w: PCP gene VANGL1 mutations in human NTD families — see E06.01.07)
 - Its edges rise as neural folds around a central neural groove. `[E06.01 · R06 CS9]` **✔✔** (book figure days 19–20; R06 CS9 neural folds, 19–21 d)
 - The folds first meet at the neck (about the 5th somite) and the seam zips both toward the head and toward the tail. `[E06.01 · R05l, R08 CS10]` **✔✔** (R05l: first fusion site "α" in the hindbrain region, near the hindbrain–neck junction, spreading both ways; R08 CS10 "neural folds begin to fuse")
-- ✚ Human embryos have a **second** fusion site at the front of the forebrain ("β") that zips backward only; R05l found no convincing evidence of the mouse's multiple sites in humans (variable extra points at CS10) — others dispute this. `[R05l]` **✚** (More / Tier D, "beyond Langman"; scene follows the book: one start point)
+- ✚ Human embryos have a **second** fusion site at the front of the forebrain ("β") that zips backward only; R05l found no convincing evidence of the mouse's multiple sites in humans (variable extra points at CS10) — others dispute this. `[R05l]` **✚** (More / Tier D, "beyond Langman"; scene sc-E06.01.02 draws it, backward only, from day 24: D-079 d, D-155)
 - While closing, the tube opens to the amniotic cavity at both ends through the cranial and caudal neuropores. `[E06.01 · R05l]` **✔✔**
 
 ### E06.01.03 Neuropores close · AN79.3

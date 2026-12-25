@@ -47,7 +47,7 @@ def scene():
         days.append({f: k[f] for f in ("day", "stage", "size_mm", "cite", "mark", "fit_mm")} | {"params": params})
     lab = lambda layer, at, text, d0, d1, pr: {"layer": layer, "at": at, "text": text, "days": [d0, d1], "priority": pr}
     return {
-        "spec": 1, "id": "sc-E06.01.02", "version": 1, "book": "E",
+        "spec": 1, "id": "sc-E06.01.02", "version": 2, "book": "E",
         "cards": ["E06.01.02", "E06.01.01", "E06.01.03", "E06.01.04", "E06.02.02", "E06.02.04"],
         "title": "Plate to tube",
         "summary": "The back of the embryo from above, days 18–30: the neural plate folds and joins into the neural tube, while pairs of somites line up beside it.",
@@ -61,12 +61,16 @@ def scene():
             {"id": "sclerotome", "token": "meso", "label": "Sclerotome"},
             {"id": "endoderm", "token": "endo", "label": "Endoderm"},
             {"id": "crest", "token": "crest", "label": "Neural crest cells"},
+            {"id": "tracer", "token": "ctx", "ring": True, "drill": True, "label": "Marked cell"},   # drill-only (V5c part 2, card E06.01.04)
         ],
         "parts": [
             {"kind": "neural", "layers": {"neural": "neural", "surface": "surface", "notochord": "notochord", "endoderm": "endoderm", "crest": "crest"},
              "site_pair": 5, "site_min_pairs": 5, "second_min_pairs": 14, "thick": 0.5, "zone": 2.6, "skin_gap": 0.6, "noto_radius": 0.22, "endo_z": -1.2, "hinge": 0.5,
              "rings": 84, "crest_cells": 2, "crest_from_pair": 8, "crest_lag": 6, "crest_radius": 0.17, "crest_min_px": 7, "crest_every": 4, "crest_start_day": 27},
             {"kind": "somites", "layers": {"somites": "somites", "sclerotome": "sclerotome"}, "gap": 0.5, "start_day": 19, "split": [6, 24], "cells": 12, "cell_radius": 0.13},
+            # one trunk crest cell on the ventral route, at the cut pair; the days between leaving and arriving are illustrative (no source dates them)
+            {"kind": "tracer", "id": "t-crest", "layer": "tracer", "pair": CUT_PAIR, "radius_mm": 0.017, "min_px": 8, "disclaimer": "marked cell drawn larger; its days are illustrative",
+             "path": [{"day": 28, "x": 0.3, "y": 1, "in": "tube-roof"}, {"day": 29, "x": 0.3, "y": 1, "in": "beside-tube"}, {"day": 30, "x": 0.3, "y": 1, "in": "somite-front"}]},
         ],
         "labels": [
             lab("neural", "neural", "Neural plate", 18, 19.5, 1),
@@ -93,6 +97,7 @@ def scene():
             lab("somites", "dermomyotome", "Dermomyotome", 26, 30, 2),
             lab("sclerotome", "sclerotome-cut", "Sclerotome", 26, 30, 2),
             lab("crest", "crest-cut", "Neural crest cells", 27, 30, 2),
+            lab("tracer", "tracer-t-crest", "Marked cell", 28, 30, 1),
             lab("notochord", "notochord-cut", "Notochord", 18, 30, 3),
             lab("surface", "surface-cut", "Surface ectoderm", 18, 30, 4),
             lab("endoderm", "endoderm-cut", "Endoderm", 18, 30, 5),
@@ -102,7 +107,7 @@ def scene():
             {"text": "The plate grows longer and narrower because its cells crowd in toward the midline.", "cite": "E06.01", "mark": "✔"},
             {"text": "Its edges rise as neural folds, with the neural groove between them.", "cite": "E06.01 · R06 CS9", "mark": "✔✔"},
             {"text": "The folds first join in the neck region, level with about the fifth somite pair, and the join runs on toward the head and toward the tail.", "cite": "E06.01 · R05l, R06 CS10", "mark": "✔✔"},
-            {"text": "A second join starts at the front of the forebrain and runs backwards only. Sources differ on its direction; we follow the one that studied human embryos. It is drawn from 14 pairs of somites, about day 24.",
+            {"text": "A second join starts at the front of the forebrain and runs backwards only. Sources differ on its direction; we follow the one that studied human embryos. Its day is our reading: we draw it from 14 pairs of somites, about day 24, when the front end starts to close.",
              "cite": "E06.01, E18.00 · R05l, R06 CS11, R05qi", "mark": "⚑"},
             {"text": "The open ends are the neuropores. The head one shuts at about day 25, the tail one at about day 28.", "cite": "E06.01, E06.06 Tbl 6.4 · R06 CS11, CS12", "mark": "✔✔"},
             {"text": "Once closed, the tube has a broad head end with the brain swellings and a narrow part behind it, the future spinal cord.", "cite": "E06.01", "mark": "✔"},
