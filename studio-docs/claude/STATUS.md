@@ -6,6 +6,7 @@
 - Build lock: free (released by Bio · Fix · Look and act together, 26 Dec 2026, 04:56 IST, before CI green — owner order)
 
 ## Now
+- **S1E08 Weeks 3 to 8: rough cuts and finished-look stills (S1E08V)** (26 Dec 2026): General 3:10 and Short 0:51 with a scratch voice, and 30 stills. G-Sci, G-Story, G-Art, G-A11y pass. **Yours: T38**, both rough cuts on the phone, ~5 min. Final voice and finals not started: S1E08R waits for S1E07R.
 - **App v61 — look and act together (LAT, D-161, D-163)** (26 Dec 2026): a 3D view, picture or diagram now stays on screen with the buttons that act on it. Tablet landscape: 3D beside the question, both in view. Portrait: 3D pinned above the question. In the 3D tab the Layers, Labels, View and About controls are a sheet under the scene that you can drag or fold; on a phone it opens folded. *Try it* fills its panel, pins stay clear of the testing box, and the testing box is one line until tapped. In the video player a question now sits beside the video (sideways) or under it (portrait) and never covers it. The layout check now fails if this breaks. G-Eng, G-A11y, G-Art pass (fresh reviewers). **Your turn: T37** (~8 min, tablet, then 1 min phone).
 - **App v60 — the diaphragm and the growth strip, in 3D (V5e part 1, D-162)** (25 Dec): 3D › *The diaphragm from below* and *From flat disc to baby*. The diaphragm is seen from below: the two canals are open at days 32–46, closed at day 49, then muscle fills the rim; a switch shows where a hernia can form. The growth strip shows one body from day 21 to birth, each with its size. Play now takes at most 8 seconds between two ages, in every scene. G-Sci, G-Eng and G-A11y pass; G-Art passes the pictures and waits only for your phone speed. **Your turn: T36** (~6 min, phone; step 1 first). **Next on the lock:** V5e part 2, `Bio · Build · V5e cards + drills`, then LAT.
 - **App v59 — the body folds: 3D scene + questions on three Ch 6 cards (V5d, D-157, D-160)** (25 Dec): 3D › *The body folds*, days 18 to 35, and five questions: put the days in order, which day is this, label the gut, wide open or by a thin duct, label the liver cords and lung buds. Phones zoom in on the slice, and an answer never hides its own dot at normal text size. All five gates pass; your tablet ran the scene at 60 fps. You passed the scene (T35, 25 Dec). In tablet landscape a drill and its question still need a scroll: that is the next small fix (LAT). **Next on the lock:** V5e, `Bio · Build · V5e growth strip`.
@@ -48,15 +49,15 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 26 Dec; order fixed, dates move):
-- Lock: V5e [Code] ~26 Dec next → CB3 [Code] ~26 Dec → MBL [Code] ~29 Dec → LOO [Code] ~30 Dec
-- GPU: S1E08V [Code] ~27 Dec next → S1E11V [Code] ~27 Dec → S1E13V [Code] ~28 Dec → S1E15V [Code] ~29 Dec
-- You (no lock): H1·T5 [Cowork] ~26 Dec now → H2·T10 [Cowork] ~26 Dec now → K1·T2 [Cowork] ~26 Dec now → +9 more now → GATE [Cowork] ~31 Dec next → S1E05P [Cowork] ~3 Jan → S1E02P [Cowork] ~3 Jan → S1E04P [Cowork] ~4 Jan
+- Lock: V5e [Code] ~26 Dec next → CB3 [Code] ~26 Dec → MBL [Code] ~28 Dec → LOO [Code] ~29 Dec
+- GPU: S1E11V [Code] ~27 Dec next → S1E13V [Code] ~27 Dec → S1E15V [Code] ~28 Dec → S1E05V [Code] ~3 Jan
+- You (no lock): H1·T5 [Cowork] ~26 Dec now → H2·T10 [Cowork] ~26 Dec now → K1·T2 [Cowork] ~26 Dec now → +10 more now → GATE [Cowork] ~31 Dec next → S1E05P [Cowork] ~3 Jan → S1E02P [Cowork] ~3 Jan → S1E04P [Cowork] ~4 Jan
 - Critical path: GATE (ends ~31 Dec)
 - Your inputs first: T2 (unblocks 111) · T5 (unblocks 111) · M1.q4 (unblocks 75)
 - Professor (optional, 7): H2b.q1 · K1.q1 · XR11B1.q4
-- Run in: V5e → Code (takes the build lock: changes app or tools, runs the checks, pushes) · S1E08V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Run in: V5e → Code (takes the build lock: changes app or tools, runs the checks, pushes) · S1E11V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
 - Lock: free
 <!-- /next:auto -->
 1. Lock lane: **V5e part 2** `Bio · Build · V5e cards + drills` (Ready prompt — V5e cards + drills, master plan §13). **C3A → C3B → C3C** (cards) after GATE.
-2. GPU lane: **S1E08V** next (S1E03V and S1E03R are done); never two GPU steps at once.
+2. GPU lane: **S1E11V** next (S1E08V is built, at owner check T38; S1E03V and S1E03R are done); never two GPU steps at once.
 3. No lane: **S1E04P** `Bio · Episode · S1E04 script` (Cowork; prompt in Studio home `handoff\s1e02\README.md`).
