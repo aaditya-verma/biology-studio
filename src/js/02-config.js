@@ -38,7 +38,7 @@ const CONFIG={
     still:{w:360,h:240}, tolDefault:25,       // EDIT (V2): drill stills (px), rotate tolerance when a card sets none (card-spec §2a)
     budget:{phoneTris:150000,phoneFps:30},    // H8 until Measured
     scaleSteps:[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100],   // mm — scale bar picks the largest that fits 130 px (V5b: µm membrane + cm fetal scenes)
-    secPerDay:2.5,                            // Play speed (full motion)
+    secPerDay:2.5, stepMaxSec:8,              // Play speed (full motion); V5e: no step between two key days takes longer than stepMaxSec (months of growth would run for minutes)
     stepMs:1600,                              // Play with reduced motion: jump key to key
     pan:{minIn:0.2, dbl:2, keyPx:40, sayMs:700},   // EDIT (VPZ, D-136): ≥ minIn of the model's screen box stays on the stage · double-tap on the model zooms ×dbl about it · Shift+arrows move keyPx · 'View moved' said once the moving stops for sayMs
     tweenMs:450,                              // view preset camera move (0 with reduced motion)

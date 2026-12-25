@@ -215,16 +215,18 @@ function sceneAnchors(S){const out=new Set();
     else if(k==='ruler')out.add('ruler');
     else if(k==='tracer')out.add('tracer-'+p.id);
     else if(k==='loft'||k==='sac')(p.outlines||[]).forEach(o=>out.add(String(o.id)));
+    else if(k==='form')(p.tubes||[]).forEach(t=>out.add(String(t.id)));   // V5e
+    else if(k==='levels')['levels-start','levels-now'].forEach(x=>out.add(x));
     else if(k==='neural'||k==='somites')for(const [l,A] of Object.entries(NEURO_ANCHORS[k]))if((p.layers||{})[l])A.forEach(x=>out.add(x));}   // V5a part 2: loft outline ids (pieces + spaces), scene-spec §7; V5b: sac outlines too
   return out;}
 /* loftPresent: does loft outline `id` have a shape on `day`? (= loftShapeAt() in 14-scene3d.mjs; = loft_present() in card-check) — null: not a loft outline */
-function loftPresent(S,id,day){for(const p of S.parts||[]){if(p.kind!=='loft'&&p.kind!=='sac')continue;   // V5b: sac outlines ease the same way
-    const ol=(p.outlines||[]).find(o=>o.id===id);if(!ol)continue;
+function loftPresent(S,id,day){for(const p of S.parts||[]){if(p.kind==='levels'&&/^levels-(start|now)$/.test(id))return !(Array.isArray(p.days)&&cdNum(day)&&(day<p.days[0]-1e-9||day>p.days[1]+1e-9));if(!['loft','sac','form'].includes(p.kind))continue;   // V5b: sac outlines ease the same way
+    const ol=(p.outlines||p.tubes||[]).find(o=>o.id===id);if(!ol)continue;   // V5e: a form's tubes come and go the same way
     if(Array.isArray(ol.days)&&cdNum(day)&&(day<ol.days[0]-1e-9||day>ol.days[1]+1e-9))return false;   // V5d: drawn on these days only
     const K=ol.keys||{},days=(S.days||[]).map(k=>k.day).filter(cdNum);if(!days.length||!cdNum(day))return null;
     const at=d=>{let v;for(const kd of days){if(kd>d+1e-9)break;if(Object.prototype.hasOwnProperty.call(K,String(kd)))v=K[String(kd)];}return v||null;};
     const lo=days.filter(kd=>kd<=day+1e-9),hi=days.filter(kd=>kd>day+1e-9),a=lo.length?lo[lo.length-1]:days[0],b=hi.length?hi[0]:days[days.length-1];
-    let u=b===a?0:(day-a)/(b-a);u=u*u*(3-2*u);const A=at(a),B=at(b);if(A&&B)return true;const k=A?1-u:u;return !!(A||B)&&k>=0.02;}
+    let u=b===a?0:(day-a)/(b-a);const w=(ol.step||{})[String(b)];if(w)u=Math.max(0,Math.min(1,(u-w[0])/(w[1]-w[0])));u=u*u*(3-2*u);const A=at(a),B=at(b);if(A&&B)return true;const k=A?1-u:u;return !!(A||B)&&k>=0.02;}
   return null;}
 /* loftIds: the loft's outline ids when the scene has no disc (a tracer rides a loft outline, scene-spec §6) — else null */
 function loftIds(S){const P=S?S.parts||[]:[];if(P.some(p=>p.kind==='disc'))return null;const L=P.find(p=>p.kind==='loft');return L?(L.outlines||[]).map(o=>String(o.id)):P.some(p=>p.kind==='neural')?CARD_RULES.traceNeuro:null;}   // V5c part 2: a neural scene's own places

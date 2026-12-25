@@ -18,6 +18,7 @@ Exit code 1 on any error. Writes out/scene-check/report.md. Owner doc: docs/scen
 import argparse, json, math, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import form   # V5e: the form part's tubes (mirror of formTubes / tubeRings)  # noqa: E402
 import curved   # V5d: the curved loft's path maths (mirror of pathAt / curvedShapes in 14-scene3d.mjs)  # noqa: E402
 for _f in (sys.stdout, sys.stderr):   # Windows consoles default to cp1252; output prints → − ✔
     if hasattr(_f, "reconfigure"): _f.reconfigure(encoding="utf-8")
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # EDIT: allowed values (keep in step with docs/scene-spec.md)
 TOKENS = {"epi", "hypo", "ecto", "meso", "endo", "crest", "ctx", "guide"}   # no "accent": never a fill (B3) — use "ring": true (D-036)
 MARKS = {"✔✔", "✔", "⚑", "✚", "≈"}
-KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft", "sac", "villi", "neural", "somites", "mark"}   # V5b: sac + villi; V5c: neural + somites; V5d: mark
+KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft", "sac", "villi", "neural", "somites", "mark", "form", "levels"}   # V5b: sac + villi; V5c: neural + somites; V5d: mark; V5e: form + levels
 SAC_SIZE = (0.7, 1.3)   # V5b: the `size: true` outline's longest extent / stamp size (spec §9)
 VILLI_TREE_MAX, VILLI_TRIS = 500, {"tuft": 60, "tree": 152}   # V5b part 2: trees per part; triangles per instance (treeGeo / tuftGeo in 14-scene3d.mjs)
 VILLI_TRI_MAX = 120000   # all villi parts together at the densest key (H8: 150k scene cap)
@@ -35,6 +36,10 @@ VILLI_MAX = 1200   # V5b: tufts per villi part at the densest key (H8: ≈ 60 tr
 SEGMENTS_FILE = ROOT / "content" / "E" / "segments.json"
 LOFT_PATHS = {"straight", "curved"}   # curved = V5d (check_curved)
 CURVED_SIZE = (0.85, 1.15)   # V5d: longest extent of a curved loft's `size: true` outlines / stamp size at every key (spec §9)
+FORM_SIZE = (0.88, 1.12)   # V5e: longest extent of a form's `size: true` tubes / stamp size, at every key and halfway between (spec §9)
+FORM_TRI_MAX = 120000   # V5e: triangles of all form tubes (H8: 150k scene cap)
+LOFT_FIELDS = {"id", "layer", "keys", "cap", "surround", "rise_mm", "rim_mm", "days", "step", "fuse", "mirror", "draw", "anchor"}   # V5e: fields of a straight loft's outline (spec §6)
+LEVELS_MAX = 40   # V5e: names on a levels ladder
 CURVED_STEP = 0.1   # V5d: how finely the eased shapes between two keys are sampled
 MAX_TOGGLE_LAYERS = 8   # D-125 g (D-113 Layers sheet on a phone)
 LOFT_SECTION = (0.15, 1.15)   # section width / stamp size allowed in a scene with no disc (spec §9)
@@ -43,7 +48,8 @@ TRACE_NEURO = ["tube-roof", "beside-tube", "somite-front"]   # EDIT (V5c part 2)
 TRACE_STEP = 0.05   # days between path samples
 DISC_PIECES = {"epiblast", "hypoblast", "mesoderm", "endoderm", "streak", "node"}
 PARAMS = {"length_units": (1e-6, 1e4), "width_ratio": (0.05, 1), "pear": (0, 0.6), "tip_frac": (0, 1), "meso": (0, 1), "endo": (0, 1),
-          "streak_scale": (0.5, 4), "noto": (0, 1), "noto_plate": (0, 1), "noto_rod": (0, 1)}   # EDIT: allowed ranges (spec §6)
+          "streak_scale": (0.5, 4), "noto": (0, 1), "noto_plate": (0, 1), "noto_rod": (0, 1),
+          "turn": (-180, 180), "lift": (-1, 1), "level": (0, 40)}   # V5e: form (degrees, body lengths) + levels (index in `names`)   # EDIT: allowed ranges (spec §6)
 NOTO_PIECES = {"notochord", "prechordal"}
 NOTO_ANCHORS = {"noto-cord", "noto-plate", "notochord", "prechordal"}
 ID_RE = re.compile(r"^sc-(?:[A-Z]\d\d\.\d\d\.\d\d|S\d+E\d\d-\d\d)$")
@@ -253,10 +259,28 @@ def check_loft(S, p, layer_ids, drill_layers, other_anchors, err, say):
             err(f"loft outline `{oid}`: surround must be true or false (spec §6)")
         if "rise_mm" in ol and (sac or not (isinstance(ol["rise_mm"], (int, float)) and ol["rise_mm"] >= 0)):
             err(f"loft outline `{oid}`: rise_mm must be ≥ 0, on a loft only")
+        if "rim_mm" in ol and (sac or not (isinstance(ol["rim_mm"], (int, float)) and ol["rim_mm"] > 0)):   # V5e
+            err(f"loft outline `{oid}`: rim_mm must be > 0, on a loft only")
+        if "rim_mm" in ol and ol.get("draw") is False:
+            err(f"loft outline `{oid}`: rim_mm on an outline that is not drawn")
+        if not sac and set(ol) - LOFT_FIELDS:
+            err(f"loft outline `{oid}`: unknown field(s) {', '.join(sorted(set(ol) - LOFT_FIELDS))}")
+        if ol.get("fuse") is True and not any(isinstance(q, list) and q and isinstance(q[0], (int, float)) and abs(q[0]) < 1e-3 for P in (ol.get("keys") or {}).values() if isinstance(P, list) for q in P):
+            err(f"loft outline `{oid}`: fuse needs an outline that reaches the midline (y = 0)")
         if ol.get("layer") not in layer_ids:
             err(f"loft outline `{oid}`: layer `{ol.get('layer')}` not in layers")
         if ol.get("layer") in drill_layers:
             err(f"loft outline `{oid}`: drill-only layer `{ol.get('layer')}`")
+        if "days" in ol:   # V5e: drawn on these days only
+            dd = ol["days"]
+            if not (isinstance(dd, list) and len(dd) == 2 and all(isinstance(v, (int, float)) for v in dd) and kdays and min(kdays) <= dd[0] < dd[1] <= max(kdays)):
+                err(f"loft outline `{oid}`: days must be [from, to] inside the scene's days")
+        if "step" in ol:   # V5e: the share of the step into a key in which this outline changes
+            sp = ol["step"]
+            if sac or not (isinstance(sp, dict) and sp and all(d in {js_day(k) for k in kdays[1:]} and isinstance(w, list) and len(w) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in w) and 0 <= w[0] < w[1] <= 1 for d, w in sp.items())):
+                err(f"loft outline `{oid}`: step must be {{key day: [from, to]}} with 0 ≤ from < to ≤ 1, on a loft only")
+        if "fuse" in ol and (sac or not isinstance(ol["fuse"], bool) or not ol.get("mirror")):
+            err(f"loft outline `{oid}`: fuse must be true/false, on a mirrored loft outline")
         for f in ("mirror", "draw"):
             if f in ol and not isinstance(ol[f], bool):
                 err(f"loft outline `{oid}`: {f} must be true/false")
@@ -305,6 +329,8 @@ def check_loft(S, p, layer_ids, drill_layers, other_anchors, err, say):
                     if not simple_polygon(M):
                         err(f"loft outline `{oid}`: crosses itself between day {d0} and {d1} (at {u:.2f} of the step)")
                         break
+    if any("rim_mm" in o for o in p.get("outlines") or []) and sum("rim_mm" in o for q in S["parts"] if q.get("kind") == "loft" for o in q.get("outlines") or [] if isinstance(o, dict)) > 1:   # V5e (B3: one "look here")
+        err("loft: rim_mm on one outline only, one per scene")
     if len(ids) != len(set(ids)):
         err("loft: outline ids repeat")
     say(f"{p.get('kind')}: {len(ids)} outlines")
@@ -461,7 +487,13 @@ def tracer_where(S, disc, day, fx, fy):
 
 def loft_shape_at(S, ol, day):
     """Mirror of loftShapeAt() (14-scene3d.mjs): the eased outline [[y, z] …] at a day, or None when absent."""
+    if ol.get("days") and not ol["days"][0] - 1e-9 <= day <= ol["days"][1] + 1e-9:   # V5e: drawn on these days only
+        return None
     a, b, u, _ = key_state(S, day)
+    w = (ol.get("step") or {}).get(js_day(b["day"]))
+    if w and b["day"] > a["day"]:   # V5e (spec §6 `step`): changes only in that share of the step
+        lin = (max(a["day"], min(b["day"], day)) - a["day"]) / (b["day"] - a["day"])
+        u = _smooth(max(0.0, min(1.0, (lin - w[0]) / (w[1] - w[0]))))
     K = ol.get("keys") or {}
     def at(d):
         v = None
@@ -664,6 +696,113 @@ def check_sized(K, outlines, mm, has_drawn, err, say):
         say(f"day {kk['day']}: sized outline {ext:.2f} mm · cited {want} mm")
 
 
+def check_form(S, p, layer_ids, drill_layers, other_anchors, err, say):
+    """V5e form part (spec §6): tapered tubes in body lengths; returns the tube ids (its anchors)."""
+    K = [k for k in S["days"] if isinstance(k.get("day"), (int, float)) and isinstance(k.get("size_mm"), (int, float))]
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    if set(p) - {"kind", "tubes"}:
+        err(f"form: unknown field(s) {', '.join(sorted(set(p) - {'kind', 'tubes'}))}")
+    if sum(q.get("kind") == "form" for q in S["parts"]) > 1:
+        err("form: one per scene")
+    tubes, kd, bad, ids = p.get("tubes"), {js_day(k["day"]) for k in K}, False, []
+    if not (isinstance(tubes, list) and tubes and all(isinstance(t, dict) and isinstance(t.get("keys"), dict) for t in tubes)):
+        err("form: tubes [{id, layer, keys}] needed")
+        return set()
+    if not all(isinstance(t.get("id"), str) and isinstance(t.get("layer"), str) for t in tubes):
+        err("form: every tube needs a text id and layer")
+        return {t["id"] for t in tubes if isinstance(t.get("id"), str)}
+    if not (num(S["units"].get("mm_per_unit")) and S["units"]["mm_per_unit"] > 0 and all(k["size_mm"] > 0 for k in K)):
+        err("form: units.mm_per_unit and every size_mm must be > 0")
+        return {t["id"] for t in tubes}
+    for t in tubes:
+        i = t.get("id")
+        ids.append(i)
+        say(f"form tube {i}")
+        if set(t) - {"id", "layer", "mirror", "across", "anchor", "size", "fine", "keys"}:
+            err(f"form tube `{i}`: unknown field(s) {', '.join(sorted(set(t) - {'id', 'layer', 'mirror', 'across', 'anchor', 'size', 'fine', 'keys'}))}")
+        if not re.match(r"^[a-z][a-z0-9-]*$", str(i)) or i in other_anchors or i == "ruler":
+            err(f"form tube `{i}`: id must be lower-case letters, digits, dashes, and no other anchor")
+        if t.get("layer") not in layer_ids or t.get("layer") in drill_layers:
+            err(f"form tube `{i}`: layer `{t.get('layer')}` not in layers, or drill-only")
+        if t.get("across", "y") not in ("x", "y", "z"):
+            err(f"form tube `{i}`: across must be x, y or z"); bad = True
+        if not (num(t.get("anchor", 0.5)) and 0 <= t.get("anchor", 0.5) <= 1) or any(f in t and not isinstance(t[f], bool) for f in ("mirror", "size", "fine")):
+            err(f"form tube `{i}`: anchor 0–1, mirror, size and fine true/false")
+        n = set()
+        for d, P in t["keys"].items():
+            if d not in kd:
+                err(f"form tube `{i}`: key `{d}` is not a scene key day (written as the engine reads it)"); bad = True
+            if P is None:
+                continue
+            if not (isinstance(P, list) and len(P) >= 2 and all(isinstance(q, list) and len(q) == 5 and all(num(v) for v in q) and q[3] > 0 and q[4] > 0 for q in P)):
+                err(f"form tube `{i}` day {d}: ≥ 2 points [front, left, up, a > 0, b > 0]"); bad = True
+                continue
+            n.add(len(P))
+            if any(math.dist(q[:3], r[:3]) < 1e-6 for q, r in zip(P, P[1:])):
+                err(f"form tube `{i}` day {d}: two neighbouring points lie on one spot"); bad = True
+            if any(max(abs(v) for v in q[:3]) > 1.2 for q in P):
+                err(f"form tube `{i}` day {d}: a point lies more than 1.2 body lengths out (points are in body lengths)")
+        if len(n) != 1:
+            err(f"form tube `{i}`: {'never present' if not n else 'point counts differ between keys ' + str(sorted(n))}"); bad = True
+    if len(ids) != len(set(ids)):
+        err("form: tube ids repeat")
+    if not any(t.get("size") is True for t in tubes):
+        err("form: mark the tube(s) the stamp size measures `size: true` (spec §9)"); bad = True
+    if bad or len(K) != len(S["days"]):
+        return {i for i in ids if i}
+    mm, tri = S["units"]["mm_per_unit"], 0
+    for a, b in zip(K, K[1:] + [None]):
+        for x in [a["day"]] + ([(a["day"] + b["day"]) / 2] if b else []):
+            now = form.tubes(S, p, x)
+            for t in now:
+                R = form.rings(t["pts"], t["across"], t["fine"])
+                if any(r["bad"] for r in R):
+                    err(f"form tube `{t['id']}` day {x}: runs along its own `across` axis ({t['across']}) — pick another one"); break
+            tri = max(tri, sum((2 if t["mirror"] else 1) * 2 * (form.FINE["seg"] if t["fine"] else form.SEG) * len(form.rings(t["pts"], t["across"], t["fine"])) for t in now))
+            want, ext = key_size(S, x), form.extent(S, p, x) * mm
+            if not FORM_SIZE[0] <= ext / want <= FORM_SIZE[1]:
+                err(f"day {x}: body {ext:.2f} mm is {ext / want:.0%} of the stamp {want:.2f} mm (allowed {FORM_SIZE[0]:.0%}–{FORM_SIZE[1]:.0%})")
+            say(f"day {x}: body {ext:.2f} mm · stamp {want:.2f} mm")
+    if tri > FORM_TRI_MAX:
+        err(f"form: ≈ {tri / 1000:.0f}k triangles > {FORM_TRI_MAX // 1000}k (H8)")
+    return {i for i in ids if i}
+
+
+def key_size(S, day):
+    a, b, u, _ = key_state(S, day)
+    return _lerp(a["size_mm"], b["size_mm"], u)
+
+
+def check_levels(S, p, layer_ids, drill_layers, mm, err):
+    """V5e levels part (spec §6): a ladder of backbone levels sliding past a slice."""
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    want = {"kind", "layer", "names", "pitch_mm", "at", "width_mm", "mark", "reach_mm", "days"}
+    if set(p) - want:
+        err(f"levels: unknown field(s) {', '.join(sorted(set(p) - want))}")
+    if sum(q.get("kind") == "levels" for q in S["parts"]) > 1:
+        err("levels: one per scene")
+    N, days = p.get("names"), [k["day"] for k in S["days"] if num(k.get("day"))]
+    if not (isinstance(N, list) and 2 <= len(N) <= LEVELS_MAX and all(isinstance(n, str) and n for n in N) and len(set(N)) == len(N)):
+        err("levels: names must be 2–40 different words"); N = ["?"] * 2
+    if not isinstance(p.get("layer"), str) or p["layer"] not in layer_ids or p["layer"] in drill_layers:
+        err(f"levels: layer `{p.get('layer')}` not in layers, or drill-only")
+    if not all(num(p.get(f)) and p[f] > 0 for f in ("pitch_mm", "width_mm", "reach_mm")):
+        err("levels: pitch_mm, width_mm, reach_mm must be > 0")
+    if not (isinstance(p.get("at"), list) and len(p["at"]) == 2 and all(num(v) for v in p["at"])):
+        err("levels: at must be [y, z]")
+    m = p.get("mark")
+    if not (isinstance(m, list) and len(m) == 2 and all(isinstance(v, int) and not isinstance(v, bool) for v in m) and 0 <= m[0] <= m[1] < len(N)):
+        err("levels: mark must be [first, last] places in names")
+    d = p.get("days")
+    if d is not None and not (isinstance(d, list) and len(d) == 2 and all(num(v) for v in d) and days and min(days) <= d[0] < d[1] <= max(days)):
+        err("levels: days must be [from, to] inside the scene's days")
+    if "level" not in (S["days"][0].get("params") or {}):
+        err("levels: the first key needs params.level (a place in names)")
+    if any(num(v := (k.get("params") or {}).get("level")) and v > len(N) - 1 for k in S["days"]):
+        err("levels: params.level is past the last name")
+    return {"levels-start", "levels-now"}
+
+
 # V5c: anchors of the neural + somites parts by layer (scene-spec §7) — mirror of NEURO_ANCHORS in src/js/15-cards.js
 NEURO_ANCHORS = {
     "neural": {"neural": ["neural", "groove", "neural-fold", "neuropore-head", "neuropore-tail", "join", "join-second", "brain", "cord", "gap", "neural-cut", "groove-cut"],
@@ -851,8 +990,9 @@ def check_scene(path, S, concepts, dbg):
     has_drawn = any(x is not None for x in dr)   # spec §4: the scale bar measures an organ or tissue, not the embryo
     if ori == "none" and not any("direction" in str(d).lower() for d in S.get("disclaimers") or []):
         err("orient \"none\": a disclaimer must say why there is no direction key (spec §3)")
-    if has_drawn and ori is None:   # `drawn` switches the embryo-size checks off, so the scene must say it shows no embryo
-        err("drawn: only in a scene with `orient` (a scene that shows no embryo, spec §3–§4)")
+    slice_ill = has_drawn and all(x == "illustrative" for x in dr) and any("size illustrative" in str(d).lower() for d in S.get("disclaimers") or [])   # V5e: a slice of an embryo drawn at one constant size — the body axes stay, no size is claimed
+    if has_drawn and ori is None and not slice_ill:   # `drawn` switches the embryo-size checks off, so the scene must say it shows no embryo
+        err("drawn: only in a scene with `orient` (a scene that shows no embryo), or \"illustrative\" on every key with a \"size illustrative\" disclaimer (spec §3–§4)")
     if has_drawn:
         for k, x in zip(S["days"], dr):
             if x == "illustrative":
@@ -892,6 +1032,8 @@ def check_scene(path, S, concepts, dbg):
             err(f"day {d}: cite missing (B1)")
         if k.get("mark") not in MARKS:
             err(f"day {d}: mark must be one of {' '.join(sorted(MARKS))} (B7)")
+        if "blend" in k and (k["blend"] is not True or k is K[0]):
+            err(f"day {d}: blend must be true (or absent), never on the first key (spec §4)")
         if "fit_mm" in k and not (isinstance(k["fit_mm"], (int, float)) and k["fit_mm"] > 0):
             err(f"day {d}: fit_mm must be > 0 (spec §4)")
         for p, v in (k.get("params") or {}).items():
@@ -930,10 +1072,10 @@ def check_scene(path, S, concepts, dbg):
     for l in S["layers"]:
         tk = l.get("token")
         if seg_tokens is not None:
-            if tk in seg_tokens or tk == "guide" or (tk == "ctx" and l.get("drill") is True):
+            if tk in seg_tokens or tk in ("guide", "ctx"):   # V5e: ctx = neutral tissue round the organ, no segment
                 pass
             else:
-                err(f"layer {l.get('id')}: token `{tk}` — a segment-mode scene takes s-{S.get('organ')}-<segment> tokens ({' '.join(sorted(t for t in seg_tokens if t))}), guide, or ctx on a drill-only layer (never mixed, spec §5)")
+                err(f"layer {l.get('id')}: token `{tk}` — a segment-mode scene takes s-{S.get('organ')}-<segment> tokens ({' '.join(sorted(t for t in seg_tokens if t))}), guide, or ctx for tissue outside the organ (germ tokens never mixed, spec §5)")
         elif tk not in TOKENS:
             err(f"layer {l.get('id')}: token `{tk}` not allowed (B3: {' '.join(sorted(TOKENS))})")
         if not str(l.get("label", "")).strip():
@@ -1060,6 +1202,10 @@ def check_scene(path, S, concepts, dbg):
                 check_sized(K, [dict(o, _sac=True) for o in p.get("outlines") or []], mm, False, err, say)
         elif k == "villi":
             villi_tris += check_villi(S, p, layer_ids, drill_layers, mm, err, say) or 0
+        elif k == "form":   # V5e
+            anchors |= check_form(S, p, layer_ids, drill_layers, anchors, err, say)
+        elif k == "levels":   # V5e
+            anchors |= check_levels(S, p, layer_ids, drill_layers, mm, err)
         elif k in NEURO_ANCHORS:   # V5c
             for piece, lid in (p.get("layers") or {}).items():
                 if piece not in NEURO_ANCHORS[k]:
@@ -1408,6 +1554,59 @@ def selftest(book):
         ("mark round a drawn piece", lambda S: S["parts"][1].__setitem__("on", "heart"), "must be a place"),
         ("curved nine toggle layers", lambda S: S["layers"].append({"id": "x1", "token": "ctx", "label": "X"}), "toggle layers"),
     ]
+    # V5e: the growth strip (form) and the diaphragm (levels, loft days / step / fuse / rim_mm, ctx in segment mode, blend, illustrative slice)
+    P7 = [ROOT / "content" / book / "scenes" / f"{i}.json" for i in ("sc-E06.00.01", "sc-E07.05.01")]
+    fo = lambda S, i: next(t for p in S["parts"] if p["kind"] == "form" for t in p["tubes"] if t["id"] == i)
+    lv = lambda S: next(p for p in S["parts"] if p["kind"] == "levels")
+    v5e_cases = [
+        ("growth strip original passes", 0, lambda S: None, None),
+        ("diaphragm original passes", 1, lambda S: None, None),
+        ("form body far from the stamp", 0, lambda S: [q.__setitem__(2, q[2] * 0.7) for i in ("trunk", "head") for q in fo(S, i)["keys"]["56"]], "of the stamp"),
+        ("form point counts differ", 0, lambda S: fo(S, "arm")["keys"]["56"].pop(), "point counts differ"),
+        ("form key not a scene day", 0, lambda S: fo(S, "arm")["keys"].__setitem__("30", None), "not a scene key day"),
+        ("form thickness zero", 0, lambda S: fo(S, "arm")["keys"]["56"][0].__setitem__(3, 0), "a > 0"),
+        ("form tube along its across axis", 0, lambda S: fo(S, "trunk").__setitem__("across", "z"), "runs along its own"),
+        ("form repeated tube id", 0, lambda S: fo(S, "nose").__setitem__("id", "face"), "tube ids repeat"),
+        ("form no size tube", 0, lambda S: [fo(S, i).pop("size") for i in ("trunk", "head")], "size: true"),
+        ("form point far out", 0, lambda S: fo(S, "cord")["keys"]["56"][3].__setitem__(0, 3), "body lengths out"),
+        ("form twice", 0, lambda S: S["parts"].append(dict(S["parts"][0])), "one per scene"),
+        ("form label on a missing tube", 0, lambda S: S["labels"][0].__setitem__("at", "wing"), "drawn by no part"),
+        ("turn out of range", 0, lambda S: S["days"][1]["params"].__setitem__("turn", 400), "outside"),
+        ("blend on the first key", 0, lambda S: S["days"][0].__setitem__("blend", True), "blend must be"),
+        ("levels mark past the names", 1, lambda S: lv(S).__setitem__("mark", [0, 40]), "mark must be"),
+        ("levels without level", 1, lambda S: S["days"][0]["params"].pop("level"), "params.level"),
+        ("levels level past the last name", 1, lambda S: S["days"][3]["params"].__setitem__("level", 30), "past the last name"),
+        ("loft step backwards", 1, lambda S: ol(S, "folds").__setitem__("step", {"112": [0.5, 0.2]}), "step must be"),
+        ("loft step on a day that is no key", 1, lambda S: ol(S, "folds").__setitem__("step", {"100": [0, 0.5]}), "step must be"),
+        ("loft days outside the scene", 1, lambda S: ol(S, "muscle").__setitem__("days", [80, 300]), "days must be"),
+        ("fuse on an unmirrored piece", 1, lambda S: ol(S, "plate").__setitem__("fuse", True), "fuse must be"),
+        ("rim zero", 1, lambda S: ol(S, "weak").__setitem__("rim_mm", 0), "rim_mm must be"),
+        ("rim twice", 1, lambda S: ol(S, "cava").__setitem__("rim_mm", 0.1), "one per scene"),
+        ("illustrative slice without its disclaimer", 1, lambda S: S.__setitem__("disclaimers", [d for d in S["disclaimers"] if "size illustrative" not in d]), "only in a scene with `orient`"),
+        ("rim on an undrawn piece", 1, lambda S: ol(S, "weak").__setitem__("draw", False), "not drawn"),
+        ("unknown loft field", 1, lambda S: ol(S, "cava").__setitem__("rims", 1), "unknown field"),
+        ("fuse away from the midline", 1, lambda S: ol(S, "weak").update(fuse=True, mirror=True), "reaches the midline"),
+        ("levels layer is a list", 1, lambda S: next(p for p in S["parts"] if p["kind"] == "levels").__setitem__("layer", ["levels"]), "not in layers"),
+        ("levels with 5000 names", 1, lambda S: next(p for p in S["parts"] if p["kind"] == "levels").__setitem__("names", [f"n{i}" for i in range(5000)]), "2–40"),
+        ("form tube id is a list", 0, lambda S: next(p for p in S["parts"] if p["kind"] == "form")["tubes"][0].__setitem__("id", ["x"]), "text id and layer"),
+        ("form tube points on one spot", 0, lambda S: [q.__setitem__(slice(0, 3), [0, 0, 0]) for q in next(iter(next(p for p in S["parts"] if p["kind"] == "form")["tubes"][0]["keys"].values()))], "one spot"),
+        ("form with size 0", 0, lambda S: S["days"][1].__setitem__("size_mm", 0), "must be > 0"),
+        ("germ token beside the diaphragm", 1, lambda S: S["layers"][4].__setitem__("token", "meso"), "never mixed"),
+    ]
+    for name, i, f, want in v5e_cases:
+        S = json.loads(P7[i].read_text(encoding="utf-8"))
+        f(S)
+        try:
+            E, _ = check_scene(P7[i], S, None, False)
+        except Exception as ex:
+            E = [f"crash {type(ex).__name__}: {ex}"]
+        good = (not E) if want is None else any(want in e for e in E)
+        ok += good
+        print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
+    fx = json.loads(form.FIX.read_text(encoding="utf-8"))
+    good = all(form.numbers(float(d)) == w for d, w in fx["want"].items())
+    ok += good
+    print(("PASS " if good else "FAIL ") + "form numbers = the fixture the app's own test reads")
     global CURVED_STEP
     step = CURVED_STEP
     for name, f, want in curved_cases:
@@ -1427,7 +1626,7 @@ def selftest(book):
     good = list(got) == list(fx["want"]) and all(math.dist(a, b) < 1e-4 for k in got for a, b in zip(got[k], fx["want"][k]))
     ok += good
     print(("PASS " if good else "FAIL ") + "curved shapes = the engine's numbers")
-    n = 1 + len(curved_cases) + len(cases) + len(loft_cases) + len(sac_cases) + len(organ_cases) + len(neuro_cases)
+    n = 2 + len(v5e_cases) + len(curved_cases) + len(cases) + len(loft_cases) + len(sac_cases) + len(organ_cases) + len(neuro_cases)
     print(f"selftest: {ok}/{n}")
     return 0 if ok == n else 1
 

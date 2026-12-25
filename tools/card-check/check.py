@@ -400,6 +400,10 @@ def scene_anchors(S):
             out.add("tracer-" + str(p.get("id")))
         elif k in ("loft", "sac"):   # V5a part 2: each outline id (pieces and spaces) is an anchor (scene-spec §7); V5b: sac outlines too
             out |= {str(o.get("id")) for o in p.get("outlines", []) if isinstance(o, dict)}
+        elif k == "form":   # V5e: tube ids
+            out |= {str(t.get("id")) for t in p.get("tubes", []) if isinstance(t, dict)}
+        elif k == "levels":
+            out |= {"levels-start", "levels-now"}
         elif k in NEURO_ANCHORS:   # V5c
             out |= {a for l, A in NEURO_ANCHORS[k].items() if (p.get("layers") or {}).get(l) for a in A}
     return out
@@ -409,9 +413,11 @@ def loft_present(S, oid, day):
     """True if loft outline `oid` has a shape at `day` — mirror of loftShapeAt() (14-scene3d.mjs) / loftPresent() (15-cards.js):
     the shapes in force at the two keys around the day; next to null the shape shrinks and is gone below 2 % of the step. None = not a loft outline."""
     for p in S.get("parts", []):
-        if p.get("kind") not in ("loft", "sac"):   # V5b: sac outlines ease the same way
+        if p.get("kind") == "levels" and oid in ("levels-start", "levels-now"):   # V5e: the ladder comes and goes with `days`
+            return not (p.get("days") and num(day) and not p["days"][0] - 1e-9 <= day <= p["days"][1] + 1e-9)
+        if p.get("kind") not in ("loft", "sac", "form"):   # V5b: sac outlines ease the same way; V5e: a form's tubes too
             continue
-        for ol in p.get("outlines", []):
+        for ol in p.get("outlines") or p.get("tubes") or []:
             if ol.get("id") != oid:
                 continue
             K = ol.get("keys") or {}
@@ -432,6 +438,9 @@ def loft_present(S, oid, day):
             a = max([kd for kd in days if kd <= day + 1e-9] or [days[0]])
             b = min([kd for kd in days if kd > day + 1e-9] or [days[-1]])
             u = 0 if b == a else (day - a) / (b - a)
+            w = (ol.get("step") or {}).get(str(int(b)) if float(b).is_integer() else repr(b))   # V5e: changes only in that share of the step
+            if w:
+                u = max(0, min(1, (u - w[0]) / (w[1] - w[0])))
             u = u * u * (3 - 2 * u)
             A, B = at(a), at(b)
             if A and B:

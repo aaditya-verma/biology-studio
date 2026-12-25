@@ -19,6 +19,8 @@
    instanced tufts rooted along a stretch of a sac/loft outline (villiRoots(), shared with the tests + scene-check's count).
    V5c: `neural` + `somites` parts — the neural plate rolled into the tube by its fusion fronts, the pairs beside it (neuroState(), neuralSection(),
    somiteAt(), shared with the tests); a cut fixed at one somite pair (`cut.pair`); loose cells (crest, sclerotome) as instanced spheres (addCells()).
+   V5e: `form` part — a whole small body built from tapered tubes in body lengths, scaled by the day's size (formTubes(), tubeGeo()); `levels` part — a ladder of
+   backbone levels that slides past a slice; a loft outline may change in only a part of a step (`step`), exist on some days (`days`), or lose its midline seam (`fuse`).
    EDIT: lights + materials in makeRenderer(); pattern drawings in PATTERNS; budgets in CONFIG.viewer (02-config.js). */
 import * as THREE from '../../lib/three-r170/three.module.min.js';
 
@@ -144,13 +146,13 @@ export function stampOf(scene, day) {
   if (fet(at) || (!at && (fet(s.a) || fet(s.b)))) {   // either side fetal (G-Eng: CS23 → fetal must not throw): the week comes from the day
     const wk = at ? at.week : d / 7, mm = at ? at.size_mm : s.size_mm, k = at || (s.a.clock === 'LMP' && s.b.clock === 'LMP' ? s.b : {});
     const crl = mm >= 10 ? '≈' + (mm / 10).toFixed(mm >= 100 ? 0 : 1).replace(/\.0$/, '') + ' cm' : '≈' + fmt(mm) + ' mm';
-    return { day: String(Math.round(wk)), week: true, stage: '', size: 'CRL ' + crl, mark: at ? at.mark : '', onKey: !!at, lmp: k.clock === 'LMP' ? Math.round(wk) + 2 : null };   // EDIT: LMP = fertilization + 2 weeks (D-030)
+    return { day: String(Math.round(wk)), week: true, stage: '', blend: !at && !!s.b.blend, size: 'CRL ' + crl, mark: at ? at.mark : '', onKey: !!at, lmp: k.clock === 'LMP' ? Math.round(wk) + 2 : null };   // EDIT: LMP = fertilization + 2 weeks (D-030)
   }
   if (at) return { day: String(at.day), stage: at.stage, size: '≈' + fmt(at.size_mm) + ' mm', mark: at.mark, onKey: true };
   const whole = Math.abs(d - Math.round(d)) < 0.05, dayTxt = whole ? String(Math.round(d)) : Math.floor(d) + '–' + Math.ceil(d);
   const pad = c => c.replace(/^CS0?/, '').padStart(2, '0');
   const stage = s.a.stage === s.b.stage ? s.a.stage : s.a.stage + '–' + pad(s.b.stage);
-  return { day: dayTxt, stage, size: '≈' + fmt(s.size_mm) + ' mm', mark: '', onKey: false };
+  return { day: dayTxt, stage: s.b.blend ? '' : stage, blend: !!s.b.blend, size: '≈' + fmt(s.size_mm) + ' mm', mark: '', onKey: false };   // V5e: `blend` on a key = the step before it is only a blend of two shapes — no stage is claimed
 }
 
 /* disc pieces at a state — the M1 build() with a general cut and the scene's layer map */
@@ -272,7 +274,9 @@ const centroid = P => { let y = 0, z = 0; for (const q of P) { y += q[0]; z += q
 function loftShapeAt(scene, ol, day) {   // → [[y, z] …] or null (absent)
   const s = keyState(scene, day), K = ol.keys || {};
   const shapeAt = d => { let v; for (const k of scene.days) { if (k.day > d + 1e-9) break; if (Object.prototype.hasOwnProperty.call(K, String(k.day))) v = K[String(k.day)]; } return v || null; };
-  const A = shapeAt(s.a.day), B = shapeAt(s.b.day), u = s.u;
+  if (ol.days && (day < ol.days[0] - 1e-9 || day > ol.days[1] + 1e-9)) return null;   // V5e: present only then
+  const w = ol.step && ol.step[String(s.b.day)];   // V5e (spec §6 `step`): this outline changes only in that share of the step
+  const A = shapeAt(s.a.day), B = shapeAt(s.b.day), u = w ? smooth((s.lin - w[0]) / (w[1] - w[0])) : s.u;
   if (A && B) return A.map((q, i) => [lerp(q[0], B[i][0], u), lerp(q[1], B[i][1], u)]);
   const P = A || B, k = A ? 1 - u : u; if (!P || k < 0.02) return null;
   const [cy, cz] = centroid(P); return P.map(([y, z]) => [cy + k * (y - cy), cz + k * (z - cz)]);
@@ -282,7 +286,7 @@ export function loftShapes(scene, part, day) {   // every drawn piece + space at
   const out = [];
   for (const ol of part.outlines || []) {
     const pts = loftShapeAt(scene, ol, day); if (!pts) continue;
-    out.push({ id: ol.id, layer: ol.layer, pts, draw: ol.draw !== false, mirror: !!ol.mirror, anchor: ol.anchor ?? 'centroid', clear: ol.cap === 'clear', open: ol.cap === 'open', surround: !!ol.surround, rise: ol.rise_mm > 0 ? ol.rise_mm / scene.units.mm_per_unit : 0 });
+    out.push({ id: ol.id, layer: ol.layer, pts, draw: ol.draw !== false, mirror: !!ol.mirror, anchor: ol.anchor ?? 'centroid', clear: ol.cap === 'clear', open: ol.cap === 'open', surround: !!ol.surround, fuse: !!ol.fuse, rim: ol.rim_mm > 0 ? ol.rim_mm / scene.units.mm_per_unit : 0, rise: ol.rise_mm > 0 ? ol.rise_mm / scene.units.mm_per_unit : 0 });
   }
   return out;
 }
@@ -291,7 +295,8 @@ export function loftAnchor(pts, a) {   // spec §6: centroid, or midway between 
   const n = pts.length, i = Math.floor(Math.max(0, Math.min(1, a)) * (n - 1)), j = n - 1 - i;
   return [(pts[i][0] + pts[j][0]) / 2, (pts[i][1] + pts[j][1]) / 2];
 }
-function loftSlab(pts, x0, x1) {   // pts [[y, z] …] (any winding) → slab from x0 to x1; groups: 0 = sides, 1 = the two cut faces
+function loftSlab(pts, x0, x1, seam) {   // seam (V5e `fuse`): no side wall along the midline — it would poke through the other half as a dark line
+    // pts [[y, z] …] (any winding) → slab from x0 to x1; groups: 0 = sides, 1 = the two cut faces
   let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; }
   const P = a > 0 ? pts : pts.slice().reverse(), n = P.length;
   const tri = THREE.ShapeUtils.triangulateShape(P.map(([y, z]) => new THREE.Vector2(y, z)), []);
@@ -303,6 +308,7 @@ function loftSlab(pts, x0, x1) {   // pts [[y, z] …] (any winding) → slab fr
   }
   let run = 0;
   for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n], L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (seam && Math.abs(p[0]) < seam && Math.abs(q[0]) < seam) { run += L; continue; }
     V3(pos, uv, x0, p[0], p[1], run, x0); V3(pos, uv, x0, q[0], q[1], run + L, x0); V3(pos, uv, x1, q[0], q[1], run + L, x1);
     V3(pos, uv, x0, p[0], p[1], run, x0); V3(pos, uv, x1, q[0], q[1], run + L, x1); V3(pos, uv, x1, p[0], p[1], run, x1); run += L; }
   const g = new THREE.BufferGeometry(), nMain = pos.length / 3;
@@ -364,6 +370,52 @@ function curvedEdges(pts, h) {   // the slice's own edge lines: the outline on b
     const ux = p[0] - a[0], uz = p[1] - a[1], wx = b[0] - p[0], wz = b[1] - p[1], l = Math.hypot(ux, uz) * Math.hypot(wx, wz);
     if (l && (ux * wx + uz * wz) / l < 0.819) out.push(p[0], -h, p[1], p[0], h, p[1]); }
   return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+}
+
+const SEAM = 0.01;   // units each fused half reaches over the midline, so no hairline gap shows between them
+function noSeam(geo) {   // V5e (`fuse`): the edge lines of a mirrored half without those lying on the midline — two halves that have met read as one piece
+  const e = new THREE.EdgesGeometry(geo, 35), a = e.attributes.position, out = [];
+  for (let i = 0; i < a.count; i += 2) { if (Math.abs(a.getY(i)) < SEAM * 1.5 && Math.abs(a.getY(i + 1)) < SEAM * 1.5) continue; for (const j of [i, i + 1]) out.push(a.getX(j), a.getY(j), a.getZ(j)); }
+  e.dispose(); return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+}
+
+/* ---------- form (spec §6, V5e): a whole body from tapered tubes. Points [front, left, up, a, b] in BODY LENGTHS (1 = the day's stamp size), eased point by point
+   and multiplied by the eased size, so the body always measures what the stamp says. a = half-thickness in the tube's bending plane, b = across it (along `across`).
+   Round caps add min(a, b) at each end. MIRROR: tools/scene-check/form.py — same formulas; change both together (91-tests.js compares numbers). ---------- */
+const FORM_SUB = 4, FORM_SEG = 20, FORM_CAP = [0.08, 0.35, 0.65, 0.88], FORM_FINE = { sub: 8, seg: 32, cap: [0.08, 0.24, 0.4, 0.55, 0.69, 0.81, 0.9, 0.97] };   // EDIT with form.py: steps per span, points round a ring, cap rings (share of the end radius kept, tip → tube)
+export function formTubes(scene, part, day) {   // → [{id, layer, pts, mirror, across, anchor, size}] in units
+  const s = keyState(scene, day), u = s.u, k0 = s.size_mm / scene.units.mm_per_unit, out = [];
+  for (const tb of part.tubes || []) {
+    const K = tb.keys || {}, raw = d => { let v = null; for (const k of scene.days) { if (k.day > d + 1e-9) break; if (Object.prototype.hasOwnProperty.call(K, String(k.day))) v = K[String(k.day)]; } return v; };
+    let A = raw(s.a.day), B = raw(s.b.day), k = 1; if (!A && !B) continue;
+    if (!A || !B) { k = A ? 1 - u : u; if (k < 0.02) continue; A = B = A || B; }
+    let P = A.map((q, i) => q.map((v, j) => lerp(v, B[i][j], u)));
+    if (k < 1) { const c = [0, 1, 2].map(j => P.reduce((n, q) => n + q[j], 0) / P.length); P = P.map(q => [...[0, 1, 2].map(j => c[j] + k * (q[j] - c[j])), q[3] * k, q[4] * k]); }
+    out.push({ id: tb.id, layer: tb.layer, mirror: !!tb.mirror, across: tb.across || 'y', anchor: tb.anchor ?? 0.5, size: !!tb.size, fine: !!tb.fine, pts: P.map(q => q.map(v => v * k0)) });
+  }
+  return out;
+}
+export function tubeRings(P, across, fine) {   // fine: big smooth pieces (head, trunk) get more steps
+  const SUB = fine ? FORM_FINE.sub : FORM_SUB, CAP = fine ? FORM_FINE.cap : FORM_CAP;   // the tube's rings: [{c, n, w, a, b}] — centre, in-plane normal, across direction, half-axes
+  const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const C = [], n = P.length, at = i => P[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < n - 1; i++) for (let j = 0; j < SUB; j++) { const t = j / SUB, p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+    C.push([0, 1, 2, 3, 4].map(d => { const v = 0.5 * (2 * p1[d] + (p2[d] - p0[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t * t + (3 * p1[d] - p0[d] - 3 * p2[d] + p3[d]) * t ** 3); return d < 3 ? v : Math.max(v, Math.min(p1[d], p2[d]) * 0.8); })); }
+  C.push(P[n - 1].slice()); const ref = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[across];
+  const R = C.map((q, i) => { const T = unit(sub(C[Math.min(C.length - 1, i + 1)].slice(0, 3), C[Math.max(0, i - 1)].slice(0, 3))), d = dot(ref, T), w = unit(ref.map((v, j) => v - d * T[j])); return { c: q.slice(0, 3), T, w, n: cross(w, T), a: q[3], b: q[4] }; });
+  const cap = (r, sg) => CAP.map(k => ({ ...r, c: r.c.map((v, j) => v + sg * r.T[j] * Math.min(r.a, r.b) * Math.sqrt(1 - k * k)), a: r.a * k, b: r.b * k }));
+  return [...cap(R[0], -1), ...R, ...cap(R[R.length - 1], 1).reverse()];
+}
+function tubeGeo(P, across, flip, fine) {   // closed, smooth; pattern runs round and along
+  const R = tubeRings(P, across, fine), m = fine ? FORM_FINE.seg : FORM_SEG, pos = [], uv = [], idx = []; let run = 0;
+  R.forEach((r, i) => { if (i) run += Math.hypot(...r.c.map((v, j) => v - R[i - 1].c[j]));
+    for (let j = 0; j <= m; j++) { const f = j / m * 2 * Math.PI, ca = Math.cos(f) * r.a, sb = Math.sin(f) * r.b, q = [0, 1, 2].map(d => r.c[d] + r.n[d] * ca + r.w[d] * sb); pos.push(q[0], flip ? -q[1] : q[1], q[2]); uv.push(f * (r.a + r.b) / 2 / PW, run / PW); } });
+  for (let i = 0; i < R.length - 1; i++) for (let j = 0; j < m; j++) { const A = i * (m + 1) + j, B = A + 1, C = A + m + 1, D = C + 1; idx.push(A, B, C, B, D, C); }
+  for (const [i, s] of [[0, 1], [R.length - 1, -1]]) { const b = i * (m + 1), c = pos.length / 3, q = R[i].c; pos.push(q[0], flip ? -q[1] : q[1], q[2]); uv.push(0, 0); for (let j = 0; j < m; j++) idx.push(...(s > 0 ? [c, b + j + 1, b + j] : [c, b + j, b + j + 1])); }
+  if (flip) for (let i = 0; i < idx.length; i += 3) { const v = idx[i + 1]; idx[i + 1] = idx[i + 2]; idx[i + 2] = v; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const N = g.attributes.normal; for (let i = 0; i < R.length; i++) { const a = i * (m + 1), b = a + m, v = [N.getX(a) + N.getX(b), N.getY(a) + N.getY(b), N.getZ(a) + N.getZ(b)], l = Math.hypot(...v) || 1; for (const k of [a, b]) N.setXYZ(k, v[0] / l, v[1] / l, v[2] / l); }   // no shading seam where the ring closes
+  return g;
 }
 
 /* ---------- sac (spec §6, V5b): loft-format outlines in the cut plane [x, z]; `revolve` (default) turns a profile (x ≥ 0) about z through
@@ -719,6 +771,9 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   const ringOn = L => !!L.ring && (!V.trace || !!L.drill);   // V3 (G-Art): while a marked cell is drawn, the accent ring is its alone (B3: one "look here")
   function edgeMat(layerId) { const L = V.scene.layers.find(l => l.id === layerId) || {}, tok = tokenOf(layerId), r = ringOn(L), k = r ? 'ring' : tok;
     return V.edgeMats[k] ||= new THREE.LineBasicMaterial({ color: new THREE.Color(r ? V.T.accent.edge : V.T[tok].edge) }); }
+  /* V5e (G-Eng): flat colours that parts rebuild every day step are kept like the edge lines — a new material each step makes the browser rebuild its shader */
+  const flatMat = (k, col) => (V.edgeMats['flat:' + k] ||= new THREE.MeshBasicMaterial({ color: new THREE.Color(col), side: THREE.DoubleSide }));
+  const guideKeep = alpha => (V.edgeMats['guide:' + alpha] ||= guideMat(alpha)), guideLine = () => (V.edgeMats['guide:line'] ||= new THREE.LineBasicMaterial({ color: new THREE.Color(V.T.guide.edge) }));
   function guideMat(alpha) { return new THREE.MeshBasicMaterial({ color: new THREE.Color(V.T.guide.fill), transparent: alpha < 1, opacity: alpha, depthWrite: alpha >= 1, side: THREE.DoubleSide }); }
   function disposeMats() { for (const [k, m] of Object.entries(V.mats)) { if (!k.startsWith('cap:') && m.map) m.map.dispose(); m.dispose(); } V.mats = {};
     for (const m of Object.values(V.edgeMats)) m.dispose(); V.edgeMats = {}; }
@@ -802,12 +857,41 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
           const [ay, az] = loftAnchor(pc.pts, pc.anchor); V.anchors[pc.id] = { layer: pc.layer, p: [xf + Math.sign(xf) * pc.rise, ay, az] };
           V.outl[pc.id] = { pts: pc.pts, kind: 'loft', half, mirror: pc.mirror };   // V5b: villi may grow on a loft outline
           if (!pc.draw) continue;
-          for (const P of pc.mirror ? [pc.pts, pc.pts.map(([y, z]) => [-y, z])] : [pc.pts]) {
-            const geo = loftSlab(P, -half - pc.rise, half + pc.rise), m = new THREE.Mesh(geo, [mat(pc.layer), pc.open ? noCap : pc.clear ? mat(pc.layer) : capMat(pc.layer)]);
+          const own = pc.fuse ? pc.pts.map(([y, z]) => [y < 1e-3 ? -SEAM : y, z]) : pc.pts;
+          for (const P of pc.mirror ? [own, own.map(([y, z]) => [-y, z])] : [own]) {
+            const geo = loftSlab(P, -half - pc.rise, half + pc.rise, pc.fuse ? SEAM * 1.5 : 0), m = new THREE.Mesh(geo, [mat(pc.layer), pc.open ? noCap : pc.clear ? mat(pc.layer) : capMat(pc.layer)]);
             m.renderOrder = ORDER[pc.id] ?? 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer); V.hoverables.push(m); m.userData.clear = pc.clear; m.userData.surround = pc.surround;
-            const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
+            const e = new THREE.LineSegments(pc.fuse ? noSeam(geo) : new THREE.EdgesGeometry(geo, 35), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = m.renderOrder; addObj(e, pc.layer);
+            if (pc.rim) for (const x of [-half - pc.rise - 0.012, half + pc.rise + 0.012]) {   // V5e (`rim_mm`): a flat ring in the accent round the piece, on both faces (B3: a ring, never a fill), a dark line on either side so it shows on every colour (G-A11y)
+              const [cy, cz] = centroid(P), off = k => P.map(([y, z]) => { const d = Math.hypot(y - cy, z - cz) || 1, f = (d + pc.rim * k) / d; return [cy + (y - cy) * f, cz + (z - cz) * f]; });
+              for (const [k0, k1, col] of [[-0.6, 0, 'bg'], [0, 1, 'ring'], [1, 1.6, 'bg']]) { const pos = [], idx = [], n = P.length;
+              for (const q of [...off(k0), ...off(k1)]) pos.push(x, q[0], q[1]);
+              for (let i = 0; i < n; i++) { const j = (i + 1) % n; idx.push(i, j, n + i, j, n + j, n + i); }
+              const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+              const r = new THREE.Mesh(g, flatMat(col, col === 'bg' ? V.T.bg : V.T.accent.edge)); r.renderOrder = m.renderOrder + 1; r.visible = m.visible; addObj(r, pc.layer); }
+            }
           }
         }
+      } else if (part.kind === 'form') {   // V5e: a whole body from tapered tubes; `turn` (degrees, eased) turns it about the upright axis
+        const st = keyState(S, V.day), a = THREE.MathUtils.degToRad(st.params.turn || 0), c = Math.cos(a), sn = Math.sin(a), dz = -(st.params.lift || 0) * st.size_mm / u, spin = ([x, y, z]) => [x * c - y * sn, x * sn + y * c, z + dz]; PW = 0.09 * st.fit_mm / u;   // EDIT: pattern tile = this share of the view, at every size
+        const az = THREE.MathUtils.degToRad(V.az), eye = [Math.cos(az), Math.sin(az)];
+        for (const tb of formTubes(S, part, V.day)) {
+          const R = tubeRings(tb.pts, tb.across, tb.fine), at = R[Math.max(0, Math.min(R.length - 1, Math.round(tb.anchor * (R.length - 1))))];
+          for (const flip of tb.mirror ? [false, true] : [false]) {
+            const geo = tubeGeo(tb.pts, tb.across, flip, tb.fine); geo.rotateZ(a); geo.translate(0, 0, dz);
+            const m = new THREE.Mesh(geo, mat(tb.layer)); m.renderOrder = 3; m.visible = V.layersOn[tb.layer] !== false; addObj(m, tb.layer); V.hoverables.push(m);
+            let best = null; for (let j = 0; j < 12; j++) { const f = j / 6 * Math.PI, q = [0, 1, 2].map(d => at.c[d] + at.n[d] * Math.cos(f) * at.a + at.w[d] * Math.sin(f) * at.b), p = spin([q[0], flip ? -q[1] : q[1], q[2]]), v = p[0] * eye[0] + p[1] * eye[1]; if (!best || v > best.v) best = { p, v }; }   // the anchor sits on the skin nearest the viewer
+            const old = V.anchors[tb.id]; if (!old || best.v > old.v) V.anchors[tb.id] = { layer: tb.layer, p: best.p, v: best.v };   // of a pair, the near one
+          }
+        }
+      } else if (part.kind === 'levels') {   // V5e: backbone levels as a ladder along the body axis; the slice stays, the ladder slides past it
+        const st = keyState(S, V.day), D = part.days; if (D && (V.day < D[0] - 1e-9 || V.day > D[1] + 1e-9)) continue;
+        const N = part.names, pitch = part.pitch_mm / u, [y0, z0] = part.at, w = part.width_mm / u, at = st.params.level || 0, g = new THREE.Group(), [m0, m1] = part.mark, xOf = i => (at - i) * pitch;   // + x = cranial: a higher index lies further toward the tail
+        N.forEach((n, i) => { const on = i >= m0 && i <= m1, b = new THREE.BoxGeometry(pitch * 0.72, on ? w * 1.5 : w, w), m = new THREE.Mesh(b, guideKeep(on ? 1 : 0.5)); m.position.set(xOf(i), y0, z0); g.add(m);
+          const e = new THREE.LineSegments(new THREE.EdgesGeometry(b), guideLine()); e.position.copy(m.position); g.add(e); });
+        const pt = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, y0, z0 + w * 0.5, 0, y0, z0 + part.reach_mm / u], 3)), pl = new THREE.LineSegments(pt, guideLine()); g.add(pl);   // a pointer up out of the slice: the level it is at
+        g.userData.noFrame = true; g.visible = V.layersOn[part.layer] !== false; addObj(g, part.layer);
+        V.anchors['levels-start'] = { layer: part.layer, p: [xOf((m0 + m1) / 2), y0, z0 + w * 0.5] }; V.anchors['levels-now'] = { layer: part.layer, p: [0, y0, z0 + part.reach_mm / u] };
       } else if (part.kind === 'sac') {   // V5b: shells cut open on y = 0 (revolve) + slab pieces across the plane
         const sweep = part.sweep_deg || 180, segs = Math.max(8, Math.min(64, part.segments || 32)), yF = Math.sin(THREE.MathUtils.degToRad(V.az)) < 0 ? -1 : 1;   // anchors on the face toward the camera
         for (const pc of sacShapes(S, part, V.day)) {

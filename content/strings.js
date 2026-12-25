@@ -65,7 +65,7 @@ const STR={
     gizmoO:o=>'Direction key: '+o.up+' is up, '+o.down.toLowerCase()+' is down.', illus:'size illustrative',   // V5b part 2 (Q9): the scale bar of a structure with no cited size
     axes:{cranial:'Cranial',caudal:'Caudal',dorsal:'Dorsal',ventral:'Ventral',left:'Left',right:'Right'},
     drillT:'Turn it to look closer', turnGroup:'Turn the view', turnShort:'Turn', turn:{l:'Turn left',r:'Turn right',u:'Tilt up',d:'Tilt down'}, dReset:'Start view',
-    masked:'Day ? · stage ? · size ?', lost:'The 3D stopped: the browser took back the graphics.', relaunch:'Restart 3D',
+    masked:'Day ? · stage ? · size ?', blend:'shape in between',   /* EDIT (V5e): on days between two far-apart keys, where no stage is claimed */ lost:'The 3D stopped: the browser took back the graphics.', relaunch:'Restart 3D',
     lose:'Lose + restore context (test)', loseOk:'Context dropped — it should redraw in about a second.', loseNo:'This browser cannot simulate it.',
     mm:m=>(m<0.1?Math.round(m*1000)+' µm':m>=10?(m/10)+' cm':m+' mm'), cardsT:'Cards:', cardsN:n=>n+(n===1?' card':' cards'), marksKey:'Marks: ✔✔ book + Tier 1 source agree · ✔ book, no Tier 1 match yet · ⚑ disagree (logged) · ✚ beyond the book · ≈ not yet cited.',
     tech:(r,g)=>'three.js r'+r+' · '+g, labelsShown:a=>a.length?'Labels on screen: '+a.join(', ')+'.':'',
@@ -73,7 +73,9 @@ const STR={
     measuring:n=>'Measuring '+n+'…', measStep:(n,t)=>'Step '+n+' of '+t+' — wait for Done', measReady:'Done — Copy now', measStopped:m=>'Stopped early: '+(m==='left'?'you left the scene':m)+' — paste this too.', measDone:'Done — tap Copy and paste this into the chat.',
     discLine:d=>d.slice(0,2).join(' · ')+(d.length>2?' · +'+(d.length-2)+'\u00a0more':''), discShort:d=>d[0]+(d.length>1?' · +'+(d.length-1)+'\u00a0more':''), discT:'Simplified on purpose', termsT:'Terms (conventions, not book facts)',   // discShort: stages under 300 px tall (L1F)
     cutText:(axis,at)=>'Cut at '+Math.round((at+1)*50)+' % from the '+(axis==='x'?'caudal end':'right side'),
+    viewBody:(el,deg,o)=>{const a=Math.abs(((deg+180)%360+360)%360-180);return 'Viewed '+(el>70?'from above':el<-70?'from below':(a<35?'from the front':a<60?'from the front and side':a<=120?(((deg+180)%360+360)%360-180>0?'from its left side':'from its right side'):a<=145?'from the back and side':'from the back')+(el>20?', from above':el<-20?', from below':''))+(o&&Math.abs(el)<=70?'; '+o.up.toLowerCase()+' at the top':'')+'.';},   // V5e: a whole body (form); deg = turned from facing the viewer
     viewTextO:(el,o,off=0)=>{const n=t=>t.toLowerCase();return 'Viewed '+(el>70?'from above'+(o?', onto the '+n(o.up):''):el<-70?'from below'+(o?', onto the '+n(o.down):''):(off<60?'onto the cut face':off>120?'from behind':'from the side')+(el>20?', from above':el<-20?', from below':''))+(o&&Math.abs(el)<=70?'; '+n(o.up)+' at the top':'')+'.';},   // off = degrees turned from the cut face
+    crossSlice:'A slice across the body.',   // EDIT (V5e): said before the view of a body slice drawn at one size
     midSlice:'A slice along the body\'s midline.',   // EDIT (V5d): said before the view of a curved loft
     viewText:(az,el,cut,ends)=>{const a=((az%360)+540)%360-180,side=Math.abs(a+90)<45?'the right side':Math.abs(a-90)<45?'the left side':Math.abs(a)<45?'the head end':'the tail end';
       const r=az*Math.PI/180,u=-Math.cos(r),rt=-Math.sin(r),head=Math.abs(u)>=Math.abs(rt)?(u>0?'top':'bottom'):(rt>0?'right':'left');   // where the head end points on screen in a view from above or below (G-A11y)

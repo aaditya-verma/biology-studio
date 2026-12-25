@@ -10,6 +10,7 @@ Use:  python -X utf8 tools/colour-check/recheck.py            report (exit 1 on 
       python -X utf8 tools/colour-check/recheck.py --selftest
   4. V5b (D-125 e, D-143): segment tokens per organ (SEGMENTS) — fill >= 3.5 on the dark 3D stage, edge >= 3.5 on every light ladder level,
      every pair >= 15 CIEDE2000 under all four visions (fails), accent vs nearest fill reported (the accent is a ring + label, D-086)
+  5. V5e (D-151): organs in SCOPED also >= 15 from grey tissue + every accent value (4 visions) and from every layer colour (normal vision), text >= 4.5, dark edge >= 3.5
 EDIT: the values below must match src/css/app.css :root (layout-check's colour key re-measures them in the browser). """
 import sys, json, itertools, math
 
@@ -30,9 +31,13 @@ THEMES = {
     'heat': [('#2A2E35', '#ECEDEF'), ('#3E434C', '#ECEDEF'), ('#596069', '#ECEDEF'), ('#9AA0AA', '#14161A'), ('#DCDDE0', '#14161A')],
   },
 }
-# EDIT (V5b): segment tokens = app.css --s-<organ>-<seg> (fill, light edge). Dark edges = the fills (as the germ tokens).
+# EDIT (V5b): segment tokens = app.css --s-<organ>-<seg> (fill, light edge). Dark edges = the fills (as the germ tokens), or SCOPED.
 SEGMENTS = {'placenta': {'fetal': ('#8FD3C8', '#2C7268'), 'fetal-blood': ('#5B8FE0', '#2F5FAF'),
-                         'maternal': ('#F2B48C', '#9A5320'), 'maternal-blood': ('#E5484D', '#B02A30')}}
+                         'maternal': ('#F2B48C', '#9A5320'), 'maternal-blood': ('#E5484D', '#B02A30')},
+            'diaphragm': {'plate': ('#918C32', '#5F5B1A'), 'folds': ('#E1D2F0', '#6C5590'), 'muscle': ('#875AE1', '#6338BE'), 'sheet': ('#87F069', '#2A6E1A')}}   # V5e (D-151)
+# V5e: organs under D-151, the scoped exception to visual-style §11 — part (b): >= 15 from grey tissue, from every accent value and from each other (4 visions), and from every layer colour (normal vision)
+SCOPED = {'diaphragm': {'text': {'plate': '#111111', 'folds': '#111111', 'muscle': '#FFFFFF', 'sheet': '#111111'}, 'edge_dark': {'muscle': '#8F66E3'}}}   # EDIT with app.css; dark edge = the fill unless listed
+ACCENT_ON_STAGE = '#B76491'   # EDIT with app.css: the look-here ring drawn on the 3D stage
 SHADES = {'light': (255, 0.45), 'dark': (0, 0.35)}   # V5b part 2: EDIT = SHADE in 14-scene3d.mjs + .sh-light / .sh-dark in app.css (scene-spec §5)
 STAGE = '#14161A'   # .stage-dark (D-036): the 3D stage in both themes
 LIMITS = {'edge': 3.5, 'accent-text': 4.5, 'line-strong': 3.0, 'muted': 4.5, 'ink': 4.5, 'heat': 4.5, 'de_pair': 15.0}
@@ -150,6 +155,17 @@ def run(themes=THEMES):
                 own, other = de00(seen(h, 'normal'), seen(f, 'normal')), min(de00(seen(h, 'normal'), seen(c[0], 'normal')) for j, c in segs.items() if j != k)
                 r['shades'][f'{k} {sh}'] = {'fill': h, 'on_stage': round(contrast(h, STAGE), 2), 'de_own': round(own, 1), 'de_other': round(other, 1)}
                 if k == 'fetal' and (contrast(h, STAGE) < LIMITS['edge'] or own >= other): fails.append(f"segment {org}-{k} {sh}: {r['shades'][f'{k} {sh}']}")   # only fetal layers use shades today
+        if org in SCOPED:   # V5e (D-151 b)
+            q, light = SCOPED[org], THEMES['light']
+            r['scoped'] = {}
+            for k, (f, e) in segs.items():
+                near = lambda cs, vs: min((round(de00(seen(f, v), seen(c, v)), 1), n, v) for n, c in cs.items() for v in vs)
+                s = {'ctx': near({'ctx': light['fill']['ctx']}, VISIONS), 'accent': near({'light': light['ui']['accent'], 'dark': THEMES['dark']['ui']['accent'], 'stage': ACCENT_ON_STAGE}, VISIONS), 'layers': near(light['fill'], ['normal'])}
+                fails += [f"segment {org}-{k} vs {n} {d[0]} ΔE00 ({d[1]}, {d[2]}) < {LIMITS['de_pair']} (D-151 b)" for n, d in s.items() if d[0] < LIMITS['de_pair']]
+                s['text'] = round(contrast(q['text'][k], f), 2); s['edge_min_dark'] = round(min(contrast(q['edge_dark'].get(k, f), bg) for bg in THEMES['dark']['ladder'].values()), 2)
+                if s['text'] < LIMITS['ink']: fails.append(f"segment {org}-{k} text {s['text']} on its fill < {LIMITS['ink']}")
+                if s['edge_min_dark'] < LIMITS['edge']: fails.append(f"segment {org}-{k} dark edge {s['edge_min_dark']} < {LIMITS['edge']}")
+                r['scoped'][k] = s
         out['segments'][org] = r
     return out, fails
 
@@ -161,6 +177,7 @@ def report(out, fails):
                 for k in q['fill_on_stage']: print(f"  {k:<22} fill on stage {q['fill_on_stage'][k]:5.2f} · edge min (light) {q['edge_min_light'][k]:5.2f}")
                 e, a = q['de_pair_worst'], q['de_accent_worst']
                 print(f"  CIEDE2000 worst pair {e['de']} ({e['pair']}, {e['vision']}) · accent vs nearest fill {a['de']} ({a['fill']}, {a['vision']}) — a ring + label (D-086)")
+                for k, s in q.get('scoped', {}).items(): print(f"  {k:<22} D-151: grey {s['ctx'][0]} · accent {s['accent'][0]} · layers {s['layers'][0]} ({s['layers'][1]}) · text {s['text']} · dark edge {s['edge_min_dark']}")
             continue
         print(f'== {th} ==')
         lv = list(next(iter(r['edge_on_level'].values())).keys())
@@ -182,6 +199,8 @@ def selftest():
     ok &= any('epi' in f for f in run(bad)[1]) and not run()[1]
     keep = dict(SEGMENTS['placenta']); SEGMENTS['placenta']['maternal'] = ('#E9524F', '#9A5320')   # V5b: two near-identical reds must fail the pair rule
     ok &= any('segment placenta' in f for f in run()[1]); SEGMENTS['placenta'] = keep
+    keep = dict(SEGMENTS['diaphragm']); SEGMENTS['diaphragm']['plate'] = ('#8A8F96', '#5F5B1A')   # V5e: a near-grey part must fail against the neutral tissue
+    ok &= any('D-151' in f for f in run()[1]); SEGMENTS['diaphragm'] = keep
     print('selftest', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 
 if __name__ == '__main__':

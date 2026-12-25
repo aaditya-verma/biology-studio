@@ -59,6 +59,19 @@
    ]
   },
   {
+   "id": "sc-E06.00.01",
+   "title": "From flat disc to baby",
+   "summary": "The outer body from day 21 to birth: a flat disc curls up, buds become arms and legs, a face appears, and the head's share of the body shrinks.",
+   "cards": [
+    "E06.00.01",
+    "E08.01.03"
+   ],
+   "days": [
+    21,
+    266
+   ]
+  },
+  {
    "id": "sc-E06.01.02",
    "title": "Plate to tube",
    "summary": "The back of the embryo from above, days 18–30: the neural plate folds and joins into the neural tube, while pairs of somites line up beside it.",
@@ -105,6 +118,18 @@
    "days": [
     18,
     28
+   ]
+  },
+  {
+   "id": "sc-E07.05.01",
+   "title": "The diaphragm from below",
+   "summary": "A slice through the body at the diaphragm, seen from the tail side, day 32 to week 16: two folds close the canals beside the gut, meet over the plate, and muscle fills the rim.",
+   "cards": [
+    "E07.05.01"
+   ],
+   "days": [
+    32,
+    112
    ]
   },
   {

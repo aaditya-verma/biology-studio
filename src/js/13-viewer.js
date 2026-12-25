@@ -59,7 +59,7 @@ function scViewer(v,S,o={}){
   if(st.day==null)st.day=S.start_day??S.days[0].day;
   const K=S.days,d0=K[0].day,d1=K[K.length-1].day,lay=S.layers;
   const tok=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)||/^s-[a-z]+-[a-z-]+$/.test(t)?'L-'+t:t==='accent'?'L-acc':'L-none';   // V5b: segment swatches L-s-<organ>-<seg>
-  const swc=l=>tok(l.token)+scShade(l);   // V5b part 2: shade + pattern on the swatch too
+  const swc=l=>tok(l.token)+scShade(l)+(l.ring&&S.layers.some(o=>o!==l&&o.token===l.token)?' sw-rim':'');   // V5b part 2: shade + pattern on the swatch too
   const on=id=>scOn(S,st,id);
   const lofty=scLofty(S);if(lofty&&st.cut&&st.cut.on)st.cut={...st.cut,on:false};   // V5a part 2: a loft scene already is a cross-section — the scene cut does nothing there (spec §6), so no cut controls
   const pairCut=S.cut.pair>0;const cut=st.cut||S.cut,dbg=dbgOn('viewer'),tr=scTr(),disc=scDiscs(S),R0=tr?tr.d0:d0,R1=tr?tr.d1:d1;   // V3: a trace drill scrubs its path's days
@@ -101,10 +101,10 @@ function scViewer(v,S,o={}){
         <p class="xs mut vw-hint" id="vwLayHint">${esc(STR.vw.layHint)}</p></div>
       ${lay.some(l=>!l.drill&&!scTissue(l))?`<div class="vw-gds"><h3 class="vw-sub">${esc(STR.vw.guides)}</h3>${lay.filter(l=>!l.drill&&!scTissue(l)).map(l=>scSwRow('layer',l.label,on(l.id),` data-l="${esc(l.id)}"`,`<span class="sw ${swc(l)}" aria-hidden="true"></span>`)).join('')}</div>`:''}</div></div>
     <div class="vw-sec" data-sec="cut" role="tabpanel" id="vwP-cut" aria-labelledby="vwT-cut"><h2 class="vw-h">${esc(lofty?STR.vw.headsLoftCut:STR.vw.heads.cut)}</h2>
-      <div class="vw-srs">${scSwRow('labels',STR.vw.labels,SC.labels)}${lofty?'':scSwRow('cut',STR.vw.cut,!!cut.on,pairCut?' aria-describedby="vwCutNote"':'')}</div>${lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(S.parts.some(p=>p.kind==='sac')?STR.vw.cutSac:STR.vw.cutLoft)}</p>`:pairCut?`<p class="sm mut vw-hint" id="vwCutNote">${esc(STR.vw.cutPair(S.cut.pair))}</p>`:`
+      <div class="vw-srs">${scSwRow('labels',STR.vw.labels,SC.labels)}${lofty?'':scSwRow('cut',STR.vw.cut,!!cut.on,pairCut?' aria-describedby="vwCutNote"':'')}</div>${S.parts.some(p=>p.kind==='form')?'':lofty?`<p class="sm mut vw-hint" id="vwCutNote">${esc(S.parts.some(p=>p.kind==='sac')?STR.vw.cutSac:STR.vw.cutLoft)}</p>`:pairCut?`<p class="sm mut vw-hint" id="vwCutNote">${esc(STR.vw.cutPair(S.cut.pair))}</p>`:`
       <div class="seg" role="group" aria-label="${esc(STR.vw.cutAxis)}">${['x','y'].map(a=>`<button type="button" data-vw="axis" data-a="${a}" aria-current="${cut.axis===a}">${esc(STR.vw.cutAxes[a])}</button>`).join('')}</div>
       <label class="vw-range wide"><span class="sm">${esc(STR.vw.cutAt)}</span><input type="range" id="vwCut" min="-0.9" max="0.9" step="0.05" value="${cut.at}" aria-valuetext="${esc(STR.vw.cutText(cut.axis,cut.at))}" ${cut.on?'':'disabled'}></label>`}</div>
-    <div class="vw-sec" data-sec="view" role="tabpanel" id="vwP-view" aria-labelledby="vwT-view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc((S.orient&&STR.vw.viewsO[k])||STR.vw.views[k])}</span></button>`).join('')}
+    <div class="vw-sec" data-sec="view" role="tabpanel" id="vwP-view" aria-labelledby="vwT-view"><h2 class="vw-h">${esc(STR.vw.heads.view)}</h2><div class="vw-tg">${Object.keys(STR.vw.views).filter(k=>!(lofty&&k==='cut')).map(k=>`<button type="button" class="vw-t" data-vw="view" data-v="${k}"><span>${esc((S.orient&&!(k==='side'&&S.parts.some(p=>p.kind==='form'))&&STR.vw.viewsO[k])||STR.vw.views[k])}</span></button>`).join('')}
       <button type="button" class="vw-t" data-vw="zin" aria-label="${esc(STR.vw.zoomIn)}"><span>＋ ${esc(STR.vw.zoom)}</span></button><button type="button" class="vw-t" data-vw="zout" aria-label="${esc(STR.vw.zoomOut)}"><span>－ ${esc(STR.vw.zoom)}</span></button></div>
       <p class="xs mut vw-hint">${esc(DEV.input==='in-mouse'?(lofty?STR.vw.hintMouseLoft:STR.vw.hintMouse):STR.vw.hintTouch)}</p></div>
     <div class="vw-sec" data-sec="about" role="tabpanel" id="vwP-about" aria-labelledby="vwT-about"><h2 class="vw-h">${esc(STR.vw.heads.about)}</h2><p class="sm">${esc(S.summary)}</p><ul class="vw-facts sm">${facts}</ul>
@@ -227,10 +227,11 @@ function scFit0(S,fresh){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!
   const W=stage.clientWidth,H=stage.clientHeight,c=scHome(S),ss=scStart(S),was=E.state(),z0=ss.zoom,s0=ss.shift,box=()=>{const P=E.outline();if(!P||P.length<3)return null;const xs=P.map(p=>p.x),ys=P.map(p=>p.y);return {l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};};
   E.view(c.azimuth_deg,c.elevation_deg,z0);E.setShift(s0);   // measure at the scene's own start view, whatever the learner turned it to
   const b=box();if(!b||!W||!H){E.view(was.az,was.el,was.zoom);E.setShift(scShift0(S));return;}const fw=(b.r-b.l)/W,fh=(b.b-b.t)/H,goal=F.min*1.1;   // aim at 55 %: the audit's 50 % is a floor, not a target (sub-pixel borders)
-  const sr=stage.getBoundingClientRect(),top=Math.max(F.top,...['#vwStamp','#vwDisc'].map(s=>$(s)).filter(el=>el&&el.offsetParent!==null).map(el=>el.getBoundingClientRect().bottom-sr.top+6)),bot=Math.min(H-F.bottom,...['#vwGiz','#vwScale'].map(s=>$(s)).filter(el=>el&&el.offsetParent!==null).map(el=>el.getBoundingClientRect().top-sr.top-6));   // G-Art r1: the corner gizmo + scale bar bound the band too (the orientation cue is never under the model)   // the free band: below the stamp + notes line as drawn (gizmo + scale bar sit in the bottom corners)
+  const sr=stage.getBoundingClientRect(),bot=Math.min(H-F.bottom,...['#vwGiz','#vwScale'].map(s=>$(s)).filter(el=>el&&el.offsetParent!==null).map(el=>el.getBoundingClientRect().top-sr.top-6));let top=Math.max(F.top,...['#vwStamp','#vwDisc'].map(s=>$(s)).filter(el=>el&&el.offsetParent!==null).map(el=>el.getBoundingClientRect().bottom-sr.top+6));   // G-Art r1: the corner gizmo + scale bar bound the band too (the orientation cue is never under the model)   // the free band: below the stamp + notes line as drawn (gizmo + scale bar sit in the bottom corners)
+  if(S.parts.some(p=>p.kind==='form')){const sp=$('#vwStamp'),dc=$('#vwDisc');if(sp&&dc&&dc.offsetParent!==null){const cs=getComputedStyle(sp),px=k=>parseFloat(cs[k])||0;top=Math.max(top,px('top')+px('paddingTop')+px('paddingBottom')+(S.days.some(q=>q.clock==='LMP')?2:1)*(px('lineHeight')||px('fontSize')*1.4)+6+dc.offsetHeight+6);}}   // V5e: on open the stamp is still empty, and birth adds a second line: the notes plate's lowest place counts, so it never covers the head
   const m=Math.max(fw,fh),kIn=Math.max(1,Math.min(goal/m,F.maxW/fw,F.maxH/fh,(W-16)/(b.r-b.l))),k=Math.max(Math.min(kIn,(bot-top)/(b.b-b.t)),F.min*1.02/m),z=Math.min(F.maxZoom,z0*k);   // zoom in to ~55 %, never past the free band; zoom OUT only to fit the band (a 4-line notes plate at 200 % text, G-A11y r1 #2), never below the 50 % floor
   E.view(null,null,z);const b2=box();let sh=s0;   // then move the model to the middle of the free band (orthographic: shift moves everything by shift × H)
-  if(b2){const mid=(b2.t+b2.b)/2,want=(b2.b-b2.t)<=bot-top?(top+bot)/2:mid;sh=Math.max(-0.45,Math.min(0.45,s0+(want-mid)/H));E.setShift(sh);}
+  if(b2){const mid=(b2.t+b2.b)/2,want=(b2.b-b2.t)<=bot-top?(top+bot)/2:S.parts.some(p=>p.kind==='form')?Math.min(top,H-8-(b2.b-b2.t))+(b2.b-b2.t)/2:mid;   /* V5e: a tall body starts right under the notes line and may run down beside the gizmo: the head stays in view */sh=Math.max(-0.45,Math.min(0.45,s0+(want-mid)/H));E.setShift(sh);}
   fit[key]={zoom:z,shift:sh,day:E.state().day};E.view(was.az,was.el,z);
   dlog('viewer','start framing',key,'zoom',z0.toFixed(2),'→',z.toFixed(2),'shift',s0.toFixed(2),'→',sh.toFixed(2),'model',Math.round(fw*100)+'%×'+Math.round(fh*100)+'%');}
 /* U3b: true while the stage shows the scene's own start view (no drill, camera angles + zoom untouched) — the layout audit's frame-small check */
@@ -268,7 +269,7 @@ function scDay(d,quiet){const S=scCur();if(!S)return;const K=S.days,tr=scTr();d=
   SC.st[S.id].day=d;const sl=$('#vwDay');if(sl&&+sl.value!==d)sl.value=d;
   const p=(SC.mod||{}).stampOf?SC.mod.stampOf(S,d):null,stp=$('#vwStamp');
   if(SC.drill&&SC.drill.mask&&stp){const html=`<b>${esc(STR.vw.masked)}</b>`;if(stp.innerHTML!==html)stp.innerHTML=html;}   // day drill: the day is the question (D-054); scale bar stays
-  else if(p&&stp){const dl=p.week?STR.vw.weekLong(p.day):STR.vw.dayLong(p.day),parts=[dl,p.stage,p.size].filter(Boolean);   // V5a (D-125 b): a fetal key has no stage — Week n · CRL ≈ …
+  else if(p&&stp){const dl=p.week?STR.vw.weekLong(p.day):STR.vw.dayLong(p.day),parts=[dl,p.stage||(p.blend?STR.vw.blend:''),p.size].filter(Boolean);   // V5a (D-125 b): a fetal key has no stage — Week n · CRL ≈ …
     const html=`<b>${esc(parts[0])}</b> · ${parts.slice(1).map(esc).join(' · ')}${p.mark==='≈'?' <span class="xs">'+esc(STR.approx)+'</span>':''}${p.lmp?'<br><span class="xs">'+esc(STR.vw.lmpLine(p.lmp))+'</span>':''}`;
     if(stp.innerHTML!==html)stp.innerHTML=html;   // write only on change: the live region speaks once per real change (G-A11y)
     if(sl)sl.setAttribute('aria-valuetext',parts.join(', ')+(p.lmp?', '+STR.vw.lmpLine(p.lmp):''));}
@@ -287,7 +288,7 @@ function scLabelsDom(S){
   const box=$('#vwLbls');if(!box)return;const items=[];
   const tok=id=>{const l=S.layers.find(x=>x.id===id);return l?l.token:'guide';};
   const cls=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)?'L-'+t:/^s-/.test(t)?'L-'+t:t==='accent'?'L-acc':'L-none';   // V5b part 2: segment swatches on labels too
-  S.labels.forEach((l,i)=>items.push({k:'l'+i,at:l.at||l.layer,layer:l.layer,text:l.text,days:l.days,pri:l.priority||5,sw:S.parts.some(p=>p.kind==='mark'&&p.on===l.at)?'sw-ring':tok(l.layer)==='guide'?'':cls(tok(l.layer))+scShade(S.layers.find(x=>x.id===l.layer))}));
+  S.labels.forEach((l,i)=>items.push({k:'l'+i,at:l.at||l.layer,layer:l.layer,text:l.text,days:l.days,pri:l.priority||5,sw:S.parts.some(p=>p.kind==='mark'&&p.on===l.at||p.kind==='loft'&&p.outlines.some(o=>o.id===l.at&&o.rim_mm))?'sw-ring':tok(l.layer)==='guide'?'':cls(tok(l.layer))+scShade(S.layers.find(x=>x.id===l.layer))}));
   S.parts.filter(p=>p.kind==='axes').forEach(p=>Object.keys(STR.vw.axes).forEach(a=>items.push({k:'axis-'+a,at:'axis-'+a,layer:p.layer,text:STR.vw.axes[a],axis:true,pri:3})));
   S.parts.filter(p=>p.kind==='planes').forEach(p=>p.planes.forEach(pl=>items.push({k:'plane-'+pl.id,at:'plane-'+pl.id,layer:pl.layer,text:(S.layers.find(x=>x.id===pl.layer)||{}).label||pl.id,pri:4})));
   const pins=SC.drill&&SC.drill.pins||[];
@@ -370,7 +371,7 @@ function scOverlay(){
   /* V5d: last spots for a subject on a small phone: rows flush with the stage's bottom and with the scale bar's top, nearest first (the 10 px grid can miss a gap one label high) */
   const edges=(x,y,w,h)=>{const sc=rel($('#vwScale')),out=[];for(const t of [H-5-h,sc?sc.t-1-h:H-5-h])for(let l=4;l<=W-4-w;l+=8)out.push([l,t]);return out.sort((a,b)=>Math.hypot(a[0]+w/2-x,a[1]-y)-Math.hypot(b[0]+w/2-x,b[1]-y));};
   /* V5d: `over` = the last resort: a subject may then stand on the model (never on another subject's dot), marked data-over for the layout audit. dots = where each label due today points: a leader keeps 7 px off the others' (whose dot is it?) */
-  const fold=scFold(S);const over=new Set();const dots=!fold||SC.drill?[]:items.filter(i=>!i.axis&&A[i.at]&&!A[i.at].hid&&st.layersOn[i.layer]!==false&&(!i.days||(day>=i.days[0]-1e-6&&day<=i.days[1]+1e-6))).map(i=>({at:i.at,pri:i.pri||5,x:A[i.at].s.x,y:A[i.at].s.y}));
+  const fold=scFold(S)||scWide(S);const over=new Set();const dots=!fold||SC.drill?[]:items.filter(i=>!i.axis&&A[i.at]&&!A[i.at].hid&&st.layersOn[i.layer]!==false&&(!i.days||(day>=i.days[0]-1e-6&&day<=i.days[1]+1e-6))).map(i=>({at:i.at,pri:i.pri||5,x:A[i.at].s.x,y:A[i.at].s.y}));
   const offSeg=(q,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.y-a.y)*dy)/((dx*dx+dy*dy)||1)));return Math.hypot(q.x-a.x-t*dx,q.y-a.y-t*dy);};
   /* V5d: when a subject (priority 1) finds no spot because another subject took it, place again with it first — at most twice, then up to four times with `over`; the attempt that shows most subjects stays */
   const mark0=[placed,lines,seen,segs].map(q=>q.length),left0=left,place=()=>{const lost=[];for(const it of items){const el=it.el;if(!el)continue;if(SC.drill&&it.done===SC.drill.key)continue;const a=A[it.at],pr=pinned(it);
@@ -408,7 +409,7 @@ function scOverlay(){
       if(L.length>b2.n){over.clear();b2.v.forEach(i=>over.add(i));redo(b2.o);}}
     else if(n>best.n)redo(best.o);}
   const svg=$('#vwLead');if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=lines.join('');}
-  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):(fold?STR.vw.midSlice+' ':'')+STR.vw.viewText(st.az,st.el,lofty?null:st.cut,fold))+(S.parts.some(p=>p.kind==='somites')&&SC.mod?' '+STR.vw.pairs(Math.floor(SC.mod.pairCount(S,day)+1e-6)):'')+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
+  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.parts.some(p=>p.kind==='form')&&SC.mod?STR.vw.viewBody(st.el,st.az-(SC.mod.keyState(S,day).params.turn||0),scOrient(S)):S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):scSliceSay(S)+STR.vw.viewText(st.az,st.el,lofty?null:st.cut,scFold(S)))+(S.parts.some(p=>p.kind==='somites')&&SC.mod?' '+STR.vw.pairs(Math.floor(SC.mod.pairCount(S,day)+1e-6)):'')+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
   scGizmo(E.axisDirs(),S.orient);
   if(dbgOn('viewer')){const i=E.info(),tc=scTr()&&A['tracer-'+scTr().trace];DBG.viewer=`viewer ${S.id} · tris ${i.triangles} · calls ${i.calls} · ${i.px} @${i.dpr} · three r${SC.mod.REVISION}`+' · '+scLayDbg(S)+(tc?` · trace ${scTr().trace} d${fmtDay(day)} in ${tc.in}`:'');}   // V3: the marked cell's layer (I5)
 }
@@ -468,6 +469,8 @@ function vzKeep(){const E=SC.eng,b=E.screenBox&&E.screenBox();if(!b)return;const
 function vzSay(s){const l=$('#vwLive');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=s;},30);}
 /* degrees the camera has turned away from the cut face (a loft has one at each end, a curved loft one on each side (V5d), a sac one at −y) */
 const scFold=S=>S.parts.some(p=>p.kind==='loft'&&(p.path||{}).kind==='curved');   // V5d: a folding midline slice
+const scWide=S=>S.parts.some(p=>p.kind==='form')||!S.orient&&S.parts.some(p=>p.kind==='loft')&&S.days.every(k=>k.drawn==='illustrative');   // V5e: a whole body, or a body slice drawn at one size, fills a phone's stage, so its subjects get the same wider search for a spot
+const scSliceSay=S=>scFold(S)?STR.vw.midSlice+' ':scWide(S)&&!S.parts.some(p=>p.kind==='form')?STR.vw.crossSlice+' ':'';   // said before the view: which way the slice runs (V5e: across the body)
 function scOffCut(S,az){const d=t=>Math.abs(((az-t+540)%360+360)%360-180);if(scFold(S))return Math.min(d(-90),d(90));return S.parts.some(p=>p.kind==='loft')?Math.min(d(0),d(180)):d(-90);}
 function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.drill||(SC.runOff&&ROUTE.name==='card'))return;   // hover names a structure: never in a drill (it would answer it)
   const r=SC.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,id=E.pick(x,y);
@@ -486,7 +489,9 @@ function scView(k,say){const S=scCur(),E=SC.eng;if(!S||!E)return;const c=scHome(
 function scPlay(){const S=scCur();if(!S)return;if(SC.playing){scStop();return;}const tr=scTr(),K=tr?tr.steps.map(day=>({day})):S.days,d1=K[K.length-1].day;let d=SC.st[S.id].day;if(d>=d1-0.05)d=K[0].day;   // V3: a trace plays its path (reduced motion: path key to key)
   const b=$('#vwPlay');if(b){b.innerHTML=icon('pause',20);b.setAttribute('aria-label',STR.vw.pause);}const stp=$('#vwStamp');if(stp)stp.setAttribute('aria-live','off');
   if(motionReduced()){scDay(K.find(k=>k.day>=d-0.01).day);SC.playing=setInterval(()=>{if(scCur()!==S){scStop();return;}const cur=SC.st[S.id].day,n=K.find(k=>k.day>cur+0.01);if(!n){scStop();return;}scDay(n.day);},CONFIG.viewer.stepMs);return;}
-  let t0=performance.now(),dd=d;scDay(dd);const tick=n=>{if(!SC.playing)return;if(scCur()!==S){scStop();return;}dd=d+(n-t0)/1000/CONFIG.viewer.secPerDay;if(dd>=d1){scDay(d1);scStop();return;}scDay(dd);SC.playing=requestAnimationFrame(tick);};SC.playing=requestAnimationFrame(tick);}
+  let t0=performance.now(),dd=d;scDay(dd);const tick=n=>{if(!SC.playing)return;if(scCur()!==S){scStop();return;}dd=scPlayAt(K,d,Math.max(0,n-t0)/1000);if(dd>=d1){scDay(d1);scStop();return;}scDay(dd);SC.playing=requestAnimationFrame(tick);};SC.playing=requestAnimationFrame(tick);}
+/* V5e: the day `sec` seconds of Play after day d: secPerDay, but at most stepMaxSec from one key day to the next */
+function scPlayAt(K,d,sec){const C=CONFIG.viewer;for(let i=1;i<K.length;i++){const a=K[i-1].day,b=K[i].day;if(d>=b-1e-9)continue;const r=Math.min(C.secPerDay,C.stepMaxSec/(b-a)),need=(b-d)*r;if(sec<need)return d+sec/r;sec-=need;d=b;}return K[K.length-1].day;}
 /* ◀ ▶ and [ ]: a whole day — in a trace drill, the previous / next key of the path (V3) */
 function scStep(d,dir){const tr=scTr();if(!tr)return dir>0?Math.floor(d+1+1e-6):Math.ceil(d-1-1e-6);const k=dir>0?tr.steps.find(x=>x>d+0.01):tr.steps.slice().reverse().find(x=>x<d-0.01);return k??d;}
 function scStop(){if(!SC.playing)return;cancelAnimationFrame(SC.playing);clearInterval(SC.playing);SC.playing=0;requestAnimationFrame(()=>scOverlay());const b=$('#vwPlay');if(b){b.innerHTML=icon('play',20);b.setAttribute('aria-label',STR.vw.play);}
@@ -561,7 +566,7 @@ async function scMeasure(){
 }
 /* D-087: day labels never touch — big text or a narrow slider hides the ones that would (the current day and the ends first) */
 /* V5a part 2 (G-Eng): one test for 'a loft scene with no disc or notochord' — it already is a cross-section, so no cut (a saved cut is switched off) */
-function scLofty(S){const P=(S&&S.parts)||[];return P.some(p=>p.kind==='loft'||p.kind==='sac')&&!P.some(p=>p.kind==='disc'||p.kind==='notochord');}   // V5b: a sac scene is already cut open — no cut either
+function scLofty(S){const P=(S&&S.parts)||[];return P.some(p=>p.kind==='loft'||p.kind==='sac'||p.kind==='form')&&!P.some(p=>p.kind==='disc'||p.kind==='notochord');}   // V5e: a whole body (form) is never cut   // V5b: a sac scene is already cut open — no cut either
 /* with the tabs hidden (tablet landscape, bigger text) every section shows: they are regions then, not tab panels */
 function vwRoles(){const t=$('.vw-tabs'),on=t&&t.getClientRects().length;$$('.vw-sec').forEach(s=>{const r=on?'tabpanel':'region';if(s.getAttribute('role')!==r)s.setAttribute('role',r);});}
 addEventListener('resize',()=>requestAnimationFrame(vwRoles));

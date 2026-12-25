@@ -32,6 +32,11 @@
   --s-placenta-fetal-blood:#5B8FE0;    --s-placenta-fetal-blood-edge:#2F5FAF;    --s-placenta-fetal-blood-text:#111111;
   --s-placenta-maternal:#F2B48C;       --s-placenta-maternal-edge:#9A5320;       --s-placenta-maternal-text:#111111;
   --s-placenta-maternal-blood:#E5484D; --s-placenta-maternal-blood-edge:#B02A30; --s-placenta-maternal-blood-text:#111111;
+  /* EDIT: diaphragm parts (V5e, D-151: the scoped exception to visual-style §11 — only in scenes with no germ-layer or placenta colour) */
+  --s-diaphragm-plate:#918C32;  --s-diaphragm-plate-edge:#5F5B1A;  --s-diaphragm-plate-text:#111111;
+  --s-diaphragm-folds:#E1D2F0;  --s-diaphragm-folds-edge:#6C5590;  --s-diaphragm-folds-text:#111111;
+  --s-diaphragm-muscle:#875AE1; --s-diaphragm-muscle-edge:#6338BE; --s-diaphragm-muscle-text:#FFFFFF;
+  --s-diaphragm-sheet:#87F069;  --s-diaphragm-sheet-edge:#2A6E1A;  --s-diaphragm-sheet-text:#111111;
   /* EDIT: heat scale — neutral, so colour only ever means a germ layer; the number is always printed */
   --heat0:#E3E1DA; --heat1:#C9C6BD; --heat2:#A9A59B; --heat3:#66625A; --heat4:#3D3F45; --heat-ink-hi:#F3F1EC;   /* re-based on the ladder (D-077) */
   /* EDIT: accent = "look here" (D-031): ring/outline + label, never a layer colour */
@@ -76,6 +81,7 @@
   /* edges on dark (D-031): only ectoderm needs one; the rest pass 3.5:1 as fills */
   --g-epi-edge:#56B4E9; --g-hypo-edge:#BDD9B8; --g-ecto-edge:#0082CA; --g-meso-edge:#D55E00; --g-endo-edge:#E6CF3A; --g-crest-edge:#009E73; --g-ctx-edge:#828A99;
   --s-placenta-fetal-edge:#8FD3C8; --s-placenta-fetal-blood-edge:#5B8FE0; --s-placenta-maternal-edge:#F2B48C; --s-placenta-maternal-blood-edge:#E5484D;   /* segment edges on dark = their fills (V5b) */
+  --s-diaphragm-plate-edge:#918C32; --s-diaphragm-folds-edge:#E1D2F0; --s-diaphragm-muscle-edge:#8F66E3; --s-diaphragm-sheet-edge:#87F069;   /* V5e: the muscle fill is 3.6:1 only on a lighter edge */
   --accent-on-dark:#C77BA2; --accent-text:#C77BA2; --accent-ink:#FFFFFF; --focus:3px solid var(--accent-on-dark);   /* D-034: ≥ 4.5:1 on dark page and cards */
   --heat0:#1C1F24; --heat1:#2F333B; --heat2:#454A54; --heat3:#9A9DA4; --heat4:#DCDDE0; --heat-ink-hi:#14161A;
   --pat-ink:rgb(17 17 17 / .5);
@@ -175,6 +181,10 @@ input[type=search],input[type=text],select{min-height:var(--tap);border:1px soli
 .L-s-placenta-fetal-blood{background:radial-gradient(circle at 50% 100%,transparent 3px,var(--pat-ink) 3px 4px,transparent 4px) 0 0/8px 5px,var(--s-placenta-fetal-blood);border-color:var(--s-placenta-fetal-blood-edge)}
 .L-s-placenta-maternal{background:repeating-linear-gradient(0deg,var(--pat-ink) 0 1px,transparent 1px 4px),var(--s-placenta-maternal);border-color:var(--s-placenta-maternal-edge)}
 .L-s-placenta-maternal-blood{background:repeating-linear-gradient(45deg,var(--pat-ink) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,var(--pat-ink) 0 1px,transparent 1px 6px),var(--s-placenta-maternal-blood);border-color:var(--s-placenta-maternal-blood-edge)}
+.L-s-diaphragm-plate{background:repeating-linear-gradient(90deg,var(--pat-ink) 0 1px,transparent 1px 5px),var(--s-diaphragm-plate);border-color:var(--s-diaphragm-plate-edge)}   /* V5e: bars · dots · hatch · rings, as segments.json */
+.L-s-diaphragm-folds{background:radial-gradient(circle,var(--pat-ink) 1px,transparent 1.5px) 0 0/5px 5px,var(--s-diaphragm-folds);border-color:var(--s-diaphragm-folds-edge)}
+.L-s-diaphragm-muscle{background:repeating-linear-gradient(45deg,var(--pat-ink) 0 1px,transparent 1px 5px),var(--s-diaphragm-muscle);border-color:var(--s-diaphragm-muscle-edge)}
+.L-s-diaphragm-sheet{background:radial-gradient(circle,transparent 1.2px,var(--pat-ink) 1.4px 2px,transparent 2.2px) 0 0/7px 7px,var(--s-diaphragm-sheet);border-color:var(--s-diaphragm-sheet-edge)}
 /* V5b part 2 (scene-spec §5): layers of one segment told apart — `shade` mixes the segment's fill (keep in step with SHADE in 14-scene3d.mjs), `pattern` swaps the drawing. EDIT here + there */
 .L-s-placenta-fetal{--sw:var(--s-placenta-fetal)} .L-s-placenta-fetal-blood{--sw:var(--s-placenta-fetal-blood)} .L-s-placenta-maternal{--sw:var(--s-placenta-maternal)} .L-s-placenta-maternal-blood{--sw:var(--s-placenta-maternal-blood)}
 .sw.sh-light{background-color:color-mix(in srgb,var(--sw) 55%,white)} .sw.sh-dark{background-color:color-mix(in srgb,var(--sw) 65%,black)}
@@ -433,6 +443,7 @@ html.dev-d .settings{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vw-lb{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;background:rgb(20 22 26 / .88);border:1px solid var(--line-strong);
   font-size:var(--fs-xs);font-weight:600;line-height:1.5;white-space:nowrap;color:var(--ink);will-change:transform}
 .vw-lb .sw{width:13px;height:13px;border-radius:3px;border-width:1.5px}
+.sw.sw-rim{outline:2px solid var(--accent-text);outline-offset:1px;border-radius:50%}   /* V5e: a ringed layer that shares its colour with another one (weak patch · folds) shows its ring in the list */
 .vw-lb .sw-ring{border-radius:50%;border:2.5px solid var(--accent-on-dark);background:none}   /* V5d: the label of a marked opening (scene-spec `mark`) shows its ring */
 .vw-lb.ax{font-weight:700;padding:1px 7px;background:rgb(20 22 26 / .74)}
 .vw-lb.hov{border-color:var(--accent-on-dark)}
