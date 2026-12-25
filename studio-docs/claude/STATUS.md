@@ -3,7 +3,7 @@
 *(Purpose: now · next · lock, one screen (D-040). Every step's status, blocks, pendencies and what you owe: `build/steps.json`, drawn at https://aaditya-verma.github.io/biology-studio/#progress. Finished work: `logs/build-log.md` (older Now lines: its archive section at the end). Updated: 25 Dec 2026 · Bio · Build · V5c neural tube (V5c part 1, app v55, lock released). Before: 24 Dec 2026 · Bio · Fix · S1E03 play files (S1E03L: S1E03 plays in the app, D-153, app v53, T32, lock released). Before: 24 Dec 2026 · Bio · Fix · Today resize before load (RBL done, app v52, lock released). Before: 24 Dec 2026 · Bio · Fix · S1E03 closing title (S1E03T done: new closing title for the S1E03 General, lock released). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E06–E08) (XR11B2 done (Larsen on Ch 6–8: 39 cites, D-151, D-152, app v51), lock released). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) (XR11B1 done, app v50, D-150, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp (R1b done, Lesson v06, app v49, D-149, lock released). Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) (D-148, app v48, T31, lock released). Before: 23 Dec 2026 · Bio · Build · episode tools (EPT: tools take any episode, D-147, S1E08/11/13/15 scripts logged, lock released). Before: 23 Dec 2026 · Bio · Build · L3F play files (part 3) (L3F3: the Lesson plays in the app, v47, T29, D-146, lock released). Before: 23 Dec 2026 · Bio · Fix · Lesson S10 corner text (S10C: Lesson v05 published, R1b.q8 = B, D-145, lock released). Before: 22 Dec 2026 · Bio · Fix · Lesson labels + overlay blink (LOB: Lesson v04 not published, R1b.q8, app v46, D-144, lock released). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (part 1, v45, D-143, lock released). Before: 22 Dec 2026 · Bio · Fix · S1 schedule rows (S1S, D-142, lock released).)*
 
 ## Lock
-- Build lock: free (released by Bio · Build · V5c neural tube, 25 Dec 2026, 02:32 IST, before CI green — owner order)
+- Build lock: Aaditya · Bio · Build · V5c cards + drills · 25 Dec 2026, 09:44 IST
 
 ## Now
 - **App v55 — the neural tube in 3D (V5c part 1, D-155)** (25 Dec): 3D › *Plate to tube*, days 18 → 30: the plate folds and closes, both end openings shut, somite pairs appear one by one. **Cut** follows one level (pair 9) through every day. The back is drawn flat and the scene says so. G-Sci, G-Eng, G-A11y pass; G-Art passes the pictures and waits only for your phone speed. **Your turn: T34** (~3 min, phone). **Part 2 next:** cards + drills.
@@ -42,14 +42,14 @@
 ## Next (in order)
 <!-- next:auto -->
 Schedule (auto · check.py --next · est. from 25 Dec; order fixed, dates move):
-- Lock: V5c [Code] ~25 Dec next → V5d [Code] ~26 Dec → V5e [Code] ~26 Dec → MBL [Code] ~29 Dec
+- Lock: V5c [Code] ~25 Dec (slipped) now → V5d [Code] ~26 Dec next → V5e [Code] ~26 Dec → MBL [Code] ~29 Dec → LOO [Code] ~29 Dec
 - GPU: S1E08V [Code] ~27 Dec next → S1E11V [Code] ~27 Dec → S1E13V [Code] ~28 Dec → S1E15V [Code] ~29 Dec
 - You (no lock): H1·T5 [Cowork] ~25 Dec now → H2·T10 [Cowork] ~25 Dec now → K1·T2 [Cowork] ~25 Dec now → +7 more now → L3F3·T29 [Cowork] ~26 Dec next → S1E03L·T32 [Cowork] ~26 Dec → GATE [Cowork] ~30 Dec → S1E05P [Cowork] ~1 Jan
 - Critical path: GATE (ends ~30 Dec)
 - Your inputs first: T2 (unblocks 111) · T5 (unblocks 111) · M1.q4 (unblocks 73)
 - Professor (optional, 7): H2b.q1 · K1.q1 · XR11B1.q4
-- Run in: V5c → Code (takes the build lock: changes app or tools, runs the checks, pushes) · S1E08V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
-- Lock: free
+- Run in: V5d → Code (takes the build lock: changes app or tools, runs the checks, pushes) · S1E08V → Code (renders on the laptop GPU: desktop app with the laptop shell on)
+- Lock: Aaditya · Bio · Build · V5c cards + drills · 25 Dec 2026, 09:44 IST
 <!-- /next:auto -->
 1. Lock lane: **V5c part 2** `Bio · Build · V5c cards + drills` (master plan §13, Ready prompt — V5c cards + drills) → **V5d → V5e** (prompts there too). **C3A → C3B → C3C** (cards) after GATE.
 2. GPU lane: **S1E08V** next (S1E03V and S1E03R are done); never two GPU steps at once.
