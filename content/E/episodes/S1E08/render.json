@@ -1,0 +1,887 @@
+{
+ "spec": 1,
+ "episode": "S1E08",
+ "about": "State + cameras per 3D shot (format: tools/look-dev/README.md section 6). Views follow the S1E08V animatic, 26 Dec 2026. S02-S04 use the built embryo builder; `build: body` waits for its lock-lane port (handoff/s1e08v/README.md). `ortho_mm` = mm per frame height, so size bars are exact.",
+ "fps": 30,
+ "env_seed": 0,
+ "words": {
+  "Ectoderm": "ectoderm",
+  "Mesoderm": "mesoderm",
+  "Endoderm": "endoderm",
+  "Arm bud": "arm",
+  "Crown to rump": "crown",
+  "Embryonic period": "embryonic"
+ },
+ "overlay": {
+  "part": "Weeks 3 to 8 · Part 8"
+ },
+ "shots": {
+  "S01": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.791
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 56,
+     "cam_lesson": {
+      "az": 118,
+      "el": 4,
+      "ortho_mm": 48,
+      "fit": "body",
+      "fill": 0.601,
+      "at": [
+       0.5,
+       0.44
+      ],
+      "why": "one true scale with its neighbours, or room for the label"
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    },
+    {
+     "f": [
+      0.791,
+      1
+     ],
+     "build": "host",
+     "day": 56,
+     "cam_lesson": {
+      "az": 0,
+      "el": 0,
+      "fill": 0.5
+     },
+     "note": "host or 2D plate: made outside shots.py"
+    }
+   ]
+  },
+  "S02": {
+   "note": "all three, then the top layer alone on its name",
+   "overlay": {
+    "tag": "Not to scale",
+    "why": "layer thickness (G-Sci 26 Dec 2026); no size bar"
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      "G03"
+     ],
+     "day": 17,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "mix": 1,
+     "sacs": 0,
+     "dim": {
+      "epi": 0,
+      "meso": 0,
+      "endo": 0
+     },
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "section",
+      "fill": 0.38,
+      "at": [
+       0.42,
+       0.35
+      ],
+      "why": "a wide, thin cut: its width fills the frame; room for the stamp and labels"
+     },
+     "cam_short": {
+      "fill": 0.12,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band; the cut is much wider than high"
+     }
+    },
+    {
+     "f": [
+      "G03",
+      1
+     ],
+     "day": 17,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "mix": 1,
+     "sacs": 0,
+     "dim": {
+      "epi": 0,
+      "meso": 0.85,
+      "endo": 0.85
+     },
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "section",
+      "fill": 0.38,
+      "at": [
+       0.42,
+       0.35
+      ],
+      "why": "a wide, thin cut: its width fills the frame; room for the stamp and labels"
+     },
+     "cam_short": {
+      "fill": 0.12,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band; the cut is much wider than high"
+     }
+    }
+   ]
+  },
+  "S03": {
+   "overlay": {
+    "tag": "Not to scale",
+    "why": "as S02"
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "day": 17,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "mix": 1,
+     "sacs": 0,
+     "dim": {
+      "epi": 0.85,
+      "meso": 0,
+      "endo": 0.85
+     },
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "section",
+      "fill": 0.38,
+      "at": [
+       0.42,
+       0.35
+      ],
+      "why": "a wide, thin cut: its width fills the frame; room for the stamp and labels"
+     },
+     "cam_short": {
+      "fill": 0.12,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band; the cut is much wider than high"
+     }
+    }
+   ]
+  },
+  "S04": {
+   "overlay": {
+    "tag": "Not to scale",
+    "recall": [
+     "Ectoderm",
+     "Mesoderm"
+    ],
+    "why": "the 2 s hold shows all three in place (D-120 a)"
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "day": 17,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "mix": 1,
+     "sacs": 0,
+     "dim": {
+      "epi": [
+       [
+        0,
+        0.85
+       ],
+       [
+        0.648,
+        0.85
+       ],
+       [
+        0.698,
+        0
+       ]
+      ],
+      "meso": [
+       [
+        0,
+        0.85
+       ],
+       [
+        0.648,
+        0.85
+       ],
+       [
+        0.698,
+        0
+       ]
+      ],
+      "endo": 0
+     },
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "section",
+      "fill": 0.38,
+      "at": [
+       0.42,
+       0.35
+      ],
+      "why": "a wide, thin cut: its width fills the frame; room for the stamp and labels"
+     },
+     "cam_short": {
+      "fill": 0.12,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band; the cut is much wider than high"
+     }
+    }
+   ]
+  },
+  "S05": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 21,
+     "cam_lesson": {
+      "az": 90,
+      "el": 24,
+      "ortho_mm": [
+       4.9,
+       4.2
+      ],
+      "fit": "body",
+      "fill": [
+       0.469,
+       0.548
+      ],
+      "at": [
+       0.5,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "S06": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 28,
+     "cam_lesson": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": 9,
+      "fit": "body",
+      "fill": 0.526,
+      "at": [
+       0.5,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "S07": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 35,
+     "cam_lesson": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": 15.2,
+      "fit": "body",
+      "fill": 0.519,
+      "at": [
+       0.5,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "S08": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 56,
+     "cam_lesson": {
+      "az": [
+       118,
+       103
+      ],
+      "el": 4,
+      "ortho_mm": 48,
+      "fit": "body",
+      "fill": 0.601,
+      "at": [
+       0.5,
+       0.44
+      ],
+      "why": "one true scale with its neighbours, or room for the label"
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %",
+      "az": [
+       118,
+       103
+      ]
+     }
+    }
+   ]
+  },
+  "S09": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 56,
+     "cam_lesson": {
+      "az": 118,
+      "el": 4,
+      "ortho_mm": 56,
+      "fit": "body",
+      "fill": 0.516,
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     },
+     "bodies": [
+      [
+       21,
+       0.13
+      ],
+      [
+       28,
+       0.265
+      ],
+      [
+       35,
+       0.44
+      ],
+      [
+       56,
+       0.725
+      ]
+     ]
+    }
+   ]
+  },
+  "S11": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      "G13"
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 28,
+     "cam_lesson": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": [
+       9.6,
+       8.8
+      ],
+      "fit": "body",
+      "fill": [
+       0.493,
+       0.537
+      ],
+      "at": [
+       0.5,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    },
+    {
+     "f": [
+      "G13",
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 35,
+     "cam_lesson": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": [
+       15.6,
+       14.4
+      ],
+      "fit": "body",
+      "fill": [
+       0.506,
+       0.548
+      ],
+      "at": [
+       0.5,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "S14": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.397
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 28,
+     "cam_lesson": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": 14,
+      "fit": "body",
+      "fill": 0.338,
+      "at": [
+       0.5,
+       0.44
+      ],
+      "why": "one true scale with its neighbours, or room for the label"
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    },
+    {
+     "f": [
+      0.397,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 35,
+     "cam_lesson": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": 14,
+      "fit": "body",
+      "fill": 0.564,
+      "at": [
+       0.5,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "S17": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 28,
+     "cam_lesson": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": 10.4,
+      "fit": "body",
+      "fill": 0.455,
+      "at": [
+       0.5,
+       0.5
+      ]
+     },
+     "cam_short": {
+      "fill": 0.35,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "SS1": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 56,
+     "cam_short": {
+      "az": 118,
+      "el": 4,
+      "ortho_mm": 86,
+      "fit": "body",
+      "fill": 0.336,
+      "at": [
+       0.3,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "SS2": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.523
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 21,
+     "cam_short": {
+      "az": 90,
+      "el": 24,
+      "ortho_mm": 9.6,
+      "fit": "body",
+      "fill": 0.24,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    },
+    {
+     "f": [
+      0.523,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 21,
+     "cam_short": {
+      "az": 90,
+      "el": 24,
+      "ortho_mm": 7.6,
+      "fit": "body",
+      "fill": 0.303,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "SS3": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.357
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 28,
+     "cam_short": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": 16,
+      "fit": "body",
+      "fill": 0.296,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    },
+    {
+     "f": [
+      0.357,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 35,
+     "cam_short": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": 27,
+      "fit": "body",
+      "fill": 0.292,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "SS4": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.5
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 56,
+     "cam_short": {
+      "az": 118,
+      "el": 4,
+      "ortho_mm": 86,
+      "fit": "body",
+      "fill": 0.336,
+      "at": [
+       0.33,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    },
+    {
+     "f": [
+      0.5,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 56,
+     "cam_short": {
+      "az": 103,
+      "el": 4,
+      "ortho_mm": 82,
+      "fit": "body",
+      "fill": 0.352,
+      "at": [
+       0.33,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  },
+  "SS6": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.309
+     ],
+     "build": "ruler",
+     "day": 56,
+     "cam_lesson": {
+      "az": 0,
+      "el": 0,
+      "fill": 0.5
+     },
+     "note": "host or 2D plate: made outside shots.py"
+    },
+    {
+     "f": [
+      0.309,
+      0.473
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 35,
+     "cam_short": {
+      "az": 90,
+      "el": 4,
+      "ortho_mm": 27,
+      "fit": "body",
+      "fill": 0.292,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    },
+    {
+     "f": [
+      0.473,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 56,
+     "cam_short": {
+      "az": 118,
+      "el": 4,
+      "ortho_mm": 135,
+      "fit": "body",
+      "fill": 0.214,
+      "at": [
+       0.5,
+       0.5
+      ],
+      "why": "D-119 band 38-75 %"
+     },
+     "bodies": [
+      [
+       21,
+       0.404
+      ],
+      [
+       28,
+       0.436
+      ],
+      [
+       35,
+       0.489
+      ],
+      [
+       56,
+       0.634
+      ]
+     ]
+    }
+   ]
+  },
+  "SS7": {
+   "build": "body",
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.00.01",
+     "day": 56,
+     "cam_short": {
+      "az": 118,
+      "el": 4,
+      "ortho_mm": 86,
+      "fit": "body",
+      "fill": 0.336,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %"
+     }
+    }
+   ]
+  }
+ }
+}

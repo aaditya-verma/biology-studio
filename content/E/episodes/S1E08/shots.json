@@ -5,7 +5,7 @@
   {
    "id": "S01",
    "kind": "3D+host",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "56",
    "view": "embryo from its left side, still; hard cut to Nani on her own plate at 'Why then?'",
    "what": "The puzzle: the week-8 embryo beside a centimetre bar. Then Nani asks the question to camera",
@@ -25,11 +25,11 @@
    "scene": "sc-E00.01.04",
    "day": "17",
    "view": "cut across, from the head, still",
-   "what": "Primer 1: the top layer alone is lit, rest dimmed",
+   "what": "Primer 1: all three layers, then on its name the top layer alone is lit, rest dark",
    "labels": [
     "Ectoderm"
    ],
-   "tag": "Simplified",
+   "tag": "Not to scale",
    "needs": [
     "N4"
    ],
@@ -41,11 +41,11 @@
    "scene": "sc-E00.01.04",
    "day": "17",
    "view": "same camera, still",
-   "what": "Primer 2: the middle layer alone is lit, rest dimmed",
+   "what": "Primer 2: the middle layer alone is lit, rest dark",
    "labels": [
     "Mesoderm"
    ],
-   "tag": "Simplified",
+   "tag": "Not to scale",
    "needs": [
     "N4"
    ],
@@ -57,13 +57,13 @@
    "scene": "sc-E00.01.04",
    "day": "17",
    "view": "same camera, still",
-   "what": "Primer 3: the bottom layer lit; then all three in place for the 2 s hold",
+   "what": "Primer 3: the bottom layer lit; then all three in place for the 2 s hold. No size bar: layer thickness is not to scale",
    "labels": [
     "Endoderm",
     "Ectoderm",
     "Mesoderm"
    ],
-   "tag": "Simplified",
+   "tag": "Not to scale",
    "needs": [
     "N4"
    ],
@@ -72,7 +72,7 @@
   {
    "id": "S05",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "21",
    "view": "from the back and above, slow push-in",
    "what": "The flat disc with its first somites, and a groove with raised edges along the back; none of it named. One outer colour: the layers are not drawn here",
@@ -88,10 +88,10 @@
   {
    "id": "S06",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "28",
    "view": "from its left side, still",
-   "what": "Dissolve to the curved embryo. A ring marks one arm bud as it is named",
+   "what": "Dissolve to the curved embryo. A ring marks one arm bud as it is named; the cut cord is labelled once, 'Cord (cut)'",
    "labels": [
     "Arm bud"
    ],
@@ -107,12 +107,12 @@
   {
    "id": "S07",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "35",
    "view": "from its left side, as S06",
-   "what": "Dissolve to the C-shape; ring on one paddle-shaped arm bud",
+   "what": "Dissolve to the C-shape; ring on one paddle-shaped arm bud. The curled tail is in view, so its loss in S08 can be seen",
    "labels": [
-    "Arm buds"
+    "Arm bud"
    ],
    "tag": "Simplified",
    "needs": [
@@ -126,10 +126,10 @@
   {
    "id": "S08",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "56",
    "view": "from its left side, as S06, then ≤ 15° towards the face",
-   "what": "Dissolve to the end of week 8: face, no tail, crown-to-rump line drawn with the scale bar",
+   "what": "Dissolve to the end of week 8: face, no tail (the cord is only a short cut stump, so nobody reads it as a tail), crown-to-rump line drawn with the scale bar",
    "labels": [
     "Crown to rump"
    ],
@@ -145,7 +145,7 @@
   {
    "id": "S09",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "21 · 28 · 35 · 56",
    "view": "all four side by side at one true scale, from the left; day 21 from above",
    "what": "The line-up. Organs are said, not drawn. The label lands on the words 'the embryonic period'; the band marks 3 and 8 at its ends",
@@ -167,7 +167,7 @@
    "scene": "host",
    "day": null,
    "view": "Nani beside a potter's wheel; close on the pot for the press",
-   "what": "Nani presses the soft pot and it changes shape. Cut to a firmer pot: the same press leaves a small mark",
+   "what": "Nani speaks beside the wheel. Close-up: a round wooden tool presses the soft pot and it changes shape. Cut to a firmer pot, the dented one beside it: the same press leaves only a small mark",
    "labels": [],
    "tag": "Not to scale",
    "needs": [
@@ -180,10 +180,10 @@
   {
    "id": "S11",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
-   "day": "28",
-   "view": "from its left side, slow push-in",
-   "what": "Back to the embryo while it is taking shape. No agent, no damage and no glow is drawn",
+   "scene": "sc-E06.00.01",
+   "day": "28 · 35",
+   "view": "from its left side, slow push-in; hard cut to day 35 at 'Anything from outside'",
+   "what": "Back to the embryo while it is taking shape. The word 'Teratogen' appears as text, pointing at nothing. No agent, no damage and no glow is drawn",
    "labels": [],
    "tag": "Simplified",
    "needs": [
@@ -199,7 +199,7 @@
    "scene": "new: week ruler (2D, weeks 1–38)",
    "day": null,
    "view": "flat, still",
-   "what": "The week ruler; weeks 1–2 lit, the rest dimmed. No embryo and no picture of loss (D6)",
+   "what": "The week ruler; weeks 1–2 lit in neutral grey (not the risk colour), a thin outline round weeks 3–8. No embryo and no picture of loss (D6)",
    "labels": [
     "Before week 3"
    ],
@@ -215,7 +215,7 @@
    "scene": "new: week ruler (2D, weeks 1–38)",
    "day": null,
    "view": "same ruler, still",
-   "what": "Weeks 3–4 lit. Second line, small: 'Last period (LMP): ≈ weeks 5–6'",
+   "what": "Weeks 3–4 lit inside a thin outline round weeks 3–8. Second line, small: 'Last period (LMP): ≈ 4–6 weeks ago'",
    "labels": [
     "Weeks 3–4"
    ],
@@ -229,7 +229,7 @@
   {
    "id": "S14",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "28→35",
    "view": "from its left side, still; dissolve",
    "what": "Payoff 1: the body taking shape",
@@ -248,7 +248,7 @@
    "scene": "new: week ruler (2D, weeks 1–38)",
    "day": null,
    "view": "the whole ruler, weeks 1–38, still",
-   "what": "Payoff 2: weeks 3–8 lit on the full length. Second line at the end: 'Last period (LMP): 40 weeks'",
+   "what": "Payoff 2: weeks 3–8 lit on the full length. Second line at the end: 'Birth: ≈ 40 weeks after last period (LMP)'",
    "labels": [
     "Six weeks"
    ],
@@ -261,7 +261,7 @@
   },
   {
    "id": "S16",
-   "kind": "check",
+   "kind": "2D",
    "scene": "new: week ruler (2D, weeks 1–38)",
    "day": null,
    "view": "the ruler, unlit",
@@ -276,10 +276,10 @@
   {
    "id": "S17",
    "kind": "check",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "28",
    "view": "from its left side, still",
-   "what": "Check 2: the embryo alone, labels off, day and size stamp on",
+   "what": "Check 2: the embryo alone, labels off, day and size stamp on; on the reveal, 'Organs are forming'",
    "labels": [],
    "tag": "Simplified",
    "needs": [
@@ -306,7 +306,7 @@
   {
    "id": "SS1",
    "kind": "3D+host",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "56",
    "view": "frame 1: the week-8 embryo with its size bar; Nani cut-in at ~1.5 s on her own plate",
    "what": "Hook: embryo, bar and the first caption phrase are on screen at 0 s, so it works muted",
@@ -322,7 +322,7 @@
   {
    "id": "SS2",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "21",
    "view": "from the back and above → closer (2 cuts)",
    "what": "The flat disc, as S05",
@@ -338,10 +338,10 @@
   {
    "id": "SS3",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "28 · 35",
    "view": "from its left side (2 cuts, one per day)",
-   "what": "Curved, then curled. Hard cuts, no in-between shapes",
+   "what": "Curved, then curled. Hard cuts, no in-between shapes; 'Cord (cut)' on day 28",
    "labels": [],
    "tag": "Simplified",
    "needs": [
@@ -355,10 +355,10 @@
   {
    "id": "SS4",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
+   "scene": "sc-E06.00.01",
    "day": "56",
    "view": "from its left side → towards the face (2 cuts), 1.5 s hold",
-   "what": "The end of week 8, crown to rump on the scale bar",
+   "what": "The end of week 8; the crown-to-rump line comes in on 'three centimetres'",
    "labels": [],
    "tag": "Simplified",
    "needs": [
@@ -374,7 +374,7 @@
    "scene": "new: week ruler (2D, weeks 1–38)",
    "day": null,
    "view": "vertical ruler, weeks 1–8, still",
-   "what": "Weeks 3–4 lit. Second line: 'Last period (LMP): ≈ weeks 5–6'",
+   "what": "Weeks 3–4 lit inside a thin outline round weeks 3–8. Second line: 'Last period (LMP): ≈ 4–6 weeks ago'",
    "labels": [
     "Weeks 3–4"
    ],
@@ -388,10 +388,10 @@
   {
    "id": "SS6",
    "kind": "3D",
-   "scene": "new: sc-E06.00.01 (growth strip, step V5e, not built)",
-   "day": "28 · 35 · 56",
-   "view": "stacked top to bottom at one true scale (3 cuts, then all), 2 s hold",
-   "what": "The answer: the body taking shape, one key after another",
+   "scene": "sc-E06.00.01",
+   "day": "21 · 28 · 35 · 56",
+   "view": "week ruler with 3–8 lit, cut to day 35, cut to all four stacked at one true scale, 2 s hold",
+   "what": "The answer: the six weeks named on the ruler, then the body taking shape; day 21 ringed",
    "labels": [],
    "tag": "Simplified",
    "needs": [
@@ -405,9 +405,9 @@
    "id": "SS7",
    "kind": "endcard",
    "scene": "end card",
-   "day": null,
+   "day": "56",
    "view": "—",
-   "what": "'Full episode in the app' + chip 'Weeks 3 to 8 · Part 8'; backdrop = the SS4 embryo",
+   "what": "'Full episode in the app' + chip 'Weeks 3 to 8 · Part 8'; backdrop = the SS4 embryo with its own day, size and scale bar",
    "labels": [],
    "tag": "Simplified",
    "needs": [],
@@ -416,15 +416,15 @@
  ],
  "needs": {
   "N1": "Host takes: Nani asks G01's question, the clay beat (S10), the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E08V.",
-  "N2": "Scene sc-E06.00.01 does not exist yet: V5e must build it first (keys day 21, 28, 35, 56). Its app shapes give days, sizes and labels; the close-ups still need finer Blender geometry. Step: V5e, then S1E08V.",
-  "N3": "Stamps: day 21 ≈ 2–3 mm · day 28 ≈ 4–6 mm · day 35 ≈ 7–10 mm · day 56 CRL ≈ 28–30 mm (end of week 8). Always with '≈'; 'CRL' only on day 56. Size bar at true scale on every key. Day 35 uses the day table (facts draft Q6, recommended pick). Step: S1E08V overlay.",
+  "N2": "Scene sc-E06.00.01 is built (V5e part 1, app v60; keys day 21, 28, 35, 56). Its app shapes give days, sizes and labels; the close-ups still need finer Blender geometry. Step: S1E08V.",
+  "N3": "Stamps: day 21 ≈ 2.5 mm · day 28 ≈ 5 mm · day 35 ≈ 8.5 mm · day 56 CRL ≈ 29 mm (end of week 8). Always with '≈'; 'CRL' only on day 56. Size bar at true scale on every key. Day 35 uses the day table (facts draft Q6, recommended pick). Step: S1E08V overlay.",
   "N4": "Primer uses the built scene sc-E00.01.04 at day 17, because the strip's body form has no layers in it. The stamp reads day 17, then day 21 in S05: a hard cut. Step: S1E08V.",
   "N5": "Day changes are dissolves or hard cuts, not one long morph: V5e eases between keys, and days 35 to 56 have no key in between. Never show an in-between shape as a real day. Step: S1E08V.",
   "N6": "V5e's plan doesn't list these outer details, so check them on its shapes. Day 21: a groove with raised edges along the back, not a smooth disc. Day 28: a clear arm bud, a leg bud only just showing, a short, tapering, curled tail. Day 35: paddle-shaped arm buds, the same kind of tail. Hand plates and rays belong to week 6 (days 36–42), in the book, so no hand plate at day 35. Row E3 of the facts draft lists one, from R08's stage 15 (days 35–38): it needs a correction. Day 56: more human face, no tail, separate fingers and toes, bent elbows and knees, head about half the length. Rays, if ever drawn, follow D-039 (b). Step: V5e (ask) or S1E08V.",
   "N7": "V5e doesn't plan this: several keys on screen together at one true scale. V5e fits the camera to one key at a time. At true scale day 21 is about a tenth of day 56, so it needs a ring to be seen on a phone. Step: S1E08V.",
   "N8": "V5e doesn't plan this: a flat week ruler, weeks 1–38 (weeks 1–8 in the Short), with a lit band. Every week is drawn the same length. Made as an overlay; no 3D. Step: S1E08V.",
   "N9": "New prop: a clay pot, soft and firmer, on a wheel. If it costs more than half a day, Nani mimes it with her hands instead. Step: S1E08V.",
-  "N10": "LMP second line, labelled (D-030, D-125 b): weeks 3–4 after fertilization ≈ weeks 5–6 from the last period (E00.01.02 f2); week 38 ≈ 40 weeks (row E8). On screen only, never spoken. Step: S1E08V (G-Sci)."
+  "N10": "LMP second line, labelled (D-030, D-125 b): in weeks 3–4 after fertilization the last period was ≈ 4–6 weeks ago (elapsed time, not week numbers; E00.01.02 f2); week 38 ≈ 40 weeks (row E8). On screen only, never spoken. Step: S1E08V (G-Sci)."
  },
  "retired": []
 }

@@ -165,7 +165,7 @@
       "cite": "E06.06 Tbl 6.4 · R08 CS9"
      }
     ],
-    "hold": 2.0,
+    "hold": 1.5,
     "_start": 22.4,
     "_words": 32,
     "_dur": 13.4,
@@ -201,7 +201,7 @@
      }
     ],
     "hold": 1.5,
-    "_start": 37.8,
+    "_start": 37.3,
     "_words": 12,
     "_dur": 5.0,
     "refs": [
@@ -230,7 +230,7 @@
      }
     ],
     "hold": 1.5,
-    "_start": 44.3,
+    "_start": 43.8,
     "_words": 15,
     "_dur": 6.3,
     "refs": [
@@ -254,13 +254,13 @@
     "scene_refs": [
      {
       "row": "S-E E4",
-      "text": "day 56 · CS23 · CRL ≈ 28–30 mm · face human, tail gone",
+      "text": "day 56 · CS23 · CRL ≈ 28–30 mm · face more human, tail gone",
       "mark": "✔✔",
       "cite": "E06.05 Tbl 6.3, E06.00 · R08 CS23, R02"
      }
     ],
     "hold": 1.5,
-    "_start": 52.1,
+    "_start": 51.6,
     "_words": 24,
     "_dur": 10.1,
     "refs": [
@@ -290,8 +290,8 @@
     "new": [
      "embryonic period"
     ],
-    "hold": 2.0,
-    "_start": 63.7,
+    "hold": 1.5,
+    "_start": 63.2,
     "_words": 24,
     "_dur": 10.1,
     "refs": [
@@ -319,7 +319,7 @@
     ],
     "hold": 1.0,
     "kind": "analogy",
-    "_start": 75.8,
+    "_start": 74.8,
     "_words": 31,
     "_dur": 13.0,
     "refs": [
@@ -342,7 +342,7 @@
     ],
     "hold": 1.0,
     "kind": "analogy",
-    "_start": 89.8,
+    "_start": 88.8,
     "_words": 19,
     "_dur": 8.0,
     "refs": [
@@ -372,8 +372,8 @@
     "new": [
      "teratogen"
     ],
-    "hold": 2.0,
-    "_start": 98.7,
+    "hold": 1.5,
+    "_start": 97.7,
     "_words": 25,
     "_dur": 10.5,
     "refs": [
@@ -400,7 +400,7 @@
      "E06.00.01#f6"
     ],
     "hold": 1.5,
-    "_start": 111.2,
+    "_start": 109.7,
     "_words": 19,
     "_dur": 8.0,
     "refs": [
@@ -420,8 +420,8 @@
     "facts": [
      "E06.00.01#f5"
     ],
-    "hold": 2.0,
-    "_start": 120.7,
+    "hold": 1.9,
+    "_start": 119.2,
     "_words": 23,
     "_dur": 9.7,
     "refs": [
@@ -444,7 +444,7 @@
      "E06.00.01#f4"
     ],
     "hold": 1.0,
-    "_start": 132.3,
+    "_start": 130.7,
     "_words": 18,
     "_dur": 7.6,
     "refs": [
@@ -484,8 +484,8 @@
       "cite": "E08.01, E08.10 · R05ap"
      }
     ],
-    "hold": 2.0,
-    "_start": 140.9,
+    "hold": 1.2,
+    "_start": 139.3,
     "_words": 7,
     "_dur": 2.9,
     "refs": [
@@ -506,7 +506,7 @@
     "hold": 4.0,
     "kind": "check",
     "check": "card q1, three of its four options (refutes m1); chips 'Weeks 1–2' / 'Weeks 3–8' / 'Last month'",
-    "_start": 145.8,
+    "_start": 143.4,
     "_words": 21,
     "_dur": 8.8,
     "refs": []
@@ -519,9 +519,9 @@
     "facts": [
      "E06.00.01#f3"
     ],
-    "hold": 2.0,
+    "hold": 1.5,
     "kind": "reveal",
-    "_start": 158.6,
+    "_start": 156.2,
     "_words": 7,
     "_dur": 2.9,
     "refs": [
@@ -542,7 +542,7 @@
     "hold": 4.0,
     "kind": "check",
     "check": "own options (the objective: why; f4); chips 'At its smallest' / 'Organs are forming' / 'No layers yet'",
-    "_start": 163.6,
+    "_start": 160.7,
     "_words": 20,
     "_dur": 8.4,
     "refs": []
@@ -555,9 +555,9 @@
     "facts": [
      "E06.00.01#f4"
     ],
-    "hold": 2.0,
+    "hold": 1.5,
     "kind": "reveal",
-    "_start": 176.0,
+    "_start": 173.1,
     "_words": 4,
     "_dur": 1.7,
     "refs": [
@@ -575,9 +575,9 @@
     "shot": "S18",
     "text": "Next: how does part of the top layer start to become the brain?",
     "facts": [],
-    "hold": 1.0,
+    "hold": 0.8,
     "kind": "teaser",
-    "_start": 179.7,
+    "_start": 176.3,
     "_words": 13,
     "_dur": 5.5,
     "refs": []
@@ -588,6 +588,7 @@
     "id": "R01",
     "seg": "Ch1 hook",
     "shot": "SS1",
+    "title": "WHY THESE SIX WEEKS?",
     "text": "Six early weeks. Why do most major birth defects begin in those six?",
     "facts": [
      "E06.00.01#f3"
@@ -684,7 +685,7 @@
     "scene_refs": [
      {
       "row": "S-E E4",
-      "text": "day 56 · CS23 · CRL ≈ 28–30 mm · face human, tail gone",
+      "text": "day 56 · CS23 · CRL ≈ 28–30 mm · face more human, tail gone",
       "mark": "✔✔",
       "cite": "E06.05 Tbl 6.3, E06.00 · R08 CS23, R02"
      }
@@ -782,20 +783,20 @@
   ]
  },
  "lengths_s": {
-  "general": 186.1,
+  "general": 182.5,
   "short": 52.2
  },
  "needs": {
   "N1": "Host takes: Nani asks G01's question, the clay beat (S10), the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E08V.",
-  "N2": "Scene sc-E06.00.01 does not exist yet: V5e must build it first (keys day 21, 28, 35, 56). Its app shapes give days, sizes and labels; the close-ups still need finer Blender geometry. Step: V5e, then S1E08V.",
-  "N3": "Stamps: day 21 ≈ 2–3 mm · day 28 ≈ 4–6 mm · day 35 ≈ 7–10 mm · day 56 CRL ≈ 28–30 mm (end of week 8). Always with '≈'; 'CRL' only on day 56. Size bar at true scale on every key. Day 35 uses the day table (facts draft Q6, recommended pick). Step: S1E08V overlay.",
+  "N2": "Scene sc-E06.00.01 is built (V5e part 1, app v60; keys day 21, 28, 35, 56). Its app shapes give days, sizes and labels; the close-ups still need finer Blender geometry. Step: S1E08V.",
+  "N3": "Stamps: day 21 ≈ 2.5 mm · day 28 ≈ 5 mm · day 35 ≈ 8.5 mm · day 56 CRL ≈ 29 mm (end of week 8). Always with '≈'; 'CRL' only on day 56. Size bar at true scale on every key. Day 35 uses the day table (facts draft Q6, recommended pick). Step: S1E08V overlay.",
   "N4": "Primer uses the built scene sc-E00.01.04 at day 17, because the strip's body form has no layers in it. The stamp reads day 17, then day 21 in S05: a hard cut. Step: S1E08V.",
   "N5": "Day changes are dissolves or hard cuts, not one long morph: V5e eases between keys, and days 35 to 56 have no key in between. Never show an in-between shape as a real day. Step: S1E08V.",
   "N6": "V5e's plan doesn't list these outer details, so check them on its shapes. Day 21: a groove with raised edges along the back, not a smooth disc. Day 28: a clear arm bud, a leg bud only just showing, a short, tapering, curled tail. Day 35: paddle-shaped arm buds, the same kind of tail. Hand plates and rays belong to week 6 (days 36–42), in the book, so no hand plate at day 35. Row E3 of the facts draft lists one, from R08's stage 15 (days 35–38): it needs a correction. Day 56: more human face, no tail, separate fingers and toes, bent elbows and knees, head about half the length. Rays, if ever drawn, follow D-039 (b). Step: V5e (ask) or S1E08V.",
   "N7": "V5e doesn't plan this: several keys on screen together at one true scale. V5e fits the camera to one key at a time. At true scale day 21 is about a tenth of day 56, so it needs a ring to be seen on a phone. Step: S1E08V.",
   "N8": "V5e doesn't plan this: a flat week ruler, weeks 1–38 (weeks 1–8 in the Short), with a lit band. Every week is drawn the same length. Made as an overlay; no 3D. Step: S1E08V.",
   "N9": "New prop: a clay pot, soft and firmer, on a wheel. If it costs more than half a day, Nani mimes it with her hands instead. Step: S1E08V.",
-  "N10": "LMP second line, labelled (D-030, D-125 b): weeks 3–4 after fertilization ≈ weeks 5–6 from the last period (E00.01.02 f2); week 38 ≈ 40 weeks (row E8). On screen only, never spoken. Step: S1E08V (G-Sci)."
+  "N10": "LMP second line, labelled (D-030, D-125 b): in weeks 3–4 after fertilization the last period was ≈ 4–6 weeks ago (elapsed time, not week numbers; E00.01.02 f2); week 38 ≈ 40 weeks (row E8). On screen only, never spoken. Step: S1E08V (G-Sci)."
  },
  "ideas": {
   "general": [
@@ -808,8 +809,8 @@
     "title": "Three thin layers",
     "next_q": "What can they do?",
     "_start": 0.0,
-    "_dur": 37.8,
-    "_break": 37.5
+    "_dur": 37.3,
+    "_break": 37.0
    },
    {
     "id": "S1E08.G.i02",
@@ -819,9 +820,9 @@
     "check_by": "G19",
     "title": "Five weeks later",
     "next_q": "Why is this the risky time?",
-    "_start": 37.8,
-    "_dur": 38.0,
-    "_break": 75.5
+    "_start": 37.3,
+    "_dur": 37.5,
+    "_break": 74.5
    },
    {
     "id": "S1E08.G.i03",
@@ -831,9 +832,9 @@
     "check_by": "G19",
     "title": "Wet clay",
     "next_q": "And before week three?",
-    "_start": 75.8,
-    "_dur": 35.4,
-    "_break": 110.9
+    "_start": 74.8,
+    "_dur": 34.9,
+    "_break": 109.4
    },
    {
     "id": "S1E08.G.i04",
@@ -843,9 +844,9 @@
     "check_by": "E06.00.01",
     "title": "The edges",
     "next_q": "So why then?",
-    "_start": 111.2,
-    "_dur": 21.1,
-    "_break": 132.0
+    "_start": 109.7,
+    "_dur": 21.0,
+    "_break": 130.4
    },
    {
     "id": "S1E08.G.i05",
@@ -854,8 +855,8 @@
     "objective": "Say when most major birth defects begin.",
     "check_by": "G18",
     "title": "Back to our question",
-    "_start": 132.3,
-    "_dur": 53.8
+    "_start": 130.7,
+    "_dur": 51.8
    }
   ]
  },
