@@ -418,6 +418,8 @@ def loft_present(S, oid, day):
             days = [k.get("day") for k in S.get("days", []) if num(k.get("day"))]
             if not days or not num(day):
                 return None
+            if ol.get("days") and not ol["days"][0] - 1e-9 <= day <= ol["days"][1] + 1e-9:   # V5d: drawn on these days only
+                return False
             def at(d):
                 v = None
                 for kd in days:

@@ -4,7 +4,7 @@
 
 ## Shots the two scenes do not cover
 
-`sc-E07.01.01` (V5a) is built. `sc-E06.03.01` (V5d) is not, so 24 of the 30 shots wait for it.
+`sc-E07.01.01` (V5a) and `sc-E06.03.01` (V5d part 1, app v57, 25 Dec 2026) are built. The rows below that say "V5d, not built yet" were written before that; 24 of the 30 shots use that scene.
 
 | Gap | Shots | What is missing | Need |
 |---|---|---|---|

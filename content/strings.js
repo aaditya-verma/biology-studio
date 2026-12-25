@@ -45,7 +45,7 @@ const STR={
     dayShort:d=>'d'+d, dayLong:d=>'Day '+d, weekLong:w=>'Week '+w, lmpLine:w=>'= week '+w+' from the last period',   // EDIT (V5a, D-125 b): fetal stamp
     daysRange:d=>'Days '+d[0]+'–'+d[1],
     tabs:{layers:'Layers',cut:'Cut',view:'View',about:'About',debug:'Debug'}, tabsLoftCut:'Labels', headsLoftCut:'Labels',   // V5a part 2: a loft scene has no cut controls
-    cutLoft:'This view is already a cross-section, so there is no cut to move.',   // EDIT (V5a part 2, owner phone test)
+    cutLoft:'This view is already a slice, so there is no cut to move.',   // EDIT (V5a part 2, owner phone test)
     cutSac:'This view is already cut open, so there is no cut to move.', legend:'Colours:',   // EDIT (V5b): a sac scene; segment mode's legend line (D-125 e)
     cutPair:n=>`The cut stays level with somite pair ${n}${n>=8&&n<=13?', at the arm':''}. Step the days to watch this one level change.`, pairs:n=>n?`About ${n} pair${n===1?'':'s'} of somites.`:'No somites yet.', cutOff:'Cut off. Whole back shown.',   // EDIT (V5c): a cut fixed at one somite pair (scene-spec §3 `cut.pair`)
     heads:{layers:'Layers',cut:'Labels & cut',view:'View',about:'About this scene',debug:'Debug'},
@@ -74,9 +74,10 @@ const STR={
     discLine:d=>d.slice(0,2).join(' · ')+(d.length>2?' · +'+(d.length-2)+'\u00a0more':''), discShort:d=>d[0]+(d.length>1?' · +'+(d.length-1)+'\u00a0more':''), discT:'Simplified on purpose', termsT:'Terms (conventions, not book facts)',   // discShort: stages under 300 px tall (L1F)
     cutText:(axis,at)=>'Cut at '+Math.round((at+1)*50)+' % from the '+(axis==='x'?'caudal end':'right side'),
     viewTextO:(el,o,off=0)=>{const n=t=>t.toLowerCase();return 'Viewed '+(el>70?'from above'+(o?', onto the '+n(o.up):''):el<-70?'from below'+(o?', onto the '+n(o.down):''):(off<60?'onto the cut face':off>120?'from behind':'from the side')+(el>20?', from above':el<-20?', from below':''))+(o&&Math.abs(el)<=70?'; '+n(o.up)+' at the top':'')+'.';},   // off = degrees turned from the cut face
-    viewText:(az,el,cut)=>{const a=((az%360)+540)%360-180,side=Math.abs(a+90)<45?'the right side':Math.abs(a-90)<45?'the left side':Math.abs(a)<45?'the head end':'the tail end';
+    midSlice:'A slice along the body\'s midline.',   // EDIT (V5d): said before the view of a curved loft
+    viewText:(az,el,cut,ends)=>{const a=((az%360)+540)%360-180,side=Math.abs(a+90)<45?'the right side':Math.abs(a-90)<45?'the left side':Math.abs(a)<45?'the head end':'the tail end';
       const r=az*Math.PI/180,u=-Math.cos(r),rt=-Math.sin(r),head=Math.abs(u)>=Math.abs(rt)?(u>0?'top':'bottom'):(rt>0?'right':'left');   // where the head end points on screen in a view from above or below (G-A11y)
-      return 'Viewed from '+(el>70?'the back (dorsal), head end at the '+head+' of the picture':el<-70?'the belly (ventral)':side+(el>20?', from above':el<-20?', from below':''))+(cut&&cut.on?'; cut '+(cut.pair?'across, level with somite pair '+cut.pair:cut.axis==='x'?'across':'lengthwise'):'')+'.';}},
+      return 'Viewed from '+(el>70?'the back (dorsal), head end at the '+head+' of the picture':el<-70?'the belly (ventral)':side+(el>20?', from above':el<-20?', from below':'')+(ends&&/side$/.test(side)?', head end at the '+(side==='the right side'?'right':'left'):''))+(cut&&cut.on?'; cut '+(cut.pair?'across, level with somite pair '+cut.pair:cut.axis==='x'?'across':'lengthwise'):'')+'.';}},
   // Studio (S1; testing mode only; docs/card-spec.md)
   retry:'Try again',
   st:{title:'Studio', makerT:'Made by (maker)', lead:'Draft and review concept cards. Every fact cited and marked; a different role reviews than the one that made it. Nothing here is saved — export the card and commit it.',

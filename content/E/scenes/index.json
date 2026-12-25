@@ -76,6 +76,20 @@
    ]
   },
   {
+   "id": "sc-E06.03.01",
+   "title": "The body folds",
+   "summary": "A slice along the midline, days 18–35: head and tail curl under, the gut is taken in, and the septum transversum swings from under the head to below the heart.",
+   "cards": [
+    "E06.03.01",
+    "E06.03.02",
+    "E06.03.03"
+   ],
+   "days": [
+    18,
+    35
+   ]
+  },
+  {
    "id": "sc-E07.01.01",
    "title": "A tube on a tube",
    "summary": "A slice across the trunk, days 18–28: three mesoderm strips, the lateral plate splits around a new cavity, and the side folds close the body around the gut.",

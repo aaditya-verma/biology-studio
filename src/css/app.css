@@ -433,6 +433,7 @@ html.dev-d .settings{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vw-lb{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;background:rgb(20 22 26 / .88);border:1px solid var(--line-strong);
   font-size:var(--fs-xs);font-weight:600;line-height:1.5;white-space:nowrap;color:var(--ink);will-change:transform}
 .vw-lb .sw{width:13px;height:13px;border-radius:3px;border-width:1.5px}
+.vw-lb .sw-ring{border-radius:50%;border:2.5px solid var(--accent-on-dark);background:none}   /* V5d: the label of a marked opening (scene-spec `mark`) shows its ring */
 .vw-lb.ax{font-weight:700;padding:1px 7px;background:rgb(20 22 26 / .74)}
 .vw-lb.hov{border-color:var(--accent-on-dark)}
 .L-acc{background:var(--accent);border-color:var(--accent-text)}

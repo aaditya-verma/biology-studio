@@ -220,6 +220,7 @@ function sceneAnchors(S){const out=new Set();
 /* loftPresent: does loft outline `id` have a shape on `day`? (= loftShapeAt() in 14-scene3d.mjs; = loft_present() in card-check) — null: not a loft outline */
 function loftPresent(S,id,day){for(const p of S.parts||[]){if(p.kind!=='loft'&&p.kind!=='sac')continue;   // V5b: sac outlines ease the same way
     const ol=(p.outlines||[]).find(o=>o.id===id);if(!ol)continue;
+    if(Array.isArray(ol.days)&&cdNum(day)&&(day<ol.days[0]-1e-9||day>ol.days[1]+1e-9))return false;   // V5d: drawn on these days only
     const K=ol.keys||{},days=(S.days||[]).map(k=>k.day).filter(cdNum);if(!days.length||!cdNum(day))return null;
     const at=d=>{let v;for(const kd of days){if(kd>d+1e-9)break;if(Object.prototype.hasOwnProperty.call(K,String(kd)))v=K[String(kd)];}return v||null;};
     const lo=days.filter(kd=>kd<=day+1e-9),hi=days.filter(kd=>kd>day+1e-9),a=lo.length?lo[lo.length-1]:days[0],b=hi.length?hi[0]:days[days.length-1];

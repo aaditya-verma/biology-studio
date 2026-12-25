@@ -17,6 +17,8 @@ Exit code 1 on any error. Writes out/scene-check/report.md. Owner doc: docs/scen
 """
 import argparse, json, math, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import curved   # V5d: the curved loft's path maths (mirror of pathAt / curvedShapes in 14-scene3d.mjs)  # noqa: E402
 for _f in (sys.stdout, sys.stderr):   # Windows consoles default to cp1252; output prints → − ✔
     if hasattr(_f, "reconfigure"): _f.reconfigure(encoding="utf-8")
 
@@ -24,14 +26,16 @@ ROOT = Path(__file__).resolve().parents[2]
 # EDIT: allowed values (keep in step with docs/scene-spec.md)
 TOKENS = {"epi", "hypo", "ecto", "meso", "endo", "crest", "ctx", "guide"}   # no "accent": never a fill (B3) — use "ring": true (D-036)
 MARKS = {"✔✔", "✔", "⚑", "✚", "≈"}
-KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft", "sac", "villi", "neural", "somites"}   # V5b: sac + villi; V5c: neural + somites
+KINDS = {"disc", "notochord", "axes", "planes", "ruler", "tracer", "loft", "sac", "villi", "neural", "somites", "mark"}   # V5b: sac + villi; V5c: neural + somites; V5d: mark
 SAC_SIZE = (0.7, 1.3)   # V5b: the `size: true` outline's longest extent / stamp size (spec §9)
 VILLI_TREE_MAX, VILLI_TRIS = 500, {"tuft": 60, "tree": 152}   # V5b part 2: trees per part; triangles per instance (treeGeo / tuftGeo in 14-scene3d.mjs)
 VILLI_TRI_MAX = 120000   # all villi parts together at the densest key (H8: 150k scene cap)
 SHADES, SEG_PATTERNS = {"light", "dark"}, {"rings", "bars", "hatch", "speck", "dots"}   # spec §5 (lines, cross, wave belong to maternal tissue and blood)
 VILLI_MAX = 1200   # V5b: tufts per villi part at the densest key (H8: ≈ 60 triangles each → ≤ 72k; G-Eng)
 SEGMENTS_FILE = ROOT / "content" / "E" / "segments.json"
-LOFT_PATHS = {"straight"}   # EDIT (V5a): "curved" (fold_head / fold_tail) comes with V5d
+LOFT_PATHS = {"straight", "curved"}   # curved = V5d (check_curved)
+CURVED_SIZE = (0.85, 1.15)   # V5d: longest extent of a curved loft's `size: true` outlines / stamp size at every key (spec §9)
+CURVED_STEP = 0.1   # V5d: how finely the eased shapes between two keys are sampled
 MAX_TOGGLE_LAYERS = 8   # D-125 g (D-113 Layers sheet on a phone)
 LOFT_SECTION = (0.15, 1.15)   # section width / stamp size allowed in a scene with no disc (spec §9)
 TRACE_IN = {"epiblast", "streak", "mesoderm", "endoderm"}   # EDIT (V3): where a marked cell can be (spec §6 tracer)
@@ -82,6 +86,125 @@ def js_day(x):
     return str(int(x)) if float(x) == int(x) else repr(float(x))
 
 
+def simple_fast(P):
+    """simple_polygon() for long outlines: edges sorted by their left end, only overlapping ones compared."""
+    n = len(P)
+    E = sorted((min(P[i][0], P[(i + 1) % n][0]), max(P[i][0], P[(i + 1) % n][0]), min(P[i][1], P[(i + 1) % n][1]), max(P[i][1], P[(i + 1) % n][1]), i) for i in range(n))
+    for x, (a0, a1, b0, b1, i) in enumerate(E):
+        for c0, c1, d0, d1, j in E[x + 1:]:
+            if c0 > a1:
+                break
+            if d0 > b1 or d1 < b0 or (i - j) % n in (1, n - 1):
+                continue
+            if _segs_cross(P[i], P[(i + 1) % n], P[j], P[(j + 1) % n]):
+                return False
+    return True
+
+
+def check_curved(S, p, layer_ids, drill_layers, other_anchors, err, say):
+    """V5d: a loft on a `curved` path (spec §6 › curved path): bends, body-frame / world outlines, day ranges, ride weights, eased shapes simple, size vs stamp."""
+    K, num = S["days"], lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    kdays = [k["day"] for k in K if num(k.get("day"))]
+    path, n0 = p.get("path") or {}, []
+    E = lambda m: (n0.append(1), err(m))
+    # shapes of the data first: anything malformed stops here with an error, never a traceback (G-Eng)
+    outs, ok_val = p.get("outlines"), lambda v: num(v) or (isinstance(v, str) and v)
+    if not isinstance(outs, list) or not outs or any(not isinstance(o, dict) or not isinstance(o.get("id"), str) or not isinstance(o.get("layer"), str) or not isinstance(o.get("keys"), dict) for o in outs):
+        E("loft: a curved path needs outlines [{id, layer, keys: {day: points}, …}]"); return set()
+    if not ok_val(path.get("length_mm")) or any(isinstance(b, dict) and not all(map(ok_val, b.values())) for b in (path["bends"] if isinstance(path.get("bends"), list) else [])):
+        E("loft: curved path values must be finite numbers or param names"); return {o["id"] for o in outs}
+    for extra in sorted((set(path) - {"kind", "length_mm", "bends"}) | (set(p) - {"kind", "path", "outlines"})):
+        E(f"loft: field `{extra}` not on a curved path")
+    B = path.get("bends")
+    if not isinstance(B, list) or not B or any(not isinstance(b, dict) or set(b) != {"deg", "from", "to"} for b in B):
+        E("loft: a curved path needs bends [{deg, from, to}]"); B = []
+    names = ["s_tail", "s_head"] + [v for b in B for v in b.values() if isinstance(v, str)] + ([path["length_mm"]] if isinstance(path.get("length_mm"), str) else [])
+    cur = {}
+    for kk in K:
+        cur.update(kk.get("params") or {})
+        miss = sorted({v for v in names if not num(cur.get(v))})
+        if miss:
+            E(f"day {kk.get('day')}: curved path param(s) {', '.join(miss)} missing or not numbers"); continue
+        for v in ("off_x", "off_z"):
+            if v in cur and not num(cur[v]):
+                E(f"day {kk.get('day')}: {v} must be a number")
+        if not cur["s_tail"] < 0 < cur["s_head"]:
+            E(f"day {kk.get('day')}: s_tail < 0 < s_head needed")
+        for b in B:
+            if not curved.num(cur, b["from"]) < curved.num(cur, b["to"]):
+                E(f"day {kk.get('day')}: bend `{b['deg']}`: from must lie before to")
+        if not curved.num(cur, path.get("length_mm") or 0) > 0:
+            E(f"day {kk.get('day')}: loft: path.length_mm must be > 0 (a number or a param)")
+    ids = []
+    for ol in p.get("outlines") or []:
+        oid, band, ride = ol.get("id"), ol.get("band") is True, ol.get("ride")
+        ids.append(oid)
+        bad = sorted(set(ol) - {"id", "layer", "band", "space", "ride", "days", "draw", "anchor", "size", "keys"})
+        if bad:
+            E(f"loft outline `{oid}`: field(s) {', '.join(bad)} not on a curved path")
+        if not re.match(r"^[a-z][a-z0-9-]*$", str(oid)):
+            E(f"loft outline `{oid}`: id must be lower-case letters, digits, dashes")
+        if oid in other_anchors:
+            E(f"loft outline `{oid}`: id clashes with another anchor")
+        if ol.get("layer") not in layer_ids:
+            E(f"loft outline `{oid}`: layer `{ol.get('layer')}` not in layers")
+        if ol.get("layer") in drill_layers:
+            E(f"loft outline `{oid}`: drill-only layer `{ol.get('layer')}`")
+        for f in ("band", "space", "draw", "size"):
+            if f in ol and not isinstance(ol[f], bool):
+                E(f"loft outline `{oid}`: {f} must be true/false")
+        an = ol.get("anchor", "centroid")
+        if not (an == "centroid" or (num(an) and 0 <= an <= 1)):
+            E(f"loft outline `{oid}`: anchor must be \"centroid\" or 0–1")
+        dd = ol.get("days")
+        if dd is not None and not (isinstance(dd, list) and len(dd) == 2 and all(map(num, dd)) and kdays[0] <= dd[0] < dd[1] <= kdays[-1]):
+            E(f"loft outline `{oid}`: days [from, to] must lie inside the scene's days")
+        counts = set()
+        for d, P in (ol.get("keys") or {}).items():
+            if d not in [js_day(k) for k in kdays]:
+                E(f"loft outline `{oid}`: key day {d} is not a scene key day (written as the engine reads it)")
+            if P is None:
+                continue
+            if not (isinstance(P, list) and len(P) >= (2 if band else 3) and all(isinstance(q, list) and len(q) == (3 if band else 2) and all(map(num, q)) for q in P)):
+                E(f"loft outline `{oid}` day {d}: points must be {'≥ 2 [a, b, half-thickness]' if band else '≥ 3 [a, b]'} numbers"); continue
+            if band and any(q[2] <= 0 for q in P):
+                E(f"loft outline `{oid}` day {d}: a band's half-thickness must be > 0")
+            counts.add(len(P))
+            if len({tuple(q[:2]) for q in P}) < (2 if band else 3):
+                E(f"loft outline `{oid}` day {d}: its points are all one place (no shape)")
+        if len(counts) > 1:
+            E(f"loft outline `{oid}`: point counts differ between keys {sorted(counts)} (spec §6: same count, eased point by point)")
+        if not counts:
+            E(f"loft outline `{oid}`: never present")
+        if ride is not None and not (ol.get("space") is True and isinstance(ride, dict) and set(ride) & {"tail", "head"} and set(ride) <= {"tail", "head", "turn"} and isinstance(ride.get("turn", True), bool)
+                                     and all(isinstance(w, list) and {len(w)} == counts and all(num(v) and 0 <= v <= 1 for v in w) for e, w in ride.items() if e != "turn")):
+            E(f"loft outline `{oid}`: ride {{tail|head: [0–1 per point]}}, on a `space` outline only")
+    if len(ids) != len(set(ids)):
+        E("loft: outline ids repeat")
+    if not any(o.get("size") is True for o in p.get("outlines") or []):
+        E("loft: mark the body's outline(s) `size: true` (checked against the stamp, spec §9)")
+    if not n0:   # only a well-formed part is drawn
+        worst = {}
+        for a, b in zip(kdays, kdays[1:]):
+            for i in range(round(1 / CURVED_STEP) + (b == kdays[-1])):
+                d = a + (b - a) * i * CURVED_STEP
+                for ol, P in curved.shapes_at(S, p, d):
+                    if ol["id"] not in worst and not simple_fast(P):
+                        worst[ol["id"]] = d
+        for oid, d in worst.items():
+            err(f"loft outline `{oid}`: crosses itself on day {d:g}")
+        mm = S["units"]["mm_per_unit"]
+        for kk in K:
+            pts = [q for ol, P in curved.shapes_at(S, p, kk["day"]) if ol.get("size") is True for q in P]
+            ext = max((math.dist(a, b) for a in pts for b in pts), default=0) * mm
+            r = ext / kk["size_mm"] if kk.get("size_mm") else 0
+            if not CURVED_SIZE[0] <= r <= CURVED_SIZE[1]:
+                err(f"day {kk['day']}: body extent {ext:.2f} mm is {r:.0%} of the stamp {kk.get('size_mm')} mm (allowed {CURVED_SIZE[0]:.0%}–{CURVED_SIZE[1]:.0%})")
+            say(f"day {kk['day']}: body {ext:.2f} mm · stamp {kk.get('size_mm')} mm")
+    say(f"curved loft: {len(ids)} outlines")
+    return set(i for i in ids if i)
+
+
 def check_loft(S, p, layer_ids, drill_layers, other_anchors, err, say):
     """V5a loft part (spec §6): returns its anchor ids. V5b: a `sac` part shares the outline rules (points [x, z] in the cut plane) plus its own."""
     K = S["days"]
@@ -113,7 +236,7 @@ def check_loft(S, p, layer_ids, drill_layers, other_anchors, err, say):
     else:
         path = p.get("path") or {}
         if path.get("kind") not in LOFT_PATHS:
-            err(f"loft: path kind `{path.get('kind')}` not one of {sorted(LOFT_PATHS)} (curved comes with V5d)")
+            err(f"loft: path kind `{path.get('kind')}` not one of {sorted(LOFT_PATHS)}")
         if not (isinstance(path.get("length_mm"), (int, float)) and path["length_mm"] > 0):
             err("loft: path.length_mm must be > 0")
     ids = []
@@ -205,6 +328,8 @@ def check_villi(S, p, layer_ids, drill_layers, mm, err, say):
         err(f"villi on `{vid}`: layer `{p.get('layer')}` must be a scene layer, not drill-only")
     if str(vid) not in O:
         err(f"villi: on `{vid}` is not an outline of an earlier sac or loft part"); return
+    if any((q.get("path") or {}).get("kind") == "curved" and any(o is O[str(vid)] for o in q.get("outlines") or []) for q in before if q.get("kind") == "loft"):
+        err(f"villi on `{vid}`: a curved loft cannot carry villi (spec §9)"); return
     fr, to = p.get("from"), p.get("to")
     if not (isinstance(fr, (int, float)) and isinstance(to, (int, float)) and 0 <= fr < to <= 1):
         err(f"villi on `{vid}`: needs 0 ≤ from < to ≤ 1"); return
@@ -691,6 +816,12 @@ def check_scene(path, S, concepts, dbg):
             err(f"missing field `{f}`")
     if E:
         return E, W
+    for q in S["parts"] if isinstance(S["parts"], list) else [None]:   # V5d (G-Eng): a malformed part is an error, not a traceback
+        pa = q.get("path") if isinstance(q, dict) else None
+        if not isinstance(q, dict) or (q.get("kind") == "loft" and "path" in q and (not isinstance(pa, dict) or not isinstance(pa.get("bends", []), list))) or not all(isinstance(o, dict) for o in q.get("outlines") or []):
+            err("parts: every part and outline is an object, a loft's path is an object and its bends a list")
+    if E:
+        return E, W
     if S["spec"] != 1:
         err(f"spec {S['spec']} (this checker knows 1)")
     if S["id"] != path.stem:
@@ -731,6 +862,9 @@ def check_scene(path, S, concepts, dbg):
     # day keys (B2, B7)
     K = S["days"]
     villi_params = {q.get(f) for q in S["parts"] if q.get("kind") == "villi" for f in ("len_param", "den_param") if q.get(f)}
+    curved_params = {v for p in S["parts"] if p.get("kind") == "loft" and (p.get("path") or {}).get("kind") == "curved" for b in [*(p["path"].get("bends") or []), {"l": p["path"].get("length_mm")}] if isinstance(b, dict) for v in b.values() if isinstance(v, str)}
+    if any(p.get("kind") == "loft" and (p.get("path") or {}).get("kind") == "curved" for p in S["parts"]):
+        curved_params |= {"s_tail", "s_head", "off_x", "off_z"}
     if not K:
         err("days: at least one key")
     prev = None
@@ -764,6 +898,8 @@ def check_scene(path, S, concepts, dbg):
             if p in villi_params:   # V5b: a villi part's len/den params, 0–1
                 if not (isinstance(v, (int, float)) and 0 <= v <= 1):
                     err(f"day {d}: {p} = {v} outside 0–1 (villi)")
+                continue
+            if p in curved_params:   # V5d: checked with their part (check_curved)
                 continue
             if p not in PARAMS:
                 err(f"day {d}: unknown param `{p}` (spec §6)")
@@ -888,9 +1024,23 @@ def check_scene(path, S, concepts, dbg):
                 err("tracer: a scene with only sac parts cannot carry a tracer (spec §9)")
             elif not before and not lofts and not neuros:
                 err("tracer: needs a disc or a loft part before it (it reads the outline, layer depths and streak — or the loft's outlines)")
+            if any((q.get("path") or {}).get("kind") == "curved" for q in lofts):
+                err("tracer: a curved loft cannot carry a marked cell (spec §6)"); continue
             tracer_ids.append(p.get("id"))
             anchors.add("tracer-" + str(p.get("id")))
             check_tracer(S, p, before[0] if before else None, layer_by_id, lo, hi, err, say, loft=None if any_disc else (lofts[0] if lofts else None), neuro=neuros)
+        elif k == "loft" and (p.get("path") or {}).get("kind") == "curved":   # V5d
+            anchors |= check_curved(S, p, layer_ids, drill_layers, anchors, err, say)
+        elif k == "mark":   # V5d (spec §6): the accent ring round a named place of an earlier curved loft
+            spots = {o.get("id"): o for q in S["parts"][:S["parts"].index(p)] if q.get("kind") == "loft" and (q.get("path") or {}).get("kind") == "curved" for o in q.get("outlines") or []}
+            if set(p) - {"kind", "on", "layer"}:
+                err(f"mark: unknown field(s) {', '.join(sorted(set(p) - {'kind', 'on', 'layer'}))}")
+            if next(q for q in S["parts"] if q.get("kind") == "mark") is not p:
+                err("mark: one per scene (B3: one \"look here\")")
+            if p.get("on") not in spots or spots[p["on"]].get("draw") is not False or spots[p["on"]].get("band"):
+                err(f"mark: on `{p.get('on')}` must be a place (draw: false, no band) of an earlier curved loft")
+            if p.get("layer") not in layer_ids or p.get("layer") in drill_layers:
+                err(f"mark: layer `{p.get('layer')}` not in layers, or drill-only")
         elif k == "loft":
             new = check_loft(S, p, layer_ids, drill_layers, anchors, err, say)
             anchors |= new
@@ -1070,6 +1220,9 @@ def selftest(book):
     def lo(S):
         return next(p for p in S["parts"] if p.get("kind") == "loft")
 
+    def curved_of(S):
+        return next(q for q in S["parts"] if q.get("kind") == "loft")
+
     def ol(S, oid):
         return next(o for o in lo(S)["outlines"] if o["id"] == oid)
 
@@ -1077,7 +1230,7 @@ def selftest(book):
         P = ol(S, "notochord")["keys"]["18"]; P[2], P[8] = P[8], P[2]
     loft_cases = [
         ("loft original passes", lambda S: None, None),
-        ("loft curved path (V5d)", lambda S: lo(S)["path"].__setitem__("kind", "curved"), "path kind"),
+        ("loft unknown path kind", lambda S: lo(S)["path"].__setitem__("kind", "spiral"), "path kind"),
         ("loft point counts differ", lambda S: ol(S, "paraxial")["keys"]["20"].pop(), "point counts differ"),
         ("loft key day not a scene key", lambda S: ol(S, "paraxial")["keys"].__setitem__("23", ol(S, "paraxial")["keys"]["20"]), "not a scene key day"),
         ("loft outline crosses itself", bowtie, "crosses itself"),
@@ -1226,7 +1379,55 @@ def selftest(book):
         good = (not E) if want is None else any(want in e for e in E)
         ok += good
         print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
-    n = len(cases) + len(loft_cases) + len(sac_cases) + len(organ_cases) + len(neuro_cases)
+    # V5d: the curved loft (spec §6 › curved path)
+    src6 = ROOT / "content" / book / "scenes" / "sc-E06.03.01.json"
+    S6 = json.loads(src6.read_text(encoding="utf-8"))
+    curved_cases = [
+        ("curved original passes", lambda S: None, None),
+        ("curved bend names no param", lambda S: S["days"][0]["params"].pop("curl"), "missing or not numbers"),
+        ("curved bend from after to", lambda S: S["days"][2]["params"].update(curl_a=30, curl_b=-30), "from must lie before to"),
+        ("curved band without half-thickness", lambda S: ol(S, "neural")["keys"]["22"][3].pop(), "half-thickness"),
+        ("curved field of a straight loft", lambda S: ol(S, "heart").__setitem__("mirror", True), "not on a curved path"),
+        ("curved days outside the scene", lambda S: ol(S, "liver").__setitem__("days", [12, 35]), "inside the scene's days"),
+        ("curved ride too short", lambda S: ol(S, "stalk")["ride"]["tail"].pop(), "ride {tail|head"),
+        ("curved body far from the stamp", lambda S: S["days"][3].__setitem__("size_mm", 9), "body extent"),
+        ("curved outline crosses itself between keys", lambda S: ol(S, "heart")["keys"].__setitem__("28", ol(S, "heart")["keys"]["28"][14:] + ol(S, "heart")["keys"]["28"][:14][::-1]), "crosses itself"),
+        ("curved off_x a word", lambda S: S["days"][0]["params"].__setitem__("off_x", "a"), "off_x must be a number"),
+        ("curved bend deg null", lambda S: curved_of(S)["path"]["bends"][0].__setitem__("deg", None), "finite numbers or param names"),
+        ("curved length a list", lambda S: curved_of(S)["path"].__setitem__("length_mm", [1]), "finite numbers or param names"),
+        ("curved keys a list", lambda S: ol(S, "heart").__setitem__("keys", []), "needs outlines"),
+        ("curved path a word", lambda S: curved_of(S).__setitem__("path", "curved"), "path is an object"),
+        ("curved path null", lambda S: curved_of(S).__setitem__("path", None), "path is an object"),
+        ("curved outline not an object", lambda S: curved_of(S)["outlines"].append(3), "part and outline is an object"),
+        ("curved point not finite", lambda S: ol(S, "heart")["keys"]["28"][0].__setitem__(0, float("nan")), "numbers"),
+        ("curved path field unknown", lambda S: curved_of(S)["path"].__setitem__("twist", 1), "not on a curved path"),
+        ("curved outline in one place", lambda S: ol(S, "heart")["keys"].__setitem__("28", [[1, 1]] * len(ol(S, "heart")["keys"]["28"])), "all one place"),
+        ("curved villi refused", lambda S: S["parts"].append({"kind": "villi", "on": "heart", "layer": "heart"}), "cannot carry villi"),
+        ("mark twice", lambda S: S["parts"].append(dict(next(q for q in S["parts"] if q["kind"] == "mark"))), "one per scene"),
+        ("curved tracer refused", lambda S: S["parts"].append({"kind": "tracer", "id": "t-x", "layer": "heart", "path": []}), "cannot carry a marked cell"),
+        ("mark round a drawn piece", lambda S: S["parts"][1].__setitem__("on", "heart"), "must be a place"),
+        ("curved nine toggle layers", lambda S: S["layers"].append({"id": "x1", "token": "ctx", "label": "X"}), "toggle layers"),
+    ]
+    global CURVED_STEP
+    step = CURVED_STEP
+    for name, f, want in curved_cases:
+        S = copy.deepcopy(S6)
+        CURVED_STEP = step if want is None else 0.5   # a broken copy needs only the halfway sample (the real one keeps them all)
+        f(S)
+        try:
+            E, _ = check_scene(src6, S, None, False)
+        except Exception as ex:
+            E = [f"crash {type(ex).__name__}: {ex}"]
+        good = (not E) if want is None else any(want in e for e in E)
+        ok += good
+        print(("PASS " if good else "FAIL ") + name + ("" if good else f" — got {E[:3]}"))
+    CURVED_STEP = step
+    fx = json.loads((Path(__file__).with_name("curved-fixture.json")).read_text(encoding="utf-8"))   # the same scene and numbers as the in-app test in src/js/91-tests.js
+    got = {o["id"]: P for o, P in curved.shapes_at(fx["scene"], fx["scene"]["parts"][0], fx["day"])}
+    good = list(got) == list(fx["want"]) and all(math.dist(a, b) < 1e-4 for k in got for a, b in zip(got[k], fx["want"][k]))
+    ok += good
+    print(("PASS " if good else "FAIL ") + "curved shapes = the engine's numbers")
+    n = 1 + len(curved_cases) + len(cases) + len(loft_cases) + len(sac_cases) + len(organ_cases) + len(neuro_cases)
     print(f"selftest: {ok}/{n}")
     return 0 if ok == n else 1
 

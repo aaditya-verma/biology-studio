@@ -11,6 +11,7 @@
    V5a (D-125 d, D-130): `loft` part — closed section outlines keyed by day, eased point by point, extruded along a straight path into a slab
    (loftShapes(), shared with the tests; scene-check mirrors it); spaces (draw:false) are anchors only. stampOf() reads fetal keys (stage null + week, D-125 b).
    V5c part 2: a `tracer` in a neural scene rides one somite pair's level — traceNeuroPos(); scene-check + card-check mirror its places (TRACE_NEURO).
+   V5d (D-125 d): the loft's `curved` path — the midline slice that folds (pathAt(), curvedShapes(); mirror: tools/scene-check/curved.py) + `mark`, an accent ring round a place.
    V5a part 2 (D-125 f): a `tracer` in a loft scene (no disc) rides a loft outline's anchor — traceLoftPos(); scene-check + card-check mirror it.
    V5b (D-125 e, D-143): segment mode — a layer token `s-<organ>-<seg>` reads --s-<organ>-<seg>(-edge, -text) off the stage and its pattern from the
    organ's segments.json entry (S._organ, attached by the viewer); `sac` part — the loft outline format in the cut plane [x, z], each outline revolved
@@ -277,6 +278,7 @@ function loftShapeAt(scene, ol, day) {   // → [[y, z] …] or null (absent)
   const [cy, cz] = centroid(P); return P.map(([y, z]) => [cy + k * (y - cy), cz + k * (z - cz)]);
 }
 export function loftShapes(scene, part, day) {   // every drawn piece + space at a day: [{id, layer, pts, mirror, draw, anchor}]
+  if (part.path && part.path.kind === 'curved') return curvedShapes(scene, part, day);   // V5d: pts are [x, z] in the midline plane
   const out = [];
   for (const ol of part.outlines || []) {
     const pts = loftShapeAt(scene, ol, day); if (!pts) continue;
@@ -308,6 +310,60 @@ function loftSlab(pts, x0, x1) {   // pts [[y, z] …] (any winding) → slab fr
   g.addGroup(0, nMain, 0); g.addGroup(nMain, cap.length / 3, 1);
   g.computeVertexNormals();
   return g;
+}
+
+/* ---------- curved loft (spec §6 `loft` › curved path, V5d — D-125 d): the body's midline slice. Body frame: s = place along the midline (+ cranial, 0 = mid-back),
+   h = height off it (+ dorsal). Each bend turns the path by an eased angle between two places; whatever sits on a stretch rides with it.
+   MIRROR: tools/scene-check/curved.py — same names, same formulas, same table size; change both together (91-tests.js compares numbers). ---------- */
+export const PATH_N = 240;   // EDIT with NSTEP in curved.py
+const ss01 = t => { t = clamp01(t); return t * t * (3 - 2 * t); };
+export function pathAt(path, p) {   // → s ⇒ [x, z, phi] for eased params p
+  const num = v => typeof v === 'string' ? p[v] : v, B = path.bends.map(b => { const f = num(b.from), t = num(b.to); return [p[b.deg] * Math.PI / 180, f, t, ss01((0 - f) / (t - f))]; });
+  const phi = s => { let q = 0; for (const [d, f, t, z] of B) q -= d * (ss01((s - f) / (t - f)) - z); return q; };
+  const a = p.s_tail, b = p.s_head, ox = p.off_x || 0, oz = p.off_z || 0;
+  const side = end => { const ds = end / PATH_N, T = [[0, 0]]; let x = 0, z = 0; for (let i = 0; i < PATH_N; i++) { const f = phi((i + 0.5) * ds); x += Math.cos(f) * ds; z += Math.sin(f) * ds; T.push([x, z]); } return [ds, T]; };
+  const TT = side(a), HH = side(b);
+  return s => { const [ds, T] = s < 0 ? TT : HH, k = s / ds, i = Math.min(PATH_N - 1, Math.floor(k)), u = k - i, q = T[i], r = T[i + 1];   // past the end: straight on
+    return [q[0] + (r[0] - q[0]) * u + ox, q[1] + (r[1] - q[1]) * u + oz, phi(Math.max(a, Math.min(b, s)))]; };
+}
+function bandOutline(C) {   // a band's centre line [[x, z, half-thickness] …] → its closed outline (one side there, the other back)
+  const n = C.length, L = [], Q = [];
+  C.forEach(([x, z, t], i) => { const a = C[Math.max(0, i - 1)], b = C[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], d = Math.hypot(dx, dz) || 1;
+    L.push([x - dz / d * t, z + dx / d * t]); Q.push([x + dz / d * t, z - dx / d * t]); });
+  return L.concat(Q.reverse());
+}
+export function curvedShapes(scene, part, day) {
+  const s = keyState(scene, day), u = s.u, path = part.path, out = [], pa = {}; for (const k of scene.days) { if (k.day > s.a.day) break; Object.assign(pa, k.params || {}); }
+  const pb = { ...pa, ...(s.b.params || {}) }, p = s.params, F = pathAt(path, p); let ends = null;
+  const loc = (f, x, z) => { const dx = x - f[0], dz = z - f[1], c = Math.cos(f[2]), n = Math.sin(f[2]); return [dx * c + dz * n, -dx * n + dz * c]; };
+  (part.outlines || []).forEach((ol, idx) => {
+    if (ol.days && (day < ol.days[0] - 1e-9 || day > ol.days[1] + 1e-9)) return;
+    const K = ol.keys || {}, raw = d => { let v = null; for (const k of scene.days) { if (k.day > d + 1e-9) break; if (Object.prototype.hasOwnProperty.call(K, String(k.day))) v = K[String(k.day)]; } return v; };
+    let A = raw(s.a.day), B = raw(s.b.day), k = 1; if (!A && !B) return;
+    if (!A || !B) { k = A ? 1 - u : u; if (k < 0.02) return; A = B = A || B; }
+    let pts;
+    if (ol.space) {   // a world shape; `ride` = how far each point is fixed to the tail / head end of the body
+      if (!ends) { const fa = pathAt(path, pa), fb = pathAt(path, pb); ends = { tail: [fa(pa.s_tail), fb(pb.s_tail), F(p.s_tail)], head: [fa(pa.s_head), fb(pb.s_head), F(p.s_head)] }; }
+      pts = A.map((q, i) => { const r = B[i], x = lerp(q[0], r[0], u), z = lerp(q[1], r[1], u); let dx = 0, dz = 0;
+        for (const e of ['tail', 'head']) { const w = ol.ride && ol.ride[e] ? ol.ride[e][i] : 0; if (!(w > 0)) continue;
+          const [Fa, Fb, Fn] = ends[e]; if (ol.ride.turn === false) { dx += w * (Fn[0] - lerp(Fa[0], Fb[0], u)); dz += w * (Fn[1] - lerp(Fa[1], Fb[1], u)); continue; }   // it goes along with the end but does not turn with it
+          const la = loc(Fa, q[0], q[1]), lb = loc(Fb, r[0], r[1]), a = lerp(la[0], lb[0], u), b = lerp(la[1], lb[1], u), c = Math.cos(Fn[2]), n = Math.sin(Fn[2]);
+          dx += w * (Fn[0] + a * c - b * n - x); dz += w * (Fn[1] + a * n + b * c - z); }
+        return [x + dx, z + dz, ol.band ? lerp(q[2], r[2], u) : 0]; });
+    } else pts = A.map((q, i) => { const r = B[i], [x, z, f] = F(lerp(q[0], r[0], u)), h = lerp(q[1], r[1], u); return [x - h * Math.sin(f), z + h * Math.cos(f), ol.band ? lerp(q[2], r[2], u) : 0]; });
+    pts = ol.band ? bandOutline(pts) : pts.map(q => [q[0], q[1]]);
+    if (k < 1) { const [cx, cz] = centroid(pts); pts = pts.map(q => [cx + k * (q[0] - cx), cz + k * (q[1] - cz)]); }
+    out.push({ id: ol.id, layer: ol.layer, pts, draw: ol.draw !== false, mirror: false, anchor: ol.anchor ?? 'centroid', clear: false, open: false, surround: false, order: idx });
+  });
+  return out;
+}
+function curvedEdges(pts, h) {   // the slice's own edge lines: the outline on both faces + a line across at every corner over 35°
+  const out = [], n = pts.length;
+  for (let i = 0; i < n; i++) { const a = pts[(i + n - 1) % n], p = pts[i], b = pts[(i + 1) % n];
+    for (const y of [-h, h]) out.push(p[0], y, p[1], b[0], y, b[1]);
+    const ux = p[0] - a[0], uz = p[1] - a[1], wx = b[0] - p[0], wz = b[1] - p[1], l = Math.hypot(ux, uz) * Math.hypot(wx, wz);
+    if (l && (ux * wx + uz * wz) / l < 0.819) out.push(p[0], -h, p[1], p[0], h, p[1]); }
+  return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
 }
 
 /* ---------- sac (spec §6, V5b): loft-format outlines in the cut plane [x, z]; `revolve` (default) turns a profile (x ≥ 0) about z through
@@ -596,6 +652,7 @@ export function traceAt(scene, id, day) {
     return { x: lerp(A[0], B[0], t), y: lerp(A[1], B[1], t), z: lerp(A[2], B[2], t), fx: lerp(a.x, b.x, t), fy: lerp(a.y, b.y, t), in: t < 0.5 ? a.in : b.in, a: a.in, b: b.in, t, end: P[P.length - 1].in, neuro: true };
   }
   if (loft) {
+    if (loft.path && loft.path.kind === 'curved') return null;   // spec §6: no marked cell on a curved path (scene-check refuses it)
     const A = traceLoftPos(scene, loft, a, day), B = traceLoftPos(scene, loft, b, day), Q = A || B, R = B || A; if (!Q) return null;
     const half = (loft.path && loft.path.length_mm || 0.1) / scene.units.mm_per_unit / 2, fx = lerp(a.x, b.x, t);
     return { x: fx * half, y: lerp(Q[0], R[0], t), z: lerp(Q[1], R[1], t), fx, fy: lerp(a.y, b.y, t), in: t < 0.5 ? a.in : b.in, a: a.in, b: b.in, t, end: P[P.length - 1].in, loft: true };
@@ -624,7 +681,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 400); cam.up.set(0, 0, 1);
   const V = { scene: null, day: 0, layersOn: {}, cut: { on: false, axis: 'y', at: -0.3 }, az: -90, el: 55, zoom: 1, tgt: [0, 0, 0], fitU: 6,
     T: null, mats: {}, edgeMats: {}, objs: [], anchors: {}, dirty: true, w: 1, h: 1, cont: false, raf: 0, onFrame: null,
-    ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], cells: [], front: new Set(), trace: null, tracer: null, opac: {}, hull: {}, hullK: {} };
+    ft: [], stress: null, orbit: 0, dbg: null, hoverables: [], cells: [], marks: [], front: new Set(), trace: null, tracer: null, opac: {}, hull: {}, hullK: {} };
 
   function tokenOf(layerId) { const L = V.scene.layers.find(l => l.id === layerId), t = L ? L.token : 'guide'; if (/^s-/.test(t)) segTok(t); if (!V.T[t]) return 'guide';
     if (!L || !(L.shade || L.pattern)) return t;
@@ -656,6 +713,8 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     const k = 'cap:tree:' + layerId; if (V.mats[k]) return V.mats[k];
     const c = mat(layerId).clone(); c.emissive = new THREE.Color(0xffffff); c.emissiveMap = c.map; c.emissiveIntensity = 0.32; return (V.mats[k] = c);   // 'cap:' key: disposeMats leaves the shared texture to its owner. EDIT: intensity
   }
+  function sliceMat(layerId) {   // V5d: the cut face of the midline slice, unlit — a flat face seen side-on has nothing to shade, and lights greyed the tokens (B3)
+    const k = 'cap:slice:' + layerId, op = opacityOf(layerId); return (V.mats[k] ||= new THREE.MeshBasicMaterial({ map: mat(layerId).map, side: THREE.DoubleSide, transparent: op < 1, opacity: op, depthWrite: op >= 1 })); }   // See-through works on it (it is the whole picture, not a cap); a new opacity drops every material
   /* edges in the layer's edge token; a layer with ring:true is outlined in the accent ("look here" ring, never a fill — B3, D-036) */
   const ringOn = L => !!L.ring && (!V.trace || !!L.drill);   // V3 (G-Art): while a marked cell is drawn, the accent ring is its alone (B3: one "look here")
   function edgeMat(layerId) { const L = V.scene.layers.find(l => l.id === layerId) || {}, tok = tokenOf(layerId), r = ringOn(L), k = r ? 'ring' : tok;
@@ -668,7 +727,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
   function clear() {
     V.tracer = null;
     for (const o of V.objs) { root.remove(o); o.traverse(c => { if (c.isInstancedMesh) c.dispose(); if (c.geometry && !c.userData.keepGeo) c.geometry.dispose(); if (c.material && c.userData.ownMat) [].concat(c.material).forEach(m => m.dispose()); }); }
-    V.objs = []; V.anchors = {}; V.hoverables = []; V.cells = [];
+    V.objs = []; V.anchors = {}; V.hoverables = []; V.cells = []; V.marks = [];
   }
   /* V5c: the fixed cut of a `pair` scene — the face through one somite pair, whatever the day (spec §3 `cut.pair`); null = no cut */
   function neuroCut(S, u) { const c = V.cut; if (!c.on || !(c.pair > 0)) return null; const x0 = neuroState(S, V.day).pairX(c.pair); return { x0, x1: x0 + (c.slab_mm > 0 ? c.slab_mm / u : Infinity) }; }
@@ -686,6 +745,15 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     for (const c of V.cells) { const r = Math.max(c.r, c.min / 2 / ppu), h = r + 2.2 / ppu, key = [r, h, d.x, d.y, d.z].map(v => v.toFixed(4)).join('|'); if (c.k === key || !Number.isFinite(r)) continue; c.k = key;   // EDIT: halo width 2.2 px
       c.P.forEach((q, i) => { m.makeScale(r, r, r).setPosition(q[0], q[1], q[2]); c.im.setMatrixAt(i, m); if (c.halo) { m.makeScale(h, h, h).setPosition(q[0] + d.x * 0.8 * r, q[1] + d.y * 0.8 * r, q[2] + d.z * 0.8 * r); c.halo.setMatrixAt(i, m); } });
       for (const im of [c.im, c.halo]) if (im) { im.instanceMatrix.needsUpdate = true; im.computeBoundingBox(); im.computeBoundingSphere(); } } }
+  function scaleMarks() { const ppu = pxPerUnit(); if (!Number.isFinite(ppu)) return;   // V5d: ring 3 px, a stage-dark rim of 2 px on both sides, whatever the zoom — EDIT here
+    for (const c of V.marks) { if (Math.abs(c.k - ppu) < 1e-6 * ppu) continue; c.k = ppu; const n = c.pts.length; let A = 0; c.pts.forEach((p, i) => { const q = c.pts[(i + 1) % n]; A += p[0] * q[1] - q[0] * p[1]; }); const sg = A > 0 ? 1 : -1;
+      for (const [m, lo, hi] of c.ring ? [[c.ring, 0, 3], [c.halo, -2, 5]] : [[c.halo, 0, 2]]) { const P = m.geometry.attributes.position;
+        c.pts.forEach((p, i) => { const a = c.pts[(i + n - 1) % n], b = c.pts[(i + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], d = Math.hypot(dx, dz) || 1, nx = sg * dz / d, nz = -sg * dx / d;   // outward
+          P.setXYZ(2 * i, p[0] + nx * lo / ppu, c.y, p[1] + nz * lo / ppu); P.setXYZ(2 * i + 1, p[0] + nx * hi / ppu, c.y, p[1] + nz * hi / ppu); });
+        P.needsUpdate = true; } } }
+  function markMesh(pts, color, order, layer) {   // V5d: a flat strip round `pts`, width set per frame in scaleMarks()
+    const g = new THREE.BufferGeometry(), n = pts.length, idx = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 6), 3)); for (let i = 0; i < n; i++) { const a = 2 * i, b = 2 * ((i + 1) % n); idx.push(a, a + 1, b, b, a + 1, b + 1); } g.setIndex(idx);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(color), side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false })); m.userData.ownMat = m.userData.noFrame = true; m.frustumCulled = false; m.renderOrder = order; m.visible = V.layersOn[layer] !== false; addObj(m, layer); return m; }
   function addObj(o, layer) { o.userData.layer = layer; root.add(o); V.objs.push(o); return o; }
 
   /* rebuild every part for the current day + cut (cheap: a few thousand triangles) */
@@ -713,6 +781,21 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
             else pc.hull.dispose(); }
           if (pc.anchor) V.anchors[pc.name] = { layer: pc.layer, p: pc.anchor };
         }
+      } else if (part.kind === 'loft' && part.path && part.path.kind === 'curved') {   // V5d: the midline slice, y across it
+        const st = keyState(S, V.day), len = part.path.length_mm; PW = 0.06 * st.fit_mm / u; const half = (typeof len === 'string' ? st.params[len] : len) / u / 2, yF = Math.sin(THREE.MathUtils.degToRad(V.az)) < 0 ? -1 : 1, step = 0.0002 * st.fit_mm / u;   // EDIT: each later outline stands this much further out on both faces, so no two share a plane
+        const shapes = curvedShapes(S, part, V.day), top = half + step * (part.outlines.length + 1);
+        for (const pc of shapes) {
+          const h = half + step * pc.order, [ax, az] = loftAnchor(pc.pts, pc.anchor); V.anchors[pc.id] = { layer: pc.layer, p: [ax, yF * ((pc.draw ? h : top) + 0.004), az] };
+          V.outl[pc.id] = { pts: pc.pts, kind: 'curved', y: yF * top };
+          if (!pc.draw) continue;
+          const guide = tokenOf(pc.layer) === 'guide', geo = sacSlabGeo(pc.pts, h); let m;
+          if (guide) { m = new THREE.Mesh(geo, guideMat(1)); m.userData.ownMat = true; V.marks.push({ pts: pc.pts, y: yF * top, halo: markMesh(pc.pts, V.T.bg, 29, pc.layer), ring: null, k: 0 }); scaleMarks(); }   /* a guide line keeps a 2 px dark rim over tissue (G-A11y) */ else { m = new THREE.Mesh(geo, [mat(pc.layer), sliceMat(pc.layer)]); V.hoverables.push(m); }
+          m.renderOrder = 3; m.visible = V.layersOn[pc.layer] !== false; addObj(m, pc.layer);
+          const e = new THREE.LineSegments(curvedEdges(pc.pts, h), edgeMat(pc.layer)); e.visible = m.visible; e.renderOrder = 3; addObj(e, pc.layer);
+        }
+      } else if (part.kind === 'mark') {   // V5d (spec §6): a "look here" ring round a named place, in the accent (B3: a ring, never a fill)
+        const o = V.outl[part.on]; if (!o || o.kind !== 'curved' || V.trace) continue;
+        V.marks.push({ pts: o.pts, y: o.y, halo: markMesh(o.pts, V.T.bg, 30, part.layer), ring: markMesh(o.pts, V.T.accent.edge, 31, part.layer), k: 0 }); scaleMarks();
       } else if (part.kind === 'loft') {
         const half = (part.path && part.path.length_mm || 0.1) / u / 2, xf = Math.cos(THREE.MathUtils.degToRad(V.az)) >= 0 ? half + 0.004 : -half - 0.004;   // anchors on the face toward the camera
         for (const pc of loftShapes(S, part, V.day)) {
@@ -864,7 +947,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     if (V.cont) { if (V.orbit) { V.az += V.orbit * 16 / 1000 * 12; } V.dirty = true; }
     if (V.dirty && !V.lost) {
       placeCamera(); if (V.tracer) { const ppu = pxPerUnit(), s = Math.max(V.tracer.r, V.tracer.min / ppu); V.tracer.g.scale.setScalar(s); V.tracer.ring.scale.setScalar(Math.max(1.22, 1 + 2.5 / (s * ppu))); }   // at least min_px on screen (the drill adds the part's disclaimer); EDIT: ring 22 % / ≥ 2.5 px
-      scaleCells(); renderer.render(scene3, cam); V.dirty = false;
+      scaleCells(); scaleMarks(); renderer.render(scene3, cam); V.dirty = false;
       if (V.onFrame) V.onFrame();
       const now = performance.now(); if (V.cont) { if (V.lastT) V.ft.push(now - V.lastT); V.lastT = now; }
     }
@@ -949,7 +1032,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       V.day = st.day ?? keep.day; V.layersOn = { ...keep.layersOn, ...(st.layersOn || {}) }; V.trace = null;   // a still never draws a marked cell (V3: the path is the answer)
       V.cut = st.cut ? { ...st.cut } : { ...keep.cut };   // DSC: the still's own cut, whole (was inside the comment above since U3b, so stills never drew it; whole so no live slab_mm leaks in — G-Eng r1); restored below
       V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1; V.tgt = tgtOf(st.tgt);   // VPZ: a still looks at the scene origin unless its state names a target
-      build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); scaleCells(); renderer.render(scene3, cam);
+      build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); scaleCells(); scaleMarks(); renderer.render(scene3, cam);
       const ppm = pxPerUnit() / V.scene.units.mm_per_unit, illus = illustrative(V.scene, V.day);
       let url; if (decorate) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0, w, h); decorate(g, { w, h, pxPerMm: ppm, illus }); url = c2.toDataURL('image/png'); }
       else url = canvas.toDataURL('image/png');

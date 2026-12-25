@@ -53,7 +53,8 @@ SCREENS = {
     "today": "today", "map": "map", "chapter": "map=E05", "concept": "concept=E05.02.01",
     "crosstab": "x=layer&y=day", "cell": "x=layer&y=day&cell=meso%7CWk%203", "settings": "settings", "colours": "colours",
     "scenes": "scene", "viewer": "scene=sc-E00.01.04&day=16", "viewer-axes": "scene=sc-E00.01.01&day=17",
-    "viewer-2": "scene=sc-E00.01.02", "viewer-noto": "scene=sc-E05.02.01&day=17", "viewer-tube": "scene=sc-E07.01.01&day=20", "viewer-tube-28": "scene=sc-E07.01.01&day=28", "viewer-back": "scene=sc-E06.01.02&day=22", "viewer-back-30": "scene=sc-E06.01.02&day=30",   # V5a: the loft scene (cross-section) at its split day and closed day   # U3b: every scene at its start view (framing, labels off the model)
+    "viewer-2": "scene=sc-E00.01.02", "viewer-noto": "scene=sc-E05.02.01&day=17", "viewer-tube": "scene=sc-E07.01.01&day=20", "viewer-tube-28": "scene=sc-E07.01.01&day=28", "viewer-back": "scene=sc-E06.01.02&day=22", "viewer-back-30": "scene=sc-E06.01.02&day=30", "viewer-fold": "scene=sc-E06.03.01&day=24", "viewer-fold-28": "scene=sc-E06.03.01&day=28", "viewer-fold-35": "scene=sc-E06.03.01&day=35",   # V5d: body folding
+      # V5a: the loft scene (cross-section) at its split day and closed day   # U3b: every scene at its start view (framing, labels off the model)
     "studio": "studio", "studio-card": "studio=E05.01.01", "studio-learn": "studio=E05.01.01&gate=G-Learn", "calib": "calib",
     "progress": "progress", "progress-board": "progress=board", "progress-plan": "progress=plan", "progress-inputs": "progress=inputs",
     "progress-desk": "progress=desk&desk=fresh", "progress-desk-stale": "progress=desk&desk=stale", "progress-desk-empty": "progress=desk&desk=empty",   # W6 Desk tab on the demo snapshots (tools/layout-check/fixtures/desk-*.json; never the network)
@@ -149,6 +150,14 @@ def serve():
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
 
 
+def shell_diff():
+    """V5d (G-Eng): every versioned file index.html loads is precached by sw.js at the same ?v= — a stale line breaks an offline open after an update"""
+    import re
+    pick = lambda f: set(re.findall(r"((?:src|content)/[\w./-]+\?v=\d+)", (ROOT / f).read_text(encoding="utf-8")))
+    page, shell = pick("index.html"), pick("sw.js")
+    return [{"kind": "sw-shell", "what": f"{x} is in {a} but not in {b}", "at": "sw.js"} for S, T, a, b in ((page, shell, "index.html", "sw.js SHELL"), (shell, page, "sw.js SHELL", "index.html")) for x in sorted(S - T)]
+
+
 async def run(a):
     from playwright.async_api import async_playwright
     srv, base = serve()
@@ -159,6 +168,7 @@ async def run(a):
     screens = {k: v for k, v in SCREENS.items() if not a.only or k == a.only}
     out = Path(a.out); (out / "shots").mkdir(parents=True, exist_ok=True)
     report = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "base": base, "runs": [], "issues": [], "tests": None, "colours": [], "rotate": [], "_out": str(out)}
+    report["issues"] += shell_diff()   # V5d (G-Eng)
     shots = {}  # class -> list of (label, path)
     async with async_playwright() as p:
         kw = {"args": ["--no-sandbox"] + os.environ.get("CHROME_ARGS", "").split()}   # DL2: CHROME_ARGS="--disable-gpu" = no GPU while a render queue runs (RULES I11)
@@ -459,6 +469,7 @@ async def run(a):
         # TBF (T17–T20 tablet run): fold kept across a turn, tablet portrait Mosaic 3 across in book order, no stray " · " before chips
         if not a.only or a.only.startswith(("viewer", "map", "card")):
             await tbf_flows(browser, base, report)
+            await subject_flows(browser, base, report)   # V5d
             await v6_flows(browser, base, report)
             await dl2_flows(browser, base, report)
         if not a.only or a.only == "today":   # RBL
@@ -1458,6 +1469,34 @@ async def v6_flows(browser, base, report):
         await ctx.close()
     for vw, vh, touch in [(360, 640, True), (844, 390, True), (820, 1180, True), (1024, 768, True), (1440, 900, False)]:
         await asyncio.gather(*[look(vw, vh, touch, x) for x in (100, 125, 200)], look(vw, vh, touch, 200 if vh < 700 else 125, "sc-E00.01.01"))
+
+
+async def subject_flows(browser, base, report):
+    """V5d (G-A11y): on the folding scene every subject label (priority 1) due that day is shown on small phones, at 100 % and 125 % text — EDIT: sizes, days"""
+    async def one(w, h, text):
+        ctx = await browser.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True); page = await ctx.new_page()
+        try:
+            await page.goto(f"{base}?test=1&debug=0#scene=sc-E06.03.01&day=24"); await page.wait_for_function("window.VW_READY===true", timeout=30000)
+            await page.evaluate("z=>{document.documentElement.style.fontSize=z+'%'}", text); await page.wait_for_timeout(500); bad = []
+            for d in (18, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31.5, 33, 35):
+                await page.evaluate("d=>scDay(d)", d); await page.wait_for_timeout(120)
+                m = await page.evaluate("d=>SC.lbl.filter(i=>i.pri===1&&(!i.days||d>=i.days[0]&&d<=i.days[1])&&i.el.classList.contains('hidden')).map(i=>i.text)", d)
+                n = await page.evaluate("d=>SC.lbl.filter(i=>i.pri===1&&(!i.days||d>=i.days[0]&&d<=i.days[1])).length", d)
+                over = await page.evaluate("()=>document.querySelectorAll('.vw-lb[data-over]:not(.hidden)').length")
+                if over > (2 if text == 100 else 3):   # as in the in-app audit
+                    bad.append(f"day {d}: {over} labels on the model")
+                if m or not n:
+                    bad.append(f"day {d}: {', '.join(m) or 'no subject due'}")
+            return f"{w}x{h} {text}%", bad
+        finally:
+            await ctx.close()
+    sizes = [(w, h, t) for w, h in ((360, 740), (390, 844), (740, 360)) for t in (100, 125)]; got = []
+    for i in range(0, len(sizes), 3):   # three pages at a time: more starve each other on CI
+        got += await asyncio.gather(*(one(*q) for q in sizes[i:i + 3]))
+    for at, bad in got:
+        report["flows"].append({"flow": f"V5d subject labels shown {at}", "ok": not bad, "seen": "; ".join(bad)[:300]})
+        if bad:
+            report["issues"].append({"kind": "subject-label", "what": "; ".join(bad)[:200], "at": at + " sc-E06.03.01"})
 
 
 async def tbf_flows(browser, base, report):

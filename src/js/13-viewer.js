@@ -287,7 +287,7 @@ function scLabelsDom(S){
   const box=$('#vwLbls');if(!box)return;const items=[];
   const tok=id=>{const l=S.layers.find(x=>x.id===id);return l?l.token:'guide';};
   const cls=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)?'L-'+t:/^s-/.test(t)?'L-'+t:t==='accent'?'L-acc':'L-none';   // V5b part 2: segment swatches on labels too
-  S.labels.forEach((l,i)=>items.push({k:'l'+i,at:l.at||l.layer,layer:l.layer,text:l.text,days:l.days,pri:l.priority||5,sw:tok(l.layer)==='guide'?'':cls(tok(l.layer))+scShade(S.layers.find(x=>x.id===l.layer))}));
+  S.labels.forEach((l,i)=>items.push({k:'l'+i,at:l.at||l.layer,layer:l.layer,text:l.text,days:l.days,pri:l.priority||5,sw:S.parts.some(p=>p.kind==='mark'&&p.on===l.at)?'sw-ring':tok(l.layer)==='guide'?'':cls(tok(l.layer))+scShade(S.layers.find(x=>x.id===l.layer))}));
   S.parts.filter(p=>p.kind==='axes').forEach(p=>Object.keys(STR.vw.axes).forEach(a=>items.push({k:'axis-'+a,at:'axis-'+a,layer:p.layer,text:STR.vw.axes[a],axis:true,pri:3})));
   S.parts.filter(p=>p.kind==='planes').forEach(p=>p.planes.forEach(pl=>items.push({k:'plane-'+pl.id,at:'plane-'+pl.id,layer:pl.layer,text:(S.layers.find(x=>x.id===pl.layer)||{}).label||pl.id,pri:4})));
   const pins=SC.drill&&SC.drill.pins||[];
@@ -367,32 +367,48 @@ function scOverlay(){
       const t=scRayOut(HL,{x,y},v)+gap,px=x+v.x*t,py=y+v.y*t;out.push([px-w/2+v.x*w/2,py-h/2+v.y*h/2]);}return out;};
   const items=SC.lbl.slice().sort((a,b)=>(pinned(b)?1:0)-(pinned(a)?1:0)||(a.pri||5)-(b.pri||5)||((A[a.at]&&A[b.at])?A[a.at].s.y-A[b.at].s.y:0));   // pinned structures first (answered label drill), then subject first: small screens drop context labels (G-Art)
   let left=W<CONFIG.viewer.lblPhone.w?SC.drill?0:CONFIG.viewer.lblPhone.max:1e9;   // V5b part 2: a narrow stage shows the few most important labels; the rest wait for a tap or zoom; an answered label drill there shows only its pinned labels
-  for(const it of items){const el=it.el;if(!el)continue;if(SC.drill&&it.done===SC.drill.key)continue;const a=A[it.at],pr=pinned(it);
+  /* V5d: last spots for a subject on a small phone: rows flush with the stage's bottom and with the scale bar's top, nearest first (the 10 px grid can miss a gap one label high) */
+  const edges=(x,y,w,h)=>{const sc=rel($('#vwScale')),out=[];for(const t of [H-5-h,sc?sc.t-1-h:H-5-h])for(let l=4;l<=W-4-w;l+=8)out.push([l,t]);return out.sort((a,b)=>Math.hypot(a[0]+w/2-x,a[1]-y)-Math.hypot(b[0]+w/2-x,b[1]-y));};
+  /* V5d: `over` = the last resort: a subject may then stand on the model (never on another subject's dot), marked data-over for the layout audit. dots = where each label due today points: a leader keeps 7 px off the others' (whose dot is it?) */
+  const fold=scFold(S);const over=new Set();const dots=!fold||SC.drill?[]:items.filter(i=>!i.axis&&A[i.at]&&!A[i.at].hid&&st.layersOn[i.layer]!==false&&(!i.days||(day>=i.days[0]-1e-6&&day<=i.days[1]+1e-6))).map(i=>({at:i.at,pri:i.pri||5,x:A[i.at].s.x,y:A[i.at].s.y}));
+  const offSeg=(q,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.y-a.y)*dy)/((dx*dx+dy*dy)||1)));return Math.hypot(q.x-a.x-t*dx,q.y-a.y-t*dy);};
+  /* V5d: when a subject (priority 1) finds no spot because another subject took it, place again with it first — at most twice, then up to four times with `over`; the attempt that shows most subjects stays */
+  const mark0=[placed,lines,seen,segs].map(q=>q.length),left0=left,place=()=>{const lost=[];for(const it of items){const el=it.el;if(!el)continue;if(SC.drill&&it.done===SC.drill.key)continue;const a=A[it.at],pr=pinned(it);
     const guideLbl=(SC.drill||SC.runOff)&&(it.at==='ruler'||(!!a&&!!a.tracer));   // the ruler keeps its length label in a drill (G-Art: "1 mm" must read); the marked cell keeps "Marked cell" (V3, B3)
     const off=a&&(a.s.x<2||a.s.y<Math.max(2,cov+2)||a.s.x>W-2||a.s.y>H-2);   // a structure off the stage gets no label (G-Art: no leader running off the edge)
     const inDays=!it.days||(day>=it.days[0]-1e-6&&day<=it.days[1]+1e-6);
     const show=pr?inDays:(lblOn||guideLbl)&&(left>0||it.axis||guideLbl||(!SC.drill&&(it.pri||5)===1))&&a&&!a.hid&&!off&&st.layersOn[it.layer]!==false&&inDays;   // a pinned structure's label shows beside its pin (its pin already points at it)
-    if(!show){el.classList.add('hidden');continue;}el.classList.remove('hidden');
+    if(!show){el.classList.add('hidden');continue;}el.classList.remove('hidden');delete el.dataset.over;
     const w=el.offsetWidth,h=el.offsetHeight,x=a?a.s.x:0,y=a?a.s.y:0,g=it.axis?6:16;
     const cand=pr?[[pr.r+4,pr.t+(PZ-h)/2],[pr.l-4-w,pr.t+(PZ-h)/2],[pr.l+PZ/2-w/2,pr.b+4],[pr.l+PZ/2-w/2,pr.t-h-4],[pr.r+4,pr.b+2],[pr.l-4-w,pr.b+2],[pr.r+4,pr.t-h-2],[pr.l-4-w,pr.t-h-2]]
       :it.axis?[[x-w/2,y-h/2],[x+g,y-h/2],[x-w-g,y-h/2],[x-w/2,y-h-g],[x-w/2,y+g]]:[1,2.2,3.6].flatMap(k=>{const G=g*k;return [[x+G,y-h-G],[x-w-G,y-h-G],[x+G,y+G],[x-w-G,y+G],[x+G,y-h/2],[x-w-G,y-h/2],[x-w/2,y-h-2*G],[x-w/2,y+2*G]];});   // a second, farther ring (L1F: arrows and pins take near spots)
     if(!it.axis&&!pr){const cl=v=>Math.max(4,Math.min(W-4-w,v));if(HC&&a)cand.unshift(...outward(x,y,w,h));if(hold&&it.off)cand.unshift([x+it.off.x,y+it.off.y]);cand.push(...cand.map(([cx,cy])=>[cl(cx),cy]).filter(([cx],j)=>cx!==cand[j][0]));}   // L1F: a long label slides in from the stage edge instead of being dropped (phone 360 px); U3b: outward spots first
     const lead=r=>{const ex=Math.max(r.l,Math.min(x,r.r)),ey=y<r.t?r.t:y>r.b?r.b:(r.t+r.b)/2;return [{x,y},{x:ex,y:ey}];};
-    const tryAt=(list,withLead)=>{for(const[cx,cy]of list){const r={l:cx,t:cy,r:cx+w,b:cy+h};if(r.l<4||r.t<4||r.r>W-4||r.b>H-4)continue;if(hit(r))continue;
+    const tryAt=(list,withLead)=>(fold?tryIn(list,withLead,true):null)||(!fold||withLead||over.has(it)?tryIn(list,withLead,false):null);   // V5d: on a folding slice, first a spot whose leader stays off the stamp and the notes plate
+    const tryIn=(list,withLead,clear)=>{for(const[cx,cy]of list){const r={l:cx,t:cy,r:cx+w,b:cy+h};if(r.l<4||r.t<4||r.r>W-4||r.b>H-4)continue;if(hit(r))continue;
         if(!it.axis&&onArrow(r))continue;
-        if(!it.axis&&!pr&&onModel(r))continue;   // U3b: never on the model (no room → the label waits for hover / tap, like any dropped label)
-        if(withLead){const [a1,b1]=lead(r);if(segs.some(([p,q])=>cross(a1,b1,p,q))||placed.some(o=>segHitsRect(a1,b1,o)))continue;}
+        if(!it.axis&&!pr&&onModel(r)&&!(over.has(it)&&!dots.some(d=>(clear||d.pri===1)&&inR(d,{l:r.l-5,t:r.t-5,r:r.r+5,b:r.b+5}))))continue;   // U3b: never on the model (no room → the label waits for hover / tap, like any dropped label)
+        if(withLead){const [a1,b1]=lead(r);if(segs.some(([p,q])=>cross(a1,b1,p,q))||placed.some(o=>segHitsRect(a1,b1,o)))continue;if(fold&&(dots.some(d=>d.pri===1&&d.at!==it.at&&offSeg(d,a1,b1)<5)||(it.pri||5)>1&&Math.hypot(b1.x-a1.x,b1.y-a1.y)>W*0.42))continue;   // G-Art: no leader through a subject's dot; an optional label drops rather than draw a line across the body (EDIT: 0.42 of the stage width)
+          if(clear&&(blocked.some(o=>segHitsRect(a1,b1,o))||dots.some(d=>d.at!==it.at&&offSeg(d,a1,b1)<7)))continue;}
         if(!it.axis&&segs.some(([p,q])=>segHitsRect(p,q,r)))continue;
         return r;}return null;};
     let ok=pr?tryAt(cand,false):tryAt(cand,!it.axis),led=!pr&&!it.axis;
     if(!ok&&pr&&a&&!off){const c2=[[x+g,y-h-g],[x-w-g,y-h-g],[x+g,y+g],[x-w-g,y+g],[x+g,y-h/2],[x-w-g,y-h/2]];ok=tryAt(c2,true);led=!!ok;}   // no room beside the pin: by its structure, with a leader
-    if(!ok&&!pr&&!it.axis&&!hold&&a&&(it.pri||5)===1)ok=tryAt(scPinGrid(W,H,0).slice(0,600).map(([dx,dy])=>[x+dx-w/2,y+dy-h/2]),true);   // G-Art r1: the subject (priority 1) always gets a spot when one exists anywhere on the stage, joined by a longer leader; the 600 nearest grid spots (~130 px around it) bound the cost (G-Eng r5)
-    if(!ok){el.classList.add('hidden');continue;}
+    if(!ok&&!pr&&!it.axis&&!hold&&a&&(it.pri||5)===1)ok=tryAt(scPinGrid(W,H,0).filter((_,j)=>j<600||fold&&j<3000&&j%3===0).map(([dx,dy])=>[x+dx-w/2,y+dy-h/2]).concat(fold?edges(x,y,w,h):[]),true);   // G-Art r1: the subject (priority 1) always gets a spot when one exists anywhere on the stage, joined by a longer leader; the 600 nearest grid spots (~130 px around it), then every third one out to 3000 (V5d: a subject deep inside a wide model on a phone), bound the cost (G-Eng r5)
+    if(!ok){el.classList.add('hidden');if(!pr&&!it.axis&&(it.pri||5)===1)lost.push(it);continue;}
+    if(over.has(it)&&onModel(ok))el.dataset.over='1';
     placed.push({l:ok.l-3,t:ok.t-3,r:ok.r+3,b:ok.b+3});el.style.transform=`translate(${Math.round(ok.l)}px,${Math.round(ok.t)}px)`;seen.push(it.text);if(!it.axis&&!pr&&!guideLbl)left--;if(!hold)it.off={x:ok.l-x,y:ok.t-y};
     if(led){const [p0,p1]=lead(ok),ex=p1.x,ey=p1.y;segs.push([p0,p1]);const cell=!!(a&&a.tracer),dl=Math.hypot(ex-x,ey-y)||1,sx=cell?x+(ex-x)*Math.min(1,CONFIG.viewer.frame.cellGap/dl):x,sy=cell?y+(ey-y)*Math.min(1,CONFIG.viewer.frame.cellGap/dl):y;   // V3: the leader stops at the marked cell's ring (no dot on it — G-Art)
-      const ln=`x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"`;lines.push(`<line class="hl" ${ln}/><line ${ln}/>`+(cell?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`));}}
+      const ln=`x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"`;lines.push(`<line class="hl" ${ln}/><line ${ln}/>`+(cell?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`));}}return lost;};
+  const redo=order=>{[placed,lines,seen,segs].forEach((q,i)=>{q.length=mark0[i];});left=left0;items.splice(0,items.length,...order);return place();};
+  let lost=place();if(fold&&lost.length&&!hold&&!SC.drill&&!SC.scrub){   /* G-Eng: folding slices only (other scenes keep their placement and speed), and never while the day slider moves */let best={n:lost.length,o:items.slice(),l:lost},n=lost.length;
+    for(let k=0;k<2&&lost.length;k++){lost=redo([...lost,...items.filter(i=>!lost.includes(i))]);n=lost.length;if(n<best.n)best={n,o:items.slice(),l:lost};}
+    if(best.n){best.l.forEach(i=>over.add(i));let L=redo(best.o),b2={n:L.length,o:best.o.slice(),v:[...over]};   // only the labels that found no free spot may use the last resort
+      for(let k=0;k<3&&L.length;k++){L.forEach(i=>over.add(i));const c=items.slice();L=redo([...L,...c.filter(i=>!L.includes(i))]);if(L.length<b2.n)b2={n:L.length,o:items.slice(),v:[...over]};}
+      if(L.length>b2.n){over.clear();b2.v.forEach(i=>over.add(i));redo(b2.o);}}
+    else if(n>best.n)redo(best.o);}
   const svg=$('#vwLead');if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=lines.join('');}
-  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):STR.vw.viewText(st.az,st.el,lofty?null:st.cut))+(S.parts.some(p=>p.kind==='somites')&&SC.mod?' '+STR.vw.pairs(Math.floor(SC.mod.pairCount(S,day)+1e-6)):'')+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
+  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):(fold?STR.vw.midSlice+' ':'')+STR.vw.viewText(st.az,st.el,lofty?null:st.cut,fold))+(S.parts.some(p=>p.kind==='somites')&&SC.mod?' '+STR.vw.pairs(Math.floor(SC.mod.pairCount(S,day)+1e-6)):'')+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
   scGizmo(E.axisDirs(),S.orient);
   if(dbgOn('viewer')){const i=E.info(),tc=scTr()&&A['tracer-'+scTr().trace];DBG.viewer=`viewer ${S.id} · tris ${i.triangles} · calls ${i.calls} · ${i.px} @${i.dpr} · three r${SC.mod.REVISION}`+' · '+scLayDbg(S)+(tc?` · trace ${scTr().trace} d${fmtDay(day)} in ${tc.in}`:'');}   // V3: the marked cell's layer (I5)
 }
@@ -450,8 +466,9 @@ function vzZoomAt(f,sx,sy){const E=SC.eng;if(!E||!E.frustum){if(E)E.zoomBy(f);sc
   dlog('viewer','zoom',z0.toFixed(2),'→',z1.toFixed(2),'pivot',Math.round(sx)+','+Math.round(sy),'target',E.state().tgt.map(v=>v.toFixed(3)).join(' '));}
 function vzKeep(){const E=SC.eng,b=E.screenBox&&E.screenBox();if(!b)return;const [cx,cy]=vzClamp(b,b.W,b.H,CONFIG.viewer.pan.minIn);if(!cx&&!cy)return;const [du,dv]=vzPx(E.frustum(),cx,cy);E.moveTarget(du,dv);dlog('viewer','clamp hit',Math.round(cx),Math.round(cy),'target',E.state().tgt.map(v=>v.toFixed(3)).join(' '));}
 function vzSay(s){const l=$('#vwLive');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=s;},30);}
-/* degrees the camera has turned away from the cut face (a loft has one at each end, a sac one at −y) */
-function scOffCut(S,az){const d=t=>Math.abs(((az-t+540)%360+360)%360-180);return S.parts.some(p=>p.kind==='loft')?Math.min(d(0),d(180)):d(-90);}
+/* degrees the camera has turned away from the cut face (a loft has one at each end, a curved loft one on each side (V5d), a sac one at −y) */
+const scFold=S=>S.parts.some(p=>p.kind==='loft'&&(p.path||{}).kind==='curved');   // V5d: a folding midline slice
+function scOffCut(S,az){const d=t=>Math.abs(((az-t+540)%360+360)%360-180);if(scFold(S))return Math.min(d(-90),d(90));return S.parts.some(p=>p.kind==='loft')?Math.min(d(0),d(180)):d(-90);}
 function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.drill||(SC.runOff&&ROUTE.name==='card'))return;   // hover names a structure: never in a drill (it would answer it)
   const r=SC.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,id=E.pick(x,y);
   if(!id){el.classList.add('hidden');return;}const l=S.layers.find(q=>q.id===id);el.textContent=l?l.label:id;el.classList.remove('hidden');
@@ -503,7 +520,8 @@ document.addEventListener('click',e=>{
   if(a==='measure'){scMeasure();return;} if(a==='dbgbox'){SC.dbgBoxes=!SC.dbgBoxes;E.setDebug(SC.dbgBoxes);return;}
   if(a==='mcopy'){const t=$('#vwMeasOut');navigator.clipboard.writeText(t.value).then(()=>{$('#vwMeasMsg').textContent=STR.copied;},()=>{t.select();$('#vwMeasMsg').textContent=STR.copyFail;});}
 });
-document.addEventListener('input',e=>{if(e.target.id==='vwDay'){scStop();scDay(+e.target.value);}
+document.addEventListener('input',e=>{if(e.target.id==='vwDay'){scStop();clearTimeout(SC.scrub);SC.scrub=setTimeout(()=>{SC.scrub=0;if(SC.eng&&scCur())scOverlay();},150);scDay(+e.target.value);}   /* V5d: the full label search waits until the slider rests (EDIT: 150 ms) */
+  
   else if(e.target.id==='vwCut'&&SC.eng){SC.eng.setCut({at:+e.target.value});e.target.setAttribute('aria-valuetext',STR.vw.cutText(SC.eng.state().cut.axis,+e.target.value));scSave();}});
 document.addEventListener('keydown',e=>{
   if(!scCur()||!SC.eng||$('dialog[open]'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;   // browser shortcuts stay the browser's (G-Eng)
