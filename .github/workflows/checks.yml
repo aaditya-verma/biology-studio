@@ -99,6 +99,10 @@ jobs:
           python tools/live/progress.py --check
           python tools/live/progress.py --selftest
           python tools/live/progress.py --page-check
+      - name: Cowork lane (TCL) — state rules on a fake handoff folder (read-only), panel on every layout size
+        run: |
+          python tools/live/cowork.py --selftest
+          python tools/live/cowork.py --page-check
       - name: Layout audit selftest (D-087 — each new check fails its v18 case, passes its v19 case)
         run: python tools/layout-check/check.py --selftest
       - name: Layout shards selftest (CIS) — the shard lists cover every check once, the join catches a gap or a repeat

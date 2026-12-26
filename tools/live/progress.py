@@ -17,7 +17,8 @@ Weights: studio-docs/build/progress-weights.json (EDIT there, not here).
 
 A step's %: closed (done, or built and waiting for the owner's check, which is a step of its own) = 100 · not started = 0 · started =
 (finished parts + how far the open part is) ÷ parts, where the open part is its live sub-steps (4 of 8 = half) or else half; a started
-step with nothing to go on = in_progress; never above open_cap until it is closed.
+step with nothing to go on = in_progress; never above open_cap until it is closed. A finished Cowork draft that waits for its commit
+(tools/live/cowork.py) counts as started: at least in_progress, never closed.
 """
 import datetime as dt, html, json, math, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
@@ -37,6 +38,21 @@ for _s in (sys.stdout, sys.stderr):
         _s.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):
         pass
+
+
+def sibling(name):
+    """A file next to this one. The ticker loads this file by its path, so a plain import would not find it."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bio_" + name, Path(__file__).resolve().parent / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+try:
+    cowork, _cowork_err = sibling("cowork"), ""
+except Exception as _e:   # noqa: BLE001 — How far along must draw without it
+    cowork, _cowork_err = None, type(_e).__name__
 
 
 # ---- reading ---------------------------------------------------------------------------------------------------------
@@ -77,7 +93,7 @@ class Content:
 def read_content(root=ROOT):
     c = Content(root)
     cards, cmap = c.json("content/E/cards/index.json"), c.json("content/E/map.json")
-    out = {"cards": {}, "concepts": {}, "scripts": set(), "parked_scripts": set(), "published": set(), "read": bool(cards or cmap)}
+    out = {"cards": {}, "concepts": {}, "scripts": set(), "parked_scripts": set(), "published": set(), "home": None, "read": bool(cards or cmap)}
     try:
         out["cards"] = {x["id"]: x.get("status", "?") for x in (cards or {}).get("cards", [])}
         out["concepts"] = {x["id"]: x["ch"] for x in (cmap or {}).get("concepts", [])}
@@ -90,6 +106,7 @@ def read_content(root=ROOT):
     for up in Path(root).resolve().parents:        # Studio home, on the owner's laptop only: scripts written but not in the repo yet
         if (up / "handoff").is_dir():
             out["parked_scripts"] = {p.parent.name for p in (up / "handoff").glob("*/content/E/episodes/S*E*/script.json")} - out["scripts"]
+            out["home"] = up
             break
     return out
 
@@ -241,8 +258,14 @@ def live_substeps(s, notes, chats):
     return None
 
 
-def step_pct(s, w, notes=None, chats=None):
-    """(%, why)"""
+def step_pct(s, w, notes=None, chats=None, draft=None):
+    """(%, why). draft: the handoff folder with its finished draft, not committed yet: started, never closed."""
+    p, why = _step_pct(s, w, notes, chats)
+    start = float(w["in_progress"]["value"])
+    return (start, f"drafted in Cowork (handoff/{draft}), waiting for commit") if draft and p < start else (p, why)
+
+
+def _step_pct(s, w, notes, chats):
     st = s.get("status")
     if st in CLOSED:
         return 100.0, "done" if st == "done" else "built; the owner's check is counted on its own"
@@ -287,10 +310,16 @@ def items_of(doc, w, roadmap, content, notes=None, chats=None):
     num = lambda k, d: cal[k] if isinstance(cal.get(k), (int, float)) and cal[k] > 0 else d
     chat_h = num("chat_min", 60) / 60
     items, checks = [], {}
+    drafts = {"steps": {}, "cards": {}}
+    if cowork and content.get("home"):
+        try:
+            drafts = cowork.drafts(content["home"], {s["id"]: str(s.get("status")) for s in steps})
+        except Exception:   # noqa: BLE001 — no credit rather than no panel; the Cowork lane panel says what broke
+            pass
     for s in steps:
         kind, season = kind_of(s, w), season_of(s["id"], w, roadmap, kind_of(s, w), str(s.get("title") or ""))
         hours, src = weigh(kind, w, s, chat_h)
-        pct, why = step_pct(s, w, notes, chats)
+        pct, why = step_pct(s, w, notes, chats, drafts["steps"].get(s["id"]))
         ends = sorted(filter(None, (_date(r.get("end")) for r in rows_of(s.get("runs")))))
         items.append(dict(id=s["id"], title=str(s.get("title") or s["id"]), season=season, lane=lane_of(s, kind), kind=kind, w=hours, src=src, pct=pct, why=why,
                           status=str(s.get("status")), waiting=waiting_on(s, by), planned=False, closed=ends[-1].isoformat() if pct == 100 and ends else None))
@@ -336,8 +365,13 @@ def items_of(doc, w, roadmap, content, notes=None, chats=None):
             todo = len(want - set(content["cards"]))
             rowed = sum(math.ceil(est_chats(by[x["id"]]) or 1) for x in items if x["kind"] == "cards" and x["season"] == n and not x["planned"] and x["pct"] < 100)
             batches = max(0, math.ceil(todo / w["cards_per_batch"]["value"]) - rowed)      # rows that will write some of them are counted already
+            ready = {i: f for i, f in drafts["cards"].items() if i in want - set(content["cards"])}      # drafted in Cowork, no step row yet
+            started = min(batches, math.ceil(len(ready) / w["cards_per_batch"]["value"]))
             for b in range(batches):
                 plan(f"S{n} cards {b + 1}", f"batch {b + 1} of {batches}", n, "cards")
+                if b < started:
+                    items[-1].update(pct=float(w["in_progress"]["value"]), planned=False, status="drafted",
+                                     why=f"{len(ready)} cards drafted in Cowork (handoff/{', '.join(sorted(set(ready.values())))}), waiting for commit, no step row yet")
         for k in w["planned_season"]["value"]:
             if k not in has:
                 plan(f"S{n}GATE" if k == "gate" else f"S{n} {k}", f"{w['kinds'][k]['name']}, season {n}", n, k)
@@ -635,8 +669,10 @@ def ticker_parts(state=None, act=None, schedule=None):
     except Exception as e:   # noqa: BLE001 — the ticker must always draw
         m = empty(f"not drawn ({type(e).__name__})")
         body = panel(m)
+    # the Cowork lane (TCL) comes in through the same two places, so the status page's own file needs no second hook
+    lane, lane_line = cowork.ticker_parts(ROOT) if cowork else (f'<section class="card"><h2>Cowork lane</h2><p>&mdash; not drawn ({esc(_cowork_err)})</p></section>', "")
     pct = lambda n: fmt(n["pct"]) if n else "—"
-    return {"progress": body, "progress_line": f'<p class="pg"><a class="pg-jump" href="#pg-h">How far along: <b>{pct(m["overall"])}</b> · your inputs <b>{pct(m["inputs"])}</b></a></p>'}
+    return {"progress": lane + body, "progress_line": lane_line + f'<p class="pg"><a class="pg-jump" href="#pg-h">How far along: <b>{pct(m["overall"])}</b> · your inputs <b>{pct(m["inputs"])}</b></a></p>'}
 
 
 # ---- the ticker hook -------------------------------------------------------------------------------------------------
@@ -822,6 +858,37 @@ def selftest():
     chk("part 2 of 2 at 4 of 8 sub-steps = 75 %", near(step_pct(two, w, {"current": {"id": "A2", "substeps": notes["current"]["substeps"]}})[0], 75))
     chk("all parts run but not closed: capped", step_pct(dict(two, runs=[{"chat": "a", "end": "2026-12-24", "outcome": "done"}] * 2), w)[0] == 90)
     chk("a stopped run is not a finished part", step_pct(dict(s, status="planned", runs=[{"chat": "a", "end": "2026-12-24", "outcome": "stopped"}]), w)[0] == 0)
+    # finished Cowork drafts (TCL)
+    chk("a finished draft counts as started; never lowers a step, never closes it", step_pct(d2["steps"][5], w, draft="c4a")[0] == 50 and near(step_pct(d2["steps"][7], w, draft="x")[0], 75) and step_pct(dict(d2["steps"][5], status="done"), w, draft="x") == (100.0, "done"))
+    with tempfile.TemporaryDirectory(prefix="progress-home-") as home:
+        for f, txt in (("c4a/README.md", "# C4A — cards (draft)\n## Next\n> commit\n"), ("zz/README.md", "# ZZ — 5 cards\n## Paste into the lock-lane chat\n> commit\n"), ("half/README.md", "# HF — 1 of 2\n## Next\n> chat 2\n"),
+                       *((f"zz/cards/E02.02.{i:02d}.json", "{}") for i in range(1, 6)), ("zz/cards/E02.01.01.json", "{}"), ("half/cards/E02.02.08.json", "{}")):
+            f = Path(home) / "handoff" / f
+            f.parent.mkdir(parents=True, exist_ok=True); f.write_text(txt, encoding="utf-8")
+        m3 = build(d2, w, rm2, dict(c2, home=home), today=T)
+        b3 = {x["id"]: x for x in m3["items"]}
+        chk("its step = 50 %, not closed, no date", b3["C4A"]["pct"] == 50 and b3["C4A"]["closed"] is None and "waiting for commit" in b3["C4A"]["why"])
+        chk("5 drafted cards with no step row start 2 planned batches of 4 (a card already in the app does not count, a half draft neither)", [b3[f"S2 cards {i}"]["pct"] for i in (1, 2)] == [50, 50] and "5 cards drafted" in b3["S2 cards 1"]["why"])
+        n2, n3 = m2["overall"], m3["overall"]
+        chk("credit moves the %, not the size, the closed count or the 7-day pace", n3["pct"] > n2["pct"] and (n3["hours"], n3["n"], n3["closed"], n3["pace"]) == (n2["hours"], n2["n"], n2["closed"], n2["pace"]) and n3["started"] == n2["started"] + 3)
+        chk("drafted batches are listed, not called planned at 0 %", "S2 cards 1</code>" in panel(m3))
+    # the way the status page runs it: this code in Studio home/repo/x/out/live/_main/<commit>/, loaded by its path
+    with tempfile.TemporaryDirectory(prefix="progress-mirror-") as home:
+        import shutil
+        mir = Path(home) / "repo/x/out/live/_main" / ("0" * 40)
+        for rel, txt in ((STEPS, json.dumps({"steps": [{"id": "CB3", "title": "CB3", "type": "Content", "status": "planned", "est": {"chats": 1}}]})), (WEIGHTS, (ROOT / WEIGHTS).read_text(encoding="utf-8")), (ROADMAP, "")):
+            (mir / rel).parent.mkdir(parents=True, exist_ok=True); (mir / rel).write_text(txt, encoding="utf-8")
+        (mir / "tools/live").mkdir(parents=True)
+        for n in ("progress.py", "cowork.py"):
+            shutil.copy(Path(__file__).resolve().parent / n, mir / "tools/live" / n)
+        for d, txt in (("cb3", "# CB3 — cards\n## Next\n> commit\n"), ("cb5", "# CB5 — cards: 8 of 15\n")):
+            (Path(home) / "handoff" / d).mkdir(parents=True); (Path(home) / "handoff" / d / "README.md").write_text(txt, encoding="utf-8")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bio_progress_mirror", mir / "tools/live/progress.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        out = mod.ticker_parts()
+        chk("as the status page runs it: CB5 and CB3 rows, both jump lines, CB3 credited", "<code>CB5</code>" in out["progress"] and "1 done — waiting for commit" in out["progress_line"] and "#cw-h" in out["progress_line"] and "#pg-h" in out["progress_line"]
+            and next(x for x in mod.load()["items"] if x["id"] == "CB3")["pct"] == 50)
     # drawing
     doc["steps"][0]["title"] = "<script>alert(1)</script> & more"
     h = panel(build(doc, w, rm, content, today=T, end="2027-03-11"))
@@ -846,7 +913,7 @@ def selftest():
     (d / WEIGHTS).write_text("{}", encoding="utf-8")
     chk("broken weights file: — and the reason", load(d)["overall"] is None and "weights" in load(d)["errors"][0])
     odd = ticker_parts(state=5, act=[], schedule="x")
-    chk("ticker_parts never raises on odd input", "How far along" in odd["progress"] and "#pg-h" in odd["progress_line"])
+    chk("ticker_parts never raises on odd input", "How far along" in odd["progress"] and "Cowork lane" in odd["progress"] and "#pg-h" in odd["progress_line"])
     # the hook
     src = "import os\ndef esc(s): return s\n\ndef render_history(state):\n    pass\nPAGE = '''\n        {act_now}\n        {pipeline}\n'''\ndef render():\n    return PAGE.format(\n        act_now=act_now,\n    )\n"
     new, _ = hook_text(src)

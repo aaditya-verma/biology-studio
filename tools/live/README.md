@@ -1,6 +1,6 @@
 # tools/live — live progress page for every build job (D-089, RULES I9)
 
-*(Purpose: how a chat shows the owner a long job as it runs. Updated: 20 Dec 2026 · Bio · Fix · ticker app timeline (LTT: the *On the app — by day* panel). Before: 17 Dec 2026 · Bio · Build · RQ render queue (hub link). Before: 22 Nov 2026 · Bio · Fix · split-screen test badge (U2F) — new; G-Eng round 2 fixes.)*
+*(Purpose: how a chat shows the owner a long job as it runs. Updated: 25 Dec 2026 · Bio · Build · Ticker Cowork lane (TCL: the *Cowork lane* panel). Before: 20 Dec 2026 · Bio · Fix · ticker app timeline (LTT: the *On the app — by day* panel). Before: 17 Dec 2026 · Bio · Build · RQ render queue (hub link). Before: 22 Nov 2026 · Bio · Fix · split-screen test badge (U2F) — new; G-Eng round 2 fixes.)*
 
 Every build job that takes more than about a minute runs through `live.py`: layout-check (full, `--preview`, `--only`, the selftest), stills, renders, `sync.bat --check`, and any long script. The chat opens the hub in the Claude app's browser pane **before** it waits, so the owner can watch the job instead of a silent terminal.
 
@@ -32,11 +32,20 @@ The hub opens with a panel: one row per day — the date, what you will see in t
 ## How far along (PCT)
 A panel for the status page (8802): one % for all the work, then Season / Infra → lane → step type → step, plus *Your inputs*. Nothing is typed by hand.
 - **Code** `tools/live/progress.py` · **weights** `studio-docs/build/progress-weights.json` (hours per step type, each with its why; a step's own `est` wins; a render night counts as 2 h) · **data** `steps.json`, `curriculum/roadmap.md`, `content/E` (counts only, a cross-check).
-- **A step's %:** done, or built and waiting for your check = 100 (the check is its own step). Not started = 0. Started = (finished parts + the open part) ÷ parts; the open part is its live sub-steps (4 of 8 = half), else half. A started step with nothing to go on = 50. Never above 90 until it is closed. A run by another chat type (research on a build row) is not a part.
+- **A step's %:** done, or built and waiting for your check = 100 (the check is its own step). Not started = 0. Started = (finished parts + the open part) ÷ parts; the open part is its live sub-steps (4 of 8 = half), else half. A started step with nothing to go on = 50. Never above 90 until it is closed. A run by another chat type (research on a build row) is not a part. A finished Cowork draft that waits for its commit counts as started (at least 50), never closed; one with no step row starts that season's planned card batches instead.
 - **Planned:** roadmap work with no step yet counts at the default weights and is marked planned. It disappears as rows are added; a new cards row finds its season by "Ch N" in its title.
 - **Last 7 days:** hours of steps and checks closed in the window ÷ all hours. Answered questions carry no date, so they are left out.
 - `--dry-run` · `--debug` · `--only <id>` · `--json` · `--today` · `--check` · `--selftest` · `--page-check [--scheme light|dark] [--page FILE]`. Page debug: `?debug=progress` (why each step has its %).
 - **On the status page:** `status_refresh.py` lives outside git (`repo\biology-studio\out\live`). `python tools/live/progress.py --hook <that file>` adds the panel once (`--dry-run` first; the old file is kept as `.before-progress.bak`), then restart the 8802 task. After that, code, weights and data follow GitHub main; no further edits there.
 
+## Cowork lane (TCL)
+A panel for the status page (8802), above *How far along*, with a jump line at the top. Cowork chats run in the Claude app and only write to Studio home `handoff\<step>\`, so the panel reads the file times there. **Read-only:** it never writes to `handoff\`.
+- **Rows:** each folder with a file changed in the last 24 h: step id, newest file and its time, files changed in the last hour, its status in `steps.json` (or "not in the step list yet"). Loose files in `handoff\` are not listed.
+- **State** (first match wins): **working** = a file changed < 30 min ago (unless the README is finished, or says *Committed*, and was written last) · **committed** = the README starts with *Committed*, or its step is closed · **done — waiting for commit** = the README has a heading that starts with *Paste*, *Next* or *End* with a paste-in under it (a `>` quote or a code block), and it does not say it is half way (*8 of 15* in the title, or the next prompt is *chat 2 of 2*) · **quiet Nm** = the rest. A chat that is thinking writes nothing, so quiet does not mean stopped.
+- **Step id:** the folder name (`cb3` → CB3, `s1e04` → S1E04P, `x1-ch02` → X1.02), else the ids that open the README title (`# C3B + C3C — …`). Exact ids only.
+- **For Cowork chats:** start the README title with the step id, write *N of M* while cards are missing, and put the commit prompt under *Paste into the lock-lane chat*.
+- `python tools/live/cowork.py` · `--dry-run` · `--debug` (why each row has its state) · `--only <folder>` · `--json` · `--home DIR` · `--selftest` · `--page-check [--shots DIR]`. Page debug: `?debug=cowork`.
+- **On the status page:** `progress.py` hands the panel over with its own, so nothing outside git changes; code follows GitHub main.
+
 ## EDIT
-`REFRESH`, `TAIL`, `SHOTS`, `TICK` and `IDLE` at the top of `live.py`; `SHIPPED`, `CACHE_S` and `STATES` at the top of `timeline.py`; the rows in `studio-docs/build/app-timeline.json`.
+`WINDOW_H`, `WORKING_MIN`, `SETTLE_MIN`, `WORDS` and `SKIP` at the top of `cowork.py`; `REFRESH`, `TAIL`, `SHOTS`, `TICK` and `IDLE` at the top of `live.py`; `SHIPPED`, `CACHE_S` and `STATES` at the top of `timeline.py`; the rows in `studio-docs/build/app-timeline.json`.
