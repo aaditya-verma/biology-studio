@@ -15,14 +15,17 @@ let ROUTE={name:'today',raw:'today'};
 const HIST={n:1,names:{},pos:{},busy:false,push:false};   // busy: a Back/close is in flight (double taps ignored); push: the next unmarked entry is a new step   // n of the current entry; names[n] = route name at that step (this session)
 const canBack=()=>HIST.n>1;
 /* GAN (MBL 1): exact Back. Each step keeps its scroll place while you are away (memory only, A1); the browser's own guess is off, because pages draw late.
-   posRestore waits for the page to be tall enough, then stops: at the place, after CONFIG.nav2.restoreMs, or at the reader's first touch, wheel or key. */
-function posKeep(){HIST.pos[HIST.n]={raw:ROUTE.raw,y:Math.round(scrollY)};}
+   posRestore holds the place while the page draws (a card's 3D picture arrives late, above it), then stops: when the page has settled, after CONFIG.nav2.restoreMs (restoreMaxMs while
+   the picture is still on its way), or when the reader scrolls: a touch, the wheel or a scroll key. Esc or a sheet closing does not stop it (gnSync starts it again). */
+function posKeep(){const k=HIST.pos[HIST.n];if(posStop&&k&&k.raw===ROUTE.raw)return;   // still on the way back to this place: it is the one to keep
+  HIST.pos[HIST.n]={raw:ROUTE.raw,y:Math.round(scrollY)};}
 let posStop=null;
 function posRestore(){if(posStop)posStop();const k=HIST.pos[HIST.n];if(!k||k.raw!==ROUTE.raw)return false;
-  const t0=performance.now(),seq=HIST.seq,ev=['wheel','touchstart','pointerdown','keydown'];let on=true,ok=0;
-  posStop=()=>{on=false;posStop=null;ev.forEach(e=>removeEventListener(e,stop,true));};const stop=()=>{if(posStop)posStop();};ev.forEach(e=>addEventListener(e,stop,{capture:true,passive:true}));
-  (function step(){if(!on)return;if(HIST.seq!==seq||performance.now()-t0>CONFIG.nav2.restoreMs){stop();return;}
-    if(Math.abs(scrollY-k.y)>1){scrollTo({top:k.y,behavior:'instant'});ok=0;}else if(++ok>CONFIG.nav2.settleFrames){stop();return;}
+  const t0=performance.now(),seq=HIST.seq,ev=['wheel','touchstart','pointerdown','keydown'],root=document.documentElement,C=CONFIG.nav2,late=()=>{const h=ROUTE.name==='card'&&$('#lnVw');return !!h&&!h.firstChild;};let on=true,ok=0,tall=0;root.classList.add('pos-hold');   // the browser's own scroll anchoring would move the page away from the kept place when the picture is drawn
+  posStop=()=>{on=false;posStop=null;root.classList.remove('pos-hold');ev.forEach(e=>removeEventListener(e,stop,true));};const stop=e=>{if(e&&e.type==='keydown'&&!/^(Arrow|Page|Home|End| |Tab)/.test(e.key))return;if(posStop)posStop();};ev.forEach(e=>addEventListener(e,stop,{capture:true,passive:true}));
+  (function step(){if(!on)return;if(HIST.seq!==seq||performance.now()-t0>(late()?C.restoreMaxMs:C.restoreMs)){if(HIST.seq===seq&&tall!==root.scrollHeight&&Math.abs(scrollY-k.y)>1)scrollTo({top:k.y,behavior:'instant'});stop();return;}   // time is up: once more to the place (a slow device may draw one frame in that time)
+    const h=root.scrollHeight,off=Math.abs(scrollY-k.y)>1;if(off&&tall===h){stop();return;}   // it was at the place and the page is as tall as then: the reader moved it another way (screen reader, find in page, a button) — never pull it back (G-Eng)
+    if(off){scrollTo({top:k.y,behavior:'instant'});ok=0;}tall=Math.abs(scrollY-k.y)>1?0:h;if(off);else if(late())ok=0;else if(++ok>C.settleFrames){stop();return;}
     requestAnimationFrame(step);})();
   dlog('nav','back to',k.raw,'y',k.y);return true;}
 /* GAN (owner, 26 Dec 2026, for Lecture Studio): a whole 3D view in a scene address — docs/scene-spec.md "Saved view". Pure (91-tests). cam = {az, el, cut:{on,axis,at,slab_mm?}, hide:[layer], show:[layer], see:{layer:opacity}, zoom?, at?:[x,y,z]};

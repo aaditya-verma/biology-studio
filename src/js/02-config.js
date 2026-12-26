@@ -12,7 +12,7 @@ const CONFIG={
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
   routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore','ep','board'],   // first key of the hash; see src/js/05-router.js
   home:'today',
-  nav2:{tipMs:1500,tipShowMs:6000,room:{gap:8,min:150,seen:.4},dayRows:5,tapPx:8,tapMs:600,dblMs:320,jumps:4,steps:5,restoreMs:2500,settleFrames:12,indexUrl:'content/structure-index.json'},   // EDIT (GAN): how long Back keeps looking for your place while the page draws · frames it must hold · the structure index (tools/index)
+  nav2:{tipMs:1500,tipShowMs:6000,room:{gap:8,min:150,seen:.4},dayRows:5,tapPx:8,tapMs:600,dblMs:320,jumps:4,steps:5,restoreMs:2500,restoreMaxMs:15000,settleFrames:12,indexUrl:'content/structure-index.json'},   // EDIT (GAN): how long Back keeps looking for your place while the page draws · frames it must hold · the structure index (tools/index)
   mapv:{tile:{big:24,wide:13},lastWeek:8},   // EDIT (K5, D-114): Mosaic tile sizes by concept count (≥ big → 2×2, ≥ wide → 2×1); River weeks 1–lastWeek, then Fetal
   leaveWindowMs:2000,                         // Android Back at home: a second press within this leaves
   // device classes (§2, D-087): touch — the SCREEN's short side < phone ⇒ phone, else tablet (orientation from the window); fine pointer — window ≥ tablet wide ⇒ desktop

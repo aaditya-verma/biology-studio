@@ -19,7 +19,7 @@ Run on real devices. Write each result on its **Result** line, then tick it in `
 4. **Phone.** Learn › Ch 6 › *Somites: blocks that keep time* › Check, the last question (*which day*): chips show layers but give no hint of the answer? Then steps 1 and 2 quickly.
 - **Result T40:** ☐ pass ☐ notes · in view ☐ · chips ☐ · sheet ☐ · sideways ☐ · Check ☐
 
-## T41. Find your way (T-GAN) *(~5 min: tablet, then phone, v65)* — OPEN (GAN, 26 Dec 2026)
+## T41. Find your way (T-GAN) *(~5 min: tablet, then phone, v66)* — OPEN (GAN, 26 Dec 2026)
 1. Tablet, 3D › *Notochord*: tap the orange rod. Does its sheet open beside the model, with the whole model still in view?
 2. Tap *Plate to tube*, then Back. Same sheet, same day?
 3. Turn the model with a drag, then double-tap it. No sheet should open.

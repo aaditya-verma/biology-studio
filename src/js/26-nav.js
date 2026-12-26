@@ -48,7 +48,7 @@ let gnRT=0;addEventListener('resize',()=>{clearTimeout(gnRT);gnRT=setTimeout(gnR
 /* called by routeChanged: true = only a sheet changed, the page under it stays as it is */
 function gnSync(st){const want=st&&st.sheet&&GN.kinds[st.sheet.k]?st.sheet:null,had=GN.open;if(!want&&!had)return false;
   if(st&&st.from)GN.from=st.from;
-  if(!want){const p=had.over&&ROUTE.name==='card'&&HIST.pos[HIST.n];syncShell();gnHide();if(p&&p.raw===ROUTE.raw)scrollTo({top:p.y,behavior:'instant'});return true;}   // the shell first: it redraws, then the focus goes back to the control
+  if(!want){const back=posStop||had.over&&ROUTE.name==='card';syncShell();gnHide();if(back)posRestore();return true;}   // the shell first: it redraws, then the focus goes back to the control
   if(gnKey(want)!==gnKey(had)){if(had){const b=$('#gnB');GN.scr[gnKey(had)]=b?b.scrollTop:0;}gnShow(want);}
   syncShell();return true;}
 
@@ -159,9 +159,11 @@ GN.kinds.scene={ix:1,title:()=>STR.gn.sceneB,ready:GN.kinds.trail.ready,html:()=
     +gnFold(STR.gn.otherDays,chips(P.other.map(x=>chip(x.id,STR.gn.days(fmtDay(x.days[0]),fmtDay(x.days[1]))))))
     +(h.day!=null?gnFold(STR.gn.alsoT(fmtDay(h.day)),gnDayHtml(h.day)):'');}};
 /* the first 3D scene opened on a device says once that parts can be tapped */
+/* the tip keeps above the dock and clear of the scale bar, whose words, length and place can change while it shows (scOverlay calls this on every pass) */
+function gnTipFit(){const t=$('#gnTip'),st=t&&$v('#vwStage');if(!st)return;const c=$v('#vwCtl'),sc=$('#vwScale'),s=st.getBoundingClientRect(),b=sc&&sc.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,l=t.offsetLeft;let y=c?c.offsetHeight+16:12;
+  if(b&&b.width&&l<b.right-s.left+6&&l+w>b.left-s.left-6){const lo=s.bottom-b.bottom,hi=s.bottom-b.top;if(y<hi+6&&y+h>lo-6)y=Math.round(hi+8);}if(t.style.bottom!==y+'px')t.style.bottom=y+'px';}
 function gnTip(){giLoad();if(state.settings.tapTip||ROUTE.name!=='scene'||ROUTE.cam)return;setTimeout(()=>{const st=ROUTE.name==='scene'&&!GN.open&&$v('#vwStage');if(!st||state.settings.tapTip)return;state.settings.tapTip=1;stSave();
-  const t=document.createElement('p'),c=$v('#vwCtl');t.id='gnTip';t.className='gn-tip';t.setAttribute('role','status');t.style.bottom=(c?c.offsetHeight+16:12)+'px';st.appendChild(t);t.textContent=STR.gn.tip;
-  const sc=$('#vwScale'),a=t.getBoundingClientRect(),b=sc&&sc.getBoundingClientRect(),s=st.getBoundingClientRect();if(b&&b.width&&a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6)t.style.bottom=Math.round(s.bottom-b.top+8)+'px';   // clear of the scale bar; the labels keep clear of the line (scOverlay)
+  const t=document.createElement('p');t.id='gnTip';t.className='gn-tip';t.setAttribute('role','status');st.appendChild(t);t.textContent=STR.gn.tip;
   scOverlay();setTimeout(()=>{t.remove();if($v('#vwStage'))scOverlay();},CONFIG.nav2.tipShowMs);},CONFIG.nav2.tipMs);}
 /* what lies under a point of the stage: a drawn label first (it sits on top), else the part of the model */
 function gnAt(x,y){const S=scCur(),E=SC.eng;if(!S||!E)return [];const lb=$$('#vwLbls .vw-lb:not(.hov)').find(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return e.getClientRects().length&&c.visibility!=='hidden'&&+c.opacity>.05&&x>=r.left-4&&x<=r.right+4&&y>=r.top-8&&y<=r.bottom+8;});

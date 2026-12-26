@@ -1783,8 +1783,19 @@ async def nav_flows(browser, base, report, views=None):
             await p.click("#gnSh [data-gnout]"); await p.wait_for_function("ROUTE.name==='concept'"); await p.wait_for_timeout(300)
             await ev("goBack()"); await p.wait_for_function("ROUTE.name==='card'"); await p.wait_for_timeout(1300); y1 = await ev(place)
             ok("Back: same card, same sheet, same place", await ev(sheet) == "concept" and abs(y1 - ys) < 3, [y0, ys, y1, await ev(sheet)])
-            await p.keyboard.press("Escape"); await p.wait_for_timeout(500); y2 = await ev(place)
-            ok("Esc closes the sheet only, focus returns to its link", await ev(sheet) == "" and await ev("ROUTE.name") == "card" and abs(y2 - y0) < 3 and (await ev("document.activeElement.dataset.go||''")).startswith("concept="), [y0, y2])
+            await p.keyboard.press("Escape")
+            try: await p.wait_for_function(f"!({sheet})", timeout=8000)   # a slow machine needs more than a fixed wait
+            except Exception: pass
+            await p.wait_for_timeout(500); y2 = await ev(place)
+            ok("Esc closes the sheet only, focus returns to its link", await ev(sheet) == "" and await ev("ROUTE.name") == "card" and abs(y2 - y0) < 3 and (await ev("document.activeElement.dataset.go||''")).startswith("concept="), [y0, ys, y1, y2, await ev(sheet)])
+            # the card's 3D picture arrives late (slow phone): the page holds the place, from the first frame to the last, also when a key that does not scroll is pressed
+            await ev("go('concept=E05.02.01')"); await p.wait_for_function("ROUTE.name==='concept'"); await p.wait_for_timeout(300)
+            await ev("(()=>{const f=window.scFile;window.scFile=(...a)=>new Promise(r=>setTimeout(r,3200)).then(()=>f(...a));window.LP=[];goBack();const t0=performance.now(),g=()=>{if(ROUTE.name==='card'&&$v('#gnPill'))LP.push([$v('#vwStage')?1:0,"+place+"]);if(performance.now()-t0<5200)requestAnimationFrame(g);else window.scFile=f;};requestAnimationFrame(g);})()"); await p.wait_for_timeout(700); await p.keyboard.press("Shift"); await p.wait_for_timeout(5200)
+            late = await ev("(()=>{const a=LP.filter(x=>!x[0]),b=LP.filter(x=>x[0]);return [a.length,b.length,Math.min(...b.map(x=>x[1])),Math.max(...b.map(x=>x[1]))]})()")
+            await ev("go('concept=E05.02.01')"); await p.wait_for_function("ROUTE.name==='concept'"); await p.wait_for_timeout(300)
+            mv = await ev("(async()=>{const f=window.scFile,w=t=>new Promise(r=>setTimeout(r,t));window.scFile=(...a)=>w(2500).then(()=>f(...a));goBack();while(ROUTE.name!=='card'||!$v('#gnPill'))await w(20);await w(500);const a=scrollY;scrollTo({top:Math.max(0,a-300),behavior:'instant'});const b=scrollY;await w(700);window.scFile=f;return [a,b,scrollY]})()"); await p.wait_for_function("!!$v('#vwStage')"); await p.wait_for_timeout(600)
+            ok("the page is never pulled back once the reader moves it another way", abs(mv[2] - mv[1]) < 3, mv)
+            ok("a picture that arrives late does not move the place you came back to", late[0] and late[1] and abs(late[2] - y0) < 3 and abs(late[3] - y0) < 3, [y0, late])
             # structure sheet: every row goes there and back
             await ev("giLoad().then(()=>{gnOpen('st','st.notochord',$('#gnPill'));0})"); await p.wait_for_timeout(400); bad = []; await ev("$$('#gnB details').forEach(d=>{d.open=true;})"); await p.wait_for_timeout(100)
             rows = await ev("[...document.querySelectorAll('#gnB [data-go]')].map(b=>b.dataset.go)")
@@ -1897,6 +1908,9 @@ async def nav_scene(browser, base, report, views=None):
             await ev("go('scene=sc-E00.01.02&day=18')"); await p.wait_for_function("ROUTE.raw.startsWith('scene=sc-E00.01.02&day=18')&&!ROUTE.cam&&SC.cur===ROUTE.id&&SC.ready&&!!$v('#vwStage canvas')"); await p.wait_for_timeout(500)
             chip = "!!$v('#vwReset')&&!$('#vwReset').classList.contains('hidden')"; c0 = await ev(chip); await ev("SC.eng.setCut({axis:'x',at:0.2,on:true});scSave();scOverlay()"); await p.wait_for_timeout(500)
             ok("a cut made by hand does not call for Reset view", not c0 and not await ev(chip), [c0, await ev("[scZoom0(scCur()),SC.eng.state().zoom]")])
+            await ev("go('scene=sc-E00.01.04&day=16')"); await p.wait_for_function("ROUTE.id==='sc-E00.01.04'&&SC.cur===ROUTE.id&&SC.ready&&!!$v('#vwStage canvas')"); await p.wait_for_timeout(500)
+            late = await ev("(async()=>{const s=$v('#vwStage'),h=s.clientHeight,m=()=>{const P=SC.eng.outline(),f=k=>Math.max(...P.map(q=>q[k]))-Math.min(...P.map(q=>q[k]));return Math.max(f('x')/s.clientWidth,f('y')/s.clientHeight)},a=m();s.style.alignSelf='start';s.style.height=Math.round(h*0.7)+'px';scFit(scCur());await new Promise(r=>setTimeout(r,500));return [h,s.clientHeight,+a.toFixed(3),+m().toFixed(3)]})()")
+            ok("a stage that shrinks as it is framed still shows the model at half its size or more", late[1] < late[0] and late[2] >= 0.5 and late[3] >= 0.5, late)   # CI, v65: framed for 441 px, shown on 369 px
             ok("a saved view without a zoom fits the free part of the stage", fits)
             ok("a view with a cut to one side stays on the stage", all(s[0] >= 0 and s[1] <= 100 for s in side), side)
             ok("Back keeps the reader's own angle; a reload gives the saved view again", b[1:3] == [30, 10] and c == want, [b, c])

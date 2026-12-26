@@ -1983,6 +1983,7 @@ html.has-pill .top .crumbs{container:gnpill/inline-size;flex:100 1 0}
 html.dev-p .gn-pid{display:none} html.has-pill .crumbs{flex:1 1 auto}
 .toast{border-radius:24px;width:max-content}   /* two lines at 200 % text keep inside the shape */
 .cue-on{scroll-padding-bottom:52px}   /* a focused button never sits under the More fade */
+html.pos-hold body{overflow-anchor:none}   /* Back is finding your place (posRestore): what is drawn late above it must not push the page */
 .gn-tip{position:absolute;left:12px;right:12px;margin:0 auto;width:fit-content;padding:8px 14px;border-radius:12px;background:#ECEDEF;color:#1B1D21;font-size:var(--fs-sm);pointer-events:none;z-index:3}
 html.big-text.dev-p.gn-over .gn-sheet{max-height:46dvh}
 @container vwstage (max-height:260px){html.gn-low .vw-stage .vw-giz{display:none} html.gn-low .vw-stage .vw-stamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}   /* a stage made short by a sheet: the model and its day come first */

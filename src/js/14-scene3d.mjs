@@ -1070,6 +1070,7 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
       V.tgt = [0, 1, 2].map(i => V.tgt[i] + rx.getComponent(i) * du + uy.getComponent(i) * dv); kick(); },
     setTarget(t) { const n = tgtOf(t); if (n.every((v, i) => v === V.tgt[i])) return; V.tgt = n; kick(); },
     atHome() { return V.tgt.every(v => Math.abs(v) < 1e-6); },
+    size: () => [V.w, V.h],
     resize(w, h) { V.w = Math.max(1, w); V.h = Math.max(1, h); renderer.setSize(V.w, V.h, false); kick(); },
     /* anchors on screen; `hid` = an opaque piece of another layer is in front (a label never points at a hidden structure — G-Art, V2).
        Translucent layers (opacity < 0.6, e.g. the epiblast) never hide what is under them. */
