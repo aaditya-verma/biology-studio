@@ -5057,7 +5057,7 @@
     "Need V5e taken off (owner, 26 Dec 2026: start on part 1). If part 2 changes sc-E06.00.01, redo every body still (handoff README)"
    ],
    "inputs": [
-    {"id": "S1E08V.q1", "kind": "decide", "ask": "Wording before the final voice (G-Sci, not blocking): G08 \"it curls into a tighter C\" and R03 \"it curls tighter\". Today's lines fit the card, only less exactly. OK to change?", "asked_in": "Bio · Build · S1E08 scenes", "asked": "2026-12-26", "answer": null, "status": "open", "d": null}
+    {"id": "S1E08V.q1", "kind": "decide", "ask": "Wording before the final voice (G-Sci, not blocking): G08 \"it curls into a tighter C\" and R03 \"it curls tighter\". Today's lines fit the card, only less exactly. OK to change?", "asked_in": "Bio · Build · S1E08 scenes", "asked": "2026-12-26", "answer": "Yes: change both lines (owner, 26 Dec 2026, in chat)", "status": "answered", "d": null}
    ],
    "uses": ["gpu"],
    "est": {"chats": 3},

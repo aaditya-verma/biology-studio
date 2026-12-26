@@ -217,7 +217,7 @@
     "id": "G08",
     "seg": "1 The six weeks",
     "shot": "S07",
-    "text": "Another week, and it curls into a C. Its arm buds now look like paddles.",
+    "text": "Another week, and it curls into a tighter C. Its arm buds now look like paddles.",
     "facts": [
      "E06.00.01#f1"
     ],
@@ -231,8 +231,8 @@
     ],
     "hold": 1.5,
     "_start": 43.8,
-    "_words": 15,
-    "_dur": 6.3,
+    "_words": 16,
+    "_dur": 6.7,
     "refs": [
      {
       "ref": "E06.00.01#f1",
@@ -260,7 +260,7 @@
      }
     ],
     "hold": 1.5,
-    "_start": 51.6,
+    "_start": 52.0,
     "_words": 24,
     "_dur": 10.1,
     "refs": [
@@ -291,7 +291,7 @@
      "embryonic period"
     ],
     "hold": 1.5,
-    "_start": 63.2,
+    "_start": 63.6,
     "_words": 24,
     "_dur": 10.1,
     "refs": [
@@ -319,7 +319,7 @@
     ],
     "hold": 1.0,
     "kind": "analogy",
-    "_start": 74.8,
+    "_start": 75.2,
     "_words": 31,
     "_dur": 13.0,
     "refs": [
@@ -342,7 +342,7 @@
     ],
     "hold": 1.0,
     "kind": "analogy",
-    "_start": 88.8,
+    "_start": 89.2,
     "_words": 19,
     "_dur": 8.0,
     "refs": [
@@ -373,7 +373,7 @@
      "teratogen"
     ],
     "hold": 1.5,
-    "_start": 97.7,
+    "_start": 98.2,
     "_words": 25,
     "_dur": 10.5,
     "refs": [
@@ -400,7 +400,7 @@
      "E06.00.01#f6"
     ],
     "hold": 1.5,
-    "_start": 109.7,
+    "_start": 110.1,
     "_words": 19,
     "_dur": 8.0,
     "refs": [
@@ -421,7 +421,7 @@
      "E06.00.01#f5"
     ],
     "hold": 1.9,
-    "_start": 119.2,
+    "_start": 119.6,
     "_words": 23,
     "_dur": 9.7,
     "refs": [
@@ -444,7 +444,7 @@
      "E06.00.01#f4"
     ],
     "hold": 1.0,
-    "_start": 130.7,
+    "_start": 131.2,
     "_words": 18,
     "_dur": 7.6,
     "refs": [
@@ -485,7 +485,7 @@
      }
     ],
     "hold": 1.2,
-    "_start": 139.3,
+    "_start": 139.7,
     "_words": 7,
     "_dur": 2.9,
     "refs": [
@@ -506,7 +506,7 @@
     "hold": 4.0,
     "kind": "check",
     "check": "card q1, three of its four options (refutes m1); chips 'Weeks 1–2' / 'Weeks 3–8' / 'Last month'",
-    "_start": 143.4,
+    "_start": 143.9,
     "_words": 21,
     "_dur": 8.8,
     "refs": []
@@ -521,7 +521,7 @@
     ],
     "hold": 1.5,
     "kind": "reveal",
-    "_start": 156.2,
+    "_start": 156.7,
     "_words": 7,
     "_dur": 2.9,
     "refs": [
@@ -542,7 +542,7 @@
     "hold": 4.0,
     "kind": "check",
     "check": "own options (the objective: why; f4); chips 'At its smallest' / 'Organs are forming' / 'No layers yet'",
-    "_start": 160.7,
+    "_start": 161.1,
     "_words": 20,
     "_dur": 8.4,
     "refs": []
@@ -557,7 +557,7 @@
     ],
     "hold": 1.5,
     "kind": "reveal",
-    "_start": 173.1,
+    "_start": 173.5,
     "_words": 4,
     "_dur": 1.7,
     "refs": [
@@ -577,7 +577,7 @@
     "facts": [],
     "hold": 0.8,
     "kind": "teaser",
-    "_start": 176.3,
+    "_start": 176.7,
     "_words": 13,
     "_dur": 5.5,
     "refs": []
@@ -641,7 +641,7 @@
     "seg": "Ch3",
     "shot": "SS3",
     "title": "IT TAKES SHAPE",
-    "text": "A week later it has curved. One more week, and it curls up, with buds for the limbs.",
+    "text": "A week later it has curved. One more week, and it curls tighter, with buds for the limbs.",
     "facts": [
      "E06.00.01#f1"
     ],
@@ -783,7 +783,7 @@
   ]
  },
  "lengths_s": {
-  "general": 182.5,
+  "general": 182.9,
   "short": 52.2
  },
  "needs": {
@@ -821,8 +821,8 @@
     "title": "Five weeks later",
     "next_q": "Why is this the risky time?",
     "_start": 37.3,
-    "_dur": 37.5,
-    "_break": 74.5
+    "_dur": 37.9,
+    "_break": 74.9
    },
    {
     "id": "S1E08.G.i03",
@@ -832,9 +832,9 @@
     "check_by": "G19",
     "title": "Wet clay",
     "next_q": "And before week three?",
-    "_start": 74.8,
+    "_start": 75.2,
     "_dur": 34.9,
-    "_break": 109.4
+    "_break": 109.8
    },
    {
     "id": "S1E08.G.i04",
@@ -844,9 +844,9 @@
     "check_by": "E06.00.01",
     "title": "The edges",
     "next_q": "So why then?",
-    "_start": 109.7,
-    "_dur": 21.0,
-    "_break": 130.4
+    "_start": 110.1,
+    "_dur": 21.1,
+    "_break": 130.9
    },
    {
     "id": "S1E08.G.i05",
@@ -855,8 +855,8 @@
     "objective": "Say when most major birth defects begin.",
     "check_by": "G18",
     "title": "Back to our question",
-    "_start": 130.7,
-    "_dur": 51.8
+    "_start": 131.2,
+    "_dur": 51.7
    }
   ]
  },

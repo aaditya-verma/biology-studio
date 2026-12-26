@@ -4,27 +4,27 @@
   "short R04: chapter 9.5s (grammar 8 s)"
  ],
  "lengths": {
-  "general": 182.5,
+  "general": 182.9,
   "short": 52.2
  },
  "words": {
-  "general": 358,
+  "general": 359,
   "short": 103
  },
  "wpm_speech": 143,
  "wpm_overall": {
-  "general": 117.7,
+  "general": 117.8,
   "short": 118.4
  },
  "new_terms": {
   "general": [
    [
     "embryonic period",
-    63.2
+    63.6
    ],
    [
     "teratogen",
-    97.7
+    98.2
    ]
   ],
   "short": []
@@ -46,7 +46,7 @@
     "S1E08.G.i02",
     "G07",
     "G10",
-    37.5
+    37.9
    ],
    [
     "S1E08.G.i03",
@@ -58,13 +58,13 @@
     "S1E08.G.i04",
     "G14",
     "G15",
-    21.0
+    21.1
    ],
    [
     "S1E08.G.i05",
     "G16",
     "G20",
-    51.8
+    51.7
    ]
   ]
  },

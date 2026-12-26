@@ -23,8 +23,8 @@ Sent in the chat; also `handoff\s1e08v\animatic\ep\S1E08\out\`. Scratch voice, s
 1. Watch the **Short** (51 s). Do you get why it is these six weeks, without a second look?
 2. Watch the **General** (3:10). Does the clay part help? Is the early-loss line calm enough?
 3. Look at the two still sheets. Do the bodies look respectful, and right for a simple model? Is the day-56 face gentle?
-4. Wording, before the final voice: "it curls into a tighter C" (G08) and "it curls tighter" (R03). Yes or no?
-- **Result T38:** ☐ pass ☐ notes · Short ☐ · clay ☐ · loss line ☐ · bodies ☐ · wording ☐ yes ☐ no
+4. ✅ Wording (yes, owner, 26 Dec 2026): "it curls into a tighter C" (G08), "it curls tighter" (R03). The rough cuts still speak the old lines.
+- **Result T38:** ☐ pass ☐ notes · Short ☐ · clay ☐ · loss line ☐ · bodies ☐ · wording ✅ yes
 
 ## T37. Look and act together (T-LAT) *(~8 min: tablet, 1 min phone)* — OPEN (LAT, app **v61**, 26 Dec 2026; confirms D-163)
 Tablet in **landscape** (Chrome, testing mode):

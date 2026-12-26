@@ -4,7 +4,7 @@
 
 Voice: Mary (D-138). Planning rate **143 wpm**; Mary estimates are in `table-read.md`. Times = speech at 143 wpm + the hold after each line. Marks: ✔✔ book + Tier 1 · ✔ book. No ⚑, no ≈, no ✚ in any spoken line. `S-E` = a row of the growth strip in `claude/drafts/v5-scene-facts-draft.md`.
 
-## General Lesson cut — 16:9 (1920×1080 master, 1280×720 ship) · 3:02 · 358 words
+## General Lesson cut — 16:9 (1920×1080 master, 1280×720 ship) · 3:03 · 359 words
 
 Primer (12.6 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`, meso) · endoderm (G05, `E00.01.04`, endo)
 
@@ -30,11 +30,11 @@ Primer (12.6 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`
 - ▸ **S1E08.G.i02** Five weeks later · 37.5 s · objective: Say what is being built in weeks 3 to 8. · check by `G19` · next: *Why is this the risky time?*
 - **G07** `0:37` · S06 — One week later, the body has curved, and small arm buds show.  
   ↳ `E06.00.01#f1` [E06.00, E06.06] ✔✔; `S-E E2` [E06.06 Tbl 6.4 · R08 CS12–13] ✔✔
-- **G08** `0:44` · S07 — Another week, and it curls into a C. Its arm buds now look like paddles.  
+- **G08** `0:44` · S07 — Another week, and it curls into a tighter C. Its arm buds now look like paddles.  
   ↳ `E06.00.01#f1` [E06.00, E06.06] ✔✔; `S-E E3` [E06.05, E06.06 Tbl 6.4 · R08] ✔
 - **G09** `0:52` · S08 — By the end of week eight, the face looks more human and the tail has gone. Crown to rump, it is about three centimetres.  
   ↳ `E06.00.01#f2` [E06.05 Tbl 6.3] ✔✔; `E06.00.01#f7` [E06.00, E06.06] ✔✔; `S-E E4` [E06.05 Tbl 6.3, E06.00 · R08 CS23, R02] ✔✔
-- **G10** `1:03` · S09 — Inside, each layer has been building its own tissues and organs. The main organ systems are there. Weeks three to eight: the embryonic period.  
+- **G10** `1:04` · S09 — Inside, each layer has been building its own tissues and organs. The main organ systems are there. Weeks three to eight: the embryonic period.  
   ↳ `E06.00.01#f1` [E06.00, E06.06] ✔✔; `E06.00.01#f7` [E06.00, E06.06] ✔✔ · **new:** embryonic period
 
 **2 Why then**
@@ -52,7 +52,7 @@ Primer (12.6 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`
 - ▸ **S1E08.G.i04** The edges · 21.0 s · objective: Contrast serious harm before week 3 with the risk in weeks 3 and 4. · check by `E06.00.01` · next: *So why then?*
 - **G14** `1:50` · S12 — And before week three? If serious harm happens then, it usually ends the pregnancy, rather than causing a defect.  
   ↳ `E06.00.01#f6` [E06.00, E06.06 CC] ✔
-- **G15** `1:59` · S13 — Weeks three and four, the first of our six, are especially vulnerable. And they often pass before a woman knows she is pregnant.  
+- **G15** `2:00` · S13 — Weeks three and four, the first of our six, are especially vulnerable. And they often pass before a woman knows she is pregnant.  
   ↳ `E06.00.01#f5` [E06.06 CC] ✔
 
 **Close**
@@ -60,9 +60,9 @@ Primer (12.6 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`
 - ▸ **S1E08.G.i05** Back to our question · 51.8 s · objective: Say when most major birth defects begin. · check by `G18`
 - **G16** `2:11` · S14 — So, why then? Because the organs are being built, and the embryo is most sensitive while they form.  
   ↳ `E06.00.01#f1` [E06.00, E06.06] ✔✔; `E06.00.01#f3` [E06.00, E06.06 CC] ✔; `E06.00.01#f4` [E06.00, E06.06 CC] ✔
-- **G17** `2:19` · S15 — Six weeks, out of about thirty-eight.  
+- **G17** `2:20` · S15 — Six weeks, out of about thirty-eight.  
   ↳ `E06.00.01#f1` [E06.00, E06.06] ✔✔; `S-E E8` [E08.01, E08.10 · R05ap] ✔✔
-- **G18** `2:23` · S16 — Quick check. When do most major birth defects begin: weeks one and two, weeks three to eight, or the last month?  
+- **G18** `2:24` · S16 — Quick check. When do most major birth defects begin: weeks one and two, weeks three to eight, or the last month?  
   ↳ *(check, no fact)* · Check: card q1, three of its four options (refutes m1); chips 'Weeks 1–2' / 'Weeks 3–8' / 'Last month'
 - **G18a** `2:36` · S16 — Weeks three to eight, the embryonic period.  
   ↳ `E06.00.01#f3` [E06.00, E06.06 CC] ✔
@@ -70,7 +70,7 @@ Primer (12.6 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`
   ↳ *(check, no fact)* · Check: own options (the objective: why; f4); chips 'At its smallest' / 'Organs are forming' / 'No layers yet'
 - **G19a** `2:53` · S17 — Its organs are forming.  
   ↳ `E06.00.01#f4` [E06.00, E06.06 CC] ✔
-- **G20** `2:56` · S18 — Next: how does part of the top layer start to become the brain?  
+- **G20** `2:57` · S18 — Next: how does part of the top layer start to become the brain?  
   ↳ *(teaser, no fact)*
 
 ## 9:16 Short — 9:16 (1080×1920 master, 720×1280 ship) · 0:52 · 103 words
@@ -83,12 +83,12 @@ Primer (12.6 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`
 
 **Ch2**
 
-- **R02** `0:06` · SS2 · title **WEEK THREE** — Here is the end of week three, counted from fertilization: a flat disc, two to three millimetres long.  
+- **R02** `0:07` · SS2 · title **WEEK THREE** — Here is the end of week three, counted from fertilization: a flat disc, two to three millimetres long.  
   ↳ `E06.00.01#f1` [E06.00, E06.06] ✔✔; `S-E E1` [E06.06 Tbl 6.4 · R08 CS9] ✔✔
 
 **Ch3**
 
-- **R03** `0:15` · SS3 · title **IT TAKES SHAPE** — A week later it has curved. One more week, and it curls up, with buds for the limbs.  
+- **R03** `0:15` · SS3 · title **IT TAKES SHAPE** — A week later it has curved. One more week, and it curls tighter, with buds for the limbs.  
   ↳ `E06.00.01#f1` [E06.00, E06.06] ✔✔; `S-E E2` [E06.06 Tbl 6.4 · R08 CS12–13] ✔✔; `S-E E3` [E06.05, E06.06 Tbl 6.4 · R08] ✔
 
 **Ch4**

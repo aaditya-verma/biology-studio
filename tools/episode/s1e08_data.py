@@ -32,7 +32,7 @@ GENERAL = [
   dict(id="G05", seg="Open", shot="S04", text="The endoderm: the bottom layer.", facts=["E00.01.04#f4"], hold=2.0, kind="primer"),
   dict(id="G06", seg="1 The six weeks", shot="S05", text="This is the end of week three, counting from fertilization. The embryo is a flat disc, two to three millimetres long. What can three thin layers do in the next five weeks?", facts=["E00.01.04#f1"] + F(1), scene_refs=rows("E1"), hold=1.5),
   dict(id="G07", seg="1 The six weeks", shot="S06", text="One week later, the body has curved, and small arm buds show.", facts=F(1), scene_refs=rows("E2"), hold=1.5),
-  dict(id="G08", seg="1 The six weeks", shot="S07", text="Another week, and it curls into a C. Its arm buds now look like paddles.", facts=F(1), scene_refs=rows("E3"), hold=1.5),
+  dict(id="G08", seg="1 The six weeks", shot="S07", text="Another week, and it curls into a tighter C. Its arm buds now look like paddles.", facts=F(1), scene_refs=rows("E3"), hold=1.5),
   dict(id="G09", seg="1 The six weeks", shot="S08", text="By the end of week eight, the face looks more human and the tail has gone. Crown to rump, it is about three centimetres.", facts=F(2, 7), scene_refs=rows("E4"), hold=1.5),
   dict(id="G10", seg="1 The six weeks", shot="S09", text="Inside, each layer has been building its own tissues and organs. The main organ systems are there. Weeks three to eight: the embryonic period.", facts=F(1, 7), new=["embryonic period"], hold=1.5),
   dict(id="G11", seg="2 Why then", shot="S10", text="So why is this the risky time? Think of wet clay on a wheel. Press it while it takes shape, and that shape can change. Later, the same press does less.", facts=F(4), hold=1.0, kind="analogy"),
@@ -52,7 +52,7 @@ GENERAL = [
 SHORT = [
   dict(id="R01", seg="Ch1 hook", shot="SS1", title="WHY THESE SIX WEEKS?", text="Six early weeks. Why do most major birth defects begin in those six?", facts=F(3), hold=1.0),
   dict(id="R02", seg="Ch2", shot="SS2", title="WEEK THREE", text="Here is the end of week three, counted from fertilization: a flat disc, two to three millimetres long.", facts=F(1), scene_refs=rows("E1"), hold=1.0),
-  dict(id="R03", seg="Ch3", shot="SS3", title="IT TAKES SHAPE", text="A week later it has curved. One more week, and it curls up, with buds for the limbs.", facts=F(1), scene_refs=rows("E2", "E3"), hold=1.0),
+  dict(id="R03", seg="Ch3", shot="SS3", title="IT TAKES SHAPE", text="A week later it has curved. One more week, and it curls tighter, with buds for the limbs.", facts=F(1), scene_refs=rows("E2", "E3"), hold=1.0),
   dict(id="R04", seg="Ch4", shot="SS4", title="WEEK EIGHT", text="By the end of week eight, it is about three centimetres long, and the main organ systems are there.", facts=F(2, 7), scene_refs=rows("E4"), hold=1.5),
   dict(id="R05", seg="Ch5", shot="SS5", title="EASY TO MISS", text="But weeks three and four often pass before a woman knows she is pregnant.", facts=F(5), hold=1.5),
   dict(id="R06", seg="Ch6 payoff", shot="SS6", title="BUILDING TIME", text="So why those six weeks? Organs are being built, and the embryo is most sensitive then.", facts=F(1, 3, 4), hold=2.0),
