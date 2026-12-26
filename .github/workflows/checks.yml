@@ -7,6 +7,8 @@
 # 4e. Render queue: selftest with a stand-in renderer + its page at every layout size (RQ, D-123)
 # 4f. App timeline: build/app-timeline.json check + selftest + its page at every layout size (LTT)
 # 5. layout-check (+ --selftest, D-087; + the sync.bat lock guard and pre-commit hook (PCH) selftests): §2 matrix + real-tablet sizes + 150/200 % text, incl. the 3D viewer, Studio and progress map, in-app tests, rotate, Studio flows, D-031 colour re-check.
+# CIS: three kinds of job. `tools` = 1–4f + the selftests · `layout` = step 5's full check, dealt over parallel shards (tools/layout-check/shards.py) ·
+#      `checks` = the one to watch: joins the shards, red if any job failed or a layout check was skipped or ran twice.
 # Reports + contact sheets are uploaded as artifacts (download from the run page). EDIT: Python/Playwright versions here —
 # Playwright is pinned to the version the still baselines were made with (tools/stills; a new Chromium = re-baseline after review).
 name: checks
@@ -19,7 +21,7 @@ concurrency:
   group: checks-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  checks:
+  tools:
     runs-on: ubuntu-latest
     timeout-minutes: 120   # 90 → 120 for DL2 (owner, 21 Dec 2026: the last green run took 82 min). 50 proved too tight after D-087 (~+55 %): 2 consecutive CI runs (a7c150b, bd182b4) hit it
                            # with zero log output; a local unbuffered full run (24 Nov, U3) took ~61 min with 0 issues,
@@ -99,17 +101,58 @@ jobs:
           python tools/live/progress.py --page-check
       - name: Layout audit selftest (D-087 — each new check fails its v18 case, passes its v19 case)
         run: python tools/layout-check/check.py --selftest
-      - name: Layout check (21 sizes × orientations + real tablets × 100/125 % × light/dark + 150/200 % text)
-        id: layout
-        run: python tools/layout-check/check.py
-      - name: Layout issues as annotations (V5LF — readable on the run page and the public API without a sign-in)
-        if: failure() && steps.layout.outcome == 'failure'
-        run: python tools/layout-check/ci_annotate.py
-      - name: Upload report + contact sheets
-        if: always()
-        uses: actions/upload-artifact@v4
-        with: {name: layout-check, path: out/layout-check/, retention-days: 14}
+      - name: Layout shards selftest (CIS) — the shard lists cover every check once, the join catches a gap or a repeat
+        run: python tools/layout-check/shards.py --selftest
       - name: Upload stills (look sheet + diffs)
         if: always()
         uses: actions/upload-artifact@v4
-        with: {name: stills, path: out/stills/, retention-days: 14}
+        with: {name: stills, path: out/stills/, retention-days: 14, overwrite: true}
+  layout:
+    name: layout ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false   # every shard reports, so one red run shows all issues
+      matrix:
+        shard: [1, 2, 3, 4]   # EDIT: together with SHARDS in tools/layout-check/shards.py (its selftest compares them)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install Playwright + Pillow
+        run: |
+          pip install playwright==1.63.0 pillow
+          python -m playwright install --with-deps chromium
+      - name: Layout check, one shard (21 sizes × orientations + real tablets × 100/125 % × light/dark + 150/200 % text; flows)
+        id: layout
+        run: python -u tools/layout-check/check.py --shard ${{ matrix.shard }} --out out/layout-check
+      - name: Layout issues as annotations (V5LF — readable on the run page and the public API without a sign-in)
+        if: failure() && steps.layout.outcome == 'failure'
+        run: python tools/layout-check/ci_annotate.py
+      - name: Upload the shard's report + pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "layout-shard-${{ matrix.shard }}", path: out/layout-check/, retention-days: 14, overwrite: true}   # overwrite: "Re-run failed jobs" uses the same name
+  checks:
+    needs: [tools, layout]
+    if: ${{ !cancelled() }}   # also after a red job; a newer push still cancels the whole run
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
+      - uses: actions/download-artifact@v4
+        with: {pattern: layout-shard-*, path: shards}
+      - name: Join the layout shards — every check exactly once, no issues
+        run: python tools/layout-check/shards.py --merge shards
+      - name: Upload report + contact sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: layout-check, path: out/layout-check/, retention-days: 14, overwrite: true}
+      - name: Every other job passed
+        if: always()
+        run: |
+          echo "tools: ${{ needs.tools.result }} · layout: ${{ needs.layout.result }}"
+          [ "${{ needs.tools.result }}" = success ] && [ "${{ needs.layout.result }}" = success ]

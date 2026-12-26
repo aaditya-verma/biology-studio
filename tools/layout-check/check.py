@@ -161,6 +161,63 @@ def shell_diff():
     return [{"kind": "sw-shell", "what": f"{x} is in {a} but not in {b}", "at": "sw.js"} for S, T, a, b in ((page, shell, "index.html", "sw.js SHELL"), (shell, page, "sw.js SHELL", "index.html")) for x in sorted(S - T)]
 
 
+# CIS: the full run is a list of UNITS — one browser page walk per size × theme × text (every screen, in order: some faults only show in that order,
+# V5LF) and one per flow. CI spreads the units over parallel jobs (tools/layout-check/shards.py); a local run does them all.
+# EDIT: a new flow in run() = a name here + `if U.start("<name>"):` around its call (shards.py --selftest fails if either is missing).
+FLOW_UNITS = ["files", "rotate-map", "rotate-viewer", "viewer-cut", "viewer-day", "studio", "tracker", "learn", "drill", "player", "review",
+              "guide", "k5", "look", "tbf", "subject", "v6", "dl2", "board", "resize-load", "real-mode"]
+
+
+def full_plan(preview=False):
+    """[(kind, w, h, themes, texts)] in the order the run opens them."""
+    themes, texts = (["light"], [100]) if preview else (["light", "dark"], [100, 125])
+    plan = [(k, w, h, themes, texts) for k, w, h in viewports(preview)]
+    if not preview:   # D-087: real-tablet sizes (screen ≠ window) + big text
+        plan += [(k, w, h, themes, texts) for k, w, h, *_ in REAL]
+        plan += [(k, w, h, ["light"], BIG_TEXT) for k, w, h in BIG]
+    return plan
+
+
+def page_unit(kind, w, h, theme, text):
+    """A page walk's name; a result's label is this + the screen: "820x1180 light 100% card".
+    1024x768 is in the matrix twice, touch (a tablet on its side) and mouse: the mouse one says -desktop."""
+    scr = screen_of(w, h)
+    twin = "-desktop" if kind == "desktop" and (h, w) in MATRIX["tablet"] else ""
+    return f"{w}x{h}{twin}{'@' + str(scr[0]) + 'x' + str(scr[1]) if scr else ''} {theme} {text}%"
+
+
+def page_units(preview=False):
+    return [page_unit(k, w, h, th, tx) for k, w, h, ths, txs in full_plan(preview) for th in ths for tx in txs]
+
+
+class Units:
+    """Which units this run does, which it finished, how long each took and how many results it wrote (report["units"]: the shard balance + the join's check)."""
+    def __init__(self, report, wanted=None):
+        self.report, self.wanted, self.done, self.cur = report, wanted, [], None
+
+    def rows(self):
+        return sum(len(self.report[k]) for k in ("runs", "flows", "rotate"))
+
+    def start(self, name, cond=True):
+        self.end()
+        if not cond or (self.wanted is not None and name not in self.wanted):
+            return False
+        self.cur, self.t, self.n = name, time.time(), self.rows()
+        print(f"[unit] {time.strftime('%H:%M:%S')} {name}", flush=True)   # always: a run cut off by a time limit shows where it was
+        return True
+
+    def end(self):
+        if self.cur:
+            self.done.append({"unit": self.cur, "s": round(time.time() - self.t, 1), "n": self.rows() - self.n})
+        self.cur = None
+
+
+def units_diff(want, got):
+    """Every wanted unit exactly once → [] or one issue per unit that was skipped, ran twice or is unknown."""
+    out = [{"kind": "coverage", "what": f"{u}: {'did not run' if not got.count(u) else f'ran {got.count(u)} times'}", "at": "units"} for u in dict.fromkeys(want) if got.count(u) != 1]
+    return out + [{"kind": "coverage", "what": f"{u}: not in the unit list", "at": "units"} for u in dict.fromkeys(got) if u not in want]
+
+
 async def run(a):
     from playwright.async_api import async_playwright
     srv, base = serve()
@@ -170,8 +227,10 @@ async def run(a):
     texts = [100] if a.preview else [100, 125]
     screens = {k: v for k, v in SCREENS.items() if not a.only or k == a.only}
     out = Path(a.out); (out / "shots").mkdir(parents=True, exist_ok=True)
-    report = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "base": base, "runs": [], "issues": [], "tests": None, "colours": [], "rotate": [], "_out": str(out)}
-    report["issues"] += shell_diff()   # V5d (G-Eng)
+    report = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "base": base, "runs": [], "issues": [], "tests": None, "colours": [], "rotate": [], "flows": [], "_out": str(out)}
+    U = Units(report, a.units)
+    if U.start("files"):
+        report["issues"] += shell_diff()   # V5d (G-Eng)
     shots = {}  # class -> list of (label, path)
     async with async_playwright() as p:
         kw = {"args": ["--no-sandbox"] + os.environ.get("CHROME_ARGS", "").split()}   # DL2: CHROME_ARGS="--disable-gpu" = no GPU while a render queue runs (RULES I11)
@@ -181,15 +240,15 @@ async def run(a):
             browser = await p.chromium.launch(**kw)
         except Exception:
             browser = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        plan = [(k, w, h, themes, texts) for k, w, h in vps]
-        if not a.preview:   # D-087: real-tablet sizes (screen ≠ window) + big text
-            plan += [(k, w, h, themes, texts) for k, w, h, *_ in REAL]
-            plan += [(k, w, h, ["light"], BIG_TEXT) for k, w, h in BIG]
+        plan, first_unit = full_plan(a.preview), page_units(a.preview)[0]
         for kind, w, h, p_themes, p_texts in plan:
             touch = kind != "desktop"
             scr = screen_of(w, h)
             for theme in p_themes:
                 for text in p_texts:
+                    unit = page_unit(kind, w, h, theme, text)
+                    if not U.start(unit):
+                        continue
                     ckw = {"screen": {"width": scr[0], "height": scr[1]}} if scr else {"screen": {"width": w, "height": h}}
                     ctx = await browser.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch, device_scale_factor=1, color_scheme=theme, **ckw)
                     await ctx.add_init_script(f"try{{localStorage.setItem('biostudio.theme','{theme}')}}catch(e){{}}")
@@ -299,7 +358,7 @@ async def run(a):
                         cls = await page.evaluate("[...document.documentElement.classList].find(c=>c.startsWith('dev-'))")
                         got_theme = await page.evaluate("document.documentElement.dataset.theme")
                         want = expected_class(kind, w, h, *(scr or (None, None)))
-                        label = f"{w}x{h}{'@' + str(scr[0]) + 'x' + str(scr[1]) if scr else ''} {theme} {text}% {sname}"
+                        label = f"{unit} {sname}"
                         iss = await page.evaluate("layoutAudit()")
                         await page.evaluate("scrollTo(0,document.scrollingElement.scrollHeight)")
                         await page.wait_for_timeout(60)
@@ -375,7 +434,7 @@ async def run(a):
                             path = out / "shots" / f"{cls}_{w}x{h}_{theme}_{sname}.png"
                             await page.screenshot(path=str(path))
                             shots.setdefault(cls + " dark", []).append((f"{w}×{h} {sname}", path))
-                    if report["tests"] is None:
+                    if unit == first_unit:
                         report["tests"] = await page.evaluate("appTests()")   # as before, on the last screen of the first size (state left by every screen)
                         try:
                             full, n3d = await scene_tests(browser, base)
@@ -390,37 +449,39 @@ async def run(a):
                             report["issues"].append({"kind": "app-test", "what": "the 3D engine tests did not run on the scene page", "at": "?test=1"})
                         print(f"[tests] {sum(t['ok'] for t in report['tests'])}/{len(report['tests'])} in-app tests, {n3d} of them 3D engine tests", flush=True)
                     await ctx.close()
-        # rotate keeps place (§8a rule 2): phone portrait → landscape → portrait on a concept + scrolled chapter
-        ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
-        page = await ctx.new_page()
-        await page.goto(f"{base}?test=1&debug=0#map=E05")
-        await page.wait_for_function("window.BOOTED && MAPD && MAPD.M", timeout=20000)
-        await page.evaluate("scrollTo(0,400)"); y0 = await page.evaluate("scrollY")
-        for vw, vh in [(844, 390), (390, 844)]:
-            await page.set_viewport_size({"width": vw, "height": vh}); await page.wait_for_timeout(200)
-            st = await page.evaluate("({h:location.hash,cls:DEV.cls,y:scrollY,len:history.length})")
-            ok = st["h"] == "#map=E05" and st["cls"] == ("dev-pl" if vw > vh else "dev-p") and st["y"] > 0
-            report["rotate"].append(dict(st, size=f"{vw}x{vh}", ok=ok, y0=y0))
-            if not ok:
-                report["issues"].append({"kind": "rotate", "what": json.dumps(st), "at": f"{vw}x{vh}"})
-        await ctx.close()
-        # rotate keeps place in the 3D viewer (§2 rule 2, V1): day, camera, cut and open tab survive portrait → landscape → portrait
-        ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
-        page = await ctx.new_page()
-        await page.goto(f"{base}?test=1&debug=0#scene=sc-E00.01.04&day=16")
-        await page.wait_for_function("window.VW_READY===true", timeout=30000)
-        await page.evaluate("SC.eng.orbitBy(30,-10); scSave(); document.querySelector('[data-vw=tab][data-t=view]').click()")
-        s0 = await page.evaluate("({h:location.hash, cam:SC.eng.state(), tab:SC.tab})")
-        for vw, vh in [(844, 390), (390, 844)]:
-            await page.set_viewport_size({"width": vw, "height": vh}); await page.wait_for_timeout(250)
-            st = await page.evaluate("({h:location.hash, cam:SC.eng.state(), tab:SC.tab, cls:DEV.cls, w:SC.canvas.clientWidth})")
-            ok = st["h"] == s0["h"] and abs(st["cam"]["az"] - s0["cam"]["az"]) < 1e-6 and st["cam"]["day"] == s0["cam"]["day"] and st["tab"] == "view" and st["w"] > 100
-            report["rotate"].append({"size": f"{vw}x{vh} viewer", "ok": ok, "h": st["h"], "cls": st["cls"]})
-            if not ok:
-                report["issues"].append({"kind": "rotate", "what": "viewer " + json.dumps(st), "at": f"{vw}x{vh}"})
-        await ctx.close()
+        if U.start("rotate-map"):
+            # rotate keeps place (§8a rule 2): phone portrait → landscape → portrait on a concept + scrolled chapter
+            ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+            page = await ctx.new_page()
+            await page.goto(f"{base}?test=1&debug=0#map=E05")
+            await page.wait_for_function("window.BOOTED && MAPD && MAPD.M", timeout=20000)
+            await page.evaluate("scrollTo(0,400)"); y0 = await page.evaluate("scrollY")
+            for vw, vh in [(844, 390), (390, 844)]:
+                await page.set_viewport_size({"width": vw, "height": vh}); await page.wait_for_timeout(200)
+                st = await page.evaluate("({h:location.hash,cls:DEV.cls,y:scrollY,len:history.length})")
+                ok = st["h"] == "#map=E05" and st["cls"] == ("dev-pl" if vw > vh else "dev-p") and st["y"] > 0
+                report["rotate"].append(dict(st, size=f"{vw}x{vh}", ok=ok, y0=y0))
+                if not ok:
+                    report["issues"].append({"kind": "rotate", "what": json.dumps(st), "at": f"{vw}x{vh}"})
+            await ctx.close()
+        if U.start("rotate-viewer"):
+            # rotate keeps place in the 3D viewer (§2 rule 2, V1): day, camera, cut and open tab survive portrait → landscape → portrait
+            ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+            page = await ctx.new_page()
+            await page.goto(f"{base}?test=1&debug=0#scene=sc-E00.01.04&day=16")
+            await page.wait_for_function("window.VW_READY===true", timeout=30000)
+            await page.evaluate("SC.eng.orbitBy(30,-10); scSave(); document.querySelector('[data-vw=tab][data-t=view]').click()")
+            s0 = await page.evaluate("({h:location.hash, cam:SC.eng.state(), tab:SC.tab})")
+            for vw, vh in [(844, 390), (390, 844)]:
+                await page.set_viewport_size({"width": vw, "height": vh}); await page.wait_for_timeout(250)
+                st = await page.evaluate("({h:location.hash, cam:SC.eng.state(), tab:SC.tab, cls:DEV.cls, w:SC.canvas.clientWidth})")
+                ok = st["h"] == s0["h"] and abs(st["cam"]["az"] - s0["cam"]["az"]) < 1e-6 and st["cam"]["day"] == s0["cam"]["day"] and st["tab"] == "view" and st["w"] > 100
+                report["rotate"].append({"size": f"{vw}x{vh} viewer", "ok": ok, "h": st["h"], "cls": st["cls"]})
+                if not ok:
+                    report["issues"].append({"kind": "rotate", "what": "viewer " + json.dumps(st), "at": f"{vw}x{vh}"})
+            await ctx.close()
         # V5c: the fixed pair cut — on: faces the section, framed, no overlay or label clash; off: the whole back again
-        if not a.only or a.only.startswith("viewer"):
+        if U.start("viewer-cut", not a.only or a.only.startswith("viewer")):
             for vw, vh, touch in [(360, 640, True), (640, 360, True), (800, 1280, True), (1280, 720, False)]:
                 ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=touch, is_mobile=touch, reduced_motion="reduce")
                 page = await ctx.new_page()
@@ -435,7 +496,7 @@ async def run(a):
                 await ctx.close()
         # V5LF: an open at another day of the same scene (address day 20 → day 28, as the full run's screen order does) frames that day — the model
         # shrinks as the trunk folds, so a kept day-20 fit left day 28 at 40 % × 44 % (frame-small on CI only; --only runs open each day fresh)
-        if not a.only or a.only.startswith("viewer"):
+        if U.start("viewer-day", not a.only or a.only.startswith("viewer")):
             for vw, vh, txt in [(360, 640, 100), (844, 390, 200)]:   # the CI failures: phone portrait, and phone landscape at 200 % text (G-A11y)
                 ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=True, is_mobile=True)
                 if txt != 100:
@@ -453,70 +514,84 @@ async def run(a):
                     report["flows"].append({"flow": "V5LF a scrub then a re-render (theme) keeps the zoom", "ok": abs(z1["z"] - z0) < 1e-6 and z1["d"] == 22, "seen": [z0, z1]})
                 await ctx.close()
         # Studio (S1): rotate keeps the card, gate and draft edits; a review round trip in the UI (draft → reviewed); reviewer = maker is blocked; an edit reopens
-        if not a.only or a.only.startswith(("studio", "calib")):
+        if U.start("studio", not a.only or a.only.startswith(("studio", "calib"))):
             await studio_flows(browser, base, report)
         # progress map (W1): rotate keeps the step page and scroll; the map with Done shown fits every class
-        if not a.only or a.only.startswith(("progress", "step")):
+        if U.start("tracker", not a.only or a.only.startswith(("progress", "step"))):
             await tracker_flows(browser, base, report, vps if not a.preview else PREVIEW)
         # L1 learning core: mid-Check rotate keeps the question, 3D day and scroll; real mode: statuses + deck survive a reload
-        if not a.only or a.only.startswith(("card", "deck")):
+        if U.start("learn", not a.only or a.only.startswith(("card", "deck"))):
             await learn_flows(browser, base, report)
-        if not a.only or a.only.startswith(("card", "drill")):
+        if U.start("drill", not a.only or a.only.startswith(("card", "drill"))):
             await drill_flows(browser, base, report, a.preview)
-        if not a.only or a.only.startswith("player"):   # S1E03L
-            report.setdefault("flows", []); await player_flows(browser, base, report)
-        if not a.only or a.only.startswith(("review", "rcard", "rtour", "updates")):
+        if U.start("player", not a.only or a.only.startswith("player")):   # S1E03L
+            await player_flows(browser, base, report)
+        if U.start("review", not a.only or a.only.startswith(("review", "rcard", "rtour", "updates"))):
             await review_flows(browser, base, report)
-        if not a.only or a.only.startswith(("guide", "rpractice", "review")):   # H2b: the guide rule on 13 sizes (portrait + landscape, 125 %) + the guide's flows
+        if U.start("guide", not a.only or a.only.startswith(("guide", "rpractice", "review"))):   # H2b: the guide rule on 13 sizes (portrait + landscape, 125 %) + the guide's flows
             await guide_flows(browser, base, report, a.preview, out)
-        if not a.only or a.only.startswith(("map", "explore", "metro", "concept")):
+        if U.start("k5", not a.only or a.only.startswith(("map", "explore", "metro", "concept"))):
             await k5_flows(browser, base, report)
-        if not a.only or a.only.startswith(("viewer", "card")):   # LAT
+        if U.start("look", not a.only or a.only.startswith(("viewer", "card"))):   # LAT
             await look_flows(browser, base, report, a.preview)
         # TBF (T17–T20 tablet run): fold kept across a turn, tablet portrait Mosaic 3 across in book order, no stray " · " before chips
-        if not a.only or a.only.startswith(("viewer", "map", "card")):
+        tbf = not a.only or a.only.startswith(("viewer", "map", "card"))
+        if U.start("tbf", tbf):
             await tbf_flows(browser, base, report)
+        if U.start("subject", tbf):
             await subject_flows(browser, base, report)   # V5d
+        if U.start("v6", tbf):
             await v6_flows(browser, base, report)
+        if U.start("dl2", tbf):
             await dl2_flows(browser, base, report)
-        if not a.only or a.only.startswith("board"):   # CB1
+        if U.start("board", not a.only or a.only.startswith("board")):   # CB1
             await board_flows(browser, base, report)
-        if not a.only or a.only == "today":   # RBL
+        if U.start("resize-load", not a.only or a.only == "today"):   # RBL
             await resize_load_flows(browser, base, report, holds=RESIZE_LOAD_PREVIEW if a.preview else None)
-        # real mode (no ?test): saving survives a reload; Back at home stays in the app (C8)
         report.setdefault("flows", [])
-        ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
-        page = await ctx.new_page()
-        await page.goto(f"{base}#concept=E05.02.01")
-        await page.wait_for_function("window.BOOTED && MAPD && MAPD.M && STORE.mode==='idb'", timeout=20000)
-        await page.wait_for_timeout(900)  # debounced save
-        await page.reload(); await page.wait_for_function("window.BOOTED && STORE.mode==='idb'", timeout=20000)
-        saved = await page.evaluate("!!state.visited['E05.02.01'] && STORE.rev>0")
-        report["flows"].append({"flow": "save survives reload", "ok": saved})
-        page2 = await ctx.new_page()   # fresh open at Today, then Back
-        await page2.goto(f"{base}#today"); await page2.wait_for_function("window.BOOTED", timeout=20000); await page2.wait_for_timeout(150)
-        await page2.go_back(); await page2.wait_for_timeout(250)
-        page_guard = page2
-        guard = await page_guard.evaluate("({h:location.hash, toast:(document.querySelector('#toast')||{}).textContent||''})")
-        ok_guard = guard["h"] == "#today" and "Back again" in guard["toast"]
-        report["flows"].append({"flow": "Back at home asks before leaving", "ok": ok_guard, "seen": guard})
-        bad = await page.evaluate("location.hash='#concept=%E0%A4'; new Promise(r=>setTimeout(()=>r(ROUTE.name),150))")
-        report["flows"].append({"flow": "malformed address falls back", "ok": bad in ("today", "concept"), "seen": bad})
-        st = await page.evaluate("location.hash='#studio'; new Promise(r=>setTimeout(()=>r({nav:!!document.querySelector('[data-nav=studio]'), msg:document.querySelector('#view').textContent.includes('testing mode only')}),200))")
-        report["flows"].append({"flow": "Studio hidden outside testing mode", "ok": (not st["nav"]) and st["msg"], "seen": st})
-        st = await page.evaluate("location.hash='#progress'; new Promise(r=>{const t0=Date.now();(function w(){if(window.TR_READY==='progress'||Date.now()-t0>8000)r({nav:!!document.querySelector('[data-nav=progress]'), nodes:document.querySelectorAll('.tr-node').length});else setTimeout(w,100);})();})")
-        report["flows"].append({"flow": "progress opens outside testing mode, not in the nav", "ok": (not st["nav"]) and st["nodes"] > 5, "seen": st})
+        if U.start("real-mode"):
+            # real mode (no ?test): saving survives a reload; Back at home stays in the app (C8)
+            report.setdefault("flows", [])
+            ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+            page = await ctx.new_page()
+            await page.goto(f"{base}#concept=E05.02.01")
+            await page.wait_for_function("window.BOOTED && MAPD && MAPD.M && STORE.mode==='idb'", timeout=20000)
+            await page.wait_for_timeout(900)  # debounced save
+            await page.reload(); await page.wait_for_function("window.BOOTED && STORE.mode==='idb'", timeout=20000)
+            saved = await page.evaluate("!!state.visited['E05.02.01'] && STORE.rev>0")
+            report["flows"].append({"flow": "save survives reload", "ok": saved})
+            page2 = await ctx.new_page()   # fresh open at Today, then Back
+            await page2.goto(f"{base}#today"); await page2.wait_for_function("window.BOOTED", timeout=20000); await page2.wait_for_timeout(150)
+            await page2.go_back(); await page2.wait_for_timeout(250)
+            page_guard = page2
+            guard = await page_guard.evaluate("({h:location.hash, toast:(document.querySelector('#toast')||{}).textContent||''})")
+            ok_guard = guard["h"] == "#today" and "Back again" in guard["toast"]
+            report["flows"].append({"flow": "Back at home asks before leaving", "ok": ok_guard, "seen": guard})
+            bad = await page.evaluate("location.hash='#concept=%E0%A4'; new Promise(r=>setTimeout(()=>r(ROUTE.name),150))")
+            report["flows"].append({"flow": "malformed address falls back", "ok": bad in ("today", "concept"), "seen": bad})
+            st = await page.evaluate("location.hash='#studio'; new Promise(r=>setTimeout(()=>r({nav:!!document.querySelector('[data-nav=studio]'), msg:document.querySelector('#view').textContent.includes('testing mode only')}),200))")
+            report["flows"].append({"flow": "Studio hidden outside testing mode", "ok": (not st["nav"]) and st["msg"], "seen": st})
+            st = await page.evaluate("location.hash='#progress'; new Promise(r=>{const t0=Date.now();(function w(){if(window.TR_READY==='progress'||Date.now()-t0>8000)r({nav:!!document.querySelector('[data-nav=progress]'), nodes:document.querySelectorAll('.tr-node').length});else setTimeout(w,100);})();})")
+            report["flows"].append({"flow": "progress opens outside testing mode, not in the nav", "ok": (not st["nav"]) and st["nodes"] > 5, "seen": st})
+            await ctx.close()
         for f in report["flows"]:
             if not f["ok"]:
                 report["issues"].append({"kind": "flow", "what": f["flow"] + " " + json.dumps(f.get("seen", "")), "at": "390x844 real mode"})
-        await ctx.close()
+        U.end()
         await browser.close()
     srv.shutdown()
     for t in report["tests"] or []:
         if not t["ok"]:
             report["issues"].append({"kind": "app-test", "what": t["name"] + " " + str(t["info"]), "at": "?test=1"})
-    for cls, label, path in report.pop("_extra", []):
-        shots.setdefault(cls, []).append((label, Path(path)))
+    report["units"] = U.done
+    if not a.only:   # nothing left out, nothing twice — also in a local run (CIS)
+        want = page_units(a.preview) + FLOW_UNITS if a.units is None else a.units
+        report["issues"] += units_diff(want, [u["unit"] for u in U.done])
+        report["issues"] += [{"kind": "coverage", "what": f"{u['unit']}: wrote no result", "at": "units"} for u in U.done if not u["n"] and u["unit"] != "files"]   # files = the version lines only
+    extra = [(cls, label, Path(path)) for cls, label, path in report.pop("_extra", [])]
+    report["shots"] = {"pages": [[c, l, p.name] for c, v in shots.items() for l, p in v], "flows": [[c, l, p.name] for c, l, p in extra]}   # file names in shots/: shards.py joins the sheets
+    for cls, label, path in extra:
+        shots.setdefault(cls, []).append((label, path))
     contact(shots, out)
     report.pop("_out", None)
     (out / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -918,7 +993,7 @@ async def drill_flows(browser, base, report, preview):
 async def player_flows(browser, base, report):
     """S1E03L: the end of a video, on the fake clock: the card comes into view (also from full screen), hides on a seek and on Watch again, keeps the transcript line
     you are on, never comes back on a reopened video, does not wait for a hanging index; every Watch it link opens the idea that teaches its card (real play files)."""
-    ok = lambda name, good, detail=None: (report["flows"].append({"name": "player: " + name, "ok": bool(good)}), good or report["issues"].append({"kind": "flow", "what": "player: " + name + " " + json.dumps(detail), "at": "flow"}))
+    ok = lambda name, good, detail=None: (report["flows"].append({"flow": "player: " + name, "ok": bool(good), "seen": "" if good else detail}))   # a failed one becomes an issue at the end of run()
     pos = "(()=>{const x=document.querySelector('#plEnd'),r=x.getBoundingClientRect(),a=document.activeElement.getBoundingClientRect();return {on:!x.classList.contains('hidden'),top:r.top,bottom:r.bottom,h:innerHeight,fs:!!document.fullscreenElement,at:document.activeElement.id,ay:a.top,ab:a.bottom};})()"
     seen = lambda s: s["on"] and s["top"] >= 0 and s["bottom"] <= s["h"] and not s["fs"]
     async def finish(page):
@@ -2024,10 +2099,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--preview", action="store_true", help="5 key sizes, light, 100 %% text")
     ap.add_argument("--only", choices=list(SCREENS), help="one screen")
-    ap.add_argument("--debug", action="store_true", help="outline every box in the screenshots")
+    ap.add_argument("--debug", action="store_true", help="outline every box in the screenshots (for looking only: the outlines set off ring-touch)")
     ap.add_argument("--font", help="stress test: render with this font family (e.g. \"DejaVu Sans Mono\") — CI fonts can be wider than yours (V2)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, open nothing")
     ap.add_argument("--selftest", action="store_true", help="run each new audit check (D-087) on its v18 case (must fail) and v19 case (must pass)")
+    ap.add_argument("--shard", type=int, metavar="K", help="CI: only shard K of the full run (tools/layout-check/shards.py has the list; needs its --merge afterwards)")
     ap.add_argument("--resize-load", type=int, metavar="N", help="RBL: only the resize-while-loading flow, N rounds")
     ap.add_argument("--hold", help="with --resize-load: only these files, comma-separated (e.g. 10-today,11-bookmap)")
     ap.add_argument("--out", default=str(ROOT / "out" / "layout-check"))
@@ -2038,7 +2114,20 @@ def main():
         ap.error("--resize-load needs 1 round or more; --hold goes with --resize-load N")
     if a.resize_load and not a.dry_run:
         return asyncio.run(resize_load_only(a.resize_load, a.hold.split(",") if a.hold else None))
+    a.units = None
+    if a.shard is not None:
+        if a.only or a.preview or a.resize_load:
+            ap.error("--shard is a part of the full run: not with --only, --preview or --resize-load")
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import shards
+        if not 1 <= a.shard <= shards.SHARDS:
+            ap.error(f"--shard is 1 to {shards.SHARDS}")
+        a.units = shards.partition()[a.shard - 1]
     vps = viewports(a.preview)
+    if a.dry_run and a.shard:
+        print(f"shard {a.shard}: {len(a.units)} units")
+        print("\n".join(a.units))
+        return 0
     if a.dry_run:
         print(f"{len(vps)} viewports:", ", ".join(f"{w}x{h}->{expected_class(k, w, h)}" for k, w, h in vps))
         if not a.preview:

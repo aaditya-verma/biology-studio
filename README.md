@@ -5,7 +5,7 @@ Turns a biology book or topic into a concept map, cited concept cards and story-
 - **Start here:** [`studio-docs/build/setup-guide.md`](studio-docs/build/setup-guide.md)
 - **Project docs** (the single shared copy): `studio-docs/`. Read `claude/STATUS.md` first.
 - **App** (A0 shell, v1): `index.html` + `src/` + `content/strings.js` — plain scripts, no build step. Run locally: `python -m http.server` here, open http://localhost:8000. Testing mode `?test=1`, debug `?debug=1`. Design: `studio-docs/build/design-plan.md`.
-- **Checks:** `python tools/layout-check/check.py [--preview]` (Playwright) — also in CI on every push.
+- **Checks:** `python tools/layout-check/check.py [--preview]` (Playwright) — also in CI on every push, as 4 parallel jobs (`tools/layout-check/shards.py`).
 - `tools/` — kits and scripts (`m1-bakeoff`, `indexer`, `map`, `layout-check`) · `content/E/` — derived data only (index, map).
 - Licences: [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
