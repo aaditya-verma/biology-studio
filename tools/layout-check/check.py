@@ -165,7 +165,7 @@ def shell_diff():
 # V5LF) and one per flow. CI spreads the units over parallel jobs (tools/layout-check/shards.py); a local run does them all.
 # EDIT: a new flow in run() = a name here + `if U.start("<name>"):` around its call (shards.py --selftest fails if either is missing).
 FLOW_UNITS = ["files", "rotate-map", "rotate-viewer", "viewer-cut", "viewer-day", "studio", "tracker", "learn", "drill", "player", "review",
-              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "sfb", "resize-load", "real-mode"]
+              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "sfb", "nav", "resize-load", "real-mode"]
 
 
 def full_plan(preview=False):
@@ -550,6 +550,8 @@ async def run(a):
             await board_flows(browser, base, report)
         if U.start("sfb", not a.only or a.only.startswith(("card", "player", "viewer"))):   # SFB
             await sfb_flows(browser, base, report)
+        if U.start("nav", not a.only or a.only.startswith(("card", "map", "viewer"))):   # GAN
+            await nav_flows(browser, base, report); await nav_scene(browser, base, report)
         if U.start("resize-load", not a.only or a.only == "today"):   # RBL
             await resize_load_flows(browser, base, report, holds=RESIZE_LOAD_PREVIEW if a.preview else None)
         report.setdefault("flows", [])
@@ -1292,6 +1294,7 @@ async def guide_flows(browser, base, report, preview, out):
     st = await page.evaluate("({doing:state.review.guide.doing, strip:!!document.querySelector('#gdStrip'), ring:(document.querySelector('[data-gd-target]')||{dataset:{}}).dataset.gdTarget})")
     ok("a 'do this' screen keeps its strip + ring over a reload", st == {"doing": 7, "strip": True, "ring": "mine"}, st)
     # 3. practice: never sends, never counts
+    await page.wait_for_function("RV.idx && !!document.querySelector('[data-rvtab=todo] .rv-n')", timeout=20000)   # MBL 9: the count is drawn once the index is in
     todo0 = await page.evaluate("(document.querySelector('[data-rvtab=todo] .rv-n')||{}).textContent||''")
     await page.evaluate("location.hash='#rpractice'"); await page.wait_for_function("window.RV_READY==='rpractice'", timeout=20000)
     await page.click("button.rv-vb[value=fix]"); await page.fill("#rvNote", "Fact 2: notochord, not neural tube."); await page.wait_for_timeout(900)
@@ -1749,6 +1752,157 @@ async def subject_flows(browser, base, report):
 LOOK_DRILLS = [("E06.01.03", 4), ("E06.02.02", 3), ("E06.01.01", 3), ("E06.02.05", 3), ("E07.03.01", 3), ("E07.02.01", 3), ("E07.02.02", 0), ("E06.01.02", 3), ("E06.01.02", 4)]
 LOOK_TRY = ["E06.01.01", "E06.02.02", "E07.02.01"]   # Try it cards measured for how much of the panel the model fills
 LOOK_SIZES = [(390, 844, None), (360, 640, None), (844, 390, None), (820, 1180, None), (1024, 553, (1066, 640)), (1440, 900, None)]   # every class; 1024×553 = the owner's tablet in Chrome
+
+
+async def nav_flows(browser, base, report, views=None):
+    """GAN + MBL: Back returns to the same place and the same sheet; a concept link on a Learn card keeps you in Learn; every jump of a structure sheet comes back;
+    an open question gives no jumps; the map says what it is filtered by. One view per device class and way up."""
+    report.setdefault("flows", []); gate = asyncio.Semaphore(3)
+
+    async def view(w, h, touch, text):
+        tag = f"{w}x{h} {text}%"
+        def ok(name, cond, info=""):
+            report["flows"].append({"flow": f"GAN {name} ({tag})", "ok": bool(cond), "seen": str(info)[:400]})
+        async with gate:
+            ctx = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": w, "height": 640 if (w, h) == (1024, 553) else h}, has_touch=touch, is_mobile=touch)
+            if text != 100:
+                await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
+            p = await ctx.new_page(); p.set_default_timeout(20000); ev = p.evaluate
+            place = "(()=>{const e=[...document.querySelectorAll('.ln-text')].find(x=>x.scrollHeight>x.clientHeight+50&&/auto|scroll/.test(getComputedStyle(x).overflowY));return e?e.scrollTop:scrollY})()"
+            sheet = "$('#gnSh')&&$('#gnSh').open?$('#gnSh').dataset.k:''"
+            await p.goto(f"{base}?test=1&debug=0#card=E05.02.01"); await p.wait_for_function("window.LN_READY==='card=E05.02.01'&&!!$v('#gnPill')"); await p.wait_for_timeout(900)
+            # MBL 2: a concept link opens over the card
+            b = p.locator('#view [data-go^="concept="]:visible').first
+            await b.scroll_into_view_if_needed(); await p.wait_for_timeout(200); y0 = await ev(place); await b.click(); await p.wait_for_timeout(400)
+            st = await ev(f"({{k:{sheet},r:ROUTE.name,nav:$('#nav [aria-current=page]').dataset.nav}})")
+            ok("a concept link opens over the card, the bar stays on Learn", st == {"k": "concept", "r": "card", "nav": "cards"}, st)
+            aud = await ev("(()=>{const r=$('#gnSh').getBoundingClientRect(),bad=[...document.querySelectorAll('#gnSh button')].filter(x=>x.getClientRects().length&&!x.matches('.edit')).filter(x=>{const q=x.getBoundingClientRect();return q.height<43.5||q.width<43.5}).map(x=>x.outerHTML.slice(0,80));return {share:r.width*r.height/(innerWidth*innerHeight),wide:$('#gnB').scrollWidth-$('#gnB').clientWidth,bad}})()")
+            ok("a sheet leaves the page in sight, nothing cut, taps 44 px", aud["share"] < .67 and aud["wide"] <= 1 and not aud["bad"], aud)
+            ys = await ev(place)   # a sheet over a card's 3D model moves the model into view; closing gives the place back
+            # MBL 1: out to the map and back: same card, same sheet, same place; Esc closes the sheet first
+            await p.click("#gnSh [data-gnout]"); await p.wait_for_function("ROUTE.name==='concept'"); await p.wait_for_timeout(300)
+            await ev("goBack()"); await p.wait_for_function("ROUTE.name==='card'"); await p.wait_for_timeout(1300); y1 = await ev(place)
+            ok("Back: same card, same sheet, same place", await ev(sheet) == "concept" and abs(y1 - ys) < 3, [y0, ys, y1, await ev(sheet)])
+            await p.keyboard.press("Escape"); await p.wait_for_timeout(500); y2 = await ev(place)
+            ok("Esc closes the sheet only, focus returns to its link", await ev(sheet) == "" and await ev("ROUTE.name") == "card" and abs(y2 - y0) < 3 and (await ev("document.activeElement.dataset.go||''")).startswith("concept="), [y0, y2])
+            # structure sheet: every row goes there and back
+            await ev("giLoad().then(()=>{gnOpen('st','st.notochord',$('#gnPill'));0})"); await p.wait_for_timeout(400); bad = []; await ev("$$('#gnB details').forEach(d=>{d.open=true;})"); await p.wait_for_timeout(100)
+            rows = await ev("[...document.querySelectorAll('#gnB [data-go]')].map(b=>b.dataset.go)")
+            for g in rows if (w, text) == (1440, 100) else list({g.split("=")[0]: g for g in rows}.values()):   # every row once on the desktop; one of each kind elsewhere
+                await p.locator(f'#gnB [data-go="{g}"]').first.click(); await p.wait_for_timeout(350); at = await ev("ROUTE.raw"); await ev("goBack()")
+                try: await p.wait_for_function(f"({sheet})==='st'&&ROUTE.raw==='card=E05.02.01'&&!HIST.busy", timeout=6000)
+                except Exception: pass   # reported just below
+                if at.split("&")[0] != g.split("&")[0] or await ev(sheet) != "st" or await ev("ROUTE.raw") != "card=E05.02.01":
+                    bad.append([g, at, await ev("ROUTE.raw")])
+            ok("the rows of a structure sheet go there and back", rows and not bad, bad)
+            await p.keyboard.press("Escape"); await p.wait_for_timeout(400)
+            # an open question: the trail has no jumps
+            await p.locator("#lnCheck [data-ln=start]:visible").first.click(); await p.wait_for_timeout(500)
+            await p.click("#gnPill"); await p.wait_for_timeout(400); q = await ev("({k:$('#gnSh').dataset.k,run:lnRun('E05.02.01'),n:document.querySelectorAll('#gnB [data-go],#gnB [data-gn]').length})")
+            ok("an open question: the trail gives no jumps", q == {"k": "trail", "run": True, "n": 0}, q)
+            await p.keyboard.press("Escape"); await p.wait_for_timeout(300)
+            b = p.locator('#view [data-go^="concept="]:visible').first   # G-Learn r1: a concept link still in sight gave its answer away
+            if await b.count():
+                await b.click(); await p.wait_for_timeout(400); q = await ev("({k:$('#gnSh').dataset.k,run:lnRun('E05.02.01'),t:$('#gnB').innerText,n:document.querySelectorAll('#gnB [data-go],#gnB [data-gn]').length})")
+                ok("an open question: a concept link tells nothing", q["run"] and not q["n"] and q["t"] == await ev("STR.gn.inCheck"), q)
+                await p.keyboard.press("Escape"); await p.wait_for_timeout(300)
+            # MBL 4
+            await ev("BM.F={tier:'A'};go('map=E05')"); await p.wait_for_function("ROUTE.name==='map'"); await p.wait_for_timeout(400)
+            if await ev("DEV.cls") in ("dev-tl",):
+                ok("the chapter list says what it is filtered by", await ev("!!$v('.bm-fl')&&$v('.bm-fl').innerText.includes('A')"), await ev("($('.bm-fl')||{}).innerText"))
+            # the 3D view makes room: an open sheet never covers the stage, and Back gives the stage its size again
+            await p.goto(f"{base}?test=1&debug=0#scene=sc-E05.02.01&day=17"); await p.wait_for_function("ROUTE.name==='scene'&&!!$v('.vw-stage canvas')&&!!$v('#gnPill')"); await p.wait_for_timeout(1200)
+            box = "(()=>{const s=$v('.vw-stage').getBoundingClientRect(),d=$('#gnSh'),o=d&&d.open,q=o?d.getBoundingClientRect():null,c=q?Math.max(0,Math.min(s.right,q.right)-Math.max(s.left,q.left))*Math.max(0,Math.min(s.bottom,q.bottom)-Math.max(s.top,q.top)):0;return {w:Math.round(s.width),h:Math.round(s.height),seen:Math.round(100*(Math.max(0,Math.min(s.bottom,innerHeight)-Math.max(s.top,0))*s.width-c)/(s.width*s.height))}})()"
+            b0 = await ev(box); await ev("giLoad().then(()=>{gnOpen('st','st.notochord',$('#gnPill'));0})"); await p.wait_for_timeout(700); b1 = await ev(box); k = await ev(sheet)
+            await p.keyboard.press("Escape"); await p.wait_for_timeout(700); b2 = await ev(box)
+            ok("a sheet over the 3D leaves at least half the stage in view, and gives its room back", k == "st" and b1["seen"] >= 50 and min(b1["w"], b1["h"]) >= 150 and abs(b2["w"] - b0["w"]) < 3 and abs(b2["h"] - b0["h"]) < 3, [b0, b1, b2])
+            await ctx.close()
+
+    await asyncio.gather(*[view(*v) for v in views or [(390, 844, True, 100), (360, 640, True, 200), (844, 390, True, 100), (820, 1180, True, 100), (1024, 553, True, 100), (1180, 820, True, 125), (1440, 900, False, 100), (1440, 900, False, 200)]])
+
+
+async def nav_scene(browser, base, report, views=None):
+    """GAN on the 3D page: tap, drag and double tap; the day, Play and the page under a sheet stay as they were; the pill keeps the focus and every press;
+    Forward into a sheet while a question is open tells nothing; the index can fail and be tried again."""
+    report.setdefault("flows", []); gate = asyncio.Semaphore(2)
+
+    async def view(w, h, touch):
+        def ok(name, cond, info=""):
+            report["flows"].append({"flow": f"GAN {name} ({w}x{h})", "ok": bool(cond), "seen": str(info)[:400]})
+        async with gate:
+            ctx = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": w, "height": 640 if (w, h) == (1024, 553) else h}, has_touch=touch, is_mobile=touch)
+            p = await ctx.new_page(); p.set_default_timeout(20000); ev = p.evaluate; fail = {"on": False}
+            async def index(route): await (route.abort() if fail["on"] else route.continue_())
+            await ctx.route("**/structure-index.json*", index)
+            sheet = "($('#gnSh')&&$('#gnSh').open?$('#gnSh').dataset.k:'')"
+            esc = lambda: p.keyboard.press("Escape")
+            await p.goto(f"{base}?test=1&debug=0#scene=sc-E05.02.01&day=17"); await p.wait_for_function("ROUTE.name==='scene'&&!!SC.eng&&!!$v('#gnPill')&&!!GI.d&&document.querySelectorAll('#vwLbls .vw-lb').length>0"); await p.wait_for_timeout(900)
+            # a tap on a part opens its sheet; a drag and a double tap do not
+            at = await ev("""(()=>{const s=SC.canvas.getBoundingClientRect();
+              for(let y=s.top+20;y<Math.min(s.bottom,innerHeight)-20;y+=12)for(let x=s.left+20;x<s.right-20;x+=12)if(document.elementFromPoint(x,y)===SC.canvas&&gnAt(x,y).length)return [x,y];return null;})()""")
+            await (p.touchscreen.tap(*at) if touch else p.mouse.click(*at)); await p.wait_for_timeout(900); k = await ev(sheet)
+            ok("a tap on a part opens its sheet", k in ("st", "pick"), [at, k]); await esc(); await p.wait_for_timeout(500)
+            if touch:
+                await p.touchscreen.tap(*at); await p.touchscreen.tap(*at)
+            else:
+                await p.mouse.dblclick(*at)
+            await p.wait_for_timeout(900); a = await ev(sheet)
+            await p.mouse.move(*at); await p.mouse.down(); await p.mouse.move(at[0] + 40, at[1] + 10, steps=4); await p.mouse.up(); await p.wait_for_timeout(700); b = await ev(sheet)
+            ok("a double tap and a drag open nothing", not a and not b, [a, b])
+            # the day moved, then a sheet: Esc keeps the same page, day and focus
+            await ev("(()=>{scDay(18);$('#vwStage').dataset.mark='1';return 0})()"); await p.wait_for_timeout(300); await p.locator(".gn-dock:visible").first.click(); await p.wait_for_timeout(500); k = await ev(sheet); await esc(); await p.wait_for_timeout(500)
+            st = await ev("[$('#vwStage').dataset.mark,SC.st['sc-E05.02.01'].day,document.activeElement.dataset.gn||'']")
+            ok("after the day moved, a closed sheet leaves the page as it was", k == "scene" and st == ["1", 18, "scene"], [k, st])
+            # Play stops under a sheet; the pill is one button all the while
+            await ev("(()=>{scDay(17);window.PILL0=$('#gnPill');scPlay();return 0})()"); await p.wait_for_timeout(700); same = await ev("[$('#gnPill')===PILL0,SC.st['sc-E05.02.01'].day>17]")
+            await p.click("#gnPill"); await p.wait_for_timeout(300); d0 = await ev("SC.st['sc-E05.02.01'].day"); await p.wait_for_timeout(500); d1 = await ev("SC.st['sc-E05.02.01'].day"); k = await ev(sheet); await esc(); await p.wait_for_timeout(500)
+            fin = await ev("[SC.st['sc-E05.02.01'].day,document.activeElement.id]")
+            ok("Play stops under a sheet, the day stays, the pill takes the press and gets the focus back", same == [True, True] and k == "trail" and d0 == d1 and fin == [d0, "gnPill"], [same, k, d0, d1, fin])
+            # the index fails, then loads
+            fail["on"] = True; await ev("(()=>{GI.d=null;GI.p=null;gnOpen('st','st.notochord',$('#gnPill'));return 0})()"); await p.wait_for_function("!!$v('#gnB [data-gnretry]')"); fail["on"] = False
+            await p.click("#gnB [data-gnretry]"); await p.wait_for_function("!!GI.d&&!!$v('#gnB [data-go]')"); ok("the list of parts could not load: it says so, and trying again works", True); await esc(); await p.wait_for_timeout(400)
+            # Forward into an old sheet while a question is open
+            await ev("go('card=E05.02.01')"); await p.wait_for_function("window.LN_READY==='card=E05.02.01'&&!!$v('#lnCheck [data-ln=start]')"); await p.wait_for_timeout(300)
+            await ev("gnOpen('st','st.notochord',$('#gnPill'))"); await p.wait_for_timeout(300); await esc(); await p.wait_for_timeout(500); await p.locator("#lnCheck [data-ln=start]:visible").first.click(); await p.wait_for_timeout(400)
+            for _ in range(20):
+                if await ev("!$('#gnPill .gn-pd')"): break
+                await p.wait_for_timeout(150)
+            ok("no day in the pill during a Check", await ev("!$('#gnPill .gn-pd')"), await ev("$('#gnPill').innerText"))
+            await ev("history.forward()"); await p.wait_for_timeout(700); q = await ev("[lnRun('E05.02.01'),$('#gnT').innerText,$('#gnB').innerText===STR.gn.inCheck]")
+            ok("Forward into a sheet while a question is open tells nothing", q[0] and "Noto" not in q[1] and q[2], q)
+            # over a card's 3D: the picture keeps its shape after a close, and Back from a jump makes room again
+            await ev("go('card=E06.01.01')"); await p.wait_for_function("window.LN_READY==='card=E06.01.01'"); await ev("go('card=E05.02.01')"); await p.wait_for_function("window.LN_READY==='card=E05.02.01'&&SC.ready&&!!$v('#vwStage canvas')")
+            await ev("$('#vwStage').scrollIntoView({block:'center'})"); await p.wait_for_timeout(500); y0 = await ev("Math.round(scrollY)"); dock = "(()=>{const d=$('#vwCtl');return d?[d.offsetHeight,$('#vwStage').style.getPropertyValue('--ctl-b')]:null})()"; d0 = await ev(dock)
+            shape = "(()=>{const c=SC.canvas,s=c.getBoundingClientRect();return Math.abs(c.width/c.height-s.width/s.height)<.03})()"
+            over = "(()=>{const s=$v('#vwStage').getBoundingClientRect(),d=$('#gnSh').getBoundingClientRect();return Math.round(100*Math.max(0,Math.min(s.right,d.right)-Math.max(s.left,d.left))*Math.max(0,Math.min(s.bottom,d.bottom)-Math.max(s.top,d.top))/s.width/s.height)})()"
+            await ev("gnOpen('scene','',$('#gnPill'))"); await p.wait_for_timeout(700); a = [await ev(shape), await ev(over)]; await esc(); await p.wait_for_timeout(700); b = [await ev(shape), await ev("Math.round(scrollY)") - y0, await ev(dock) == d0]
+            ok("a sheet over a card's 3D: the model is whole, then as it was", a[0] and a[1] < 5 and b[0] and abs(b[1]) < 3 and b[2], [a, b, d0])
+            await ev("gnOpen('scene','',$('#gnPill'))"); await p.wait_for_timeout(500); await ev("go('card=E06.01.01')"); await p.wait_for_function("ROUTE.raw==='card=E06.01.01'&&window.LN_READY==='card=E06.01.01'"); await ev("goBack()")
+            await p.wait_for_function("ROUTE.raw==='card=E05.02.01'&&SC.ready&&!!$('#gnSh').open&&!!$v('#vwStage canvas')"); await p.wait_for_timeout(1500); a = [await ev(shape), await ev(over)]
+            ok("Back to a sheet over a card's 3D makes room again", a[0] and a[1] < 5, a)
+            # a saved view opens whole, survives a reload, and coming Back keeps what the reader did since
+            V = "scene=sc-E06.01.02&day=20&az=-90&el=86&cut=x,0,0.02&hide=endoderm"
+            now = "(()=>{const s=SC.eng.state();return [s.day,Math.round(s.az),Math.round(s.el),s.cut.on,s.cut.axis,s.cut.slab_mm,s.layersOn.endoderm]})()"; there = "ROUTE.id==='sc-E06.01.02'&&SC.cur==='sc-E06.01.02'&&SC.ready&&!!$v('#vwStage canvas')"
+            await ev(f"go('{V}')"); await p.wait_for_function(there); await p.wait_for_timeout(400); a = await ev(now); link = await ev("scCamHash()"); fits = await ev("(()=>{const P=SC.eng.outline(),s=$v('#vwStage').getBoundingClientRect(),c=$v('#vwCtl'),y=P.map(q=>q.y),x=P.map(q=>q.x);return Math.min(...y)>=0&&Math.min(...x)>=0&&Math.max(...x)<=s.width&&Math.max(...y)<=(c?c.getBoundingClientRect().top-s.top:s.height)+2})()"); addr = await ev("location.hash.slice(1)")
+            await ev("SC.eng.view(30,10);scSave();go('today')"); await p.wait_for_function("ROUTE.name==='today'"); await ev("goBack()"); await p.wait_for_function(there); await p.wait_for_timeout(400); b = await ev(now)
+            await ev("go('card=E06.01.02')"); await p.wait_for_function("window.LN_READY==='card=E06.01.02'"); await ev("$('#lnVw')?.scrollIntoView({block:'center'})"); await p.wait_for_function("SC.cur==='sc-E06.01.02'&&SC.ready&&!!$v('#vwStage canvas')"); await p.wait_for_timeout(300); d = await ev(now)
+            await ev("goBack()"); await p.wait_for_function(there); await p.wait_for_timeout(400); e = await ev(now)
+            ok("a link's cut and layers stay out of the card's Try it, and come back with Back", d[5] != 0.02 and d[6] is not False and e[1:3] == [30, 10] and e[5:] == [0.02, False], [d, e])
+            await p.reload(); await p.wait_for_function("typeof SC!=='undefined'&&" + there); await p.wait_for_timeout(400); c = await ev(now); want = [20, -90, 86, True, "x", 0.02, False]
+            ok("a saved 3D view opens with its day, angle, cut, thickness and layers", a == want and addr == V and link == V, [a, addr, link])
+            side = []
+            for u in ("scene=sc-E00.01.02&day=18&az=-90&el=60&cut=x,0.6,0.02", "scene=sc-E00.01.02&day=18&az=-90&el=60&cut=x,0.2", "scene=sc-E05.02.01&day=17&az=-90&el=70&cut=x,0.3"):
+                await ev(f"go('{u}')"); await p.wait_for_function(f"ROUTE.id==='{u[6:18]}'&&SC.cur===ROUTE.id&&SC.ready&&!!$v('#vwStage canvas')"); await p.wait_for_timeout(500)
+                side.append(await ev("(()=>{const x=SC.eng.outline().map(q=>q.x),W=$v('#vwStage').clientWidth;return [Math.round(100*Math.min(...x)/W),Math.round(100*Math.max(...x)/W)]})()"))
+            await ev("go('scene=sc-E00.01.02&day=18')"); await p.wait_for_function("ROUTE.raw.startsWith('scene=sc-E00.01.02&day=18')&&!ROUTE.cam&&SC.cur===ROUTE.id&&SC.ready&&!!$v('#vwStage canvas')"); await p.wait_for_timeout(500)
+            chip = "!!$v('#vwReset')&&!$('#vwReset').classList.contains('hidden')"; c0 = await ev(chip); await ev("SC.eng.setCut({axis:'x',at:0.2,on:true});scSave();scOverlay()"); await p.wait_for_timeout(500)
+            ok("a cut made by hand does not call for Reset view", not c0 and not await ev(chip), [c0, await ev("[scZoom0(scCur()),SC.eng.state().zoom]")])
+            ok("a saved view without a zoom fits the free part of the stage", fits)
+            ok("a view with a cut to one side stays on the stage", all(s[0] >= 0 and s[1] <= 100 for s in side), side)
+            ok("Back keeps the reader's own angle; a reload gives the saved view again", b[1:3] == [30, 10] and c == want, [b, c])
+            await ctx.close()
+
+    await asyncio.gather(*[view(*v) for v in views or [(390, 844, True), (1024, 553, True), (1440, 900, False)]])
 
 
 async def look_flows(browser, base, report, preview):

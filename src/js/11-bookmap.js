@@ -37,6 +37,9 @@ function bmPass(o){const F=BM.F;for(const k of ['tier','importance','layer','sys
   if(F.thread&&!o.threads.includes(F.thread))return false;const q=BM.q.trim().toLowerCase();
   if(q){const t=(o.id+' '+o.name+' '+o.def_ours+' '+(o.misconception||'')+' '+(o.an||[]).join(' ')+' '+o.terms.map(t=>MAPD.M.terms[t]?.term).join(' ')).toLowerCase();if(!q.split(/\s+/).every(w=>t.includes(w)))return false;}
   return true;}
+/* MBL 4: "Filtered: Tier A · Heart ✕" above the list while a filter or a search is on */
+function bmFiltLine(){const F=BM.F,L=Object.keys(F).filter(k=>F[k]).map(k=>bmLab(k,F[k]));const q=BM.q.trim();if(q)L.push('“'+q+'”');if(!L.length)return '';
+  return `<div class="bm-fl row"><span class="sm"><b>${esc(STR.gn.filtered)}</b> ${esc(L.join(' · '))}</span><button type="button" class="btn sm" data-act="clearf" aria-label="${esc(STR.clearFilters)}">✕ <span aria-hidden="true">${esc(STR.gn.clear)}</span></button></div>`;}
 const bmFiltered=()=>Object.values(BM.F).some(Boolean)||!!BM.q.trim();
 
 SCREENS.map=SCREENS.concept=SCREENS.x=function(v){
@@ -53,7 +56,7 @@ SCREENS.map=SCREENS.concept=SCREENS.x=function(v){
     <section class="p-mid${ch?' t-only':' dp'}"${ch?'':' data-pane="canvas" data-key="'+esc(r.raw)+'"'} aria-label="${esc(r.name==='x'?STR.crosstab:STR.chapterView)}"><div class="pane">${r.name==='x'?bmXt(r):ch?bmChapter(ch,o):''}</div></section>
     <section class="p-con dp" data-pane="inspector" data-key="${esc(r.raw)}" aria-label="${esc(STR.conceptPane)}"><div class="pane">${o?bmConcept(o):r.id?`<p class="empty">${esc(STR.noConcept(r.id))}</p>`:`<p class="empty t-only">${esc(STR.pickConcept)}</p><div class="d-only">${ch?dChap(ch.id):dBook()}</div>`}</div></section>
     ${bmFiltDialog()}</div>`;
-  bmWire(v);dNeed(ch&&ch.id);
+  bmWire(v);dNeed(ch&&ch.id);bmTreeSee();
   if(focus==='concept'&&DEV.cls!=='dev-d')scrollTo(0,0);
   if(r.sec&&ch)requestAnimationFrame(()=>{const h=$v('#sec-'+CSS.escape(r.sec)+',[data-sec="'+r.sec+'"]');if(h)h.scrollIntoView({block:'start'});});   // SR1: a book cite lands on its section
 };
@@ -75,7 +78,7 @@ function bmCrosstabRows(){const pairs=[['layer','day'],['system','chapter'],['ti
   return `<section class="card"><h2 class="sm mut">${esc(STR.crosstab)}</h2>${shown.map(row).join('')}
     ${rest.length?`<details class="xt-more"><summary class="sm">${esc(STR.xtMore(rest.length))}</summary>${rest.map(row).join('')}</details>`:''}</section>`;}
 function bmTree(cur){const L=MAPD.C.filter(bmPass),nF=Object.values(BM.F).filter(Boolean).length;
-  if(bmFiltered())return bmSearchBar()+`<div class="row" style="margin:8px 0">${bmFiltBtn(nF)}<span class="sp"></span><p class="sm mut" aria-live="polite">${esc(STR.shown(L.length,MAPD.C.length))}</p></div>`
+  if(bmFiltered())return bmSearchBar()+`<div class="row" style="margin:8px 0">${bmFiltBtn(nF)}<span class="sp"></span><p class="sm mut" aria-live="polite">${esc(STR.shown(L.length,MAPD.C.length))}</p></div>`+bmFiltLine()
     +(L.length?L.slice(0,200).map(x=>crow(x,ROUTE.id===x.id)).join(''):`<p class="empty">—</p>`);
   const M=MAPD.M;let part=-1,h=bmSearchBar()+`<div class="row" style="margin:8px 0">${bmFiltBtn(nF)}</div><div class="tree">`;
   for(const c of M.chapters){const n=L.filter(x=>x.ch===c.id).length;if(c.part!==part){part=c.part;h+=`<div class="partlbl">${esc(STR.parts[part]||'')}</div>`;}
@@ -127,6 +130,9 @@ function bmConcept(o){const M=MAPD.M,V=M.vocab,sec=M.sections.find(s=>s.id===o.s
    <dt>${esc(STR.terms)}</dt><dd>${o.terms.concat(o.terms_loose).map(t=>esc(M.terms[t]?.term)).filter(Boolean).join(' · ')||STR.none}</dd>
    <dt>${esc(STR.cardEp)}</dt><dd>${esc(STR.planned)}</dd>
    ${scenesFor(o.id).length?`<dt>${esc(STR.nav.scene)}</dt><dd><div class="links">${scenesFor(o.id).map(s=>`<button type="button" class="lk" data-go="scene=${esc(s.id)}">${esc(STR.vw.open)} · ${esc(s.title)}</button>`).join('')}</div></dd>`:''}</dl></article>`;}
+/* MBL 6: tablet landscape shows the chapter list beside the chapter: scroll the list (never the page) to the open one */
+function bmTreeSee(){if(DEV.cls!=='dev-tl')return;const p=$('.p-tree .pane'),c=p&&$('[aria-current="true"]',p);if(!c||!shown(c))return;
+  const r=c.getBoundingClientRect(),q=p.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)p.scrollTop+=r.top-q.top-q.height/3;}
 function bmWire(v){   // only the search box needs its own listener (it is re-created with the tree)
   const q=$('#bmq',v);if(q)q.addEventListener('input',()=>{BM.q=q.value;const pos=q.selectionStart;bmRefreshTree();const n=$('#bmq');if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(_){}}});
 }
@@ -135,7 +141,7 @@ function bmWire(v){   // only the search box needs its own listener (it is re-cr
 document.addEventListener('change',e=>{if(!e.target.closest('.bm'))return;const f=e.target.dataset.f;if(f){BM.F[f]=e.target.value||undefined;bmRefreshTree();return;}
   const x=e.target.dataset.xt;if(x){const r={...ROUTE,cell:null};if(x==='xtx')r.x=e.target.value;else r.y=e.target.value;go(r);}});
 document.addEventListener('click',e=>{
-  if(e.target.closest('.bm [data-act=clearf]')){BM.F={};BM.q='';const q=$('#bmq');if(q)q.value='';$$('#bmFiltSh select[data-f]').forEach(s=>s.value='');bmRefreshTree();return;}
+  if(e.target.closest('.bm [data-act=clearf]')){BM.F={};BM.q='';const q=$('#bmq');if(q)q.value='';$$('#bmFiltSh select[data-f]').forEach(s=>s.value='');bmRefreshTree();const f=$v('[data-act=filtopen]');if(f&&(!document.activeElement||document.activeElement===document.body))f.focus({preventScroll:true});return;}
   if(e.target.closest('.bm [data-act=filtopen],#cmd [data-act=filtopen]')){$('#bmFiltSh')?.showModal();return;}
   if(e.target.closest('.bm [data-act=filtclose]')){$('#bmFiltSh')?.close();return;}
   if(e.target.closest('.bm [data-act=closestack]'))closeStack('concept');});   // U2, D-084 (3): ✕ closes the whole concept stack

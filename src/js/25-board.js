@@ -137,7 +137,7 @@ SCREENS.board=function(v,prev){
   if(!BD.files[ch]||!c){if(BD.err[ch]){v.innerHTML=`<div class="card"><h1>${esc(STR.bd.title)}</h1><p role="alert">${esc(STR.bd.fail)} <span class="xs mut">${esc(BD.err[ch])}</span></p><button type="button" class="btn" data-bd="reload">${esc(STR.bd.reload)}</button></div>`;return;}
     v.innerHTML=`<p class="mut" role="status">${esc(STR.bd.loading)}</p>`;const back=()=>{if(ROUTE.name==='board'&&ROUTE.ch===ch)render();};bdLoad(ch).then(back,back);return;}
   const S=bdStops(ch),s=bdStop(ROUTE),t=bdTest(),b=BD.files[ch];if(!SC.idx)scIndexLoad().then(()=>{if(!SC.idx)SC.idxP=null;else if(ROUTE.name==='board')bdPaint();});
-  const asked=ROUTE.stop;ROUTE.stop=bdNo(s);if(asked&&asked!==ROUTE.stop)history.replaceState(history.state,'','#'+hashOf(ROUTE));   // no such stop: the address names the one shown
+  const asked=ROUTE.stop;ROUTE.stop=bdNo(s);if(asked&&asked!==ROUTE.stop){ROUTE.raw=hashOf(ROUTE);history.replaceState(history.state,'','#'+ROUTE.raw);}   // no such stop: the address names the one shown
   const moved=prev&&prev.name==='board'&&prev.ch===ch;
   v.innerHTML=`${bdDefs()}<div class="bdw"><div class="bd${t?' bd-t':''}" id="bd" data-type="${esc(s.type)}">
     <header class="bd-head"><div class="bd-tt"><h1>${esc(c.title)}</h1><p class="xs mut">${esc(STR.bd.lead(ch,S.length))}${b.status!=='shipped'?` · <span class="badge">${esc(STR.bd.draft)}</span>`:''}</p></div>

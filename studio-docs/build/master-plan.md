@@ -426,7 +426,15 @@ After the gate: roadmap waves (X1 + C1 + episodes per chapter), D1 Drive sync, G
 > **Gates:** G-Eng, G-A11y, G-Art (fresh reviewers). New owner check (next free T-id): the drills in tablet landscape, with the five V5d drills on E06.03.01–03.
 > **Rules for every push** and **End duties:** as in the V5e prompt below.
 
-**Ready prompt — map back + stay in Learn** (step **MBL**, Fix; chat `Bio · Fix · map back + stay in Learn`; written 26 Dec 2026 by `Bio · Build · V5e cards + drills`; lock lane, no GPU while a queue renders):
+**Ready prompt — lesson order** (step **LOO**, Fix; chat `Bio · Fix · lesson order`; written 26 Dec 2026 by `Bio · Build · Graph-aware navigation`; lock lane, no GPU while a queue renders):
+> Build step LOO: a lesson can start with the card that explains the rest. Scope = the LOO row in `build/steps.json` and your answer L2.q2: E00.01.06 *How to use the app* first in Part 0, E07.01.01 *A tube on a tube* first in Ch 7.
+> **Start checks:** fresh clean clone at `repo\bio-loo`, `git config core.hooksPath tools/hooks`. Take the lock only when STATUS § Lock is free and the newest finished CI is green. Never touch `repo\biology-studio`.
+> **Read:** STATUS, RULES (C, I), the LOO row, `docs/lesson-spec.md`, `tools/lesson-check/check.py`.
+> **Build:** an `order` override in the lesson file with its reason; lesson-check accepts it and fails on an override that breaks *Needs first*; step ids stay the same, so saved progress holds; both lessons reordered; budgets re-checked.
+> **Gates:** G-Eng, G-Learn (fresh reviewers). Full local checks once, on frozen files, when no other layout-check.py runs; `python tools/index/build_index.py --write` if a card or scene changed.
+> **End:** duties per INSTRUCTIONS §4, lock released, next prompt, usage check.
+
+**Ready prompt — map back + stay in Learn** ✅ done 26 Dec 2026 inside GAN (D-169, app v65). Was (step **MBL**, Fix; chat `Bio · Fix · map back + stay in Learn`; written 26 Dec 2026 by `Bio · Build · V5e cards + drills`; lock lane, no GPU while a queue renders):
 > Build step MBL: moving between the map and a card never loses your place, and Learn stays Learn. Scope = the numbered items on the MBL row in `build/steps.json` (your T2 notes, 19 Dec 2026).
 > **Start checks:** `git fetch` in a fresh clean clone at `repo\bio-mbl`, `git config core.hooksPath tools/hooks`. Take the lock only when STATUS § Lock is free and the newest finished CI is green; open the run, push. Never touch `repo\biology-studio`.
 > **Read:** STATUS, RULES (C, I), the MBL row, `build/design-plan.md` §2, §4 (map, Learn, Remember), §7. Check items 5, 8 and 9 against today's app first: LAT, RBL and CIS may have fixed parts; say which.

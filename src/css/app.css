@@ -1949,12 +1949,41 @@ html:is(.dev-pl,.dev-tl,.dev-d) .vw.inl:not(.sh-side) .vw-sheet{height:0;min-hei
 .vw.inl.sh-side .vw-sheet{position:fixed;z-index:30;left:var(--sheet-l);top:var(--sheet-t);width:var(--sheet-w);bottom:8px;box-sizing:border-box;border-radius:var(--r);box-shadow:var(--e3)} .vw.inl.sh-side{grid-template-rows:minmax(0,1fr)!important}
 /*   short and wide (.vw-tight): Open full 3D is in the dock, the foot stays for screen readers only */
 .vw-tight>.vw-panel .edit{display:none!important} .vw-tight>.vw-panel{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)} html .vw.inl.vw-tight{grid-template-rows:minmax(0,1fr)!important;position:relative} html .vw.inl.vw-tight .vw-stage{border-radius:var(--r);border-bottom:1px solid var(--line)}
+.vw-bar.slim1 :is([data-vw=dprev],[data-vw=dnext]){display:none}   /* set by scBarFit when the day slider has no room (day steps: arrow keys, Settings › View) */
+.vw-bar.slim2 .gn-dock{display:none}   /* still short: tapping a part opens its sheet; the button is in the full 3D view */
 .vw-bar #vwFull{padding:0} .vw-bar #vwFull .vf-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ln-card.ck-on .vw:not(.drill) :is(.vw-ctl .vw-chips,.vw-set,.vw-sheet){display:none}   /* a Check is running: nothing on the picture may name the answer */
-@container vwstage (max-height:200px) and (max-width:599px){.vw-ctl .vw-chips{display:none}}   /* a very low picture (debug box unfolded on a small phone): Settings has the layers */
+@container vwstage (max-height:230px) and (max-width:599px){.vw-ctl .vw-chips{display:none}}   /* a very low picture (debug box unfolded on a small phone): Settings has the layers */
 html.dev-p .vw-ctl :is(button,input){scroll-margin-bottom:6rem}   /* focus never stops under the bottom bar */
 html.still :is(.vw-ctl,.vw-sheet){display:none!important}
 @container vwstage (max-height:360px) and (min-width:340px){.vw-stage:has(.vw-ctl) .vw-disc:has(.vw-dbtn[aria-expanded="false"]){left:auto;right:102px;top:4px;background:none} .vw-stage:has(.vw-ctl) .vw-dbtn[aria-expanded="false"]{min-width:44px} .vw-stage:has(.vw-ctl) .vw-dbtn[aria-expanded="false"] .d-short{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} .vw-stage:has(.vw-ctl) .vw-dbtn .d-long{display:none} .vw-stage:has(.vw-ctl) .vw-dbtn .d-short{display:inline} html .vw .vw-stage:has(.vw-ctl) .vw-stamp#vwStamp{max-width:calc(100% - 116px - max(44px,2.6rem))!important}}   /* a short picture: the notes are one ⓘ beside the stamp (its name still says them), so the model gets that line */
 @container vwstage (max-height:360px){html.big-text .vw.open:not(.drill) .st-r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} html.big-text .vw.open:not(.drill) .vw-scale.illus{display:none}}   /* largest text over an open sheet: the stamp is its day, the rest is read out and under About */
 @container vwstage (max-height:360px) and (max-width:16em){.vw.open:not(.drill) .st-r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} .vw.open:not(.drill) .vw-scale.illus{display:none}}
 @container vwstage (max-height:240px){.vw.open:not(.drill) :is(.vw-disc,.vw-scale.illus){display:none}}   /* a very short picture above the open sheet: the notes wait under About */
+/* ---------- GAN: sheets over the page (src/js/26-nav.js) — phone: bottom sheet, part of the page stays in sight; wider: a panel at the side ---------- */
+.gn-sheet[open]{display:flex;flex-direction:column;overflow:hidden}
+.gn-sheet::backdrop{background:rgb(0 0 0 / .18)}
+.gn-h{flex-wrap:nowrap;align-items:center;margin:0 0 4px} .gn-h h2{font-size:var(--fs-h2);text-transform:none;letter-spacing:0;color:var(--ink);margin:0;min-width:0;overflow-wrap:anywhere}
+.gn-h .btn.icon{flex:none}
+.gn-sheet button:not(.edit){min-width:44px;min-height:max(44px,var(--tap))}
+.gn-b{overflow:auto;min-height:0;overscroll-behavior:contain}
+.gn-foot{margin-top:12px}
+html.dev-p .gn-sheet{max-height:62dvh} html.dev-p.gn-over .gn-sheet{max-height:52dvh}   /* half of the model or more stays in sight (C13) */
+html:not(.dev-p) .gn-sheet{margin:calc(var(--top-h) + 8px) 12px 12px auto;width:min(420px,46vw);max-width:none;height:fit-content;max-height:calc(100dvh - var(--top-h) - 20px)}
+html.dev-tp.gn-over .gn-sheet{margin:auto 12px 12px auto;width:min(700px,calc(100vw - 112px));max-height:46dvh}   /* upright tablet: under the model, over its controls */
+html.gn-low .vw-stage{height:var(--gn-h)!important;min-height:0!important} html.gn-side .vw{margin-right:var(--gn-w)} html:is(.gn-low,.gn-side) .vw-ctl{display:none} html:is(.gn-low,.gn-side) .vw-stage .vw-scale{bottom:12px!important}   /* gnRoom(): the stage gives the sheet its place; the dock is out of reach under it anyway */
+/* MBL 3: a chosen filter value shows in full; MBL 4: what is filtered, above the list */
+#bmFiltSh .sheet-grid,#lnFiltSh .sheet-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.bm-fl{gap:8px;margin:4px 0 10px;flex-wrap:nowrap;align-items:center} .bm-fl>span{min-width:0;overflow-wrap:anywhere;flex:1 1 auto} .bm-fl .btn{flex:none;min-height:var(--tap)}
+/* the "Where am I" pill, in the top bar: the idea gives way first; the id shows where there is room */
+html .crumbs>#gnPill.gn-pill{display:flex;align-items:center;gap:4px;max-width:100%;min-width:44px;min-height:max(44px,var(--tap));padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--L1);color:var(--ink);font:inherit;font-size:var(--fs-sm);cursor:pointer;overflow:hidden}
+.gn-pill>*{flex:none;white-space:nowrap} .gn-pill .gn-pi{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis} .gn-pid{color:var(--muted);font-size:var(--fs-xs)} .gn-pill>*+*::before{content:"· ";color:var(--muted)}
+html.has-pill .top .crumbs{container:gnpill/inline-size;flex:100 1 0}
+@container gnpill (max-width:13em){.gn-pd{display:none}} @container gnpill (max-width:6.5em){.gn-pi{display:none}}   /* short of room (a phone, large text): the day goes first, the 3D shows it anyway; never a word cut in half */
+html.dev-p .gn-pid{display:none} html.has-pill .crumbs{flex:1 1 auto}
+.toast{border-radius:24px;width:max-content}   /* two lines at 200 % text keep inside the shape */
+.cue-on{scroll-padding-bottom:52px}   /* a focused button never sits under the More fade */
+.gn-tip{position:absolute;left:12px;right:12px;margin:0 auto;width:fit-content;padding:8px 14px;border-radius:12px;background:#ECEDEF;color:#1B1D21;font-size:var(--fs-sm);pointer-events:none;z-index:3}
+html.big-text.dev-p.gn-over .gn-sheet{max-height:46dvh}
+@container vwstage (max-height:260px){html.gn-low .vw-stage .vw-giz{display:none} html.gn-low .vw-stage .vw-stamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}   /* a stage made short by a sheet: the model and its day come first */
+.gn-parts{display:flex;flex-wrap:wrap;gap:8px} .gn-parts .btn{min-height:var(--tap);height:auto;white-space:normal;text-align:start} .gn-fold{margin:0 0 6px} .gn-s{margin:0 0 14px} .gn-s h3{font-size:var(--fs-sm);color:var(--muted);margin:0 0 4px} .gn-row{width:100%;flex-wrap:nowrap} .gn-row .nm{min-width:0;overflow-wrap:anywhere} .gn-row svg{flex:none} .gn-two{display:flex;gap:8px;align-items:center} .gn-two .gn-row{flex:1 1 auto;min-width:0} .gn-two .btn{flex:none;min-width:var(--tap);min-height:var(--tap)} .gn-here{margin:6px 0}

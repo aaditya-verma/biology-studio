@@ -29,7 +29,8 @@ function cmdHtml(){const r=ROUTE,K=STR.dk;
   if(r.name==='scene'&&r.id)return `<button type="button" class="btn dl-hide" data-dk="scenes" aria-haspopup="dialog">${icon('menu',18)} ${esc(K.scenes)}</button>`;
   return '';}
 /* repainted in place: the control with focus keeps it (found again by its own data-* attributes) */
-function cmdPaint(){const c=$('#cmd');if(!c)return;view().classList.toggle('fill',CONFIG.desk.fill.includes(ROUTE.name));document.documentElement.dataset.screen=ROUTE.name+(mapHome()?'-home':'');const ae=document.activeElement,h=cmdHtml();
+function cmdPaint(){const c=$('#cmd');if(!c||typeof BM==='undefined')return;   // MBL 9: a resize while the scripts still load; the first page paints it
+  view().classList.toggle('fill',CONFIG.desk.fill.includes(ROUTE.name));document.documentElement.dataset.screen=ROUTE.name+(mapHome()?'-home':'');const ae=document.activeElement,h=cmdHtml();
   const at=ae&&c.contains(ae)?[...ae.attributes].filter(a=>a.name.startsWith('data-')).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join(''):null;
   if(c.dataset.h!==h){c.innerHTML=h;c.dataset.h=h;}
   if(at&&!c.contains(document.activeElement)){const b=c.querySelector(at);if(b)b.focus({preventScroll:true});}

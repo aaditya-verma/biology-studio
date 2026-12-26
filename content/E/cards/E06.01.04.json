@@ -85,6 +85,13 @@
    "cite": "E06.01 Tbl 6.1",
    "mark": "✔",
    "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ: Langman’s table of crest tissues does not list the spinal cord; Moore’s list of crest products includes cells of the spinal cord.",
+   "cite": "E06.01 Tbl 6.1 · R10 ch5 p71",
+   "mark": "✔",
+   "where": "more"
   }
  ],
  "terms": {
@@ -133,15 +140,15 @@
   {
    "id": "q2",
    "type": "mcq",
-   "prompt": "Which of these is made by neural crest cells?",
+   "prompt": "What do neural crest cells mostly build?",
    "options": [
-    "Spinal cord",
-    "Inner adrenal gland (adrenal medulla)",
-    "Skeletal muscle of the back",
-    "Lining of the gut"
+    "The brain",
+    "Nerve clusters and pigment cells",
+    "The back muscles and ribs",
+    "The lining of the gut"
    ],
    "answer": 1,
-   "why": "Some trunk crest cells form the inner adrenal gland (adrenal medulla); the spinal cord comes from the neural tube itself.",
+   "why": "Crest cells leave the folds and build mostly tissues outside the brain, such as nerve clusters (ganglia), pigment cells and the inner adrenal gland. The brain comes from the neural tube.",
    "tests": "objective",
    "refutes": "m1"
   },
@@ -221,8 +228,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "V5c part 2 G-Learn reviewer agent (round 2)",
-   "date": "25 Dec 2026",
+   "agent": "GAN G-Learn reviewer agent",
+   "date": "26 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -245,14 +252,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round 2: the skin route is now a real rival, so the 3D decides. Options and why are in plain words."
+   "notes": "Round 2: the right answer no longer stands out by length; the mix-up (m1) is still tested. E06.01.03 q3 option 1 is the owner's wording."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "V5c part 2 G-Sci reviewer agent (round 2)",
-   "date": "25 Dec 2026",
+   "agent": "GAN G-Sci reviewer agent",
+   "date": "26 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -289,6 +296,7 @@
     "f10": "ok",
     "f6": "ok",
     "f7": "ok",
+    "f11": "ok",
     "m1": "ok",
     "m2": "ok",
     "adult": "ok",
@@ -296,14 +304,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Round 2: other lines identical to HEAD. 'Just under the skin' is the real other route, but this cell drops beside the tube and turns into the somite well below the skin, so q4 has one answer."
+   "notes": "Every option of the reworded question opened in Langman 14e, Moore 10e and Larsen 4e: no wrong option is any book's account; the answer holds in all three. f11 (E06.01.04) checked on the page; its word \"some\" removed."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "V5c part 2 G-Art + G-A11y reviewer agent (round 3)",
-   "date": "25 Dec 2026",
+   "agent": "GAN G-A11y reviewer agent",
+   "date": "26 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -311,7 +319,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Options wrap at 125%, none cut. Optional: the alt's 'paired block next to it' is now close to the option 'block beside the tube'; accepted, the path is the content of this drill."
+   "notes": "Round 2: each option is one line at 125 % on a phone."
   }
  },
  "log": [
@@ -474,6 +482,31 @@
    "date": "25 Dec 2026",
    "ev": "V5c part 2: Try it = sc-E06.01.02 (day 28) + 3D drill q4 trace; status reviewed → draft, passes cleared (card-spec §5)",
    "by": "Lead engineer · Bio · Build · V5c cards + drills"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "owner guard: q2 is a new question with the same mix-up (m1); the option “Spinal cord” is gone, because Moore lists some spinal cord cells among crest products; that difference is now a line in More (f11); status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead scientist · Bio · Build · Graph-aware navigation"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass (owner guard rewording)",
+   "by": "Learning designer · GAN G-Learn reviewer agent"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass (owner guard rewording)",
+   "by": "Research librarian · GAN G-Sci reviewer agent"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-A11y pass (owner guard rewording)",
+   "by": "QA & accessibility · GAN G-A11y reviewer agent"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn + G-A11y pass)",
+   "by": "Lead scientist · Bio · Build · Graph-aware navigation"
   }
  ],
  "scene": {

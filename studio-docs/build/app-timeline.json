@@ -18,6 +18,7 @@
   {"date": "2026-12-26", "what": "New 3D scenes: growth strip and diaphragm, with questions on three cards", "steps": ["V5e"], "shipped": "2026-12-26"},
   {"date": "2026-12-26", "what": "The 3D picture and its buttons stay on screen together (app v61)", "steps": ["LAT"], "shipped": "2026-12-26"},
   {"date": "2026-12-26", "what": "Seven small fixes: Watch opens the right idea, pictures enlarge (app v63)", "steps": ["SFB"], "shipped": "2026-12-26"},
+  {"date": "2026-12-26", "what": "Find your way: tap a part, see where it is taught, go exactly back (app v65)", "steps": ["GAN"], "shipped": "2026-12-26"},
   {"date": "2026-12-26", "what": "3D controls float on the picture: day slider, Play, layer chips, Settings (app v64)", "steps": ["FVC"], "shipped": "2026-12-26"},
   {"date": "2026-12-27", "what": "The 7-day use gate ends (your recall Checks)", "steps": ["GATE"]},
   {"date": "2026-12-30", "label": "~30 Dec", "what": "Embryo map in 2D (Rings) and side view with a day slider; Trace a cell; your checks → milestone done", "steps": ["K3", "K4", "IB07"]}

@@ -1,7 +1,7 @@
 {
  "spec": 1,
  "id": "sc-E00.01.01",
- "version": 1,
+ "version": 2,
  "book": "E",
  "cards": [
   "E00.01.01"
@@ -43,7 +43,7 @@
    }
   }
  ],
- "start_day": 17,
+ "start_day": 15,
  "layers": [
   {
    "id": "epiblast",
@@ -205,6 +205,7 @@
   "colours illustrative",
   "layer thickness not to scale",
   "notochordal process not shown",
+  "mesoderm and endoderm not shown",
   "amnion and yolk sac not shown"
  ],
  "stills": [

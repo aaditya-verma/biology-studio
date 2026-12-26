@@ -12,6 +12,7 @@ const CONFIG={
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
   routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore','ep','board'],   // first key of the hash; see src/js/05-router.js
   home:'today',
+  nav2:{tipMs:1500,tipShowMs:6000,room:{gap:8,min:150,seen:.4},dayRows:5,tapPx:8,tapMs:600,dblMs:320,jumps:4,steps:5,restoreMs:2500,settleFrames:12,indexUrl:'content/structure-index.json'},   // EDIT (GAN): how long Back keeps looking for your place while the page draws · frames it must hold · the structure index (tools/index)
   mapv:{tile:{big:24,wide:13},lastWeek:8},   // EDIT (K5, D-114): Mosaic tile sizes by concept count (≥ big → 2×2, ≥ wide → 2×1); River weeks 1–lastWeek, then Fetal
   leaveWindowMs:2000,                         // Android Back at home: a second press within this leaves
   // device classes (§2, D-087): touch — the SCREEN's short side < phone ⇒ phone, else tablet (orientation from the window); fine pointer — window ≥ tablet wide ⇒ desktop
@@ -23,7 +24,7 @@ const CONFIG={
     fill:['today','cards','map','concept','x','explore','scene','card','lessons','lesson','settings','board']},
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
-  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look','dock'],
+  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look','dock','nav'],
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
   look:{   // EDIT (LAT, RULES C13 "Look and act together"): shares of the free height
@@ -49,7 +50,7 @@ const CONFIG={
     budget:{phoneTris:150000,phoneFps:30},    // H8 until Measured
     scaleSteps:[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100],   // mm — scale bar picks the largest that fits 130 px (V5b: µm membrane + cm fetal scenes)
     secPerDay:2.5, stepMaxSec:8,              // Play speed (full motion); V5e: no step between two key days takes longer than stepMaxSec (months of growth would run for minutes)
-    dock:{holdMs:450,slip:10,corner:104,bar:162,wide:760,gap:6},   // EDIT (FVC): press a layer chip this long = see-through (a finger that moves more than slip px is a swipe) · px a free corner needs beside the dock (bar = with a scale bar in it, up to 130 px long) · stage px from which the compass stays bottom left · px between the dock and the scale bar
+    dock:{slider:60, holdMs:450,slip:10,corner:104,bar:162,wide:760,gap:6},   // EDIT (FVC): press a layer chip this long = see-through (a finger that moves more than slip px is a swipe) · px a free corner needs beside the dock (bar = with a scale bar in it, up to 130 px long) · stage px from which the compass stays bottom left · px between the dock and the scale bar · slider = least px for the day slider (scBarFit)
     stepMs:1600,                              // Play with reduced motion: jump key to key
     pan:{minIn:0.2, dbl:2, keyPx:40, sayMs:700},   // EDIT (VPZ, D-136): ≥ minIn of the model's screen box stays on the stage · double-tap on the model zooms ×dbl about it · Shift+arrows move keyPx · 'View moved' said once the moving stops for sayMs
     tweenMs:450,                              // view preset camera move (0 with reduced motion)

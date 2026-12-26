@@ -67,6 +67,7 @@ An engine that takes a book or a biology topic, indexes it, maps its concepts, c
 - `docs/scene-spec.md` (repo root `docs/`) — the 3D scene format (V1, RULES C2).
 - `docs/card-spec.md` — the concept card format: one JSON per concept id in `content/E/cards/`, cites, marks, gates, card-check (S1, RULES C2).
 - `docs/lesson-spec.md` — the lesson format: one lesson per chapter in `content/E/lessons/<ch>.json`, sittings, steps, time model, lesson-check `tools/lesson-check/` (L2, RULES C2, D-070).
+- `docs/structure-spec.md` — the structure index (D-169): one permanent id per body part, what a person decides (`content/E/structures/aliases.json`), how names link, the generated `content/structure-index.json`, checks (`tools/index`).
 - `docs/board-spec.md` — the chapter board format: one file per chapter in `content/E/boards/<ch>.json`, stops, diagram types, fact refs by card id, board-check `tools/board-check/` (CB1, RULES C2, D-159).
 - `docs/episode-spec.md` — the episode format: `content/E/episodes/<id>/` script/shots/checks JSON, spec 2 adds learner-paced `ideas[]` + the `primer{}` (D-107, RULES C2). Later: `build/studio-brief.md`.
 - `tools/dispatch/README.md` (repo root `tools/`) — the dispatcher tick: `desk.json` format, Desk answers file, the scheduled task's prompt (W5, D-101).

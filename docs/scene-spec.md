@@ -106,6 +106,20 @@ Day/stage/size stamp (`Day 16 · CS06–07 · ≈0.3 mm`; announced politely, bu
 
 **In video** (shot sheets, §10) the same overlays are drawn by the render/animatic overlay, placed by the frame bands in `build/visual-style.md` — Short (9:16, §1): axes + scale bar + honesty/media tag in the top-left block (28–37.5 %), captions 76–80 % top-anchored at 76 %, on host and anatomy shots alike (R1a.q2, D-119; was 68–72 %, D-103); Lesson (16:9, §10): bottom-left stack above 84 %, captions 85–95 %, and the stack never overlaps the named structure or its accent ring, also at 375×211. A shot never places them itself.
 
+## 8b. Saved view (GAN, D-169; owner, 26 Dec 2026)
+A scene address can hold a whole view, so a lesson or lecture opens exactly what was meant. *Settings › View › Copy a link to this view* makes one.
+`#scene=sc-E06.01.02&day=20&az=-90&el=86&cut=x,0,0.02&hide=endoderm&see=neural:0.35&zoom=1.35`
+| Part | Means | Limits |
+|---|---|---|
+| `day` | the day (one decimal at most) | the scene's days |
+| `az`, `el` | camera angle in degrees; both or neither | el ±89 |
+| `cut` | `axis,at[,slab_mm]` = on · `off,axis,at[,slab_mm]` = off, thickness kept | axis x or y · at ±0.9 · slab 0.002–0.5 mm, x only (thin cut = 0.02) |
+| `hide`, `show` | layer ids that are off; ids on that the scene starts with off | ids the scene lacks are ignored |
+| `see` | `layer:opacity` for a see-through layer | 0.05–1 |
+| `zoom`, `at` | only when the reader zoomed or moved the picture; otherwise the model fits the screen it opens on | zoom 0.35–10 |
+
+A link sets every part it names; a part left out or broken takes the scene's own start. After that the reader may turn it: coming Back keeps their turn, a reload or the same link opened again gives the saved view. The view stays on its own page: a card's Try it and a day-only address start from the scene's own view. Reset view also restores the scene's own cut thickness. A day-only address works as before. Code: `camParse`, `camStr` (`src/js/05-router.js`), `scCamSt`, `scCamNow` (`13-viewer.js`). The same shape (`cam`) is what a lecture file or class pack stores.
+
 ## 8a. What a scene exposes for card drills (card-spec §2a, V2)
 - **State from a `show`:** `{day, view, zoom, cut, layers}` → the engine's `setScene(S, state)` (day eased as §2; `view` from `views` or angles). Labels are off; the stamp, scale bar, gizmo and disclaimers stay — except during a `day` drill, where the stamp reads **Day ? · stage ? · size ?** until it is answered (D-054).
 - **Named views** (`views`, §3) for `rotate` targets; the viewer reports the angle between the live view and a target (camera rotation, so screen roll counts).

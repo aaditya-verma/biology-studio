@@ -155,6 +155,7 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
           <span class="mono sm pl-time" id="plTime">0:00 / ${plFmt(play.duration)}</span></div>
         <div class="row pl-acts">${N?`<button type="button" class="btn" data-pl="replay" aria-keyshortcuts="Shift+ArrowLeft">${esc(E.replay)}</button>`:''}
           ${short||!(vttSrc||fx)?'':`<button type="button" class="btn" data-pl="cc" aria-pressed="${PL.cc}" aria-keyshortcuts="C">${esc(E.cc)}</button>`}
+          ${(play.ideas||[]).length?`<button type="button" class="btn" id="plParts" data-gn="now" aria-haspopup="dialog">${esc(STR.gn.partsB)}</button>`:''}
           <button type="button" class="btn" data-pl="fs" aria-keyshortcuts="F">${esc(E.fs)}</button>
           <button type="button" class="btn" data-pl="fix" aria-expanded="false" aria-controls="plFix">${esc(E.fixB)}</button>
           ${editBtn('play file',ep+' '+cut,fx?CONFIG.player.fixture.replace('%e',ep).replace('%c',cut):CONFIG.player.dir+ep+'/play/'+cut+'-v'+play.version+'.json')}</div>
@@ -303,7 +304,7 @@ function plUi(force){const m=PL.media,play=PL.play;if(!m||!play||!plAlive())retu
   if(r&&document.activeElement!==r){r.value=t;}if(r)r.setAttribute('aria-valuetext',plFmt(t)+' / '+plFmt(play.duration));
   const tm=$('#plTime');if(tm)tm.textContent=plFmt(t)+' / '+plFmt(play.duration);
   plReveal(c=>!m.paused&&t>=c.reveal_at);
-  const k=plIdeaAt(play,t),line=(play.lines||[]).find(l=>t>=l.start&&t<l.end+0.4);
+  gnPillSoon();const k=plIdeaAt(play,t),line=(play.lines||[]).find(l=>t>=l.start&&t<l.end+0.4);
   $$('#plTr [data-l]').forEach(li=>li.classList.toggle('on',!!line&&li.dataset.l===line.id));
   if(k!==PL.lastK){PL.lastK=k;const sd=$('.pl-side'),g0=$('#plTr .pl-grp[data-k="'+k+'"]');if(sd&&g0&&getComputedStyle(sd).overflowY!=='visible')sd.scrollTo({top:Math.max(0,g0.offsetTop-8),behavior:'auto'});}   // the rail keeps the current idea in view (G-Art NIT)
   $$('#plTr .pl-grp').forEach(g=>{const on=+g.dataset.k===k;g.classList.toggle('on',on);const jb=g.querySelector('[data-pl=jump]');if(jb){if(on)jb.setAttribute('aria-current','true');else jb.removeAttribute('aria-current');}});$$('#plStage ~ .pl-ctl .pl-tick,#plCtl .pl-tick').forEach(x=>x.classList.toggle('on',+x.dataset.k<=k));

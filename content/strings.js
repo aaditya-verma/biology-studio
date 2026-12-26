@@ -28,7 +28,7 @@ const STR={
   an:'NMC AN', markT:'Confidence', cardEp:'Card · episode', planned:'planned', mixup:'Common mix-up:', notRight:'— not right.',
   approx:'≈ not yet cited', cited:'cited (X1)', locator:'locator',
   parts:['Part 0 · Orientation','Part 1 · General embryology','Part 2 · Systems-based embryology'],
-  marks:{'✔✔':'book + Tier 1 source agree','✔':'book; no Tier 1 match yet','⚑':'book vs newer evidence — see More','✚':'beyond the book','≈':'not yet cited','ⓘ':'how the app works (guide card)'},
+  marks:{'✔✔':'book + Tier 1 source agree','✔':'book; not fully confirmed by a Tier 1 source','⚑':'book vs newer evidence — see More','✚':'beyond the book','≈':'not yet cited','ⓘ':'how the app works (guide card)'},
   markShort:{'✔✔':'agreed','✔':'book','⚑':'check','✚':'beyond','≈':'uncited','ⓘ':'app'},
   tierShort:t=>'Tier '+t, threadShort:(t,l)=>l?l.split(/[ ,(]/)[0]:'Thread '+t,
   conceptPane:'Concept', noConcept:id=>'No concept '+id+'.', badXt:'Unknown crosstab.', inAll:n=>n+' build on it in all',
@@ -58,18 +58,18 @@ const STR={
     labels:'Labels', cut:'Cut', cutAxis:'Cut direction', cutAxes:{x:'Cross-section',y:'Lengthwise'}, cutAt:'Cut position',
     views:{three:'3/4 view',top:'From the back',side:'From the side',cut:'Face the cut',reset:'Reset'},
     viewsO:{top:'From above',side:'Face the cut'},   // V5b part 2: scenes with no embryo (scene-spec §3 `orient`)
-    zoom:'Zoom', zoomIn:'Zoom in', zoomOut:'Zoom out',
+    zoom:'Zoom', zoomIn:'Zoom in', zoomOut:'Zoom out', camCopy:'Copy a link to this view', camCopied:'Link to this view copied.', thinSay:'Only a slice is shown.', hiddenSay:a=>a.length?' Hidden: '+a.join(', ')+'.':'',
     resetChip:'Reset view', resetT:'Back to the start view (0)', moved:'View moved', resetDone:'View reset',   // VPZ (D-136)
-    hintMouse:'Drag to turn · right-drag or Shift+drag to move · scroll to zoom where you point · double-click to zoom in · hover to name a structure · keys: [ ] day, Space play, arrows turn, Shift+arrows move, + − zoom, 0 reset, L labels, C cut.',
+    hintMouse:'Click a part to see where it is taught · drag to turn · right-drag or Shift+drag to move · scroll to zoom where you point · double-click to zoom in · hover to name a structure · keys: [ ] day, Space play, arrows turn, Shift+arrows move, + − zoom, 0 reset, L labels, C cut.',
     hintMouseLoft:'Drag to turn · right-drag or Shift+drag to move · scroll to zoom where you point · double-click to zoom in · hover to name a structure · keys: [ ] day, Space play, arrows turn, Shift+arrows move, + − zoom, 0 reset, L labels.',   // V5a part 2: a loft scene has no cut (G-A11y)
-    hintTouch:'Drag to turn · pinch to zoom · two fingers to move · double-tap to zoom in (on empty space: reset).',
+    hintTouch:'Tap a part to see where it is taught · drag to turn · pinch to zoom · two fingers to move · double-tap to zoom in (on empty space: reset).',
     gizmo:'Axis key: Cr cranial (head), Cd caudal (tail), D dorsal (back), V ventral (belly), L left, R right of the embryo.',
     gizmoO:o=>'Direction key: '+o.up+' is up, '+o.down.toLowerCase()+' is down.', illus:'size illustrative',   // V5b part 2 (Q9): the scale bar of a structure with no cited size
     axes:{cranial:'Cranial',caudal:'Caudal',dorsal:'Dorsal',ventral:'Ventral',left:'Left',right:'Right'},
     drillT:'Turn it to look closer', turnGroup:'Turn the view', turnShort:'Turn', turn:{l:'Turn left',r:'Turn right',u:'Tilt up',d:'Tilt down'}, dReset:'Start view',
     masked:'Day ? · stage ? · size ?', blend:'shape in between',   /* EDIT (V5e): on days between two far-apart keys, where no stage is claimed */ lost:'The 3D stopped: the browser took back the graphics.', relaunch:'Restart 3D',
     lose:'Lose + restore context (test)', loseOk:'Context dropped — it should redraw in about a second.', loseNo:'This browser cannot simulate it.',
-    mm:m=>(m<0.1?Math.round(m*1000)+' µm':m>=10?(m/10)+' cm':m+' mm'), cardsT:'Cards:', cardsN:n=>n+(n===1?' card':' cards'), marksKey:'Marks: ✔✔ book + Tier 1 source agree · ✔ book, no Tier 1 match yet · ⚑ disagree (logged) · ✚ beyond the book · ≈ not yet cited.',
+    mm:m=>(m<0.1?Math.round(m*1000)+' µm':m>=10?(m/10)+' cm':m+' mm'), cardsT:'Cards:', cardsN:n=>n+(n===1?' card':' cards'), marksKey:'Marks: ✔✔ book + Tier 1 source agree · ✔ book, not fully confirmed by a Tier 1 source · ⚑ disagree (logged) · ✚ beyond the book · ≈ not yet cited.',
     tech:(r,g)=>'three.js r'+r+' · '+g, labelsShown:a=>a.length?'Labels on screen: '+a.join(', ')+'.':'',
     measure:'Measure fps (~30 s)', boxes:'Bounding boxes', measOut:'Measurement results', measHint:'Plays every scene, then adds 50k, 150k and 300k test triangles. Keep the screen on; then Copy and paste the result into the chat.',
     measuring:n=>'Measuring '+n+'…', measStep:(n,t)=>'Step '+n+' of '+t+' — wait for Done', measReady:'Done — Copy now', measStopped:m=>'Stopped early: '+(m==='left'?'you left the scene':m)+' — paste this too.', measDone:'Done — tap Copy and paste this into the chat.',
@@ -264,7 +264,7 @@ const STR={
     moreT:'More', moreN:n=>n+(n===1?' fact':' facts'), moreLead:'Extra depth, newer evidence, and the book’s answer when the card gives a newer one.', sourcesT:'Sources',
     srcBook:b=>'Book: '+b, srcOther:'Checked against', srcApp:'App facts (ⓘ) — no book source. These lines describe how the app works.', srcFacts:n=>'Each fact with its source ('+n+')', srcTier:t=>'Tier '+t,
     hidT:'Card text hidden during the Check', readAgain:'Read again', readAgainHelp:'Reading again ends this run — nothing is scored. Start the Check again after.', runEnded:'Run ended, not scored. The card text is back.', lblOffRun:'3D labels are off during the Check.', showsT:'Where it shows up', termsT:'New terms',
-    marksKey:'Marks: ✔✔ book + Tier 1 source agree · ✔ book, no Tier 1 match yet · ⚑ book vs newer evidence (logged) · ✚ beyond the book · ⓘ how the app works.',
+    marksKey:'Marks: ✔✔ book + Tier 1 source agree · ✔ book, not fully confirmed by a Tier 1 source · ⚑ book vs newer evidence (logged) · ✚ beyond the book · ⓘ how the app works.',
     refL:f=>'Source '+f, factsFor:n=>'Facts behind this line: fact '+n.join(', fact '), rightPlace:'right place', wrongPlace:'wrong place', started:(n,t)=>n+' of '+t+' started', cardRail:'Cards in this part', relatedT:'Related cards', prev:'Previous card', nextCard:'Next card',
     deckT:'Remember deck', deckLead:'Short recall prompts from the cards you have read. Each comes back after 1 day, then 3, then 7 days apart.', due:n=>n+' due', dueNone:'Nothing due today.',
     deckEmpty:'Your deck is empty. Read a card and its prompts join the deck.', nextOn:d=>'Next prompt due '+d+'.', practise:'Practise now anyway',
@@ -478,6 +478,17 @@ const STR={
     mastered:'mastered', cards:'cards', unlocksCap:'concepts unlocked', chEye:'Chapter overview', glance:ch=>ch+' at a glance', sections:'Sections', lessonOf:n=>'Lesson · '+n, contLesson:'Continue lesson', startLesson:'Start lesson',
     cardKind:'Card', openCard:'Open card', open3d:'Open 3D', bookLine:(c,n)=>c+' chapters · '+n+' concepts', byChapter:'Cards by chapter', preview:'Preview', questions:n=>n+(n===1?' question':' questions'), inShort:'In short',
     lsLead:'One lesson per chapter. Nothing is locked.', allDone:'Lesson done', goTo:'Go to it', afterThat:'After that', stepsSr:'steps done'},
+  // graph-aware navigation (GAN, src/js/26-nav.js)
+  gn:{inMap:'Open in the Book map', hereNow:'You are here', pill:'Where am I', day:d=>'day '+d, chapter:'Chapter', section:'Section', sits:'Where this sits', came:'You came from', jumpsT:'Links',
+    needs:'Needs first', needsNone:'Nothing comes before this.', unlocks:'Unlocks', unlocksNone:'Nothing builds on this yet.', due:'Due to recall', recall:(n,k)=>'Recall now · '+(k<n?k+' of '+n:n)+' due', partsAsk:'The parts are listed after this idea’s questions.', recallS:'short questions from cards you have read', more:'More places', until:'Until then, see', dayScenes:'Other 3D scenes on this day', sceneNone:'No named parts on this day.', ixFail:'The list of parts could not be loaded. Check the connection.', tip:'Tap a part of the model to see where it is taught.',
+    alsoT:d=>'Also around day '+d, inCheck:'Links are off during questions. They come back when you finish.',
+    noSt:'This part is not in the index yet.', teach:'The card that teaches it', teachNone:'No card teaches this part yet.', scenes:'Other 3D scenes', days:(a,b)=>a===b?'day '+a:'days '+a+' to '+b, eps:'In an episode',
+    at:(c,t)=>c+' · '+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'), boards:'On a chapter board', stop:n=>'stop '+n, cards:'Named on these cards too', differs:'Books differ', sources:'Sources', filtered:'Filtered:', clear:'Clear',
+    sceneB:'Parts and links', otherDays:'On other days in this scene', pickT:'Which part?', teachMore:'Also taught on', inMore:'in its More section', pending:'Its card is written and will be added soon.', newer:'newer evidence differs from the book', noStT:'Part',
+    when:{day:(a,b)=>a===b?'day '+a:'days '+a+'–'+b, week:(a,b)=>a===b?'week '+a:'weeks '+a+'–'+b, month:(a,b)=>a===b?'month '+a:'months '+a+'–'+b, birth:()=>'at birth'},
+    dbgHit:(ids,l,f)=>'structures: '+(ids||'none')+' · '+l+' links'+(f?' · '+f:''), sceneT:'Parts in this scene', partsB:'Parts in this idea', partsT:'Parts in this idea', partsNone:'No named parts in this idea.',
+    dueRun:(n,k)=>n+' due · '+k+' in this run',
+    markSay:{'✔✔':'book and a Tier 1 source agree','✔':'book; not fully confirmed by a Tier 1 source','⚑':'book and newer evidence differ','✚':'beyond the book','≈':'not cited yet','ⓘ':'about the app'}},
   // errors
   loadFail:'Could not load the book map', drawFail:'Something went wrong drawing this page.'
 };

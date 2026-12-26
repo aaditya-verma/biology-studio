@@ -43,7 +43,7 @@ function mvTabs(cur){return `<div class="seg mv-tabs" role="group" aria-label="$
 /* the part bmRefreshTree() repaints on search / filter (the header — and the search box with its focus — stay) */
 function mvBody(){const r=ROUTE,view=r.v||'chapter';
   if(bmFiltered()){const L=MAPD.C.filter(bmPass),due=mvDue();deskSay(STR.shown(L.length,MAPD.C.length));
-    return `<div class="mv-res"><section class="mv-resl dp" data-pane="canvas" data-few data-key="res ${esc(BM.q+JSON.stringify(BM.F))}" aria-label="${esc(STR.dk.searchShort)}"><p class="sm mut">${esc(STR.shown(L.length,MAPD.C.length))}</p><div class="mv-rows" data-rove="list">${L.length?L.slice(0,200).map(o=>mvRow(o,due)).join(''):`<p class="empty">—</p>`}</div></section>${dPane('inspector','book',STR.mv.detail,dBook(),'dk-insp')}</div>`;}
+    return `<div class="mv-res"><section class="mv-resl dp" data-pane="canvas" data-few data-key="res ${esc(BM.q+JSON.stringify(BM.F))}" aria-label="${esc(STR.dk.searchShort)}">${bmFiltLine()}<p class="sm mut">${esc(STR.shown(L.length,MAPD.C.length))}</p><div class="mv-rows" data-rove="list">${L.length?L.slice(0,200).map(o=>mvRow(o,due)).join(''):`<p class="empty">—</p>`}</div></section>${dPane('inspector','book',STR.mv.detail,dBook(),'dk-insp')}</div>`;}
   if(view==='week')return mvRiver();
   if(view==='layer')return mvBloom('map');
   return mvMosaic();}

@@ -75,7 +75,7 @@ function lnSVPaint(card){const sv=lnSV(card),set=(s,h)=>{const e=$(s);if(e)e.inn
   set('#lnBody',lnBodyHtml(card,lnLevel(card)));if(card.adult)set('#lnAdultP',lnRich(card,card.adult,'adult'));if(card.clinical)set('#lnClinP',lnRich(card,card.clinical,'clin'));
   if(card.misconceptions.length)set('#lnMis',lnMisHtml(card));const mo=$('#lnMore');if(mo)mo.outerHTML=lnMoreHtml(card);set('#lnSrc',lnSrcHtml(card));
   if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');}
-const lnMark=(card,m)=>`<b class="mark" title="${esc(STR.marks[m]||'')}"${m==='✚'&&lnSV(card)==='research'?' aria-hidden="true"':''}>${esc(m)}</b>${m==='✚'&&lnSV(card)==='research'?` <span class="xs src-beyond">${esc(STR.ln.beyond)}</span>`:''}`;
+const lnMark=(card,m)=>`<b class="mark" role="img" aria-label="${esc(STR.gn.markSay[m]||'')}" title="${esc(STR.marks[m]||'')}"${m==='✚'&&lnSV(card)==='research'?' aria-hidden="true"':''}>${esc(m)}</b>${m==='✚'&&lnSV(card)==='research'?` <span class="xs src-beyond">${esc(STR.ln.beyond)}</span>`:''}`;
 const lnFactLi=(card,full)=>f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${full&&appCite(f.cite)==null?citeHtml(f.cite,f.mark):lnCite(card,f.cite,f.mark)}]</span> ${lnMark(card,f.mark)}${f.decision?` <span class="xs mut">${esc(f.decision)}</span>`:''}</li>`;
 
 /* ---------- #cards ---------- */
@@ -409,7 +409,8 @@ function lnRemHtml(card){const ks=(card.remember||[]).map(r=>state.deck[card.id+
   <ul class="ln-rq">${(card.remember||[]).map(r=>`<li><details><summary>${esc(r.q)}</summary><p class="sm">${esc(lnPlain(r.a))}</p></details></li>`).join('')}</ul>`;}
 
 /* partial repaints: the 3D, scroll and focus stay (no full render) */
-function lnPaint(what){const card=LN.open[ROUTE.id];if(ROUTE.name!=='card'||!card)return;
+function lnPaint(what){const card=LN.open[ROUTE.id];if(ROUTE.name!=='card'||!card)return;gnPillSoon();   // the pill drops the day while a Check runs
+ 
   const el={check:'#lnCheck',expl:'#lnExpl',remember:'#lnRem',status:'#lnStatus'}[what],h=$(el);if(!h)return;
   h.innerHTML=what==='check'?lnCheckHtml(card):what==='expl'?lnExplHtml(card):what==='remember'?lnRemHtml(card):lnChip(card.id);
   if(what==='check'){$('#lnCard')?.classList.toggle('ck-on',lnRun(card.id));if(SC.runOff!==lnRun(card.id)){SC.runOff=lnRun(card.id);if(typeof scOverlay==='function')scOverlay();}if(lnLiveQ(card))lnDrillMount(card);else{lnDrillEnd(card);lnPinFit();}lnSnapsFill(card);}
@@ -427,7 +428,7 @@ SCREENS.deck=function(v){
   if(!LN.deck){const due=all.filter(x=>x.due<=Date.now()),nd=lnNextDue();
     v.innerHTML=`<div class="ln-deck"><h1>${esc(STR.ln.deckT)}</h1><p class="mut ln-lead">${esc(STR.ln.deckLead)}</p>
       <section class="card ln-dk">${!all.length?`<p>${esc(STR.ln.deckEmpty)}</p><button type="button" class="btn pri" data-go="cards">${esc(STR.ln.cardsT)}</button>`
-      :due.length?`<p><b>${esc(STR.ln.due(due.length))}</b></p><button type="button" class="btn pri" data-ln="dstart" data-fk="ln-dstart">${esc(STR.ln.deckStart(Math.min(due.length,ROUTE.view==='go'?CONFIG.today.goPrompts:CONFIG.learn.deckSession)))}</button>`
+      :due.length?`<p><b>${esc(STR.gn.dueRun(due.length,Math.min(due.length,ROUTE.view==='go'?CONFIG.today.goPrompts:CONFIG.learn.deckSession)))}</b></p><button type="button" class="btn pri" data-ln="dstart" data-fk="ln-dstart">${esc(STR.ln.deckStart(Math.min(due.length,ROUTE.view==='go'?CONFIG.today.goPrompts:CONFIG.learn.deckSession)))}</button>`
       :`<p>${esc(STR.ln.dueNone)} ${nd?esc(STR.ln.nextOn(lnDayLabel(nd))):''}</p><button type="button" class="btn" data-ln="dstart" data-early="1" data-fk="ln-dstart">${esc(STR.ln.practise)}</button>`}</section></div>`;return;}
   const s=LN.deck;
   if(s.i>=s.q.length){const g=s.got;s.done=true;v.innerHTML=`<div class="ln-deck"><h1>${esc(STR.ln.deckT)}</h1><section class="card ln-dk"><p id="lnDkEnd" tabindex="-1">${esc(STR.ln.deckDone(g,s.n))}${s.early?' '+esc(STR.ln.earlyNote):''}</p>

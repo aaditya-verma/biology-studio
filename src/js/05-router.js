@@ -12,8 +12,36 @@
    Session only (A1): n lives in the browser's history entries, the step names in memory. */
 'use strict';
 let ROUTE={name:'today',raw:'today'};
-const HIST={n:1,names:{},busy:false,push:false};   // busy: a Back/close is in flight (double taps ignored); push: the next unmarked entry is a new step   // n of the current entry; names[n] = route name at that step (this session)
+const HIST={n:1,names:{},pos:{},busy:false,push:false};   // busy: a Back/close is in flight (double taps ignored); push: the next unmarked entry is a new step   // n of the current entry; names[n] = route name at that step (this session)
 const canBack=()=>HIST.n>1;
+/* GAN (MBL 1): exact Back. Each step keeps its scroll place while you are away (memory only, A1); the browser's own guess is off, because pages draw late.
+   posRestore waits for the page to be tall enough, then stops: at the place, after CONFIG.nav2.restoreMs, or at the reader's first touch, wheel or key. */
+function posKeep(){HIST.pos[HIST.n]={raw:ROUTE.raw,y:Math.round(scrollY)};}
+let posStop=null;
+function posRestore(){if(posStop)posStop();const k=HIST.pos[HIST.n];if(!k||k.raw!==ROUTE.raw)return false;
+  const t0=performance.now(),seq=HIST.seq,ev=['wheel','touchstart','pointerdown','keydown'];let on=true,ok=0;
+  posStop=()=>{on=false;posStop=null;ev.forEach(e=>removeEventListener(e,stop,true));};const stop=()=>{if(posStop)posStop();};ev.forEach(e=>addEventListener(e,stop,{capture:true,passive:true}));
+  (function step(){if(!on)return;if(HIST.seq!==seq||performance.now()-t0>CONFIG.nav2.restoreMs){stop();return;}
+    if(Math.abs(scrollY-k.y)>1){scrollTo({top:k.y,behavior:'instant'});ok=0;}else if(++ok>CONFIG.nav2.settleFrames){stop();return;}
+    requestAnimationFrame(step);})();
+  dlog('nav','back to',k.raw,'y',k.y);return true;}
+/* GAN (owner, 26 Dec 2026, for Lecture Studio): a whole 3D view in a scene address — docs/scene-spec.md "Saved view". Pure (91-tests). cam = {az, el, cut:{on,axis,at,slab_mm?}, hide:[layer], show:[layer], see:{layer:opacity}, zoom?, at?:[x,y,z]};
+   a part that is missing or broken is left out, and the scene's own start is used for it. EDIT: limits here = the engine's (14-scene3d.mjs view, setOpacity) and card-check's slab_mm */
+const camN=(s,a,b)=>{const n=s==null||String(s).trim()===''?NaN:+s;return isFinite(n)&&n>=a&&n<=b?n:null;},camR=(n,d)=>String(+(+n).toFixed(d)),camId=s=>/^[a-z][a-z0-9-]{0,39}$/i.test(s);
+function camParse(p){const c={},az=camN(p.get('az'),-3600,3600),el=camN(p.get('el'),-89,89),z=camN(p.get('zoom'),0.35,10);
+  if(az!=null&&el!=null){c.az=camAz(az);c.el=el;}
+  const k=(p.get('cut')||'').split(','),on=k[0]!=='off',q=on?k:k.slice(1),at=camN(q[1],-0.9,0.9),mm=camN(q[2],0.002,0.5);
+  if((q[0]==='x'||q[0]==='y')&&at!=null){c.cut={on,axis:q[0],at};if(mm!=null&&q[0]==='x')c.cut.slab_mm=mm;}else if(!on)c.cut={on:false};
+  for(const w of ['hide','show']){const l=(p.get(w)||'').split(',').filter(camId);if(l.length)c[w]=l;}
+  const see={};(p.get('see')||'').split(',').forEach(s=>{const [i,o]=s.split(':'),v=camN(o,0.05,1);if(camId(i)&&v!=null)see[i]=v;});if(Object.keys(see).length)c.see=see;
+  if(z!=null)c.zoom=z;const t=(p.get('at')||'').split(',').map(x=>camN(x,-50,50));if(t.length===3&&t.every(x=>x!=null))c.at=t;
+  return Object.keys(c).length?c:null;}
+const camAz=a=>{const m=((a%360)+360)%360;return m>180?m-360:m;};
+function camStr(c){if(!c)return '';const k=c.cut,L=l=>l&&l.length?l.join(','):'';
+  return (c.az!=null&&c.el!=null?`&az=${camR(camAz(c.az),1)}&el=${camR(c.el,1)}`:'')
+    +(k?`&cut=${k.on?'':'off'}${k.axis?`${k.on?'':','}${k.axis},${camR(k.at||0,2)}${k.slab_mm?','+camR(k.slab_mm,3):''}`:''}`:'')
+    +(L(c.hide)?'&hide='+L(c.hide):'')+(L(c.show)?'&show='+L(c.show):'')+(c.see&&Object.keys(c.see).length?'&see='+Object.entries(c.see).map(([i,o])=>i+':'+camR(o,2)).join(','):'')
+    +(c.zoom!=null?'&zoom='+camR(c.zoom,2):'')+(c.at?'&at='+c.at.map(x=>camR(x,3)).join(','):'');}
 function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,raw:''};
   let p;try{p=new URLSearchParams(h.replace(/^([a-z]+)$/,'$1='));}catch(_){return {name:CONFIG.home,raw:h,unknown:true};}   // URLSearchParams decodes; a bad escape never throws past here
   const name=[...p.keys()][0]||CONFIG.home,r={name,raw:h};
@@ -23,7 +51,7 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
   if(name==='explore'){r.view=p.get('explore')==='metro'?'metro':'bloom';const nd=p.get('node'),ln=p.get('line');if(r.view==='bloom'&&nd&&/^[a-z]+(\.[a-z]+)?$/.test(nd))r.node=nd;if(r.view==='metro'&&ln&&/^[a-z]+$/.test(ln))r.line=ln;}
   if(name==='map'&&p.get('map')){r.ch=p.get('map');const sc=p.get('sec');if(sc&&/^E\d\d\.\d\d$/.test(sc)&&sc.startsWith(r.ch+'.'))r.sec=sc;}   // SR1: #map=E05&sec=E05.02 opens the chapter at that section (book cites)
   if(name==='concept'){r.id=p.get('concept');r.ch=(r.id||'').slice(0,3);}
-  if(name==='scene'){r.id=p.get('scene')||null;const d=p.get('day');if(r.id&&d!=null&&d!==''&&isFinite(+d))r.day=+d;}
+  if(name==='scene'){r.id=p.get('scene')||null;const d=p.get('day');if(r.id&&d!=null&&d!==''&&isFinite(+d))r.day=+d;if(r.id){const c=camParse(p);if(c)r.cam=c;}}
   if(name==='day'){const d=p.get('day');r.day=isFinite(+d)?+d:null;}
   if(name==='studio'){r.id=p.get('studio')||null;const g=p.get('gate');if(r.id&&g&&Object.hasOwn(CARD_RULES.gates,g))r.gate=g;}
   if(name==='progress'){const v=p.get('progress');r.view=['board','plan','inputs','desk'].includes(v)?v:'map';const fx=p.get('desk');if(r.view==='desk'&&FLAGS.test&&CONFIG.tracker.deskFxs.includes(fx))r.fx=fx;}   // W6: &desk=<demo snapshot> in testing mode only
@@ -49,7 +77,7 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
 function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&sec='+r.sec:''):r.v==='week'?'map&v=week'+(r.wk?'&wk='+r.wk:''):r.v==='layer'?'map&v=layer'+(r.node?'&node='+r.node:''):r.pick?'map&pick='+r.pick:'map';
   case 'explore':return r.view==='metro'?'explore=metro'+(r.line?'&line='+r.line:''):'explore'+(r.node?'&node='+r.node:'');
   case 'res':return 'res='+(r.view||'book')+(r.id?'&id='+r.id:'');case 'concept':return 'concept='+r.id;
-  case 'scene':return r.id?'scene='+r.id+(r.day!=null?'&day='+(Math.abs(r.day-Math.round(r.day))<0.05?Math.round(r.day):(+r.day).toFixed(1)):''):'scene';
+  case 'scene':return r.id?'scene='+r.id+(r.day!=null?'&day='+(Math.abs(r.day-Math.round(r.day))<0.05?Math.round(r.day):(+r.day).toFixed(1)):'')+camStr(r.cam):'scene';
   case 'day':return 'day='+r.day;
   case 'studio':return r.id?'studio='+r.id+(r.gate&&r.gate!=='G-Sci'?'&gate='+r.gate:''):'studio';
   case 'card':return 'card='+r.id+(r.lesson?'&lesson='+r.lesson+(r.step?'&step='+r.step:''):'')+(r.facts?'&facts='+r.facts:'');
@@ -77,6 +105,7 @@ function closeStack(name){if(HIST.busy)return;   // D-084 (3): ✕ closes the wh
   if(k&&HIST.names[HIST.n-k]!==undefined&&HIST.names[HIST.n-k]!==name){HIST.busy=true;setTimeout(()=>{HIST.busy=false;},700);history.go(-k);}else{const u=upOf(ROUTE);if(u)go(u,{replace:true});}}
 const LEAVE={armed:0};
 function routerStart(){
+  try{history.scrollRestoration='manual';}catch(_){}
   const target=location.hash||'#'+CONFIG.home;
   if(!(history.state&&history.state.bs)){history.replaceState({bs:'base',n:0},'','#'+CONFIG.home);history.pushState({bs:'app',n:1},'',target);}
   addEventListener('popstate',e=>{
@@ -89,10 +118,15 @@ function routerStart(){
   addEventListener('hashchange',routeChanged);
   routeChanged();
 }
-function routeChanged(){const prev=ROUTE;ROUTE=parseHash(location.hash);HIST.seq=(HIST.seq|0)+1;   // V5LF: counts every route change (hashchange, replace-go, popstate step) — a render() alone does not
-  const st0=history.state||{bs:'app'},fresh=HIST.push||!history.state;HIST.push=false;HIST.busy=false;   // an unmarked entry reached by Back (pre-v18 history) counts down, a new one up
+function routeChanged(){posKeep();const prev=ROUTE,n0=HIST.n;ROUTE=parseHash(location.hash);HIST.seq=(HIST.seq|0)+1;   // V5LF: counts every route change (hashchange, replace-go, popstate step) — a render() alone does not
+  const st0=history.state||{bs:'app'},fresh=HIST.push||!history.state;HIST.push=false;HIST.busy=false;HIST.fresh=fresh;   // an unmarked entry reached by Back (pre-v18 history) counts down, a new one up
   if(st0.n==null)history.replaceState(Object.assign({},st0,{n:st0.bs==='base'?0:fresh?HIST.n+1:Math.max(1,HIST.n-1)}),'',location.hash||'#'+CONFIG.home);   // every entry is marked: reloads never add a second base; a new step = n + 1
   HIST.n=Math.max(1,history.state.n|0);HIST.names[HIST.n]=ROUTE.name;
   dlog('router',prev.raw,'→',ROUTE.raw);
   if(state&&!['settings','colours','studio','calib','progress','step'].includes(ROUTE.name)){state.last.route=hashOf({...ROUTE,facts:null});stSave();}   // G-Eng SR2: a one-visit view is never kept
-  render(prev||{});}
+  /* GAN: a step that only opens or closes a sheet over the same page never redraws the page under it */
+  const back=HIST.n<n0,sh=typeof gnSync==='function';
+  if(sh&&prev&&prev.raw===ROUTE.raw&&HIST.n!==n0&&gnSync(history.state))return;
+  if(!back)for(const k of Object.keys(HIST.pos))if(+k>=HIST.n)delete HIST.pos[k];   // a new step drops the places ahead of it
+  if(sh&&GN.open)gnHide(true);   // a jump out of a sheet: it closes first, so the new page takes the focus
+  render(prev||{});if(back)posRestore();if(sh)gnSync(history.state);}

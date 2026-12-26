@@ -126,7 +126,7 @@
    "type": "mcq",
    "prompt": "Why must folic acid start before conception to protect the neural tube?",
    "options": [
-    "It takes months to reach the embryo",
+    "The tube closes in the last month, so a long course is needed",
     "The tube seals in the first month, often before pregnancy is known",
     "It only works on the egg",
     "It is harmful later in pregnancy"
@@ -223,8 +223,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "V5c part 2 G-Learn reviewer agent (round 2)",
-   "date": "25 Dec 2026",
+   "agent": "GAN G-Learn reviewer agent",
+   "date": "26 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -248,14 +248,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round 2: neural fold is glossed in the prompt, the rotate prompt no longer gives the view away, and the whole back is in frame on a phone."
+   "notes": "Round 2: the right answer no longer stands out by length; the mix-up (m1) is still tested. E06.01.03 q3 option 1 is the owner's wording."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "V5c part 2 G-Sci reviewer agent (round 2)",
-   "date": "25 Dec 2026",
+   "agent": "GAN G-Sci reviewer agent",
+   "date": "26 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -294,14 +294,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Round 2: other lines identical to HEAD. Reworded q4 and q5 match the scene: tail opening, fold rim, head opening on day 22; head end shut and tail end open on day 25."
+   "notes": "Every option of the reworded question opened in Langman 14e, Moore 10e and Larsen 4e: no wrong option is any book's account; the answer holds in all three. f11 (E06.01.04) checked on the page; its word \"some\" removed."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "V5c part 2 G-Art + G-A11y reviewer agent (round 3)",
-   "date": "25 Dec 2026",
+   "agent": "GAN G-A11y reviewer agent",
+   "date": "26 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -309,7 +309,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Longer prompts wrap cleanly at 125%. Keyboard result from round 1."
+   "notes": "Round 2: each option is one line at 125 % on a phone."
   }
  },
  "log": [
@@ -462,6 +462,31 @@
    "date": "25 Dec 2026",
    "ev": "V5c part 2: Try it = sc-E06.01.02 (day 25) + 3D drill q4 label, q5 rotate; status reviewed → draft, passes cleared (card-spec §5)",
    "by": "Lead engineer · Bio · Build · V5c cards + drills"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "owner guard: q3 option 1 reworded (it sat close to the book’s own advice on when to start folic acid); status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead scientist · Bio · Build · Graph-aware navigation"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass (owner guard rewording)",
+   "by": "Learning designer · GAN G-Learn reviewer agent"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass (owner guard rewording)",
+   "by": "Research librarian · GAN G-Sci reviewer agent"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-A11y pass (owner guard rewording)",
+   "by": "QA & accessibility · GAN G-A11y reviewer agent"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn + G-A11y pass)",
+   "by": "Lead scientist · Bio · Build · Graph-aware navigation"
   }
  ],
  "scene": {

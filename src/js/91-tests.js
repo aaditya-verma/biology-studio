@@ -437,5 +437,33 @@ function appTests(){
     const n=scChips(S,{type:'label',pins:[{at:'a',n:1},{at:'q',n:2}]});t('dock: a pin question shows numbers, not names',n.length===2&&n.every(c=>c.pin&&!/neural|gut/i.test(c.text)),JSON.stringify(n));
     t('dock: two pins on one layer = no chips (it would tell which belong together)',scChips(S,{type:'label',pins:[{at:'q',n:1},{at:'r',n:2}]}).length===0);
     t('dock: names come once it is answered',scChips(S,{type:'label',pins:[{at:'a',n:1}],labels:['x']}).every(c=>c.text==='Neural folds (day 21)'));}
+  // GAN: a whole 3D view in an address (day, angle, cut with its thickness, layers)
+  { const full='scene=sc-X&day=20&az=-90&el=86&cut=x,0,0.02&hide=endo,crest&show=path&see=neural:0.35&zoom=1.35&at=0,0.1,-0.2',P=h=>parseHash('#'+h);
+    t('view: a whole view goes out and comes back the same',hashOf(P(full))===full,hashOf(P(full)));
+    t('view: a cut that is off keeps its thickness',hashOf(P('scene=sc-X&day=22&az=0&el=0&cut=off,x,0,0.02'))==='scene=sc-X&day=22&az=0&el=0&cut=off,x,0,0.02'&&P('scene=sc-X&cut=off,x,0,0.02').cam.cut.slab_mm===0.02);
+    t('view: a day-only address has no view',!P('scene=sc-X&day=20').cam&&hashOf(P('scene=sc-X&day=20'))==='scene=sc-X&day=20');
+    t('view: broken parts are left out',!P('scene=sc-X&az=x&el=5&cut=z,0&hide=<b>&see=a:9&zoom=99&at=1,2').cam);
+    t('view: an angle past half a turn is the same angle',P('scene=sc-X&az=270&el=0').cam.az===-90&&P('scene=sc-X&az=180&el=0').cam.az===180);
+    const S={id:'sc-X',camera:{azimuth_deg:10,elevation_deg:20},cut:{axis:'x',at:0,on:false},parts:[],layers:[{id:'neural'},{id:'endo'},{id:'path',on:false},{id:'dr',on:false,drill:1}]},s=scCamSt(S,P(full).cam);
+    t('view: it sets angle, cut and every layer, and ignores a layer the scene lacks',s.az===-90&&s.el===86&&s.cut.on&&s.cut.slab_mm===0.02&&s.layersOn.endo===false&&s.layersOn.path===true&&s.layersOn.neural===true&&!('crest' in s.layersOn)&&s.opac.neural===0.35&&s.zoomed);
+    const n=scCamNow(S,{...s,tgt:[0,0,0]},false);t('view: what is on screen gives the same view; no zoom unless the reader set one',camStr(n)==='&az=-90&el=86&cut=x,0,0.02&hide=endo&show=path&see=neural:0.35',camStr(n));
+    t('view: missing parts take the scene’s own start',(x=>x.az===10&&x.el===20&&x.cut.on===false&&x.layersOn.endo===true&&!x.zoomed)(scCamSt(S,{hide:['zz']}))); }
+  // GAN graph-aware navigation: which structures a layer or label stands for, when jumps are allowed, safe rows, days in the card's own words
+  { const kd=GI.d,kr=ROUTE,ko=GN.open,st=(name,days)=>({name,teach:[{card:'E05.02.01',facts:['f1']}],cards:[],scenes:[{id:'sc-X',days}],episodes:[],boards:[],differs:[],sources:[]});try{
+      GI.d={structures:{'st.gut':st('Gut',[20,25]),'st.cloaca':st('Cloaca',[24,30])},scenes:{'sc-X':{layers:{a:['st.gut','st.cloaca']},labels:[{layer:'a',text:'Gut tube',ids:['st.gut']},{layer:'a',text:'Cloaca',ids:['st.cloaca']}]}},
+        moments:{S1E99:{general:[{idea:'i1',start:0,ids:['st.gut']},{idea:'i2',start:10,ids:['st.cloaca','st.none']}]}},days:[{days:[29,35],basis:'week',what:'<b>Cord</b>',card:'E08.05.01',ids:[]},{days:[30,30],basis:'day',what:'One day',card:'E07.01.01',ids:[]}]};
+      const L=a=>a.join();
+      t('nav: a label finds its own structure, inside its scene and layer',L(giLabel('sc-X','a','Gut tube'))==='st.gut'&&!giLabel('sc-X','b','Gut tube').length&&!giLabel('sc-Y','a','Gut tube').length);
+      t('nav: a layer that covers several structures gives them all; an unknown one none',L(giLayer('sc-X','a'))==='st.gut,st.cloaca'&&!giLayer('sc-X','zz').length&&giOf('constructor')===null&&giOf('nope')===null);
+      ROUTE=parseHash('#deck');t('nav: no jumps while a question is open',!gnMay()&&Object.keys(GN.kinds).every(k=>{const b=gnBody({k,id:k==='concept'?'E05.02.01':'st.gut'});return !/data-(go|gn|gnback)=/.test(b.h)&&!/Gut|Notochord/.test(b.t);}));
+      ROUTE=parseHash('#map=E06');t('nav: … and jumps are back outside it',gnMay()&&/data-go="card=E05.02.01"/.test(GN.kinds.st.html('st.gut'))&&(GN.kinds.pick.html('st.gut,st.cloaca,st.none').match(/data-gn=/g)||[]).length===2);
+      t('nav: a row for the page you are on is not a jump',!/data-go/.test(gnRow('map=E06','x'))&&/data-go="map=E05"/.test(gnRow('map=E05','x')));
+      t('nav: names and texts from data are made safe',!/<img/.test(gnRow('map=E05','<img src=x>','<img src=y>'))&&!/<b>Cord/.test(gnDayHtml(30)));
+      t('nav: also on this day: the narrowest row first; a week stays a week, never a day',gnChanges(30).map(r=>r.what)[0]==='One day'&&gnWhen({basis:'week',days:[29,35]})==='week 5'&&gnWhen({basis:'month',days:[61,90]})==='month 3'&&gnWhen({basis:'day',days:[17,17]})==='day 17'&&gnWhen({basis:'birth',days:[266,266]})==='at birth'&&!gnChanges(36).length,gnWhen({basis:'week',days:[29,35]}));
+      { const P=gnSceneParts({id:'sc-X'},22);t('nav: the parts list puts what is on screen first, each structure once',L(P.now)==='st.gut'&&L(P.other.map(x=>x.id))==='st.cloaca'); }
+      { const P={ideas:[{id:'i1',start:0},{id:'i2',start:10}]},n=x=>L(gnPartsNow('S1E99','general',P,x));t('nav: the player lists the parts of the idea on screen',n(5)==='st.gut'&&n(12)==='st.cloaca'&&!gnPartsNow('S1E99','short',P,5).length); }
+      { const P={ideas:[{id:'i1',start:0,end:10},{id:'i2',start:10,end:20}],checks:[{line:'G1',at:6}]},no=new Set();t('nav: the player lists no parts before the idea’s questions are answered',gnAsk(P,2,no)&&gnAsk(P,8,no)&&!gnAsk(P,8,new Set(['G1']))&&!gnAsk(P,12,no)); }
+    }finally{GI.d=kd;ROUTE=kr;GN.open=ko;}
+    t('nav: every sheet kind has a title, a body and words',['concept','trail','st','pick','scene','now'].every(k=>GN.kinds[k]&&typeof GN.kinds[k].title==='function'&&typeof GN.kinds[k].html==='function')); }
   dlog('test',out.filter(x=>!x.ok).length+' failed of '+out.length);return out;
 }
