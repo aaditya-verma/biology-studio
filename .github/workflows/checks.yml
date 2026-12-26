@@ -93,6 +93,10 @@ jobs:
         run: |
           python tools/render-queue/rq.py --selftest
           python tools/render-queue/page.py --page-check
+      - name: GPU runner (GNQ) — health rules, switch, ready list, the real queue code with a stand-in renderer; its panel on every layout size
+        run: |
+          python tools/gpu-night/night.py --selftest
+          python tools/gpu-night/panel.py --page-check
       - name: App timeline (LTT) — app-timeline.json check, state-rule selftest, page on every layout size
         run: |
           python tools/live/timeline.py --check

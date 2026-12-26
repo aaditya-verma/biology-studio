@@ -53,6 +53,10 @@ try:
     cowork, _cowork_err = sibling("cowork"), ""
 except Exception as _e:   # noqa: BLE001 — How far along must draw without it
     cowork, _cowork_err = None, type(_e).__name__
+try:      # the GPU lane panel (GNQ); its data is written by tools/gpu-night/night.py
+    gpu_night, _gpu_err = sibling("../gpu-night/panel"), ""
+except Exception as _e:   # noqa: BLE001
+    gpu_night, _gpu_err = None, type(_e).__name__
 
 
 # ---- reading ---------------------------------------------------------------------------------------------------------
@@ -671,8 +675,13 @@ def ticker_parts(state=None, act=None, schedule=None):
         body = panel(m)
     # the Cowork lane (TCL) comes in through the same two places, so the status page's own file needs no second hook
     lane, lane_line = cowork.ticker_parts(ROOT) if cowork else (f'<section class="card"><h2>Cowork lane</h2><p>&mdash; not drawn ({esc(_cowork_err)})</p></section>', "")
+    home = cowork.find_home(ROOT) if cowork else None
+    if gpu_night and home:
+        gpu, gpu_line = gpu_night.ticker_parts(home)
+    else:
+        gpu, gpu_line = (f'<section class="card"><h2>GPU lane</h2><p>&mdash; not drawn ({esc(_gpu_err)})</p></section>', "") if home else ("", "")
     pct = lambda n: fmt(n["pct"]) if n else "—"
-    return {"progress": lane + body, "progress_line": lane_line + f'<p class="pg"><a class="pg-jump" href="#pg-h">How far along: <b>{pct(m["overall"])}</b> · your inputs <b>{pct(m["inputs"])}</b></a></p>'}
+    return {"progress": gpu + lane + body, "progress_line": gpu_line + lane_line + f'<p class="pg"><a class="pg-jump" href="#pg-h">How far along: <b>{pct(m["overall"])}</b> · your inputs <b>{pct(m["inputs"])}</b></a></p>'}
 
 
 # ---- the ticker hook -------------------------------------------------------------------------------------------------
