@@ -2617,6 +2617,7 @@
    "prompt": null,
    "log": "build-log 26 Dec 2026 · GNQ (D-170)",
    "todo": [
+    "GNQ: fix handed to S1E11 port (handoff\\gnq-fix)",
     "Later, needs the owner's yes: rq.py (owner-locked) can only stop after a piece or at once; a stop after exactly one frame needs a change there",
     "Later: S1E08 builders body and pot into tools/look-dev (lock lane), then its other 15 drafts render by themselves",
     "Not tested with real Blender: with the Claude app, Chrome and other chats open, 0.7 to 6.5 GB of the 15.7 GB was free all evening, so the 6 GB limit (8 GB to start) held every render back. The first real run is the test: read the 07:00 summary (memory, heat pauses, Blender's own memory for ram_start_gb)",

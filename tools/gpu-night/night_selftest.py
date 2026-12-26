@@ -309,13 +309,19 @@ def main():
     chk("an open GPU run is seen", P.gpu_chat(doc) == "S1E02V" and P.gpu_chat({"steps": [row("A", runs=[{"start": "x", "end": "y"}])]}) is None)
     chk("job kinds: scenes = drafts, with a final voice also gate stills; render = stills and finals, only with the voice",
         [[j["kind"] + ("*" if j.get("preview") else "") for j in P.wanted(*a)] for a in (("V", None), ("V", "t"), ("R", None), ("R", "t"))] == [["draft"], ["draft", "still"], [], ["still", "final"]])
-    # ---- the real episode data of this repo, an empty queue: twice, then with everything rendered
+    # ---- the real shots of this repo with a pinned plan (never the live steps: a chat that opens or closes one must not turn this red), an empty queue: twice, then with everything rendered
+    live = json.loads((P.ROOT / "studio-docs/build/steps.json").read_text(encoding="utf-8"))
+    pin = {"steps": [{**next(s for s in live["steps"] if s["id"] == "S1E08V"), "status": "planned", "needs": [], "inputs": [], "runs": []}]}
     home = Path(tempfile.mkdtemp(prefix="gpu-night-plan-"))
-    a = P.make(home, add=True)
+    inbox = lambda: len(list((home / "render-queue/inbox").glob("*.json")))      # noqa: E731
+    chk("the repo's own plan reads as it is now, whoever works", isinstance(P.text(P.make(home)), str) and P.make(home)["gpu_chat"] == P.gpu_chat(live))
+    b = P.make(home, add=True, doc={"steps": [*pin["steps"], row("S1E11V", "in progress", runs=[{"start": "x"}])]})
+    chk("a chat with an open GPU run: its step is named and nothing goes into the inbox", b["gpu_chat"] == "S1E11V" and b["todo"] and inbox() == 0)
+    a = P.make(home, add=True, doc=pin)
     n = len(list((home / "render-queue/inbox").glob("*.json"))) if (home / "render-queue/inbox").exists() else 0
     new = [j for s in a["ready"] for j in s["jobs"] if j["state"] == "new"]
     chk(f"plan on the repo's own data: {len(new)} new job(s), each one file in the inbox", n == len(new))
-    P.make(home, add=True)
+    P.make(home, add=True, doc=pin)
     chk("a second plan before the queue has read them puts nothing in twice", not n or len(list((home / "render-queue/inbox").glob("*.json"))) == n)
     SH = P.K.load_shots(P.ROOT / "tools/look-dev/shots.py")
     jobs = {}
@@ -325,14 +331,14 @@ def main():
     if jobs:
         one = next(iter(jobs))
         P.Q.jwrite(home / "render-queue/state.json", {"spec": 1, "jobs": jobs, "now": {}, "refused": []})
-        chk("unchanged shots are skipped", P.make(home)["todo"] == [])
+        chk("unchanged shots are skipped", P.make(home, doc=pin)["todo"] == [])
         own = {**jobs, "mine": {**jobs[one], "id": "mine"}}
         own.pop(one)
         P.Q.jwrite(home / "render-queue/state.json", {"spec": 1, "jobs": own, "now": {}, "refused": []})
-        chk("a job under a chat's own id counts as the same shot", P.make(home)["todo"] == [])
+        chk("a job under a chat's own id counts as the same shot", P.make(home, doc=pin)["todo"] == [])
         jobs[one]["frame_key"] = "other"
         P.Q.jwrite(home / "render-queue/state.json", {"spec": 1, "jobs": jobs, "now": {}, "refused": []})
-        chk("only the changed shot renders again", P.make(home)["todo"] == [one])
+        chk("only the changed shot renders again", P.make(home, doc=pin)["todo"] == [one])
         st = P.Q.Store(home)
         ep = jobs[one]["episode"]
         step = next(s for s in a["ready"] if s["episode"] == ep)
@@ -348,7 +354,7 @@ def main():
             P.voice = real
         jobs[one].update(status="parked", why="Blender exit 1")
         P.Q.jwrite(home / "render-queue/state.json", {"spec": 1, "jobs": jobs, "now": {}, "refused": []})
-        chk("a shot that failed twice is not tried every night", P.make(home)["todo"] == [])
+        chk("a shot that failed twice is not tried every night", P.make(home, doc=pin)["todo"] == [])
     # ---- the real render queue with its stand-in renderer: start, stop within seconds, go on, finish (needs ffmpeg)
     if new:
         jobs = {k: v for k, v in list(jobs.items())[:1]}

@@ -148,8 +148,9 @@ def episode_hours(state):
     return round(sum(tot.values()) / len(tot), 1) if tot else None
 
 
-def make(home, add=False, only=None, root=ROOT, shots_py=None):
-    doc = json.loads((root / "studio-docs/build/steps.json").read_text(encoding="utf-8"))
+def make(home, add=False, only=None, root=ROOT, shots_py=None, doc=None):
+    """doc: a plan other than the repo's own steps.json (the selftest pins one, so no chat's row can turn it red)."""
+    doc = doc or json.loads((root / "studio-docs/build/steps.json").read_text(encoding="utf-8"))
     st = Q.Store(home)
     state = st.load()
     eps = {p.parent.name for p in (root / "content/E/episodes").glob("*/render.json")}
