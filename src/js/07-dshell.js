@@ -43,11 +43,15 @@ let sayT=0;function deskSay(t){let p=$('#dkSay');if(!p){p=document.createElement
 
 /* ---------- one search (Ctrl K · /): types anywhere, results in the map's canvas ---------- */
 function cmdSearchWire(){const q=$('#cmdq');if(!q)return;deskSay('');
+  if(isDesk()&&q.value)BM.q=BM.early=q.value;   // SFB: typed while the app was still loading (nothing listened yet): keep it, never wipe it at the first draw
   q.placeholder=STR.dk.searchShort;q.setAttribute('aria-label',STR.searchLabel);$('#cmdqi').innerHTML=icon('search',18);
   const ph=()=>{q.placeholder=DEV.tier==='d-l'?STR.searchLabel:STR.dk.searchShort;};onTier(ph);ph();
   q.addEventListener('input',()=>{BM.q=q.value;
     if(ROUTE.name==='map'&&!ROUTE.ch)bmRefreshTree();else if(BM.q.trim())go('map');});   // render() leaves focus in the search box (06-shell.js)
   q.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key==='ArrowDown')&&BM.q.trim()){const b=$v('#view .mv-body .mv-row');if(b){e.preventDefault();b.focus();}}});}
+/* SFB: right after the first draw: words typed before the app listened open their results, as typing does */
+function cmdSearchLate(){if(BM.early){BM.q=BM.early;BM.early='';}   // the first draw clears it when the box has lost focus
+  if(isDesk()&&BM.q.trim()&&!(ROUTE.name==='map'&&!ROUTE.ch))go('map');}
 function cmdSearchGo(){const q=$('#cmdq');if(q){q.focus();q.select();}}
 
 /* ---------- sidebar: collapsed or labelled, remembered on this device (localStorage, never in state — A1) ---------- */

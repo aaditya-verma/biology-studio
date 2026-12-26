@@ -10,7 +10,7 @@ const STR={
   navShort:{today:'Your plan for today',res:'Book, papers, codes',cards:'Read, check, remember',map:'Every concept',scene:'Turn, scrub, slice',settings:'Theme, backup, colours',studio:'Draft + review cards',progress:'Steps and blockers',review:'Check the science'},   // D-087: one line under a More tile
   moreBelow:'More ↓', dockFold:'Fold the Back button away', dockOpen:'Show the Back button', newMark:'new',
   more:'More', moreT:'More places', searchGo:'Search the book map', closePanel:'Close — back to where you were',   // U2 shell (D-077, D-084)
-  testFlag:'Testing mode — nothing is saved', testShort:'test',
+  testFlag:'Testing mode — nothing is saved', testShort:'test', dbgBox:'Debug details',
   // Today
   todayTitle:'Today',
   todayLead:'Short on time? On the go takes up to 5 minutes. Have a while? Study continues your lesson. Read a card and its prompts join your Remember deck: they come back after 1 day, then 3, then every 7.',
@@ -253,7 +253,7 @@ const STR={
       beside:'Use the 3D for this question — turn it to look closer.', target:'Target view', targetAlt:t=>'Target view: '+t, checkView:'Check my view',
       words:'Answer in words instead', useView:'Use the 3D instead', wordsQ:'In words: which view is the target?', offBy:(d,t)=>'Your view was '+d+'° from the target (within '+t+'° counts).',
       showTarget:'Show the target view', dayOpt:d=>'Day '+d, pinIs:n=>'Pin '+n+' is', choose:'Choose…', checkLabels:'Check the labels', pinRight:(n,t)=>'Pin '+n+': '+t,
-      checkAll:'Check the answers', bar:t=>`bar = ${t}`,framesHint:'Put the pictures in the order it happens: move each up or down.', noPic:'(3D off — use the description)', loadingPic:'Drawing the picture…'},
+      checkAll:'Check the answers', bar:t=>`bar = ${t}`,framesHint:'Put the pictures in the order it happens: move each up or down. Tap a picture to see it larger.', zoom:p=>'Enlarge '+p, zoomPick:'Which picture', zoomIn:'Magnify', zoomOut:'Magnify less', zoomAt:n=>n+'× larger', zoomView:'The picture. When it is magnified, scroll to look around.', noPic:'(3D off — use the description)', loadingPic:'Drawing the picture…'},
     orderHint:'Move each item up or down, then check the order.', up:t=>'Move up: '+t, down:t=>'Move down: '+t, checkOrder:'Check the order', rightOrder:'The right order:',
     passed:(r,n)=>'Passed — '+r+' of '+n+'. This card is now Understood.', failed:(r,n)=>r+' of '+n+' right. Read the card again, then retry.', passedBefore:'You passed this Check before.',
     explT:'Can you explain it?', explLead:'Without looking at the card, explain the objective out loud in two or three sentences. Then compare.', explNeed:'Pass the Check first.',
@@ -444,7 +444,7 @@ const STR={
   // edit hook dialog
   editT:'Edit this', editChat:'Paste into a new chat named', copy:'Copy prompt', copied:'Copied.', copyFail:'Select the text and copy it by hand.',
   // L3 episode player (D-107, D-127; src/js/23-player.js) — EDIT: words only
-  player:{title:'Lessons', loading:'Loading the episode…', soonT:'This episode is still being made.', soonLead:'The video is being rendered and checked. It shows here once it is published.', toLessons:'Back to Lessons',
+  player:{title:'Lessons', epT:'Episode', loading:'Loading the episode…', soonT:'This episode is still being made.', soonLead:'The video is being rendered and checked. It shows here once it is published.', toLessons:'Back to Lessons',
     cuts:{lesson:'MBBS Lesson',general:'General',short:'Short'}, cutL:'Version', paceL:'Pace', pace:{ideas:'Study pace',watch:'Watch'},
     paceHint:{ideas:'Pauses after each idea so you can think.',watch:'Plays straight through.'},
     paceSetT:'Episode pace', paceSet:{def:'Default',ideas:'Study pace',watch:'Watch'}, paceSetHint:'Default: Study pace for Lessons (it pauses after each idea), Watch for Shorts.',
@@ -465,7 +465,7 @@ const STR={
     // Watch entry on Today + Learn (WEN)
     entry:{t:'Watch', cuts:{lesson:'Lesson',general:'General',short:'Short'}, row:ep=>`${ep} · Watch`, group:(ep,t)=>`Watch ${ep}${t?': '+t:''}`, btnL:(c,ep,t)=>`${c}: watch ${ep}${t?' '+t:''}`},
     // End of a video (S1E03L, D-153): Up next in release order; never starts by itself
-    end:{done:(ep,c)=>`${ep} · ${c} finished`, next:t=>`Up next: ${t}`, watch:(c,ep)=>`Watch ${ep} · ${c} ▸`, last:'That was the newest episode', lastLead:'The next episode is still being made.',
+    end:{done:(ep,c)=>`${ep} · ${c} finished`, next:t=>`Up next: ${t}`, watch:(c,t)=>`Watch ${t} · ${c} ▸`, last:'That was the newest episode', lastLead:'The next episode is still being made.',
       full:'Now the full episode', fullLead:'The same story, slower, with questions to try.', fullB:c=>`Watch the full episode (${c}) ▸`, then:t=>`After that: ${t}`, again:'Watch again ↺', card:'Check yourself', cardL:'Check yourself: open this episode’s main card',
       live:(ep,h)=>`${ep} finished. ${h?h+'. ':''}The buttons are below the video.`},
     vidName:(t,c)=>`${t}, ${c} video`,

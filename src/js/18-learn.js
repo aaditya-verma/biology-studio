@@ -270,14 +270,38 @@ function lnDrillEnd(card){if(!SC.drill&&!LN.keep)return;SC.drill=null;SC.pinFocu
 function lnSnapsFill(card,tries=0){const imgs=$$('#lnCheck img[data-snap]:not([src])');if(!imgs.length)return;const S=SC.loaded[card.scene.id],ck=LN.ck[card.id];
   if(SC.engErr||!S||!ck){imgs.forEach(i=>{const f=i.closest('figure');if(f)f.classList.add('nopic');});return;}
   if(!SC.eng||SC.cur!==S.id||!SC.ready||SC.eng.lost()){if(tries<60)setTimeout(()=>{if(ROUTE.name==='card'&&ROUTE.id===card.id)lnSnapsFill(card,tries+1);},250);else imgs.forEach(i=>i.closest('figure')?.classList.add('nopic'));return;}   // gave up: the text alternative shows (G-Eng)
-  const q=card.checks[ck.i],W=CONFIG.viewer.still.w,H=CONFIG.viewer.still.h;
-  let cap='';const deco=(g,i)=>{const C=CONFIG.viewer.scaleSteps,nice=C.filter(m=>m*i.pxPerMm<=i.w*0.3).pop()||C[0],t=i.illus?STR.vw.illus:STR.vw.mm(nice),L=Math.round(i.illus?100:nice*i.pxPerMm);cap=i.illus?'':t;   // V5b part 2 (Q9): no cited size → words, no number
-    g.fillStyle='rgba(20,22,26,.85)';g.fillRect(i.w-L-26,i.h-36,L+18,28);g.strokeStyle='#fff';g.lineWidth=2;if(!i.illus){g.beginPath();g.moveTo(i.w-L-17,i.h-14);g.lineTo(i.w-17,i.h-14);g.stroke();}
-    g.fillStyle='#fff';g.font='600 12px system-ui,sans-serif';g.textAlign='right';g.fillText(t,i.w-17,i.h-19);};
-  for(const img of imgs){const k=img.dataset.snap,sh=k==='t'?{...q.show,view:q.target}:k[0]==='f'?q.options[+k.slice(1)].show:q.items[+k.slice(1)].show;
-    const st=lnShowState(S,sh),key=S.id+'|'+JSON.stringify(st);
-    if(!LN.snap[key]){const r=SC.eng.snapshot(st,W,H,deco);if(!r){img.closest('figure')?.classList.add('nopic');continue;}LN.snap[key]={url:r.url,cap};}
-    img.src=LN.snap[key].url;if(k[0]==='i'&&LN.snap[key].cap){const c=img.closest('figure')?.querySelector('figcaption');if(c)c.textContent+=' · '+STR.ln.dr.bar(LN.snap[key].cap);}}}   // V5e part 2 (G-A11y): sorting pictures can turn on size, so the scale bar's value is also real text (grows with text size)
+  for(const img of imgs){const k=img.dataset.snap,r=lnStill(card,k,CONFIG.viewer.still);if(!r){img.closest('figure')?.classList.add('nopic');continue;}
+    img.src=r.url;if(k[0]==='i'&&r.cap){const c=img.closest('figure')?.querySelector('figcaption');if(c)c.textContent+=' · '+STR.ln.dr.bar(r.cap);}}}   // V5e part 2 (G-A11y): sorting pictures can turn on size, so the scale bar's value is also real text (grows with text size)
+/* one still of the open question (k: f<n> a frame · i<n> an item · t the rotate target) → {url, cap}; null = the engine can't draw it. The small size is kept, a larger one is drawn when asked */
+function lnStill(card,k,size){const S=SC.loaded[card.scene.id],ck=LN.ck[card.id],q=ck&&card.checks[ck.i],W=size.w,H=size.h;if(!S||!q||!SC.eng||SC.cur!==S.id||SC.eng.lost())return null;
+  let cap='';const deco=(g,i)=>{const C=CONFIG.viewer.scaleSteps,nice=C.filter(m=>m*i.pxPerMm<=i.w*0.3).pop()||C[0],t=i.illus?STR.vw.illus:STR.vw.mm(nice),u=i.w/360,L=Math.round(i.illus?100*u:nice*i.pxPerMm);cap=i.illus?'':t;   // V5b part 2 (Q9): no cited size → words, no number
+    g.fillStyle='rgba(20,22,26,.85)';g.fillRect(i.w-L-26*u,i.h-36*u,L+18*u,28*u);g.strokeStyle='#fff';g.lineWidth=2*u;if(!i.illus){g.beginPath();g.moveTo(i.w-L-17*u,i.h-14*u);g.lineTo(i.w-17*u,i.h-14*u);g.stroke();}
+    g.fillStyle='#fff';g.font='600 '+12*u+'px system-ui,sans-serif';g.textAlign='right';g.fillText(t,i.w-17*u,i.h-19*u);};   // u: the bar grows with the still, so it reads the same at every size
+  const sh=k==='t'?{...q.show,view:q.target}:k[0]==='f'?q.options[+k.slice(1)].show:q.items[+k.slice(1)].show;
+  const st=lnShowState(S,sh),key=S.id+'|'+JSON.stringify(st);if(size===CONFIG.viewer.still&&LN.snap[key])return LN.snap[key];
+  const r=SC.eng.snapshot(st,W,H,deco),o=r&&{url:r.url,cap};if(o&&size===CONFIG.viewer.still)LN.snap[key]=o;return o||null;}
+/* SFB: tap a picture (order the frames, which is it) → the same still, drawn larger, in a dialog; the other pictures are one tap away, so two of them can be told
+   apart. Nothing here gives the answer: the names and their order are the question's own (A, B, C) and the words are the picture's text alternative. */
+function lnZoom(card,k){const src=$$('#lnCheck img[data-snap]').filter(i=>i.dataset.snap!=='t'&&i.getAttribute('src'));if(!src.length)return;
+  const L=src.map(i=>({k:i.dataset.snap,n:i.closest('figure').dataset.n,alt:i.alt,src:i.src})).sort((a,b)=>a.n.localeCompare(b.n));
+  let d=$('#lnZoom');if(!d){d=document.createElement('dialog');d.id='lnZoom';d.className='ln-zoom';d.setAttribute('aria-labelledby','lnZoomT');document.body.appendChild(d);
+    d.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){d._show(b.dataset.z);return;}const m=e.target.closest('[data-zm]');if(m){d._mag(+m.dataset.zm);return;}
+      if(e.target.id==='lnZoomI'){const r=e.target.getBoundingClientRect();d._mag(0,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);return;}
+      if(e.target===d||e.target.closest('[data-zx]'))d.close();});
+    d.addEventListener('close',()=>{const b=$(`#lnCheck [data-ln="zoom"][data-k="${d._k}"]`);if(b)b.focus();});}   // back on the picture you last looked at
+  d.innerHTML=`<div class="grip" aria-hidden="true"><span></span></div><div class="ln-zoomh"><h2 id="lnZoomT"></h2><p class="xs mut" id="lnZoomB"></p><p class="sr" id="lnZoomS" role="status"></p></div><div class="ln-zoomw" id="lnZoomW" role="group" aria-label="${esc(STR.ln.dr.zoomView)}"><img id="lnZoomI" alt=""></div><div class="row"><div class="seg" role="group" aria-label="${esc(STR.ln.dr.zoomPick)}">${L.map(x=>`<button type="button" data-z="${x.k}">${esc(x.n)}</button>`).join('')}</div><span class="row ln-zoomm"><button type="button" class="btn icon" data-zm="-1" aria-label="${esc(STR.ln.dr.zoomOut)}">−</button><button type="button" class="btn icon" data-zm="1" aria-label="${esc(STR.ln.dr.zoomIn)}">+</button></span><span class="sp"></span><button type="button" class="btn" data-zx>${esc(STR.close)}</button></div>`;
+  /* magnify (Z = step): drawn once per picture and size; the spot you look at stays when you switch picture, so two pictures can be compared there */
+  const V=CONFIG.viewer,N=V.zoomSteps,got={},w=$('#lnZoomW');let Z=0;
+  const draw=x=>{const s=Z?V.zoomBig:V.zoomStill,g=x.k+s.w;return got[g]||(got[g]=(lnStill(card,x.k,s)||{}).url)||x.src;};   // the engine is gone (context lost) → the small still, enlarged
+  const mark=()=>{w.style.setProperty('--z',N[Z]);w.classList.toggle('on',Z>0);if(Z)w.tabIndex=0;else w.removeAttribute('tabindex');$$('[data-zm]',d).forEach(b=>b.setAttribute('aria-disabled',+b.dataset.zm<0?Z===0:Z===N.length-1));};mark();
+  d._mag=(by,fx,fy)=>{const o=N[Z],n=by?Math.max(0,Math.min(N.length-1,Z+by)):(Z+1)%N.length;   // by 0 = a tap: the next step, there; after the last, the whole picture
+    if(fx==null){fx=(w.scrollLeft+w.clientWidth/2)/(w.clientWidth*o);fy=(w.scrollTop+w.clientHeight/2)/(w.clientHeight*o);}
+    Z=n;mark();$('#lnZoomI').src=draw(L.find(q=>q.k===d._k));w.scrollLeft=fx*w.clientWidth*N[Z]-w.clientWidth/2;w.scrollTop=fy*w.clientHeight*N[Z]-w.clientHeight/2;$('#lnZoomS').textContent=STR.ln.dr.zoomAt(N[Z]);W0=w.clientWidth;};
+  let W0=w.clientWidth;new ResizeObserver(()=>{const W=w.clientWidth;if(!W)return;if(W0&&W!==W0&&Z){const f=W/W0;w.scrollLeft=(w.scrollLeft+W0/2)*f-W/2;w.scrollTop=(w.scrollTop+W0/3)*f-W/3;}W0=W;}).observe(w);   // turned while magnified: the same spot stays in the middle (3:2, so half the height = a third of the width)
+  d._show=k=>{const x=L.find(q=>q.k===k)||L[0],im=$('#lnZoomI');d._k=x.k;$('#lnZoomT').textContent=x.n;$('#lnZoomS').textContent='';const c=x.k[0]==='i'&&(lnStill(card,x.k,V.still)||{}).cap;$('#lnZoomB').textContent=c?STR.ln.dr.bar(c):'';im.src=draw(x);im.alt=x.alt;
+    $$('[data-z]',d).forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===x.k));};
+  d._show(k);if(!d.open)d.showModal();const b=$(`[data-z="${d._k}"]`,d);if(b)b.focus();d.scrollTop=0;dlog('learn','picture larger',card.id,k);}
+addEventListener('hashchange',()=>{const d=$('#lnZoom');if(d&&d.open)d.close();});   // Back leaves the card: the picture goes with it
 /* one option list (mcq, day, rotate in words) */
 function lnOptsHtml(q,ck,answered,fmt){return `<div class="ln-opts" role="group" aria-labelledby="lnQ">${ck.perm[q.id].map(k=>{const right=k===q.answer,mine=ck.pick===k;
       const mark=answered?(right?' ok':mine?' no':''):'';
@@ -285,7 +309,7 @@ function lnOptsHtml(q,ck,answered,fmt){return `<div class="ln-opts" role="group"
 function lnOrderHtml(q,ck,answered,item,label){const perm=ck.perm[q.id],ord=ck.ord||(ck.ord=perm.slice());
   return `<ol class="ln-order${q.type==='frames'?' ln-frames':''}">${ord.map((k,j)=>`<li>${item(k)}${answered?(ck.pickOk[j]?` <span class="ln-ok" aria-hidden="true">✓</span><span class="sr"> — ${esc(STR.ln.rightPlace)}</span>`:` <span class="ln-x" aria-hidden="true">✗</span><span class="sr"> — ${esc(STR.ln.wrongPlace)}</span>`):`<span class="ln-mv"><button type="button" class="btn icon" data-ln="mv" data-j="${j}" data-d="-1" aria-label="${esc(STR.ln.up(label(k)))}" ${j===0?'disabled':''} data-fk="ln-u${k}">${icon('up',18)}</button><button type="button" class="btn icon ln-dn" data-ln="mv" data-j="${j}" data-d="1" aria-label="${esc(STR.ln.down(label(k)))}" ${j===ord.length-1?'disabled':''} data-fk="ln-d${k}">${icon('up',18)}</button></span>`}</li>`).join('')}</ol>
     ${answered?'':`<button type="button" class="btn pri" data-ln="order" data-fk="ln-order">${esc(STR.ln.checkOrder)}</button>`}`;}
-const lnFig=(snap,alt,cap)=>`<figure class="ln-fig"><img data-snap="${snap}" alt="${esc(alt)}" width="360" height="240"><figcaption class="xs">${esc(cap)}</figcaption><p class="xs ln-nopic">${esc(STR.ln.dr.noPic)} ${esc(alt)}</p></figure>`;
+const lnFig=(snap,alt,cap)=>`<figure class="ln-fig" data-n="${esc(cap)}"><span class="ln-pic"><img data-snap="${snap}" alt="${esc(alt)}" width="480" height="320">${snap==='t'?'':`<button type="button" class="ln-zoomb" data-ln="zoom" data-k="${snap}" data-fk="ln-z${snap}" aria-haspopup="dialog" aria-label="${esc(STR.ln.dr.zoom(cap))}"><i aria-hidden="true">⤢</i></button>`}</span><figcaption class="xs">${esc(cap)}</figcaption><p class="xs ln-nopic">${esc(STR.ln.dr.noPic)} ${esc(alt)}</p></figure>`;
 /* LAT (RULES C13 "Look and act together"): the live stage + the rotate target = one block. One column (phone + tablet portrait): it stands above the question
    and stays pinned under the header while the question and answers scroll (app.css .ln-pinb); two panes: it stays in the drill's body, the stage is in the 3D column. */
 function lnPinHtml(card,q){const D=STR.ln.dr,S=SC.loaded[card.scene.id],t=q.type==='rotate'&&S&&lnView(S,q.target);
@@ -450,6 +474,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!
   if(a==='level'){const l=b.dataset.l;state.settings.level=l;state.settings.t=Date.now();stSave();$('#lnBody').innerHTML=lnBodyHtml(card,l);
     $$('.ln-lv [data-l]').forEach(x=>x.setAttribute('aria-current',x===b));{const h=$('#lnLvH');if(h)h.textContent=lnLvHelp(l);}if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');return;}
   if(['start','pick','mv','order','next','rwords','rcheck','rshow','lcheck','fold','fcheck'].includes(a)){lnCheckAct(card,a,b);return;}
+  if(a==='zoom'){lnZoom(card,b.dataset.k);return;}
   if(a==='reread'){if(!lnRun(card.id))return;dlog('learn','read again — run ended unscored',card.id);delete LN.ck[card.id];lnPaint('check');toast(STR.ln.runEnded);   // D-053: no run counted, answers already given stay logged
     const bd=$('#lnBody');if(bd){bd.scrollIntoView({block:'start',behavior:motionReduced()?'auto':'smooth'});bd.focus({preventScroll:true});}return;}
   if(a==='tochk'){const q=$('#lnQ');if(q){q.setAttribute('tabindex','-1');q.focus();}return;}

@@ -53,7 +53,7 @@
   --lh:1.5; --measure:68ch;
   --gap:12px; --pad:16px; --r:12px; --r-sm:8px;
   --r-card:20px; --r-in:14px; --r-pill:999px; --r-input:12px;   /* EDIT: v2 radii (D-077) */
-  --tap:44px; --rail-w:88px; --bar-h:64px; --top-h:56px; --maxw:1280px;
+  --tap:44px; --rail-w:88px; --bar-h:64px; --top-h0:56px; --dbg-h:0px; --top-h:calc(var(--top-h0) + var(--dbg-h)); --maxw:1280px;
   --shadow:0 1px 2px rgb(20 22 26 / .08),0 2px 8px rgb(20 22 26 / .06);
   /* EDIT: elevation = hairline + soft shadow, no grey borders (D-077) — e1 card · e2 sheet/menu · e3 floating bar/dock */
   --hair:rgb(255 255 255 / .7);
@@ -106,7 +106,7 @@
 
 /* ---------- 1c. Tokens per device class (set on <html> by src/js/03-device.js; §8a) ---------- */
 html.dev-p {--pad:14px;--gap:10px;--fs-h1:1.25rem}
-html.dev-pl{--pad:12px;--gap:10px;--top-h:48px;--rail-w:64px;--fs-h1:1.125rem}
+html.dev-pl{--pad:12px;--gap:10px;--top-h0:48px;--rail-w:64px;--fs-h1:1.125rem}
 html.dev-tp{--pad:20px;--gap:14px;--fs:1.0625rem;--fs-h1:1.5rem}
 html.dev-tl{--pad:20px;--gap:16px;--fs-h1:1.5rem}
 html.dev-d {--pad:24px;--gap:16px;--fs-h1:1.625rem}   /* D-087: desktop rail = the tablet rail (88 px, labels under) */
@@ -252,11 +252,11 @@ html.dev-pl .nav{gap:2px;padding-bottom:4px;overflow-y:auto;scrollbar-width:none
 /* tablet + desktop rail (D-087): logo mark on top, icon-in-pill + label under every item; a short window tightens it and it scrolls instead of squeezing */
 html.dev-tp .nav,html.dev-tl .nav,html.dev-d .nav{padding-top:calc(env(safe-area-inset-top) + 8px);gap:4px;overflow-y:auto;scrollbar-width:none;align-items:stretch}
 html.dev-tp .nav>*,html.dev-tl .nav>*,html.dev-d .nav>*{flex:none}
-html.dev-tp .nav .nlogo,html.dev-tl .nav .nlogo,html.dev-d .nav .nlogo{display:grid;place-items:center;height:calc(var(--top-h) - 8px);margin-bottom:6px}
+html.dev-tp .nav .nlogo,html.dev-tl .nav .nlogo,html.dev-d .nav .nlogo{display:grid;place-items:center;height:calc(var(--top-h0) - 8px);margin-bottom:6px}
 .nav .nlogo img{width:40px;height:40px;border-radius:12px}
 html.dev-tp .nav button,html.dev-tl .nav button,html.dev-d .nav button{gap:3px;padding:6px 0}
 @media (max-height:640px){html.dev-tp .nav,html.dev-tl .nav,html.dev-d .nav{gap:0;padding-top:calc(env(safe-area-inset-top) + 4px)}
-  html.dev-tp .nav .nlogo,html.dev-tl .nav .nlogo,html.dev-d .nav .nlogo{height:calc(var(--top-h) - 12px);margin-bottom:0}
+  html.dev-tp .nav .nlogo,html.dev-tl .nav .nlogo,html.dev-d .nav .nlogo{height:calc(var(--top-h0) - 12px);margin-bottom:0}
   html.dev-tp .nav button,html.dev-tl .nav button,html.dev-d .nav button{gap:1px;padding:3px 0}
   html.dev-tp .nav .nic,html.dev-tl .nav .nic,html.dev-d .nav .nic{height:28px;width:48px}}
 @media (max-height:520px){html.dev-tp .nav .nlogo,html.dev-tl .nav .nlogo,html.dev-d .nav .nlogo{display:none}}
@@ -321,9 +321,13 @@ html.test .edit{display:inline-flex;align-items:center;justify-content:center}
 .banner{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--accent-text);border-radius:var(--r-sm);padding:8px 12px;margin:0 0 var(--gap);font-size:var(--fs-sm)}
 
 /* debug overlay (?debug=…) — never in published output (I5) */
-#dbg{position:fixed;z-index:70;right:calc(8px + env(safe-area-inset-right));top:calc(var(--top-h) + 8px + env(safe-area-inset-top));max-width:min(340px,80vw);
-  background:rgb(10 12 14 / .88);color:#DFF7E6;font:11px/1.45 var(--mono);padding:8px 10px;border-radius:8px;white-space:pre-wrap;cursor:pointer}
-#dbg.min{max-height:1.45em;overflow:hidden;padding:2px 10px;opacity:.85}   /* tap to shrink (T3c note, L1) */
+/* SFB (owner T24): a strip at the foot of the top bar. --dbg-h is part of --top-h, so every pinned or full-height part makes room: it never covers a label, a pin or a question */
+html.dbg-on{--dbg-h:24px} html.dbg-on.dbg-open{--dbg-h:min(30dvh,13rem)}   /* EDIT: folded · unfolded height. Folded stays 24 px at every text size, so it takes no room from a question; unfolded, its text grows */
+html.dbg-on .top{padding-bottom:var(--dbg-h)} html.dbg-on.d-wrap .top{padding-bottom:calc(6px + var(--dbg-h))} html.dbg-on.big-text.dev-d .top{padding-bottom:calc(8px + var(--dbg-h))}
+#dbg{position:absolute;left:0;right:0;bottom:0;height:var(--dbg-h);display:flex;gap:8px;overflow:hidden;background:#0A0C0E;color:#DFF7E6;cursor:pointer;padding:0 calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left))}
+#dbgB{flex:none;width:24px;height:24px;padding:0;border:0;background:none;color:inherit;font:700 min(var(--fs-xs),16px)/1 var(--mono);cursor:pointer} #dbg :focus-visible{outline:2px solid #DFF7E6;outline-offset:-3px}
+#dbgT{flex:1 1 auto;min-width:0;margin:0;font:min(var(--fs-min),15px)/24px var(--mono);white-space:pre;overflow:hidden;text-overflow:ellipsis}
+html.dbg-open #dbgT{padding:4px 0;font-size:.75rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
 html.dbg-boxes *{outline:1px solid rgb(255 0 120 / .35)}
 
 /* ---------- 5. Today (§8a: 1 col phone · 2 col phone landscape/tablet portrait · rail + 2–3 col tablet landscape · 3 col desktop) ---------- */
@@ -858,7 +862,7 @@ html.dev-d .tr-dk-cols{columns:3}
 .ln-related{margin-top:var(--gap)}   /* U3 (D-087, P5): a snap row of the same-chapter cards — desktop already has the full .ln-rail */
 /* the inline 3D (Try it): stage + compact panel, stacked on every class */
 .vw.inl{grid-template-columns:minmax(0,1fr)!important;gap:0}
-.vw.inl .vw-stage{border-radius:var(--r) var(--r) 0 0;border-bottom:0;height:clamp(220px,40dvh,460px)}
+.vw.inl .vw-stage{border-radius:var(--r) var(--r) 0 0;border-bottom:0;height:clamp(220px,40dvh,460px);scroll-margin-top:calc(var(--top-h) + env(safe-area-inset-top))}   /* scroll margin (SFB): brought to the top it stops under the header, not behind it */
 .vw.inl .vw-panel{height:auto!important;overflow:visible;border-radius:0 0 var(--r) var(--r);border-top:0;padding:8px var(--pad) 10px}
 .vw.inl .vw-head{gap:8px;align-items:center}
 .vw.inl .vw-it{font-size:var(--fs);margin:0}
@@ -896,7 +900,7 @@ html.dev-pl .ln-media:has(.ln-try.drill) .ln-watch,html.dev-pl .ln-try.drill>.ro
 .ln-fig.nopic img{display:none}
 .ln-fig.nopic .ln-nopic{display:block}
 .ln-frames li{align-items:center}
-.ln-frames .ln-fig{flex:1 1 auto;max-width:240px}
+.ln-frames .ln-fig{flex:1 1 auto;min-width:0}
 .ln-pins{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
 .ln-pin{display:flex;align-items:center;gap:8px;flex-wrap:wrap} html.dev-pl:not(.big-text) .ln-pin{gap:6px} html.dev-pl:not(.big-text) .ln-pin>:not(select){flex:none} html.dev-pl:not(.big-text) .ln-pin select{flex:0 1 auto;min-width:0}   /* V5e part 2 (G-A11y): the select is as wide as its longest answer; no room for that beside "Pin 1 is" → it takes its own line, so a chosen answer is not clipped */
 .ln-pin select{min-height:var(--tap);min-width:10em;max-width:100%;font:inherit;padding:4px 8px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
@@ -938,7 +942,7 @@ html.dev-tp .ln-dr{grid-template-columns:minmax(0,1fr) minmax(0,220px);align-ite
 .ln-da p{margin:0}
 .ln-grade .btn,.ln-dk>.btn{flex:1 1 9em}
 /* phone portrait: 3D on top (~40 %), text below */
-html.dev-p .vw.inl .vw-stage{height:clamp(200px,40dvh,380px)}
+html.dev-p .vw.inl .vw-stage{height:clamp(200px,calc(40dvh - var(--dbg-h)),380px)}
 html.dev-p .vw.inl .vw-panel{padding-top:8px}
 /* phone landscape: 3D │ text; the 3D column stays in view */
 html.dev-pl .ln-card{grid-template-columns:minmax(0,55fr) minmax(0,45fr);grid-template-areas:"media head" "media text";grid-template-rows:auto 1fr}
@@ -965,7 +969,7 @@ html.dev-pl .ln-try>.row{position:absolute;width:1px;height:1px;overflow:hidden;
 html.dev-pl .vw.inl .vw-head,html.dev-pl .vw-inl-act .xs,html.dev-pl .ln-try .row .xs,html.dev-pl .ln-watch .xs{display:none}
 html.dev-pl .ln-watch{padding:4px 10px}
 /* tablet portrait: 3D on top (~45 %), text below at reading width */
-html.dev-tp .vw.inl .vw-stage{height:clamp(300px,45dvh,640px)}
+html.dev-tp .vw.inl .vw-stage{height:clamp(300px,calc(45dvh - var(--dbg-h)),640px)}
 html.dev-tp .ln-text,html.dev-tp .ln-head{margin:0 auto}
 /* tablet landscape + desktop: 3D │ text (+ card rail on desktop) */
 html.dev-tl .ln-card{grid-template-columns:minmax(0,1fr) minmax(0,min(46%,68ch));grid-template-areas:"media head" "media text";grid-template-rows:auto 1fr}
@@ -1561,8 +1565,8 @@ html.dev-pl .pl-stage{max-height:calc(100dvh - 16px);scroll-margin-top:calc(var(
 :root[data-theme="dark"]{--sel:#2E232A;--hover:#252930}
 html:not(.dev-d) .d-only,html.dev-d .t-only{display:none!important}
 html:not(.d-s) .ds-only,html.d-s .dm-only,html:not(.d-l) .dl-only,html.d-l .dl-hide,html:not(.d-xs) .dx-only{display:none!important}
-html.dev-d{--top-h:60px;--rail-w:220px;--ph:calc(100dvh - var(--top-h) - 2 * var(--pad))}   /* --ph = a pane's height: one screen under the command bar */
-html.dev-d.d-l{--rail-w:232px} html.dev-d.sb-rail{--rail-w:72px} html.dev-d.d-short{--top-h:52px;--pad:16px}
+html.dev-d{--top-h0:60px;--rail-w:220px;--ph:calc(100dvh - var(--top-h) - 2 * var(--pad))}   /* --ph = a pane's height: one screen under the command bar */
+html.dev-d.d-l{--rail-w:232px} html.dev-d.sb-rail{--rail-w:72px} html.dev-d.d-short{--top-h0:52px;--pad:16px}
 html.test.dev-d{--ph:calc(100dvh - var(--top-h) - 2 * var(--pad) - 3.4em)}   /* the testing banner's line */
 html.dev-d #view.fill{max-width:none}   /* no page cap: panes take the window, only text keeps --measure */
 html.dev-d .stage-dark:focus-visible{outline-color:#994774} :root[data-theme="dark"].dev-d .stage-dark:focus-visible{outline-color:#C77BA2}   /* the ring is drawn on the page around the stage, so it follows the theme (G-A11y: ≥ 3:1) */
@@ -1593,7 +1597,7 @@ html.dev-d .cmd .seg{overflow:visible} html.d-xs .cmd .cmd-col{display:none}
 html.big-text.dev-d .top{flex-wrap:wrap;position:static;padding-block:8px} html.big-text.dev-d .cmd{flex:1 1 auto;flex-wrap:wrap} html.big-text.dev-d{--ph:auto}
 html.dev-d #testflag{flex:none}
 /* d-wrap: bigger text on a window without room for one line — the page switches take a second line */
-html.d-wrap:has(#cmd:not(:empty)){--top-h:112px} html.d-wrap .top{flex-wrap:wrap;gap:6px 16px;padding-block:6px} html.d-wrap .cmd-q{min-width:11em} html.d-wrap .cmd{order:9;flex:1 1 100%;flex-wrap:wrap}
+html.d-wrap:has(#cmd:not(:empty)){--top-h0:112px} html.d-wrap .top{flex-wrap:wrap;gap:6px 16px;padding-block:6px} html.d-wrap .cmd-q{min-width:11em} html.d-wrap .cmd{order:9;flex:1 1 100%;flex-wrap:wrap}
 html.dev-d .seg button[data-ln="fold"]{padding-inline:4px;flex:1 1 auto}   /* long drill answers fit the pill on one line */
 
 /* sidebar (labels beside icons) · rail (icons only) */
@@ -1716,8 +1720,6 @@ html:is(.d-m,.d-l) .settings{grid-template-rows:auto 1fr} html:is(.d-m,.d-l) .se
 /* drawer: the pane a narrower tier leaves out */
 .dk-draw{position:fixed;inset:0 auto 0 0;margin:0;width:min(360px,90vw);height:100dvh;max-height:none;padding:18px;border:0;border-radius:0 20px 20px 0;background:var(--L1);color:var(--ink);box-shadow:var(--e3);overflow:auto} .dk-draw::backdrop{background:rgb(10 12 14 / .45)} .dk-draw h2{margin:0} .dk-draw .row{margin-bottom:10px}
 
-/* ?debug=layout: bottom left of the page, never over the panes' controls */
-html.dev-d #dbg{top:auto;right:auto;left:calc(var(--rail-w) + 8px);bottom:8px;max-width:min(560px,60vw)}
 /* V5b (D-125 e): segment mode's legend line in the Layers sheet — swatch + name, wraps on narrow sheets */
 .vw-legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 8px}.vw-legend ul{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:0;padding:0}.vw-lg{display:inline-flex;align-items:center;gap:6px}
 /* ── V6 viewer switches (D-154; design-plan §4.6) ── the reusable switch: <button role="switch" aria-checked class="tgl-b"> around <i class="tgl">, or .tgl-row = name + switch, the whole row the button.
@@ -1853,15 +1855,20 @@ html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb.ln-dr{grid-template-columns:minmax(0,1
 /* the hidden drill heading keeps its words for screen readers; its ✎ hook is on the full 3D view */
 html:is(.dev-p,.dev-tp,.d-stack) .ln-pinb .vw-head .edit{display:none} @media (max-height:700px){html:is(.dev-tl,.dev-d) .vw.drill .vw-head .edit{display:none}}
 html.dev-p .ln-pinb .vw-turn{gap:4px;margin-top:0} html.dev-p .ln-pinb .vw-turn .btn.sm{padding-inline:10px;white-space:nowrap}   /* a 360 px phone keeps the turn row on one line */
-/* the debug box (testing mode) never sits on a visual: while one is on the page it moves to the bottom right, over the answers' column, one line until tapped (01-debug.js; owner T24) */
-html:has(#view :is(.vw-stage,.bd-svg,.pl-view)) #dbg{top:auto;left:auto;right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));max-height:28dvh;overflow:auto} html:has(#view :is(.vw-stage,.bd-svg,.pl-view)) #dbg.min{max-height:1.45em;overflow:hidden}
-html.dev-p:has(#view :is(.vw-stage,.bd-svg,.pl-view)) #dbg{bottom:calc(var(--bar-h) + 26px + env(safe-area-inset-bottom))}
-html.dev-p.bar-away:has(#view :is(.vw-stage,.bd-svg,.pl-view)) #dbg{bottom:calc(8px + env(safe-area-inset-bottom))}
 /* a pinned trace drill: turn row and day row take one line each, so the picture keeps the room (the word Turn goes, its group keeps the name for screen readers) */
 html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-turn{flex-wrap:nowrap;gap:4px} html.dev-p .ln-pinb .dt-trace .vw-turn>.vw-dl{display:none} html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-turn .btn{padding-inline:8px;white-space:nowrap}
 html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-day{flex-wrap:nowrap;gap:4px;margin-top:4px;padding-top:4px;align-items:center} html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-day>.vw-range{order:0;flex:1 1 0;min-width:0} html.dev-p .ln-pinb .dt-trace .vw-day>.vw-dl{min-width:0}
 /* E · picture drills: every picture fits on screen with its own buttons, and a set of three at once where the screen allows */
-.ln-frames .ln-fig{max-width:clamp(150px,calc((100dvh - var(--top-h) - 120px) / 2),240px)}
+.ln-frames .ln-mv{flex-direction:column} .ln-frames .ln-fig{max-width:clamp(200px,calc((100dvh - var(--top-h) - 120px) * .8),440px)}   /* SFB: as large as its column allows, one picture and its buttons on screen */
+/* SFB: tap a picture to see it larger (18-learn.js lnZoom) */
+.ln-pic{position:relative;display:block} .ln-zoomb{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--r-sm)} .ln-fig.nopic .ln-zoomb{display:none}
+.ln-zoomb i{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgb(20 22 26 / .85);color:#fff;font:700 16px/1 var(--font)}
+.ln-pinb .ln-pic{flex:none} .ln-zoomb:focus-visible{outline:var(--focus);outline-offset:2px}
+dialog.ln-zoom{width:min(96vw,1200px,calc((100dvh - 11rem) * 1.5));max-width:none;max-height:96dvh;overflow:auto} html.dev-p dialog.ln-zoom{width:100vw}
+.ln-zoomw{aspect-ratio:3/2;overflow:hidden;background:#14161a;border-radius:var(--r-sm)} .ln-zoomw.on{overflow:auto;overscroll-behavior:contain} .ln-zoomw:focus-visible{outline:var(--focus);outline-offset:2px}
+.ln-zoomw img{display:block;width:calc(100% * var(--z,1));max-width:none;height:auto;aspect-ratio:3/2;cursor:zoom-in} .ln-zoom .ln-zoomm{margin:0;gap:4px;flex-wrap:nowrap} .ln-zoomm .btn{font-size:1.25rem} .ln-zoomm [aria-disabled=true]{opacity:.45}
+ .ln-zoom .row{margin-top:10px;gap:8px;flex-wrap:wrap} .ln-zoomh{margin:0 0 8px} .ln-zoomh>*{margin:0} .ln-zoom h2{font-size:var(--fs-h2)} .ln-zoom .seg{flex-wrap:wrap;overflow:visible;border-radius:var(--r-in)} .ln-zoom{scroll-padding-bottom:4.5rem} .ln-zoom [data-zx]{position:sticky;bottom:0;z-index:1}   /* the largest text on the smallest phone scrolls: Close stays in view */
+html.dev-pl dialog.ln-zoom[open]{display:grid;--zc:min(11rem,38vw);grid-template:auto 1fr / auto var(--zc);column-gap:12px;width:max-content;max-width:96vw;padding:10px 12px} html.dev-pl .ln-zoom .grip{display:none} html.dev-pl .ln-zoomh{grid-area:1/2} html.dev-pl .ln-zoom .ln-zoomw{grid-area:1/1/3/2;width:auto;height:min(calc(96dvh - 24px),calc((96vw - var(--zc) - 40px) / 1.5))} html.dev-pl .ln-zoom>.row{grid-area:2/2;margin:0;align-content:flex-start;gap:8px 6px} html.dev-pl .ln-zoom>.row>.seg{flex:1 0 100%} html.dev-pl .ln-zoom>.row>.sp{display:none} html.dev-pl .ln-zoom [data-zx]{margin-left:auto;padding-inline:12px} html.dev-pl .ln-zoom .seg{flex-direction:column;border-radius:var(--r);flex-wrap:nowrap}   /* phone landscape: the picture takes the height, the buttons stand beside it */
 html:is(.dev-p,.dev-pl) .ln-fold .seg{flex-wrap:wrap;overflow:visible;border-radius:var(--r-in)} html.dev-p .ln-fold .ln-fig{max-width:clamp(150px,calc((100dvh - var(--top-h) - 17rem) * 1.5),300px)}   /* larger text: the answers wrap instead of running off the edge, and the picture shares the short screen with them */
 /* F · chapter boards: a figure that fits (bd-fit, 25-board.js) stays while its switches and answers scroll */
 .bd.bd-fit.bd-one{display:flex;flex-direction:column;align-items:stretch} .bd.bd-fit.bd-one .bd-stage{display:contents}

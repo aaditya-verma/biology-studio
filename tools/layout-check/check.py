@@ -165,7 +165,7 @@ def shell_diff():
 # V5LF) and one per flow. CI spreads the units over parallel jobs (tools/layout-check/shards.py); a local run does them all.
 # EDIT: a new flow in run() = a name here + `if U.start("<name>"):` around its call (shards.py --selftest fails if either is missing).
 FLOW_UNITS = ["files", "rotate-map", "rotate-viewer", "viewer-cut", "viewer-day", "studio", "tracker", "learn", "drill", "player", "review",
-              "guide", "k5", "look", "tbf", "subject", "v6", "dl2", "board", "resize-load", "real-mode"]
+              "guide", "k5", "look", "tbf", "subject", "v6", "dl2", "board", "sfb", "resize-load", "real-mode"]
 
 
 def full_plan(preview=False):
@@ -546,6 +546,8 @@ async def run(a):
             await dl2_flows(browser, base, report)
         if U.start("board", not a.only or a.only.startswith("board")):   # CB1
             await board_flows(browser, base, report)
+        if U.start("sfb", not a.only or a.only.startswith(("card", "player", "viewer"))):   # SFB
+            await sfb_flows(browser, base, report)
         if U.start("resize-load", not a.only or a.only == "today"):   # RBL
             await resize_load_flows(browser, base, report, holds=RESIZE_LOAD_PREVIEW if a.preview else None)
         report.setdefault("flows", [])
@@ -1050,7 +1052,7 @@ async def player_flows(browser, base, report):
     ctx = await browser.new_context(viewport={"width": 390, "height": 844}); page = await ctx.new_page()
     await page.goto(f"{base}?test=1&debug=0&fixture=player#ep=S1E03&cut=general"); await page.wait_for_function("window.PL_READY==='ep=S1E03&cut=general'", timeout=30000)
     await page.evaluate("PL.watch=null;PL.watchP=new Promise(()=>{});0"); await finish(page); await page.wait_for_timeout(900); s = await page.evaluate(pos)
-    ok("a hanging index: the card shows without Up next", s["on"] and "S1E03" in await page.inner_text("#plEndT"), s)
+    ok("a hanging index: the card shows without Up next", s["on"] and await page.evaluate("PL.play.title") in await page.inner_text("#plEndT"), s)
     await page.evaluate("plEnd(false);plEnd(true);window.PL_READY='';location.hash='#ep=S1E03&cut=general&t=0'"); await page.wait_for_function("window.PL_READY==='ep=S1E03&cut=general&t=0'", timeout=15000); await page.wait_for_timeout(1900)
     s = await page.evaluate(pos); ok("a reopened video never shows the old end card", not s["on"], s)
     await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#today"); await page.wait_for_function("window.PL_WATCH===true", timeout=30000)
@@ -1883,6 +1885,97 @@ async def tbf_flows(browser, base, report):
         bad = [t for t in c if t.startswith("[ ·") or t.startswith("[·")]
         ok(f"T20: no cite starts with ' · ' ({view} view)", c and not bad and any(t.startswith("[R05b") for t in c), bad or c[:4])
     await ctx.close()
+
+
+async def sfb_flows(browser, base, report):
+    """SFB (small fixes batch): 1. a version of an episode resumes at its own idea, a parts link opens at the parts, the trail says the name;
+    2. words typed in the top search while the app loads are kept and open their results; 3. the debug box: one line, unfolds and folds, remembered,
+    never over the page (audited folded and unfolded on every class); 4. order-the-frames pictures: large, tap to enlarge and magnify, same spot when you switch, focus comes back."""
+    ok = lambda name, good, detail=None: report["flows"].append({"flow": "SFB " + name, "ok": bool(good), "seen": "" if good else str(detail)[:400]})
+    # 1. the fixture's cuts: Lesson idea 3 → General → Lesson
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); page = await ctx.new_page()
+    async def go(h, nav=True):
+        if nav: await page.evaluate("h=>{window.PL_READY='';location.hash='#'+h}", h)
+        await page.wait_for_function("h=>window.PL_READY===h", arg=h, timeout=30000)
+        return await page.evaluate("({k:plIdeaAt(PL.play,PL.media.currentTime),t:PL.media.currentTime,crumb:document.querySelector('header.top').innerText,h1:document.querySelector('#plT').textContent,tab:document.title,head:document.querySelector('.pl-head').innerText})")
+    await page.goto(f"{base}?test=1&debug=0&fixture=player#today"); await page.wait_for_function("window.PL_WATCH===true", timeout=30000)
+    async def tap(c):   # the version buttons themselves, nothing saved by hand (G-Eng)
+        await page.evaluate("window.PL_READY=''"); await page.click(f"#pl [data-pl=cut][data-c={c}]"); await page.wait_for_function("c=>window.PL_READY===`ep=S1E01&cut=${c}`", arg=c, timeout=30000)
+        return await go(f"ep=S1E01&cut={c}", False)
+    await go("ep=S1E01&cut=lesson&idea=S1E01.L.i03"); g = await tap("general"); b = await tap("lesson")
+    ok("the Lesson opens at its own idea after the General was opened", g["k"] == 0 and b["k"] == 2, [g, b])
+    await page.evaluate("location.hash='#today'"); await page.wait_for_timeout(300); await page.evaluate("(()=>{const s=plNewEp();delete s.at;state.player.S1E01=Object.assign(s,{cut:'lesson',idea:'S1E01.L.i03',v:'x'});})()")
+    o1 = await go("ep=S1E01&cut=general"); o2 = await tap("lesson"); ok("a place saved before v63 survives opening another version first", o1["k"] == 0 and o2["k"] == 2, [o1, o2])
+    ok("the player says the episode's name, not its id", b["h1"] and "S1E01" not in b["crumb"] + b["tab"] + b["head"] and b["h1"] in b["tab"], b)
+    p = await page.evaluate("plCardMap().then(m=>{const o=Object.values(m).flat().find(x=>x.tier===1);return {h:plWatchHash(o),t:o.t}})")
+    a = await go(p["h"]); pr = await page.evaluate("PL.play.primer"); ok("a parts link opens the video at the parts", pr["start"] <= a["t"] < pr["start"] + 0.2, [p, a["t"], pr["start"]])
+    await ctx.close()
+    # 2. saved state held back: the box is on screen, nothing listens yet
+    for r, blur in (("cards", 0), ("map", 0), ("card=E05.01.01", 0), ("cards", 1)):
+        ctx = await browser.new_context(viewport={"width": 1440, "height": 900}); page = await ctx.new_page(); await ctx.add_init_script(IDB_HOLD)
+        await page.goto(f"{base}#{r}", wait_until="commit"); await page.wait_for_function("window.__idbHit>0", timeout=40000, polling=50)
+        await page.click("#cmdq"); await page.keyboard.type("noto"); early = await page.evaluate("!window.BOOTED"); 
+        if blur: await page.keyboard.type("chord"); await page.evaluate("document.activeElement.blur()")   # typed, then left the box before the app was ready
+        await page.evaluate("window.__idbGo()")
+        if not blur: await page.keyboard.type("chord", delay=60)
+        await page.wait_for_function("window.BOOTED && MAPD && (MAPD.M || MAPD.err)", timeout=40000); await page.wait_for_timeout(900)
+        s = await page.evaluate("({v:document.querySelector('#cmdq').value,h:location.hash,at:document.activeElement.id,n:[...document.querySelectorAll('#view .mv-body .mv-row')].filter(e=>e.getClientRects().length).length})")
+        ok(f"words typed while the app loads are kept and show results (#{r}{', box left' if blur else ''})", early and s["v"] == "notochord" and s["h"] == "#map" and (blur or s["at"] == "cmdq") and 0 < s["n"] < 20, [early, s]); await ctx.close()
+    # 3 + 4
+    sem = asyncio.Semaphore(3)
+    async def one(w, h, scr, touch, text):
+        async with sem:
+            at = f" at {w}x{h} {text}%"; tiny = text == 200 and min(w, h) <= 360   # the page audit does not cover this pair (older faults, logged by SFB): here only the box and the zoom are checked
+            ctx = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": scr[0], "height": scr[1]}, has_touch=touch, is_mobile=touch); page = await ctx.new_page()
+            if text != 100: await ctx.add_init_script(f"document.addEventListener('DOMContentLoaded',()=>{{document.documentElement.style.fontSize='{text}%';}});")
+            try:
+                BOX = "(()=>{const d=document.querySelector('#dbg').getBoundingClientRect(),t=document.querySelector('header.top').getBoundingClientRect(),v=document.querySelector('#view').getBoundingClientRect();return {open:DBG.open,h:d.height,b:d.bottom,t:t.bottom,v:v.top+scrollY,y:scrollY,exp:document.querySelector('#dbgB').getAttribute('aria-expanded'),cls:DEV.cls,bad:layoutAudit().map(i=>i.kind+': '+i.what)}})()"
+                fit = lambda s: s["b"] <= s["t"] + 1 and s["v"] >= s["t"] - s["y"] - 1 and (tiny or not s["bad"])
+                for r in ("card=E06.02.06", "scene=sc-E05.02.01"):
+                    await page.goto("about:blank"); await page.goto(f"{base}?test=1#{r}")
+                    await page.wait_for_function("window.BOOTED && window.VW_READY===true && !!document.querySelector('#dbg')", timeout=60000); await page.wait_for_timeout(700)
+                    s = await page.evaluate(BOX); ok(f"debug box folded: one line in the top bar, nothing under it ({r.split('=')[0]})" + at, not s["open"] and s["h"] <= 24 * max(1, text / 100) + 1 and s["exp"] == "false" and fit(s), s)
+                    await page.click("#dbg"); await page.wait_for_timeout(900); s = await page.evaluate(BOX)
+                    ok(f"debug box unfolded: the page moves down ({r.split('=')[0]})" + at, s["open"] and s["h"] > 60 and s["exp"] == "true" and fit({**s, "bad": [x for x in s["bad"] if not x.startswith("look-apart")]}), s)   # unfolded on purpose, one tap from folded: it may take picture room (C13 holds folded), never cover
+                    await page.reload(); await page.wait_for_function("window.BOOTED && !!document.querySelector('#dbg')", timeout=60000)
+                    k = await page.evaluate("DBG.open"); await page.focus("#dbgB"); await page.keyboard.press("Enter"); await page.reload(); await page.wait_for_function("window.BOOTED && !!document.querySelector('#dbg')", timeout=60000)
+                    ok(f"debug box: unfolded and folded (keyboard) both remembered ({r.split('=')[0]})" + at, k and not await page.evaluate("DBG.open"), k)
+                await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#card=E06.02.06"); await page.wait_for_function("window.LN_READY==='card=E06.02.06' && window.VW_READY===true", timeout=60000)
+                await page.evaluate("(()=>{const c=LN.open['E06.02.06'],k=LN.ck[c.id]=lnCkNew(c);k.i=c.checks.findIndex(q=>q.type==='frames')-1;lnPaint('check');lnCheckAct(c,'next');})()")
+                await page.wait_for_function("(a=>a.length===3&&a.every(i=>i.complete&&i.naturalWidth>0))([...document.querySelectorAll('.ln-frames img[data-snap]')])", timeout=30000)
+                f = await page.evaluate("({w:Math.min(...[...document.querySelectorAll('.ln-frames img')].map(i=>i.getBoundingClientRect().width)),li:document.querySelector('.ln-frames li').getBoundingClientRect().width,bad:layoutAudit().map(i=>i.kind+': '+i.what)})")
+                ok("frames: each picture takes more than half its row" + at, (tiny or f["w"] >= min(400, .55 * f["li"]) and not f["bad"]), f)
+                await page.click(".ln-frames .ln-zoomb >> nth=1"); await page.wait_for_timeout(400)
+                Z = "(()=>{const d=document.querySelector('#lnZoom'),q=s=>d.querySelector(s).getBoundingClientRect(),w=d.querySelector('#lnZoomW'),i=q('#lnZoomI'),x=q('[data-zx]'),r=d.getBoundingClientRect();return {open:d.open,name:d.querySelector('h2').textContent,alt:d.querySelector('img').alt,iw:i.width,nat:d.querySelector('img').naturalWidth,sl:w.scrollLeft,st:w.scrollTop,ww:w.clientWidth,on:x.top>=0&&x.bottom<=innerHeight&&x.right<=innerWidth,in:r.left>=0&&r.right<=innerWidth+1,small:[...d.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(b=>b.width<24||b.height<24).length}})()"
+                z = await page.evaluate(Z); ok("frames: a tap enlarges the picture, Close on screen" + at, z["open"] and z["iw"] > f["w"] * 1.05 and z["nat"] == 1200 and z["on"] and z["in"] and not z["small"], [f["w"], z])
+                await page.evaluate("document.querySelector('#lnZoomW').scrollIntoView({block:'nearest'})")
+                xy = await page.evaluate("(()=>{const r=document.querySelector('#lnZoomI').getBoundingClientRect();return [r.x+r.width*.25,r.y+r.height*.47]})()"); await page.mouse.click(*xy); await page.click("#lnZoom [data-zm='1']"); await page.wait_for_timeout(300)
+                a = await page.evaluate(Z); seen = {}
+                for n in "ABC":
+                    await page.click(f"#lnZoom [data-z]:has-text('Picture {n}')"); await page.wait_for_timeout(200)
+                    seen[n] = await page.evaluate("(()=>{const w=document.querySelector('#lnZoomW'),im=document.querySelector('#lnZoomI'),c=document.createElement('canvas');c.width=300;c.height=200;const k=im.naturalWidth/im.getBoundingClientRect().width;c.getContext('2d').drawImage(im,w.scrollLeft*k,w.scrollTop*k,w.clientWidth*k,w.clientHeight*k,0,0,300,200);return {sl:w.scrollLeft,st:w.scrollTop,px:[...c.getContext('2d').getImageData(0,0,300,200).data]}})()")
+                diff = lambda p, q: sum(1 for i in range(0, len(p["px"]), 4) if sum(abs(p["px"][i + j] - q["px"][i + j]) for j in range(3)) > 60) / 60000
+                d = [round(diff(seen[p], seen[q]), 4) for p, q in ("AB", "AC", "BC")]
+                ok("frames: magnified 4 times, the same spot in every picture, and no two look alike there" + at, abs(a["iw"] - 4 * a["ww"]) < 8 and a["nat"] == 2400 and all(abs(v["sl"] - a["sl"]) < 2 and abs(v["st"] - a["st"]) < 2 for v in seen.values()) and min(d) > .01, [a, d])
+                await page.keyboard.press("Escape"); await page.wait_for_timeout(200); e = await page.evaluate("[document.querySelector('#lnZoom').open,document.activeElement.getAttribute('aria-label')]")
+                ok("frames: Escape closes it, focus is back on the picture last looked at" + at, e == [False, "Enlarge Picture C"], e)
+                # which is it: names carry a scale-bar value; the switch and the title stay whole, nothing over the picture (G-A11y)
+                await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#card=E06.01.02"); await page.wait_for_function("window.LN_READY==='card=E06.01.02' && window.VW_READY===true", timeout=60000)
+                await page.evaluate("(()=>{const c=LN.open['E06.01.02'],k=LN.ck[c.id]=lnCkNew(c);k.i=c.checks.findIndex(q=>q.type==='folded')-1;lnPaint('check');lnCheckAct(c,'next');})()")
+                await page.wait_for_function("(a=>a.length>1&&a.every(i=>i.complete&&i.naturalWidth>0))([...document.querySelectorAll('#lnCheck img[data-snap]')])", timeout=30000)
+                await page.click("#lnCheck .ln-zoomb >> nth=0"); await page.wait_for_timeout(400)
+                q = await page.evaluate("""(()=>{const d=document.querySelector('#lnZoom'),R=e=>e.getBoundingClientRect(),w=R(d.querySelector('#lnZoomW')),r=R(d),over=[...d.querySelectorAll('button,h2,#lnZoomB')].filter(e=>{const b=R(e);return b.width&&b.left<w.right-1&&b.right>w.left+1&&b.top<w.bottom-1&&b.bottom>w.top+1}).length,
+                  cut=[...d.querySelectorAll('button,h2')].filter(e=>{const b=R(e);return b.left<r.left||b.right>r.right+1||e.scrollWidth>e.clientWidth+1}).length,s=d.querySelector('.seg');return {over,cut,seg:s.scrollWidth-s.clientWidth,bar:d.querySelector('#lnZoomB').textContent,w:w.width}})()""")
+                ok("which is it: the enlarged picture is clear of its names and buttons, none cut off" + at, not q["over"] and not q["cut"] and q["seg"] <= 1 and q["bar"] and q["w"] > 180, q)
+            except Exception as e:
+                ok("ran to the end" + at, False, str(e).split("\n")[0])
+            await ctx.close()
+    await asyncio.gather(*(one(*c) for c in SFB_SIZES))
+
+
+SFB_SIZES = [   # EDIT (SFB): (w, h, screen, touch, text %) — every class, the smallest phones both ways, the owner's tablet, 125 / 200 % text
+    (360, 640, (360, 640), True, 100), (360, 640, (360, 640), True, 200), (640, 360, (640, 360), True, 100), (640, 360, (640, 360), True, 200), (390, 844, (390, 844), True, 100), (390, 844, (390, 844), True, 125), (844, 390, (844, 390), True, 100), (820, 1180, (820, 1180), True, 100),
+    (1024, 553, (1024, 640), True, 100), (600, 960, (600, 960), True, 100), (1440, 900, (1440, 900), False, 100), (1440, 900, (1440, 900), False, 200), (1000, 700, (1000, 700), False, 100)]
 
 
 RESIZE_LOAD = [   # EDIT (RBL): (name, from, to, touch, class wanted after the resize)

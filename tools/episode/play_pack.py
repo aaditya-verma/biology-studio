@@ -360,6 +360,23 @@ def fixture(cut, repo=R.REPO, EP=EP):
     return play, errs
 
 
+def published_titles(root=None):
+    """docs/episode-spec.md §3: script.json `ideas[].title` is the one source; overlay.py draws it, chapters.py and this tool copy it. The published files of one version must
+    agree (bad = an error); a script edited since then is only noted, because the new words reach the video with its next version."""
+    out = {"seen": 0, "bad": [], "notes": []}
+    for ip in sorted((root or R.REPO / "content/E/episodes").glob("*/play/index.json")):
+        script = R.jload(ip.parents[1] / "script.json")
+        for cut, c in R.jload(ip)["cuts"].items():
+            play = R.jload(ip.parent / c["file"]); src = {d["id"]: d.get("title", "") for d in (script.get("ideas") or {}).get(cut, [])}
+            mine = {d["id"]: d["title"] for d in play["ideas"]}; out["seen"] += len(mine)
+            if play.get("chapters"):
+                blocks = [b.strip().splitlines() for b in (ip.parent / play["chapters"]).read_text(encoding="utf-8").replace("\r", "").split("\n\n")[1:] if b.strip()]
+                chap = {b[0]: " ".join(b[2:]) for b in blocks}
+                out["bad"] += [f"{c['file']} {i}: play file “{mine.get(i)}”, chapters “{chap.get(i)}”" for i in {**mine, **chap} if mine.get(i) != chap.get(i)]
+            out["notes"] += [f"{c['file']} {i}: the video says “{t}”, script.json now says “{src.get(i)}” (needs a new video version)" for i, t in mine.items() if src.get(i) != t]
+    return out
+
+
 # ---------------- selftest ----------------
 def selftest():
     T = R.Selftest("play_pack"); d = T.tmp
@@ -447,6 +464,10 @@ def selftest():
     except SystemExit:
         T.check("refuse: overwrite a play file with different content (H7)", True)
     (d / "timings.json").write_text("{}", encoding="utf-8")
+    pub = published_titles()
+    T.check("every published video: its chapters and its play file carry the same idea titles", pub["seen"] > 0 and not pub["bad"], pub)
+    for n in pub["notes"]:
+        print("NOTE", n)
     T.check("refuse: an input changed since the version was built", any("changed since" in e for e in run(A)[1]))
     T.done()
 

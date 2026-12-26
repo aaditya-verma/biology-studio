@@ -15,9 +15,10 @@
    EDIT: settings in CONFIG.player · words in STR.player · data in the play files (never in code). */
 'use strict';
 const PL={idx:{},files:{},play:null,ep:null,cut:null,media:null,fake:false,stops:[],from:0,open:null,stopAt:null,delta:null,watch:null,watchP:null,
-  raf:0,vfc:0,tick:0,el:null,err:null,cardMap:null,cardMapP:null,lastUi:0,atEnd:false,watchBad:false,cc:true,host:'',shown:new Set()};
+  raf:0,vfc:0,tick:0,el:null,err:null,cardMap:null,cardMapP:null,lastUi:0,names:{},atEnd:false,watchBad:false,cc:true,host:'',shown:new Set()};
 const plFx=()=>FLAGS.test&&FLAGS.fixture==='player';
 const plFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+const plName=ep=>{const w=(PL.watch||[]).find(x=>x.ep===ep);return (PL.play&&PL.play.episode===ep&&PL.play.title)||(w&&w.title)||PL.names[ep]||'';};   // SFB: the episode's name (never its id); '' until its files are read
 const plCardId=s=>/^E\d\d\.\d\d\.\d\d$/.test(s||'');
 
 /* ---------- data ---------- */
@@ -26,20 +27,20 @@ function plIndex(ep){
   const C=CONFIG.player;
   PL.idx[ep]=plFx()?Promise.resolve({spec:1,episode:ep,title:C.fixtureTitle[ep]||ep,fixture:true,cuts:Object.fromEntries((C.fixtureCuts[ep]||C.cuts).map(c=>[c,{v:null,file:C.fixture.replace('%e',ep).replace('%c',c)}]))})
     :cdJson(C.dir+ep+'/play/index.json').then(j=>{for(const c of Object.keys(j.cuts||{}))j.cuts[c].file=C.dir+ep+'/play/'+j.cuts[c].file;return j;});
-  PL.idx[ep].catch(()=>{delete PL.idx[ep];});
+  PL.idx[ep].then(ix=>{if(ix.title)PL.names[ep]=ix.title;},()=>{delete PL.idx[ep];});
   return PL.idx[ep];}
 const plCuts=ix=>CONFIG.player.cuts.filter(c=>((ix&&ix.cuts)||{})[c]);   // the published cuts, in the player's order
 function plFile(ep,cut){const k=ep+'|'+cut;if(!PL.files[k])PL.files[k]=plIndex(ep).then(ix=>{const c=(ix.cuts||{})[cut];if(!c)throw new Error('no '+cut);return cdJson(c.file);});
   PL.files[k].catch(()=>{delete PL.files[k];});return PL.files[k];}
 /* Watch it (cards): card id → [{ep, cut, idea, tier, core}] — an idea teaches its check_by card (a Check's line id → that Check's card); a primer part
-   opens the idea that holds the primer. Best link (S1E03L, D-153): CONFIG.player.teaches wins over the Check's card; then the episode whose core card it is (in any cut), your Level's cut, a teaching idea before a
+   opens the video at the primer itself (SFB: its idea starts with the cold open). Best link (S1E03L, D-153): CONFIG.player.teaches wins over the Check's card; then the episode whose core card it is (in any cut), your Level's cut, a teaching idea before a
    primer part before the closing recap (tier 0 · 1 · 2) */
 function plCardMap(){if(PL.cardMapP)return PL.cardMapP;
   PL.cardMapP=Promise.all(CONFIG.player.eps.map(ep=>plIndex(ep).then(ix=>Promise.all(Object.keys(ix.cuts||{}).map(c=>plFile(ep,c).catch(()=>null)))).catch(()=>[]))).then(all=>{
     const m={},T=CONFIG.player.teaches||{};const add=(id,o)=>{if(plCardId(id))(m[id]||(m[id]=[])).push(o);};
     for(const list of all)for(const p of list||[]){if(!p||!p.ideas||!p.ideas.length)continue;
       const pi=p.primer?p.ideas.find(d=>d.start<=p.primer.start+1e-3&&p.primer.start<(d.end||1e9)):null;
-      const core=id=>list.some(q=>q&&((q.cards||{}).core||[]).includes(id)),lk=(id,d,tier)=>add(id,{ep:p.episode,cut:p.cut,idea:d.id,tier,core:core(id)}),last=p.ideas.length>1?p.ideas[p.ideas.length-1]:null;
+      const core=id=>list.some(q=>q&&((q.cards||{}).core||[]).includes(id)),lk=(id,d,tier)=>add(id,{ep:p.episode,name:p.title||'',cut:p.cut,idea:d.id,tier,core:core(id),t:tier===1?Math.ceil(p.primer.start*10)/10:null}),last=p.ideas.length>1?p.ideas[p.ideas.length-1]:null;
       p.ideas.forEach(d=>{const c=(p.checks||[]).find(x=>x.line===d.check_by);lk(d.id in T?T[d.id]:c?c.card:d.check_by,d,d===last?2:0);});
       if(p.primer&&pi)p.primer.parts.forEach(q=>lk(q.card,pi,1));}
     if(!all.some(l=>l&&l.length))PL.cardMapP=null;   // nothing loaded (offline?) → try again next time
@@ -47,10 +48,11 @@ function plCardMap(){if(PL.cardMapP)return PL.cardMapP;
   return PL.cardMapP;}
 function plWatchFor(id){const L=(PL.cardMap||{})[id];if(!L||!L.length)return null;const want=CONFIG.player.cutForLevel[state.settings.level]||'lesson';
   const rank=o=>(o.core?0:20)+(o.cut===want?0:10)+(o.tier||0);return L.reduce((a,b)=>rank(b)<rank(a)?b:a);}   // first of the best
+const plWatchHash=w=>hashOf({name:'ep',id:w.ep,cut:w.cut,idea:w.idea,t:w.t});
 /* the card reader's Watch it strip (18-learn.js): Coming soon until a play file links the card */
 function plWatchHtml(id){const w=plWatchFor(id);
   if(!w)return `<h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><span class="badge">${esc(STR.ln.soon)}</span><span class="xs mut">${esc(STR.ln.watchSoon)}</span>`;
-  return `<h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><a class="btn" href="#${esc(hashOf({name:'ep',id:w.ep,cut:w.cut,idea:w.idea}))}">${esc(STR.player.watchIt)}</a><span class="xs mut">${esc(STR.player[w.tier===1?'watchLeadP':'watchLead'](w.ep,STR.player.cuts[w.cut]))}</span>${FLAGS.test&&plFx()?`<span class="badge">${esc(STR.player.fxBadge)}</span>`:''}`;}
+  return `<h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><a class="btn" href="#${esc(plWatchHash(w))}">${esc(STR.player.watchIt)}</a><span class="xs mut">${esc(STR.player[w.tier===1?'watchLeadP':'watchLead'](w.name||w.ep,STR.player.cuts[w.cut]))}</span>${FLAGS.test&&plFx()?`<span class="badge">${esc(STR.player.fxBadge)}</span>`:''}`;}
 function plWatchFill(id){plCardMap().then(()=>{const s=$('#lnWatch');if(s&&s.dataset.id===id)s.innerHTML=plWatchHtml(id);});}
 
 /* Watch entry (WEN): the Watch card on Today + the Watch row in the episode's chapter on Learn. One button per cut in play/index.json, so a
@@ -85,6 +87,13 @@ function plIdeaAt(play,t){const I=play.ideas||[];let k=-1;for(let i=0;i<I.length
 /* resume: the start of the saved idea (a new video version resumes at the same idea id, not the same second) */
 function plResumeT(play,sv){if(!sv)return 0;const I=play.ideas||[];if(sv.idea){const d=I.find(x=>x.id===sv.idea);if(d)return d.start;}
   return sv.v===play.version&&Number.isFinite(sv.t)?Math.max(0,Math.min(sv.t,play.duration-1)):0;}
+/* SFB: each version (cut) keeps its own place: going back to the Lesson after the General opens the Lesson's idea, not its first. A record saved before v63 has one
+   place per episode: used only when it belongs to this version (its idea is one of this video's) */
+function plPlace(play,sv,prevCut){const p=sv&&sv.at&&sv.at[play.cut];if(p&&typeof p==='object')return p;
+  if(!sv||prevCut!==play.cut)return null;return sv.idea&&!(play.ideas||[]).some(d=>d.id===sv.idea)?null:sv;}
+/* that old place, filed under the version it belongs to: the idea's own letter (S1E01.L.i03 = Lesson) wins over the version last open (before v63 a Short or General could keep a Lesson's idea) */
+function plOldPlace(S,cut){S.at=S.at||{};const own={L:'lesson',G:'general'}[String(S.idea||'').split('.')[1]]||cut;if(!cut||S.at[cut]||S.at[own]||!(S.idea||S.t))return;
+  S.at[own]=own===cut?{idea:S.idea,t:S.t,v:S.v,tt:S.tt}:{idea:S.idea,t:0,v:null,tt:S.tt};}
 function plCanSkip(play){const P=play.primer;return !!(P&&P.parts.length&&P.parts.every(q=>state.cards[q.card]&&state.cards[q.card].und));}   // B4: every part card Understood
 function plReady(play){const C=(play.cards||{}),core=C.core||[],sup=C.support||[];const w=core.length*2+sup.length;if(!w)return null;   // B5: Ready to watch = weighted share Understood
   const u=id=>!!(state.cards[id]&&state.cards[id].und);return Math.round(100*(core.filter(u).length*2+sup.filter(u).length)/w);}
@@ -108,32 +117,33 @@ class PlFake{
 }
 
 /* ---------- screen ---------- */
-SCREENS.ep=function(v){const E=STR.player,ep=ROUTE.id;plStop();window.PL_READY=null;
-  ROUTE.crumbs=[{label:E.title,hash:'lessons'},{label:ep}];
+SCREENS.ep=function(v){const E=STR.player,ep=ROUTE.id;plSave();plStop();window.PL_READY=null;
+  ROUTE.crumbs=[{label:E.title,hash:'lessons'},{label:plName(ep)||E.epT}];
   v.innerHTML=`<div class="pl" id="pl" data-ep="${esc(ep)}"><p class="mut sm" role="status">${esc(E.loading)}</p></div>`;
   plIndex(ep).then(ix=>{const cuts=plCuts(ix);if(!cuts.length)throw new Error('no cuts');
     const S=plSv(ep),want=ROUTE.cut||S.cut||CONFIG.player.cutForLevel[state.settings.level]||cuts[0],cut=cuts.includes(want)?want:cuts[0];
     return plFile(ep,cut).then(play=>{if(ROUTE.name!=='ep'||ROUTE.id!==ep)return;plMount(play,cuts);});})
-  .catch(e=>{if(ROUTE.name!=='ep')return;PL.err=e.message;const el=$('#pl');if(el)el.innerHTML=`<h1 tabindex="-1">${esc(ep)}</h1><section class="card"><p><b>${esc(E.soonT)}</b></p><p class="sm mut">${esc(E.soonLead)}</p><a class="btn" href="#lessons">${esc(E.toLessons)}</a></section>`;window.PL_READY=ROUTE.raw;});
+  .catch(e=>{if(ROUTE.name!=='ep')return;PL.err=e.message;const el=$('#pl');if(el)el.innerHTML=`<h1 tabindex="-1">${esc(plName(ep)||E.epT)}</h1><section class="card"><p><b>${esc(E.soonT)}</b></p><p class="sm mut">${esc(E.soonLead)}</p><a class="btn" href="#lessons">${esc(E.toLessons)}</a></section>`;window.PL_READY=ROUTE.raw;});
 };
 function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=plSv(ep),pace=plPace(play),fx=!!play.fixture,short=cut==='short';
   Object.assign(PL,{play,ep,cut,fake:fx,stops:plStops(play,pace),open:null,stopAt:null,delta:null,err:null,z:{s:1,x:0,y:0},zMoved:false,shown:new Set(),cc:state.settings.cc!==false,host:fx?'fixture':CONFIG.player.host,atEnd:false});
-  const prevCut=S.cut;S.cut=cut;S.opens=(S.opens||0)+1;if(!S.t0)S.t0=Date.now();S.tt=Date.now();stSave();
+  const prevCut=S.cut;plOldPlace(S,prevCut);   // SFB: a place saved before v63 moves to its own version before another one opens
+  S.cut=cut;S.opens=(S.opens||0)+1;if(!S.t0)S.t0=Date.now();S.tt=Date.now();stSave();
   const N=(play.ideas||[]).length,rd=plReady(play),rung=play.media&&play.media.rungs&&play.media.rungs[0];
   const src=rung?CONFIG.player.host+play.media.tag+'/'+rung.file:'';
   const vttSrc=play.captions&&play.captions.vtt?CONFIG.player.dir+ep+'/play/'+play.captions.vtt:'';
   const ticks=(play.ideas||[]).map((d,k)=>`<span class="pl-tick" style="left:${(100*d.start/play.duration).toFixed(3)}%" data-k="${k}"></span>`).join('');
   const el=$('#pl');PL.el=el;
   el.className='pl'+(short?' pl-short':'')+(fx?' pl-fx':'');
-  el.innerHTML=`<header class="pl-head"><div class="row"><span class="mono mut">${esc(ep)} · ${esc(E.cuts[cut])}${play.version?' · v'+esc(play.version):''}</span>${fx?`<span class="badge" title="${esc(E.fxHint)}">${esc(E.fxBadge)}</span>`:''}<span class="sp"></span>${rd!=null?`<span class="badge" title="${esc(E.readyHint)}">${esc(E.ready(rd))}</span>`:''}</div>
-      <h1 id="plT" tabindex="-1">${esc(play.title||ep)}</h1>
+  el.innerHTML=`<header class="pl-head"><div class="row"><span class="mono mut">${esc(E.cuts[cut])}${play.version?' · v'+esc(play.version):''}</span>${fx?`<span class="badge" title="${esc(E.fxHint)}">${esc(E.fxBadge)}</span>`:''}<span class="sp"></span>${rd!=null?`<span class="badge" title="${esc(E.readyHint)}">${esc(E.ready(rd))}</span>`:''}</div>
+      <h1 id="plT" tabindex="-1">${esc(play.title||E.epT)}</h1>
       <div class="row pl-cuts">${cuts.length>1?`<div class="seg" role="group" aria-label="${esc(E.cutL)}">${cuts.map(c=>`<button type="button" data-pl="cut" data-c="${c}" aria-pressed="${c===cut}">${esc(E.cuts[c])}</button>`).join('')}</div>`:''}
       ${short?'':`<div class="seg" role="group" aria-label="${esc(E.paceL)}" aria-describedby="plPaceH">${['ideas','watch'].map(k=>`<button type="button" data-pl="pace" data-p="${k}" aria-pressed="${pace===k}">${esc(E.pace[k])}</button>`).join('')}</div><span class="xs mut" id="plPaceH">${esc(E.paceHint[pace])}</span>`}</div></header>
     <div class="pl-main">
      <div class="pl-col">
       <div class="pl-stage stage-dark" id="plStage" data-frame="${esc(play.frame)}">
         <div class="pl-view" id="plView" role="group" aria-label="${esc(E.viewL)}">${fx?`<div class="pl-fake" id="plFake" aria-hidden="true"><b>${esc(E.fxStage)}</b><span id="plFakeT"></span><span id="plFakeI" class="xs"></span></div>`
-          :`<video id="plVid" playsinline preload="metadata" src="${esc(src)}" aria-label="${esc(E.vidName(play.title||ep,E.cuts[cut]))}" aria-describedby="plTr">${vttSrc?`<track kind="captions" srclang="en" label="English" src="${esc(vttSrc)}"${PL.cc?' default':''}>`:''}</video>`}</div>
+          :`<video id="plVid" playsinline preload="metadata" src="${esc(src)}" aria-label="${esc(E.vidName(play.title||E.epT,E.cuts[cut]))}" aria-describedby="plTr">${vttSrc?`<track kind="captions" srclang="en" label="English" src="${esc(vttSrc)}"${PL.cc?' default':''}>`:''}</video>`}</div>
         <button type="button" class="pl-z1 hidden" id="plZ1" data-pl="z1" aria-label="${esc(E.z1L)}" title="${esc(E.z1L)} (0)"><span aria-hidden="true">⟲ 1×</span></button>
         <p class="pl-cc hidden" id="plCC" aria-hidden="true"></p>
         <div class="pl-primer hidden" id="plPrimer"></div>
@@ -156,13 +166,14 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
      <aside class="pl-side" aria-labelledby="plTrT"><h2 class="ln-h" id="plTrT">${esc(E.trT)}</h2><div class="pl-tr" id="plTr">${plTranscript(play)}</div>
        ${short?'':`<p class="xs mut">${esc(motionReduced()?E.rmNote:E.noAuto)}</p>`}</aside>
     </div><p class="sr" id="plLive" role="status" aria-live="polite"></p>`;
+  ROUTE.crumbs=[{label:E.title,hash:'lessons'},{label:play.title||E.epT}];syncShell();   // SFB: the trail and the tab say the episode's name
   const m=fx?new PlFake(play.duration):$('#plVid');PL.media=m;
   ['play','pause','ended'].forEach(n=>m.addEventListener(n,()=>{plUi(true);if(n==='play'){plEnd(false);PL.from=m.currentTime;plWatch();}if(n==='pause')plSave();if(n==='ended')plEnd(true);}));
   m.addEventListener('timeupdate',()=>{plUi(false);if(document.hidden&&!m.paused)plFrame(m.currentTime);});   // frame callbacks stop in a hidden tab: timeupdate still stops at an idea break
   m.addEventListener('seeked',()=>{plUi(true);if(m.currentTime<play.duration-0.5)plEnd(false);});
   if(!fx){m.addEventListener('loadedmetadata',()=>plCcApply());m.addEventListener('error',()=>{PL.err='video: '+(m.error&&m.error.code);plLive(E.vidErr);});}
   /* where to start: &t= · &idea= · the saved idea (resume at the start of the idea) */
-  let t0=plResumeT(play,prevCut===cut?S:null);if(ROUTE.idea){const d=(play.ideas||[]).find(x=>x.id===ROUTE.idea||x.id.endsWith('.'+ROUTE.idea));if(d)t0=d.start;}
+  let t0=plResumeT(play,plPlace(play,S,prevCut));if(ROUTE.idea){const d=(play.ideas||[]).find(x=>x.id===ROUTE.idea||x.id.endsWith('.'+ROUTE.idea));if(d)t0=d.start;}
   if(ROUTE.t!=null)t0=Math.min(play.duration,ROUTE.t);
   plSeek(t0);plCcApply();
   const atEnd=FLAGS.test&&ROUTE.at==='end';if(atEnd)plSeek(play.duration);
@@ -202,7 +213,8 @@ function plStopHere(s,t){const m=PL.media;m.pause();PL.delta=+(t-s.at).toFixed(3
   const S=plSv(PL.ep);if(s.kind==='break'){const d=PL.play.ideas[s.k];S.reach[d.id]=(S.reach[d.id]||0)+1;S.idea=(PL.play.ideas[s.k+1]||d).id;}plSave();
   dlog('player','stop',s.kind,s.id,'at',s.at,'Δ',PL.delta);}
 function plSave(){if(!PL.play||!PL.media)return;const S=plSv(PL.ep),k=plIdeaAt(PL.play,PL.media.currentTime);S.cut=PL.cut;S.v=PL.play.version;S.t=+PL.media.currentTime.toFixed(2);
-  if(k>=0&&!(PL.open&&PL.open.kind==='break'))S.idea=PL.play.ideas[k].id;S.tt=Date.now();stSave();}
+  const own=(PL.play.ideas||[]).some(d=>d.id===S.idea);if(k>=0&&!(PL.open&&PL.open.kind==='break'))S.idea=PL.play.ideas[k].id;else if(k<0||!own)S.idea='';   // a Short has no ideas: never keep another version's
+  S.tt=Date.now();S.at[PL.cut]={idea:S.idea,t:S.t,v:S.v,tt:S.tt};stSave();}
 
 /* ---------- panel (idea break · in-video Check) ---------- */
 function plPanel(s){const p=$('#plPanel'),E=STR.player,was=!!PL.open;PL.open=s;if(!p)return;const st=$('#plStage');
@@ -253,11 +265,12 @@ function plNextEp(ep,L){const O=CONFIG.player.order,i=O.indexOf(ep);return i<0?n
 function plCutFor(cuts,want){return [want,CONFIG.player.cutForLevel[state.settings.level],'general'].find(c=>cuts.includes(c))||cuts[0];}
 function plEndHtml(play,L,bad){const E=STR.player,N=E.end,me=(L||[]).find(w=>w.ep===play.episode),nx=plNextEp(play.episode,L),ln=(ep,cut)=>esc(hashOf({name:'ep',id:ep,cut}));
   const longs=play.cut==='short'&&me?me.cuts.filter(c=>c!=='short'):[],full=longs.length?plCutFor(longs):null,nc=nx?plCutFor(nx.cuts,play.cut):null,card=((play.cards||{}).core||[])[0];
-  const h=full?N.full:nx?N.next(nx.title||nx.ep):bad?'':N.last,lead=full?N.fullLead:nx||bad?'':N.lastLead;
+  const nm=play.title||(me&&me.title)||E.epT,nt=nx?nx.title||E.epT:'';
+  const h=full?N.full:nx?N.next(nt):bad?'':N.last,lead=full?N.fullLead:nx||bad?'':N.lastLead;
   const nb=(pri,txt)=>`<a class="btn${pri?' pri':''}" href="#${ln(nx.ep,nc)}">${esc(txt)}</a>`;
-  return {h,html:`${h?`<p class="xs mut">${esc(N.done(play.episode,E.cuts[play.cut]))}</p>`:''}<h2 id="plEndT">${esc(h||N.done(play.episode,E.cuts[play.cut]))}</h2>${lead?`<p class="sm">${esc(lead)}</p>`:''}
-    <div class="row pl-pacts">${full?`<a class="btn pri" href="#${ln(play.episode,full)}">${esc(N.fullB(E.cuts[full]))}</a>`:nx?nb(true,N.watch(E.cuts[nc],nx.ep)):''}
-    ${full&&nx?nb(false,N.then(nx.title||nx.ep)+' ▸'):''}${plCardId(card)?`<a class="btn${full||nx?'':' pri'}" href="#card=${esc(card)}" aria-label="${esc(N.cardL)}">${esc(N.card)}</a>`:''}
+  return {h,html:`${h?`<p class="xs mut">${esc(N.done(nm,E.cuts[play.cut]))}</p>`:''}<h2 id="plEndT">${esc(h||N.done(nm,E.cuts[play.cut]))}</h2>${lead?`<p class="sm">${esc(lead)}</p>`:''}
+    <div class="row pl-pacts">${full?`<a class="btn pri" href="#${ln(play.episode,full)}">${esc(N.fullB(E.cuts[full]))}</a>`:nx?nb(true,N.watch(E.cuts[nc],nt)):''}
+    ${full&&nx?nb(false,N.then(nt)+' ▸'):''}${plCardId(card)?`<a class="btn${full||nx?'':' pri'}" href="#card=${esc(card)}" aria-label="${esc(N.cardL)}">${esc(N.card)}</a>`:''}
     <button type="button" class="btn" data-pl="again">${esc(N.again)}</button>${editBtn('release order',play.episode,'src/js/02-config.js (CONFIG.player.order)')}</div>`};}
 /* leave full screen, then wait for the page to be laid out again: the browser puts the old scroll place back after the change (G-Eng). Never blocks: gives up after 1 s */
 function plFullOut(){if(!document.fullscreenElement)return Promise.resolve();
@@ -280,7 +293,7 @@ function plEnd(on){const b=$('#plEnd');PL.atEnd=!!on;if(!on){if(b&&!b.classList.
 function plEndDraw(play,bad){const x=$('#plEnd');if(!plAlive()||!x||PL.play!==play||!PL.atEnd)return;
     const keep=plKeepLine();
     const r=plEndHtml(play,PL.watch,bad);x.innerHTML=r.html;x.classList.remove('hidden');
-    if(!keep())plEndScroll(x);plLive(STR.player.end.live(play.episode,r.h));   // focus stays where it was; nothing starts by itself
+    if(!keep())plEndScroll(x);plLive(STR.player.end.live(play.title||STR.player.epT,r.h));   // focus stays where it was; nothing starts by itself
     dlog('player','end',play.episode,play.cut,'→',(plNextEp(play.episode,PL.watch)||{}).ep||'no next');}
 
 /* ---------- UI updates ---------- */

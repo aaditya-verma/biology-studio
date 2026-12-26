@@ -95,7 +95,7 @@ function bdScene(s,ref){const c=s.scene;if(!c||!SC.idx)return null;
 function bdGo(s,ref){const id=ref?bdRef(ref).id:s.cards[0],sc=bdScene(s,ref),w=plWatchFor(id);
   return `<div class="row bd-go"><button type="button" class="btn pri" data-go="card=${esc(id)}" data-fk="bd-card">${esc(STR.bd.openCard)}</button>
     ${sc?`<button type="button" class="btn" data-go="${esc(hashOf({name:'scene',id:sc.id,day:sc.day}))}" data-fk="bd-3d">${icon('scene',18)} ${esc(STR.bd.open3d(sc.day))}</button>`:''}
-    ${w?`<a class="btn" href="#${esc(hashOf({name:'ep',id:w.ep,cut:w.cut,idea:w.idea}))}" data-fk="bd-watch">${icon('play',18)} ${esc(STR.bd.watch)}</a>`:''}</div>${sc&&sc.normal?`<p class="xs mut">${esc(STR.bd.normal3d)}</p>`:''}`;}
+    ${w?`<a class="btn" href="#${esc(plWatchHash(w))}" data-fk="bd-watch">${icon('play',18)} ${esc(STR.bd.watch)}</a>`:''}</div>${sc&&sc.normal?`<p class="xs mut">${esc(STR.bd.normal3d)}</p>`:''}`;}
 const bdCardsHtml=s=>`<section class="bd-cards"><h3 class="ln-h">${esc(STR.bd.cardsT)}</h3>${s.cards.map(id=>{const c=LN.open[id];return `<button type="button" class="lrow ln-row" data-go="card=${esc(id)}" data-fk="bd-c-${esc(id)}"><span class="nm">${esc(c?c.title:id)}</span>${lnChip(id)}</button>`;}).join('')}</section>`;
 function bdPanel(s,test){
   if(!test){const ref=bdNow(s),more=(s.more||[]);

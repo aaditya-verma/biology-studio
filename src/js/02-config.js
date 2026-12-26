@@ -6,7 +6,7 @@ const CONFIG={
   idb:{name:'biostudio',ver:1,stores:['state','answers','files']},   // D-019; add stores only (A1)
   saveDelayMs:400,                            // debounce between a change and the write
   saveLogMax:20,
-  keys:{theme:'biostudio.theme',slog:'biostudio.savelog',flags:'biostudio.flags',stash:'biostudio.stash',dockFold:'biostudio.dockfold',desk:'biostudio.desk',sideFold:'biostudio.sidefold'},   // dockFold (D-087): Back dock folded on this device · sideFold (DL2, D-140): desktop sidebar collapsed on this device
+  keys:{theme:'biostudio.theme',slog:'biostudio.savelog',flags:'biostudio.flags',stash:'biostudio.stash',dockFold:'biostudio.dockfold',desk:'biostudio.desk',sideFold:'biostudio.sidefold',dbgOpen:'biostudio.dbgopen'},   // dockFold (D-087): Back dock folded on this device · sideFold (DL2, D-140): desktop sidebar collapsed on this device · dbgOpen (SFB): debug box unfolded on this device
   nav:['today','cards','map','scene','res','settings'],   // EDIT: order of the main nav (SR1, D-098: Resources before Settings — in the More sheet on phone portrait)
   navBar:['today','cards','map','scene'],     // EDIT (U2, D-077): the phone-portrait floating bar = these 4 + More; every other item goes in the More sheet
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
@@ -45,7 +45,7 @@ const CONFIG={
     fill:{w:0.8,h:0.84,gap:8,want:0.6,small:270},   // EDIT (LAT, owner T24): a card's Try it fills its panel: the model may take this share of the stage's width / height, gap px clear of the corner notes; want = the share the layout check asks for (fit.min on a stage under small px tall: its corner notes take the room)
     fit:{min:0.5,maxW:0.9,maxH:0.8,top:8,bottom:12,maxZoom:4}, frame:{padTop:30,pad:8,pin:34,maxIn:2.5,traceMaxIn:4,trace:26,slicePl:0.7,curvedP:1.1,curvedPl:0.6,cellGap:11},   // curvedP / curvedPl = a curved slice's label drill on a phone, portrait / landscape: share of the zoom that leaves pin px round the pins, never past maxIn (V5d: at 1.1 / 0.6 every answered label finds a spot off its own dot at 100 % text; at 125 % on the smallest phones one may be left to the selects under the picture); slicePl = a slice's label drill in phone landscape zooms to this share of the free height, so the answered labels fit (V5c); frame (L1F): room kept around the embryo + ruler when a drill frames itself (px; padTop fits the ruler's '1 mm' label; pin = room around each pinned structure in a label drill)
       // EDIT (V2): drill turn buttons (°), wait before 'The 3D stopped', drill framing (share of the stage height), pin offset (px)
-    still:{w:360,h:240}, tolDefault:25,       // EDIT (V2): drill stills (px), rotate tolerance when a card sets none (card-spec §2a)
+    still:{w:480,h:320}, zoomStill:{w:1200,h:800}, zoomBig:{w:2400,h:1600}, zoomSteps:[1,2,4], tolDefault:25,       // EDIT (V2): drill stills (px; zoomStill = tapped larger, zoomBig = magnified there, zoomSteps = how much; SFB), rotate tolerance when a card sets none (card-spec §2a)
     budget:{phoneTris:150000,phoneFps:30},    // H8 until Measured
     scaleSteps:[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100],   // mm — scale bar picks the largest that fits 130 px (V5b: µm membrane + cm fetal scenes)
     secPerDay:2.5, stepMaxSec:8,              // Play speed (full motion); V5e: no step between two key days takes longer than stepMaxSec (months of growth would run for minutes)

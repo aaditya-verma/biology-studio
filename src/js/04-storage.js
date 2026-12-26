@@ -15,11 +15,11 @@ function stNew(){return {schema:1,rev:0,app:APP.v,created:Date.now(),settings:{t
   deck:{},    // L1: Remember deck {<card id>#<r id>:{step, due (ms, local midnight), n: reviews, lapses, t: last change}}
   lessons:{}, // L2: {<ch>:{done:{<step id>: first time}, skip:{<step id>: time}, last: step id the bar showed, t: last change}} (docs/lesson-spec.md §6)
   mix:{runs:[],t:0},   // L2: Mixed review runs [{t, n, ok, go}] (newest CONFIG.learn.mix.keep) — recall stats only (B4)
-  player:{},  // L3 (D-127): {<ep>:{cut, idea (resume at its start), t, v (play-file version), replays{idea id: n}, skippedPrimer (time), checks{line id: {n, ok, last, pick, t}}, reach{idea id: breaks reached}, opens, t0, tt: last change}} — on-device stats only
+  player:{},  // L3 (D-127): {<ep>:{cut, idea (resume at its start), t, v (play-file version), at{cut: {idea, t, v, tt}} (SFB: each version keeps its own place), replays{idea id: n}, skippedPrimer (time), checks{line id: {n, ok, last, pick, t}}, reach{idea id: breaks reached}, opens, t0, tt: last change}} — on-device stats only
   review:{on:false,tour:0,seen:{},seenAt:0,updKey:'',drafts:{},cache:null,t:0,login:'',guide:gdNew()}};}   // H2 Reviewer mode: on (Review tab) · tour (time seen) · seen {card id: version at last visit} · seenAt (last 'Mark all as seen') · updKey (newest update seen) · drafts {card id: form answers not sent yet} · cache {at, items, etag, status} of her GitHub issues · t: last change
 /* H2b (D-126): the guided tour — ch (where she is, 0 = not started) · done [chapter numbers] · paused · doing (the chapter whose 'do this' screen is open) · t0 (first open) · ms (time in the tour) · tick · dismissed (the New line on Review home) · skipped · p (the practice card's answers, never sent) · hello (when Say hello opened GitHub) · t */
 /* L3: a fresh per-episode player record (used by stFill's back-fill and 23-player.js) */
-function plNewEp(){return {cut:'',idea:'',t:0,v:null,replays:{},skippedPrimer:0,checks:{},reach:{},opens:0,t0:0,tt:0};}
+function plNewEp(){return {cut:'',idea:'',t:0,v:null,at:{},replays:{},skippedPrimer:0,checks:{},reach:{},opens:0,t0:0,tt:0};}
 function gdNew(){return {ch:0,done:[],paused:false,doing:0,t0:0,ms:0,tick:0,dismissed:0,skipped:0,p:{list:{},verdict:'',where:'',sure:'',note:'',t:0,revealed:false},hello:0,t:0};}
 function stFill(s){const d=stNew();s=s&&typeof s==='object'?s:{};
   for(const k of Object.keys(d))if(s[k]===undefined)s[k]=d[k];
@@ -55,7 +55,7 @@ function stMerge(a,b){a=stFill(a);b=stFill(b);const newer=(b.savedAt||0)>(a.save
   /* L3: player — per episode the copy changed last; checks / replays / reach: every key from both, the larger count kept */
   m.player={};for(const ep of new Set([...Object.keys(a.player),...Object.keys(b.player)])){const x=a.player[ep],y=b.player[ep],o=JSON.parse(JSON.stringify(!x?y:!y?x:(y.tt||0)>(x.tt||0)?y:x));
     if(x&&y){const big=(f,n)=>{o[f]=o[f]||{};for(const k of new Set([...Object.keys(x[f]||{}),...Object.keys(y[f]||{})])){const p1=(x[f]||{})[k],p2=(y[f]||{})[k],c=[p1,p2].filter(v=>v!=null);o[f][k]=JSON.parse(JSON.stringify(c.reduce((a,b)=>n(b)>n(a)?b:a)));}};
-      big('checks',v=>v.n||0);big('replays',v=>+v||0);big('reach',v=>+v||0);}
+      big('checks',v=>v.n||0);big('replays',v=>+v||0);big('reach',v=>+v||0);o.at={...(o.at||{})};for(const src of [x.at||{},y.at||{}])for(const[k,v]of Object.entries(src))if(v&&(!o.at[k]||(v.tt||0)>(o.at[k].tt||0)))o.at[k]={...v};}   // SFB: each version's place: the copy that saved it last
     m.player[ep]=o;}
   {const seen=new Set();m.mix={runs:[...a.mix.runs,...b.mix.runs].filter(r=>r&&typeof r.t==='number'&&!seen.has(r.t)&&seen.add(r.t)).sort((p,q)=>p.t-q.t).slice(-CONFIG.learn.mix.keep),t:Math.max(a.mix.t||0,b.mix.t||0)};}
   /* H2: reviewer — on/tour from the copy changed last; seen = the higher version per card; drafts = newer per card; cache = the newer check */

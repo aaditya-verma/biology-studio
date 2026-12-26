@@ -393,6 +393,21 @@ function appTests(){
        }finally{d.remove();hid.forEach(e=>{e.id=e.dataset.tid;delete e.dataset.tid;});ROUTE.name=rt;Object.keys(PL).forEach(k=>{PL[k]=keep[k];});}}
       t('route: &at=end is testing only',FLAGS.test?hashOf(parseHash('#ep=S1E03&cut=short&at=end'))==='ep=S1E03&cut=short&at=end':true);
     }finally{PL.watch=keepW;PL.cardMap=keepM;state.settings=JSON.parse(keepS);} }
+  // SFB: each version keeps its own place; a "Meet the parts" link starts at the parts; names, never ids; the debug strip has its own room
+  { const L={episode:'S1E01',cut:'lesson',version:'01',duration:60,ideas:[{id:'S1E01.L.i01',start:0},{id:'S1E01.L.i02',start:20}]},G={...L,cut:'general',ideas:[{id:'S1E01.G.i01',start:0}]};
+    const sv={...plNewEp(),cut:'general',idea:'S1E01.G.i01',at:{lesson:{idea:'S1E01.L.i02',t:25,v:'01'},general:{idea:'S1E01.G.i01',t:3,v:'01'}}};
+    t('player: each version resumes at its own idea',plResumeT(L,plPlace(L,sv,'general'))===20&&plResumeT(G,plPlace(G,sv,'general'))===0);
+    const old={...plNewEp(),cut:'lesson',idea:'S1E01.L.i02',t:25,v:'01',at:undefined};
+    t('player: a place saved before v63 still counts, for its own version only',plResumeT(L,plPlace(L,old,'lesson'))===20&&plPlace(G,old,'lesson')===null&&plPlace(G,{...old,cut:'general'},'general')===null&&plPlace(L,undefined,'')===null);
+    const o1={cut:'general',idea:'S1E01.L.i02',t:99,v:'01'};plOldPlace(o1,'general');const o2={cut:'lesson',idea:'S1E01.L.i02',t:25,v:'01'};plOldPlace(o2,'lesson');
+    t('player: an old place is filed under its own version',o1.at.lesson.idea==='S1E01.L.i02'&&!o1.at.general&&plResumeT(G,plPlace(G,{...plNewEp(),...o1},'general'))===0&&plResumeT(L,plPlace(L,o1,'general'))===20&&o2.at.lesson.t===25);
+    const a=stMerge({player:{S1E01:{...plNewEp(),tt:1,at:{lesson:{idea:'l1'},general:{idea:'g1'}}}}},{player:{S1E01:{...plNewEp(),tt:2,at:{general:{idea:'g2'}}}}}).player.S1E01.at;
+    t('player: merging two saves keeps every version’s place, the newer one first',a.lesson.idea==='l1'&&a.general.idea==='g2');
+    const a2=stMerge({player:{S1E01:{...plNewEp(),tt:5,at:{lesson:{idea:'late',tt:5},general:{idea:'g',tt:1}}}}},{player:{S1E01:{...plNewEp(),tt:9,at:{lesson:{idea:'early',tt:2},general:{idea:'g9',tt:9}}}}}).player.S1E01.at;
+    t('player: … per version, the copy that saved it last',a2.lesson.idea==='late'&&a2.general.idea==='g9');
+    t('watch it: a parts link carries its second, an idea link none',plWatchHash({ep:'S1E01',cut:'general',idea:'S1E01.G.i01',t:16.4})==='ep=S1E01&cut=general&idea=S1E01.G.i01&t=16.4'&&plWatchHash({ep:'S1E01',cut:'lesson',idea:'S1E01.L.i02',t:null})==='ep=S1E01&cut=lesson&idea=S1E01.L.i02'&&hashOf(parseHash('#ep=S1E01&cut=general&idea=S1E01.G.i01&t=16.4'))==='ep=S1E01&cut=general&idea=S1E01.G.i01&t=16.4');
+    const kn=PL.names,kw=PL.watch,kp=PL.play;try{PL.names={S1E01:'Gastrulation'};PL.watch=null;PL.play=null;t('player: the episode’s name, never its id',plName('S1E01')==='Gastrulation'&&plName('S1E99')===''&&!/S\dE\d/.test(plEndHtml({episode:'S1E99',cut:'general',cards:{}},[],false).html.replace(/<button[^>]*class="edit[\s\S]*?<\/button>/g,'')));}finally{PL.names=kn;PL.watch=kw;PL.play=kp;}
+    const V=CONFIG.viewer;t('frames: every still keeps one shape; magnified ones are drawn finer',[V.still,V.zoomStill,V.zoomBig].every(x=>x.w/x.h===1.5)&&V.still.w<V.zoomStill.w&&V.zoomStill.w<V.zoomBig.w&&V.zoomSteps[0]===1); }
   // CB1 chapter boards: addresses, who may open one, practice only, the drawing, one switch at a time
   { const L=CONFIG.boards.live,T=FLAGS.test,ex=h=>hashOf(parseHash('#'+h));
     try{FLAGS.test=true;['board=E06','board=E06&stop=5','board=E06&stop=7&mode=test'].forEach(h=>t('route '+h,ex(h)===h,ex(h)));
