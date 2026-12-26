@@ -120,25 +120,25 @@ function shellEvents(){
   /* desktop keys (§8a rule 5): / search · Esc back (or close) */
   document.addEventListener('keydown',e=>{
     if(deskKey(e))return;   // DL2: Ctrl K, F6, arrows in a list
-    if(e.target.matches('input,textarea,select')){if(e.key==='Escape')e.target.blur();return;}
+    if(e.target.matches('input,textarea,select')){if(e.key==='Escape'&&e.target.type!=='range')e.target.blur();return;}   // a slider keeps its focus (G-A11y)
     if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('dialog[open]')&&!e.target.closest('[contenteditable]')){e.preventDefault();searchGo();}
     else if(e.key==='Escape'&&!$('dialog[open]')&&!e.defaultPrevented&&(canBack()||upOf(ROUTE))){goBack();}
   });
   barScroll();sheetDrag();cmdSearchWire();
-  document.addEventListener('focusin',e=>{const b=e.target;if(b&&b.closest&&b.closest('.seg'))b.scrollIntoView({block:'nearest',inline:'nearest'});});   // G-A11y: a focused tab in a scrolled pill comes into view
-  document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1&&(t.matches('[data-cue]')||t.matches('.seg')))cueOne(t);},{capture:true,passive:true});
+  document.addEventListener('focusin',e=>{const b=e.target;if(b&&b.closest&&b.closest('.seg,.vw-chips'))b.scrollIntoView({block:'nearest',inline:'nearest'});});   // G-A11y: a focused tab in a scrolled pill comes into view
+  document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1&&(t.matches('[data-cue]')||t.matches('.seg,.vw-chips')))cueOne(t);},{capture:true,passive:true});
   addEventListener('resize',cueSoon);document.addEventListener('click',()=>setTimeout(cueAll,60));onDevice(cueSoon);
   try{document.fonts&&document.fonts.ready.then(cueAll);}catch(_){}
 }
-/* D-087: scroll cues — a side panel ([data-cue]) with content hidden below shows a fade + "More ↓"; a pill (.seg) that scrolls sideways fades its hidden end */
+/* D-087: scroll cues — a side panel ([data-cue]) with content hidden below shows a fade + "More ↓"; a pill (.seg) or the 3D layer chips that scroll sideways fade their hidden end */
 function cueOne(el){
-  if(el.matches('.seg')){const sl=el.scrollLeft,mx=el.scrollWidth-el.clientWidth;el.classList.toggle('ovf-r',mx>2&&sl<mx-2);el.classList.toggle('ovf-l',mx>2&&sl>2);return;}
+  if(el.matches('.seg,.vw-chips')){const sl=el.scrollLeft,mx=el.scrollWidth-el.clientWidth;el.classList.toggle('ovf-r',mx>2&&sl<mx-2);el.classList.toggle('ovf-l',mx>2&&sl>2);return;}
   let c=el.querySelector(':scope>.cue');if(!c){c=document.createElement('div');c.className='cue';c.setAttribute('aria-hidden','true');c.textContent=STR.moreBelow;el.appendChild(c);}
   else if(c!==el.lastElementChild)el.appendChild(c);
   const s=getComputedStyle(el),scrolls=/(auto|scroll)/.test(s.overflowY);
   el.classList.toggle('cue-on',scrolls&&el.scrollHeight-el.clientHeight>8&&el.scrollTop+el.clientHeight<el.scrollHeight-8);}
-function cueAll(){$$('[data-cue],.seg').forEach(cueOne);}
-let cueT=0;function cueSoon(){cancelAnimationFrame(cueT);cueT=requestAnimationFrame(()=>requestAnimationFrame(cueAll));}
+function cueAll(){$$('[data-cue],.seg,.vw-chips').forEach(cueOne);}
+let cueT=0;function cueSoon(){if(cueT){cueT=2;return;}cueT=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{const more=cueT===2;cueT=0;cueAll();if(more)cueSoon();}));}   // a call while one waits runs once more after it: many calls in a row can neither starve it nor skip the last change (FVC)
 /* D-087: new-dot badges — a nav item with something new for you (Review: cards changed since your last look); the More button carries the dot of its tiles */
 function navNew(k){try{return k==='review'&&typeof RV!=='undefined'&&!!RV.idx&&!!(state&&state.review&&state.review.seenAt)&&rvNews().length>0;}catch(_){return false;}}
 function navNewSync(){let more=false;

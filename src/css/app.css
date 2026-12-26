@@ -157,9 +157,9 @@ input[type=search],input[type=text],select{min-height:var(--tap);border:1px soli
 .seg::-webkit-scrollbar{display:none} .seg>*{flex:none}
 .seg button:focus-visible{outline-offset:-3px}
 .seg{scroll-padding-inline:28px}   /* G-A11y: a focused item scrolls clear of the fade (06-shell.js focusin) */   /* G-Eng: the pill clips at its padding box (overflow-x) — the focus ring sits inside the button */
-.seg.ovf-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-.seg.ovf-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
-.seg.ovf-l.ovf-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+:is(.seg,.vw-chips).ovf-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+:is(.seg,.vw-chips).ovf-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+:is(.seg,.vw-chips).ovf-l.ovf-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 /* D-087: a side panel with more below shows a fade + "More ↓" (sticky at its bottom; decorative — the content is all in the page) */
 .cue{display:none} .vw-panel.cue-on>.cue{bottom:calc(-1 * var(--vw-pp,6px));z-index:2}   /* flush with the panel's edge: no cut-off row under the cue (G-Art 2) */
 .cue-on>.cue{display:flex;justify-content:flex-end;align-items:flex-end;position:sticky;bottom:0;height:44px;margin-top:-44px;pointer-events:none;
@@ -1250,13 +1250,8 @@ html.dev-tp .res-tools-mk,html.dev-tl .res-tools-mk,html.dev-d .res-tools-mk{gri
 /* W6: a narrow tablet window (< 700 px, D-087) — the Desk tab goes one column too (add-only, after the D-087 block above) */
 @media (max-width:699px){html.dev-tp .tr-dk-cols{columns:1}}
 /* ── V4 viewer controls (D-113) ── add-only: the controls sheet on phone + tablet portrait (V4.q1) + per-layer Hidden · See-through · Solid (V4.q2) */
-.vw-grip,.vw-sht{display:none}
+.vw-grip{display:none}
 .vw-grip span{width:42px;height:5px;border-radius:3px;background:var(--line-strong)}
-.vw-sht:hover{background:var(--surface-2);color:var(--ink)}
-.vw-sht svg{width:max(20px,1.125rem);height:max(20px,1.125rem)}
-.vw-sht svg{transform:rotate(90deg)} .vw-sht[aria-expanded="true"] svg{transform:rotate(-90deg)}   /* folded: ⌃ opens it; open: ⌄ folds it */
-@media (prefers-reduced-motion:no-preference){.vw-sht svg{transition:transform .2s}}
-html:is(.dev-p,.dev-tp) .vw.fold .vw-sb{display:none}
 .vw-panel{position:relative}   /* V4: the screen-reader label list (#vwLblList, .sr = absolute) stays inside the side panel's scroll box — it made the laptop page ~870 px taller than the screen */
 @media (forced-colors:active){.seg button[aria-selected="true"],.seg button[aria-pressed="true"],.seg button[aria-current="true"]{outline:2px solid CanvasText;outline-offset:-4px;text-decoration:underline 3px} .seg button:focus-visible{outline:3px solid Highlight;outline-offset:-3px} .vw-grip span{background:CanvasText}}   /* G-A11y r2: focus still wins over the chosen-step outline; the grip stays visible */   /* V4 (G-A11y): the chosen step / tab stays visible in forced colours (chip + underline are dropped there) */
 .vw-sub{font-size:var(--fs-sm);color:var(--ink);margin:12px 0 4px;font-weight:600}   /* G-Art r2: one level under the section heads (sentence case, ink, no caps) */
@@ -1808,32 +1803,24 @@ div.bd-g{cursor:default} div.bd-g:hover{background:var(--L1)} .bd-g.on{border:2p
 html:is(.dev-p,.dev-tp) .vw:not(.inl){height:var(--vw-h,calc(100dvh - var(--top-h) - 120px));grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:0}
 html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-stage{height:auto;min-height:0;border-radius:var(--r) var(--r) 0 0;border-bottom:0}
 html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-panel{display:flex;flex-direction:column;box-sizing:border-box;height:var(--sheet-h,var(--sheet-max,50dvh));max-height:var(--sheet-max,50dvh);overflow:hidden;padding:0 var(--pad) 6px;border-radius:0 0 var(--r) var(--r);border-top:1px solid var(--line-strong)}
-html:is(.dev-p,.dev-tp) .vw.fold .vw-panel{height:auto;overflow:auto}
-html:is(.dev-p,.dev-tp):not(.big-text) .vw.fold .vw-sb{display:block}   /* a folded sheet always shows its tabs, on a short phone too (G-Art 1) */
-@media (max-height:700px){html.dev-p .vw:not(.inl):not(.fold) .vw-keys,html.dev-p .vw:not(.inl) .vw-head .edit{display:none} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-head{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-day{margin-top:18px;padding-right:var(--tap)} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-gripr{height:18px} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-grip{height:18px} html.dev-p:not(.big-text) .vw:not(.inl):not(.fold) .vw-sht{margin-top:18px} html.dev-p .vw:not(.inl):not(.fold) .vw-tabs{margin:4px 0}}   /* a short phone with the sheet open: the title goes (screen readers keep it), the day row and the fold button share a line, and the room goes to the layers */
 html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-panel>*{flex:none}
 html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-gripr{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) var(--tap);height:var(--tap)}   /* the whole title row is the grip */
 html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-grip{grid-area:1/1/2/3;display:grid;justify-items:center;align-items:start;padding-top:5px;cursor:grab;touch-action:none}
-html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-sht:focus-visible{outline-offset:-3px} html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-sht{grid-area:1/2/2/3;display:inline-grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
-html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-head{min-height:var(--tap);padding:10px calc(var(--tap) - 4px) 0 0} html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-head h1{font-size:var(--fs);line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .vw-head :is(button,a){position:relative;z-index:2}
-html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.vw-all) .vw-sb{flex:1 1 auto;min-height:0;display:flex;flex-direction:column} html:is(.dev-p,.dev-tp) .vw.fold .vw-sec{display:none!important}
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.vw-all) .vw-sb{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-tabs{flex:none;margin:4px 0 8px}
 html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.vw-all) .vw-sec{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 html:is(.dev-p,.dev-tp) .vw.vw-all .vw-panel{display:block;overflow:auto;overscroll-behavior:contain}
 html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-panel{--lh-top:0px} html:is(.dev-p,.dev-tp) .vw:not(.inl) .vw-panel .vw-ln{scroll-margin-top:calc(44px + .5rem)}   /* the heads row is all that sticks here: a bigger margin pushed a row past the end of a short list */
 /* the full viewer and an open drill on a phone use the header's Back (as the guide does): nothing floats over the sheet or the answers */
 html.dev-p:has(#view :is(.vw:not(.inl),.ln-pinb,.bd,.pl-panel:not(.hidden))) :is(.dock,.dkfold){display:none} html.dev-p:has(#view :is(.vw:not(.inl),.ln-pinb,.bd,.pl-panel:not(.hidden))) #backb:not(.hidden){display:inline-flex} html.dev-p.can-back:has(#view :is(.vw:not(.inl),.ln-pinb,.bd,.pl-panel:not(.hidden))) #view{padding-bottom:calc(var(--bar-h) + 26px + var(--pad) + env(safe-area-inset-bottom))}
-/* B · two columns: the day row stays docked at the top of the side panel while the panel scrolls */
 html:is(.dev-pl,.dev-tl,.dev-d) .vw:not(.inl) .vw-panel{--vw-pp:var(--pad)} html.dev-pl .vw:not(.inl) .vw-panel{--vw-pp:10px}
-html:is(.dev-pl:not(.big-text),.dev-tl,.dev-d) .vw:not(.inl) .vw-day{position:sticky;top:calc(-1 * var(--vw-pp));z-index:3;background:var(--surface);padding-top:6px;box-shadow:0 1px 0 var(--line)}
-html:is(.dev-pl,.dev-tl,.dev-d) #vwSheetB :is(button,a,input,select,summary,textarea,[tabindex]):not(.vw-ln,.tgl-b,.vw-lrst,.tgl-row){scroll-margin-top:calc(var(--day-h,60px) + 12px)}   /* Shift+Tab: never under the docked day row (2.4.11, G-A11y 1) */
-html:is(.dev-pl:not(.big-text),.dev-tl,.dev-d) .vw:not(.inl) .vw-panel{--lh-top:calc(var(--day-h,60px) - var(--vw-pp))} html.dev-pl.big-text .vw:not(.inl) .vw-panel{--lh-top:0px}
 html.big-text:is(.dev-tl,.dev-d) .vw:not(.inl){grid-template-columns:minmax(0,1fr) minmax(300px,46%)}
 /* C · a card's 3D column on short tablet / desktop windows: only Try it sticks (one screen tall); Watch it moves into the text column */
 @media (max-height:700px){
   html.dev-tl .ln-card:not(.no-3d){grid-template-areas:"media head" "media watch" "media text";grid-template-rows:auto auto 1fr}
-  html.dev-d .ln-card:not(.no-3d){grid-template-areas:"media head rail" "media watch rail" "media text rail";grid-template-rows:auto auto 1fr}
+  html.d-rail .ln-card:not(.no-3d){grid-template-areas:"media head rail" "media watch rail" "media text rail";grid-template-rows:auto auto 1fr}
+  html.dev-d:not(.d-rail) .ln-card:not(.no-3d){grid-template-areas:"media head" "media watch" "media text" "media rail";grid-template-rows:auto auto auto 1fr}   /* two columns (DL2): three areas here squeezed the picture to 224 px at 1366x650 */
   html:is(.dev-tl,.dev-d) .ln-card:not(.no-3d) .ln-media{display:contents}
   html:is(.dev-tl,.dev-d) .ln-card:not(.no-3d) .ln-try{grid-area:media;align-self:start;position:sticky;top:calc(var(--top-h) + env(safe-area-inset-top) + 8px);height:calc(100dvh - var(--top-h) - env(safe-area-inset-top) - 8px - var(--pad))}
   html:is(.dev-tl,.dev-d) .ln-card:not(.no-3d) .ln-watch{grid-area:watch;align-self:start}
@@ -1890,3 +1877,84 @@ html:is(.dev-pl,.dev-tl) .pl:not(.pl-short) .pl-stage:not(:fullscreen):has(.pl-p
 html:is(.dev-pl,.dev-tl) .pl:not(.pl-short) .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden)) .pl-panel{position:static;width:auto;max-height:none;margin-top:0}
 html.dev-p .pl-bar :is(button,input){scroll-margin-bottom:72px}   /* Play clear of the floating Back dock */
 html:is(.dev-p,.dev-tp) .pl-tr{max-height:max(180px,calc(100dvh - var(--top-h) - 56.25vw - 300px));overflow:auto;overscroll-behavior:contain}
+
+/* ── FVC "Floating viewer controls" (RULES C13, D-168; owner, 26 Dec 2026) ── the dock sits on the stage, so the day slider, Play, the layer chips and Settings are always
+   in view with the model; the sheet opens beside or below the stage, never over all of it. EDIT: sizes here, shares in CONFIG.look, hold time and corners in CONFIG.viewer.dock */
+.vw{--ctl-bg:rgb(20 22 26 / .84);--ctl-max:560px;--ctl-tap:max(44px,var(--tap))}   /* 44 px on a laptop too (D-168) */
+.vw-ctl{position:absolute;z-index:4;left:0;right:0;bottom:8px;margin-inline:auto;width:min(var(--ctl-max),calc(100% - 16px));display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:6px;pointer-events:none}
+.vw-ctl>*{pointer-events:auto}
+.vw-ctl>.vw-chips{grid-column:1/-1}
+.vw-bar,.vw-dfold{background:var(--ctl-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line-strong)}
+.vw-bar{display:flex;align-items:center;gap:4px;min-width:0;padding:2px 0 2px 6px;border-right:0;border-radius:24px 0 0 24px}
+.vw-dfold{display:grid;place-items:center;width:var(--ctl-tap);min-height:var(--ctl-tap);padding:0;border-left:0;border-radius:0 24px 24px 0;color:var(--ink);cursor:pointer}
+.vw-dfold svg{transform:rotate(-90deg)} .vw.ctl-fold .vw-dfold svg{transform:rotate(90deg)}
+.vw-dfold:focus-visible,.vw-bar :focus-visible{outline:var(--focus);outline-offset:-3px}
+html .vw.ctl-fold .vw-ctl{width:var(--ctl-tap);grid-template-columns:var(--ctl-tap)} .vw.ctl-fold .vw-ctl>:not(.vw-dfold){display:none} .vw.ctl-fold .vw-dfold{border:1px solid var(--line-strong);border-radius:50%}
+html .vw-bar .vw-day{flex:1 1 auto;min-width:0;flex-wrap:nowrap;align-items:center;gap:4px;margin:0;padding:0;border:0}
+html .vw-bar .vw-day>.vw-range{order:0;flex:1 1 0;min-width:0}
+.vw-bar .btn{flex:none;min-width:var(--ctl-tap);min-height:var(--ctl-tap);margin:0} html .vw-bar input[type=range]{min-height:var(--ctl-tap)} .vw-bar .vw-keys{margin-bottom:2px}
+.vw-set[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent-on-dark)}
+@container vwstage (max-width:460px){.vw-bar :is([data-vw=dprev],[data-vw=dnext]){display:none}}   /* the slider steps by tap and arrow keys; the same two buttons are in Settings › View */
+@container vwstage (min-width:760px){.vw-ctl{width:min(980px,calc(100% - 216px));grid-template-columns:minmax(0,1fr) minmax(0,516px) auto minmax(0,1fr)} .vw-bar{grid-column:2} .vw-dfold{grid-column:3}   /* a wide stage shows more chips; both corners stay free */
+ .vw.ctl-fold .vw-dfold{grid-column:1}}
+@container vwstage (max-height:420px){.vw-bar .vw-keys{display:none}}
+@container vwstage (min-width:600px) and (max-height:420px){.vw-ctl{width:calc(100% - 16px);grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;column-gap:0;align-items:center} .vw-ctl>.vw-chips{grid-column:auto;margin-right:8px} .vw-bar,.vw-dfold{grid-column:auto;align-self:stretch} .vw-ctl:not(:has(.vw-chips)) .vw-bar{grid-column:1/3}}   /* phone landscape: one row */
+/* layer chips: on = solid line · see-through = half swatch + ◐ · hidden = dashed line, struck name (never colour alone) */
+.vw-chips{position:relative;contain:inline-size;display:flex;justify-content:safe center;gap:6px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;padding:2px} .vw-chips::-webkit-scrollbar{display:none}
+.vw-panel .vw-chips{margin-top:6px}
+.vw-one.vw-one{display:block;contain:none;overflow:visible;margin:0;padding:0}
+html:is(.dev-p,.dev-pl) .vw-one.vw-one{display:flex;contain:inline-size;overflow-x:auto;justify-content:flex-start;align-items:center;gap:6px;padding:3px;margin:-3px} html:is(.dev-p,.dev-pl) .vw-one :is(.vw-turn,.vw-chips){flex:none;flex-wrap:nowrap;margin:0} html:is(.dev-p,.dev-pl) .vw-one .vw-chips{contain:none;overflow:visible;padding:0} html:is(.dev-p,.dev-pl) .vw-one .btn{white-space:nowrap}
+.vw-one .dr-i{display:none} html:is(.dev-p,.dev-pl) .vw-one .dr-i{display:inline;font-size:1.25em;line-height:1} html:is(.dev-p,.dev-pl) .vw-one .dr-t{display:none} html:is(.dev-p,.dev-pl) .vw-one [data-vw=dreset]{min-width:var(--ctl-tap);min-height:var(--ctl-tap)} .vw-one :is(.btn,.vw-chip):focus-visible{outline-offset:-3px;scroll-margin-inline:24px} .vw-one .btn{scroll-margin-inline:24px}   /* a phone's Check: turn buttons and chips in one row, so the picture keeps its height */
+@media (max-height:700px){html:is(.dev-tl,.dev-d) .vw-one.vw-one{display:flex;contain:inline-size;overflow-x:auto;justify-content:flex-start;align-items:center;gap:6px;padding:3px;margin:-3px} html:is(.dev-tl,.dev-d) .vw-one :is(.vw-turn,.vw-chips){flex:none;flex-wrap:nowrap;margin:0} html:is(.dev-tl,.dev-d) .vw-one .vw-chips{contain:none;overflow:visible;padding:0}}
+.vw-chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-width:var(--ctl-tap);min-height:var(--ctl-tap);padding:0 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--ctl-bg);color:var(--ink);
+  font:inherit;font-size:var(--fs-sm);font-weight:600;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;scroll-margin-inline:24px}
+.vw-panel .vw-chip{background:var(--surface);justify-content:center}
+.vw-chip .sw{width:14px;height:14px;border-radius:4px;flex:none}
+.vw-chip.see .sw{clip-path:polygon(0 0,100% 0,0 100%)} .vw-chip.see .nm::after{content:' ◐' / ''}
+.vw-chip[aria-pressed="false"]{border-style:dashed} .vw-chip[aria-pressed="false"] .nm{text-decoration:line-through 1.5px} .vw-chip[aria-pressed="false"] .sw{opacity:.3}
+.vw-cn{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;border:2px solid currentColor;font:800 13px/1 var(--font)} .vw-chip[aria-pressed="false"] .vw-cn{border-style:dashed} .vw-chip.see .vw-cn{opacity:.65} .vw-chip.see:has(.nm.sr)::after{content:'◐' / ''} .vw-seem{font-weight:700} .vw-chip.vw-seem{border-style:solid} .vw-seem[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent-on-dark)}
+.vw-chip:focus-visible{outline:var(--focus);outline-offset:-3px}
+@media (forced-colors:active){.vw-chip[aria-pressed="true"]{border-color:Highlight} .vw-chip:focus-visible{outline-color:CanvasText}}
+@media (prefers-reduced-transparency:reduce){.vw{--ctl-bg:rgb(20 22 26)}}
+/* the stage's own notes make room: the scale bar stands above the dock; the compass goes top right unless the dock leaves both corners free (.ctl-w, 13-viewer.js scDockFit) */
+.vw-stage:has(.vw-ctl) .vw-scale{bottom:calc(12px + var(--ctl-b,0px))}
+.vw-stage:has(.vw-ctl):not(.ctl-w) .vw-giz{left:auto;right:8px;bottom:auto;top:8px}
+.vw-stage:has(.vw-ctl):not(.ctl-w) :is(.vw-stamp,.vw-disc){max-width:calc(100% - 112px)!important}
+.vw-stage:has(.vw-ctl):not(.ctl-w) .vw-reset{top:102px} .vw-stage:has(.vw-ctl):not(.ctl-w):has(.vw-giz.s) .vw-reset{top:74px} .vw-stage:has(.vw-ctl):not(.ctl-w):has(.vw-giz.off) .vw-reset{top:10px}
+/* the sheet */
+html.dev-pl .vw.inl .vw-sheet .vw-head{display:flex} html.dev-pl .vw.inl .vw-sheet .vw-head{position:sticky;top:0;z-index:4;background:var(--surface)} html.dev-pl .vw.inl .vw-sheet{scroll-padding-top:calc(var(--tap) + 8px)}   /* its title and ✕ always show (a card's own head is left out there) */
+.vw-stage:has(.vw-ctl) .vw-scale{background:none;text-shadow:0 0 3px #14161a,0 0 6px #14161a,0 1px 2px #14161a} .vw-stage:has(.vw-ctl) .vw-scale i{filter:drop-shadow(0 0 2px #14161a)}   /* no plate over the model */
+@media (max-height:700px){html:is(.dev-pl,.dev-tl,.dev-d) .vw.open:not(.drill) .vw-ctl .vw-chips{display:none}}   /* low window: the open sheet has the layers, the model gets the room */
+@media (min-height:701px){html.test.dev-tl .ln-card:not(.no-3d) .ln-try{max-height:max(15.5rem,calc(100dvh - var(--top-h) - 8px - 4.5rem))}} @media (min-height:601px){html.test.dev-d .ln-card:not(.no-3d) .ln-try{max-height:max(15.5rem,calc(100dvh - var(--top-h) - 8px - 4.5rem))}}   /* testing mode's banner pushes the card down: the dock still opens in view */
+.vw:not(.open) .vw-sheet{display:none!important}
+.vw-sheet .vw-head{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-height:var(--tap)} .vw-st{font-size:var(--fs);margin:0;flex:none} html.big-text .vw-sheet .vw-head .edit{display:none} .vw-shx{min-width:var(--tap);min-height:var(--tap)}
+.vw-shs{min-width:var(--tap);min-height:var(--tap)} .vw-shs svg{transform:rotate(90deg)} .vw-shs[data-big="1"] svg{transform:rotate(-90deg)} html:not(.dev-p,.dev-tp) .vw-shs{display:none}
+.vw-days{gap:8px;margin-top:10px;flex-wrap:wrap}
+html:is(.dev-pl,.dev-tl,.dev-d) .vw:not(.inl):not(.drill):not(.open){grid-template-columns:minmax(0,1fr)}
+html:is(.dev-pl,.dev-tl,.dev-d) .vw:not(.inl) .vw-panel{--lh-top:0px} html:is(.dev-pl,.dev-tl,.dev-d) .vw:not(.inl) .vw-sheet .vw-head{margin-top:-4px}
+html:is(.dev-p,.dev-tp) .vw:not(.inl):not(.open) .vw-stage{border-radius:var(--r);border-bottom:1px solid var(--line)}
+html:is(.dev-p,.dev-tp) .vw:not(.inl).open .vw-chips{display:none}   /* the sheet's Layers tab has them all; the model gets the room */
+html:is(.dev-p,.dev-tp) .vw-sheet .vw-head{padding-top:8px}
+/* a card's Try it */
+.vw.inl:not(.drill) .vw-stage{height:clamp(260px,calc(52dvh - var(--dbg-h,0px)),620px)} html.dev-p .vw.inl:not(.drill):not(.open) .vw-stage{height:clamp(290px,calc(62dvh - var(--dbg-h,0px)),620px)}
+.vw.inl .vw-sheet{background:var(--surface);border:1px solid var(--line-strong);min-width:0;padding:0 var(--pad) 8px;overflow:auto;overscroll-behavior:contain;--lh-top:0px}
+html:is(.dev-p,.dev-tp) .vw.inl .vw-sheet{position:fixed;z-index:30;left:var(--sheet-l,0);width:var(--sheet-w,100%);bottom:var(--sheet-b,0px);height:var(--sheet-h,50dvh);max-height:var(--sheet-max,60dvh);box-sizing:border-box;border-radius:var(--r) var(--r) 0 0;box-shadow:var(--e3)}
+html:is(.dev-p,.dev-tp) .vw.inl .vw-gripr{position:sticky;top:0;z-index:3;height:0} html:is(.dev-p,.dev-tp) .vw.inl .vw-grip{display:grid;justify-items:center;align-items:start;height:var(--tap);padding-top:5px;cursor:grab;touch-action:none}
+/*   open, portrait: the picture shrinks and stays on top of the sheet; a phone's bar and Back dock step aside until it closes */
+.vw.inl.open>.vw-panel{display:none} html:is(.dev-p,.dev-tp) .vw.inl.open .vw-stage{height:var(--try-h,40dvh);border-radius:var(--r)} html.dev-p .vw.inl.open .vw-stage{scroll-margin-top:0} .vw.inl.open:not(.sh-side) .vw-ctl .vw-chips{display:none}
+html.dev-p:has(.vw.inl.open) :is(.nav,.dock,.dkfold){display:none} html:is(.dev-p,.dev-tp) .vw.inl .vw-sheet{padding-bottom:calc(8px + env(safe-area-inset-bottom))} .vw.inl .vw-sheet .vw-head :is(button,a){z-index:4}
+/*   open, wide and tall: the lower half of the picture's own column · wide and short (.sh-side): beside the picture, over the card's text */
+html:is(.dev-pl,.dev-tl,.dev-d) .vw.inl.open:not(.sh-side){grid-template-rows:minmax(200px,1fr) minmax(0,1fr);row-gap:8px} html:is(.dev-pl,.dev-tl,.dev-d) .vw.inl.open .vw-stage{border-radius:var(--r);border-bottom:1px solid var(--line)}
+html:is(.dev-pl,.dev-tl,.dev-d) .vw.inl:not(.sh-side) .vw-sheet{height:0;min-height:100%;box-sizing:border-box;border-radius:var(--r)} html.d-stack .vw.inl:not(.sh-side) .vw-sheet{height:48dvh;min-height:0}
+.vw.inl.sh-side .vw-sheet{position:fixed;z-index:30;left:var(--sheet-l);top:var(--sheet-t);width:var(--sheet-w);bottom:8px;box-sizing:border-box;border-radius:var(--r);box-shadow:var(--e3)} .vw.inl.sh-side{grid-template-rows:minmax(0,1fr)!important}
+/*   short and wide (.vw-tight): Open full 3D is in the dock, the foot stays for screen readers only */
+.vw-tight>.vw-panel .edit{display:none!important} .vw-tight>.vw-panel{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)} html .vw.inl.vw-tight{grid-template-rows:minmax(0,1fr)!important;position:relative} html .vw.inl.vw-tight .vw-stage{border-radius:var(--r);border-bottom:1px solid var(--line)}
+.vw-bar #vwFull{padding:0} .vw-bar #vwFull .vf-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ln-card.ck-on .vw:not(.drill) :is(.vw-ctl .vw-chips,.vw-set,.vw-sheet){display:none}   /* a Check is running: nothing on the picture may name the answer */
+@container vwstage (max-height:200px) and (max-width:599px){.vw-ctl .vw-chips{display:none}}   /* a very low picture (debug box unfolded on a small phone): Settings has the layers */
+html.dev-p .vw-ctl :is(button,input){scroll-margin-bottom:6rem}   /* focus never stops under the bottom bar */
+html.still :is(.vw-ctl,.vw-sheet){display:none!important}
+@container vwstage (max-height:360px) and (min-width:340px){.vw-stage:has(.vw-ctl) .vw-disc:has(.vw-dbtn[aria-expanded="false"]){left:auto;right:102px;top:4px;background:none} .vw-stage:has(.vw-ctl) .vw-dbtn[aria-expanded="false"]{min-width:44px} .vw-stage:has(.vw-ctl) .vw-dbtn[aria-expanded="false"] .d-short{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} .vw-stage:has(.vw-ctl) .vw-dbtn .d-long{display:none} .vw-stage:has(.vw-ctl) .vw-dbtn .d-short{display:inline} html .vw .vw-stage:has(.vw-ctl) .vw-stamp#vwStamp{max-width:calc(100% - 116px - max(44px,2.6rem))!important}}   /* a short picture: the notes are one ⓘ beside the stamp (its name still says them), so the model gets that line */
+@container vwstage (max-height:360px){html.big-text .vw.open:not(.drill) .st-r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} html.big-text .vw.open:not(.drill) .vw-scale.illus{display:none}}   /* largest text over an open sheet: the stamp is its day, the rest is read out and under About */
+@container vwstage (max-height:360px) and (max-width:16em){.vw.open:not(.drill) .st-r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} .vw.open:not(.drill) .vw-scale.illus{display:none}}
+@container vwstage (max-height:240px){.vw.open:not(.drill) :is(.vw-disc,.vw-scale.illus){display:none}}   /* a very short picture above the open sheet: the notes wait under About */

@@ -40,7 +40,7 @@ function layoutAudit(root){
     if(el.matches('input[type=checkbox],input[type=radio]')){const l=el.closest('label');if(l){const q=l.getBoundingClientRect();if(q.height+0.5>=TAP&&q.width+0.5>=Math.min(TAP,W))return;}}   // H2: a box inside a tap-sized label — the label is the target (WCAG 2.5.8)
     if(r.width+0.5<Math.min(TAP,W)||r.height+0.5<TAP){const inline=getComputedStyle(el).display==='inline'&&el.tagName==='A';if(!inline)issues.push({kind:'tap-small',what:name(el)+' '+Math.round(r.width)+'×'+Math.round(r.height)+' < '+TAP});}});
   // 4b. a control pushed past the side of its own pane or card (hidden or needing a sideways scroll there); tables meant to scroll are fine
-  const snaps=new Set();ctrls.forEach(el=>{if(el.closest('.xt-wrap,.seg,.tr-mapw'))return;   // areas meant to scroll sideways (crosstab, progress map — W1, U3 D-087)
+  const snaps=new Set();ctrls.forEach(el=>{if(el.closest('.xt-wrap,.seg,.tr-mapw')||[el.closest('.vw-chips'),el.closest('.vw-one')].some(r=>r&&r.scrollWidth>r.clientWidth+1))return;   // areas meant to scroll sideways (crosstab, progress map — W1, U3 D-087)
     const sn=el.closest('.snap');if(sn){if(snaps.has(sn))return;snaps.add(sn);el=sn;}   // a snap row scrolls its cards (U3), so the row itself is the subject: it must stay inside its card or pane (G-Eng r1, U3b)
     const r=el.getBoundingClientRect();for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);
     if(s.overflowX!=='visible'||p.matches('.card,.pane')){const q=p.getBoundingClientRect(),pr=q.right-(parseFloat(s.borderRightWidth)||0);if(r.right>pr+1||r.left<q.left-1)issues.push({kind:'clipped',what:name(el)+' sticks out of '+name(p)+' by '+Math.round(Math.max(r.right-pr,q.left-r.left))+'px'});break;}}});
@@ -53,6 +53,7 @@ function layoutAudit(root){
     if(!(hit&&!el.contains(hit)&&!hit.contains(el)))return;const bar=bars.find(b=>b.contains(hit));if(!bar)return;
     // a bar at a screen edge only counts if scrolling can't uncover the control (bottom bar at page end, top bar at page top)
     const br=bar.getBoundingClientRect(),sc=document.scrollingElement,atEnd=sc.scrollTop+H>=sc.scrollHeight-1,atTop=sc.scrollTop<=0;
+    if(hit.closest('.vw.inl .vw-sheet')&&!el.closest('.vw'))return;   // FVC: a card's open settings sheet lies over the card's text on purpose; it closes when focus or scrolling leaves the picture
     if(bar.matches('.bd-paper,.bd-svg,.ln-pinb')&&!atTop&&br.top<H/2)return;   // LAT: a pinned visual works like the header: scrolling back brings the control out (look-apart checks both fit at once)
     if(br.top>H/2&&!atEnd)return;if(br.bottom<H/2&&!atTop&&getComputedStyle(bar).position!=='sticky')return;if(br.bottom<H/2&&getComputedStyle(bar).position==='sticky'&&!atTop)return;
     issues.push({kind:'fixed-over',what:name(el)+' covered by '+name(bar)});});
@@ -122,7 +123,7 @@ function layoutAudit2(root,ctrls,TAP,clipTo,vis,name){
   // 12. stage-collide: on a 3D stage, a shown label touches another label, the stamp, the notes line, the axis gizmo or the scale bar
   root.querySelectorAll('.vw-stage').forEach(st=>{if(!vis(st))return;const shown=el=>vis(el)&&!el.classList.contains('hidden');
     const L=[...st.querySelectorAll('.vw-lb,.vw-pin')].filter(shown).map(el=>({el,r:el.getBoundingClientRect()}));
-    const O=[...st.querySelectorAll('.vw-stamp,.vw-disc,.vw-giz,.vw-scale')].filter(el=>shown(el)&&(el.textContent.trim()||el.tagName==='CANVAS')).map(el=>({el,r:el.getBoundingClientRect()}));
+    const O=[...st.querySelectorAll('.vw-stamp,.vw-disc,.vw-giz,.vw-scale,.vw-bar,.vw-ctl .vw-chips,.vw-dfold')].filter(el=>shown(el)&&(el.textContent.trim()||el.tagName==='CANVAS'||el.matches('.vw-dfold'))).map(el=>({el,r:el.getBoundingClientRect()}));
     for(let i=0;i<L.length;i++){for(let j=i+1;j<L.length;j++)if(ov(L[i].r,L[j].r))out.push({kind:'stage-collide',what:name(L[i].el)+'  ⟷  '+name(L[j].el)});
       for(const o of O)if(ov(L[i].r,o.r))out.push({kind:'stage-collide',what:name(L[i].el)+'  ⟷  '+name(o.el)});}});
   // 14–15. U3b (D-087 left for U3, D-106): on a 3D stage that hands the audit its model outline (stageModel — the live viewer, or a selftest fixture), not a drill (drills frame + pin themselves, L1F/V2):
@@ -139,7 +140,7 @@ function layoutAudit2(root,ctrls,TAP,clipTo,vis,name){
   // 14. guide-cover (H2b, D-126): the guided tour's strip never covers the target it rings (the strip is in the same box as the target: compare within root)
   root.querySelectorAll('[data-gd-target]').forEach(t=>{if(!vis(t))return;const box=t.closest('[data-gd-box]')||document;const s=box.querySelector('.gd-strip');if(!s||!vis(s))return;
     if(ov(s.getBoundingClientRect(),t.getBoundingClientRect(),0.5))out.push({kind:'guide-cover',what:name(t)+' under '+name(s)});});
-  out.push(...layoutAuditLook(root,vis,name));
+  out.push(...layoutAuditLook(root,vis,name));out.push(...layoutAuditDock(root,vis,name));
   if(document.documentElement.classList.contains('dev-d')||root.matches&&root.matches('[data-desk]'))out.push(...layoutAuditDesk(root,vis,name));
   return out;
 }
@@ -149,7 +150,7 @@ function layoutAudit2(root,ctrls,TAP,clipTo,vis,name){
    the visual still shows — inside its scroll boxes, under the header, above the floating bar. Scroll positions are put back. EDIT: CONFIG.look.pairs */
 function lookSeen(el){const r=el.getBoundingClientRect();if(!r.width||!r.height)return 0;let L=Math.max(0,r.left),T=Math.max(0,r.top),R=Math.min(document.documentElement.clientWidth,r.right),B=Math.min(innerHeight,r.bottom);
   for(let p=el.parentElement;p&&p!==document.body&&p!==document.documentElement;p=p.parentElement){const s=getComputedStyle(p);if(s.overflowX!=='visible'||s.overflowY!=='visible'){const q=p.getBoundingClientRect();L=Math.max(L,q.left);T=Math.max(T,q.top);R=Math.min(R,q.right);B=Math.min(B,q.bottom);}}
-  document.querySelectorAll('header.top,.nav,.dock,.ln-pinb,.bd-paper,.bd-svg,.pl-view,[data-look-v]').forEach(b=>{if(b.contains(el)||el.contains(b))return;const pin=!b.matches('header.top,.nav,.dock');const s=getComputedStyle(b),q=b.getBoundingClientRect();if(s.display==='none'||!/fixed|sticky/.test(s.position)||!q.width||q.right<=L||q.left>=R)return;
+  document.querySelectorAll('header.top,.nav,.dock,.vw-sheet,.ln-pinb,.bd-paper,.bd-svg,.pl-view,[data-look-v]').forEach(b=>{if(b.contains(el)||el.contains(b))return;const pin=!b.matches('header.top,.nav,.dock,.vw-sheet');const s=getComputedStyle(b),q=b.getBoundingClientRect();if(s.display==='none'||!/fixed|sticky/.test(s.position)||!q.width||q.right<=L||q.left>=R)return;
     if(pin&&q.top>innerHeight/2)return;if(q.width<(R-L)*.5)return;if(q.top<=T+(pin?12:1)&&q.bottom>T)T=Math.min(B,q.bottom);else if(q.bottom>=B-1&&q.top<B)B=Math.max(T,q.top);});
   return Math.max(0,R-L)*Math.max(0,B-T)/(r.width*r.height);}
 function layoutAuditLook(root,vis,name){const out=[],P=typeof CONFIG!=='undefined'&&CONFIG.look?CONFIG.look.pairs:[{n:'test',in:'[data-look-box]',v:'[data-look-v]',c:'[data-look-c]',min:.5}],keep=new Map(),se=document.scrollingElement;
@@ -165,6 +166,24 @@ function layoutAuditLook(root,vis,name){const out=[],P=typeof CONFIG!=='undefine
     save(st);st.scrollIntoView({block:'start',behavior:'instant'});
     box.querySelectorAll('#lnCheck [data-lnpin],#lnCheck [data-ln=lcheck]').forEach(c=>{if(!vis(c))return;save(c);c.scrollIntoView({block:'nearest',behavior:'instant'});at(c.dataset.lnpin!=null?'the Pin '+(+c.dataset.lnpin+1)+' dropdown in view':'the Check button in view');});
     bad.forEach(w=>out.push({kind:'pin-hidden',what:w}));});
+  keep.forEach((p,el)=>{if(el.scrollLeft!==p[0]||el.scrollTop!==p[1])el.scrollTo({left:p[0],top:p[1],behavior:'instant'});});return out;}
+/* FVC (RULES C13, D-168): the floating dock of a 3D viewer, measured with its picture at the top of the free screen and on what a finger would hit.
+   dock-away = the dock, its chips and at least half of the picture are not on screen together (a) · ctrl-trapped = a control of the dock or of the open sheet can't be
+   brought into view, or something lies over it: page scroll lock, debug box, bar (b, e) · sheet-over = the open sheet leaves under half of the picture (c) · dock-tap = a dock
+   control or chip under 44 px, on every device (d) · dock-over = the dock or a chip lies over the scale bar, compass, stamp or notes. Scroll positions are put back. */
+function layoutAuditDock(root,vis,name){const out=[],se=document.scrollingElement,keep=new Map(),HALF=.5,MIN=44;if(document.querySelector('dialog[open]'))return out;
+  const save=el=>{for(let p=el;p;p=p.parentElement)if(!keep.has(p)&&(p===se||p.scrollHeight>p.clientHeight+1||p.scrollWidth>p.clientWidth+1))keep.set(p,[p.scrollLeft,p.scrollTop]);};
+  const top=c=>{const r=c.getBoundingClientRect(),x=(Math.max(0,r.left)+Math.min(document.documentElement.clientWidth,r.right))/2,y=(Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,e=document.elementFromPoint(x,y);return !!e&&(c.contains(e)||e.contains(c)&&!!e.closest('label'));};
+  root.querySelectorAll('.vw').forEach(vw=>{const st=vw.querySelector('.vw-stage'),dock=vw.querySelector('.vw-ctl'),sheet=vw.querySelector('.vw-sheet'),open=sheet&&vis(sheet);if(!st||!vis(st))return;
+    vw.querySelectorAll('.vw-ctl button,.vw-ctl input,.vw-chip').forEach(c=>{if(!vis(c))return;const r=c.getBoundingClientRect();if(r.width+.5<MIN||r.height+.5<MIN)out.push({kind:'dock-tap',what:name(c)+' '+Math.round(r.width)+'×'+Math.round(r.height)+' < '+MIN});});
+    if(!dock||!vis(dock))return;
+    ['.vw-scale','.vw-giz','.vw-stamp','.vw-dbtn'].forEach(q=>{const e=st.querySelector(q);if(!e||!vis(e))return;const a=e.getBoundingClientRect();[...dock.querySelectorAll('.vw-chips,.vw-bar,.vw-dfold')].filter(vis).forEach(p=>{const b=p.getBoundingClientRect();if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)out.push({kind:'dock-over',what:name(p)+' over '+name(e)});});});
+    save(se);save(st);st.scrollIntoView({block:'start',behavior:'instant'});
+    const sr=st.getBoundingClientRect(),seen=lookSeen(st),parts=[...dock.querySelectorAll('.vw-chips,.vw-bar,.vw-dfold')].filter(vis),over=parts.reduce((n,p)=>{const r=p.getBoundingClientRect();return n+r.width*r.height;},0)/(sr.width*sr.height);
+    parts.forEach(p=>{const s=lookSeen(p);if(s<.98)out.push({kind:'dock-away',what:name(p)+' shows '+Math.round(100*s)+' % with the picture in view'});});
+    if(seen-over+.01<HALF)out.push({kind:open?'sheet-over':'dock-away',what:name(st)+' keeps '+Math.round(100*(seen-over))+' % free of '+(open?'the sheet and ':'')+'the dock (want ≥ 50 %)'});
+    const C=[...dock.querySelectorAll('button,input')].concat(open?[...sheet.querySelectorAll('button,input,select,a[href]')]:[]);
+    C.forEach(c=>{if(!vis(c)||c.disabled||c.closest('[hidden],.sr'))return;save(c);c.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});const row=c.closest('.vw-chips'),part=row?lookSeen(c)*Math.max(1,c.offsetWidth/row.clientWidth):lookSeen(c);if(part<.85||!top(c))out.push({kind:'ctrl-trapped',what:name(c)+' can’t be reached (shows '+Math.round(100*lookSeen(c))+' %)'});});});
   keep.forEach((p,el)=>{if(el.scrollLeft!==p[0]||el.scrollTop!==p[1])el.scrollTo({left:p[0],top:p[1],behavior:'instant'});});return out;}
 /* ?debug=look: every press says how much of its visual is on screen (overlay line + console) */
 if(typeof dbgOn==='function'&&dbgOn('look'))document.addEventListener('click',e=>{const q=CONFIG.look.pairs.find(q=>e.target.closest(q.in)&&e.target.closest(q.c)),v=q&&e.target.closest(q.in).querySelector(q.v);if(!v)return;
@@ -189,7 +208,7 @@ function layoutAuditDesk(root,vis,name){const out=[],box=root.matches('[data-des
     const r=p.getBoundingClientRect();let b=r.top;p.querySelectorAll('*').forEach(e=>{if(e.children.length&&!e.matches('button,a,svg,select'))return;const q=e.getBoundingClientRect();if(q.height&&q.bottom>b)b=q.bottom;});
     const f=(b-r.top+p.scrollTop)/Math.min(r.height,800);if(f<want)out.push({kind:'pane-empty',what:p.dataset.pane+' is '+Math.round(100*f)+' % full (want ≥ '+Math.round(100*want)+' %)'});});
   // 17. sideways: nothing scrolls sideways on desktop (a data table may: .xt-wrap; the progress map pans: .tr-mapw; at very big text (.d-stack) a choice bar scrolls with its fade, as on a phone, D-087)
-  root.querySelectorAll('*').forEach(e=>{if(e.scrollWidth-e.clientWidth<2||!e.clientWidth||(e.matches('.seg')&&document.documentElement.classList.contains('d-stack'))||e.closest('.xt-wrap,.tr-mapw,#dbg,textarea,input,select,.vw-stage,[data-layout-skip]')||!vis(e))return;
+  root.querySelectorAll('*').forEach(e=>{if(e.scrollWidth-e.clientWidth<2||!e.clientWidth||(e.matches('.seg')&&document.documentElement.classList.contains('d-stack'))||e.closest('.xt-wrap,.tr-mapw,.vw-chips,#dbg,textarea,input,select,.vw-stage,[data-layout-skip]')||!vis(e))return;
     if(/(auto|scroll)/.test(getComputedStyle(e).overflowX))out.push({kind:'sideways',what:name(e)+' scrolls sideways by '+(e.scrollWidth-e.clientWidth)+' px'});});
   // 18. one-search: exactly one app search on screen (a page's own list filter — Resources — is labelled as a filter, not a search)
   const q=[...(box||document).querySelectorAll('input[type=search]')].filter(e=>vis(e)&&!e.matches('[data-rf]')).length;

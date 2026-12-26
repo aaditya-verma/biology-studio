@@ -6,7 +6,7 @@ const CONFIG={
   idb:{name:'biostudio',ver:1,stores:['state','answers','files']},   // D-019; add stores only (A1)
   saveDelayMs:400,                            // debounce between a change and the write
   saveLogMax:20,
-  keys:{theme:'biostudio.theme',slog:'biostudio.savelog',flags:'biostudio.flags',stash:'biostudio.stash',dockFold:'biostudio.dockfold',desk:'biostudio.desk',sideFold:'biostudio.sidefold',dbgOpen:'biostudio.dbgopen'},   // dockFold (D-087): Back dock folded on this device · sideFold (DL2, D-140): desktop sidebar collapsed on this device · dbgOpen (SFB): debug box unfolded on this device
+  keys:{theme:'biostudio.theme',slog:'biostudio.savelog',flags:'biostudio.flags',stash:'biostudio.stash',dockFold:'biostudio.dockfold',desk:'biostudio.desk',sideFold:'biostudio.sidefold',dbgOpen:'biostudio.dbgopen',vwDock:'biostudio.vwdock'},   // dockFold (D-087): Back dock folded on this device · sideFold (DL2, D-140): desktop sidebar collapsed on this device · dbgOpen (SFB): debug box unfolded on this device · vwDock (FVC): the 3D viewer's dock folded on this device
   nav:['today','cards','map','scene','res','settings'],   // EDIT: order of the main nav (SR1, D-098: Resources before Settings — in the More sheet on phone portrait)
   navBar:['today','cards','map','scene'],     // EDIT (U2, D-077): the phone-portrait floating bar = these 4 + More; every other item goes in the More sheet
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
@@ -23,15 +23,15 @@ const CONFIG={
     fill:['today','cards','map','concept','x','explore','scene','card','lessons','lesson','settings','board']},
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
-  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look'],
+  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look','dock'],
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
   look:{   // EDIT (LAT, RULES C13 "Look and act together"): shares of the free height
     pin:0.4, pinTab:0.45, pinDone:0.46, answers:0.32, minStage:120, pinRoom:64,          // one column: the pinned drill stage (phone · tablet portrait · once answered), the least share left to the question + answers, least stage px
-    sheet:0.56, sheetLow:0.64, low:700, sheetTab:0.42, sheetBody:96, minBox:300,        // the 3D viewer's controls sheet: at most this share of the viewer (phone · tablet), least px for a tab's content (grows with the text), least viewer px
+    sheet:0.5, sheetMax:0.62, sheetClose:0.22, low:700, sheetSide:440, sheetBody:96, minBox:300,               // the 3D viewer's settings sheet (FVC): opens at this share of the free height, drags up to sheetMax, let go under sheetClose = closed; low = a wide window this short (px) gives a card's sheet the room beside the picture, at most sheetSide px wide; least px for a tab's content (grows with the text), least viewer px
     boardPin:0.55, boardMin:96,                                               // a board figure is pinned when it takes at most this share of the free height
     /* layout-check: visual v and each control c of the pair must be on screen together (min = share of the visual that must show); in = look for v + c inside each of these */
-    pairs:[{n:'3D viewer',in:'.vw:not(.inl):not(.drill)',v:'.vw-stage',c:'.vw-panel :is(button,input)',min:.5},{n:'Try it',in:'.vw.inl',v:'.vw-stage',c:'.vw-panel :is(button,input)',min:.85},
+    pairs:[{n:'3D viewer',in:'.vw:not(.inl):not(.drill)',v:'.vw-stage',c:'.vw-sheet :is(button,input)',min:.5},{n:'Try it',in:'.vw.inl',v:'.vw-stage',c:'.vw-sheet :is(button,input)',min:.5},
       {n:'drill',in:'#lnCard:has(.vw.drill)',v:'#vwStage',c:'#lnCheck :is([data-ln=pick],[data-ln=rcheck],[data-ln=lcheck],[data-lnpin])',min:.85},{n:'picture',in:':is(.ln-frames,.ln-fold) li',v:'.ln-fig img',c:'button',min:.85},
       {n:'board',in:'.bd[data-look]',v:'.bd-svg',c:':is(#bdCtl button,#bdPanel .ln-opt)',min:.85},{n:'player',in:'.pl',v:'#plView',c:':is(#plCtl .pl-bar button,#plCtl .pl-bar input,#plPanel button)',min:.5},{n:'test',in:'[data-look-box]',v:'[data-look-v]',c:'[data-look-c]',min:.5}]
   },
@@ -42,18 +42,19 @@ const CONFIG={
     dprCap:2,                                 // §2 rule 7
     turn:{az:15,el:12}, lostMs:1500, drillShift:0.1, pinOffset:12,pinFar:90, lblPhone:{w:480,max:4}, tapMs:2500,   // V5b part 2: pinFar = px a pin with its answered label may stand from its dot; lblPhone = about this many scene labels on a stage narrower than w px (priority 1 always; axis labels and drill pins not counted); tapMs = how long a tapped name stays
     lblGaps:[10,26,48], keyGap:12,   // keyGap (V5a part 2, owner phone test): px kept between two shown day-tick labels (d18–d22 crowded at 6 px); the layout audit uses it too
-    fill:{w:0.8,h:0.84,gap:8,want:0.6,small:270},   // EDIT (LAT, owner T24): a card's Try it fills its panel: the model may take this share of the stage's width / height, gap px clear of the corner notes; want = the share the layout check asks for (fit.min on a stage under small px tall: its corner notes take the room)
+    fill:{w:0.8,h:0.84,gap:8,want:0.6,small:360},   // EDIT (LAT, owner T24): a card's Try it fills its panel: the model may take this share of the stage's width / height, gap px clear of the corner notes; want = the share the layout check asks for (fit.min on a stage under small px tall: its corner notes take the room)
     fit:{min:0.5,maxW:0.9,maxH:0.8,top:8,bottom:12,maxZoom:4}, frame:{padTop:30,pad:8,pin:34,maxIn:2.5,traceMaxIn:4,trace:26,slicePl:0.7,curvedP:1.1,curvedPl:0.6,cellGap:11},   // curvedP / curvedPl = a curved slice's label drill on a phone, portrait / landscape: share of the zoom that leaves pin px round the pins, never past maxIn (V5d: at 1.1 / 0.6 every answered label finds a spot off its own dot at 100 % text; at 125 % on the smallest phones one may be left to the selects under the picture); slicePl = a slice's label drill in phone landscape zooms to this share of the free height, so the answered labels fit (V5c); frame (L1F): room kept around the embryo + ruler when a drill frames itself (px; padTop fits the ruler's '1 mm' label; pin = room around each pinned structure in a label drill)
       // EDIT (V2): drill turn buttons (°), wait before 'The 3D stopped', drill framing (share of the stage height), pin offset (px)
     still:{w:480,h:320}, zoomStill:{w:1200,h:800}, zoomBig:{w:2400,h:1600}, zoomSteps:[1,2,4], tolDefault:25,       // EDIT (V2): drill stills (px; zoomStill = tapped larger, zoomBig = magnified there, zoomSteps = how much; SFB), rotate tolerance when a card sets none (card-spec §2a)
     budget:{phoneTris:150000,phoneFps:30},    // H8 until Measured
     scaleSteps:[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100],   // mm — scale bar picks the largest that fits 130 px (V5b: µm membrane + cm fetal scenes)
     secPerDay:2.5, stepMaxSec:8,              // Play speed (full motion); V5e: no step between two key days takes longer than stepMaxSec (months of growth would run for minutes)
+    dock:{holdMs:450,slip:10,corner:104,bar:162,wide:760,gap:6},   // EDIT (FVC): press a layer chip this long = see-through (a finger that moves more than slip px is a swipe) · px a free corner needs beside the dock (bar = with a scale bar in it, up to 130 px long) · stage px from which the compass stays bottom left · px between the dock and the scale bar
     stepMs:1600,                              // Play with reduced motion: jump key to key
     pan:{minIn:0.2, dbl:2, keyPx:40, sayMs:700},   // EDIT (VPZ, D-136): ≥ minIn of the model's screen box stays on the stage · double-tap on the model zooms ×dbl about it · Shift+arrows move keyPx · 'View moved' said once the moving stops for sayMs
     tweenMs:450,                              // view preset camera move (0 with reduced motion)
     measure:{phaseMs:4000,warmFrames:10,orbitDegPerS:20,stress:[50000,150000,300000]},   // ?debug=viewer › Measure fps
-    seeThrough:0.35, sheetDrag:40              // EDIT (V4): See-through for a layer the scene draws solid; px a drag on the sheet's grip must go to fold / open it
+    seeThrough:0.35              // EDIT (V4): See-through for a layer the scene draws solid
   },
   // EDIT (L3, D-107, D-127): the episode player. Play files are written by tools/episode/play_pack.py from a published render version;
   // the video is a GitHub Release asset: host + tag + '/' + file (720p everywhere until 1080p is Measured, L3.q6). ?test=1&fixture=player plays

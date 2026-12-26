@@ -25,7 +25,7 @@ Run from the repo root:  python tools/layout-check/check.py [--preview] [--only 
 Needs: pip install playwright pillow  +  python -m playwright install chromium   (or CHROME=/path/to/chrome)
 Exit code 1 if any issue. Owner doc: build/design-plan.md §7. EDIT: sizes in MATRIX, screens in SCREENS.
 """
-import argparse, asyncio, functools, http.server, json, os, socketserver, sys, threading, time
+import argparse, asyncio, functools, http.server, json, os, re, socketserver, sys, threading, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -165,7 +165,7 @@ def shell_diff():
 # V5LF) and one per flow. CI spreads the units over parallel jobs (tools/layout-check/shards.py); a local run does them all.
 # EDIT: a new flow in run() = a name here + `if U.start("<name>"):` around its call (shards.py --selftest fails if either is missing).
 FLOW_UNITS = ["files", "rotate-map", "rotate-viewer", "viewer-cut", "viewer-day", "studio", "tracker", "learn", "drill", "player", "review",
-              "guide", "k5", "look", "tbf", "subject", "v6", "dl2", "board", "sfb", "resize-load", "real-mode"]
+              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "sfb", "resize-load", "real-mode"]
 
 
 def full_plan(preview=False):
@@ -534,6 +534,8 @@ async def run(a):
             await k5_flows(browser, base, report)
         if U.start("look", not a.only or a.only.startswith(("viewer", "card"))):   # LAT
             await look_flows(browser, base, report, a.preview)
+        if U.start("dock", not a.only or a.only.startswith(("viewer", "card", "dock"))):   # FVC
+            await dock_flows(browser, base, report, out, a.preview)
         # TBF (T17–T20 tablet run): fold kept across a turn, tablet portrait Mosaic 3 across in book order, no stray " · " before chips
         tbf = not a.only or a.only.startswith(("viewer", "map", "card"))
         if U.start("tbf", tbf):
@@ -1698,7 +1700,7 @@ async def v6_flows(browser, base, report):
     async def look(vw, vh, touch, text, sc="sc-E08.04.02"):
         ctx = await browser.new_context(viewport={"width": vw, "height": vh}, has_touch=touch, is_mobile=touch)
         await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
-        page = await ctx.new_page(); await page.goto(f"{base}?test=1&debug=0#scene={sc}"); await page.wait_for_function(READY, timeout=60000); await page.evaluate("scSheetCls()&&scSheet(true)"); await page.wait_for_timeout(200)   # LAT: phones open with the sheet folded
+        page = await ctx.new_page(); await page.goto(f"{base}?test=1&debug=0#scene={sc}"); await page.wait_for_function(READY, timeout=60000); await page.evaluate("scSheet(true)"); await page.wait_for_timeout(200)   # FVC: only a laptop opens with the sheet
         r = await page.evaluate("""()=>{const o=[],P=document.querySelector('.vw-ops').getBoundingClientRect(),tap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'));
           document.querySelectorAll('.vw-ops button').forEach(b=>{const q=b.getBoundingClientRect(),n=b.getAttribute('aria-label')||b.textContent;if(q.width+.5<tap||q.height+.5<tap)o.push('small '+n);if(q.left<P.left-1||q.right>P.right+1)o.push('out '+n);});
           document.querySelectorAll('.vw-ln .nm').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth)o.push('clipped '+e.textContent);});
@@ -1786,6 +1788,7 @@ async def look_flows(browser, base, report, preview):
                         ok(f"Try it {cid} fills its panel at {tag}", max(t["w"], t["h"]) >= t["want"] and t["labels"] > 0 and not t["bad"] and (not t["two"] or seen > .97), [t, seen])
                 await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#scene=sc-E07.01.01")
                 await page.wait_for_function("window.VW_READY===true", timeout=45000); await page.wait_for_timeout(250)
+                await page.evaluate("scSheet(true)"); await page.wait_for_timeout(200)
                 for tab in ("layers", "cut", "view", "about"):
                     await page.evaluate(f"document.querySelector('[data-vw=tab][data-t={tab}]').click()"); await page.wait_for_timeout(120)
                     seen = await page.evaluate(AUD)
@@ -1793,22 +1796,22 @@ async def look_flows(browser, base, report, preview):
                 if theme == "light":   # 2.4.11 (G-A11y): Tab and Shift+Tab through the controls never put focus under the docked day row or the header
                     hid = set()
                     for tab in ("layers", "view", "about"):
-                        await page.evaluate("t=>{if(scSheetCls())scSheet(true);const b=document.querySelector('[data-vw=tab][data-t='+t+']');b.click();b.focus();}", tab)
+                        await page.evaluate("t=>{if(!scOpen())scSheet(true);const b=document.querySelector('[data-vw=tab][data-t='+t+']');b.click();b.focus();}", tab)
                         for key in ["Tab"] * 24 + ["Shift+Tab"] * 24:
                             await page.keyboard.press(key)
                             r = await page.evaluate("(()=>{const a=document.activeElement;if(!a||!a.closest('.vw-panel')||a.matches('.vw-sec'))return '';const r=a.getBoundingClientRect(),x=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),ok=[.2,.5,.8].some(k=>{const e=document.elementFromPoint(x,r.top+r.height*k);return !!e&&!e.closest('header.top')&&(!e.closest('.vw-day')||!!a.closest('.vw-day'));});return ok?'':(a.getAttribute('aria-label')||a.textContent).trim().slice(0,30);})()")
                             if r: hid.add(f"{tab} {key}: {r}")
                     ok(f"viewer focus never hidden at {tag}", not hid, sorted(hid)[:6])
                 if h > w and text == 100 and theme == "light":   # the sheet: drag part way = that height, drag down = folded, tap = open; the stage takes the rest and nothing runs under the bar
-                    ST = "({s:Math.round(document.querySelector('#vwStage').offsetHeight),p:Math.round(document.querySelector('.vw-panel').offsetHeight),fold:!!SC.fold})"
+                    ST = "({s:Math.round(document.querySelector('#vwStage').offsetHeight),p:Math.round(document.querySelector('.vw-panel').offsetHeight),fold:!scOpen()})"
                     async def drag(dy):
                         b = await page.locator("#vwGrip").bounding_box(); x, y = b["x"] + b["width"] / 3, b["y"] + 14
                         await page.mouse.move(x, y); await page.mouse.down()
                         for k in range(1, 7): await page.mouse.move(x, y + dy * k / 6)
                         await page.mouse.up(); await page.wait_for_timeout(200)
                         return await page.evaluate(ST)
-                    await page.evaluate("scSheet(true)"); await page.wait_for_timeout(200); a0 = await page.evaluate(ST); a1 = await drag(round(a0["p"] * .25)); a2 = await drag(round(a1["p"] * .7)); a3 = await drag(-150)
-                    ok(f"sheet drags, folds and opens at {w}x{h}", not a1["fold"] and a1["p"] < a0["p"] and a1["s"] > a0["s"] and a2["fold"] and a2["s"] > a1["s"] and not a3["fold"] and abs(a3["p"] - a0["p"]) <= 2, [a0, a1, a2, a3])
+                    await page.evaluate("scSheet(true)"); await page.wait_for_timeout(200); a0 = await page.evaluate(ST); a1 = await drag(round(a0["p"] * .25)); a2 = await drag(round(a1["p"] * .7)); await page.evaluate("document.querySelector('#vw .vw-set').click()"); await page.wait_for_timeout(200); a3 = await page.evaluate(ST)
+                    ok(f"sheet drags, closes and opens at {w}x{h}", not a1["fold"] and a1["p"] < a0["p"] and a1["s"] > a0["s"] and a2["fold"] and a2["s"] > a1["s"] and not a3["fold"] and abs(a3["p"] - a0["p"]) <= 2, [a0, a1, a2, a3])
             except Exception as e:
                 ok(f"stopped at {tag}", False, f"{type(e).__name__}: {e}")
             await ctx.close()
@@ -1827,6 +1830,125 @@ async def look_flows(browser, base, report, preview):
     await asyncio.gather(*(view(w, h, s, t, th) for w, h, s in LOOK_SIZES for t in ([100] if preview else [100, 125, 200]) for th in (["light"] if preview else ["light", "dark"])))
 
 
+DOCK_KINDS = ["dock-away", "ctrl-trapped", "sheet-over", "dock-tap", "dock-over", "look-apart", "tap-small", "ctrl-overlap", "stage-collide", "page-wider"]
+DOCK_SIZES = LOOK_SIZES + [(1366, 650, None), (740, 360, None), (640, 937, (640, 1024)), (1180, 820, None), (768, 1024, None), (1000, 1200, None)]   # EDIT (FVC): each class in portrait and landscape; 1000×1200 = a tall laptop window
+
+
+async def dock_flows(browser, base, report, out, preview):
+    """FVC (RULES C13, D-168): the floating dock, its layer chips and the settings sheet — in a scene, a card's Try it and a running Check, on every class, both ways round,
+    100 / 125 / 200 % text, light + dark. Taps, press-and-hold, mouse, keyboard, fold kept on the device, reduced motion; none of it on a board or in the player."""
+    report.setdefault("flows", []); gate = asyncio.Semaphore(3)
+    def ok(name, cond, info=""):
+        report["flows"].append({"flow": "FVC " + name, "ok": bool(cond), "seen": str(info)[:400]})
+    AUD = f"layoutAudit().filter(i=>{json.dumps(DOCK_KINDS)}.includes(i.kind)).map(i=>i.kind+': '+i.what)"
+    LV = "id=>{const s=SC.eng.state();return s.layersOn[id]===false?'hide':((s.opac||{})[id]??1)<1?'see':'solid'}"
+
+    async def one(w, h, scr, text, theme):
+        async with gate:
+            touch, tag = w < 1300 and w != 1000, f"{w}x{h} {text}% {theme}"
+            ctx = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": (scr or (w, h))[0], "height": (scr or (w, h))[1]}, has_touch=touch, is_mobile=touch, device_scale_factor=1, color_scheme=theme, reduced_motion="reduce" if theme == "dark" else "no-preference")
+            await ctx.add_init_script(f"try{{localStorage.setItem('biostudio.theme','{theme}')}}catch(e){{}}")
+            if text != 100:
+                await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
+            page = await ctx.new_page(); errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
+            async def shot(name):
+                if theme == "light" and text == 100:
+                    path = out / "shots" / f"dock_{w}x{h}_{name}.png"; path.parent.mkdir(parents=True, exist_ok=True); await page.screenshot(path=str(path)); report.setdefault("_extra", []).append(("Floating controls", f"{w}×{h} {name}", str(path)))
+            try:
+                await page.goto(f"{base}?test=1&debug=test#scene=sc-E07.05.01"); await page.wait_for_function("window.VW_READY===true", timeout=45000); await page.wait_for_timeout(300)
+                desk = await page.evaluate("DEV.cls==='dev-d'")
+                for state in (False, True):
+                    await page.evaluate("o=>scSheet(o)", state); await page.wait_for_timeout(250); seen = await page.evaluate(AUD); await shot("scene-sheet" if state else "scene")
+                    ok(f"scene, sheet {'open' if state else 'closed'} at {tag}", not seen and not errs, seen or errs)
+                if text != 200:
+                    await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=test#card=E07.02.01"); await page.wait_for_function("window.LN_READY==='card=E07.02.01' && window.VW_READY===true", timeout=45000); await page.wait_for_timeout(300)
+                    wide = await page.evaluate("(()=>{const c=document.documentElement.classList;return c.contains('d-stack')||c.contains('dev-p')||c.contains('dev-tp')?1:document.querySelector('#vwStage').clientWidth/document.querySelector('.ln-card').clientWidth})()")
+                    ok(f"beside the text the picture keeps a third of the card at {tag}", wide >= .33, wide)
+                    for state in (False, True):
+                        await page.evaluate("o=>scSheet(o)", state); await page.wait_for_timeout(300); seen = await page.evaluate(AUD); await shot("card-sheet" if state else "card")
+                        ok(f"Try it, sheet {'open' if state else 'closed'} at {tag}", not seen and not errs, seen or errs)
+                if theme == "light" and text == 100:
+                    await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#card=E07.03.01"); await page.wait_for_function("window.LN_READY==='card=E07.03.01' && window.VW_READY===true", timeout=45000)
+                    await page.click("[data-ln=start]"); await page.wait_for_timeout(500)
+                    run = await page.evaluate("[...document.querySelectorAll('.vw:not(.drill) :is(.vw-chip,.vw-set,.vw-sheet)')].filter(e=>e.getClientRects().length).length")
+                    ok(f"a Check is running: no layer names on Try it at {tag}", run == 0, run)
+                    await page.evaluate("(()=>{const c=LN.open['E07.03.01'],k=LN.ck[c.id]=lnCkNew(c);k.i=3;lnPaint('check');})()"); await page.wait_for_function("window.VW_READY===true && !!SC.drill", timeout=45000); await page.wait_for_timeout(350); await shot("check")
+                    c = await page.evaluate("({t:[...document.querySelectorAll('.vw.drill [data-vw=chip]')].map(e=>e.textContent.trim()),dock:!!document.querySelector('.vw.drill .vw-ctl'),o:LN.open['E07.03.01'].checks[3].options})")
+                    ok(f"Check: chips say no answer, nothing lies on the picture at {tag}", not c["dock"] and not [1 for x in c["t"] for o in c["o"] if o.lower() in x.lower()], c)
+            except Exception as e:
+                ok(f"stopped at {tag}", False, f"{type(e).__name__}: {e}")
+            await ctx.close()
+
+    async def acts():   # what each press does, on the owner's tablet, then by mouse and keyboard
+        ctx = await browser.new_context(viewport={"width": 640, "height": 937}, screen={"width": 640, "height": 1024}, has_touch=True, is_mobile=True, device_scale_factor=1); page = await ctx.new_page()
+        try:
+            await page.goto(f"{base}?test=1&debug=0#scene=sc-E07.05.01"); await page.wait_for_function("window.VW_READY===true", timeout=45000); await page.wait_for_timeout(250)
+            chip = page.locator(".vw-ctl .vw-chip:not([data-guide])").first; lid = await chip.get_attribute("data-l"); s0 = await page.evaluate(LV, lid)
+            await chip.tap(); s1 = await page.evaluate(LV, lid); await chip.tap(); s2 = await page.evaluate(LV, lid)
+            ok("tap a chip = hide, tap again = as before", s0 != "hide" and s1 == "hide" and s2 == s0, [s0, s1, s2])
+            HOLD = "async([sel,ms,dx])=>{const b=document.querySelector(sel),r=b.getBoundingClientRect(),o={bubbles:true,cancelable:true,pointerId:7,pointerType:'touch',isPrimary:true,button:0,clientX:r.left+20,clientY:r.top+20};b.dispatchEvent(new PointerEvent('pointerdown',o));if(dx)b.dispatchEvent(new PointerEvent('pointermove',{...o,clientX:o.clientX+dx}));await new Promise(f=>setTimeout(f,ms));b.dispatchEvent(new MouseEvent('contextmenu',o));b.dispatchEvent(new PointerEvent('pointerup',o));b.click();}"
+            sel = f".vw-ctl .vw-chip[data-l='{lid}']"
+            await page.evaluate(HOLD, [sel, 600, 0]); h1 = await page.evaluate(LV, lid)
+            ok("press and hold = see-through once, and the tap that ends it does nothing", (s0 == "solid" and h1 == "see") or (s0 == "see" and h1 == "solid"), [s0, h1])
+            say = await page.evaluate("[...document.querySelectorAll('.vw-ctl .vw-chip.see .vw-cs')].every(e=>e.textContent.trim())"); ok("a see-through chip says so to a screen reader", say)
+            await page.locator("#vw .vw-set").tap(); await page.wait_for_timeout(250); a = await page.evaluate("({o:scOpen(),st:lookSeen(document.querySelector('#vwStage')),sh:document.querySelector('#vwSheet').offsetHeight,all:document.querySelector('#vw').offsetHeight})")
+            ok("Settings opens the lower half, the scene stays above it", a["o"] and a["st"] > .97 and a["sh"] <= a["all"] * .52, a)
+            H = "document.querySelector('#vwSheet').offsetHeight"; z0 = await page.evaluate(H); await page.locator("#vw .vw-shs").tap(); await page.wait_for_timeout(200); z1 = await page.evaluate(H); await page.locator("#vw .vw-shs").tap(); await page.wait_for_timeout(200); z2 = await page.evaluate(H)
+            ok("a tap makes the sheet taller, another shorter (no drag needed)", z1 > z0 + 40 and abs(z2 - z0) < 3, [z0, z1, z2])
+            await page.focus("#vwDay"); await page.keyboard.press("Escape"); await page.wait_for_timeout(150); v = await page.evaluate("({o:scOpen(),f:document.activeElement.dataset.vw,h:location.hash})")
+            ok("Esc on the day slider closes the sheet and keeps the focus in the viewer", not v["o"] and v["f"] == "sheet" and "sc-E07.05.01" in v["h"], v)
+            await page.locator("#vw .vw-set").tap(); await page.wait_for_timeout(200)
+            await page.locator("#vw .vw-shx").tap(); await page.wait_for_timeout(200); f = await page.evaluate("({o:scOpen(),f:document.activeElement.dataset.vw})"); ok("✕ closes it and focus goes back to Settings", not f["o"] and f["f"] == "sheet", f)
+            await page.locator("#vw .vw-dfold").tap(); await page.wait_for_timeout(200); await page.reload(); await page.wait_for_function("window.VW_READY===true", timeout=45000)
+            g = await page.evaluate("({c:document.querySelector('#vw').classList.contains('ctl-fold'),n:[...document.querySelectorAll('.vw-ctl :is(button,input)')].filter(e=>e.getClientRects().length).length,i:layoutAudit().length})")
+            ok("the folded dock is one handle and stays folded on this device", g["c"] and g["n"] == 1 and not g["i"], g)
+            for route, what in (("board=E06", "board"), ("lessons", "lessons")):
+                await page.evaluate("h=>{location.hash=h}", route); await page.wait_for_timeout(600); n = await page.evaluate("document.querySelectorAll('.vw-ctl,.vw-chip').length"); ok(f"no dock on a {what} screen", n == 0, n)
+            errs = []; page.on("pageerror", lambda e: errs.append(str(e)))
+            await page.evaluate("Storage.prototype.setItem=()=>{throw new Error('blocked')};location.hash='#scene=sc-E07.05.01'"); await page.wait_for_function("!!document.querySelector('#vw .vw-dfold')&&SC.ready", timeout=45000); q = []
+            for _ in range(2):
+                await page.locator("#vw .vw-dfold").tap(); await page.wait_for_timeout(120); q.append(await page.evaluate("document.querySelector('#vw').classList.contains('ctl-fold')"))
+            ok("the dock folds and unfolds where storage is blocked", q[0] != q[1], q)
+            await page.evaluate("location.hash='#card=E06.02.02'"); await page.wait_for_function("window.LN_READY==='card=E06.02.02'&&SC.ready", timeout=45000); await page.evaluate("scDockFold(false);scSheet(true)"); await page.wait_for_timeout(250)
+            await page.evaluate("location.hash='#cards'"); await page.wait_for_timeout(500); await page.evaluate("dispatchEvent(new Event('scroll'))"); await page.wait_for_timeout(250); ok("leaving a card with its settings open breaks nothing", not [x for x in errs if "blocked" not in x], errs)
+            await page.evaluate("location.hash='#card=E06.02.02'"); await page.wait_for_function("window.LN_READY==='card=E06.02.02'&&SC.ready", timeout=45000); await page.evaluate("(()=>{const c=LN.open['E06.02.02'],k=LN.ck[c.id]=lnCkNew(c);k.i=3;lnPaint('check');})()"); await page.wait_for_function("SC.ready && !!SC.drill", timeout=45000); await page.wait_for_timeout(400)
+            chip = page.locator(".vw.drill [data-vw=chip]").first; lid = await chip.get_attribute("data-l"); d0 = await page.evaluate(LV, lid); await page.locator(".vw.drill .vw-seem").tap(); await chip.tap(); d1 = await page.evaluate(LV, lid)
+            ok("Check: See-through on, then a tap = see-through (no hold needed)", d0 != d1 and "hide" not in (d0, d1), [d0, d1])
+        except Exception as e:
+            ok("stopped on the tablet", False, f"{type(e).__name__}: {e}")
+        await ctx.close()
+        ctx = await browser.new_context(viewport={"width": 1440, "height": 900}); page = await ctx.new_page()
+        try:
+            await page.goto(f"{base}?test=1&debug=0#scene=sc-E07.05.01"); await page.wait_for_function("window.VW_READY===true", timeout=45000); await page.wait_for_timeout(250)
+            chip = page.locator(".vw-ctl .vw-chip:not([data-guide])").first; lid = await chip.get_attribute("data-l"); s0 = await page.evaluate(LV, lid)
+            await chip.focus(); await page.keyboard.press("s"); k1 = await page.evaluate(LV, lid); await page.keyboard.press("s"); await page.keyboard.press("Space"); k2 = await page.evaluate(LV, lid); await page.keyboard.press("Space"); k3 = await page.evaluate(LV, lid)
+            ok("keyboard: S = see-through, Space = hide / show", k1 != s0 and k1 != "hide" and k2 == "hide" and k3 != "hide", [s0, k1, k2, k3])
+            await chip.click(button="right"); m1 = await page.evaluate(LV, lid); ok("right-click = see-through", m1 != k3 and m1 != "hide", [k3, m1])
+            await page.evaluate("scSheet(true)"); await page.focus("#vw .vw-tabs button"); await page.keyboard.press("Escape"); e = await page.evaluate("({o:scOpen(),h:location.hash,f:document.activeElement.dataset.vw})")
+            ok("Esc closes the settings, not the page", not e["o"] and "sc-E07.05.01" in e["h"] and e["f"] == "sheet", e)
+        except Exception as e:
+            ok("stopped on the laptop", False, f"{type(e).__name__}: {e}")
+        await ctx.close()
+    async def answers():   # every 3D question of every card: no chip holds the right answer's words or a day
+        ctx = await browser.new_context(viewport={"width": 1280, "height": 800}); page = await ctx.new_page()
+        try:
+            await page.goto(f"{base}?test=1&debug=0#scene=sc-E07.05.01"); await page.wait_for_function("window.VW_READY===true", timeout=45000); n = 0; bad = []
+            for f in sorted((ROOT / "content/E/cards").glob("*.json")):
+                c = json.loads(f.read_text(encoding="utf-8")); qs = [q for q in c.get("checks", []) if q["type"] in ("day", "rotate", "label", "trace")]
+                if not qs or not c.get("scene"): continue
+                got = await page.evaluate('''async([id,qs])=>{const S=SC.loaded[id]||(await scFile(id),SC.loaded[id]);return qs.map(q=>scChips(S,{type:q.type,home:lnShowState(S,q.show||{}),pins:(q.pins||[]).map((p,i)=>({...p,n:i+1}))}).map(c=>c.text))}''', [c["scene"]["id"], qs])
+                for q, chips in zip(qs, got):
+                    n += 1; a = q.get("answer"); right = [q["options"][p["answer"]] for p in q["pins"]] if q["type"] == "label" else [str(q["options"][a])] if isinstance(a, int) and q.get("options") and a < len(q["options"]) else []
+                    bad += [f"{c['id']} {q['id']}: {t}" for t in chips if any(r.lower() in t.lower() or t.lower() in r.lower() for r in right) or (q["type"] == "day" and re.search(r"\b(day|week)s?\b", t, re.I))]
+            ok(f"no chip gives an answer away ({n} questions)", n > 20 and not bad, bad or n)
+        except Exception as e:
+            ok("stopped at the answers", False, f"{type(e).__name__}: {e}")
+        await ctx.close()
+    await answers()
+    await acts()
+    await asyncio.gather(*(one(w, h, s, t, th) for w, h, s in DOCK_SIZES for t in ([100] if preview else [100, 125, 200]) for th in (["light"] if preview else ["light", "dark"])))
+
+
 async def tbf_flows(browser, base, report):
     """TBF (D-113 (1), D-114 (1)+(8), D-115 (1); owner changes from the T17–T20 tablet run, 12 Dec 2026):
     1. the folded controls sheet stays folded across tablet portrait → landscape → portrait — also when the tablet reports the old
@@ -1837,20 +1959,20 @@ async def tbf_flows(browser, base, report):
     report.setdefault("flows", [])
     def ok(name, cond, info=""):   # failed flows become issues at the end of run()
         report["flows"].append({"flow": "TBF " + name, "ok": bool(cond), "seen": str(info)[:300]})
-    SHEET = "({cls:DEV.cls, fold:!!SC.fold, k:document.querySelector('#vw').classList.contains('fold'), sb:getComputedStyle(document.querySelector('#vwP-'+SC.tab)).display, exp:document.querySelector('#vw [data-vw=sheet]').getAttribute('aria-expanded')})"
+    SHEET = "({cls:DEV.cls, fold:!scOpen(), k:!document.querySelector('#vw').classList.contains('open'), sb:getComputedStyle(document.querySelector('#vwP-'+SC.tab)).display, exp:document.querySelector('#vw [data-vw=sheet]').getAttribute('aria-expanded')})"
     # 1. fold kept across a turn
     ctx = await browser.new_context(viewport={"width": 640, "height": 1024}, screen={"width": 640, "height": 1024}, has_touch=True, is_mobile=True)
     page = await ctx.new_page()
     await page.goto(f"{base}?test=1&debug=0#scene=sc-E00.01.04&day=16")
     await page.wait_for_function("window.BOOTED && window.VW_READY===true && document.querySelector('#vw [data-vw=sheet]')", timeout=30000)
-    await page.tap("#vw [data-vw=sheet]"); await page.wait_for_timeout(400)
+    await page.evaluate("scSheet(true)"); await page.wait_for_timeout(200); await page.tap("#vw .vw-set"); await page.wait_for_timeout(400)
     st0 = await page.evaluate(SHEET)
     await page.set_viewport_size({"width": 1024, "height": 640}); await page.wait_for_timeout(700)
     st1 = await page.evaluate(SHEET)
     await page.set_viewport_size({"width": 640, "height": 1024}); await page.wait_for_timeout(700)
     st2 = await page.evaluate(SHEET)
-    folded = lambda st, cls: st["cls"] == cls and st["fold"] and st["k"] and st["exp"] == "false" and (st["sb"] == "none") == (cls == "dev-tp")
-    ok("T17: folded sheet stays folded, tablet portrait → landscape (side panel shows all) → portrait", folded(st0, "dev-tp") and folded(st1, "dev-tl") and folded(st2, "dev-tp"), [st0, st1, st2])
+    folded = lambda st, cls: st["cls"] == cls and st["fold"] and st["k"] and st["exp"] == "false"
+    ok("T17: a closed settings sheet stays closed, tablet portrait → landscape → portrait", folded(st0, "dev-tp") and folded(st1, "dev-tl") and folded(st2, "dev-tp"), [st0, st1, st2])
     # the turn back where the last resize still reads the landscape window (the size settles a moment later, with no resize of its own)
     await page.set_viewport_size({"width": 1024, "height": 640}); await page.wait_for_timeout(700)
     # (in-page timers, G-Eng r1: the size is restored 200 ms after the resize, after the 80 ms read and before the first settle re-read)
@@ -1936,7 +2058,7 @@ async def sfb_flows(browser, base, report):
                     await page.wait_for_function("window.BOOTED && window.VW_READY===true && !!document.querySelector('#dbg')", timeout=60000); await page.wait_for_timeout(700)
                     s = await page.evaluate(BOX); ok(f"debug box folded: one line in the top bar, nothing under it ({r.split('=')[0]})" + at, not s["open"] and s["h"] <= 24 * max(1, text / 100) + 1 and s["exp"] == "false" and fit(s), s)
                     await page.click("#dbg"); await page.wait_for_timeout(900); s = await page.evaluate(BOX)
-                    ok(f"debug box unfolded: the page moves down ({r.split('=')[0]})" + at, s["open"] and s["h"] > 60 and s["exp"] == "true" and fit({**s, "bad": [x for x in s["bad"] if not x.startswith("look-apart")]}), s)   # unfolded on purpose, one tap from folded: it may take picture room (C13 holds folded), never cover
+                    ok(f"debug box unfolded: the page moves down ({r.split('=')[0]})" + at, s["open"] and s["h"] > 60 and s["exp"] == "true" and fit({**s, "bad": [x for x in s["bad"] if not x.startswith(("look-apart", "dock-away"))]}), s)   # unfolded on purpose, one tap from folded: it may take picture room (C13 holds folded), never cover
                     await page.reload(); await page.wait_for_function("window.BOOTED && !!document.querySelector('#dbg')", timeout=60000)
                     k = await page.evaluate("DBG.open"); await page.focus("#dbgB"); await page.keyboard.press("Enter"); await page.reload(); await page.wait_for_function("window.BOOTED && !!document.querySelector('#dbg')", timeout=60000)
                     ok(f"debug box: unfolded and folded (keyboard) both remembered ({r.split('=')[0]})" + at, k and not await page.evaluate("DBG.open"), k)
@@ -1945,7 +2067,7 @@ async def sfb_flows(browser, base, report):
                 await page.wait_for_function("(a=>a.length===3&&a.every(i=>i.complete&&i.naturalWidth>0))([...document.querySelectorAll('.ln-frames img[data-snap]')])", timeout=30000)
                 f = await page.evaluate("({w:Math.min(...[...document.querySelectorAll('.ln-frames img')].map(i=>i.getBoundingClientRect().width)),li:document.querySelector('.ln-frames li').getBoundingClientRect().width,bad:layoutAudit().map(i=>i.kind+': '+i.what)})")
                 ok("frames: each picture takes more than half its row" + at, (tiny or f["w"] >= min(400, .55 * f["li"]) and not f["bad"]), f)
-                await page.click(".ln-frames .ln-zoomb >> nth=1"); await page.wait_for_timeout(400)
+                await page.click(".ln-frames .ln-zoomb >> nth=1"); await page.wait_for_timeout(400); await page.evaluate("Promise.all(document.querySelector('#lnZoom').getAnimations({subtree:true}).map(a=>a.finished.catch(()=>0)))")
                 Z = "(()=>{const d=document.querySelector('#lnZoom'),q=s=>d.querySelector(s).getBoundingClientRect(),w=d.querySelector('#lnZoomW'),i=q('#lnZoomI'),x=q('[data-zx]'),r=d.getBoundingClientRect();return {open:d.open,name:d.querySelector('h2').textContent,alt:d.querySelector('img').alt,iw:i.width,nat:d.querySelector('img').naturalWidth,sl:w.scrollLeft,st:w.scrollTop,ww:w.clientWidth,on:x.top>=0&&x.bottom<=innerHeight&&x.right<=innerWidth,in:r.left>=0&&r.right<=innerWidth+1,small:[...d.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(b=>b.width<24||b.height<24).length}})()"
                 z = await page.evaluate(Z); ok("frames: a tap enlarges the picture, Close on screen" + at, z["open"] and z["iw"] > f["w"] * 1.05 and z["nat"] == 1200 and z["on"] and z["in"] and not z["small"], [f["w"], z])
                 await page.evaluate("document.querySelector('#lnZoomW').scrollIntoView({block:'nearest'})")
@@ -2159,7 +2281,7 @@ def write_md(r, out, nvp, themes, texts, screens):
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover", "slider-crowd", "label-clip", "width-used", "page-scroll", "pane-empty", "sideways", "one-search", "look-apart", "look-apart-under", "pin-hidden"]   # EDIT: one case per check in selftest/cases.html
+SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover", "slider-crowd", "label-clip", "width-used", "page-scroll", "pane-empty", "sideways", "one-search", "look-apart", "look-apart-under", "pin-hidden", "dock-away", "ctrl-trapped", "sheet-over", "dock-tap", "dock-over"]   # EDIT: one case per check in selftest/cases.html
 
 
 async def selftest():

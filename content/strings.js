@@ -52,7 +52,9 @@ const STR={
     see:'See-through', show:'Show', seeL:l=>l+': see-through', showL:l=>l+': show', focusL:l=>l+': focus',   // EDIT (V6, D-154): the layer rows' two switches; ...L = screen-reader names
     layHint:'Tap a name to focus it: the other layers turn see-through. Labels behind a layer hide only when it is solid.', focusHint:l=>l+' in focus. Tap its name again to go back.',
     focusOn:l=>l+' in focus, other layers see-through', focusOff:'Focus off, layers as before', focusEnd:'Focus off', seeShown:l=>l+' shown, see-through', layReset:'Reset layers', layResetDone:'Layers back to the start view',
-    guides:'Guides', sheet:'Controls', sheetShow:'Show controls', sheetHide:'Hide controls',   // V4 (V4.q1): the controls sheet on phone + tablet portrait
+    guides:'Guides', sheet:'Settings', sheetHide:'Close settings',
+    dock:'Quick controls', dockFold:f=>f?'Show quick controls':'Hide quick controls', chips:'Layers',   // EDIT (FVC): the floating dock and its layer chips
+    chipHint:'Tap to hide or show. Press and hold (or press S) for see-through.', chipSee:', see-through', chipPin:n=>'Layer at pin '+n, chipMode:'See-through', chipModeHint:'Then tap a layer to see through it', sheetSize:t=>t?'Make settings shorter':'Make settings taller', chipSay:(l,see)=>l+(see?' see-through':' solid'),
     labels:'Labels', cut:'Cut', cutAxis:'Cut direction', cutAxes:{x:'Cross-section',y:'Lengthwise'}, cutAt:'Cut position',
     views:{three:'3/4 view',top:'From the back',side:'From the side',cut:'Face the cut',reset:'Reset'},
     viewsO:{top:'From above',side:'Face the cut'},   // V5b part 2: scenes with no embryo (scene-spec §3 `orient`)

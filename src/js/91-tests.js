@@ -142,7 +142,7 @@ function appTests(){
      &&scOpVal(S,'c','see')===CONFIG.viewer.seeThrough&&scOpVal(S,'c','solid')===1&&scOpVal(S,'a','see')<SC_SOLID&&CONFIG.viewer.seeThrough<SC_SOLID
      &&scTissue(S.layers[0])&&!scTissue(S.layers[3])&&scOpNow(S,{opac:{a:1}},'a')===1&&scOpNow(S,{},'b')===0.9);
    t('V4 keeps opac on remount',(()=>{const fn=String(scMount);return /setScene\(S,\{[^}]*opac:st\.opac/.test(fn);})());
-   t('V6 strings',['see','show','guides','layHint','focusEnd','layReset','layResetDone','focusOff','sheet','sheetShow','sheetHide'].every(k=>typeof STR.vw[k]==='string')&&STR.vw.seeL('Syncytium')==='Syncytium: see-through'&&STR.vw.showL('Syncytium')==='Syncytium: show'&&/Syncytium/.test(STR.vw.focusL('Syncytium')+STR.vw.focusOn('Syncytium')+STR.vw.focusHint('Syncytium')));
+   t('V6 strings',['see','show','guides','layHint','focusEnd','layReset','layResetDone','focusOff','sheet','sheetHide','dock','chips','chipHint'].every(k=>typeof STR.vw[k]==='string')&&STR.vw.seeL('Syncytium')==='Syncytium: see-through'&&STR.vw.showL('Syncytium')==='Syncytium: show'&&/Syncytium/.test(STR.vw.focusL('Syncytium')+STR.vw.focusOn('Syncytium')+STR.vw.focusHint('Syncytium')));
    // V6 (D-154): two switches per layer. S starts a see-through, b + c solid, h hidden; g = a guide; d = a drill-only layer
    const X={layers:[...S.layers,{id:'h',token:'endo',on:false},{id:'d',token:'ctx',drill:true}]},put=(st,n)=>({layersOn:{...Object.fromEntries(X.layers.map(l=>[l.id,scOn(X,st,l.id)])),...n.on},opac:n.opac,focus:n.focus}),
      go6=(st,...A)=>A.reduce((s,[k,id])=>put(s,scLayNext(X,s,k,id)),st),lv=st=>['a','b','c','h'].map(i=>scLv(X,st,i)).join(),s0='see,solid,solid,hide';
@@ -427,7 +427,15 @@ function appTests(){
     const n={l:0,t:0,r:160,b:120},b=f(q(100,50),[n]);t('look: it stops short of a corner note, or moves clear of it',b&&b.zoom>1&&(200-50*b.zoom>=n.r||(0.5+b.shift)*300-25*b.zoom>=n.b),JSON.stringify(b));
     t('look: a model that already fills the panel stays',f(q(360,200),[])===null);
     const o=f(q(420,100),[]);t('look: one wider than the panel comes back inside it',o&&420*o.zoom<=400*CONFIG.viewer.fit.maxW+1,JSON.stringify(o));
-    t('look: picture + answers leave each other room on one column',K.pin+K.answers<1&&K.pinDone>=K.pin&&K.minStage>=120&&K.sheet<=.6&&K.sheetLow<=.65&&K.sheetTab<=.5&&K.pairs.every(p=>p.min>=.5));
+    t('look: picture + answers leave each other room on one column',K.pin+K.answers<1&&K.pinDone>=K.pin&&K.minStage>=120&&K.sheet<=.5&&K.sheetMax<=.65&&K.sheetClose<K.sheet&&K.pairs.every(p=>p.min>=.5));
     const g=lookArea();t('look: the free screen lies between header and bar',g.top>=0&&g.bot<=innerHeight&&g.bot>g.top); }
+  /* FVC: the chips of each mode, and that a Check's chips never give its answer away */
+  if(typeof scChips==='function'){const S={layers:[{id:'a',label:'Neural folds (day 21)',group:'tissue'},{id:'b',label:'Gut tube'},{id:'p',label:'Path',drill:1}],labels:[{layer:'a',text:'x'},{at:'q',layer:'b',text:'y'},{at:'r',layer:'b',text:'z'}]},ids=x=>x.map(c=>c.id).join();
+    t('dock: Explore has every layer but the drill helpers',ids(scChips(S,null)).split(',').sort().join()==='a,b');
+    t('dock: a path question has no chips',scChips(S,{type:'trace'}).length===0);
+    const D=scChips(S,{type:'day',home:{layersOn:{a:true,b:true}}}).find(c=>c.id==='a');t('dock: a day question never names a day',!D||!/day/i.test(D.text),JSON.stringify(D));
+    const n=scChips(S,{type:'label',pins:[{at:'a',n:1},{at:'q',n:2}]});t('dock: a pin question shows numbers, not names',n.length===2&&n.every(c=>c.pin&&!/neural|gut/i.test(c.text)),JSON.stringify(n));
+    t('dock: two pins on one layer = no chips (it would tell which belong together)',scChips(S,{type:'label',pins:[{at:'q',n:1},{at:'r',n:2}]}).length===0);
+    t('dock: names come once it is answered',scChips(S,{type:'label',pins:[{at:'a',n:1}],labels:['x']}).every(c=>c.text==='Neural folds (day 21)'));}
   dlog('test',out.filter(x=>!x.ok).length+' failed of '+out.length);return out;
 }
