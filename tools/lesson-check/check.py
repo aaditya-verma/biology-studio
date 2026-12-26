@@ -321,6 +321,9 @@ def selftest(W):
         Wc = copy.deepcopy(W)
         if name == "scene on a no-scene card":
             L = copy.deepcopy(b6)
+            Wc["cards"]["E06.00.01"].pop("scene", None)   # V5e part 2: the card has a scene now, so the case takes it away first
+            for sit in L["sittings"]:
+                sit["steps"] = [st for st in sit["steps"] if st["id"] != "E06.00.01:scene"]
             for st in L["sittings"][0]["steps"]:
                 if st["id"] == "E06.00.01:remember":
                     st.update(id="E06.00.01:scene", kind="scene", est_s=TIME["scene"])

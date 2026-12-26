@@ -3,7 +3,7 @@
  "id": "L-E06",
  "book": "E",
  "ch": "E06",
- "version": 5,
+ "version": 6,
  "budget": {
   "min": 10,
   "max": 15
@@ -29,7 +29,13 @@
      "id": "E06.00.01:check",
      "card": "E06.00.01",
      "kind": "check",
-     "est_s": 90
+     "est_s": 210
+    },
+    {
+     "id": "E06.00.01:scene",
+     "card": "E06.00.01",
+     "kind": "scene",
+     "est_s": 60
     },
     {
      "id": "E06.00.01:remember",

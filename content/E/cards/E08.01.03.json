@@ -120,6 +120,13 @@
    "mark": "✚",
    "where": "more",
    "note": "R05ap: range ~37 d even without preterm births"
+  },
+  {
+   "id": "f15",
+   "text": "Counted from fertilization, crown–rump length is about 3 cm at week 8, up to 8 cm by week 12 and 19 cm by week 20.",
+   "cite": "E08.01 Tbl 8.1, E06.05 Tbl 6.3",
+   "mark": "✔",
+   "where": "more"
   }
  ],
  "terms": {
@@ -178,6 +185,63 @@
    "answer": 0,
    "why": "The due date is an estimate; most babies arrive within 10–14 days of it. Even an early ultrasound scan can be about 5 days out when it dates a pregnancy.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "day",
+   "prompt": "A woman with regular 28-day cycles is exactly 5 weeks from the first day of her last period. How many days after fertilization is this embryo?",
+   "show": {
+    "day": 21,
+    "view": "side"
+   },
+   "options": [
+    21,
+    28,
+    35,
+    56
+   ],
+   "answer": 0,
+   "alt": "A flat oval body seen from its back, with two raised ridges along the middle and small blocks beside them. The day stamp is hidden.",
+   "why": "Five weeks from the last period is 35 days. Fertilization comes about 2 weeks later, so take away 14 days: day 21.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q5",
+   "type": "folded",
+   "prompt": "Length helps doctors judge age. Use the scale bar: is this body under or over 10 cm, from the top of the head to the rump?",
+   "options": [
+    "Under 10 cm",
+    "Over 10 cm"
+   ],
+   "items": [
+    {
+     "show": {
+      "day": 140,
+      "view": "side"
+     },
+     "answer": 1,
+     "text": "The bar marks 10 cm. From crown to rump the body is nearly twice as long as the bar."
+    },
+    {
+     "show": {
+      "day": 56,
+      "view": "side"
+     },
+     "answer": 0,
+     "text": "The bar marks 1 cm. From crown to rump the body is nearly three times as long as the bar."
+    },
+    {
+     "show": {
+      "day": 84,
+      "view": "side"
+     },
+     "answer": 0,
+     "text": "The bar marks 5 cm. From crown to rump the body is about one and a half times as long as the bar."
+    }
+   ],
+   "why": "The bodies look alike, but the bars differ. They measure about 19 cm (week 20), 3 cm (week 8) and 8 cm (week 12), counted from fertilization. When the period date is unsure, length helps doctors judge age.",
+   "tests": "objective"
   }
  ],
  "clinical": "A birth before 37 completed weeks of pregnancy, counted from the last period, is called preterm [f11]. The book puts this at about 12 % of births in the US [f11]. Knowing the due date well is what lets a birth be judged early or late [f7,f8].",
@@ -213,8 +277,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "V5e part 2 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -233,16 +297,18 @@
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
-    "shows_up": "ok"
+    "shows_up": "ok",
+    "q4": "ok",
+    "q5": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 17 Dec 2026 (FA G-Learn reviewer agent (round 2)). Pass."
+   "notes": "Round 2: the new questions test the objective with one fair answer each; round 1 MUSTs fixed. Older lines identical to HEAD."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
-   "role": "Embryologist reviewer",
-   "agent": "XR11B2 G-Sci reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "role": "Research librarian",
+   "agent": "V5e part 2 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -290,16 +356,17 @@
     "clinical": "ok",
     "r1": "ok",
     "r2": "ok",
-    "r3": "ok"
+    "r3": "ok",
+    "f15": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 17 Dec 2026 (FA G-Sci reviewer agent (round 2)). Pass."
+   "notes": "Round 2: new questions and facts f15 checked against the book text and the pictures. Older lines unchanged since the last pass (24 Dec / 16 Dec 2026), signatures carried over."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "FA G-A11y reviewer agent (round 2)",
-   "date": "17 Dec 2026",
+   "agent": "G-A11y reviewer (fresh agent)",
+   "date": "26 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -307,7 +374,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Rendered in Chrome at 3 sizes × 100/125 % × light/dark: 0 findings; source chips and the Check work by keyboard. Pass."
+   "notes": "round 2 pass, from pictures and code; not tested live: keyboard order, focus ring, touch, screen reader, dark theme"
   }
  },
  "log": [
@@ -440,6 +507,35 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "V5e part 2: Try it = sc-E06.00.01 (day 266) + 3D drill q4 day, q5 folded; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5e cards + drills"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass (3D drills + Try it)",
+   "by": "Learning designer · V5e part 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass (3D drills + Try it)",
+   "by": "Research librarian · V5e part 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Build · V5e cards + drills"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-A11y pass (3D drills + Try it)",
+   "by": "QA & accessibility · G-A11y reviewer (fresh agent)"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.00.01",
+  "day": 266
+ }
 }

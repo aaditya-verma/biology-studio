@@ -200,6 +200,146 @@
    ],
    "why": "Week 5 folds become membranes that seal the canals by week 7; only then is the diaphragm finished at its adult level, its rim filled with C3–C5 muscle.",
    "tests": "objective"
+  },
+  {
+   "id": "q6",
+   "type": "folded",
+   "prompt": "Look beside the gut tube. Are the two canals between chest and belly open or closed?",
+   "options": [
+    "Open",
+    "Closed"
+   ],
+   "items": [
+    {
+     "show": {
+      "day": 40,
+      "view": "below"
+     },
+     "answer": 0,
+     "text": "There is a gap on each side of the gut tube, with a fold reaching part of the way across it."
+    },
+    {
+     "show": {
+      "day": 49,
+      "view": "below"
+     },
+     "answer": 1,
+     "text": "A thin sheet runs from the outer wall to the gut tube on each side, with no gap."
+    },
+    {
+     "show": {
+      "day": 32,
+      "view": "below"
+     },
+     "answer": 0,
+     "text": "There is a wide gap on each side of the gut tube, and only a low fold at its outer edge."
+    }
+   ],
+   "why": "While there is a gap beside the gut, chest and belly still connect. The canals close when the pleuroperitoneal membranes reach the oesophageal mesentery and the septum transversum.",
+   "tests": "objective"
+  },
+  {
+   "id": "q5",
+   "type": "label",
+   "prompt": "Seen from below, with the back at the top. Label each part, and mind the body's left and right.",
+   "show": {
+    "day": 40,
+    "view": "below"
+   },
+   "pins": [
+    {
+     "at": "bare",
+     "answer": 0
+    },
+    {
+     "at": "canal",
+     "answer": 2
+    },
+    {
+     "at": "fold",
+     "answer": 1
+    }
+   ],
+   "options": [
+    "Septum transversum",
+    "Left fold",
+    "Right canal",
+    "Right fold",
+    "Left canal"
+   ],
+   "alt": "L is marked on the left, R on the right. Pin 1: the plate at the front. Pin 2: a gap beside the gut tube, picture right. Pin 3: a ridge on the outer wall, picture left.",
+   "why": "From below with the back at the top, the body's right is on your right. Each pleuroperitoneal fold grows from the wall of its canal, and the canal lies beside the septum transversum.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "frames",
+   "prompt": "You look up at the diaphragm from below, with the back at the top. Put the pictures in the order they happen.",
+   "options": [
+    {
+     "text": "A wide gap on each side of the gut tube. A low fold sits at the outer edge of each gap.",
+     "show": {
+      "day": 32,
+      "view": "below"
+     }
+    },
+    {
+     "text": "A gap on each side of the gut tube. A broad fold reaches partway across each gap.",
+     "show": {
+      "day": 40,
+      "view": "below"
+     }
+    },
+    {
+     "text": "No gap beside the gut tube. Two thin sheets reach it, and part of the plate in front is bare.",
+     "show": {
+      "day": 49,
+      "view": "below"
+     }
+    },
+    {
+     "text": "Two joined sheets cover the whole plate. A band of muscle runs around the edge.",
+     "show": {
+      "day": 112,
+      "view": "below"
+     }
+    }
+   ],
+   "why": "The folds grow in from the canal walls, seal the canals, then meet over the septum transversum. Their rim guides the muscle cells that fill the edge.",
+   "tests": "objective"
+  },
+  {
+   "id": "q7",
+   "type": "label",
+   "prompt": "The diaphragm in month 4, seen from below. Label what each part has become, as Langman 14e describes it.",
+   "show": {
+    "day": 112,
+    "view": "below"
+   },
+   "pins": [
+    {
+     "at": "sheet",
+     "answer": 2
+    },
+    {
+     "at": "tendon",
+     "answer": 0
+    },
+    {
+     "at": "rim-side",
+     "answer": 1
+    }
+   ],
+   "options": [
+    "Central tendon",
+    "Muscle rim",
+    "Crura (two legs)",
+    "Septum transversum"
+   ],
+   "alt": "Pin 1: a forked part beside the gut tube, with two prongs toward the back. Pin 2: the broad sheet in the middle. Pin 3: the band around the outer edge.",
+   "why": "The fused pleuroperitoneal membranes make the central tendon and cover the septum transversum. Muscle from C3–C5 somites fills the rim. The gut's sheet, the oesophageal mesentery, forms the crura, two legs at the back.",
+   "tests": "objective",
+   "refutes": "m1"
   }
  ],
  "adult": "The adult diaphragm: central tendon from the membranes, muscle from C3–C5 somites, phrenic nerve from C3–C5 [f4,f5,f7].",
@@ -243,8 +383,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B2 G-Learn reviewer agent (round 2)",
-   "date": "24 Dec 2026",
+   "agent": "V5e part 2 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -266,16 +406,20 @@
     "r2": "ok",
     "r3": "ok",
     "r4": "ok",
-    "shows_up": "ok"
+    "shows_up": "ok",
+    "q6": "ok",
+    "q5": "ok",
+    "q4": "ok",
+    "q7": "ok"
    },
-   "notes": "Changed since the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)): marks of f4, f9, f11, m1 lowered to ✔, f14 added, the f3 note and one check's why reworded; whole card read again. Pass."
+   "notes": "Round 2: the new questions test the objective with one fair answer each; round 1 MUSTs fixed. Older lines identical to HEAD."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B2 G-Sci reviewer agent (round 2)",
-   "date": "24 Dec 2026",
+   "agent": "V5e part 2 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -326,14 +470,14 @@
     "r4": "ok",
     "f14": "ok"
    },
-   "notes": "Changed since the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)): marks of f4, f9, f11, m1 lowered to ✔, f14 added, the f3 note and one check's why reworded; f3's \"by week 7\" checked in Larsen 4e and Moore 10e, f14 against R05qh. Pass."
+   "notes": "Round 2: new questions checked against the book text and the pictures. Older lines unchanged since the last pass (24 Dec / 16 Dec 2026), signatures carried over."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "G-A11y reviewer (fresh agent)",
+   "date": "26 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -341,7 +485,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "round 2 pass, from pictures and code; not tested live: keyboard order, focus ring, touch, screen reader, dark theme"
   }
  },
  "log": [
@@ -509,6 +653,35 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E06–E08)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "V5e part 2: Try it = sc-E07.05.01 (day 32) + 3D drill q6 folded, q5 label, q4 frames, q7 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5e cards + drills"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass (3D drills + Try it)",
+   "by": "Learning designer · V5e part 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass (3D drills + Try it)",
+   "by": "Research librarian · V5e part 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Build · V5e cards + drills"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-A11y pass (3D drills + Try it)",
+   "by": "QA & accessibility · G-A11y reviewer (fresh agent)"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E07.05.01",
+  "day": 32
+ }
 }

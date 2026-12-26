@@ -125,7 +125,7 @@ def pose(d):
 
 MIRROR = {"fold", "arm", "leg", "palm", "foot", "ear", "eye"} | {f"finger-{i}" for i in range(1, 6)} | {f"toe-{i}" for i in range(1, 6)} | {f"somite-{i}" for i in range(1, 5)}
 LAYER = {**{k: "limbs" for k in ("arm", "leg", "palm", "foot")}, **{f"{a}-{i}": "limbs" for a in ("finger", "toe") for i in range(1, 6)}, "cord": "cord", "fold": "folds", **{f"somite-{i}": "somites" for i in range(1, 5)}}
-ANCHOR = {"tail": 0.55, "arm": 0.6, "leg": 0.6, "cord": 0.7, "head": 0.6, "fold": 0.45}
+ANCHOR = {"tail": 0.45, "arm": 0.6, "leg": 0.6, "cord": 0.7, "head": 0.6, "fold": 0.45}
 ACROSS = {"ear": "x", "eye": "x", **{f"somite-{i}": "x" for i in range(1, 5)}}
 
 
@@ -228,7 +228,7 @@ def scene():
                   {"id": "front", "label": "From the front", "azimuth_deg": 20, "elevation_deg": 6}],
         "cut": {"axis": "y", "at": 0.0, "on": False},
         "disclaimers": [
-            "day 21: the back; from day 28: the side",
+            "seen from the back or the side, whichever shows more at that age",
             "each age fills the screen: read the scale bar for its real size",
             "body shape simplified; colours illustrative",
             "CRL = crown–rump length: top of the head to the bottom",

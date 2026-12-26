@@ -65,6 +65,20 @@
    "cite": "E06.00, E06.06 CC · R10 ch20 p472",
    "mark": "✔",
    "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "By about day 28 the arm buds show; the leg buds follow.",
+   "cite": "E06.06 Tbl 6.4 · R06 CS12, R06 CS13",
+   "mark": "✔✔",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "By the end of week 8 fingers and toes are free and the tail is gone.",
+   "cite": "E06.05, E06.06 Tbl 6.4",
+   "mark": "✔",
+   "where": "more"
   }
  ],
  "terms": {
@@ -140,6 +154,75 @@
    "answer": 1,
    "why": "Organ building starts in weeks 3–4, often before the pregnancy is recognised, so exposures can go unnoticed.",
    "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "frames",
+   "prompt": "These four bodies are all from weeks 3 to 8. Use their shape to put them in the order they happen.",
+   "options": [
+    {
+     "text": "A flat oval seen from its back, with two raised ridges along the middle.",
+     "show": {
+      "day": 21,
+      "view": "side"
+     }
+    },
+    {
+     "text": "A curled body with a long tail. Small round bumps: one at arm level, one lower down.",
+     "show": {
+      "day": 28,
+      "view": "side"
+     }
+    },
+    {
+     "text": "A curled body with a tail. A flat paddle at arm level, and a longer bump lower down.",
+     "show": {
+      "day": 35,
+      "view": "side"
+     }
+    },
+    {
+     "text": "A large rounded head, bent elbows and knees, separate fingers and toes, and no tail.",
+     "show": {
+      "day": 56,
+      "view": "side"
+     }
+    }
+   ],
+   "why": "In about five weeks a flat disc becomes a body with limbs, fingers and toes. So much is being built that harm in these weeks can cause major birth defects.",
+   "tests": "objective"
+  },
+  {
+   "id": "q5",
+   "type": "label",
+   "prompt": "This embryo is in week 5, inside the most sensitive period. Label the parts you can see.",
+   "show": {
+    "day": 35,
+    "view": "side"
+   },
+   "pins": [
+    {
+     "at": "leg",
+     "answer": 1
+    },
+    {
+     "at": "arm",
+     "answer": 0
+    },
+    {
+     "at": "tail",
+     "answer": 2
+    }
+   ],
+   "options": [
+    "Arm bud",
+    "Leg bud",
+    "Tail",
+    "Heart bulge"
+   ],
+   "alt": "A curled body from the side, head at the top. Pin 1: a short, flat bump low on the body. Pin 2: a larger flat paddle higher up. Pin 3: the tapering lower end, curled toward the belly.",
+   "why": "Arms and legs are only buds in week 5, still being built like most organs. That is why harmful agents can do so much damage at this time.",
+   "tests": "objective"
   }
  ],
  "adult": "By week 8 the plan of every adult organ system is already in place [f7].",
@@ -176,8 +259,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR10 G-Learn reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5e part 2 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -197,16 +280,18 @@
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
-    "shows_up": "ok"
+    "shows_up": "ok",
+    "q4": "ok",
+    "q5": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 21 Nov 2026 (C2 G-Learn reviewer agent (round 3, batch A)). Pass."
+   "notes": "Round 2: the new questions test the objective with one fair answer each; round 1 MUSTs fixed. Older lines identical to HEAD."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR10 G-Sci reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "V5e part 2 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -243,16 +328,18 @@
     "clinical": "ok",
     "r1": "ok",
     "r2": "ok",
-    "r3": "ok"
+    "r3": "ok",
+    "f8": "ok",
+    "f9": "ok"
    },
-   "notes": "Delta review: every R10 cite opened on its page in Moore 10e; all other text identical to the version passed on 21 Nov 2026 (C2 G-Sci reviewer agent (round 3, batch A)). Pass."
+   "notes": "Round 2: new questions and facts f8, f9 checked against the book text and the pictures. Older lines unchanged since the last pass (24 Dec / 16 Dec 2026), signatures carried over."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR10 G-A11y reviewer agent (round 1)",
-   "date": "16 Dec 2026",
+   "agent": "G-A11y reviewer (fresh agent)",
+   "date": "26 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -260,7 +347,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 21 Nov 2026 (C2 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (4 cards rendered). Pass."
+   "notes": "round 2 pass, from pictures and code; not tested live: keyboard order, focus ring, touch, screen reader, dark theme"
   }
  },
  "log": [
@@ -358,6 +445,35 @@
    "date": "16 Dec 2026",
    "ev": "G-A11y pass (delta: R10 cites only)",
    "by": "QA & accessibility · XR10 G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "V5e part 2: Try it = sc-E06.00.01 (day 28) + 3D drill q4 frames, q5 label; status reviewed → draft, passes cleared (card-spec §5)",
+   "by": "Lead engineer · Bio · Build · V5e cards + drills"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass (3D drills + Try it)",
+   "by": "Learning designer · V5e part 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass (3D drills + Try it)",
+   "by": "Research librarian · V5e part 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Build · V5e cards + drills"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-A11y pass (3D drills + Try it)",
+   "by": "QA & accessibility · G-A11y reviewer (fresh agent)"
   }
- ]
+ ],
+ "scene": {
+  "id": "sc-E06.00.01",
+  "day": 28
+ }
 }

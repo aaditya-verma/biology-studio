@@ -271,13 +271,13 @@ function lnSnapsFill(card,tries=0){const imgs=$$('#lnCheck img[data-snap]:not([s
   if(SC.engErr||!S||!ck){imgs.forEach(i=>{const f=i.closest('figure');if(f)f.classList.add('nopic');});return;}
   if(!SC.eng||SC.cur!==S.id||!SC.ready||SC.eng.lost()){if(tries<60)setTimeout(()=>{if(ROUTE.name==='card'&&ROUTE.id===card.id)lnSnapsFill(card,tries+1);},250);else imgs.forEach(i=>i.closest('figure')?.classList.add('nopic'));return;}   // gave up: the text alternative shows (G-Eng)
   const q=card.checks[ck.i],W=CONFIG.viewer.still.w,H=CONFIG.viewer.still.h;
-  const deco=(g,i)=>{const C=CONFIG.viewer.scaleSteps,nice=C.filter(m=>m*i.pxPerMm<=i.w*0.3).pop()||C[0],t=i.illus?STR.vw.illus:STR.vw.mm(nice),L=Math.round(i.illus?100:nice*i.pxPerMm);   // V5b part 2 (Q9): no cited size → words, no number
+  let cap='';const deco=(g,i)=>{const C=CONFIG.viewer.scaleSteps,nice=C.filter(m=>m*i.pxPerMm<=i.w*0.3).pop()||C[0],t=i.illus?STR.vw.illus:STR.vw.mm(nice),L=Math.round(i.illus?100:nice*i.pxPerMm);cap=i.illus?'':t;   // V5b part 2 (Q9): no cited size → words, no number
     g.fillStyle='rgba(20,22,26,.85)';g.fillRect(i.w-L-26,i.h-36,L+18,28);g.strokeStyle='#fff';g.lineWidth=2;if(!i.illus){g.beginPath();g.moveTo(i.w-L-17,i.h-14);g.lineTo(i.w-17,i.h-14);g.stroke();}
     g.fillStyle='#fff';g.font='600 12px system-ui,sans-serif';g.textAlign='right';g.fillText(t,i.w-17,i.h-19);};
   for(const img of imgs){const k=img.dataset.snap,sh=k==='t'?{...q.show,view:q.target}:k[0]==='f'?q.options[+k.slice(1)].show:q.items[+k.slice(1)].show;
     const st=lnShowState(S,sh),key=S.id+'|'+JSON.stringify(st);
-    if(!LN.snap[key]){const r=SC.eng.snapshot(st,W,H,deco);if(!r){img.closest('figure')?.classList.add('nopic');continue;}LN.snap[key]=r.url;}
-    img.src=LN.snap[key];}}
+    if(!LN.snap[key]){const r=SC.eng.snapshot(st,W,H,deco);if(!r){img.closest('figure')?.classList.add('nopic');continue;}LN.snap[key]={url:r.url,cap};}
+    img.src=LN.snap[key].url;if(k[0]==='i'&&LN.snap[key].cap){const c=img.closest('figure')?.querySelector('figcaption');if(c)c.textContent+=' · '+STR.ln.dr.bar(LN.snap[key].cap);}}}   // V5e part 2 (G-A11y): sorting pictures can turn on size, so the scale bar's value is also real text (grows with text size)
 /* one option list (mcq, day, rotate in words) */
 function lnOptsHtml(q,ck,answered,fmt){return `<div class="ln-opts" role="group" aria-labelledby="lnQ">${ck.perm[q.id].map(k=>{const right=k===q.answer,mine=ck.pick===k;
       const mark=answered?(right?' ok':mine?' no':''):'';
@@ -295,7 +295,7 @@ function lnPinFit(){const p=$('#lnPin'),c=$('#lnCheck'),st=p&&p.querySelector('#
   const K=CONFIG.look,a=lookArea(),U=a.bot-a.top,rest=p.offsetHeight-st.offsetHeight,done=!c.querySelector('[data-ln=lcheck],[data-ln=rcheck],[data-ln=pick]:not([aria-disabled=true])'),h=Math.round(Math.max(K.minStage,Math.min(innerHeight*(done?K.pinDone:DEV.cls==='dev-p'?K.pin:K.pinTab),U*(1-(done?0.22:K.answers))-rest)));   // answered: nothing left to choose, so the picture grows back and its answer labels fit
 
   const free=U-rest-h>=K.pinRoom;p.classList.toggle('unpin',!free);   // a very short window (split screen): too little room for even one answer → the block scrolls with the page (G-Eng 3)
-  c.style.setProperty('--ln-stage',h+'px');c.style.setProperty('--pin-h',(free?rest+h:0)+'px');const ae=document.activeElement;if(LN.pinWas!==rest+h&&ae&&c.contains(ae)&&!p.contains(ae))ae.scrollIntoView({block:ae.offsetHeight>U-(free?rest+h:0)-20?'start':'nearest',behavior:'instant'});LN.pinWas=rest+h;   // the picture grew after focus had scrolled: bring the focused line out from under it (G-A11y 3)
+  c.style.setProperty('--ln-stage',h+'px');c.style.setProperty('--pin-h',(free?rest+h:0)+'px');const ae=document.activeElement;if(LN.pinWas!==rest+h&&ae&&c.contains(ae)&&!p.contains(ae))ae.scrollIntoView({block:ae.offsetHeight>U-(free?rest+h:0)-20?'start':'nearest',behavior:'instant'});if(LN.toQ&&ae===p&&LN.pinWas!==rest+h)lnShowQ();LN.pinWas=rest+h;   // the picture grew after focus had scrolled: bring the focused line out from under it (G-A11y 3)
   dlog('look','pinned drill: stage',h,'px + rows',rest,'px of',Math.round(U),'px free');}
 function lnDrillHtml(card,q,ck,answered,pinned){const D=STR.ln.dr,S=SC.loaded[card.scene.id],stage=pinned?'':lnPinHtml(card,q),altD=(t,o)=>`<details class="ln-alt"${o?' open':''}><summary>${esc(D.alt)}</summary><p class="sm">${esc(t)}</p></details>`;
   let h=`<p class="xs mut ln-dname">${icon('scene',16)} ${esc(D.names[q.type])}</p>`;
@@ -345,6 +345,10 @@ function lnCheckHtml(card){const id=card.id,ck=LN.ck[id],n=card.checks.length,re
       <p class="sm">${esc(q.why)}</p>
       <button type="button" class="btn pri" data-ln="next" data-fk="ln-next">${esc(last?STR.ln.finish:STR.ln.next)}</button></div>`:'';
   return head+`<p class="xs mut">${esc(STR.ln.qOf(ck.i+1,n))}</p>${above?lnPinHtml(card,q):''}<p class="ln-q" id="lnQ" aria-describedby="lnHidT"><b>${esc(q.prompt)}</b></p>${body}${fb}`;}
+/* Next / Start on one column (V5e part 2, G-A11y): the pinned picture takes the focus and the question stands right under it; a pin that doesn't stick scrolls into view itself.
+   The picture gets its height later (lnPinFit), so LN.toQ asks for the same place once more, until the learner scrolls or types. */
+function lnShowQ(){const p=$('#lnPin'),q=$('#lnQ'),t=p&&p.classList.contains('unpin')?p:q;LN.toQ=true;LN.pinWas=null;if(t)t.scrollIntoView({block:'start',behavior:'instant'});}
+['wheel','touchmove','keydown'].forEach(e=>addEventListener(e,()=>{LN.toQ=false;},{passive:true,capture:true}));
 function lnCheckAct(card,a,b){const id=card.id;let ck=LN.ck[id],focus=null;
   if(a==='start'){ck=LN.ck[id]=lnCkNew(card);focus='#lnQ';}
   else if(!ck)return;
@@ -362,7 +366,7 @@ function lnCheckAct(card,a,b){const id=card.id;let ck=LN.ck[id],focus=null;
   else if(a==='next'){if(ck.i<card.checks.length-1){ck.i++;ck.pick=null;ck.ord=null;ck.pickOk=null;ck.sel=[];ck.fold={};ck.words=false;focus='#lnQ';}
     else{ck.done=true;const r=ck.res.filter(Boolean).length,rec=lnRec(id);rec.checks=(rec.checks||0)+1;rec.best=Math.max(rec.best||0,r/card.checks.length);rec.t=Date.now();
       if(r===card.checks.length){lnSet(id,'read');lnDeckAdd(card);lnSet(id,'und');}stSave();focus='#lnRes';lnPaint('status');lnPaint('expl');lnPaint('remember');}}
-  lnPaint('check');const f=focus==='#lnQ'&&LN.pinAbove?$('#lnPin'):focus&&$(focus);if(f){if(f.id==='lnQ'&&!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:false});}}
+  lnPaint('check');const f=focus==='#lnQ'&&LN.pinAbove?$('#lnPin'):focus&&$(focus);if(f){if(f.id==='lnQ'&&!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');const pin=f.id==='lnPin';f.focus({preventScroll:pin});if(pin)lnShowQ();}}
 /* every answer is kept (answers store, union-merged — A1): card:<id>:<q> → {t, ok} */
 function lnLog(card,q,ok){state.answers['card:'+card.id+':'+q.id]={t:Date.now(),ok,v:card.version};stSave();}
 

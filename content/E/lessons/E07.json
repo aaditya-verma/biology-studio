@@ -3,7 +3,7 @@
  "id": "L-E07",
  "book": "E",
  "ch": "E07",
- "version": 2,
+ "version": 3,
  "budget": {
   "min": 10,
   "max": 15
@@ -95,7 +95,12 @@
      "card": "E07.03.01",
      "kind": "remember",
      "est_s": 45
-    },
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "steps": [
     {
      "id": "E07.05.01:read",
      "card": "E07.05.01",
@@ -106,7 +111,13 @@
      "id": "E07.05.01:check",
      "card": "E07.05.01",
      "kind": "check",
-     "est_s": 105
+     "est_s": 345
+    },
+    {
+     "id": "E07.05.01:scene",
+     "card": "E07.05.01",
+     "kind": "scene",
+     "est_s": 60
     },
     {
      "id": "E07.05.01:remember",
@@ -117,7 +128,7 @@
    ]
   },
   {
-   "id": "s3",
+   "id": "s4",
    "steps": [
     {
      "id": "E07.01.01:read",

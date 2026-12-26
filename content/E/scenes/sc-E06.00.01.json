@@ -266,7 +266,7 @@
     {
      "id": "tail",
      "layer": "body",
-     "anchor": 0.55,
+     "anchor": 0.45,
      "keys": {
       "21": [[0.0,0.0,-0.3334,0.0222,0.0333],[0.0,0.0,-0.3667,0.0222,0.0333],[0.0,0.0,-0.4001,0.0222,0.0333],[0.0,0.0,-0.4334,0.0222,0.0333]],
       "28": [[0.1537,0.0,-0.3547,0.067,0.0578],[0.252,0.0,-0.32,0.0509,0.0439],[0.3098,0.0,-0.2449,0.037,0.0324],[0.3098,0.0,-0.1698,0.0208,0.0208]],
@@ -750,7 +750,7 @@
   "on": false
  },
  "disclaimers": [
-  "day 21: the back; from day 28: the side",
+  "seen from the back or the side, whichever shows more at that age",
   "each age fills the screen: read the scale bar for its real size",
   "body shape simplified; colours illustrative",
   "CRL = crown–rump length: top of the head to the bottom",

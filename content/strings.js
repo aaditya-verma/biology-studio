@@ -253,7 +253,7 @@ const STR={
       beside:'Use the 3D for this question — turn it to look closer.', target:'Target view', targetAlt:t=>'Target view: '+t, checkView:'Check my view',
       words:'Answer in words instead', useView:'Use the 3D instead', wordsQ:'In words: which view is the target?', offBy:(d,t)=>'Your view was '+d+'° from the target (within '+t+'° counts).',
       showTarget:'Show the target view', dayOpt:d=>'Day '+d, pinIs:n=>'Pin '+n+' is', choose:'Choose…', checkLabels:'Check the labels', pinRight:(n,t)=>'Pin '+n+': '+t,
-      checkAll:'Check the answers', framesHint:'Put the pictures in the order it happens: move each up or down.', noPic:'(3D off — use the description)', loadingPic:'Drawing the picture…'},
+      checkAll:'Check the answers', bar:t=>`bar = ${t}`,framesHint:'Put the pictures in the order it happens: move each up or down.', noPic:'(3D off — use the description)', loadingPic:'Drawing the picture…'},
     orderHint:'Move each item up or down, then check the order.', up:t=>'Move up: '+t, down:t=>'Move down: '+t, checkOrder:'Check the order', rightOrder:'The right order:',
     passed:(r,n)=>'Passed — '+r+' of '+n+'. This card is now Understood.', failed:(r,n)=>r+' of '+n+' right. Read the card again, then retry.', passedBefore:'You passed this Check before.',
     explT:'Can you explain it?', explLead:'Without looking at the card, explain the objective out loud in two or three sentences. Then compare.', explNeed:'Pass the Check first.',

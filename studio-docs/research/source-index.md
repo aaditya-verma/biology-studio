@@ -35,7 +35,7 @@ Peer-reviewed papers via PubMed. — *Topic-specific corrections and depth*
 O'Rahilly & Müller 1987, Developmental Stages in Human Embryos. — *The standard definition of the 23 Carnegie stages of the human embryo.*
 - [Web ↗](https://www.ehd.org/developmental-stages/) · Tier 1 · human · Historic — reference
 - Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch04-second-week](dossiers/ch04-second-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch14-respiratory](dossiers/ch14-respiratory.md), [ch15-digestive](dossiers/ch15-digestive.md), [ch16-urogenital](dossiers/ch16-urogenital.md), [ch17-head-neck](dossiers/ch17-head-neck.md), [ch18-cns](dossiers/ch18-cns.md), [ch19-ear](dossiers/ch19-ear.md), [ch20-eye](dossiers/ch20-eye.md), [ch21-integumentary](dossiers/ch21-integumentary.md)
-- Cards: E00.01.01, E00.01.02, E00.01.03, E00.01.05, E05.01.01, E05.01.02, E05.02.01, E05.05.01, E06.01.02, E06.02.02, E06.03.02, E07.01.01, E07.02.01, E07.02.02, E07.03.01, E07.05.01
+- Cards: E00.01.01, E00.01.02, E00.01.03, E00.01.05, E05.01.01, E05.01.02, E05.02.01, E05.05.01, E06.00.01, E06.01.02, E06.02.02, E06.03.02, E07.01.01, E07.02.01, E07.02.02, E07.03.01, E07.05.01
 
 ### R08
 NMHM Human Developmental Anatomy Center stage table. — *The museum that holds the Carnegie embryo collection; its stage table gives the length and age range for each stage.*

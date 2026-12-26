@@ -1111,16 +1111,16 @@ export function createViewer(canvas, stageOf, opt = {}) {   // stageOf(): the CU
     /* a still of any state (drills: frames, folded, rotate target — card-spec §2a): render once at w×h, dpr 1, no labels; the live view is put back; st.cut, if given, must be whole (lnShowState builds it from the scene's cut) — DSC */
     snapshot(st, w, h, decorate) {
       if (!V.scene || V.lost || !V.T) return null;
-      const keep = api.state(), kw = V.w, kh = V.h, dpr = renderer.getPixelRatio(), had = Object.keys(V.opac).length;
+      const keep = api.state(), kw = V.w, kh = V.h, dpr = renderer.getPixelRatio(), had = Object.keys(V.opac).length, ksh = V.shift, kpn = V.pan;
       if (had) { V.opac = {}; disposeMats(); }   // V4 (G-Eng r2): a still always draws the scene's own opacity, never the learner's See-through / Solid
       V.day = st.day ?? keep.day; V.layersOn = { ...keep.layersOn, ...(st.layersOn || {}) }; V.trace = null;   // a still never draws a marked cell (V3: the path is the answer)
       V.cut = st.cut ? { ...st.cut } : { ...keep.cut };   // DSC: the still's own cut, whole (was inside the comment above since U3b, so stills never drew it; whole so no live slab_mm leaks in — G-Eng r1); restored below
-      V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1; V.tgt = tgtOf(st.tgt);   // VPZ: a still looks at the scene origin unless its state names a target
+      V.az = st.az ?? keep.az; V.el = st.el ?? keep.el; V.zoom = st.zoom ?? 1; V.tgt = tgtOf(st.tgt); V.shift = 0; V.pan = 0;   // V5e part 2 (G-Art): a still is centred, whatever the live drill's framing; VPZ: a still looks at the scene origin unless its state names a target
       build(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); V.w = w; V.h = h; placeCamera(); scaleCells(); scaleMarks(); renderer.render(scene3, cam);
       const ppm = pxPerUnit() / V.scene.units.mm_per_unit, illus = illustrative(V.scene, V.day);
       let url; if (decorate) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0, w, h); decorate(g, { w, h, pxPerMm: ppm, illus }); url = c2.toDataURL('image/png'); }
       else url = canvas.toDataURL('image/png');
-      Object.assign(V, { day: keep.day, layersOn: keep.layersOn, cut: keep.cut, az: keep.az, el: keep.el, zoom: keep.zoom, tgt: keep.tgt, w: kw, h: kh, trace: keep.trace, opac: keep.opac });
+      Object.assign(V, { day: keep.day, layersOn: keep.layersOn, cut: keep.cut, az: keep.az, el: keep.el, zoom: keep.zoom, tgt: keep.tgt, shift: ksh, pan: kpn, w: kw, h: kh, trace: keep.trace, opac: keep.opac });
       if (had) disposeMats();
       renderer.setPixelRatio(dpr); renderer.setSize(kw, kh, false); build(); kick();
       return { url, pxPerMm: ppm, w, h };

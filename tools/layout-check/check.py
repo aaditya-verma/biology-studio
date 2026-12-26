@@ -774,6 +774,10 @@ async def learn_flows(browser, base, report):
 FONT = [None]   # set from --font (drill flows use it too)
 
 TRACE_CARD = "E05.01.03"   # EDIT (V3): the card whose Check carries a trace drill
+# V5e part 2 (G-A11y, RULES C13): after Start / Next the question starts below the pinned picture and above the bottom bar (also used by card_drills.py)
+HIDDENQ = """(()=>{const q=document.querySelector('#lnQ').getBoundingClientRect(),p=document.querySelector('#lnPin'),n=document.querySelector('#nav'),b=LN.pinAbove&&p?p.getBoundingClientRect().bottom:0,
+  r=n&&DEV.cls==='dev-p'?n.getBoundingClientRect():null,lim=r&&r.height&&r.top>innerHeight/2?Math.min(innerHeight,r.top):innerHeight;
+  return q.top<b-1||q.top<lookArea().top-1||q.top>lim-24?`question y ${Math.round(q.top)}, picture ends ${Math.round(b)}, room to ${Math.round(lim)}`:'';})()"""
 CELLJS = """(()=>{const st=document.querySelector('#vwStage').getBoundingClientRect(),A=SC.eng.anchors(false),k=Object.keys(A).find(x=>x.startsWith('tracer-')),a=k&&A[k];
   const R=e=>e&&e.offsetParent!==null?e.getBoundingClientRect():null,ov=['#vwStamp','#vwDisc','#vwGiz','#vwScale'].map(s=>R(document.querySelector(s))).filter(Boolean);
   if(!a)return {cell:false};const x=st.left+a.s.x,y=st.top+a.s.y,r=10,hit=o=>x+r>o.left&&x-r<o.right&&y+r>o.top&&y-r<o.bottom;
@@ -875,7 +879,7 @@ async def drill_flows(browser, base, report, preview):
             await page.click("[data-ln=start]")
             for i, q in enumerate(fx["checks"]):
                 if i:
-                    await page.evaluate(f"(()=>{{const c=LN.ck['E05.02.01'];c.i={i};c.pick=null;c.ord=null;c.sel=[];c.fold={{}};c.words=false;lnPaint('check');}})()")
+                    await page.evaluate(f"(()=>{{LN.ck['E05.02.01'].i={i - 1};document.querySelector('#lnCheck').scrollIntoView({{block:'end',behavior:'instant'}});lnCheckAct(LN.open['E05.02.01'],'next');}})()")   # the way a learner gets there: scrolled down to Next (V5e part 2)
                 await page.wait_for_timeout(300)
                 if q["type"] in ("rotate", "day", "label"):
                     await page.wait_for_function("window.VW_READY===true && !!SC.drill", timeout=30000)
@@ -884,6 +888,8 @@ async def drill_flows(browser, base, report, preview):
                 await page.wait_for_timeout(250)
                 cls = await page.evaluate("DEV.cls")
                 label = f"{w}x{h} {text}% drill {q['type']}"
+                hid = await page.evaluate(HIDDENQ)
+                ok(f"after Next the question is in view at {w}x{h} {text}% ({q['type']})", not hid, hid)
                 if q["type"] == "label":
                     pins = await page.evaluate("[...document.querySelectorAll('.vw-pin')].map(p=>!p.classList.contains('hidden'))")
                     ok(f"label pins drawn at {w}x{h} {text}%", len(pins) == len(q["pins"]) and all(pins), pins)

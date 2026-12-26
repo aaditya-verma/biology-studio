@@ -898,7 +898,7 @@ html.dev-pl .ln-media:has(.ln-try.drill) .ln-watch,html.dev-pl .ln-try.drill>.ro
 .ln-frames li{align-items:center}
 .ln-frames .ln-fig{flex:1 1 auto;max-width:240px}
 .ln-pins{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
-.ln-pin{display:flex;align-items:center;gap:8px;flex-wrap:wrap} html.dev-pl:not(.big-text) .ln-pin{flex-wrap:nowrap;gap:6px} html.dev-pl:not(.big-text) .ln-pin>:not(select){flex:none} html.dev-pl:not(.big-text) .ln-pin select{flex:0 1 auto;min-width:0}
+.ln-pin{display:flex;align-items:center;gap:8px;flex-wrap:wrap} html.dev-pl:not(.big-text) .ln-pin{gap:6px} html.dev-pl:not(.big-text) .ln-pin>:not(select){flex:none} html.dev-pl:not(.big-text) .ln-pin select{flex:0 1 auto;min-width:0}   /* V5e part 2 (G-A11y): the select is as wide as its longest answer; no room for that beside "Pin 1 is" → it takes its own line, so a chosen answer is not clipped */
 .ln-pin select{min-height:var(--tap);min-width:10em;max-width:100%;font:inherit;padding:4px 8px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
 .ln-pnum{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;border:2px solid var(--accent-text);flex:none}
 .ln-fold{list-style:none;padding:0;margin:4px 0 10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
@@ -1862,7 +1862,7 @@ html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-turn{flex-wrap:nowrap;gap:4px} 
 html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-day{flex-wrap:nowrap;gap:4px;margin-top:4px;padding-top:4px;align-items:center} html.dev-p:not(.big-text) .ln-pinb .dt-trace .vw-day>.vw-range{order:0;flex:1 1 0;min-width:0} html.dev-p .ln-pinb .dt-trace .vw-day>.vw-dl{min-width:0}
 /* E · picture drills: every picture fits on screen with its own buttons, and a set of three at once where the screen allows */
 .ln-frames .ln-fig{max-width:clamp(150px,calc((100dvh - var(--top-h) - 120px) / 2),240px)}
-html.dev-p .ln-fold .seg{flex-wrap:wrap;overflow:visible;border-radius:var(--r-in)} html.dev-p .ln-fold .ln-fig{max-width:clamp(150px,calc((100dvh - var(--top-h) - 17rem) * 1.5),300px)}   /* larger text: the answers wrap instead of running off the edge, and the picture shares the short screen with them */
+html:is(.dev-p,.dev-pl) .ln-fold .seg{flex-wrap:wrap;overflow:visible;border-radius:var(--r-in)} html.dev-p .ln-fold .ln-fig{max-width:clamp(150px,calc((100dvh - var(--top-h) - 17rem) * 1.5),300px)}   /* larger text: the answers wrap instead of running off the edge, and the picture shares the short screen with them */
 /* F · chapter boards: a figure that fits (bd-fit, 25-board.js) stays while its switches and answers scroll */
 .bd.bd-fit.bd-one{display:flex;flex-direction:column;align-items:stretch} .bd.bd-fit.bd-one .bd-stage{display:contents}
 .bd.bd-fit.bd-one .bd-paper{position:sticky;top:calc(var(--pin-top) + 4px);z-index:5} .bd.bd-fit.bd-one :is(.bd-ctl,.bd-panel) :is(button,a,summary){scroll-margin-top:calc(var(--pin-top) + var(--bd-h,0px) + 16px)!important}
