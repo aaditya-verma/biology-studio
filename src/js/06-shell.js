@@ -88,7 +88,11 @@ function render(prev){
     else if(FOC&&FOC.raw!==ROUTE.raw)FOC=null;}
   dbgNote('render '+ROUTE.name+' '+(performance.now()-t0).toFixed(1)+' ms');
 }
-function testBanner(){if(!$('#view .banner.tb'))view().insertAdjacentHTML('afterbegin',`<p class="banner tb">${esc(STR.testFlag)}</p>`);}
+/* FVC2: --tb-h = the room the testing banner takes above the page (0 where it is hidden); a card's Try it is that much shorter, so its dock opens in view (app.css) */
+let TB_RO=null;
+function testBannerH(){const b=$('#view .banner.tb'),h=b&&b.getClientRects().length?Math.ceil(b.offsetHeight+(parseFloat(getComputedStyle(b).marginBottom)||0)):0,v=h+'px',s=document.documentElement.style;if(s.getPropertyValue('--tb-h')!==v)s.setProperty('--tb-h',v);}
+function testBanner(){if(!$('#view .banner.tb'))view().insertAdjacentHTML('afterbegin',`<p class="banner tb">${esc(STR.testFlag)}</p>`);
+  if(TB_RO)TB_RO.disconnect();TB_RO=new ResizeObserver(testBannerH);TB_RO.observe($('#view .banner.tb'));testBannerH();}
 
 /* ✎ edit hooks (testing mode): show id + file path, copy a ready "edit this" prompt (RULES I6) */
 const editBtn=(kind,id,file)=>`<button type="button" class="edit" data-edit="${esc(kind)}|${esc(id)}|${esc(file)}" aria-label="Edit ${esc(kind)} ${esc(id)}" title="Edit ${esc(id)} (${esc(file)})">✎</button>`;

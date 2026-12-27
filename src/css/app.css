@@ -217,7 +217,7 @@ html.dev-p #backb{display:none}   /* phone portrait: the floating Back dock carr
 html.dev-p.dock-fold #backb:not(.hidden){display:inline-flex}   /* D-087: dock folded away → Back is in the header again */
 .crumbs b{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .crumbs b.cur{display:none}html.h1-gone .crumbs b.cur{display:inline}   /* U3 (D-087): the current title shows in the header only once the page's own h1 has scrolled under it — never both at once */
-.tb-hide{} html.dev-pl .banner.tb{display:none}
+.tb-hide{} html.dev-pl .banner.tb{display:none} @media (max-height:620px){html.dev-tl .banner.tb{display:none}}   /* FVC2: a low sideways window keeps its height for the picture; the "test" badge in the top bar says it */
 .testflag{font-size:var(--fs-xs);font-weight:700;border:2px dashed var(--accent-text);color:var(--accent-text);border-radius:6px;padding:0 6px;white-space:nowrap}
 #view{padding:var(--pad);padding-left:calc(var(--pad) + env(safe-area-inset-left));padding-right:calc(var(--pad) + env(safe-area-inset-right));
   max-width:var(--maxw);margin:0 auto;padding-bottom:calc(var(--bar-h) + var(--pad) + env(safe-area-inset-bottom))}
@@ -1925,7 +1925,7 @@ html:is(.dev-p,.dev-pl) .vw-one.vw-one{display:flex;contain:inline-size;overflow
 html.dev-pl .vw.inl .vw-sheet .vw-head{display:flex} html.dev-pl .vw.inl .vw-sheet .vw-head{position:sticky;top:0;z-index:4;background:var(--surface)} html.dev-pl .vw.inl .vw-sheet{scroll-padding-top:calc(var(--tap) + 8px)}   /* its title and ✕ always show (a card's own head is left out there) */
 .vw-stage:has(.vw-ctl) .vw-scale{background:none;text-shadow:0 0 3px #14161a,0 0 6px #14161a,0 1px 2px #14161a} .vw-stage:has(.vw-ctl) .vw-scale i{filter:drop-shadow(0 0 2px #14161a)}   /* no plate over the model */
 @media (max-height:700px){html:is(.dev-pl,.dev-tl,.dev-d) .vw.open:not(.drill) .vw-ctl .vw-chips{display:none}}   /* low window: the open sheet has the layers, the model gets the room */
-@media (min-height:701px){html.test.dev-tl .ln-card:not(.no-3d) .ln-try{max-height:max(15.5rem,calc(100dvh - var(--top-h) - 8px - 4.5rem))}} @media (min-height:601px){html.test.dev-d .ln-card:not(.no-3d) .ln-try{max-height:max(15.5rem,calc(100dvh - var(--top-h) - 8px - 4.5rem))}}   /* testing mode's banner pushes the card down: the dock still opens in view */
+html.d-wrap{--wrap-h:1.3rem} html:is(.test.dev-tl,.test.dev-d,.d-wrap):not(.d-stack) .ln-card:not(.no-3d) .ln-try{max-height:max(var(--try-min,240px),calc(100dvh - var(--top-h) - env(safe-area-inset-top) - var(--tb-h,0px) - var(--wrap-h,0px) - var(--pad) - 8px))}   /* FVC2: testing mode's banner pushes the card down; --tb-h = its real height (06-shell.js testBanner), so the dock opens in view at every window height and text size. --wrap-h = what bigger text adds to a laptop's header. EDIT: --try-min = least height of Try it */
 .vw:not(.open) .vw-sheet{display:none!important}
 .vw-sheet .vw-head{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-height:var(--tap)} .vw-st{font-size:var(--fs);margin:0;flex:none} html.big-text .vw-sheet .vw-head .edit{display:none} .vw-shx{min-width:var(--tap);min-height:var(--tap)}
 .vw-shs{min-width:var(--tap);min-height:var(--tap)} .vw-shs svg{transform:rotate(90deg)} .vw-shs[data-big="1"] svg{transform:rotate(-90deg)} html:not(.dev-p,.dev-tp) .vw-shs{display:none}

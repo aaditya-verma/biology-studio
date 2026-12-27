@@ -1998,7 +1998,7 @@ async def look_flows(browser, base, report, preview):
     await asyncio.gather(*(view(w, h, s, t, th) for w, h, s in LOOK_SIZES for t in ([100] if preview else [100, 125, 200]) for th in (["light"] if preview else ["light", "dark"])))
 
 
-DOCK_KINDS = ["dock-away", "ctrl-trapped", "sheet-over", "dock-tap", "dock-over", "look-apart", "tap-small", "ctrl-overlap", "stage-collide", "page-wider"]
+DOCK_KINDS = ["dock-away", "ctrl-trapped", "sheet-over", "dock-tap", "dock-over", "dock-first", "check-cover", "look-apart", "tap-small", "ctrl-overlap", "stage-collide", "page-wider"]
 DOCK_SIZES = LOOK_SIZES + [(1366, 650, None), (740, 360, None), (640, 937, (640, 1024)), (1180, 820, None), (768, 1024, None), (1000, 1200, None)]   # EDIT (FVC): each class in portrait and landscape; 1000×1200 = a tall laptop window
 
 
@@ -2010,6 +2010,41 @@ async def dock_flows(browser, base, report, out, preview):
         report["flows"].append({"flow": "FVC " + name, "ok": bool(cond), "seen": str(info)[:400]})
     AUD = f"layoutAudit().filter(i=>{json.dumps(DOCK_KINDS)}.includes(i.kind)).map(i=>i.kind+': '+i.what)"
     LV = "id=>{const s=SC.eng.state();return s.layersOn[id]===false?'hide':((s.opac||{})[id]??1)<1?'see':'solid'}"
+
+    FIRST = """()=>{const st=document.querySelector('#vwStage'),H=document.documentElement.classList,p=[...document.querySelectorAll('.vw-ctl :is(.vw-chips,.vw-bar,.vw-dfold)')].filter(e=>e.getClientRects().length),y=document.scrollingElement.scrollTop,side=!['dev-p','dev-tp','d-stack'].some(c=>H.contains(c));
+      const under=p.length?Math.round(Math.max(...p.map(e=>e.getBoundingClientRect().bottom))-innerHeight):999,s=st.getBoundingClientRect(),over=p.reduce((n,e)=>{const r=e.getBoundingClientRect();return n+r.width*r.height;},0)/(s.width*s.height),free=lookSeen(st)-over;
+      st.scrollIntoView({block:'start',behavior:'instant'});const fit=p.length>0&&p.every(e=>lookSeen(e)>.98);scrollTo(0,y);return {side,y,under,free,fit,stage:Math.round(s.height),tb:getComputedStyle(document.documentElement).getPropertyValue('--tb-h')};}"""
+    async def first(w, h, scr, text, mode):   # FVC2: a card just opened, not scrolled: dock and chips on the screen when sideways; in a running Check, Settings (left open in Try it) covers nothing
+        async with gate:
+            touch, tag = w < 1300 and w != 1000, f"{w}x{h} {text}% {mode}"; q = {"off": "test=0&debug=0", "on": "test=1&debug=0", "box": "test=1&debug=test", "box open": "test=1&debug=test"}[mode]
+            ctx = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": (scr or (w, h))[0], "height": (scr or (w, h))[1]}, has_touch=touch, is_mobile=touch, device_scale_factor=1)
+            if text != 100:
+                await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
+            page = await ctx.new_page()
+            try:
+                await page.goto(f"{base}?{q}#card=E07.02.01"); await page.wait_for_function("window.LN_READY==='card=E07.02.01' && window.VW_READY===true", timeout=45000)
+                if mode == "box open":
+                    await page.click("#dbg")
+                await page.wait_for_timeout(300)
+                r = await page.evaluate(FIRST)
+                if r["side"]:
+                    ok(f"a card opens with its dock in view at {tag}", r["y"] == 0 and r["under"] <= 0 and r["free"] >= .5, r)
+                elif mode != "box open":   # upright the text comes first; an unfolded debug box may take picture room there (SFB)
+                    ok(f"a card opens upright: one scroll shows picture and dock at {tag}", r["fit"], r)
+                if text == 100 and mode in ("off", "on"):
+                    path = out / "shots" / f"dockfirst_{w}x{h}_{mode}.png"; path.parent.mkdir(parents=True, exist_ok=True); await page.screenshot(path=str(path)); report.setdefault("_extra", []).append(("Card just opened", f"{w}×{h} testing {mode}", str(path)))
+                if mode in ("off", "on"):
+                    await page.evaluate("scSheet(true)"); await page.wait_for_timeout(150); await page.evaluate("document.querySelector('[data-ln=start]').click()"); await page.wait_for_timeout(300)
+                    c = await page.evaluate("({run:!!document.querySelector('.ln-card.ck-on'),n:[...document.querySelectorAll('.vw-sheet,.vw-set')].filter(e=>e.getClientRects().length).length,a:layoutAudit().filter(i=>i.kind==='check-cover').map(i=>i.what)})")
+                    ok(f"Settings left open covers nothing in a Check at {tag}", c["run"] and c["n"] == 0 and not c["a"], c)
+                if mode == "on" and text != 125:   # the same with a 3D question first (E07.02.02 q1, trace)
+                    await page.evaluate("location.hash='#card=E07.02.02'"); await page.wait_for_function("window.LN_READY==='card=E07.02.02' && window.VW_READY===true", timeout=45000); await page.evaluate("scSheet(true)"); await page.wait_for_timeout(150)
+                    await page.evaluate("document.querySelector('[data-ln=start]').click()"); await page.wait_for_function("SC.ready && !!SC.drill", timeout=45000); await page.wait_for_timeout(200)
+                    c = await page.evaluate("({n:[...document.querySelectorAll('.vw-sheet,.vw-set')].filter(e=>e.getClientRects().length).length,a:layoutAudit().filter(i=>i.kind==='check-cover').map(i=>i.what)})")
+                    ok(f"Settings left open covers nothing in a 3D question at {tag}", c["n"] == 0 and not c["a"], c)
+            except Exception as e:
+                ok(f"first open stopped at {tag}", False, f"{type(e).__name__}: {e}")
+            await ctx.close()
 
     async def one(w, h, scr, text, theme):
         async with gate:
@@ -2115,6 +2150,8 @@ async def dock_flows(browser, base, report, out, preview):
     await answers()
     await acts()
     await asyncio.gather(*(one(w, h, s, t, th) for w, h, s in DOCK_SIZES for t in ([100] if preview else [100, 125, 200]) for th in (["light"] if preview else ["light", "dark"])))
+    await asyncio.gather(*(first(w, h, s, t, m) for w, h, s in DOCK_SIZES for t, m in ([(100, "on")] if preview else [(t, m) for t in (100, 125, 200) for m in ("off", "on")] + [(100, "box"), (100, "box open")] + ([(150, "off"), (150, "on")] if w >= 1300 else []))),
+                         *([] if preview else [first(1920, 1080, None, 200, m) for m in ("off", "on")]))   # a wide laptop at 200 %: still two columns under a wrapped header
 
 
 async def tbf_flows(browser, base, report):
@@ -2449,7 +2486,7 @@ def write_md(r, out, nvp, themes, texts, screens):
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover", "slider-crowd", "label-clip", "width-used", "page-scroll", "pane-empty", "sideways", "one-search", "look-apart", "look-apart-under", "pin-hidden", "dock-away", "ctrl-trapped", "sheet-over", "dock-tap", "dock-over"]   # EDIT: one case per check in selftest/cases.html
+SELFTEST_CHECKS = ["ctrl-overlap", "slider-label", "ring-touch", "pill-wrap", "stage-collide", "no-scroll-cue", "label-on-model", "frame-small", "guide-cover", "slider-crowd", "label-clip", "width-used", "page-scroll", "pane-empty", "sideways", "one-search", "look-apart", "look-apart-under", "pin-hidden", "dock-away", "ctrl-trapped", "sheet-over", "dock-tap", "dock-over", "dock-first", "check-cover"]   # EDIT: one case per check in selftest/cases.html
 
 
 async def selftest():
