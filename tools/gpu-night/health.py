@@ -9,10 +9,11 @@ sys.path.insert(0, str(HERE.parent / "render-queue"))
 import sensors as X      # noqa: E402  nvidia-smi, typeperf helpers of the render queue
 
 WIN = os.name == "nt"
-# EDIT: command lines that mean "a chat is running browser checks" (they need the memory and the processor, and their timings must not be disturbed)
-CHECKS = re.compile(r"layout-check[\\/]check\.py|card_drills\.py|--page-check|stills[\\/]stills\.py", re.I)
-HEADLESS = re.compile(r"^(chrome-headless-shell|headless_shell)", re.I)
-BROWSER = re.compile(r"^(chrome|msedge|chromium)\.exe$", re.I)
+# EDIT: command lines a render waits for: the full layout check (any shard) and a full local run of CI's steps (a script named ci_local).
+# Single-page browser tests may run beside a render; the memory limit protects them (owner, 27 Dec 2026).
+LAYOUT = re.compile(r"layout-check[\\/]+check\.py|\blayout-check\.py|\bcheck\.py(?=.*--shard)", re.I)
+PART = re.compile(r"--(selftest|dry-run|only|preview)\b")      # a part of the layout check, not the full one
+LOCAL_CI = re.compile(r"\bci[_-]local\w*\.(py|sh)\b", re.I)
 
 
 # ---------------------------------------------------------------------------------------------------------- Windows readings
@@ -92,7 +93,7 @@ def processes():
     try:
         ok = k.Process32FirstW(snap, ctypes.byref(e))
         while ok:
-            judge = re.match(r"python|chrome|msedge|chromium|headless|node", e.name, re.I)
+            judge = re.match(r"python|bash|sh\.exe", e.name, re.I)
             out.append((e.pid, e.ppid, e.name, cmdline(e.pid) if judge else ""))
             ok = k.Process32NextW(snap, ctypes.byref(e))
     finally:
@@ -121,16 +122,16 @@ def family(procs, root):
 
 
 def judge_processes(procs, own):
-    """(browser checks running, another Blender running): short names, or [] each"""
+    """(full checks running, another Blender running): short names, or [] each"""
     checks, blender = [], []
     for pid, _, name, cmd in procs:
         if pid in own:
             continue
-        m = CHECKS.search(cmd)
-        if m and name.lower().startswith("python"):
-            checks.append(m[0].replace("\\", "/").split("/")[-1] if "page" not in m[0] else "page-check")
-        elif (HEADLESS.match(name) or BROWSER.match(name) and "--headless" in cmd) and cmd and "--type=" not in cmd:      # --type= : a part of a browser named already; no command line: it is ending
-            checks.append(f"headless browser (process {pid})")
+        py = name.lower().startswith("python")
+        m = LOCAL_CI.search(cmd) if py or re.match(r"bash|sh\.exe", name, re.I) else None
+        m = m or (LAYOUT.search(cmd) if py and not PART.search(cmd) else None)
+        if m:
+            checks.append(m[0].replace("\\", "/").split("/")[-1])
         elif name.lower() == "blender.exe":
             blender.append(f"Blender {pid}")
     return sorted(set(checks)), blender

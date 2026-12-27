@@ -165,7 +165,7 @@ def fx(home, now):
     w = lambda n, d: (b / n).write_text(json.dumps(d), encoding="utf-8")      # noqa: E731
     w("status.json", {"t": now, "at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now)), "state": "rendering", "why": "", "bad_at": None, "pid": 1, "error": "RuntimeError: git fetch: could not resolve host github.com",
                       "now": {"state": "rendering", "job": "S1E08-general-S02-lesson-draft", "frame": 112, "total": 340}, "health": {"gpu_c": 71},
-                      "guards": [["You", True, "laptop unused for 48 min"], ["GPU heat", True, "71 °C, cap 82 °C"], ["Memory", False, "2.1 GB free, needs 6 GB"], ["Other checks", False, "a chat runs check.py, headless browser (process 14220)"], ["Processor", True, "33 % busy, not held back by heat"]],
+                      "guards": [["You", True, "laptop unused for 48 min"], ["GPU heat", True, "71 °C, cap 82 °C"], ["Memory", False, "2.1 GB free, needs 6 GB"], ["Other checks", False, "a chat runs check.py, ci_local.py"], ["Processor", True, "33 % busy, not held back by heat"]],
                       "plan": {"todo": ["a"] * 3, "hours": 1.4, "gate": ["b"] * 24, "needs_chat": [{"step": x} for x in ("S1E11V", "S1E13V", "S1E05V")], "episode_hours": 6.8,
                                "ready": [{"step": "S1E08V", "jobs": [{"state": "stuck", "why": "tools/look-dev has no builder “body” yet"}] * 15}]}})
     with open(b / "log.jsonl", "w", encoding="utf-8") as f:

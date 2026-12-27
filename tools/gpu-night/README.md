@@ -19,13 +19,13 @@ python tools/gpu-night/night.py --status
 | Heat pause (82 °C) | the queue cools down itself (72 °C and 90 s) | stops, 10 quiet minutes |
 | Piece per Blender start | about 120 s | about 60 s (the work a stop can cost) |
 
-**Always, checked every 60 s** (you at the laptop: every 2 s): plugged in · GPU under 82 °C (starts at 72 or less) · processor not held back by heat · free memory ≥ 25 % and ≥ 6 GB (2 GB more to start) · ≥ 20 GB free on the render drive · no layout check, card drills or headless browser of a chat · no other Blender · no chat with an open GPU step in `steps.json` · no other program on the GPU (the queue's own rule). A reading that is missing counts as not in order. After a stop it waits for 10 minutes with everything in order. **Three heat pauses within an hour** end that window (day or night).
+**Always, checked every 60 s** (you at the laptop: every 2 s): plugged in · GPU under 82 °C (starts at 72 or less) · processor not held back by heat · free memory ≥ 25 % and ≥ 6 GB (2 GB more to start) · ≥ 20 GB free on the render drive · no full layout check (any shard) or full local run (`ci_local`) of a chat · no other Blender · no chat with an open GPU step in `steps.json` · no other program on the GPU (the queue's own rule). A reading that is missing counts as not in order. After a stop it waits for 10 minutes with everything in order. **Three heat pauses within an hour** end that window (day or night).
 
 - **Processor temperature:** Windows doesn't show it without admin rights on this laptop. Used instead: `% Performance Limit`, which drops under 100 when heat or power holds the processor back (cap: 90 %).
 - **"Finish the frame, then stop":** the queue can stop after a piece or at once, not after a frame. By day a piece is about 60 s and gets 20 s to end; after that it is dropped and renders again later. A stop after exactly one frame needs a change in `rq.py` (owner-locked).
 - **Memory:** one Blender at a time, closed after every piece. Drafts are Eevee at half size: Cycles' *persistent data* and tiles play no part, and the shots load no picture textures.
 - **No internet:** it goes on with its last copy of GitHub main and says so on the page. **On battery** it doesn't ask the GPU, so the GPU can sleep.
-- **A leftover headless browser** also counts as a chat's check: the page names its process number, so it can be closed.
+- **Single-page browser tests** may run beside a render (owner, 27 Dec 2026); the memory limit protects them. What counts as a full check: `LAYOUT` and `LOCAL_CI` in `health.py`; the layout check with `--only`, `--preview` or `--selftest` doesn't. **A chat that starts the full check from a script of its own names that script `ci_local…`**, or the runner can't see it.
 - The laptop must be on and signed in; the runner doesn't wake it (so it never starts in a bag).
 
 ## What it renders (`plan.py`)

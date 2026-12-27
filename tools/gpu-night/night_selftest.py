@@ -292,9 +292,14 @@ def main():
     chk("the program that started this one is alive", H.parent()())
     # ---- processes
     me, pr = 10, [(10, 1, "python.exe", "night.py"), (11, 10, "python.exe", "rq.py"), (12, 11, "blender.exe", ""), (20, 1, "blender.exe", ""), (30, 1, "python.exe", r"python tools\layout-check\check.py --jobs 1"),
-              (31, 1, "python3.12.exe", "python x/card_drills.py"), (32, 1, "chrome.exe", "chrome --headless --x"), (33, 1, "chrome.exe", "chrome --type=renderer"), (35, 32, "chrome.exe", "chrome --headless --type=gpu-process"), (36, 1, "chrome-headless-shell.exe", ""), (34, 1, "node.exe", "grep layout-check/check.py")]
+              (31, 1, "python3.12.exe", "python x/card_drills.py"), (32, 1, "chrome.exe", "chrome --headless --x"), (33, 1, "chrome.exe", "chrome --type=renderer"), (35, 32, "chrome.exe", "chrome --headless --type=gpu-process"), (36, 1, "chrome-headless-shell.exe", ""), (34, 1, "node.exe", "grep layout-check/check.py"),
+              (37, 1, "python.exe", "python -u tools/layout-check/check.py --shard 3 --out x"), (38, 1, "python.exe", "python ci_local.py light browser"), (39, 1, "python.exe", "python tools/gpu-night/panel.py --page-check")]
     ch, bl = H.judge_processes(pr, H.family(pr, me))
-    chk("processes: our own Blender is ours; a check, a headless browser and another Blender are found; the owner's Chrome is not", bl == ["Blender 20"] and ch == ["card_drills.py", "check.py", "headless browser (process 32)"])
+    chk("processes: our own Blender is ours; a full layout check, a full local run and another Blender are found; single-page browser tests and Chrome are not", bl == ["Blender 20"] and ch == ["check.py", "ci_local.py"])
+    full = lambda name, cmd: bool(H.judge_processes([(5, 1, name, cmd)], set())[0])      # noqa: E731
+    yes = [("python.exe", x) for x in (r'"C:\Py\python.exe" -u E:\repo\x\tools\layout-check\check.py --shard 1 --out o', "python tools/live/live.py NAME -- python -u tools/layout-check/check.py", "python check.py --shard 2", "python layout-check.py", "python x/ci-local.py")] + [("bash.exe", "bash ci_local.sh"), ("sh.exe", "sh /tmp/ci-local2.sh all")]
+    no = [("python.exe", x) for x in ("python tools/layout-check/check.py --selftest", "python tools/layout-check/check.py --only progress", "python tools/layout-check/check.py --dry-run --shard 1", "python tools/layout-check/shards.py --merge x", "python tools/tracker/check.py", "python tools/live/live.py --serve --port 8799", "python x/card_drills.py")] + [("bash.exe", "bash -c 'grep x tools/layout-check/check.py'"), ("Code.exe", "code ci_local.py")]
+    chk("a full check is seen in the usual ways to start it; a part of it, a page test and other tools are not", [x for x in yes if not full(*x)] == [] and [x for x in no if full(*x)] == [])
     # ---- the ready list
     row = lambda i, status="planned", needs=(), **k: {"id": i, "status": status, "needs": list(needs), "uses": ["gpu"], "title": i, **k}      # noqa: E731
     doc = {"queue": ["S1E05V", "S1E02V"], "steps": [row("S1E02V"), row("S1E05V", needs=["C1"]), row("C1", "owner check", uses=[]), row("S1E05R", needs=["S1E05V"]), row("S1E03R", "done"), row("LD1"),

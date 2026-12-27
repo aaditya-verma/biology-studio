@@ -2627,7 +2627,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Build · GPU night queue", "by": "Aaditya", "start": "2026-12-26 22:11", "end": "2026-12-26 23:38", "outcome": "done", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-gnq, pre-commit hook on; lock lane, away mode); built and reviewed while waiting for the lock"}],
+   "runs": [{"chat": "Bio · Build · GPU night queue", "by": "Aaditya", "start": "2026-12-26 22:11", "end": "2026-12-26 23:38", "outcome": "done", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-gnq, pre-commit hook on; lock lane, away mode); built and reviewed while waiting for the lock"}, {"chat": "Bio · Build · GPU night queue", "by": "Aaditya", "start": "2026-12-27 14:18", "end": "2026-12-27 14:22", "outcome": "done", "note": "owner decision: a render waits only for full checks (D-170 b); clone repo\\bio-gnq, lock lane"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   },
   {
