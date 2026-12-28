@@ -172,6 +172,11 @@ def check(timings=None):
                 if build_of(s["id"], spec) == "mesoderm":
                     errs += mesoderm_errors(f"{cut} {s['id']} seg {i}", spec, g, cams_of(cut))
                     continue
+                if build_of(s["id"], spec) in ("fold", "wall", "fold_wall"):
+                    kind = build_of(s["id"], spec) if build_of(s["id"], spec) != "fold_wall" else g.get("state")
+                    rule = {"fold": fold_errors, "wall": wall_errors}.get(kind)
+                    errs += rule(f"{cut} {s['id']} seg {i}", spec, g, cams_of(cut)) if rule and (g.get("build") or g.get("state") == kind) else [] if g.get("build") else [f"{cut} {s['id']} seg {i}: state {g.get('state')!r}, not one of its builder's"]
+                    continue
                 if build_of(s["id"], spec) == "pot":
                     errs += pot_errors(f"{cut} {s['id']} seg {i}", g)
                     continue
@@ -548,6 +553,12 @@ def blender_main(a):
             built = embryo_seg(scene, subj, seg, R, D, info, (sa, sb), a.seed) if seg.get("scene") else disc_core(scene, subj, seg)      # a segment with a scene file = the embryo, cut to before the disc (S1E03 SS6)
         elif build == "mesoderm":
             return mesoderm_shot(a, info, spec, cam_id)      # the whole shot: its own camera and frame loop (S1E11)
+        elif build == "fold":
+            return fold_shot(a, info, spec, cam_id)      # the whole shot (S1E13): the midline cut, days 18-35
+        elif build == "wall":
+            return wall_shot(a, info, spec, cam_id)      # the whole shot (S1E13, S1E15, S1E16): the trunk slice, days 18-28
+        elif build == "fold_wall":
+            return fold_wall_shot(a, info, spec, cam_id)      # both, a hard cut between them (S1E13 S19): a builder of its own, so a change of one kind leaves the other's look ids alone
         elif build != "embryo":
             raise SystemExit(f"[r1a] FAILED: {a.shot}: no builder {build!r}")
         else:
@@ -2263,6 +2274,575 @@ def mesoderm_shot(a, info, spec, cam_id):
     if probes:
         bl["delta_e00"] = probes
     (out / "blender.json").write_text(json.dumps(bl, indent=1), encoding="utf-8")
+
+
+# --------------------------------------------------------------------------------- fold + wall (S1E13; S1E15 and S1E16 use wall): the app's own shapes
+# folds.mjs makes the shapes from the app's code at render time, all days of a segment in one call. Points: fold [x head, z back], wall [y left, z back], 0.1 mm.
+# The subject is scaled so that the frame, its light and its background stay the same while the body grows; size bars come from px_per_unit, so they are exact.
+FOLD_KIND = ("sc-E06.03.01", (18, 35), 28)      # (scene, days, the day whose lengths carry the pattern, so it moves with the tissue)
+WALL_KIND = ("sc-E07.01.01", (18, 28), 24)
+SLICE_CELL = 0.083                 # EDIT: drawn cell and pattern size, for a frame 4.39 high
+SLICE_DEEP = 0.4                   # EDIT: depth of the pattern, share of the real depth: longer cells, so few cell walls lie flat in the cut
+SLICE_LINE = 0.6                   # EDIT: outline of a thin sheet, x the outline of a solid part
+SLICE_FADE = 0.3                   # EDIT: seconds a part takes to light up or grey out
+SLICE_LIGHT = {"Key": 0.8, "Back": 0.16, "Back2": 0.16, "Fill": 1.6, "EnvKey": 0.42, "EnvRim": 0.35}      # EDIT: x the shared light rig (as S1E11's cut faces)
+SLICE_SAME = {}                    # --check: kind -> error or "" (folds.mjs asked once per process and state of the shapes)
+FOLD_LIT = {"amnion": ("amnion",), "yolk": ("yolk-wall",), "lining": ("yolk-lining",), "stalk": ("stalk",), "allantois": ("allantois",), "ectoderm": ("skin-", "mouth-skin", "cloacal-skin"), "neural": ("neural",),
+            "mesoderm": ("back-meso", "chest-wall", "gut-meso", "tail-wall", "notochord", "rim"), "heart": ("heart",), "septum": ("septum",), "endoderm": ("gut-", "mouth-gut", "cloacal-gut"),
+            "liver": ("liver", "cord-"), "lung": ("lung-",), "pancreas": ("pancreas-",)}      # lit part: the shapes it names (start of the id; the first group that fits)
+FOLD_TOKEN = {"amnion": "ctx", "yolk": "ctx", "stalk": "ctx", "lining": "endo", "allantois": "endo", "endoderm": "endo", "liver": "endo", "lung": "endo", "pancreas": "endo", "ectoderm": "ecto", "neural": "ecto"}      # every other part = meso
+FOLD_WIDE = {"amnion": 0.0058, "yolk-wall": 0.0058}      # EDIT: least width of a thin sheet, share of the day's frame: under 3 pixels it would flicker
+FOLD_ROUND = ("gut-front", "gut-back", "gut-tail", "allantois", "yolk-lining", "yolk-wall", "cloacal-gut", "mouth-gut")      # sheets that go on in each other
+FOLD_PATTERN = 1.6                 # EDIT: x the pattern strength of the wall and of S1E11: the cut is larger and has no cells
+WALL_LIT = {n: (n,) for n in ("neural", "surface", "notochord", "paraxial", "intermediate", "parietal", "visceral", "endoderm", "amnion", "yolk")}
+WALL_TOKEN = {"neural": "ecto", "surface": "ecto", "endoderm": "endo", "amnion": "ctx", "yolk": "ctx"}      # every other part = meso
+WALL_WIDE = {"parietal": 0.0095, "visceral": 0.0095, "endoderm": 0.0095, "amnion": 0.0058, "yolk": 0.0058}      # EDIT: as FOLD_WIDE
+WALL_DEEP = 0.07                   # EDIT: half depth of the slice, share of the day's frame
+
+
+def slice_shapes(kind, days, folder):
+    """{day: the app's shapes}, made by folds.mjs (node) in one call; days None = are they still the accepted ones?"""
+    node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+    p = Path(folder) / f"{kind}.json"
+    try:
+        r = subprocess.run([node, str(HERE.parent / "folds.mjs"), *(["--check", kind] if days is None else [str(p), f"{kind}:{','.join(f'{d:g}' for d in days)}"])], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise SystemExit(f"[r1a] FAILED: folds.mjs {kind}: {e}")
+    if r.returncode:
+        raise SystemExit(f"[r1a] FAILED: folds.mjs {kind}: {(r.stdout + r.stderr).strip()[-400:]}" + (" · the app's shapes moved: look at them, then folds.mjs --write" if r.returncode == 3 else ""))
+    if days is None:
+        return None
+    got = jload(p)
+    return {d: got[f"{kind}_{d:g}"] for d in days}
+
+
+def slice_day(v, f):
+    """The day at segment share f. number | [a, b] | [[share, day], …]: one movement through all keys (slow in, slow out, no stop at a key in between); equal days = a hold"""
+    if isinstance(v, (int, float)):
+        return round(float(v), 3)
+    K = v if isinstance(v[0], list) else [[0, v[0]], [1, v[1]]]
+    if f <= K[0][0] or f >= K[-1][0]:
+        return round(float(K[0][1] if f <= K[0][0] else K[-1][1]), 3)
+    s = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(K, K[1:])]
+    m = [0.0, *(2 * x * y / (x + y) if x * y > 0 else 0.0 for x, y in zip(s, s[1:])), 0.0]
+    i = max(k for k in range(len(K) - 1) if K[k][0] <= f)
+    L = K[i + 1][0] - K[i][0]
+    t = (f - K[i][0]) / L
+    return round(K[i][1] * (1 + 2 * t) * (1 - t) ** 2 + m[i] * L * t * (1 - t) ** 2 + K[i + 1][1] * t * t * (3 - 2 * t) + m[i + 1] * L * t * t * (t - 1), 3)
+
+
+def slice_ends(v, what):
+    """(start, end) of a camera value. what = "number", "at" (two shares) or "look" (a point of the cut [a, b] in 0.1 mm, or an anchor's name)"""
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)  # noqa: E731
+    one = num if what == "number" else lambda x: what == "look" and isinstance(x, str) or isinstance(x, list) and len(x) == 2 and all(num(y) for y in x)
+    if one(v):
+        return v, v
+    if isinstance(v, list) and len(v) == 2 and all(one(x) for x in v):
+        return v[0], v[1]
+    raise ValueError(v)
+
+
+def slice_errors(name, spec, seg, cams, kind, about, parts):
+    """The --check rules of one fold or wall segment (README §9: orthographic camera, so no subject share)"""
+    import tempfile
+    scene, (d0, d1), _ = about
+    errs, need = [], f"tools/look-dev/shapes/{kind}.json"
+    if seg.get("scene") != scene:
+        errs.append(f"{name}: state {kind} is drawn from {scene}, not {seg.get('scene')}")
+    if need not in spec.get("files", []):
+        errs.append(f"{name}: `files` must list {need} (else the look id misses a change of the app's shapes)")
+    try:
+        sig = (kind, *(p.stat().st_mtime_ns for p in (SCENES / f"{scene}.json", REPO / "src/js/14-scene3d.mjs", REPO / need, HERE.parent / "folds.mjs")))
+        if sig not in SLICE_SAME:
+            slice_shapes(kind, None, ".")
+            SLICE_SAME[sig] = ""
+    except (SystemExit, OSError) as e:
+        errs.append(f"{name}: {str(e).replace('[r1a] FAILED: ', '')}")
+    day = seg.get("day")
+    try:
+        fine = all(d0 <= d <= d1 for d in days_in(day)) and (not isinstance(day, list) or (len(day) > 1 and all(len(x) == 2 for x in day) and all(b[0] > a[0] for a, b in zip(day, day[1:])) if isinstance(day[0], list) else len(day) == 2))
+    except (IndexError, TypeError, ValueError):
+        fine = False
+    if not fine:
+        errs.append(f"{name}: day {day} is malformed or outside {d0}..{d1} for state {kind}")
+    lit = seg.get("lit", [[0, None]])
+    if not isinstance(lit, list) or not all(isinstance(x, list) and len(x) == 2 for x in lit):
+        return [*errs, f"{name}: lit = [[0, parts], [share of the shot, parts], …]"]
+    if not lit or lit[0][0] != 0 or any(b[0] <= a[0] for a, b in zip(lit, lit[1:])) or not isinstance(seg["f"][1], str) and lit[-1][0] >= seg["f"][1]:
+        errs.append(f"{name}: lit = [[0, parts], [share of the shot, parts], …], rising, inside the segment")
+    for x in sorted({p for _, ps in lit for p in ps or []} - set(parts)):
+        errs.append(f"{name}: lit part {x!r} is not in state {kind} ({', '.join(parts)})")
+    for cam in cams:
+        c = cam_of(seg, cam)
+        if ("fit" in c) == ("ortho_mm" in c):
+            errs.append(f"{name} {cam}: give fit (x the day's frame) or ortho_mm (mm per frame height), one of them")
+        moves = []
+        for k, what in (("az", "number"), ("el", "number"), ("fit" if "fit" in c else "ortho_mm", "number"), ("look", "look"), ("at", "at")):
+            try:
+                x, y = slice_ends(c[k], what)
+                if x != y:
+                    moves.append(k)
+                if k in ("fit", "ortho_mm") and min(x, y) <= 0:
+                    raise ValueError(k)
+            except (KeyError, TypeError, ValueError):
+                errs.append(f"{name} {cam}: {k} missing or malformed")
+        if len(moves) > 1 and not c.get("why"):
+            errs.append(f"{name} {cam}: {', '.join(moves)} move together without a reason (why)")
+    words = {x for cam in cams for v in [cam_of(seg, cam).get("look")] for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)} | ({seg["ring"]} if seg.get("ring") else set())
+    if words and not errs:      # a named point must be there on every day of the segment
+        try:
+            with tempfile.TemporaryDirectory(prefix="slice-") as tmp:
+                got_days = slice_shapes(kind, sorted({min(days_in(day)), max(days_in(day))}), tmp)
+        except (SystemExit, OSError) as e:
+            return [*errs, f"{name}: {str(e).replace('[r1a] FAILED: ', '')}"]
+        for d, got in got_days.items():
+            have = {q["id"] for q in got["shapes"]}
+            if kind == "wall":
+                have = {x + s for x in have | {"somatopleure", "splanchnopleure", "place-above", "place-below"} | ({"place-inside"} if "cavity" in have else set()) for s in ("", "_b")}
+            errs += [f"{name}: {x!r} is no anchor at day {d:g}" for x in sorted(words - have)]
+    return errs
+
+
+def fold_errors(name, spec, seg, cams):
+    return [] if seg.get("build") else slice_errors(name, spec, seg, cams, "fold", FOLD_KIND, FOLD_LIT)
+
+
+def wall_errors(name, spec, seg, cams):
+    return [] if seg.get("build") else slice_errors(name, spec, seg, cams, "wall", WALL_KIND, WALL_LIT)
+
+
+def slice_curve(P, closed, n=4):
+    """n points per step on a smooth line through P (columns 0 and 1 are the place). A sharp corner stays a corner, and the line never swings out past its points."""
+    import numpy as np
+    P = np.asarray(P, float)
+    Q = np.vstack([P[-1:], P, P[:2]]) if closed else np.vstack([2 * P[:1] - P[1:2], P, 2 * P[-1:] - P[-2:-1]])
+    step = np.diff(Q, axis=0)
+    size = np.maximum(np.linalg.norm(step[:, :2], axis=1), 1e-12)
+    straight = (step[:-1, :2] * step[1:, :2]).sum(1) / (size[:-1] * size[1:])      # cos of the turn at each point
+    m = (Q[2:] - Q[:-2]) / 2
+    m *= (np.minimum(1, np.minimum(size[:-1], size[1:]) / np.maximum(np.linalg.norm(m[:, :2], axis=1), 1e-12)) * (straight > 0.64))[:, None]      # EDIT: 0.64 = a turn of 50 degrees
+    b, c, m0, m1 = Q[1:-2], Q[2:-1], m[:-1], m[1:]
+    t = (np.arange(n) / n)[:, None, None]
+    R = b * (1 + 2 * t) * (1 - t) ** 2 + m0 * t * (1 - t) ** 2 + c * t * t * (3 - 2 * t) + m1 * t * t * (t - 1)
+    R = R.transpose(1, 0, 2).reshape(-1, P.shape[1])
+    return R if closed else np.vstack([R, P[-1:]])
+
+
+def slice_crosses(P):
+    """Does the closed line P cross itself?"""
+    import numpy as np
+    A, B = P, np.roll(P, -1, 0)
+    side = lambda a, b, p: (b[:, None, 0] - a[:, None, 0]) * (p[None, :, 1] - a[:, None, 1]) - (b[:, None, 1] - a[:, None, 1]) * (p[None, :, 0] - a[:, None, 0])  # noqa: E731
+    s = side(A, B, A) * side(A, B, B) < -1e-18
+    return bool((s & s.T).any())
+
+
+def slice_band(P, ref, wide, joins=(False, False)):
+    """A sheet: point i of its outline faces point -1-i. joins = its (first, last) end meets its mirror image on the midline: then both sides are one strip,
+    a ring when both ends join. Returns (edge a, edge b, pattern length along, pattern width, closed)"""
+    import numpy as np
+
+    def lengths(Q):
+        a, b = np.array(Q[:len(Q) // 2], float), np.array(Q[::-1][:len(Q) // 2], float)
+        c = (a + b) / 2
+        return a, b, np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]), np.linalg.norm(a - b, axis=1)
+    a, b, _, w = lengths(P)
+    _, _, s, wr = lengths(ref)
+    if wide:
+        k = (np.maximum(w, wide) / np.maximum(w, 1e-6))[:, None]
+        k = np.minimum(k, 6)      # a sheet that tapers to a point stays pointed
+        a, b = (a + b) / 2 + (a - b) / 2 * k, (a + b) / 2 - (a - b) / 2 * k
+    if not any(joins):
+        return a, b, s, wr, False
+    flip = lambda q: q * [-1, 1]  # noqa: E731
+    if joins[0]:
+        a[0, 0] = b[0, 0] = 0
+    if joins[1]:
+        a[-1, 0] = b[-1, 0] = 0
+    if joins[0]:      # mirror, last to first · then first to last (a ring leaves out the mirror's last point)
+        i = np.arange(len(a) - (2 if joins[1] else 1), 0, -1)
+        out = [np.vstack([flip(a[i]), a]), np.vstack([flip(b[i]), b]), np.concatenate([-s[i], s]), np.concatenate([wr[i], wr])]
+    else:
+        i = np.arange(len(a) - 2, -1, -1)
+        out = [np.vstack([a, flip(a[i])]), np.vstack([b, flip(b[i])]), np.concatenate([s, 2 * s[-1] - s[i]]), np.concatenate([wr, wr[i]])]
+    return (*out, all(joins))
+
+
+def slice_round(a, b, s, wr):
+    """The two ends of an open band, rounded, so that sheets that meet in a sharp turn make one smooth turn"""
+    import numpy as np
+    out = []
+    for a_, b_, s_, w_ in ((a, b, s, wr), (a[::-1], b[::-1], s[::-1], wr[::-1])):
+        m, half = (a_[0] + b_[0]) / 2, (b_[0] - a_[0]) / 2
+        go = m - (a_[1] + b_[1]) / 2
+        go, r, ds = go / max(1e-9, np.linalg.norm(go)), np.linalg.norm(half), np.sign(s_[0] - s_[1])
+        q = [(math.sin(x) * r, max(0.12, math.cos(x))) for x in (1.5, 1.15, 0.75, 0.38)]
+        out.append((np.array([m + go * e - half * k for e, k in q]), np.array([m + go * e + half * k for e, k in q]), np.array([s_[0] + ds * e for e, _ in q]), np.array([w_[0] * k for _, k in q])))
+    (a0, b0, s0, w0), (a1, b1, s1, w1) = out
+    return np.vstack([a0, a, a1[::-1]]), np.vstack([b0, b, b1[::-1]]), np.concatenate([s0, s, s1[::-1]]), np.concatenate([w0, wr, w1[::-1]])
+
+
+def slice_mesh(name, bodies, axes):
+    """One mesh from bands and solid shapes, each with its (front, back) depth: [(body, front, back)], with the attribute "tissue" (where the pattern sits). axes = (depth, a, b) -> scene point. Edges of the cut face are rounded."""
+    import bmesh
+    import numpy as np
+    V, F, T = [], [], []
+    for B, front, back in bodies:
+        n0 = sum(len(v) for v in V)
+        if B[0] == "band":
+            _, a, b, s, wr, closed = B
+            X = slice_curve(np.column_stack([a, b, s, wr]), False) if not closed else None
+            if closed:      # the pattern length does not run round the ring: its own open line
+                X = slice_curve(np.column_stack([a, b]), True)
+                sw = slice_curve(np.column_stack([np.append(s, 2 * s[-1] - s[-2]), np.append(wr, wr[0])]), False)
+                X = np.column_stack([np.vstack([X, X[:1]]), sw])      # the first step again at the end: the pattern runs on to the seam, not back to its start in one face
+            a, b, s, wr, m = X[:, 0:2], X[:, 2:4], X[:, 4], X[:, 5], len(X)
+            w = np.linalg.norm(a - b, axis=1)
+            drop = np.minimum(0.4 * w, 0.3 * (front - back))
+            col = [(0, back, 0), (0, front, 1.0), (0.08, front, 0.42), (0.26, front, 0), (0.74, front, 0), (0.92, front, 0.42), (1, front, 1.0), (1, back, 0)]
+            for u, d, r in col:
+                V.append(np.column_stack([d - r * drop, a + (b - a) * u]))
+                T.append(np.column_stack([SLICE_DEEP * (front - d + r * drop), s, (u - 0.5) * wr]))
+            k = len(col)
+            for i in range(m - 1):
+                j = i + 1
+                F += [(n0 + c * m + i, n0 + c * m + j, n0 + ((c + 1) % k) * m + j, n0 + ((c + 1) % k) * m + i) for c in range(k)]
+            if not closed:
+                F += [tuple(n0 + c * m for c in range(k)), tuple(n0 + c * m + m - 1 for c in range(k - 1, -1, -1))]
+        else:
+            P, R = slice_curve(B[1], True, 3), slice_curve(B[2], True, 3)
+            m = len(P)
+            q = np.roll(P, -1, 0) - np.roll(P, 1, 0)
+            turn = np.sign((P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1]).sum())
+            area = abs((P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1]).sum()) / 2
+            nrm = np.column_stack([-q[:, 1], q[:, 0]]) * turn / np.maximum(np.linalg.norm(q, axis=1), 1e-9)[:, None]
+            r = min(0.10 * math.sqrt(area), 0.3 * (front - back))
+            soft = np.zeros(m)      # the rim, narrower where the shape is: a moved point must stay clear of the whole outline, else the cut face would fold over itself
+            for s in (0.1, 0.2, 0.35, 0.5, 0.75, 1.0):
+                gap = np.linalg.norm((P + nrm * r * s)[:, None] - P[None], axis=2).min(1)
+                soft = np.where((gap > 0.65 * r * s) & (soft >= r * s * 0.45), r * s, soft) if s > 0.1 else np.where(gap > 0.65 * r * s, r * s, 0)
+            for _ in range(9):
+                soft = np.minimum(soft, (np.roll(soft, 1) + soft + np.roll(soft, -1)) / 3)
+            while soft.max() > r / 40 and slice_crosses(P + nrm * soft[:, None]):
+                soft = soft / 2
+            soft = soft[:, None] if soft.max() > r / 40 else np.zeros((m, 1))
+            for d, inset in ((back, 0), (front - r, 0), (front - 0.3 * r, 0.3 * soft), (front, soft)):
+                V.append(np.column_stack([np.full(m, d), P + nrm * inset]))
+                T.append(np.column_stack([np.full(m, SLICE_DEEP * (front - d)), R]))
+            for c in range(3):
+                F += [(n0 + c * m + i, n0 + c * m + (i + 1) % m, n0 + (c + 1) * m + (i + 1) % m, n0 + (c + 1) * m + i) for i in range(m)]
+            F += [tuple(range(n0 + m - 1, n0 - 1, -1)), tuple(range(n0 + 3 * m, n0 + 4 * m))]
+    V, T = axes(np.vstack(V)), np.vstack(T)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(V.tolist(), [], F)
+    at = me.attributes.new("tissue", "FLOAT_VECTOR", "POINT")
+    at.data.foreach_set("vector", T.astype(np.float32).ravel())
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.shade_smooth()
+    me.set_sharp_from_angle(angle=math.radians(50))
+    return me, V
+
+
+def slice_tissue(name, token, cells, strong=1.0, rough=0.42):
+    """A token colour with its layer's pattern (H5), fixed to the tissue; cells = also borders and nuclei, larger than life. Live values: dim (0..1 grey), on (0..1 lit), show (0..1)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    t = S.N(m.node_tree)
+    b, o = m.node_tree.nodes["Principled BSDF"], m.node_tree.nodes["Material Output"]
+    dim, on, show, look, cell = t.value("dim", 0.0), t.value("on", 0.0), t.value("show", 1.0), MESO_LOOK, SLICE_CELL
+    at = t.add("ShaderNodeAttribute", attribute_name="tissue").outputs["Vector"]
+    c = col = S.col4(S.hex_lin(S.ALBEDO_ALL[token]))
+    grey = (0.085, 0.079, 0.089, 1)
+    if token == "ecto":
+        mark = t.math("LESS_THAN", t.add("ShaderNodeTexVoronoi", {"Vector": at, "Scale": 1 / (cell * 0.75), "Randomness": 0.0}).outputs["Distance"], 0.26)
+    elif token != "ctx":
+        w = t.add("ShaderNodeTexWave", {"Vector": at, "Distortion": 0.0, "Scale": 2 * math.pi / ((10 * math.sqrt(2) if token == "meso" else 20) * cell * 0.8)}, bands_direction="DIAGONAL" if token == "meso" else "Z")
+        mark = t.math("GREATER_THAN", w.outputs["Fac"], 0.74)
+    if token != "ctx":
+        col = t.mix(t.math("MULTIPLY", mark, min(1.0, strong * look["pattern"])), c, (0, 0, 0, 1))
+    if cells:
+        grid = {"Vector": at, "Scale": 1 / cell, "Randomness": 0.75}
+        nuc = t.add("ShaderNodeMapRange", {"Value": t.add("ShaderNodeTexVoronoi", grid).outputs["Distance"], "From Min": 0.34, "From Max": 0.24}).outputs["Result"]
+        border = t.add("ShaderNodeMapRange", {"Value": t.add("ShaderNodeTexVoronoi", grid, feature="DISTANCE_TO_EDGE").outputs["Distance"], "From Min": 0.09, "From Max": 0.02}).outputs["Result"]
+        col = t.mix(t.math("MULTIPLY", border, look["border"]), col, S.col4(tuple(0.45 * x + 0.55 * y for x, y in zip(c[:3], (1.0, 0.93, 0.86)))))
+        col = t.mix(t.math("MULTIPLY", nuc, look["nuc"]), col, S.col4(tuple(x * 0.22 for x in c[:3])))
+        grey = t.mix(t.math("MULTIPLY", border, 0.5), (0.075, 0.070, 0.080, 1), (0.20, 0.185, 0.195, 1))
+    col = t.mix(t.math("MULTIPLY", dim, look["dim"]), col, grey)
+    t.link(col, b.inputs["Base Color"])
+    t.link(col, b.inputs["Emission Color"])
+    t.link(t.math("ADD", look["glow"], t.math("ADD", t.math("MULTIPLY", on, look["lit"] - look["glow"]), t.math("MULTIPLY", dim, look["dark"] - look["glow"]))), b.inputs["Emission Strength"])
+    for k, v in (("Roughness", rough), ("Coat Weight", 0.3), ("Coat Roughness", 0.3), ("Subsurface Weight", look["sss"]), ("Subsurface Radius", (1.0, 0.62, 0.45)), ("Subsurface Scale", cell * 0.3)):
+        b.inputs[k].default_value = v
+    mixed = t.add("ShaderNodeMixShader", {0: show, 1: t.add("ShaderNodeBsdfTransparent").outputs[0], 2: b.outputs[0]})
+    t.link(mixed.outputs[0], o.inputs["Surface"])
+    m.surface_render_method = "DITHERED"
+    return m
+
+
+def slice_lit(seg, info, share, groups):
+    """{group: (dim, on)} at a share of the shot: a change of `lit` fades in over SLICE_FADE seconds"""
+    keys = seg.get("lit", [[0, None]])
+    i = max(k for k, x in enumerate(keys) if k == 0 or x[0] <= share + 1e-9)
+    w = 1.0 if i == 0 else min(1.0, max(0.0, (share - keys[i][0]) * info["dur"] / SLICE_FADE))
+    of = lambda parts, n: (0.0, 0.0) if parts is None else (0.0, 1.0) if n in parts else (1.0, 0.0)  # noqa: E731
+    return {n: tuple(round(x + (y - x) * w, 4) for x, y in zip(of(keys[max(0, i - 1)][1], n), of(keys[i][1], n))) for n in groups}
+
+
+def fold_parts(data, ref, trunk):
+    """({group: (mesh, points, outlines)}, anchors). The midline cut: every shape its own depth step, in the app's drawing order, so nothing flickers."""
+    import numpy as np
+    k, home, groups = 0.439 / data["fit"], {q["id"]: (q["pts"], 0.439 / ref["fit"]) for q in ref["shapes"]}, {}
+    deep = data["thick"] / 2 * k
+    for q in data["shapes"]:
+        if not q["draw"]:
+            continue
+        g = next(n for n, ids in FOLD_LIT.items() if any(q["id"].startswith(i) for i in ids))
+        P, (R, kr) = np.array(q["pts"], float) * k, home.get(q["id"], (q["pts"], k))
+        R = np.array(R, float) * kr
+        step = deep + 0.008 * q["order"]
+        body = ("band", *slice_band(P, R, FOLD_WIDE.get(q["id"], 0) * 4.39)) if q["band"] or q["id"] == "gut-meso" else ("solid", P, R - R.mean(0))
+        if q["id"] in FOLD_ROUND:
+            body = ("band", *slice_round(*body[1:5]), False)
+        groups.setdefault(g, []).append((body, step, -deep))
+    out = {g: [(*slice_mesh(g, items, lambda v: v[:, [1, 0, 2]]), [])] for g, items in groups.items()}      # one object per part: the colour mask goes by object name
+    A = {q["id"]: (q["anchor"][0], data["thick"] / 2, q["anchor"][1]) for q in data["shapes"]}
+    return out, A
+
+
+def wall_parts(data, ref, trunk):
+    """As fold_parts, for the trunk slice: both halves are one body where they meet on the midline. trunk = every day of the segment is 20 or earlier: S1E11's own bodies (the lateral plate splits)."""
+    import numpy as np
+    k, home, out = 0.439 / data["fit"], {q["id"]: (q["pts"], 0.439 / ref["fit"]) for q in ref["shapes"]}, {}
+    deep, Q = WALL_DEEP * 4.39, {q["id"]: q for q in data["shapes"]}
+    flip = lambda v: v * [-1, 1]  # noqa: E731
+    if trunk:
+        for n, (me, lines) in mesoderm_parts("trunk", data).items():
+            V = np.array([v.co for v in me.vertices]) * k
+            me.attributes.new("tissue", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", V.astype(np.float32).ravel())
+            V[:, 0] *= deep / (0.5 * k)
+            me.vertices.foreach_set("co", V.astype(np.float32).ravel())
+            for g in ("parietal", "visceral") if n == "lateral" else (n,):      # one sheet at day 18: lit as either
+                out[g] = [(me, V, [(np.array(P) * k, c, w[0] if w else None) for P, c, *w in lines])]
+        if out["parietal"][0][0] == out["visceral"][0][0]:      # one sheet: it is drawn once, as the parietal one
+            out["visceral"] = []
+    else:
+        for i, q in enumerate(q for q in data["shapes"] if q["draw"]):
+            n, P, (R, kr) = q["id"], np.array(q["pts"], float) * k, home.get(q["id"], (q["pts"], k))
+            R, h, near = np.array(R, float) * kr, len(q["pts"]) // 2, 0.04 * k
+            wide = WALL_WIDE.get(n, 0) * 4.39
+            if n in ("notochord", "paraxial", "intermediate"):
+                R = R - R.mean(0)
+                bodies = [("solid", P, R)] + ([("solid", flip(P), flip(R))] if q["mirror"] else [])
+                lines = [(slice_curve(b[1], True, 3), True, None) for b in bodies]
+            else:
+                meets = lambda a, b: min(abs(P[a][0]), abs(P[b][0])) < near and max(abs(P[a][0]), abs(P[b][0])) < 0.1 * k  # noqa: E731,B023
+                joins = (meets(0, -1), meets(h - 1, h))
+                a, b, s, w, ring = slice_band(P, R, wide, joins)
+                bodies = [("band", a, b, s, w, ring)] + ([] if any(joins) else [("band", flip(a), flip(b), -s if n == "surface" else 2 * s[-1] - s, w, ring)])      # the pattern the half will have when it has joined the other
+                lines = []
+                for _, a, b, *_ in bodies:
+                    a, b = slice_curve(a, ring), slice_curve(b, ring)
+                    lines += [(L, True, [SLICE_LINE] * len(L)) for L in ((a, b) if ring else (np.vstack([a, b[::-1]]),))]
+            me, V = slice_mesh(n, [(b, deep + 0.004 * i, -deep) for b in bodies], lambda v: v * [-1, 1, 1])
+            out[n] = [(me, V, lines)]
+    A = {}
+
+    def both(n, p):      # no suffix = the embryo's right (the frame's right, seen from the tail), _b = its left
+        A[n], A[n + "_b"] = (-deep / k, -p[0], p[1]), (-deep / k, p[0], p[1])
+    for n, q in Q.items():
+        both(n, q["anchor"])
+    mid = lambda n: (np.array(Q[n]["pts"][:len(Q[n]["pts"]) // 2]) + np.array(Q[n]["pts"][::-1][:len(Q[n]["pts"]) // 2])) / 2  # noqa: E731
+    line = {n: mid(n) for n in ("surface", "parietal", "visceral", "endoderm")}
+    close = lambda p, L: L[np.linalg.norm(L - p, axis=1).argmin()]  # noqa: E731
+    par, vis = line["parietal"][len(line["parietal"]) // 2], line["visceral"][len(line["visceral"]) // 2]
+    skin, gut = close(par, line["surface"]), close(vis, line["endoderm"])
+    both("somatopleure", (par + skin) / 2)       # ectoderm + parietal sheet
+    both("splanchnopleure", (vis + gut) / 2)     # visceral sheet + endoderm
+    unit = lambda v: v / max(1e-6, np.linalg.norm(v))  # noqa: E731
+    core = np.array([0.0, line["endoderm"][:, 1].mean()])
+    if "yolk" in Q:
+        core[1] += Q["yolk"]["fade"] * (np.vstack([line["endoderm"], Q["yolk"]["pts"]])[:, 1].mean() - core[1])      # goes with the sac, so the point does not jump when it has faded
+    both("place-above", skin + unit(skin - par) * 0.5 * data["fit"])      # in the amniotic cavity, inside the body cavity, in the gut or yolk sac (S1E15)
+    if "cavity" in Q:      # not before the plate splits
+        both("place-inside", Q["cavity"]["anchor"])
+    both("place-below", gut + (core - gut) * 0.45)
+    return out, A
+
+
+def fold_shot(a, info, spec, cam_id):
+    return slice_shot(a, info, spec, cam_id, {"fold": (fold_parts, FOLD_LIT, FOLD_TOKEN, ("amnion", "yolk", "lining", "stalk"), FOLD_KIND[2], FOLD_PATTERN)})
+
+
+def wall_shot(a, info, spec, cam_id):
+    return slice_shot(a, info, spec, cam_id, {"wall": (wall_parts, WALL_LIT, WALL_TOKEN, ("amnion", "yolk"), WALL_KIND[2], 1.0)})
+
+
+def fold_wall_shot(a, info, spec, cam_id):
+    """Both kinds in one shot, a hard cut between them (S1E13 S19)"""
+    return slice_shot(a, info, spec, cam_id, {"fold": (fold_parts, FOLD_LIT, FOLD_TOKEN, ("amnion", "yolk", "lining", "stalk"), FOLD_KIND[2], FOLD_PATTERN), "wall": (wall_parts, WALL_LIT, WALL_TOKEN, ("amnion", "yolk"), WALL_KIND[2], 1.0)})
+
+
+def slice_shot(a, info, spec, cam_id, kinds):
+    """A whole shot of cut faces: orthographic camera, so size bars are exact; a frame that shows the same as the one before is copied. Writes what blender_main writes."""
+    import tempfile
+    import numpy as np
+    from mathutils import Matrix, Vector
+    size = w, h = size_of(a, cam_id)
+    want, samples = wanted(a, info["frames"]), a.samples or (SAMPLES_PREVIEW if a.preview else SAMPLES)[a.engine]
+    eng = {"engine": a.engine, "samples": samples, "seed": a.seed, "debug": a.debug}
+    env_seed, ons, out = jload(EP / "render.json")["env_seed"], [v for v in info["onset"].values() if v is not None], Path(a.out).resolve()
+    frames, times, tris, meta, probes, checked = {}, [], 0, {"copied": 0}, {}, set()
+    meta["device"], meta["denoiser"] = S.engine(bpy.context.scene, eng)      # also when only plate frames are asked for: the manifest names the engine
+    tmp = tempfile.TemporaryDirectory(prefix="slice-")
+    H0 = 4.39 if w > h else 7.8      # the frame's height in Blender units, always
+    for gi, seg in enumerate(spec["segs"]):
+        g0, g1 = (round(share_key(x, info) * info["frames"]) for x in seg["f"])
+        g0 += 1
+        mine = [f for f in want if g0 <= f <= g1]
+        if not mine:
+            continue
+        if seg.get("build"):
+            plate_frames(a, info, cam_id, mine, seg["build"], size, frames, times)
+            continue
+        kind, c, n = seg["state"], cam_of(seg, cam_id), g1 - g0 + 1
+        parts_of, groups, token, sacs, ref_day, strong = kinds[kind]
+        if kind not in checked:
+            slice_shapes(kind, None, tmp.name)
+            checked.add(kind)
+        day_at = {f: slice_day(seg["day"], (f - g0) / max(1, n - 1)) for f in mine}
+        shapes = slice_shapes(kind, sorted({*day_at.values(), float(ref_day)}), tmp.name)
+        trunk = kind == "wall" and max(days_in(seg["day"])) <= 20
+        prog = move_progress(n, (g0 - 1) / FPS, FPS, ons)
+        zoom = "fit" if "fit" in c else "ortho_mm"
+        ends = {k: slice_ends(c[k], what) for k, what in (("az", "number"), ("el", "number"), (zoom, "number"), ("look", "look"), ("at", "at"))}
+
+        def basis(q):
+            A_, E_ = (math.radians(ends[k][0] + (ends[k][1] - ends[k][0]) * q) for k in ("az", "el"))  # noqa: B023
+            return np.array([[-math.sin(A_), math.cos(A_), 0], [-math.sin(E_) * math.cos(A_), -math.sin(E_) * math.sin(A_), math.cos(E_)], [math.cos(E_) * math.cos(A_), math.cos(E_) * math.sin(A_), math.sin(E_)]])      # rows: right, up, back
+        clean_blender()
+        scene = bpy.context.scene
+        subj, env = bpy.data.collections.new("Subject"), bpy.data.collections.new("Environment")
+        scene.collection.children.link(subj)
+        scene.collection.children.link(env)
+        view = basis(0.5)      # camera, light, background and focus stand still; the subject moves in the frame
+        rot = Matrix(view.T.tolist()).to_4x4()
+        cd = bpy.data.cameras.new("Cam")
+        cd.type, cd.clip_start, cd.clip_end, cd.ortho_scale = "ORTHO", 0.01, 200, H0 * max(w, h) / h
+        cam = bpy.data.objects.new("Cam", cd)
+        scene.collection.objects.link(cam)
+        scene.camera = cam
+        cam.matrix_world = Matrix.Translation(Vector((13 * view[2]).tolist())) @ rot
+        S.light_rig(scene, subj, env, Vector((0, 0, 0)), Vector(view[2].tolist()), 1.0)
+        for ob in bpy.data.objects:
+            if ob.type == "LIGHT":
+                ob.data.energy *= SLICE_LIGHT.get(ob.name, 1.0)
+                ob.visible_glossy = False      # a flat cut face would mirror the lamp itself
+        S.tissue_environment(scene, env, rot, 1.0, a.seed + env_seed)
+        world = bpy.data.worlds.get("World") or bpy.data.worlds.new("World")
+        scene.world, world.use_nodes = world, True
+        bg = world.node_tree.nodes["Background"]
+        bg.inputs["Color"].default_value, bg.inputs["Strength"].default_value = (0.20, 0.16, 0.16, 1), 0.35
+        cd.dof.use_dof, cd.dof.focus_distance, cd.dof.aperture_fstop = True, 12.8, 1 / 0.60
+        film(scene, a, size, eng, meta)
+        if a.engine == "cycles":
+            meta["cycles"] = {**CYCLES, **meta["cycles"]}
+            for k, v in meta["cycles"].items():
+                if hasattr(scene.cycles, k):
+                    setattr(scene.cycles, k, v)
+        mats = {g: slice_tissue(g, token.get(g, "meso"), kind == "wall" and token.get(g, "meso") != "ctx", strong) for g in groups}
+        white = S.flat_emission("outline", (1.0, 0.93, 0.86), 1.1)
+        if a.engine == "cycles":
+            for m in bpy.data.materials:
+                m.cycles.emission_sampling = "NONE"      # the tissue's own glow is a look, not a lamp
+        layers = {}
+        for g in groups:
+            if token.get(g, "meso") != "ctx":
+                layers.setdefault(token.get(g, "meso"), []).append(f"Part_{g}")
+        nt, crypto, graded, raw = S.grade_nodes(scene, {**layers, "outline": ["Outline"]})
+        if a.probe:
+            S.probe_outputs(nt, crypto, graded, raw, out / "probe", list(layers.items()))
+        last, shown, bodies, A = None, None, {}, {}
+        for fr in mine:
+            q, day = prog[fr - g0], day_at[fr]
+            data, lit = shapes[day], slice_lit(seg, info, (fr - 1) / max(1, info["frames"]), groups)
+            if kind == "wall" and "cavity" not in {p["id"] for p in data["shapes"]}:      # the plate is still one sheet: lit as either
+                lit["parietal"] = lit["visceral"] = max(lit["parietal"], lit["visceral"], key=lambda x: x[1])
+            K = 0.439 / data["fit"]      # 0.1 mm -> the units the parts are built in
+            if day != shown:
+                for ob in [x for x in bpy.data.objects if x.name.startswith("Part_")]:
+                    bpy.data.objects.remove(ob)
+                for me in {m for L in bodies.values() for m, _, _ in L}:
+                    bpy.data.meshes.remove(me)
+                bodies, A = parts_of({**data, "day": day}, shapes[float(ref_day)], trunk)
+                shown = day
+                for g, L in bodies.items():
+                    for me, _, _ in L:
+                        me.materials.clear()
+                        me.materials.append(mats[g])
+                        subj.objects.link(bpy.data.objects.new(f"Part_{g}", me))
+            seen = {p["id"]: p.get("fade", 1.0) for p in data["shapes"]}
+            for g in groups:
+                S.set_values(mats[g], dim=lit[g][0], on=lit[g][1], show=seen.get(g, 1.0))
+
+            def spot(v):      # a point of the cut, or an anchor, in 0.1 mm
+                if isinstance(v, str):
+                    if v not in A:  # noqa: B023
+                        raise SystemExit(f"[r1a] FAILED: {a.shot}: look {v!r} is no anchor at day {day:g}")  # noqa: B023
+                    return np.array(A[v], float)  # noqa: B023
+                return np.array([v[0], 0, v[1]] if kind == "fold" else [0, v[0], v[1]], float)  # noqa: B023
+            zed = [e * (data["fit"] if zoom == "fit" else 1) * 10 for e in ends[zoom]]
+            high = zed[0] * (zed[1] / zed[0]) ** q      # even zoom
+            p0, p1 = (spot(v) for v in ends["look"])
+            at = [x + (y - x) * q for x, y in zip(*ends["at"])]
+            B = basis(q)
+            shift = np.array([(at[0] - 0.5) * w / h * H0, (0.5 - at[1]) * H0, 0.0])
+            turn = view.T @ B * (H0 / high)      # 0.1 mm -> frame
+            move = view.T @ shift - turn @ (p0 + (p1 - p0) * q)
+            world_m = Matrix([[*(turn[i] / K).tolist(), float(move[i])] for i in range(3)] + [[0, 0, 0, 1]])
+            for ob in [x for x in bpy.data.objects if x.name == "Outline"]:
+                cu = ob.data
+                bpy.data.objects.remove(ob)
+                bpy.data.curves.remove(cu)
+            cu = bpy.data.curves.new("Outline", "CURVE")      # a white line round each lit part of the slice
+            cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", 0.0016 * high * K, 2
+            for g, L in bodies.items():
+                for _, V, lines in L if lit[g][1] > 0.2 else []:
+                    x = float(V[:, 0].min()) - 0.004
+                    for P, closed, w8 in lines:
+                        s = cu.splines.new("POLY")
+                        s.points.add(len(P) - 1)
+                        s.use_cyclic_u = closed
+                        for pt, (y, z), k8 in zip(s.points, P.tolist(), w8 or [1.0] * len(P)):
+                            pt.co, pt.radius = (x, y, z, 1), lit[g][1] * k8 * seen.get(g, 1.0)
+            cu.materials.append(white)
+            line = bpy.data.objects.new("Outline", cu)
+            subj.objects.link(line)
+            line.visible_shadow = False
+            for ob in subj.objects:
+                if ob.type in ("MESH", "CURVE"):
+                    ob.matrix_world = world_m
+            bpy.context.view_layer.update()
+            to2d = lambda P: (np.atleast_2d(P) @ turn.T + move) @ view.T[:, :2] / [H0 * w / h, H0] * [1, -1] + 0.5  # noqa: E731,B023
+            box = to2d(np.vstack([V for g, L in bodies.items() if g not in sacs for _, V, _ in L]) / K)
+            lo, hi = box.min(0), box.max(0)
+            axes = {nm: [round(float(np.dot(v, B[0])) * 0.5 * h / high, 1), round(-float(np.dot(v, B[1])) * 0.5 * h / high, 1)] for nm, v in MESO_AXES}
+            frames[fr] = {"anchors": {nm: [round(float(x), 4) for x in to2d(p)[0]] for nm, p in A.items()}, "bbox": [round(float(x), 4) for x in (*lo, *hi)], "day": day, "stage": data["stage"], "size_mm": data["size"],
+                          "px_per_unit": round(h / high, 3), "axes_px": axes, "share": round(float(hi[1] - lo[1]), 3), "dist": 13.0, **({"ring": seg["ring"]} if seg.get("ring") else {})}
+            now = (day, tuple(sorted(lit.items())), tuple(round(x, 6) for row in world_m for x in row), fr if a.probe else 0)
+            last = snap(scene, a, info, cam_id, fr, now, last, times, meta)
+            tris = max(tris, S.tri_count(bpy, scene))
+            if a.probe:
+                probes[fr] = S.delta_e_probe_at(out / "probe", fr, last[1], tuple(layers), S.TOKENS_ALL)
+        if a.debug:
+            bpy.ops.wm.save_as_mainfile(filepath=str(out / f"seg{gi}.blend"))
+    tmp.cleanup()
+    if probes:
+        meta["delta_e00"] = probes
+    shot_files(a, info, cam_id, size, samples, frames, times, meta, tris, 0.1)
 
 
 if __name__ == "__main__":

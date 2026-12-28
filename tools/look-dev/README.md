@@ -1,6 +1,6 @@
 # tools/look-dev — the Blender look + the S1E01 shot builder
 
-*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 28 Dec 2026 · Bio · Build · S1E08 builder port (§8: builders `body` and `pot`). Before: 27 Dec 2026 · Bio · Build · S1E11 builder port (§7: builder `mesoderm`, the app's own shapes, orthographic camera). Before: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
+*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 29 Dec 2026 · Bio · Build · S1E13 builder port (§9: builders `fold`, `wall` and `fold_wall`). Before: 28 Dec 2026 · Bio · Build · S1E08 builder port (§8: builders `body` and `pot`). Before: 27 Dec 2026 · Bio · Build · S1E11 builder port (§7: builder `mesoderm`, the app's own shapes, orthographic camera). Before: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
 
 GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Changes after R1a go through a lock-lane Fix.
 
@@ -11,6 +11,7 @@ GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Change
 | `shots.py` | every S1E01 3D shot: segments, cameras, marked cell, label anchors, manifests (§6) |
 | `shapes.mjs`, `shapes/` | the app's own 3D shapes for the builder `mesoderm` + their fingerprints (§7) |
 | `bodies.mjs` | the app's own body shapes for the builder `body` (§8) |
+| `folds.mjs`, `shapes/fold.json`, `shapes/wall.json` | the app's own shapes for the builders `fold` and `wall` + their fingerprints (§9) |
 | `look_dev.py` | the LD1 hero shot (§1–§5), now on top of `scene.py` |
 
 ## 1. The LD1 hero shot
@@ -159,3 +160,29 @@ Anchors: each tube of the scene (`arm`, `cord`, `head` …; of a pair the side n
 **`pot`**: S10, a plain grey pot pressed by a round wooden tool. Per segment `view`: `wide` (before the press), `soft` (soft clay dents), `firm` (firmer clay barely marks, the soft one beside it). Camera fixed, 16:9 only (another shape is refused). S1E08's `render.json` has no S10 entry yet: until a render chat adds it, the runner makes no pot shot. Tag "Not to scale". No scene file, no grade.
 
 **EDIT:** the `BODY_*` and `POT_*` constants in `shots.py`.
+
+## 9. Builders `fold`, `wall` and `fold_wall` (S1E13; `wall` also for S1E15 and S1E16)
+The folding body as two cut faces, in smooth motion. Each builds and renders the whole shot with its own camera and frame loop, so no other shot's look id changes, and a change of one kind leaves the other kind's look ids alone. Outputs as in §6. Needs Node. A frame that shows the same as the one before is copied.
+
+| Builder | Shows | `state`, `scene`, days |
+|---|---|---|
+| `fold` | the midline cut, seen from the embryo's left, head on the left | `fold` · `sc-E06.03.01` · 18–35 |
+| `wall` | the slice across the trunk, seen from the tail end, the embryo's left on the left | `wall` · `sc-E07.01.01` · 18–28 |
+| `fold_wall` | both in one shot, a hard cut between them (S1E13 S19) | per segment |
+
+**render.json**, per shot: `build`, `files: ["tools/look-dev/shapes/<state>.json"]` (each state used). Per segment:
+
+| Key | Meaning |
+|---|---|
+| `day` | a day, `[a, b]` or `[[share of the segment, day], …]`: one movement through all keys (slow in, slow out, no stop at a key in between). Two equal days = a hold |
+| `lit` | as §7. Fades over 0.3 s. `wall`: a lit part gets the white outline; `fold`: none, its sheets are too thin |
+| `cam_lesson`, `cam_short` | orthographic. `az`, `el` (`fold` 90, 0 · `wall` 180, 8) · **`fit`** (frame height as a multiple of the day's own frame: the body keeps its size on screen while it grows) or **`ortho_mm`** (mm per frame height: it grows on screen), one of the two · `look` = a point of the cut `[a, b]` in 0.1 mm (`fold` head, back · `wall` left, back) or an **anchor's name**, which the camera then follows · `at`. Each one value or `[start, end]`; more than one moving needs a `why` |
+| `ring` | the anchor a ring sits on (`gap`, `mouth`, `cloaca-end`); drawn by `tools/episode/overlay.py` |
+| `build` (on a segment) | a plate made elsewhere (`host` …): here an even dark frame |
+
+**Lit parts.** fold: `amnion yolk lining stalk allantois ectoderm neural mesoderm heart septum endoderm liver lung pancreas` (`yolk` = the sac's wall, `lining` = its endoderm; the end membranes go with `ectoderm` and `endoderm`, one layer each). wall: `neural surface notochord paraxial intermediate parietal visceral endoderm amnion yolk`.
+**Anchors.** fold: every shape of the scene, also those it does not draw (`foregut midgut hindgut cloaca mouth cloaca-end duct yolk-sac`, `gap` from day 27.5, as the even speed moves the days between two keys). A name is there only on the days its shape is. wall: every part + `cavity mesentery exo`, `somatopleure` (between skin and parietal sheet), `splanchnopleure` (between visceral sheet and endoderm), `place-above`, `place-inside`, `place-below` (amniotic cavity · body cavity · gut or yolk sac, beside the lateral plate); no suffix = the embryo's right, `_b` = its left.
+
+**Shapes:** `folds.mjs` asks the app's code for all days of a segment in one call; fingerprints and commands as §7 (`folds.mjs --check`, `--write`, `--dry-run`). It changes these things in the app's shapes, each an EDIT constant: an even speed through the key days (`EVEN`; key days stay exact) · parts grow in over 0.6 day, never before their first day (`GROW`; buds out of the gut lining, the heart out of the gut's wall over 1.2 days) · days 18 to 22, head end: the gut lining and the yolk sac's lining meet (`WELD`), plain mesoderm (`rim`) closes the rim and turns into the septum from day 20 (`RIM_DONE`; `rim` is lit with `mesoderm`, so light `mesoderm` and `septum` alike in a shot that passes day 20) · all days: the yolk sac's lining turns into the allantois in one line, the grey sheets end inside the turn (`TIP`) · wall: the yolk sac narrows on the edge of the closing gut and fades only on days 27 to 28, as the edges meet (`YOLK_FADE`) · wall: the parietal sheet stays under the skin between days 21 and 24 (`TUCK`; the scene's day-22 key draws it through the skin). **Days 21.1 to 21.9 of `wall` are not clean yet** (the sheet touches the skin and the visceral sheet): start at day 22, or mend the scene first (S1E15). After an edit of `folds.mjs` or of the app's shapes, restart a running render queue: it keeps the answer of `--check` until a file of the shot's look id changes.
+**wall, days 18–20:** a segment that ends by day 20 uses S1E11's own bodies (the lateral plate splits). A segment that goes past day 20 draws all its days as sheets: start it at day 20 or later.
+**Not to scale:** thin sheets are drawn at least `FOLD_WIDE` / `WALL_WIDE` of the frame wide; cells (wall only) larger than life. **Pancreas:** two anchors, `pancreas-d` (back) and `pancreas-v` (belly); there is no `pancreas`. **EDIT:** the `SLICE_*`, `FOLD_*` and `WALL_*` constants in `shots.py`.
