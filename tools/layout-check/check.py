@@ -165,7 +165,7 @@ def shell_diff():
 # V5LF) and one per flow. CI spreads the units over parallel jobs (tools/layout-check/shards.py); a local run does them all.
 # EDIT: a new flow in run() = a name here + `if U.start("<name>"):` around its call (shards.py --selftest fails if either is missing).
 FLOW_UNITS = ["files", "rotate-map", "rotate-viewer", "viewer-cut", "viewer-day", "studio", "tracker", "learn", "drill", "player", "review",
-              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "sfb", "nav", "resize-load", "real-mode"]
+              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "sfb", "nav", "tip", "resize-load", "real-mode"]
 
 
 def full_plan(preview=False):
@@ -552,6 +552,8 @@ async def run(a):
             await sfb_flows(browser, base, report)
         if U.start("nav", not a.only or a.only.startswith(("card", "map", "viewer"))):   # GAN
             await nav_flows(browser, base, report); await nav_scene(browser, base, report)
+        if U.start("tip", not a.only or a.only.startswith("viewer")):   # TIP
+            await tip_flows(browser, base, report)
         if U.start("resize-load", not a.only or a.only == "today"):   # RBL
             await resize_load_flows(browser, base, report, holds=RESIZE_LOAD_PREVIEW if a.preview else None)
         report.setdefault("flows", [])
@@ -1996,6 +1998,50 @@ async def look_flows(browser, base, report, preview):
             await ctx.close()
     await split()
     await asyncio.gather(*(view(w, h, s, t, th) for w, h, s in LOOK_SIZES for t in ([100] if preview else [100, 125, 200]) for th in (["light"] if preview else ["light", "dark"])))
+
+
+TIP_VIEWS = [(360, 640, True, x, th) for x in (100, 125, 150, 200) for th in ("light", "dark")] + [(w, h, True, x, "light") for w, h in ((640, 360), (390, 844)) for x in (100, 125, 200)] + [(820, 1180, True, 100, "light"), (1440, 900, False, 100, "light")]   # EDIT
+
+
+async def tip_flows(browser, base, report):
+    """TIP: the first 3D scene shows a one-time tip. This WAITS for the tip (or for its giving up for want of room), then runs the page audit with the settings sheet shut, open and shut again:
+    it covers nothing at 100, 125, 150 and 200 % text. Where there is room it does show, and a tip that gave up does not count as shown."""
+    report.setdefault("flows", []); gate = asyncio.Semaphore(3)
+
+    async def view(w, h, touch, text, theme):
+        tag = f"{w}x{h} {text}% {theme}"
+        def ok(name, cond, info=""):
+            report["flows"].append({"flow": f"TIP {name} ({tag})", "ok": bool(cond), "seen": str(info)[:400]})
+        async with gate:
+            ctx = await browser.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch, color_scheme=theme)
+            await ctx.add_init_script(f"try{{localStorage.setItem('biostudio.theme','{theme}')}}catch(e){{}}")
+            if text != 100:
+                await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
+            await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{CONFIG.nav2.tipShowMs=60000})")   # the tip stays for the whole look, also when the 3D engine loads slowly; its wait and its fit are the real ones
+            p = await ctx.new_page(); errs = []; p.on("pageerror", lambda e: errs.append(str(e)))
+            try:
+                await p.goto(f"{base}?test=1&debug=0#scene=sc-E08.04.02"); await p.wait_for_function("window.VW_READY===true", timeout=60000)
+                await p.wait_for_function("!!document.querySelector('#gnTip')||GN.tipGone===true", timeout=20000)
+                seen = {"shown": await p.evaluate("!!document.querySelector('#gnTip')")}
+                for name, open_ in (("shut", False), ("open", True), ("shut again", False)):
+                    await p.evaluate("o=>scSheet(o)", open_); await p.wait_for_timeout(300)
+                    r = await p.evaluate("""()=>{const t=document.querySelector('#gnTip'),q=t&&t.getBoundingClientRect(),o=[];
+                      if(q)for(const s of ['#vwStamp','#vwDisc','#vwGiz','#vwReset','#vwScale','#vwCtl .vw-bar','#vwCtl .vw-chips','#vwCtl .vw-dfold','.vw-sheet']){const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)continue;const b=e.getBoundingClientRect();if(q.left<b.right-1&&q.right>b.left+1&&q.top<b.bottom-1&&q.bottom>b.top+1)o.push(s);}
+                      return {tip:t&&t.textContent,over:o,audit:layoutAudit().map(i=>i.kind+': '+i.what)}}""")
+                    ok(f"is there or gave up, sheet {name}", r["tip"] or await p.evaluate("GN.tipGone===true"), r["tip"])
+                    ok(f"covers nothing, sheet {name}", not r["over"] and not r["audit"] and not errs, [r, errs])
+                if text == 100 and h > 360:
+                    ok("shows where there is room", seen["shown"], seen)
+                if (w, h, text) == (390, 844, 100):   # the short wording and the giving up, forced by laying the notes button over the tip: does not depend on the fonts
+                    block = "(all)=>{const t=document.querySelector('#gnTip').getBoundingClientRect(),d=document.querySelector('#vwDisc');d.style.cssText=`position:fixed!important;left:${t.left-8}px!important;top:${t.top}px!important;width:${all?t.width+400:12}px!important;height:${t.height}px!important;max-width:none!important`;gnTipFit();const n=document.querySelector('#gnTip');return n&&n.textContent===STR.gn.tipShort?'short':n?'full':'gone';}"
+                    ok("no room for the sentence: the short one", (s := await p.evaluate(block, False)) == "short", s)
+                    ok("no room at all: the tip goes", (s := await p.evaluate(block, True)) == "gone", s)
+                if not seen["shown"]:
+                    ok("gave up for want of room: does not count as shown", await p.evaluate("!state.settings.tapTip"))
+            except Exception as e:
+                ok("stopped", False, f"{type(e).__name__}: {e}")
+            await ctx.close()
+    await asyncio.gather(*[view(*v) for v in TIP_VIEWS])
 
 
 DOCK_KINDS = ["dock-away", "ctrl-trapped", "sheet-over", "dock-tap", "dock-over", "dock-first", "check-cover", "look-apart", "tap-small", "ctrl-overlap", "stage-collide", "page-wider"]

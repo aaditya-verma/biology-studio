@@ -159,12 +159,20 @@ GN.kinds.scene={ix:1,title:()=>STR.gn.sceneB,ready:GN.kinds.trail.ready,html:()=
     +gnFold(STR.gn.otherDays,chips(P.other.map(x=>chip(x.id,STR.gn.days(fmtDay(x.days[0]),fmtDay(x.days[1]))))))
     +(h.day!=null?gnFold(STR.gn.alsoT(fmtDay(h.day)),gnDayHtml(h.day)):'');}};
 /* the first 3D scene opened on a device says once that parts can be tapped */
-/* the tip keeps above the dock and clear of the scale bar, whose words, length and place can change while it shows (scOverlay calls this on every pass) */
-function gnTipFit(){const t=$('#gnTip'),st=t&&$v('#vwStage');if(!st)return;const c=$v('#vwCtl'),sc=$('#vwScale'),s=st.getBoundingClientRect(),b=sc&&sc.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,l=t.offsetLeft;let y=c?c.offsetHeight+16:12;
-  if(b&&b.width&&l<b.right-s.left+6&&l+w>b.left-s.left-6){const lo=s.bottom-b.bottom,hi=s.bottom-b.top;if(y<hi+6&&y+h>lo-6)y=Math.round(hi+8);}if(t.style.bottom!==y+'px')t.style.bottom=y+'px';}
-function gnTip(){giLoad();if(state.settings.tapTip||ROUTE.name!=='scene'||ROUTE.cam)return;setTimeout(()=>{const st=ROUTE.name==='scene'&&!GN.open&&$v('#vwStage');if(!st||state.settings.tapTip)return;state.settings.tapTip=1;stSave();
+/* the tip keeps above the dock and clear of the scale bar, whose words, length and place can change while it shows (scOverlay calls this on every pass).
+   TIP: it never covers the day badge, the notes button, the compass or Reset view. No room for the sentence → the short one, then the short one at the left edge; no room for that either → the tip goes, and the next scene tries again, unless it was up for 2 s already */
+const GN_TIP_CLEAR=['#vwStamp','#vwDisc','#vwGiz','#vwReset'];   // EDIT: what the tip may not cover
+function gnTipPut(t,st){const c=$v('#vwCtl'),sc=$('#vwScale'),s=st.getBoundingClientRect(),b=sc&&sc.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,l=t.offsetLeft;let y=c?c.offsetHeight+16:12;
+  if(b&&b.width&&l<b.right-s.left+6&&l+w>b.left-s.left-6){const lo=s.bottom-b.bottom,hi=s.bottom-b.top;if(y<hi+6&&y+h>lo-6)y=Math.round(hi+8);}if(t.style.bottom!==y+'px')t.style.bottom=y+'px';
+  const r=t.getBoundingClientRect();return r.top>=s.top+4&&!GN_TIP_CLEAR.some(q=>{const e=$v(q),o=e&&e.getBoundingClientRect();return o&&o.width&&r.left<o.right+4&&r.right>o.left-4&&r.top<o.bottom+4&&r.bottom>o.top-4;});}
+const GN_TIP_TRY=[['tip',''],['tipShort',''],['tipShort','0']];   // EDIT: wording and left margin, tried in order: the sentence, the short one, the short one at the left edge
+function gnTipFit(){const t=$('#gnTip'),st=t&&$v('#vwStage');if(!st)return;
+  for(let i=+(t.dataset.try||0);i<GN_TIP_TRY.length;i++){const [k,m]=GN_TIP_TRY[i];t.dataset.try=i;if(t.textContent!==STR.gn[k])t.textContent=STR.gn[k];t.style.marginLeft=m;if(gnTipPut(t,st)){t.dataset.on=t.dataset.on||Date.now();return;}}
+  if(!t.dataset.on&&!GN.tipGone)vzSay(STR.gn.tip);   // no room on the picture, but a screen reader still says it, once
+  t.remove();GN.tipGone=true;if(!(Date.now()-t.dataset.on>2000)){state.settings.tapTip=0;stSave();}dlog('nav','tip','no room, next scene');}
+function gnTip(){giLoad();if(state.settings.tapTip||ROUTE.name!=='scene'||ROUTE.cam)return;setTimeout(()=>{const st=ROUTE.name==='scene'&&!GN.open&&$v('#vwStage');if(!st||state.settings.tapTip||$('#gnTip'))return;state.settings.tapTip=1;stSave();
   const t=document.createElement('p');t.id='gnTip';t.className='gn-tip';t.setAttribute('role','status');st.appendChild(t);t.textContent=STR.gn.tip;
-  scOverlay();setTimeout(()=>{t.remove();if($v('#vwStage'))scOverlay();},CONFIG.nav2.tipShowMs);},CONFIG.nav2.tipMs);}
+  gnTipFit();scOverlay();setTimeout(()=>{t.remove();if($v('#vwStage'))scOverlay();},CONFIG.nav2.tipShowMs);},CONFIG.nav2.tipMs);}
 /* what lies under a point of the stage: a drawn label first (it sits on top), else the part of the model */
 function gnAt(x,y){const S=scCur(),E=SC.eng;if(!S||!E)return [];const lb=$$('#vwLbls .vw-lb:not(.hov)').find(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return e.getClientRects().length&&c.visibility!=='hidden'&&+c.opacity>.05&&x>=r.left-4&&x<=r.right+4&&y>=r.top-8&&y<=r.bottom+8;});
   if(lb){const it=(SC.lbl||[]).find(q=>q.k===lb.dataset.k);if(it)return giLabel(S.id,it.layer,it.text);}
