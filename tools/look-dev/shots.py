@@ -1793,7 +1793,8 @@ MESO_CELL = {"trunk": 0.17, "pair9": 0.26, "back": 0.42}                        
 MESO_VOXEL = {"trunk": 0.022, "pair9": 0.035, "back": 0.06}                                                  # EDIT: mesh fineness
 MESO_LOOK = {"nuc": 0.42, "border": 0.42, "pattern": 0.13, "dim": 0.84, "glow": 0.10, "lit": 0.16, "dark": 0.02, "sss": 0.5, "membrane": 0.16, "skin": 0.10}      # EDIT
 MESO_LIGHT = {"Key": 0.8, "Back": 0.16, "Back2": 0.16, "Fill": 1.6, "EnvKey": 0.42, "EnvRim": 0.35}            # EDIT: x the shared light rig; the back lamps are low so the dimmed tops stay darker than the lit part
-MESO_STOP = {"back": 8}                                                                                     # EDIT: x the lens stop. The back is seen at a slant: every pair must be sharp to be counted, and Eevee tears the see-through skin where it leaves the focus. A state listed here also gets no vessels: in focus they would compete
+MESO_STOP = {"back": 8, "pair9": 4}                                                                                     # EDIT: x the lens stop. The back is seen at a slant: every pair must be sharp to be counted, and Eevee tears the see-through skin where it leaves the focus. pair9: the cut edge of the skin must be sharp too (G-Art). A state listed here also gets no vessels: in focus they would compete
+MESO_SEAM = 0.10                                                                                            # EDIT: 0.1 mm; while the lateral plate splits, the white line between the sheets grows to full strength over a gap this wide
 MESO_FADE = 0.3                                                                                             # EDIT: seconds a part takes to light up or grey out
 MESO_SAME = {}                                                                                             # --check: state -> error or "" (shapes.mjs asked once)
 MESO_AXES = (("cranial", (1, 0, 0)), ("dorsal", (0, 0, 1)), ("left", (0, 1, 0)))
@@ -1893,8 +1894,58 @@ def mesoderm_solid(name, V, F, voxel, smooth):
     return done
 
 
+def mesoderm_seam(lines, other, day, inner):
+    """[(points, True, weight per point)]: while the lateral plate splits, an outline is only as strong as the gap beside it is wide, so no white line
+    runs through a sheet that has not split yet. inner = which half of the points faces the other sheet (0 first, 1 second); day 18 and 20 are the plain looks."""
+    import numpy as np
+    out, start, end = [], min(1.0, (day - 18) / 0.3), min(1.0, (20 - day) / 0.4)
+    for (P, _), (Q, _) in zip(lines, other):
+        p, a = np.array(P, float), np.array(Q, float)
+        b = np.roll(a, -1, 0)
+        d = np.maximum(((b - a) ** 2).sum(1), 1e-12)
+        u = np.clip(((p[:, None] - a) * (b - a)).sum(2) / d, 0, 1)
+        gap = np.linalg.norm(a + (b - a) * u[..., None] - p[:, None], axis=2).min(1)
+        x = np.clip((gap - 0.01) / MESO_SEAM, 0, 1)
+        w = 1 - (1 - x * x * (3 - 2 * x)) * end
+        half = np.arange(len(P)) // (len(P) // 2) == inner
+        out.append((P, True, [float(v) for v in np.where(half, w * start, 1.0)]))
+    return out
+
+
+def mesoderm_rim(V, F, x0):
+    """[(points, True)]: the edge of a mesh's flat face at x = x0, one closed line per body"""
+    import numpy as np
+    ids, cap = {}, []
+    key = [ids.setdefault(tuple(np.round(v[1:], 3)), len(ids)) for v in V]      # corners that share a place are one point
+    pts = {k: (float(v[1]), float(v[2])) for k, v in zip(key, V) if abs(v[0] - x0) < 1e-3}
+    for f in F:
+        if all(abs(V[i][0] - x0) < 1e-3 for i in f) and len({key[i] for i in f}) == 3:
+            cap.append([key[i] for i in f])
+    seen = {}
+    for f in cap:
+        for e in zip(f, f[1:] + f[:1]):
+            seen[frozenset(e)] = seen.get(frozenset(e), 0) + 1
+    near = {}
+    for e, n in seen.items():      # an edge that only one triangle has is on the rim
+        if n == 1:
+            a, b = e
+            near.setdefault(a, []).append(b)
+            near.setdefault(b, []).append(a)
+    out = []
+    while near:
+        run = [next(iter(near))]
+        while run[-1] in near:
+            nxt = [q for q in near.pop(run[-1]) if q in near]
+            if not nxt:
+                break
+            run.append(nxt[0])
+        if len(run) > 2:
+            out.append(([pts[k] for k in run], True))
+    return out
+
+
 def mesoderm_parts(kind, data):
-    """{part: (mesh, outlines on the cut face [(points, closed)])}"""
+    """{part: (mesh, outlines on the cut face [(points, closed[, weight per point])])}"""
     import bmesh
     import numpy as np
     from mathutils import Matrix
@@ -1915,7 +1966,7 @@ def mesoderm_parts(kind, data):
             else:
                 V, F = np.array(p["pos"]).reshape(-1, 3), np.array(p["idx"]).reshape(-1, 3)
                 me = mesoderm_solid(n, V.tolist(), F.tolist(), vox if n in ("somites", "paraxial", "neural", "notochord") else 0, 5 if n in ("somites", "paraxial") else 3)
-            out[n] = (me, [])
+            out[n] = (me, mesoderm_rim(V, F, data["x0"]) if kind == "pair9" and n == "somites" else [])      # one rule: a lit part of a cut face has the white outline; the back view has no cut face
         return out
 
     def halves(q):
@@ -1934,6 +1985,9 @@ def mesoderm_parts(kind, data):
         a, b = bodies.pop("parietal")[0], bodies.pop("visceral")[0]
         rim = [(v[len(v) // 2:] + p[:len(p) // 2], False) for p, v in zip(a, b)]      # visceral tip -> inner end -> parietal tip
         bodies["lateral"] = (a + b, rim)
+    elif data["day"] < 20:
+        a, b = bodies["parietal"], bodies["visceral"]
+        bodies["parietal"], bodies["visceral"] = (a[0], mesoderm_seam(a[1], b[1], data["day"], 1)), (b[0], mesoderm_seam(b[1], a[1], data["day"], 0))
     for n, (pol, lines) in bodies.items():
         V, F = [], []
         for P in pol:      # a slab 0.1 mm thick
@@ -2159,12 +2213,12 @@ def mesoderm_shot(a, info, spec, cam_id):
             cu = bpy.data.curves.new("Outline", "CURVE")      # a white line round each lit part of a cut face
             cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", high * 0.0016, 2
             for p, (_, lines) in bodies.items():
-                for P, closed in lines if lit[p][1] > 0 else []:
+                for P, closed, *w8 in lines if lit[p][1] > 0 else []:
                     s = cu.splines.new("POLY")
                     s.points.add(len(P) - 1)
                     s.use_cyclic_u = closed
-                    for pt, (y, z) in zip(s.points, P):
-                        pt.co, pt.radius = (-0.515, y, z, 1), lit[p][1]
+                    for pt, (y, z), k8 in zip(s.points, P, w8[0] if w8 else [1.0] * len(P)):
+                        pt.co, pt.radius = (-0.515 if kind == "trunk" else data["x0"] - 0.015, y, z, 1), lit[p][1] * k8
             cu.materials.append(white)
             line = bpy.data.objects.new("Outline", cu)
             subj.objects.link(line)

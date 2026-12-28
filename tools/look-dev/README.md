@@ -125,9 +125,9 @@ Draws the same shapes as the app's 3D scenes, in the studio look. `shots.py` `me
 |---|---|
 | `state` | `trunk` = slice of the trunk, days 18–20 (`sc-E07.01.01`) · `back` = whole embryo from the back, days 20–24 (`sc-E06.01.02`) · `pair9` = the cut at somite pair 9, days 24–30 (same scene); its cut face is always at x = 0 |
 | `scene`, `day` | that scene file · a day, `[a, b]` or `[[f, day], …]` (drawn in steps of 0.01 day) |
-| `lit` | `[[share of the shot, parts], …]`: the parts that keep their colour from then on, the rest goes grey; `null` = all in colour. Fades over 0.3 s. A lit part of a trunk slice gets a white outline |
+| `lit` | `[[share of the shot, parts], …]`: the parts that keep their colour from then on, the rest goes grey; `null` = all in colour. Fades over 0.3 s. One outline rule: a lit part of a cut face gets a white outline (`trunk`: every part; `pair9`: the somites, as loose cells have no flat face); the back view has no cut face, so none. While the lateral plate splits (day 18 to 20) the line between the two sheets fades in as the gap opens (`MESO_SEAM`) |
 | `cam_lesson`, `cam_short` | orthographic: `az` (180 = from the tail end, the embryo's left on the left), `el` (90 = from the back), `ortho_mm` (mm per frame height, so size bars are exact), `look` (`[x, y, z]`, 0.1 mm: the point that sits at `at`), `at` (`[x, y]`, shares of the frame). Each one value or `[start, end]`. More than one moving needs a `why`. No `fill`, no share rule |
-| `ring` | the name of the anchor a ring should sit on (`s9-lower-edge`). **Nobody draws it yet:** this builder writes the anchor, `overlay.py` must learn to draw the ring (S1E11R) |
+| `ring` | the name of the anchor a ring should sit on (`s9-lower-edge`). This builder only writes the anchor; `tools/episode/overlay.py` draws the ring |
 | `build` (on a segment) | `arm`, `host` …: a plate made elsewhere fills this part; here it is an even dark frame |
 
 Parts: trunk `neural surface notochord paraxial intermediate parietal visceral endoderm amnion yolk` · back and pair9 `neural surface notochord endoderm somites sclerotome` (back also `paraxial`). Crest cells are never drawn (not in this episode). Anchors: each trunk part + `lateral`, `cavity` (from about day 18.1), `somite` (back), `neural-cut`, `s9-lower-edge` (pair9); no suffix = the embryo's right, `_b` = its left.
