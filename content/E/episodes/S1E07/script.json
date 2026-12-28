@@ -1,0 +1,917 @@
+{
+ "spec": 2,
+ "episode": "S1E07",
+ "title": "Secondary and tertiary villi",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier B core",
+   "type": "Mystery, one villus",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Before your heart's first beat, tiny fingers in the early placenta, the villi, already had blood vessels. Where did those come from?",
+    "facts": [
+     "E05.06.01#f3",
+     "E05.06.01#f5"
+    ],
+    "new": [
+     "villus"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     },
+     {
+      "ref": "E05.06.01#f5",
+      "mark": "✔",
+      "section": "E05.06, E13.07",
+      "cite": "E05.06, E13.07"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet two parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 10.2,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The cytotrophoblast: the cells packed inside this finger.",
+    "facts": [
+     "E05.06.01#f1"
+    ],
+    "new": [
+     "cytotrophoblast"
+    ],
+    "hold": 0.4,
+    "kind": "primer",
+    "_start": 13.0,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E05.06.01#f1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "And the mesoderm: here, a tissue at the finger's base.",
+    "facts": [
+     "E05.06.01#f2",
+     "E05.06.01#f4"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "draft_dep": true,
+    "_start": 16.8,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E05.06.01#f2",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS6, R10 ch4 p63, R11 ch2 p60"
+     },
+     {
+      "ref": "E05.06.01#f4",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R10 ch4 p63"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "1 Inside a finger",
+    "shot": "S04",
+    "text": "Let's follow one finger, one villus, from the start of week three.",
+    "facts": [
+     "E05.06.01#f1"
+    ],
+    "hold": 0.6,
+    "_start": 23.0,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E05.06.01#f1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 Inside a finger",
+    "shot": "S05",
+    "text": "Its outer layer is made of cells that have fused together: the syncytium.",
+    "facts": [
+     "E05.06.01#f1"
+    ],
+    "new": [
+     "syncytium"
+    ],
+    "hold": 0.8,
+    "_start": 28.6,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E05.06.01#f1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 Inside a finger",
+    "shot": "S06",
+    "text": "Under that, the whole core is cytotrophoblast. No blood vessels yet.",
+    "facts": [
+     "E05.06.01#f1",
+     "E05.06.01#f3"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 34.9,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E05.06.01#f1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     },
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 Inside a finger",
+    "shot": "S07",
+    "text": "Take a guess. Will the vessels grow in from the mother, grow in from the embryo, or form right here?",
+    "facts": [],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 40.3,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": []
+   },
+   {
+    "id": "G09",
+    "seg": "2 A new core",
+    "shot": "S08",
+    "text": "First, the mesoderm moves in. It grows into the core, from the base toward the tip.",
+    "facts": [
+     "E05.06.01#f2"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 50.7,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.06.01#f2",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS6, R10 ch4 p63, R11 ch2 p60"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 A new core",
+    "shot": "S09",
+    "text": "Cut it across, and it's built like a pencil: paint, wood and lead.",
+    "facts": [
+     "E05.06.01#f6"
+    ],
+    "hold": 0.6,
+    "kind": "analogy",
+    "_start": 58.4,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E05.06.01#f6",
+      "mark": "✔",
+      "section": "E05.06 Fig 5.11",
+      "cite": "E05.06 Fig 5.11"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 A new core",
+    "shot": "S09",
+    "text": "The paint is the syncytium. The wood is the cytotrophoblast. The lead is the mesoderm, but this lead grew in later.",
+    "facts": [
+     "E05.06.01#f6",
+     "E05.06.01#f2"
+    ],
+    "hold": 1.0,
+    "kind": "analogy",
+    "draft_dep": true,
+    "_start": 64.5,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E05.06.01#f6",
+      "mark": "✔",
+      "section": "E05.06 Fig 5.11",
+      "cite": "E05.06 Fig 5.11"
+     },
+     {
+      "ref": "E05.06.01#f2",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS6, R10 ch4 p63, R11 ch2 p60"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 A new core",
+    "shot": "S10",
+    "text": "Before mesoderm, it was a primary villus. With mesoderm, it's a secondary villus. Same finger, new core. So where are the vessels?",
+    "facts": [
+     "E05.06.01#f1",
+     "E05.06.01#f2",
+     "E05.06.01#m1"
+    ],
+    "new": [
+     "primary villus",
+     "secondary villus"
+    ],
+    "hold": 2.0,
+    "_start": 74.3,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E05.06.01#f1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     },
+     {
+      "ref": "E05.06.01#f2",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS6, R10 ch4 p63, R11 ch2 p60"
+     },
+     {
+      "ref": "E05.06.01#m1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 Made inside",
+    "shot": "S11",
+    "text": "Watch the core. By the end of week three, the mesoderm has made blood cells and small vessels.",
+    "facts": [
+     "E05.06.01#f3"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 85.5,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 Made inside",
+    "shot": "S12",
+    "text": "So the vessels form right here, inside the finger. Now it's a tertiary villus.",
+    "facts": [
+     "E05.06.01#f3"
+    ],
+    "new": [
+     "tertiary villus"
+    ],
+    "hold": 1.2,
+    "_start": 94.1,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 Made inside",
+    "shot": "S13",
+    "text": "Then they link up: first with vessels at the finger's base, then, through a stalk, with the embryo's own.",
+    "facts": [
+     "E05.06.01#f4"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 101.1,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E05.06.01#f4",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R10 ch4 p63"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 Made inside",
+    "shot": "S14",
+    "text": "And the mother's blood? It flows around the villi, not inside them.",
+    "facts": [
+     "E05.06.01#f7",
+     "E05.06.01#m2"
+    ],
+    "hold": 1.0,
+    "_start": 110.1,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E05.06.01#f7",
+      "mark": "✔",
+      "section": "E05.06 Fig 5.13",
+      "cite": "E05.06 Fig 5.13"
+     },
+     {
+      "ref": "E05.06.01#m2",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "3 Made inside",
+    "shot": "S15",
+    "text": "One thing is still missing: a heartbeat. When it starts, around the end of week three, the villi can supply food and oxygen.",
+    "facts": [
+     "E05.06.01#f5"
+    ],
+    "hold": 2.0,
+    "draft_dep": true,
+    "_start": 116.1,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E05.06.01#f5",
+      "mark": "✔",
+      "section": "E05.06, E13.07",
+      "cite": "E05.06, E13.07"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "So where did the vessels come from? They were made inside. First a core of cells, then mesoderm, then vessels. One finger, three stages.",
+    "facts": [
+     "E05.06.01#f1",
+     "E05.06.01#f2",
+     "E05.06.01#f3",
+     "E05.06.01#m1"
+    ],
+    "hold": 1.0,
+    "_start": 127.8,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E05.06.01#f1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     },
+     {
+      "ref": "E05.06.01#f2",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS6, R10 ch4 p63, R11 ch2 p60"
+     },
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     },
+     {
+      "ref": "E05.06.01#m1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "Some of these villi go on to form the baby's part of the placenta.",
+    "facts": [
+     "E05.06.01#f10"
+    ],
+    "hold": 0.6,
+    "draft_dep": true,
+    "_start": 138.9,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E05.06.01#f10",
+      "mark": "✔",
+      "section": "E08.03, E08.04",
+      "cite": "E08.03, E08.04"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Quick check. What makes a villus secondary: mesoderm in its core, vessels, or a second branch?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E05.06.01 q1, spoken short (f2); chips 'Mesoderm in core' / 'Vessels in core' / 'A second branch'",
+    "_start": 145.3,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": []
+   },
+   {
+    "id": "G20a",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Mesoderm in its core. Vessels would make it tertiary.",
+    "facts": [
+     "E05.06.01#f2",
+     "E05.06.01#f3"
+    ],
+    "hold": 1.5,
+    "kind": "reveal",
+    "_start": 156.0,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E05.06.01#f2",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS6, R10 ch4 p63, R11 ch2 p60"
+     },
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "And whose blood is inside a tertiary villus: the mother's, the embryo's, or a mix?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E05.06.01 q2 (refutes m2; f4, f7); chips 'The mother's' / 'The embryo's' / 'A mix'",
+    "_start": 161.3,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": []
+   },
+   {
+    "id": "G21a",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "The embryo's. The mother's blood stays outside.",
+    "facts": [
+     "E05.06.01#f4",
+     "E05.06.01#f7",
+     "E05.06.01#m2"
+    ],
+    "hold": 1.5,
+    "kind": "reveal",
+    "_start": 171.6,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E05.06.01#f4",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R10 ch4 p63"
+     },
+     {
+      "ref": "E05.06.01#f7",
+      "mark": "✔",
+      "section": "E05.06 Fig 5.13",
+      "cite": "E05.06 Fig 5.13"
+     },
+     {
+      "ref": "E05.06.01#m2",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S20",
+    "text": "How these fingers first sprout, we'll save for later.",
+    "facts": [],
+    "hold": 0.4,
+    "kind": "frame",
+    "_start": 176.1,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": []
+   },
+   {
+    "id": "G23",
+    "seg": "Close",
+    "shot": "S20",
+    "text": "Next: what can the embryo's three layers build in five weeks?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 180.2,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "Before your heart's first beat, tiny fingers in the early placenta already had blood vessels. How?",
+    "facts": [
+     "E05.06.01#f3",
+     "E05.06.01#f5"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     },
+     {
+      "ref": "E05.06.01#f5",
+      "mark": "✔",
+      "section": "E05.06, E13.07",
+      "cite": "E05.06, E13.07"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "ONE FINGER",
+    "text": "This finger is a villus. In early week three, it's packed with cells under a fused outer layer.",
+    "facts": [
+     "E05.06.01#f1"
+    ],
+    "new": [
+     "villus"
+    ],
+    "hold": 0.8,
+    "_start": 7.5,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E05.06.01#f1",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "A NEW CORE",
+    "text": "Then a new tissue, mesoderm, grows in from the base and becomes the core.",
+    "facts": [
+     "E05.06.01#f2"
+    ],
+    "new": [
+     "mesoderm"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 15.9,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E05.06.01#f2",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS6, R10 ch4 p63, R11 ch2 p60"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "MADE INSIDE",
+    "text": "By the end of week three, that mesoderm has made blood cells and small vessels, right there.",
+    "facts": [
+     "E05.06.01#f3"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 23.2,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "LINKED UP",
+    "text": "They link up with the embryo's own vessels. The mother's blood stays outside, around the finger.",
+    "facts": [
+     "E05.06.01#f4",
+     "E05.06.01#f7",
+     "E05.06.01#m2"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 31.9,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.06.01#f4",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R10 ch4 p63"
+     },
+     {
+      "ref": "E05.06.01#f7",
+      "mark": "✔",
+      "section": "E05.06 Fig 5.13",
+      "cite": "E05.06 Fig 5.13"
+     },
+     {
+      "ref": "E05.06.01#m2",
+      "mark": "✔",
+      "section": "E05.06",
+      "cite": "E05.06"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "READY IN TIME",
+    "text": "So the vessels were made inside the fingers, ready for the heart's first beat.",
+    "facts": [
+     "E05.06.01#f3",
+     "E05.06.01#f5"
+    ],
+    "hold": 1.8,
+    "draft_dep": true,
+    "_start": 40.1,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E05.06.01#f3",
+      "mark": "✔✔",
+      "section": "E05.06",
+      "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60"
+     },
+     {
+      "ref": "E05.06.01#f5",
+      "mark": "✔",
+      "section": "E05.06, E13.07",
+      "cite": "E05.06, E13.07"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 47.8,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 185.8,
+  "short": 50.9
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in and the close (S20), in both cameras. Same rig as S1E01. Step: S1E07V.",
+  "N2": "NEW geometry · one villus with three stages. Parametric: a blunt finger with a lengthwise cut and a cross-section. Stage 1 = cytotrophoblast core under syncytium. Stage 2 = mesoderm core, one layer of cytotrophoblast around it, syncytium outside. Stage 3 = stage 2 + vessels in the core. The stage 3 cross-section must match sc-E08.04.02 day 28 (outline, layer order, colours, number of vessels; patterns as N5) so S14 can cut to S15. No branches. Step: S1E07V.",
+  "N3": "Ends: a villus can point any way, so there is no cranial/caudal key (as sc-E08.04.02). Name the two ends instead: 'Embryo's side' at the base, 'Mother's side' at the tip and around it. Keep the base low in every lengthwise shot. In S07 the ends are pointers, not dots. The stamp gives the embryo's day and length: day 15 ≈ 0.2 mm, day 21 ≈ 2–3 mm, day 28 ≈ 4–6 mm (E06.06 Tbl 6.4), day 56 CRL ≈ 28–30 mm (row F3). Step: S1E07V (G-Sci on stills).",
+  "N4": "Size: no source gives a thickness for these layers this early (Q9). Every villus shot carries 'Size illustrative' and no scale number. Do not let the look suggest a measured ratio. Step: S1E07V (G-Sci on stills).",
+  "N5": "Colour (owner, 24 Dec 2026, Q-d). V5b's placenta palette for the whole villus, in every shot: segment mode only, as visual-style §11, no exception. The link to S1E01–S1E05 is the pattern and the word: the mesoderm core is the dark placenta 'fetal' shade with the series' mesoderm pattern (`hatch`, the 45° stripe; B3), and it is labelled 'Mesoderm' when it first appears and is named (S03 and S08; SS3 in the Short). V5b uses `hatch` for the capillary lining, which lies against the core, so here the lining takes V5b's `speck` and the core takes `hatch`. Syncytium stays `dots`, cytotrophoblast `rings`. G-ART + G-A11Y, on the animatic: (1) pattern legibility at 210 px high and at 720p after compression (period ≥ 6 px), hatch vs speck above all, and also while the core is growing in S08 and S11. (2) Colour-blind contrast, protan / deutan / tritan and greyscale. Weakest pairs by calculation (ΔE00, floor 15): syncytium vs cytotrophoblast ≈ 9 in normal vision and 5–9 simulated, so dots vs rings and the edge line must carry it; core vs fetal blood ≈ 10 in tritan, with the capillary lining always between them. Mother's vs embryo's blood is safe (≥ 42). Check S06, S09, S12, S14, S15, S19 and SS5. Step: S1E07V (G-Art, G-A11y + G-Sci).",
+  "N6": "Morphs, not cuts: S08, S11 and S16 change one villus in place. Never show three villi side by side as three kinds (card m1). S10 is the one double frame: same outline and an arrow. The book gives no day for stage 2, so S08–S10 are stamped 'Week 3', never a day. Step: S1E07V (G-Sci on stills).",
+  "N7": "S10 at 210 px high: two cross-sections and two two-word labels. If it is too small, show 'before' first, then 'after', in the same place. Step: S1E07V animatic (G-Art).",
+  "N8": "S11: vessels appear inside the mesoderm. No vessel tip grows in from the base or from outside, before or during this shot. Fade both in together; do not show which forms first, and name no cell type. The link at the base comes only in S13. Step: S1E07V (G-Sci on stills).",
+  "N9": "The sac shots (S01, S13, S17, SS5) use sc-E08.03.01, rows F1 and F3. It is already built in the app but not in Blender. If Blender time is short, S01 and S17 can be app-scene stills. Step: S1E07V.",
+  "N10": "S13 path: one lit line from a villus, through the stalk, to the embryo. The voice says 'a stalk'; do not label it. sc-E08.03.01 has no vessels in the stalk at day 21, so the line is an overlay. No direction arrow and no flow: the heart has not started. Step: S1E07V (G-Sci on stills).",
+  "N11": "S15 and SS6 end on sc-E08.04.02 day 28 (row H1, four layers). Same colours as the app scene; only the core and capillary-lining patterns are swapped (N5), so nothing changes at the cut. The app scene keeps its own patterns and its label 'Connective tissue'. Show day 28 only once the voice has said when the heart starts (S15 'the villi can supply', SS6 only after the line, with the stamp 'One week later'): by then it is beating, so it can't sit under 'still missing'. The stamp still reads day 28: that frame shows a week later, not the first beat. It exists in the app; S1E07V needs the same shape in Blender. The dots go from the mother's blood, across all four layers, into the vessels; whole blood cells never cross. Do not show the two-layer state (row H2): that is month 4. Step: S1E07V (G-Sci on stills).",
+  "N12": "Draft card: E05.06.01 is gated but not committed. If its wording changes at C3A, re-check the lines marked draft_dep and both Checks. Step: S1E07V start check.",
+  "N13": "Own picture, not the book's: the three cross-sections are a book figure (Fig 5.11). Use our cut villus, our angle and one villus changing over time. No row of three flat circles. Cuts: SS3 and SS4 hold one unbroken morph each, a deliberate exception to a cut every 1–3 s (playbook §5b). Step: S1E07V (G-Sci, G1)."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E07.G.i01",
+    "from": "G01",
+    "to": "G08",
+    "objective": "Recognise the first stage of a villus: a cytotrophoblast core under syncytium.",
+    "check_by": "E05.06.01",
+    "title": "Inside a finger",
+    "next_q": "Where will the vessels come from?",
+    "_start": 0.0,
+    "_dur": 50.7,
+    "_break": 50.4
+   },
+   {
+    "id": "S1E07.G.i02",
+    "from": "G09",
+    "to": "G12",
+    "objective": "Say what makes a villus secondary.",
+    "check_by": "G20",
+    "title": "A new core",
+    "next_q": "So where are the vessels?",
+    "_start": 50.7,
+    "_dur": 34.8,
+    "_break": 85.2
+   },
+   {
+    "id": "S1E07.G.i03",
+    "from": "G13",
+    "to": "G17",
+    "objective": "Say whose blood the vessels of a tertiary villus carry.",
+    "check_by": "G21",
+    "title": "Made inside",
+    "next_q": "Can you order the three stages?",
+    "_start": 85.5,
+    "_dur": 42.3,
+    "_break": 127.5
+   },
+   {
+    "id": "S1E07.G.i04",
+    "from": "G18",
+    "to": "G23",
+    "objective": "Put the three stages of a villus in order.",
+    "check_by": "E05.06.01",
+    "title": "One finger, three stages",
+    "_start": 127.8,
+    "_dur": 58.0
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "cytotrophoblast",
+     "line": "G03",
+     "card": "E05.06.01",
+     "token": "s-placenta-fetal, light + rings",
+     "view": "day 15, lengthwise cut, still"
+    },
+    {
+     "term": "mesoderm",
+     "line": "G04",
+     "card": "E05.06.01",
+     "token": "s-placenta-fetal, dark + hatch (mesoderm pattern)",
+     "view": "day 15, ≤ 15° ease; then both parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 10.2,
+   "_dur": 12.8
+  }
+ },
+ "retired": []
+}

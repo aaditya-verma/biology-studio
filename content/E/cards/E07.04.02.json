@@ -1,0 +1,381 @@
+{
+ "spec": 1,
+ "id": "E07.04.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "A separate room for the heart",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the heart’s cavity becomes separate from the two lung cavities."
+ },
+ "body": {
+  "general": "How does the heart get a room of its own? At first the chest is one shared space [f4]. The lung buds, the first small lungs, grow into two channels that lead to the belly, the pericardioperitoneal canals [f1,f11]. They soon outgrow these and push into the body wall [f2]. That frees two sheets, the pleuropericardial membranes [f3], which carry large veins and the diaphragm’s nerves [f5]. The sheets are drawn toward the middle [f6] and join up [f7]. The heart now has its own space [f7]. The sheets become the heart’s tough outer sac [f8].",
+  "mbbs": "The lung buds expand within the pericardioperitoneal canals [f1], outgrow them, and invade the loose tissue (mesenchyme) of the body wall [f2]. This splits the body-wall mesoderm into an outer chest wall and inner sheets, the pleuropericardial membranes [f3]. These extend from the pleuropericardial folds, small ridges in the undivided thoracic cavity [f4]. Inside them run the phrenic nerves and the common cardinal veins [f5]. The veins move medially as the heart descends and the sinus venosus shifts, pulling the membranes into thin sheets [f6]. Their fusion, with each other and with the lung roots, seals off one pericardial cavity from two pleural cavities [f7]. They become the fibrous pericardium [f8], so the phrenic nerves run in it [f9]. The pleural cavities still open into the peritoneal cavity [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The lung buds grow into the pericardioperitoneal canals, the two channels beside the foregut.",
+   "cite": "E07.04 · R10 ch8 p145",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The lungs soon outgrow the canals and push out into the loose tissue (mesenchyme) of the body wall.",
+   "cite": "E07.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The growing lungs split the body-wall mesoderm: its outer part stays as the chest wall, its inner part becomes the pleuropericardial membranes.",
+   "cite": "E07.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Each membrane starts as a low ridge, the pleuropericardial fold, while heart and lungs still share one chest cavity.",
+   "cite": "E07.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The membranes carry the common cardinal veins and the phrenic nerves.",
+   "cite": "E07.04, E07.04 Fig 7.6",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The common cardinal veins move toward the midline as the heart descends and the sinus venosus shifts; the membranes are pulled along and stretched thin.",
+   "cite": "E07.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The two membranes fuse with each other and with the lung roots. This seals the heart in a pericardial cavity and leaves each lung a pleural cavity.",
+   "cite": "E07.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "In the adult the pleuropericardial membranes are the fibrous pericardium, the tough outer sac of the heart.",
+   "cite": "E07.04 · R10 ch8 p148",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The phrenic nerve therefore runs in the fibrous pericardium.",
+   "cite": "E07.04 Fig 7.6 · R11 ch11 p332",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "The right common cardinal vein becomes the superior vena cava.",
+   "cite": "E07.04 Fig 7.6",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "After this step the pleural cavities still open into the belly cavity through the canals.",
+   "cite": "E07.05 · R11 ch11 p331",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Human embryos: the opening between heart and lung cavities narrows during week 6. It is closed by the end of week 7.",
+   "cite": "· R05qk, R05ql",
+   "mark": "✚",
+   "where": "more",
+   "note": "Few specimens, no single day"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.pleuropericardial-folds"
+  ],
+  "known": [
+   "E.t.pericardioperitoneal-canal"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The lungs make their own cavities by splitting the body cavity.",
+   "right": "The lungs grow into the canals and the body wall; the pleuropericardial membranes do the separating.",
+   "cite": "E07.04",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The pleuropericardial membranes shut the lungs off from the belly.",
+   "right": "They separate the lungs from the heart; the pleuroperitoneal membranes later close off the belly.",
+   "cite": "E07.04, E07.05",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What closes the heart’s cavity off from the lungs?",
+   "options": [
+    "The growing lungs split the cavity",
+    "Two sheets from the body wall join together",
+    "The diaphragm grows up around the heart"
+   ],
+   "answer": 1,
+   "why": "The lungs take up space but do not build the wall; two sheets from the body wall do.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "order",
+   "prompt": "Put the steps in order, earliest first.",
+   "options": [
+    "Lung buds enter the two canals",
+    "The lungs push into the body wall",
+    "Two sheets are drawn toward the midline",
+    "The sheets fuse around the heart"
+   ],
+   "why": "The lungs fill the canals, burrow into the wall and free the sheets, which move inward and then fuse.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The pleuropericardial membranes have just fused. Which cavities can still connect?",
+   "options": [
+    "The heart cavity and the lung cavities",
+    "The lung cavities and the belly cavity",
+    "None of them"
+   ],
+   "answer": 1,
+   "why": "These membranes wall off the heart only. The canals to the belly are closed later, by other membranes.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "adult": "In the adult the membranes are the fibrous pericardium, with the diaphragm's phrenic nerve in it [f8,f9]. The right common cardinal vein is the superior vena cava [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which membranes separate the heart from the lungs?",
+   "a": "The pleuropericardial membranes [f7]."
+  },
+  {
+   "id": "r2",
+   "q": "What do the pleuropericardial membranes carry?",
+   "a": "Large veins (the common cardinal veins) and the diaphragm's nerves (the phrenic nerves) [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "What do the pleuropericardial membranes become in the adult?",
+   "a": "The fibrous pericardium, the tough outer sac of the heart [f8]."
+  },
+  {
+   "id": "r4",
+   "q": "Once the heart is closed off, how many cavities does the chest hold?",
+   "a": "Three: one for the heart (pericardial) and two for the lungs (pleural) [f7]."
+  }
+ ],
+ "shows_up": [
+  "E07.05.01",
+  "E14.03.02",
+  "E13.08.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. Changed line f12 is clear. The new term is listed as folds while General teaches the membranes they become: noted as nice-to-have. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent A",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "adult": "ok"
+   },
+   "notes": "Read whole card against Langman 14e printed pp 101-103 (E07.04, E07.05, Figs 7.5-7.6 captions), Moore ch8 pp 145-146 and 148, Larsen ch11 pp 329, 331-332. f12: Gasser ch 6 and ch 7 pages on ehd.org read through a page-reading tool (opening narrows in week 6, gone at stage 19, 45-47.5 days); Mall ch 13 pp 540-543 read in the archive.org scan text (just closed at 11 mm; lengths only). Not checked: Gasser printed page numbers (not shown on the web pages); figure artwork."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, order, mcq (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen, order feedback after an answer. Nothing to fix."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch07-gut-tube-body-cavities.md §3–§6 #14; date line from claude/drafts/s1-research-pack.md §2",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 8 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 4 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 3 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f12: real source ids, wording kept to what they show, passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent A"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

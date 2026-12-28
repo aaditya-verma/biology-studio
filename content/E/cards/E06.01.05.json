@@ -1,0 +1,381 @@
+{
+ "spec": 1,
+ "id": "E06.01.05",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "What neural crest cells build",
+ "tier": "B",
+ "objective": {
+  "verb": "name",
+  "text": "Name the main tissues that neural crest cells build."
+ },
+ "body": {
+  "general": "What do skin colour, face bones and gut nerves share? All come from neural crest cells, top-layer (ectoderm) cells that leave the edges of the forming neural tube and spread out [f1]. In the head they build bone and connective (supporting) tissue of the face and skull [f2]. In the skin they become pigment cells [f3]. They make the core of the adrenal gland [f4] and clusters of nerve cells called ganglia [f5]. They supply the gut wall's own nerve cells [f6] and the cells that wrap nerves [f7]. They help divide the heart's outlet in two [f8].",
+  "mbbs": "Neural crest cells are ectoderm that breaks away from the edges of the neural folds and spreads widely [f1]. Skeleton: they form bone and connective tissue of the face and skull [f2]. Nervous system: they form dorsal root, sympathetic chain and preaortic ganglia [f5]. They also form cranial nerve ganglia [f10] and the gut's parasympathetic ganglia [f6]. Schwann cells and other glia are crest cells too [f7]. Glands and pigment: they give the adrenal medulla [f4], the C cells of the thyroid [f9] and melanocytes [f3]. Heart: they build the conotruncal septum, which divides the outflow tract [f8]. Head and neck extras are odontoblasts, dermis of the face and neck, and the forebrain meninges [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Neural crest cells are ectoderm that breaks away from the edges of the neural folds and spreads widely through the embryo.",
+   "cite": "E06.01 · R10 ch4 p59",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Crest cells form bone and connective tissue of the face and skull.",
+   "cite": "E06.01 Tbl 6.1",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Crest cells become melanocytes, the pigment cells of the skin.",
+   "cite": "E06.01 Tbl 6.1",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Crest cells form the adrenal medulla, the core of the adrenal gland.",
+   "cite": "E06.01 Tbl 6.1 · R10 ch4 p59",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Crest cells form the dorsal root (spinal) ganglia and the ganglia of the sympathetic chain and in front of the aorta.",
+   "cite": "E06.01 Tbl 6.1",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The nerve cells and parasympathetic ganglia in the gut wall come from crest cells.",
+   "cite": "E06.01 Tbl 6.1 · R11 ch4 p126",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Schwann cells, which wrap nerves, and other glial cells come from crest cells.",
+   "cite": "E06.01 Tbl 6.1 · R11 ch4 p126",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Crest cells help form the conotruncal septum, the wall that divides the outlet of the heart in two.",
+   "cite": "E06.01 Tbl 6.1, E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The C cells of the thyroid gland come from crest cells.",
+   "cite": "E06.01 Tbl 6.1",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Crest cells contribute to the ganglia of the cranial nerves.",
+   "cite": "E06.01 Tbl 6.1",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Odontoblasts (dentine-making tooth cells), the dermis of the face and neck, and the forebrain meninges also come from crest cells.",
+   "cite": "E06.01 Tbl 6.1",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Crest cells play a part in one birth defect in three, or more. Melanoma and neuroblastoma are among the cancers linked to them.",
+   "cite": "E06.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "Crest cells also make smooth muscle for vessels in the face and forebrain.",
+   "cite": "E06.01 Tbl 6.1",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.neural-crest-cells",
+   "E.t.ectoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Bone and connective tissue always come from mesoderm.",
+   "right": "In the face and skull, neural crest cells, which are ectoderm, also build them.",
+   "cite": "E06.01 Tbl 6.1",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A bone of the face is built by neural crest cells. In which germ layer did those cells start?",
+   "options": [
+    "Mesoderm, the middle layer",
+    "Ectoderm, the top layer",
+    "Endoderm, the bottom layer"
+   ],
+   "answer": 1,
+   "why": "Crest cells leave the edges of the neural folds, so they are ectoderm even when they build bone.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Crest cells never reach the last stretch of the gut. What will be missing there?",
+   "options": [
+    "The gut's inner lining",
+    "The gut wall's own nerve cells",
+    "The gut's blood supply"
+   ],
+   "answer": 1,
+   "why": "The gut wall's nerve cells travel in as crest cells; the inner lining comes from endoderm.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which of these is NOT made by neural crest cells?",
+   "options": [
+    "Pigment cells of the skin",
+    "The core of the adrenal gland",
+    "The kidney's urine-making units",
+    "Cells that wrap nerves"
+   ],
+   "answer": 2,
+   "why": "The kidney's units come from mesoderm, the middle layer; crest cells make the other three.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "In the adult these are skin pigment cells, nerve-cell clusters (ganglia), nerve-wrapping Schwann cells, the adrenal core and bones of the face [f2,f3,f4,f5,f7].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which skin cells come from the neural crest?",
+   "a": "The pigment cells, melanocytes [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Which part of the adrenal gland is made by crest cells?",
+   "a": "Its core, the adrenal medulla [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "What do crest cells build in the face?",
+   "a": "Bone and connective tissue [f2]."
+  },
+  {
+   "id": "r4",
+   "q": "Which wall in the heart do crest cells help build?",
+   "a": "The wall that splits the heart's outlet in two, the conotruncal septum [f8]."
+  }
+ ],
+ "clinical": "Because crest cells build so many parts, they play a part in one birth defect in three, or more [f12]. Melanoma and neuroblastoma are among the cancers linked to them [f12].",
+ "shows_up": [
+  "E18.05.01",
+  "E18.05.03",
+  "E21.01.01",
+  "E13.06.05",
+  "E17.00.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. Changed line 'In the skin' reads well beside 'In the head'. No new terms. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent A",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "adult": "ok",
+    "clinical": "ok"
+   },
+   "notes": "Read whole card against Langman 14e printed pp 76-78 with Table 6.1, and the neural crest part of E13.06; Moore ch4 p 59; Larsen ch4 p 126. 'In the skin they become pigment cells' is right (Table 6.1 and dorsal pathway text). Not checked: figure artwork; the owner approval itself."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, mcq, mcq (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen. Nice to have: q2 right option is clearly the longest of three."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §3 + §5 #2, #3",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 2 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 2 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "General: \"In the skin\" (XR11B2.q3 = A), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent A"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "spec": 1,
+ "id": "E13.01.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Where the heart begins",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how the first heart cells reach their starting place in the flat embryo."
+ },
+ "body": {
+  "general": "Where is the heart before there is a chest? At about day 16, in the flat embryo, future heart cells pass through the primitive streak, a groove where cells leave the top layer [f1]. On the way, each is set to make a certain part and side of the heart [f4]. They settle in the middle layer, the mesoderm [f2]. Some form the primary heart field, a horseshoe in front of the neural folds, the future brain [f3]. Later the head folds and carries the heart to the neck, then the chest [f5].",
+  "mbbs": "At about day 16 after fertilization, future heart cells pass through the primitive streak [f1]. They come from the epiblast, the top layer, beside the streak’s cranial (head) end [f1]. On the way, the cells are specified: which part of the heart, and which side [f4]. They settle in the splanchnic layer of the lateral plate mesoderm, the layer next to the endoderm [f2]. Some form the primary heart field, a horseshoe cranial to the neural folds [f3]. This field gives the left ventricle and parts of both atria [f6]. The rest of the heart comes from the secondary heart field [f7]. The endoderm below then induces heart muscle cells and blood islands [f8]. The islands join into a horseshoe-shaped tube with an endothelial lining, surrounded by heart muscle cells [f8]. The body cavity over this region becomes the pericardial cavity [f9]. Head folding later carries the heart to the neck, then the chest [f5]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "At about day 16, future heart cells in the epiblast beside the head end of the primitive streak pass through the streak.",
+   "cite": "E13.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "They settle in the splanchnic layer of the lateral plate mesoderm, the layer next to the endoderm.",
+   "cite": "E13.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Some of them form a horseshoe-shaped cluster, the primary heart field, cranial to the neural folds.",
+   "cite": "E13.01, E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "As they pass through the streak, the cells are set to make a certain part of the heart, on the left or the right side.",
+   "cite": "E13.01, E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Head folding later carries the heart first to the neck and then to the chest.",
+   "cite": "E13.02 · R11 ch12 p350",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The primary heart field gives the left ventricle and parts of both atria.",
+   "cite": "E13.01, E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The secondary heart field gives the rest: the right ventricle, the outflow tract and the other parts of the atria.",
+   "cite": "E13.01, E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The endoderm below induces heart muscle cells and blood islands. The islands join into a horseshoe-shaped tube with an endothelial lining, surrounded by heart muscle cells.",
+   "cite": "E13.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The body cavity over this region becomes the pericardial cavity.",
+   "cite": "E13.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Days 16 to 18 are critical for the heart. If left and right are not set properly then, many kinds of heart defect can follow.",
+   "cite": "E13.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on when the cells are set. Langman says their part and side are set as they pass through the streak. Larsen says they are set to become heart cells only soon after they reach the lateral plate. How much is decided earlier is not known, it adds.",
+   "cite": "E13.01 · R11 ch12 p340",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the left ventricle. Langman gives all of it to the primary field. Moore gives most of its muscle to the second field. Larsen says some second-field cells may reach it.",
+   "cite": "E13.01 · R10 ch13 p285, R11 ch12 p348",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.primary-heart-field-phf",
+   "E.t.visceral-splanchnic-layer"
+  ],
+  "known": [
+   "E.t.primitive-streak",
+   "E.t.mesoderm",
+   "E.t.lateral-plate-mesoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The heart starts to form in the chest.",
+   "right": "It starts in front of the future brain, at the head end of the flat embryo. Head folding later carries it to the neck, then the chest.",
+   "cite": "E13.01, E13.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What do future heart cells pass through on their way out of the top layer?",
+   "options": [
+    "The neural folds",
+    "The primitive streak",
+    "The horseshoe",
+    "The chest"
+   ],
+   "answer": 1,
+   "why": "This groove is the way into the middle layer.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What is already decided about the cells as they travel?",
+   "options": [
+    "Only how big they will grow",
+    "Only how fast they will beat",
+    "Which will become brain cells",
+    "Which part and side of the heart they will make"
+   ],
+   "answer": 3,
+   "why": "They are given their jobs on the way, before there is any heart to see.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The embryo is still flat. Where does the primary heart field lie?",
+   "options": [
+    "In the future chest",
+    "In the middle, under the neural folds",
+    "In front of the neural folds, at the head end",
+    "At the tail end of the embryo"
+   ],
+   "answer": 2,
+   "why": "The heart reaches its final place only when the head folds.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "adult": "In the adult heart, the left ventricle and parts of both atria come from this field [f6].",
+ "clinical": "Days 16 to 18 after fertilization are a critical time for the heart [f10]. If left and right are not set properly then, many kinds of heart defect can follow [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where does the primary heart field lie in the flat embryo?",
+   "a": "In front of the neural folds (the future brain), at the head (cranial) end [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "What do future heart cells pass through at about day 16?",
+   "a": "The primitive streak [f1]."
+  },
+  {
+   "id": "r3",
+   "q": "Which heart parts come from the primary heart field?",
+   "a": "The left ventricle and parts of both atria [f6]."
+  }
+ ],
+ "shows_up": [
+  "E13.01.02",
+  "E13.02.01",
+  "E13.03.02",
+  "E13.04.01",
+  "E05.04.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. R05en and R05es read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Nice-to-have: q2 right answer (47 characters) stands out against 27-29 for the others. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology in the card text",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "owner answers DSK.q-CB3FUS (guard: no wrong option may be Moore’s or Larsen’s version): q2 changed",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass on the changed lines, after fixes",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (owner guard)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass on the changed lines, after fixes",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (owner guard)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

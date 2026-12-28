@@ -1,0 +1,390 @@
+{
+ "spec": 1,
+ "id": "E13.02.01",
+ "version": 1,
+ "book": "E",
+ "status": "draft",
+ "title": "From horseshoe to heart tube",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how a horseshoe of heart cells becomes one tube in the chest."
+ },
+ "body": {
+  "general": "How does a horseshoe of cells in front of the head become a tube in the chest? The brain grows fast and the head folds under, which moves the heart to the neck, then the chest [f1,f2]. The sides of the body fold too, and bring the horseshoe’s two arms together [f3]. The arms join in their lower part, but the very tips stay apart at first [f4]. The middle of the horseshoe swells into the ventricle region (the pump) and the outflow, where blood leaves [f5]. The result is one heart tube [f6].",
+  "mbbs": "The heart region, a horseshoe of cells, starts in front of the oropharyngeal membrane, which closes the future mouth [f1]. Fast brain growth and head folding move the heart to the neck, then the chest [f1,f2]. Side folding brings the horseshoe’s two arms together [f3]. Their caudal parts fuse, except at the very ends [f4]. Meanwhile the middle part expands into the outflow and ventricle regions [f5]. By day 22 there is one slightly bent tube [f7]. Its wall has endocardium inside, myocardium outside and cardiac jelly between them [f8]. Cells from the proepicardial organ later cover it with a third layer, the epicardium [f9]. The tube hangs in the pericardial cavity from a fold, the dorsal mesocardium; a ventral one never forms [f10]. The middle of this fold breaks down and leaves the transverse pericardial sinus [f11]. The heart is then held only by the vessels at its two ends [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The heart region starts in front of the oropharyngeal membrane and the neural plate. Fast brain growth carries the head over it.",
+   "cite": "E13.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Head folding carries the heart first to the neck and then to the chest.",
+   "cite": "E13.02 · R11 ch12 p350",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Side folding brings the two arms of the horseshoe together.",
+   "cite": "E13.02, E13.09 · R11 ch12 p342",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The arms fuse in their caudal parts, but the most caudal ends stay apart at first.",
+   "cite": "E13.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "At the same time the middle of the horseshoe expands. It forms the future outflow tract and ventricle regions.",
+   "cite": "E13.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The result is a single heart tube.",
+   "cite": "E13.02, E13.09 · R05en",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "By day 22 after fertilization there is one slightly bent heart tube.",
+   "cite": "E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The tube has an inner lining (endocardium) and a muscle layer (myocardium). A gel called cardiac jelly lies between them.",
+   "cite": "E13.02 · R10 ch13 p289",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Cells from the proepicardial organ, at the caudal edge of the dorsal mesocardium, spread over the muscle and form the outer layer, the epicardium.",
+   "cite": "E13.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "A fold, the dorsal mesocardium, holds the tube to the back wall of the pericardial cavity. A ventral one never forms.",
+   "cite": "E13.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "The middle of the dorsal mesocardium breaks down and leaves the transverse pericardial sinus. The heart then hangs only by its vessels.",
+   "cite": "E13.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on how the tube forms. Moore and Larsen describe two tubes that fuse from the head end toward the tail. In Langman only the caudal parts fuse, and the middle expands.",
+   "cite": "E13.02 · R10 ch13 p284, R11 ch12 p342",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on the day. Langman has one tube by day 22. Moore draws it at about day 22, but another drawing still shows two tubes joining from day 22 on, and another chapter has week 3. Larsen has day 21.",
+   "cite": "E13.09 · R10 ch4 p62, R10 ch13 p289, R10 ch13 p290, R11 ch12 p338",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the outer layer. Langman and Larsen bring it from the proepicardial organ. Moore says it comes from the surface of the sinus venosus, where the veins enter.",
+   "cite": "E13.02 · R10 ch13 p289, R11 ch12 p377",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "In a 3D study of 12 human embryos, the single heart tube forms at the end of week 4. That study uses a newer age scale, so its days run later than the book’s.",
+   "cite": "· R05en",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Langman’s summary calls the tube slightly bent by day 22. Its main text starts the bending on day 23.",
+   "cite": "E13.03, E13.09",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.primary-heart-field-phf",
+   "E.t.oropharyngeal-membrane"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The heart tube is two tubes zipped together along their whole length.",
+   "right": "In Langman, the book this card follows, only the lower (caudal) parts of the arms fuse, and their tips stay apart at first. The middle of the horseshoe expands instead. Moore and Larsen describe two tubes that fuse.",
+   "cite": "E13.02 · R10 ch13 p284, R11 ch12 p342",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What moves the heart from in front of the head to the chest?",
+   "options": [
+    "The head folding under",
+    "The tail folding under",
+    "The heart’s own beating",
+    "Blood pushing it down"
+   ],
+   "answer": 0,
+   "why": "The fast-growing brain swings over the heart region.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where do the two arms of the horseshoe join?",
+   "options": [
+    "At the back, behind the gut",
+    "At the very tips, and nowhere else",
+    "In the lower part, not the tips",
+    "At the sides, on the body wall"
+   ],
+   "answer": 2,
+   "why": "The rest of the tube does not come from joined arms.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "How does the middle of the horseshoe make the outflow and ventricle region?",
+   "options": [
+    "It splits in two",
+    "It swells and grows",
+    "It folds into the gut",
+    "It shrinks away"
+   ],
+   "answer": 1,
+   "why": "It is already one piece, so its arms do not have to join.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The tube’s three layers become the lining, the muscle wall and the outer cover of the adult heart [f8,f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What carries the heart from the head end to the chest?",
+   "a": "Head folding, as the brain grows fast [f1,f2]."
+  },
+  {
+   "id": "r2",
+   "q": "The early heart is a horseshoe of cells. Which parts of its two arms join?",
+   "a": "The lower (caudal) parts; the very tips stay apart at first [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "What does the middle of the early heart’s horseshoe become?",
+   "a": "The ventricle region and the outflow, where blood leaves [f5]."
+  }
+ ],
+ "shows_up": [
+  "E13.02.02",
+  "E13.03.01",
+  "E13.00.01",
+  "E11.08.01",
+  "E06.03.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "fail",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": false,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "fix: why says 'its arms do not have to join', but q2, r2 and General teach that the arms do join (lower part); the middle has no arms of its own. Owner wording: back to the owner",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. Fail: q3 why (owner wording) says the arms do not have to join; q2, r2 and General teach that they do. No wrong option is Moore's or Larsen's version. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read Langman 14e PDF p198-204 and 239 for every line; Moore p62, 284, 289, 290; Larsen p338, 342, 350, 377. Not checked: the drawings (figures read only as OCR text and captions), the section numbers against the index (not in the folder), and Tier 1 sources beyond their registry rows (R05en)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Card stays a draft for another reason (q3 why); that sentence shows without a layout fault. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology in the card text",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "owner answers DSK.q-CB3FUS (guard: no wrong option may be Moore’s or Larsen’s version): q1, q2 and m1 changed",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass on the changed lines, after fixes",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (owner guard)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass on the changed lines, after fixes",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (owner guard)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "q3 why (CB19EXP = A), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn fail",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

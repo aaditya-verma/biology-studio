@@ -67,6 +67,7 @@ for prof, lines in D.SCRIPTS.items():
             if err: errors.append(f"{prof} {L['id']}: {err}"); continue
             mark = x.get("mark")
             if mark in ("≈",): errors.append(f"{prof} {L['id']}: {r} is ≈ (B1)")
+            if mark is None: errors.append(f"{prof} {L['id']}: {r} rests on Moore or Larsen alone — More only, never spoken (CB10BK)")
             if mark == "✚": errors.append(f"{prof} {L['id']}: {r} is ✚ — beyond-Langman lives in More only (B7)")
             if mark == "⚑" and not any(r == k or k.endswith("#f") and r.startswith(k) for k in FLAG_OK): errors.append(f"{prof} {L['id']}: unexpected ⚑ {r}")
             if x.get("where") == "more" and mark != "⚑": warns.append(f"{prof} {L['id']}: {r} is a More fact")

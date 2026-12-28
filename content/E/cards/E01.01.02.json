@@ -1,0 +1,297 @@
+{
+ "spec": 1,
+ "id": "E01.01.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Transcription factors",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how transcription factors control the use of genes."
+ },
+ "body": {
+  "general": "Every gene needs a start signal, so who gives it? Proteins called transcription factors do [f1]. They attach to DNA near a gene or far from it [f3]. Without them, the enzyme that copies the gene into RNA cannot attach to the gene’s starting point, the promoter [f1]. One part of each factor recognises a certain stretch of DNA [f2]. Another part turns the gene on or off [f4]. The same factor can turn one gene on and another off [f5].",
+  "mbbs": "RNA polymerase II cannot bind the promoter by itself; it needs transcription factors [f1]. Each factor has a DNA-binding domain for a specific stretch of DNA [f2]. It also has a transactivating domain, which activates or inhibits transcription [f4]. Factors bind promoters and also enhancers, control sites that may lie far away [f3]. With other proteins they open the packed DNA and set the polymerase free to start copying [f6]. One factor can activate one gene and silence another [f5]. Signals from other cells often end by activating a transcription factor [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "RNA polymerase II, the copying enzyme, cannot attach to the promoter without transcription factors.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "A transcription factor has a DNA-binding domain, a part that attaches to a specific stretch of DNA.",
+   "cite": "E01.01 · R10 ch21 p496",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Transcription factors attach to promoters and to enhancers. Enhancers are control sites that can lie far from the gene’s start.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "A second part, the transactivating domain, turns the gene on or off.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The same transcription factor can turn one gene on and another off.",
+   "cite": "E01.01 · R10 ch21 p496",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "With other proteins, transcription factors open the packed DNA. They also set the polymerase free to start copying.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "A signal from another cell is passed along inside the receiving cell. The last step is often a transcription factor that changes which genes are used.",
+   "cite": "E01.04 · R11 ch5 p154",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Books differ on whether the factor must touch DNA. Langman and Larsen describe factors that bind DNA. Moore adds that some work by binding other factors instead.",
+   "cite": "E01.01 · R10 ch21 p496, R11 ch5 p151",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.transcription-factors"
+  ],
+  "known": [
+   "E.t.promoter-region"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "A transcription factor can only turn genes on.",
+   "right": "It can also turn genes off. The same factor can do both, at different genes.",
+   "cite": "E01.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "The copying enzyme is present, but the transcription factors are missing. What happens?",
+   "options": [
+    "The enzyme attaches and copies as usual",
+    "The enzyme cannot attach to the promoter",
+    "The enzyme attaches but copies another gene",
+    "The enzyme copies all of the DNA"
+   ],
+   "answer": 1,
+   "why": "The enzyme needs help to get started.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "How does a transcription factor find its gene?",
+   "options": [
+    "It recognises a certain stretch of DNA",
+    "It attaches to the longest gene",
+    "It attaches to the newest gene",
+    "It attaches to any gene it meets"
+   ],
+   "answer": 0,
+   "why": "One part of the protein is built for that job.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A transcription factor turns gene A on. What is true of gene B?",
+   "options": [
+    "The factor can only turn it on too",
+    "The factor can never act on it",
+    "The factor may turn it off instead",
+    "The factor has to cut it out"
+   ],
+   "answer": 2,
+   "why": "What a factor does depends on the gene.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What does the enzyme that copies genes into RNA need before it can attach to a promoter?",
+   "a": "Transcription factors [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What are the two working parts of a transcription factor?",
+   "a": "One attaches to DNA [f2]; the other turns the gene on or off [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "Can one transcription factor both start and stop genes?",
+   "a": "Yes. It can turn one gene on and another off [f5]."
+  }
+ ],
+ "shows_up": [
+  "E01.01.03",
+  "E01.03.01",
+  "E06.04.01",
+  "E13.01.01",
+  "E15.02.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Minor: q2 right option is the longest and the only one not starting It attaches. App-level flag: the Hox row under Needs/Unlocks has a three-colour ring with no words or key in view; the card text itself has no colour cue, which is what card-spec section 5 asks; whether the ring has a spoken label is not known."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

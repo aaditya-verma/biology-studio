@@ -1,0 +1,317 @@
+{
+ "spec": 1,
+ "id": "E01.03.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Induction",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how one tissue changes what another tissue becomes."
+ },
+ "body": {
+  "general": "How does a tissue in the embryo learn what to become? Often another tissue sends a signal that changes its future [f1]. This is induction [f1]. The tissue that sends the signal is the inducer [f2]. The signal works only if the other tissue is able to answer [f3]. This ability is called competence [f3]. The first signal only starts the change [f5]. After that, both tissues must keep signalling to each other until the job is done [f6].",
+  "mbbs": "Induction means that one group of cells or tissue changes the fate of another [f1]. The inducer makes the signal and the responder reacts to it [f2]. The capacity to respond is competence [f3]. It has to be switched on in the responder by a competence factor [f4]. In the kidney, the transcription factor WT1 makes the mesenchyme competent to respond to the ureteric bud [f8]. The inducer’s first signal starts the event [f5]. Crosstalk between the two tissues is then needed for differentiation to continue [f6]. In the kidney, the bud induces the mesenchyme to form nephrons, and the mesenchyme makes the bud grow and branch [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Induction is a signal from one tissue that changes what another tissue will become.",
+   "cite": "E01.03 · R10 ch5 p73, R11 ch5 p145",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The tissue that sends the signal is the inducer. The tissue that answers it is the responder.",
+   "cite": "E01.03 · R11 ch5 p145",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Competence is the responder’s ability to answer the signal.",
+   "cite": "E01.03 · R10 ch5 p74, R11 ch5 p145",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "A competence factor has to switch this ability on in the responder.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The inducer’s first signal starts the change.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "For the tissues to finish differentiating (becoming specialised), signals must keep passing both ways.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In the kidney, the ureteric bud makes the tissue round it form nephrons. That tissue makes the bud grow and branch. Much of the evidence comes from mice.",
+   "cite": "E01.03, E16.01 · R05nk, R11 ch15 p487",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The kidney shows a competence factor at work. WT1, a transcription factor, makes the mesenchyme able to answer the bud.",
+   "cite": "E16.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Books explain competence in different ways. Langman says a competence factor switches it on. Moore lists what the cell needs, such as the right receptor. Moore and Larsen add that competence is lost with time.",
+   "cite": "E01.03 · R10 ch5 p74, R11 ch5 p145",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "A review of kidney studies, with genetic work in mice, says that this two-way induction is repeated many times. It calls this the key step in shaping the whole kidney.",
+   "cite": "· R05nk",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.induction"
+  ],
+  "known": [
+   "E.t.transcription-factors"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Induction is one signal, sent once, in one direction.",
+   "right": "The first signal only starts it. Signals must keep passing both ways until the tissues are finished.",
+   "cite": "E01.03",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "The inducing signal arrives, but the tissue does not change. What may be missing?",
+   "options": [
+    "Its ability to make blood",
+    "Its ability to answer",
+    "Its ability to divide",
+    "Its ability to move"
+   ],
+   "answer": 1,
+   "why": "A tissue must be competent before a signal can change it.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "The first signal has started the change. What comes next?",
+   "options": [
+    "The change finishes by itself",
+    "The first tissue sends one stronger signal",
+    "Both tissues keep signalling to each other",
+    "A distant nerve sends the next signal"
+   ],
+   "answer": 2,
+   "why": "Without this exchange the tissues do not finish.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Tissue A sends the first signal and tissue B changes. Which tissue is the inducer in this first step?",
+   "options": [
+    "Tissue A",
+    "Tissue B",
+    "Both together",
+    "Neither of them"
+   ],
+   "answer": 0,
+   "why": "The inducer is named for what it does first.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Your kidneys’ filtering units (nephrons) and the branching tubes that drain them come from this two-way signalling [f7].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is induction?",
+   "a": "A signal from one tissue that changes what another tissue will become [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What does competence mean in a tissue?",
+   "a": "It is able to answer an inducing signal [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "In induction, what must both tissues do after the first signal?",
+   "a": "Keep signalling to each other until they are finished [f6]."
+  }
+ ],
+ "shows_up": [
+  "E01.03.02",
+  "E01.04.01",
+  "E06.01.01",
+  "E15.05.01",
+  "E16.01.08"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Minor: mesenchyme and ureteric bud not explained in the MBBS text."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

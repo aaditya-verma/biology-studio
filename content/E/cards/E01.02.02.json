@@ -1,0 +1,352 @@
+{
+ "spec": 1,
+ "id": "E01.02.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "DNA methylation and imprinting",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what methylation does to a gene."
+ },
+ "body": {
+  "general": "A muscle cell has genes for blood proteins, so why does it not use them? Those genes carry chemical tags that keep them silent [f4]. The tags are methyl groups, and adding them to DNA is called methylation [f1]. DNA is written in letters called bases [f1]. The tags sit on one kind of base [f1]. The order of the bases stays the same [f3]. For a few genes, the mother’s and the father’s copies carry different tags [f8]. Only one of the two is used, which is called imprinting [f7].",
+  "mbbs": "Methylation adds methyl groups to cytosine bases [f1]. In a promoter, where transcription starts, this represses the gene [f2]. It keeps transcription factors from binding, or changes histone binding so that the DNA stays tightly coiled [f5]. The base sequence does not change [f3]. Each cell type can keep its character in this way [f4]. In female cells, one of the two X chromosomes is inactivated [f6]. An RNA called XIST switches one X off; DNA methylation locks it [f9]. In genomic imprinting, only the mother’s or only the father’s copy of a gene is expressed [f7]. The two copies carry different methylation marks [f8]. These marks are set during spermatogenesis and oogenesis [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "DNA methylation adds small chemical tags, methyl groups, to cytosine. Cytosine is one of the four bases, the letters of DNA.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Methyl groups on a gene’s promoter, its starting point, keep the gene silent.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Methylation changes how a gene is used, but not the order of its bases.",
+   "cite": "E01.01 · R10 ch21 p488",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Methylation helps each cell type to keep its character. A muscle cell makes muscle proteins, while its genes for blood proteins are methylated and silent.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Methyl groups silence a gene in two ways. They keep transcription factors off, or they help to keep the DNA tightly coiled round histones.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In female cells, one of the two X chromosomes is switched off.",
+   "cite": "E01.01 · R10 ch20 p460, R11 ch2 p67",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In genomic imprinting, a cell uses only the mother’s copy or only the father’s copy of a gene.",
+   "cite": "E01.01 · R10 ch20 p470, R11 ch2 p65",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Methylation marks the mother’s and the father’s copy of an imprinted gene differently.",
+   "cite": "E01.01 · R05nf, R10 ch20 p470",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "An RNA called XIST switches one X off; DNA methylation locks it.",
+   "cite": "E01.01 · R05nd, R05ne",
+   "mark": "⚑",
+   "where": "main",
+   "note": "D-092 (c), option 2 (owner, 14 Dec 2026)",
+   "decision": "D-092"
+  },
+  {
+   "id": "f10",
+   "text": "The imprinting marks are set while sperm and eggs form.",
+   "cite": "E01.01 · R05ng, R11 ch2 p66",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Langman gives methylation as the way in which the X is switched off, and does not mention XIST in this chapter. Larsen says that XIST RNA coats the X and leads to methylation.",
+   "cite": "E01.01 · R11 ch2 p67",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-092"
+  },
+  {
+   "id": "f12",
+   "text": "A review of mammals says that XIST RNA coats the X and starts the silencing; methylation follows. In mouse cells, XIST, methylation and changes to histones work together to keep the X silent.",
+   "cite": "E01.01 · R05nd, R05ne",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-092"
+  },
+  {
+   "id": "f13",
+   "text": "The same piece can be missing from chromosome 15 in two children, with different results. Missing from the father’s copy, it causes Prader–Willi syndrome; from the mother’s copy, Angelman syndrome.",
+   "cite": "E02.02 CC, E04.04 CC · R10 ch20 p468, R11 ch2 p67",
+   "mark": "✔",
+   "where": "main"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.nucleosome"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Imprinting changes the order of a gene’s bases.",
+   "right": "Imprinting changes the tags on a gene. The order of the bases stays the same.",
+   "cite": "E01.01 · R05nf, R10 ch20 p470",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does imprinting change about a gene?",
+   "options": [
+    "The order of its bases",
+    "The tags on it",
+    "Its place in the DNA",
+    "The number of its bases"
+   ],
+   "answer": 1,
+   "why": "The code itself stays the same.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In a muscle cell, methylation acts on the genes for blood proteins. What happens to these genes?",
+   "options": [
+    "They are cut out of the DNA",
+    "They move to the blood cells",
+    "They are used more often",
+    "They stay, but are silent"
+   ],
+   "answer": 3,
+   "why": "The cell keeps genes that it does not use.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A cell has two copies of an imprinted gene. Which does it use?",
+   "options": [
+    "Both copies equally",
+    "Neither copy",
+    "Only the copy from one parent",
+    "Whichever copy is longer"
+   ],
+   "answer": 2,
+   "why": "The tags tell the two copies apart.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Tags like these help your muscle cells to stay muscle cells [f4].",
+ "clinical": "Prader–Willi and Angelman syndromes can come from the same missing piece of chromosome 15 [f13]. Which one develops depends on whether the piece is missing from the mother’s or the father’s copy [f13].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What do methyl groups on a gene’s starting point do?",
+   "a": "They keep the gene silent [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What is genomic imprinting?",
+   "a": "Only the mother’s or only the father’s copy of a gene is used [f7]."
+  },
+  {
+   "id": "r3",
+   "q": "When are the tags for imprinting put on genes?",
+   "a": "While sperm and eggs form [f10]."
+  },
+  {
+   "id": "r4",
+   "q": "Does methylation change the order of the bases in DNA?",
+   "a": "No. It changes how the gene is used [f3]."
+  }
+ ],
+ "shows_up": [
+  "E01.00.01",
+  "E01.01.02",
+  "E02.02.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Longest card, looked at hardest. Minor: q3 right option is the longest and the only one that wraps once answered."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

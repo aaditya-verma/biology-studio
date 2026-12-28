@@ -1,0 +1,385 @@
+{
+ "spec": 1,
+ "id": "E13.08.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "From arch arteries to adult arteries",
+ "tier": "A",
+ "objective": {
+  "verb": "relate",
+  "text": "Relate the arteries of the pharyngeal arches to the adult arteries they form."
+ },
+ "body": {
+  "general": "Where do the big arteries near the heart come from? In weeks 4 and 5, pharyngeal arches, bars of tissue, form around the future throat [f1]. Each has an artery [f2]. The arteries appear in turn, from the head end down, so never all together [f3]. The third pair makes the carotids, the main arteries to the head [f5]. The left fourth becomes part of the arch of the aorta, a bend in the body’s main artery [f6]. The fifth never fully forms [f4]. The pulmonary arteries (to the lungs) come from the sixth arch [f8].",
+  "mbbs": "Pharyngeal arches are bars of tissue around the future throat, formed in weeks 4 and 5 [f1]. Each gets an artery, called an aortic arch, from the aortic sac to the dorsal aorta on its side [f2]. The arteries appear from cranial to caudal and are never all present together [f3]. There are five pairs, numbered 1, 2, 3, 4 and 6: the fifth never forms, or forms partly and disappears [f4]. The third forms the common carotid and the start of the internal carotid [f5]. The left fourth forms part of the arch of the aorta [f6]. The right fourth forms the first stretch of the right subclavian artery [f7]. The pulmonary arteries come from the sixth arch [f8]. On the left, the far part of the sixth stays open until birth as the ductus arteriosus; on the right it disappears [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Pharyngeal arches are bars of tissue that form around the future throat in weeks 4 and 5.",
+   "cite": "E17.00",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Each arch gets its own artery. It runs from the aortic sac to the dorsal aorta on the same side.",
+   "cite": "E13.08 · R10 ch13 p317",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The arch arteries appear one after another, from the head end down, so they are never all present at the same time.",
+   "cite": "E13.08 · R11 ch13 p403",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "There are five pairs, numbered 1, 2, 3, 4 and 6. The fifth never forms, or forms only partly and disappears.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The common carotid artery comes from the third arch artery, and so does the start of the internal carotid artery.",
+   "cite": "E13.08 · R11 ch13 p403",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The left fourth arch artery becomes one part of the aorta’s arch.",
+   "cite": "E13.08 · R10 ch13 p318",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The right fourth arch artery becomes the first stretch of the right subclavian artery.",
+   "cite": "E13.08 · R10 ch13 p320",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The pulmonary arteries come from the sixth arch.",
+   "cite": "E13.08 · R10 ch13 p320",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-068",
+   "note": "D-068 (a), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f9",
+   "text": "On the left, the far part of the sixth arch artery stays open until birth as the ductus arteriosus. On the right, the far part disappears.",
+   "cite": "E13.08 · R10 ch13 p320",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "The first and second arch arteries mostly disappear. Small arteries remain: the maxillary from the first, the hyoid and stapedial from the second.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Neural crest cells form the outer coverings of the arch arteries and guide their pattern.",
+   "cite": "E13.08 · R11 ch13 p407",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "From 3D models of human embryos, one research group suggests that the pulmonary arteries arise from the aortic sac instead.",
+   "cite": "E13.08 · R05ew",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-068"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on the first link of the pulmonary arteries. In Langman they branch from the sixth arch artery. Larsen joins them first to the base of the fourth, then to the sixth.",
+   "cite": "E13.08 · R11 ch13 p407",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the count. Langman and Larsen have five pairs. Moore says six pairs usually develop, but on another page it finds a small fifth pair in only about half of embryos.",
+   "cite": "E13.08 · R10 ch13 p317, R10 ch13 p320, R11 ch13 p402",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on the days. In Langman most of the first artery is gone by day 27, and the first two are gone at day 29. In Larsen the first goes at about day 26 to 28 and the second at day 29. Moore shows most of the first two gone at about day 37.",
+   "cite": "E13.08 · R10 ch13 p318, R11 ch13 p403",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on the external carotid artery. In Langman it sprouts from the third arch artery, in Larsen from the common carotid. Moore says the first arch artery may add to it.",
+   "cite": "E13.08 · R10 ch13 p317, R11 ch13 p403",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "A short-lived fifth arch artery was seen in one human embryo, in a study that used 3D models.",
+   "cite": "· R05ex",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.pharyngeal-arches",
+   "E.t.aortic-arch"
+  ],
+  "known": [
+   "E.t.neural-crest-cells"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "All the arch arteries are present at the same time.",
+   "right": "They appear in turn, from the head end down. The first ones have mostly gone before the last one is complete.",
+   "cite": "E13.08",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How do the arch arteries appear?",
+   "options": [
+    "All at once, in the same week",
+    "In turn, from the head end down",
+    "In turn, from the tail end up",
+    "First on the left, then on the right"
+   ],
+   "answer": 1,
+   "why": "The early ones fade while the later ones are still forming.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What does the third pair of arch arteries form?",
+   "options": [
+    "The main arteries to the legs",
+    "The main arteries to the arms",
+    "The main arteries to the head",
+    "The main arteries to the gut"
+   ],
+   "answer": 2,
+   "why": "In the adult neck they are called the carotids.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What does the left fourth arch artery become?",
+   "options": [
+    "Part of the bend in the aorta",
+    "Part of the artery to the left kidney",
+    "Part of the artery to the left leg",
+    "Part of the artery to the stomach"
+   ],
+   "answer": 0,
+   "why": "Its partner on the right helps form the artery to the right arm.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "In the adult, the neck, the right arm and the lungs all have arteries that began in the arches [f5,f7,f8].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In what order do the arteries of the embryo’s pharyngeal arches appear?",
+   "a": "In turn, from the head end down; never all at once [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "What does the third pair of pharyngeal arch arteries form?",
+   "a": "The carotids, the main arteries to the head (common carotids and the start of the internal carotids) [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "Which pharyngeal arch artery forms part of the arch of the aorta?",
+   "a": "The left fourth [f6]."
+  },
+  {
+   "id": "r4",
+   "q": "From which pharyngeal arch do the arteries to the lungs (pulmonary arteries) come?",
+   "a": "The sixth [f8]."
+  }
+ ],
+ "shows_up": [
+  "E17.01.01",
+  "E13.08.02",
+  "E13.08.05",
+  "E13.08.06",
+  "E13.06.05"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary studies (R05xx) read as PubMed abstracts. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). No flags."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology flagged",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

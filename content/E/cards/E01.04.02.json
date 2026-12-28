@@ -1,0 +1,323 @@
+{
+ "spec": 1,
+ "id": "E01.04.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Morphogens",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how a morphogen tells cells what to become."
+ },
+ "body": {
+  "general": "Can one signal give cells several different answers? Yes, if cells respond to how much of it they get [f2]. Such a signal is called a morphogen [f1]. It spreads out from the cells that make it, so its level falls with distance [f1]. This falling level is a gradient [f1]. In the early spinal cord, a morphogen called SHH (sonic hedgehog) is highest at the front [f3,f4]. Cells that get different amounts become different kinds of nerve cell [f5].",
+  "mbbs": "A morphogen is a secreted molecule that sets up a concentration gradient and tells cells what to become [f1]. Cells respond according to its concentration [f2]. Sonic hedgehog (SHH) acts as a morphogen [f3]. In the neural tube, its concentration falls from ventral to dorsal [f4]. Different concentrations lead to different kinds of neuron [f5]. TGF-β proteins form a second gradient, from the dorsal side [f10]. SHH carries cholesterol, which ties it to the cell membrane [f6]. The membrane protein Dispatched releases it, and the gradient can then form [f7]. Embryologists once expected a single master signal; many signals are now known to work together [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A morphogen is a released signal that spreads from its source and forms a gradient: a level that falls with distance.",
+   "cite": "E01.05 · R11 ch5 p161",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Cells respond to how much of the morphogen they get, so one signal can lead to different fates.",
+   "cite": "E01.05, E01.06 · R10 ch21 p491, R11 ch5 p161",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Sonic hedgehog (SHH) is a signal that acts as a morphogen.",
+   "cite": "E01.05, E01.06 · R10 ch21 p491, R11 ch4 p112",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "In the neural tube, SHH is highest at the ventral (front) side and falls toward the dorsal (back) side.",
+   "cite": "E18.01 · R10 ch21 p491, R11 ch4 p112",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Different amounts of SHH there lead to different kinds of nerve cell, such as motor neurons.",
+   "cite": "E18.01 · R10 ch21 p491, R11 ch4 p112",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "SHH carries cholesterol, which ties it to the membrane of the cell that made it. Fly work on the matching protein, Hedgehog, shows the same.",
+   "cite": "E01.05 · R05np",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The membrane protein Dispatched releases SHH, which can then form its gradient. In flies, Dispatched releases the matching protein, Hedgehog.",
+   "cite": "E01.05 · R05np",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Embryologists once expected one master signal for all of development. Many signals are now known to work together.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Books choose different examples. Langman’s first chapter uses SHH. Larsen uses retinoic acid in its signalling chapter and SHH for the neural tube. Moore lists retinoic acid, the TGF-β family, hedgehog and WNT.",
+   "cite": "E01.05 · R10 ch21 p488, R11 ch4 p112, R11 ch5 p161",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "SHH does not act alone in the neural tube. TGF-β proteins form a second gradient, from the dorsal side.",
+   "cite": "E18.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Langman names no animal for this. Larsen says that the work showing SHH to be the notochord’s signal was done mainly in chick and mouse embryos.",
+   "cite": "E18.01 · R11 ch4 p112",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.morphogen",
+   "E.t.sonic-hedgehog"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Any signal between cells is a morphogen.",
+   "right": "A morphogen forms a gradient, and its amount decides what cells become.",
+   "cite": "E01.05, E01.06",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where is the level of a morphogen highest?",
+   "options": [
+    "Far from the cells that make it",
+    "Halfway along its path",
+    "Inside the blood vessels",
+    "Close to the cells that make it"
+   ],
+   "answer": 3,
+   "why": "It gets weaker as it spreads.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In the early spinal cord, where is the morphogen SHH highest?",
+   "options": [
+    "At the front",
+    "At the back",
+    "At the two sides",
+    "Halfway from front to back"
+   ],
+   "answer": 0,
+   "why": "Its level falls toward the back.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "When is a signal between cells called a morphogen?",
+   "options": [
+    "Always, whatever the signal does",
+    "Only when different amounts give different cell types",
+    "Only when every amount gives the same cell type",
+    "Only when it acts on cells that are touching"
+   ],
+   "answer": 1,
+   "why": "Passing between cells is not enough to earn the name.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "adult": "The nerve cells that move your muscles got their type partly from how much SHH reached them [f5].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is a morphogen?",
+   "a": "A released signal that forms a gradient [f1]; its amount tells cells what to become [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Where in the early spinal cord is the signal SHH (sonic hedgehog) highest?",
+   "a": "At the front, the ventral side [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "What is a morphogen gradient?",
+   "a": "A level that falls with distance from the cells that make the signal [f1]."
+  }
+ ],
+ "shows_up": [
+  "E01.05.01",
+  "E06.01.01",
+  "E12.02.02",
+  "E18.01.07"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Minor: TGF-beta and WNT never spelled out; SHH is."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

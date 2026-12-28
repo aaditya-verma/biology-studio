@@ -1,0 +1,341 @@
+{
+ "spec": 1,
+ "id": "E13.06.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Building walls inside the heart",
+ "tier": "A",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe the two ways in which the heart builds its inner walls."
+ },
+ "body": {
+  "general": "How do you divide a beating tube into rooms? The heart builds its main inner walls between days 27 and 37 after fertilization, in two ways [f1]. In one, soft swellings called cushions grow from opposite sides until they meet and fuse [f2]. In the other, two rooms bulge out while the strip of wall between them stays behind and becomes a ridge [f7]. This ridge never closes the space completely: a narrow gap stays [f8]. Tissue from nearby usually fills the gap later [f9].",
+  "mbbs": "The main septa (walls) form between days 27 and 37, while the embryo grows from 5 mm to about 16–17 mm [f1]. In one method, two tissue masses grow toward each other until they fuse, or one mass grows across alone [f2,f3]. These masses, the endocardial cushions, start as extracellular matrix that swells under the inner lining [f4]. Cells then move in: from the lining in the atrioventricular canal, and from the neural crest in the outflow tract [f5]. Cushions help to form the atrial septum, the membranous part of the ventricular septum, the atrioventricular canals and valves, and the aortic and pulmonary channels [f6]. The other method uses no cushions [f7]. A narrow strip of wall stops growing while both sides expand, and the ridge between them never divides the space completely [f7,f8]. Nearby tissue usually closes the gap that is left [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The main walls (septa) form between days 27 and 37, while the embryo grows from 5 mm to about 16–17 mm.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "In one method, two tissue masses grow toward each other until they fuse and divide the channel in two.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "One mass can also grow across alone, until it reaches the other side.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Endocardial cushions start where extracellular matrix builds up under the inner lining and pushes it into the tube.",
+   "cite": "E13.06 · R11 ch12 p360",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Cells then move into the cushions: from the lining in the atrioventricular canal, and from the neural crest in the outflow tract.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Cushions help to form the atrial septum, the membranous part of the ventricular septum, the atrioventricular canals and valves, and the aortic and pulmonary channels.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In the other method, with no cushions, a narrow strip of wall stops growing while both sides expand. A ridge is left between them.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "A wall made this way never divides the space completely; a narrow gap stays.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Tissue from nearby usually closes the gap later.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Because cushions sit in key places, a fault in them can cause holes in the atrial or ventricular walls and defects of the great vessels.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the days. Langman has days 27 to 37, and Larsen has the main events on days 28 to 37, but finishes the last wall in week 8. Moore runs from the middle of week 4 to the end of week 8.",
+   "cite": "E13.06 · R10 ch13 p293, R11 ch12 p338, R11 ch12 p360",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the cells. For the canal cushions, Langman and Larsen name the lining, and Moore adds neural crest. For the outflow cushions, Langman names neural crest, Moore mainly neural crest, and Larsen both neural crest and the lining.",
+   "cite": "E13.06 · R10 ch13 p293, R10 ch13 p300, R11 ch12 p361",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "In a 3D study of 12 human embryos, the heart’s walls are finished in weeks 7 and 8. That study uses a newer age scale, so its days run later than the book’s.",
+   "cite": "· R05en",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.endocardial-cushions"
+  ],
+  "known": [
+   "E.t.neural-crest-cells"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Every wall in the heart grows across until it closes the space by itself.",
+   "right": "A ridge left between two bulging rooms always leaves a narrow gap. Tissue from nearby usually has to close it.",
+   "cite": "E13.06",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How do two cushions make a wall?",
+   "options": [
+    "They grow until they meet and fuse",
+    "They shrink and leave a ridge",
+    "They push the tube wall outward",
+    "They stay apart and turn hard"
+   ],
+   "answer": 0,
+   "why": "They start on opposite sides of the tube.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Two rooms bulge out beside a strip of wall. How much of the space does the ridge between them close?",
+   "options": [
+    "All of it",
+    "None of it",
+    "Most of it, but a narrow gap stays",
+    "All of it at first, then it opens again"
+   ],
+   "answer": 2,
+   "why": "The ridge is only what the bulging rooms leave behind.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A ridge between two bulging rooms leaves a narrow gap. What usually fills it later?",
+   "options": [
+    "More growth of the ridge itself",
+    "Blood that sets hard",
+    "Muscle from the body wall",
+    "Tissue from nearby"
+   ],
+   "answer": 3,
+   "why": "The heart finishes this wall with help from its neighbours.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "These walls become the septa between the adult heart’s left and right rooms [f1,f6].",
+ "clinical": "Cushions sit in key places, so a fault in them can cause more than one kind of heart defect [f10]. Examples are holes in the walls between the rooms, and defects of the great vessels [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Between which days do the heart’s main walls form?",
+   "a": "Between days 27 and 37 after fertilization [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "How do two soft swellings, the endocardial cushions, divide a channel in the early heart?",
+   "a": "They grow toward each other until they fuse [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "What is left when a heart wall forms between two bulging rooms?",
+   "a": "A narrow gap, usually closed later by nearby tissue [f8,f9]."
+  }
+ ],
+ "shows_up": [
+  "E13.06.02",
+  "E13.06.04",
+  "E13.06.05",
+  "E13.06.06",
+  "E13.06.03"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. R05en and R05es read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Nice-to-have: MBBS cushion-list sentence is 25 words, hard by ear; the map name 'AV canal and valves' under Needs/Unlocks is not spelled out. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass, with suggestions",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass, with suggestions",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

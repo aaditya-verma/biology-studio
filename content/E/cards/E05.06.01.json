@@ -1,0 +1,378 @@
+{
+ "spec": 1,
+ "id": "E05.06.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "From primary to tertiary villi",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how the villi of the early placenta change during week 3."
+ },
+ "body": {
+  "general": "How do villi, tiny finger-like growths of the early placenta, get blood vessels? Each starts with a core of cytotrophoblast cells under a fused layer, the syncytium: a primary villus [f1]. Then vessel-making mesoderm grows in: a secondary villus [f2,f3]. By the end of week 3 it holds blood vessels: a tertiary villus [f3]. They join the embryo's vessels through the connecting stalk, its link to the placenta [f4]. The mother's blood stays outside the villi [f7]. Once the heart starts beating, around the end of week 3, the villi can supply food and oxygen [f5].",
+  "mbbs": "By the start of week 3 the trophoblast has primary villi: a cytotrophoblast core covered by syncytium [f1]. Extraembryonic mesoderm then penetrates the core and grows toward the decidua, making a secondary villus [f2]. From outside in, its layers are syncytium, cytotrophoblast and mesoderm [f6]. By the end of week 3, core mesoderm has formed blood cells and small vessels, making a tertiary (definitive placental) villus [f3]. Its capillaries link to vessels of the chorionic plate, where the villi are rooted [f4]. Through the connecting stalk, the embryo's link to the placenta, they reach the embryo [f4]. Once the heart starts beating, around the end of week 3, the villi can supply nutrients and oxygen [f5]. The mother's blood stays in the spaces around the villi [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "By the start of week 3 the trophoblast has primary villi: a core of cytotrophoblast covered by a fused layer, the syncytium.",
+   "cite": "E05.06",
+   "mark": "✔",
+   "where": "main",
+   "note": "R06 already sees mesoderm in some villi at CS6 (f9), as the book's day-13 figure does"
+  },
+  {
+   "id": "f2",
+   "text": "Mesoderm from the chorionic plate grows into the core of the primary villus, toward the decidua, and turns it into a secondary villus.",
+   "cite": "E05.06 · R06 CS6, R10 ch4 p63, R11 ch2 p60",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "By the end of week 3 blood cells and small vessels have formed in the core: the villus is now tertiary.",
+   "cite": "E05.06 · R06 CS8, R10 ch4 p66, R11 ch2 p60",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R06: vessels in chorion and villi by CS8 (~18 d); some villi have them from CS6"
+  },
+  {
+   "id": "f4",
+   "text": "Villus capillaries link to vessels of the chorionic plate, where the villi are rooted, and through the connecting stalk to the embryo's own vessels.",
+   "cite": "E05.06 · R10 ch4 p63",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "So once the heart starts beating, around the end of week 3, the villi are ready to supply the embryo with nutrients and oxygen.",
+   "cite": "E05.06, E13.07",
+   "mark": "✔",
+   "where": "main",
+   "note": "Owner wording, 26 Dec 2026 (DSK.q-SIBEAT): E13.07 has the first beat at about day 21, E05.06 only in week 4. E13.00.01 f7 lists the books"
+  },
+  {
+   "id": "f6",
+   "text": "From outside in, a secondary villus has a layer of syncytium, a layer of cytotrophoblast and a core of mesoderm.",
+   "cite": "E05.06 Fig 5.11",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The mother's blood flows in the spaces around the villi, not inside them.",
+   "cite": "E05.06 Fig 5.13",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "The villi on the side facing the decidua basalis go on to form the fetal part of the placenta, the chorion frondosum.",
+   "cite": "E08.03, E08.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Villi first appear at stage 6, around day 13.",
+   "cite": "E04.04, E05.06 Fig 5.10 · R06 CS6",
+   "mark": "✔✔",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "In stage 6 human embryos (about day 13) mesoderm already reaches into the villi, and some villi have vessels.",
+   "cite": "· R06 CS6",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.cytotrophoblast",
+   "E.t.syncytiotrophoblast",
+   "E.t.connecting-stalk"
+  ],
+  "known": [
+   "E.t.mesoderm",
+   "E.t.trophoblast"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Primary, secondary and tertiary villi are three different sets of villi.",
+   "right": "They are three stages of the same villus as its core changes.",
+   "cite": "E05.06",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The vessels inside a villus carry the mother's blood.",
+   "right": "They belong to the embryo's side; the mother's blood flows in the spaces around the villi.",
+   "cite": "E05.06",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What makes a villus secondary?",
+   "options": [
+    "Mesoderm in its core",
+    "Vessels in its core",
+    "A second branch at its tip"
+   ],
+   "answer": 0,
+   "why": "Mesoderm growing into the core is the change that defines the secondary stage.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Whose blood flows inside the vessels of a tertiary villus?",
+   "options": [
+    "The mother's",
+    "The embryo's",
+    "A mix of both"
+   ],
+   "answer": 1,
+   "why": "The villus vessels link to the embryo's own; the mother's blood stays in the spaces outside.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "prompt": "Put these stages in order.",
+   "options": [
+    "A cytotrophoblast core under syncytium",
+    "Mesoderm grows into the core",
+    "Capillaries form in the core",
+    "Capillaries link up through the connecting stalk"
+   ],
+   "why": "One villus passes through all the stages: cell core, mesoderm core, then vessels that link to the embryo.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is a primary villus made of?",
+   "a": "A core of cytotrophoblast covered by syncytium [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What turns a secondary villus into a tertiary one?",
+   "a": "Blood vessels form in its mesoderm core [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Whose vessels do the villus capillaries join?",
+   "a": "The embryo's own, through the connecting stalk, its link to the placenta [f4]."
+  }
+ ],
+ "shows_up": [
+  "E05.06.02",
+  "E05.06.03",
+  "E08.02.01",
+  "E08.04.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3A cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent A (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f10": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "adult": "ok"
+   },
+   "notes": "Round 2: re-read the changed General, last MBBS sentence, r3 and q3 option 4 against Langman 14e printed pp 68-70 (E05.06, Figs 5.10-5.13 captions), then the whole card once. Facts, cites and marks are unchanged since round 1, where they were checked against Langman, Moore ch4, Larsen ch2 and R06 stages 6 and 8. Not checked: figure artwork; the owner approval itself."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read the whole card, Checks first from prompts and options alone, against card-spec §2, §3, §5, §7, RULES B, D, H and D-174. General now explains the connecting stalk (90 words), r3 needs nothing else, MBBS states what q2 tests, q3 no longer states q2's answer. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and names of the shows_up cards (map.json), not in the folder; shows_up judged from chapter and section."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). The order question has up and down buttons on each row; its state after an answer is not in the render. No flags on the text."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 + §3 (C3A, not committed: held until after GATE)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail (round 1)",
+   "by": "Research librarian · C3A G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail (round 1)",
+   "by": "Learning designer · C3A G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (round 1 text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes applied; passes cleared (G-A11y)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci + G-Learn pass (round 2); then small wording edits, passes cleared",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (round 2 + delta)",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (round 2 + delta)",
+   "by": "Learning designer · C3A G-Learn reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "status stays draft; held uncommitted until after GATE (owner, 22 Dec 2026)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f2: approved wording (XR11B2.q3 = A), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn fail",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent A"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn fixes: General and r3 explain the connecting stalk; MBBS says where the mother’s blood stays; q3 option 4 shorter; passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent A (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ],
+ "adult": "The villi facing the deeper uterine wall keep growing and become the baby's side of the placenta [f10]."
+}

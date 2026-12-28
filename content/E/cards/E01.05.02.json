@@ -1,0 +1,404 @@
+{
+ "spec": 1,
+ "id": "E01.05.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "WNT signalling",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how a WNT signal helps to shape a tissue."
+ },
+ "body": {
+  "general": "How can a sheet of cells change its shape? WNT signals can guide it [f4,f6]. WNTs are proteins that cells release [f1]. They attach to receptors called Frizzled [f1]. One WNT route, planar cell polarity (PCP), organises cells within a sheet [f4]. The cells slot in between each other [f7]. The sheet becomes narrower and longer, which is called convergent extension [f5]. The neural plate, the start of the brain and spinal cord, does this as it forms the neural tube [f8]. In mice with faulty PCP genes, this tube may stay open [f10].",
+  "mbbs": "WNT genes are related to the fly gene wingless [f2]. WNT proteins bind receptors of the Frizzled family [f1]. They help to pattern the limbs, midbrain, somites and urogenital system [f3]. The planar cell polarity (PCP) pathway is a noncanonical WNT pathway [f4]. It reorganises cells within the plane of a sheet and drives convergent extension [f4,f6]. The cells change shape, move and intercalate, so the tissue narrows and lengthens [f5,f7]. This happens in the neural plate and along the body axis during gastrulation [f8,f9]. Frizzled, Celsr and Vangl act through Dishevelled to change the cytoskeleton [f11]. In mice, mutations in PCP genes cause neural tube defects [f10]. VANGL mutations are linked to these defects in humans [f12]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "WNTs are signal proteins that cells release. Their receptors belong to the Frizzled family.",
+   "cite": "E01.04 · R11 ch5 p155",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "WNT genes are related to a fly gene called wingless.",
+   "cite": "E01.04 · R10 ch21 p492, R11 ch5 p155",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "WNTs help to pattern the limbs and the midbrain. They also help somites and the urogenital organs to form.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "One WNT route is the planar cell polarity (PCP) pathway. It organises cells within the flat plane of a sheet.",
+   "cite": "E01.05 · R11 ch4 p111",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "In convergent extension, a tissue becomes narrower and longer.",
+   "cite": "E01.05 · R11 ch3 p80",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The PCP pathway controls convergent extension.",
+   "cite": "E01.05 · R11 ch4 p111",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In convergent extension, cells change shape, move and slot in between their neighbours.",
+   "cite": "E01.05 · R11 ch4 p110",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The neural plate narrows and lengthens in this way as the neural tube forms.",
+   "cite": "E01.05 · R11 ch4 p107",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The body axis also lengthens in this way during gastrulation.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "In mice, faulty PCP genes cause neural tube defects. When the mouse gene Vangl2 is faulty, the tube can stay open along the hindbrain and spinal cord.",
+   "cite": "E01.05 · R05nq",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "In the PCP pathway, Frizzled works with two other membrane proteins, Celsr and Vangl. They act through a protein called Dishevelled, which leads to changes in the cell’s skeleton.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "In people, some neural tube defects are linked to changes in VANGL genes.",
+   "cite": "E01.05, E06.01 CC · R05w",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f17",
+   "text": "In a neural tube defect, the neural tube does not close fully.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "Moore and Larsen describe another WNT route. WNT stops β-catenin from being broken down, so it builds up, enters the nucleus and switches genes on. Langman’s Chapter 1 covers only the PCP route.",
+   "cite": "· R10 ch21 p492, R11 ch5 p155",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books count WNT genes differently. Langman says at least 15; Moore and Larsen say 19.",
+   "cite": "E01.04 · R10 ch21 p492, R11 ch5 p155",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Larsen says that cell division helps too. In birds and mammals, dividing cells may do about half of the work when the notochord lengthens.",
+   "cite": "· R11 ch3 p87",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books describe the neural plate differently. Langman and Larsen say that it narrows as it lengthens. Moore says that it broadens as the notochord grows longer.",
+   "cite": "E01.05 · R10 ch4 p59, R11 ch4 p107",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.ligand",
+   "E.t.paracrine-signaling"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "A tissue can only get longer by making more cells.",
+   "right": "It can also get longer when its cells slot in between each other. It becomes narrower as it does so.",
+   "cite": "E01.05",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A sheet of cells gets longer. Must it have made new cells?",
+   "options": [
+    "Yes, a sheet has no other way to get longer",
+    "Yes, cells in a sheet cannot change places",
+    "No, its cells may have slotted between each other",
+    "No, its cells may all have joined into one"
+   ],
+   "answer": 2,
+   "why": "Cells can change places without changing in number.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In convergent extension, a sheet gets longer as its cells slot in between each other. What happens to its width?",
+   "options": [
+    "It becomes narrower",
+    "It becomes wider",
+    "It stays the same"
+   ],
+   "answer": 0,
+   "why": "The cells move in toward the middle.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A mouse embryo has faulty genes for the PCP route of WNT. What may go wrong?",
+   "options": [
+    "The neural plate may become too long",
+    "The neural plate may turn into muscle",
+    "The neural tube may close too early",
+    "The neural tube may stay open"
+   ],
+   "answer": 3,
+   "why": "The plate cannot take its proper shape first.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Your brain and spinal cord began as a flat sheet of cells that became narrower and longer [f8].",
+ "clinical": "In a neural tube defect, the tube does not close fully [f17]. Some of these defects are linked to changes in VANGL genes, which belong to the PCP route [f11,f12].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is convergent extension?",
+   "a": "A tissue becomes narrower and longer [f5] as its cells slot in between each other [f7]."
+  },
+  {
+   "id": "r2",
+   "q": "Which receptors do WNTs attach to?",
+   "a": "Receptors of the Frizzled family [f1]."
+  },
+  {
+   "id": "r3",
+   "q": "Where in the early nervous system does convergent extension happen?",
+   "a": "In the neural plate, as the neural tube forms [f8]."
+  }
+ ],
+ "shows_up": [
+  "E05.01.01",
+  "E06.01.02",
+  "E06.01.07"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read the changed line, Checks, misconceptions and Remember prompts again; the bodies were read whole in round 1 and only re-counted by script now (log: text unchanged). f13 (no mark) names Moore and Larsen; nothing tested needs it. Checks come one at a time, so q2's prompt cannot answer q1. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and names of the shows_up cards (map.json), not in the folder; shows_up judged from chapter and section."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.general.9": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f17": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Round 2. Re-read f13 against Moore p492, Larsen p155 and Langman PDF p27-29: right, on Moore and Larsen alone, null mark, no taught line needs it. Compared the card with the round 1 text: only f13 changed, so the other lines keep my round 1 reading. R05nq, R05w by registry row only. Not checked: drawings (OCR text and captions only) and section numbers against the index (not in the folder)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, mcq, mcq (option buttons; up and down buttons for order). Zoomed on the MBBS text: widest lines and the last fact number fit. Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen. Nothing to fix in the card."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f15: no mark (D-174), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci fail",
+   "by": "Research librarian · K1 G-Sci reviewer agent B"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f13: no mark (D-174, G-Sci); text unchanged, passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

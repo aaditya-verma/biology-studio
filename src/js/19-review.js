@@ -199,7 +199,7 @@ function rvBodyHtml(card,text){
 function rvCardHtml(card,lv){const E=STR.rv,src=CD.src||{},secN=src.sections||{};
   const reg=Object.fromEntries((src.registry||[]).map(r=>[r.id,r]));
   const secOf=c=>{try{const p=parseCite(c);return p.sections.map(x=>`${STR.rv.secOf(x.sec||x.ch)}${secN[x.sec||x.ch]?' “'+secN[x.sec||x.ch]+'”':''}`).concat(p.sources.map(x=>reg[x.id]?reg[x.id].name:x.id)).join(' · ');}catch(_){return c;}};   // sources by name, not id (G-Learn)
-  const mk=f=>`<span class="rv-mk"><b>${esc(f.mark)}</b> ${esc(E.marks[f.mark]||'')}</span>`;
+  const mk=f=>f.mark?` · <span class="rv-mk"><b>${esc(f.mark)}</b> ${esc(E.marks[f.mark]||'')}</span>`:'';
   const levels=Object.keys(card.body).filter(k=>E.levels[k]);
   const ck=q=>{let a='';if(q.type==='mcq')a=`<ol class="rv-opts" type="A">${q.options.map((o,i)=>`<li${i===q.answer?' class="rv-ok"':''}>${esc(o)}${i===q.answer?` <b>✓ ${esc(E.qRight)}</b>`:''}</li>`).join('')}</ol>`;
     else if(q.type==='order')a=`<p class="xs"><b>${esc(E.qOrder)}:</b></p><ol class="rv-opts">${q.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`;
@@ -209,7 +209,7 @@ function rvCardHtml(card,lv){const E=STR.rv,src=CD.src||{},secN=src.sections||{}
    <section class="rv-sec" id="rvs-body"><h2 class="rv-h">${esc(E.bodyT)}</h2>
      ${levels.length>1?`<div class="row"><span class="sm mut">${esc(E.readFor)}</span><div class="seg" role="group" aria-label="${esc(E.readFor)}">${levels.map(l=>`<button type="button" data-rvlv="${l}" aria-current="${l===lv}">${esc(E.levels[l])}</button>`).join('')}</div></div>`:''}
      <p class="rv-body">${rvBodyHtml(card,card.body[lv]||'')}</p></section>
-   <section class="rv-sec" id="rvs-facts"><h2 class="rv-h">${esc(E.factsT)}</h2><ol class="rv-facts">${card.facts.map(f=>`<li value="${esc(f.id.slice(1))}"><span>${esc(f.text)}</span><span class="xs mut rv-src">${esc(secOf(f.cite))} · ${mk(f)}</span></li>`).join('')}</ol></section>
+   <section class="rv-sec" id="rvs-facts"><h2 class="rv-h">${esc(E.factsT)}</h2><ol class="rv-facts">${card.facts.map(f=>`<li value="${esc(f.id.slice(1))}"><span>${esc(f.text)}</span><span class="xs mut rv-src">${esc(secOf(f.cite))}${mk(f)}</span></li>`).join('')}</ol></section>
    ${card.misconceptions&&card.misconceptions.length?`<section class="rv-sec" id="rvs-mis"><h2 class="rv-h">${esc(E.misT)}</h2><ul class="rv-mis">${card.misconceptions.map(m=>`<li><p><span class="bad">✗ ${esc(E.wrongL)}</span> ${esc(m.wrong)}</p><p><span class="good">✓ ${esc(E.rightL)}</span> ${esc(m.right)}</p></li>`).join('')}</ul></section>`:''}
    ${card.adult?`<section class="rv-sec" id="rvs-adult"><h2 class="rv-h">${esc(E.adultT)}</h2><p>${rvBodyHtml(card,card.adult)}</p></section>`:''}
    ${card.clinical?`<section class="rv-sec" id="rvs-clin"><h2 class="rv-h">${esc(E.clinT)}</h2><p>${rvBodyHtml(card,typeof card.clinical==='string'?card.clinical:card.clinical.text||'')}</p></section>`:''}

@@ -1,0 +1,364 @@
+{
+ "spec": 1,
+ "id": "E13.06.05",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "One outflow, two great arteries",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the heart’s single outflow is divided into two great arteries."
+ },
+ "body": {
+  "general": "How does the outflow, the one tube leaving the heart, become two arteries? In week 5, two ridges grow inside it, from opposite walls [f1]. They twist around each other, then fuse into a spiral wall [f2,f3]. It parts the aorta (to the body) from the pulmonary trunk (to the lungs) [f3]. Lower ridges join this wall [f4]. Now the right ventricle, a pumping room, pumps only into the pulmonary trunk, the left only into the aorta [f5]. Neural crest cells, from the edge of the future brain, help build the ridges [f6].",
+  "mbbs": "In week 5 a pair of ridges grows from opposite walls of the truncus arteriosus [f1]. They lengthen toward the aortic sac in a spiral, each winding round the other [f2]. They fuse into the spiral aorticopulmonary septum, which gives the aorta and the pulmonary trunk a channel each [f3]. Matching ridges in the conus cordis fuse and join this septum [f4]. They divide the conus into the outflow tracts of the right ventricle (anterolateral) and the left ventricle (posteromedial) [f5]. Neural crest cells from the hindbrain region pass through pharyngeal arches 3, 4 and 6 and help build the ridges [f6]. The secondary heart field regulates these cells through NOTCH signals [f7]. Three small swellings in each channel hollow out into the semilunar valves [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "In week 5 a pair of ridges grows from opposite walls of the outflow (truncus arteriosus).",
+   "cite": "E13.06 · R11 ch12 p373",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The ridges lengthen toward the aortic sac in a spiral, each winding round the other.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The ridges fuse into the spiral aorticopulmonary septum. It divides the truncus into a channel for the aorta and one for the pulmonary trunk.",
+   "cite": "E13.06 · R10 ch13 p300",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Matching ridges in the conus cordis fuse with each other and join this septum.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "They divide the conus into two outflow tracts. The anterolateral one leads from the right ventricle to the pulmonary trunk, the posteromedial one from the left ventricle to the aorta.",
+   "cite": "E13.06, E13.06 Fig 13.29",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Neural crest cells from the hindbrain region pass through pharyngeal arches 3, 4 and 6 to the outflow and help build the ridges.",
+   "cite": "E13.06 · R11 ch12 p376",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The secondary heart field regulates these crest cells through NOTCH signals.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Three small swellings in each channel hollow out and become the semilunar valves.",
+   "cite": "E13.06 · R10 ch13 p300",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The aorta and the pulmonary artery wind around each other in a spiral.",
+   "cite": "E13.01 · R10 ch13 p300",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Neural crest also helps build the face, so faults of the face and the heart are often seen in the same person.",
+   "cite": "E13.06, E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on what makes the ridges twist. Langman points to the embryo’s left–right signals. Moore says the stream of blood from the ventricles is part of the cause. Larsen points in part to turning forces from the looping of the heart.",
+   "cite": "E13.01, E13.09 · R10 ch13 p300, R11 ch12 p371",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the timing. Langman shows the lower wall complete at the end of week 7, but its section on arteries has the outflow divided by day 29. Moore draws the septum at week 6. Larsen has the lower end meet the ventricles’ wall by week 9 in a caption. Its text has that wall finished between weeks 5 and 8, and its time line puts the full split after week 7.",
+   "cite": "E13.06 Fig 13.29, E13.08 · R10 ch13 p305, R11 ch12 p338, R11 ch12 p371, R11 ch12 p373",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on the cells of the semilunar valves. Langman and Moore say neural crest adds to them. Larsen reports mouse studies in which the leaflets come from the heart’s lining.",
+   "cite": "E13.06 · R10 ch13 p300, R11 ch12 p375",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "In a 3D study of 12 human embryos, the outflow was rebuilt in week 7, and the spiral passed on to the two great arteries.",
+   "cite": "· R05en",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on the order of fusing. Larsen has the ridges fuse from the far end back toward the heart, after a wedge of tissue grows in from the aortic sac. Langman gives no such order; its lower ridges grow up to join the upper wall.",
+   "cite": "E13.06 · R11 ch12 p371",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.truncus-arteriosus",
+   "E.t.conus-cordis",
+   "E.t.neural-crest-cells",
+   "E.t.secondary-heart-field-shf"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The wall that divides the outflow runs straight from one end to the other.",
+   "right": "It is a spiral, because the two ridges twist around each other as they grow. So the two great arteries wind around each other too.",
+   "cite": "E13.06, E13.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What do the two ridges do as they grow along the outflow?",
+   "options": [
+    "They run straight, side by side",
+    "They twist around each other",
+    "They pull the tube into a loop",
+    "They split into many small ones"
+   ],
+   "answer": 1,
+   "why": "The wall they form keeps this shape.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where do the travelling cells that help build the ridges come from?",
+   "options": [
+    "The tips of the future limbs",
+    "The wall of the future bladder",
+    "The edge of the future brain",
+    "The inside of the placenta"
+   ],
+   "answer": 2,
+   "why": "These neural crest cells also help to build the face.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The outflow is fully divided. Where does the right ventricle now send its blood?",
+   "options": [
+    "Into the aorta",
+    "Into the left ventricle",
+    "Back into the veins",
+    "Into the pulmonary trunk"
+   ],
+   "answer": 3,
+   "why": "Each pumping room now has its own way out.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The spiral is still there in the adult: the aorta and the pulmonary artery (which starts as the trunk) wind around each other [f9].",
+ "clinical": "Neural crest also helps build the face, so faults of the face and the heart are often seen in the same person [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What shape is the wall that divides the heart’s outflow?",
+   "a": "A spiral, because its two ridges twist around each other [f2,f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Which two arteries form when the heart’s single outflow is divided?",
+   "a": "The aorta and the pulmonary trunk [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which travelling cells help build the ridges in the heart’s outflow?",
+   "a": "Neural crest cells, from the edge of the future brain [f6]."
+  }
+ ],
+ "shows_up": [
+  "E13.06.07",
+  "E13.06.06",
+  "E13.06.08",
+  "E06.01.04",
+  "E13.08.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary studies (R05xx) read as PubMed abstracts. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Nice-to-have: map name 'VSD, tetralogy, transposition, truncus' under Unlocks is not spelled out there. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology flagged",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci round 2: one general line, reworded in round 2, was wrong before birth; fixed and confirmed",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

@@ -1,17 +1,26 @@
 {
  "note": "Broken copies of the base card; each must raise its code (python: check.py --selftest; app: --parity runs the same cases). EDIT: add a case per new rule; `not` = a code the case must not raise (a good locator on a line broken in another way).",
  "base": "E05.01.01",
- "registry": {
-  "row": "| R05zz | *Test atlas* (Someone A; 1975) · species mouse, frog · url https://example.org/a_b_c.php | Test row | facts only |",
-  "expect": {
-   "url": "https://example.org/a_b_c.php",
-   "species": [
-    "mouse",
-    "frog"
-   ],
-   "title": "Test atlas."
+ "registry": [
+  {
+   "row": "| R05zz | *Test atlas* (Someone A; 1975) · species mouse, frog · url https://example.org/a_b_c.php | Test row | facts only |",
+   "expect": {
+    "url": "https://example.org/a_b_c.php",
+    "species": [
+     "mouse",
+     "frog"
+    ],
+    "title": "Test atlas."
+   }
+  },
+  {
+   "row": "| R05zy | Someone B. Test paper. *J Test* 2020;1:1–2. doi:10.1007/978-1-000-00000-0_1 · PMID 1 | Test row | facts only |",
+   "expect": {
+    "doi": "10.1007/978-1-000-00000-0_1",
+    "url": "https://doi.org/10.1007/978-1-000-00000-0_1"
+   }
   }
- },
+ ],
  "cases": [
   {
    "name": "verb not allowed",
@@ -1526,6 +1535,119 @@
     }
    },
    "expect": "E-drill"
+  },
+  {
+   "name": "no mark on a main fact (CB10BK)",
+   "set": {
+    "facts.8": {
+     "id": "f9",
+     "text": "Moore says that the streak fades.",
+     "cite": "· R10 ch4 p54",
+     "mark": null,
+     "where": "main"
+    }
+   },
+   "expect": "E-mark",
+   "not": "E-cite"
+  },
+  {
+   "name": "no mark, book not named (CB10BK)",
+   "set": {
+    "facts.8": {
+     "id": "f9",
+     "text": "The streak fades.",
+     "cite": "· R10 ch4 p54",
+     "mark": null,
+     "where": "more"
+    }
+   },
+   "expect": "E-mark",
+   "not": "E-cite"
+  },
+  {
+   "name": "no mark, with a Langman section (CB10BK)",
+   "set": {
+    "facts.8": {
+     "id": "f9",
+     "text": "Moore says that the streak fades.",
+     "cite": "E05.01 · R10 ch4 p54",
+     "mark": null,
+     "where": "more"
+    }
+   },
+   "expect": "E-mark",
+   "not": "E-cite"
+  },
+  {
+   "name": "no mark, with a Tier 1 source (CB10BK)",
+   "set": {
+    "facts.8": {
+     "id": "f9",
+     "text": "Moore says that the streak fades.",
+     "cite": "· R10 ch4 p54, R05b",
+     "mark": null,
+     "where": "more"
+    }
+   },
+   "expect": "E-mark",
+   "not": "E-cite"
+  },
+  {
+   "name": "mark key missing, not null (CB10BK)",
+   "expect": "E-mark",
+   "set": {
+    "facts.8": {
+     "id": "f9",
+     "text": "Moore says that the streak fades.",
+     "cite": "· R10 ch4 p54",
+     "where": "more"
+    }
+   },
+   "not": "E-cite"
+  },
+  {
+   "name": "no mark on a disputed line (CB10BK)",
+   "set": {
+    "facts.8": {
+     "id": "f9",
+     "text": "Moore says that the streak fades.",
+     "cite": "· R10 ch4 p54",
+     "where": "more",
+     "mark": null,
+     "decision": "D-124"
+    }
+   },
+   "expect": "E-mark",
+   "not": "E-cite"
+  },
+  {
+   "name": "no mark, a Langman section after the source (CB10BK)",
+   "set": {
+    "facts.8": {
+     "id": "f9",
+     "text": "Moore says that the streak fades.",
+     "cite": "· R10 ch4 p54, E05.02",
+     "where": "more",
+     "mark": null
+    }
+   },
+   "expect": "E-mark",
+   "not": "E-cite"
+  },
+  {
+   "name": "no mark, all right: only the broken verb is raised (CB10BK)",
+   "set": {
+    "facts.8": {
+     "id": "f9",
+     "text": "Moore says that the streak fades.",
+     "cite": "· R10 ch4 p54",
+     "mark": null,
+     "where": "more"
+    },
+    "objective.verb": "know"
+   },
+   "expect": "E-objective",
+   "not": "E-mark"
   }
  ]
 }

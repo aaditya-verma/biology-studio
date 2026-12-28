@@ -1,0 +1,350 @@
+{
+ "spec": 1,
+ "id": "E13.02.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The parts of the heart tube",
+ "tier": "A",
+ "objective": {
+  "verb": "relate",
+  "text": "Relate the parts of the heart tube, in the order blood meets them, to the adult heart."
+ },
+ "body": {
+  "general": "At which end does blood enter the heart tube? The tail end, where veins fill the sinus venosus [f2]. Blood then flows through the common atrium (receiving room), the early ventricle (pumping room) and the bulbus cordis, into the aortic sac and the arteries [f3]. These parts do not match the adult heart’s rooms one to one [f4,f5]. The early ventricle becomes the left ventricle [f4]. The rough-walled part of the right ventricle comes from the start of the bulbus [f5]. The far end of the bulbus becomes the roots of the two great arteries [f7].",
+  "mbbs": "As the tube loops, swellings appear along it, with narrow places between them [f1]. Veins empty into the sinus venosus at the caudal end [f2]. Blood passes on through the common atrium, the narrow atrioventricular canal, the primitive ventricle and the bulbus cordis to the aortic sac [f3]. The primitive ventricle becomes the left ventricle [f4]. The bulbus has three parts [f5,f6,f7]. Its proximal third becomes the trabeculated (rough) part of the right ventricle [f5]. The middle part, the conus cordis, becomes the outflow tracts of both ventricles [f6]. The distal part, the truncus arteriosus, becomes the roots of the aorta and pulmonary artery, and the first stretch of each [f7]. The narrow place between ventricle and bulbus is the primary interventricular foramen [f8]. The secondary heart field adds cells at both ends of the tube [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "As the heart tube loops, swellings appear along it, with narrow places between them.",
+   "cite": "E13.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Veins empty into the sinus venosus, at the caudal end of the tube.",
+   "cite": "E13.02, E13.05 · R11 ch12 p346",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Blood passes from the sinus venosus to the common atrium, the atrioventricular canal, the primitive ventricle and the bulbus cordis, then to the aortic sac.",
+   "cite": "E13.03, E13.05 · R10 ch13 p293",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The primitive ventricle becomes the left ventricle.",
+   "cite": "E13.03 · R11 ch12 p346",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The proximal third of the bulbus cordis becomes the trabeculated (rough) part of the right ventricle.",
+   "cite": "E13.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The middle part of the bulbus, the conus cordis, becomes the outflow tracts of both ventricles.",
+   "cite": "E13.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The truncus arteriosus, at the far end of the bulbus, becomes the roots of the aorta and pulmonary artery, and the first stretch of each.",
+   "cite": "E13.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The narrow place between the primitive ventricle and the bulbus is the primary interventricular foramen.",
+   "cite": "E13.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The secondary heart field adds cells at both ends of the tube.",
+   "cite": "E13.01 · R11 ch12 p348",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on the word bulbus. In Langman it includes the conus and truncus. Moore does the same on one page, but elsewhere names the truncus separately. Larsen uses it only for the future right ventricle and calls the rest the outflow tract.",
+   "cite": "E13.03 · R10 ch13 p291, R10 ch13 p300, R11 ch12 p346",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the ventricles. Langman and Larsen build the right one, or much of it, from the bulbus. Moore describes a ventricle divided by a ridge that rises from its floor, and takes only the outlet of the right one from the bulbus.",
+   "cite": "E13.03 · R10 ch13 p298, R10 ch13 p300, R11 ch12 p346",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "In a 3D study of 12 human embryos, the outflow end of the heart developed later than the inflow end.",
+   "cite": "· R05en",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.conus-cordis",
+   "E.t.truncus-arteriosus"
+  ],
+  "known": [
+   "E.t.secondary-heart-field-shf"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The early ventricle splits in two to make the left and right ventricles.",
+   "right": "In Langman, the book this card follows, it becomes the left ventricle. The rough part of the right ventricle comes from the start of the bulbus cordis.",
+   "cite": "E13.03",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "order",
+   "prompt": "Put the parts in the order in which blood meets them.",
+   "options": [
+    "Sinus venosus",
+    "Common atrium",
+    "Early ventricle",
+    "Bulbus cordis",
+    "Aortic sac"
+   ],
+   "why": "Blood comes in from the veins at the tail end and leaves to the arteries at the head end.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What does the tube’s early ventricle become?",
+   "options": [
+    "The two atria",
+    "The left ventricle",
+    "Only the right ventricle",
+    "The two great arteries"
+   ],
+   "answer": 1,
+   "why": "The other ventricle has a different origin.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Where does the rough-walled part of the right ventricle come from?",
+   "options": [
+    "The end of the sinus venosus",
+    "The roof of the common atrium",
+    "The start of the bulbus cordis",
+    "The wall of the aortic sac"
+   ],
+   "answer": 2,
+   "why": "It is the next part along, just past the early ventricle.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The roots of the adult aorta and pulmonary artery were once the last part of the bulbus [f7].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which part of the heart tube receives the veins?",
+   "a": "The sinus venosus, at the tail (caudal) end [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What does the early (primitive) ventricle of the heart tube become?",
+   "a": "The left ventricle [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "What does the far end of the bulbus cordis (the truncus arteriosus) become?",
+   "a": "The roots and first stretch of the aorta and pulmonary artery [f7]."
+  }
+ ],
+ "shows_up": [
+  "E13.03.01",
+  "E13.05.01",
+  "E13.06.05",
+  "E13.06.06",
+  "E13.01.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. R05en and R05es read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Looked hardest: q1 (order) has an up and a down button on all five rows; its after-answer state is not in the render, so not seen. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology in the card text",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "owner answers DSK.q-CB3FUS (guard: no wrong option may be Moore’s or Larsen’s version): q2 and m1 changed",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass on the changed lines, after fixes",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (owner guard)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass on the changed lines, after fixes",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (owner guard)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

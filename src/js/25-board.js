@@ -86,7 +86,7 @@ const BDT={
 /* ---------- the fact block and the buttons ---------- */
 function bdFactHtml(ref){const f=bdFact(ref);if(!f)return `<p class="mut" role="alert">${esc(STR.bd.noFact(ref))}</p>`;
   return `<div class="bd-fact" data-ref="${esc(ref)}">${f.wrong?`<p class="bd-wrong"><span class="xs mut">${esc(STR.bd.mixup)}</span> ${esc(f.wrong)}</p>`:''}<p class="bd-ft">${esc(f.text)}</p>
-    <p class="bd-src">${lnMark(f.card,f.mark)} <span class="xs">${esc(STR.markShort[f.mark]||'')}</span> <span class="xs mut">[${lnCite(f.card,f.cite,f.mark)}]</span></p>
+    <p class="bd-src">${f.mark?lnMark(f.card,f.mark)+` <span class="xs">${esc(STR.markShort[f.mark]||'')}</span> `:''}<span class="xs mut">[${lnCite(f.card,f.cite,f.mark)}]</span></p>
     <p class="xs mut">${esc(STR.bd.from(f.card.title))} <span class="mono">${esc(ref)}</span></p></div>`;}
 /* 3D: the stop's own scene + day, or the scene of the fact's card (scene.from = "card"); no scene = no button (handoff §6) */
 function bdScene(s,ref){const c=s.scene;if(!c||!SC.idx)return null;

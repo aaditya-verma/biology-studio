@@ -29,7 +29,7 @@ Cards E00.01.01–06 (C1, first batch). No episode; every episode links back to 
 | S1E04 | Body axes are set | ★E05.03.01, ★E05.03.02 | E03.05.02 |
 | S1E05 | Streak position decides mesoderm type | ★E05.04.02, ★E05.04.01 | — |
 | S1E06 | Growth of the disc | ★E05.05.01, E05.05.04, E05.05.02, E05.05.03 | — |
-| S1E07 | Secondary and tertiary villi | ★E05.06.01 | E04.04.01 |
+| S1E07 | Secondary and tertiary villi | ★E05.06.01 | E00.01.04, E04.04.01 |
 | S1E08 | Embryonic period: weeks 3–8 | ★E06.00.01 | — |
 | S1E09 | Neural induction and neural plate | ★E06.01.01, ★E06.01.02, ★E06.01.04, E06.01.06 | — |
 | S1E10 | Neural crest derivatives | ★E06.01.05, E06.01.03, E06.01.07 | — |

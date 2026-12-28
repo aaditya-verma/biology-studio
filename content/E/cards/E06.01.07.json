@@ -1,0 +1,395 @@
+{
+ "spec": 1,
+ "id": "E06.01.07",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "When the neural tube stays open",
+ "tier": "C",
+ "objective": {
+  "verb": "predict",
+  "text": "Predict which defect follows from where the neural tube fails to close."
+ },
+ "body": {
+  "general": "What happens if the neural tube does not close? The baby has a neural tube defect [f1]. If the head end stays open, most of the brain does not form [f2]. This is anencephaly, and babies cannot survive it [f2,f3]. Spina bifida is a gap lower down, at any level from the neck to the lower back [f4]. The lower back is the usual place [f5]. How much movement and feeling is lost depends on the level and how severe it is [f6]. Folic acid, a vitamin, started before pregnancy prevents many of these defects [f7].",
+  "mbbs": "Neural tube defects arise when the neural tube fails to close [f1]. Failure at the cranial end gives anencephaly: most of the brain does not form [f2]. It is lethal, and most cases are found before birth [f3]. Closure failure at any level from the neck to the lower back gives spina bifida [f4], most often lumbosacral [f5]. The neurological loss depends on the level and severity of the lesion [f6]. Folic acid started before conception prevents a large share [f7]. Langman advises 400 µg a day from 3 months before conception and estimates that this prevents 50–70% [f8]. VANGL genes of the planar cell polarity pathway are mutated in some affected families [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Neural tube defects arise when the neural tube fails to close.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "In anencephaly most of the brain is missing, because the head end of the tube never shut.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Anencephaly is lethal, and most cases are found before birth.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Spina bifida is a closure failure at any level of the tube below the head, from the neck to the lower back.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Spina bifida is most common in the lumbosacral region, the lower back.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In spina bifida, the loss of movement and feeling depends on the level of the gap and how severe it is.",
+   "cite": "E06.01 CC · R10 ch17 p390",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Folic acid started before conception prevents a large share of neural tube defects.",
+   "cite": "E06.01 CC · R05t, R05u",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05t: 72 % fewer recurrences (trial); R05u: first occurrences prevented (trial)"
+  },
+  {
+   "id": "f8",
+   "text": "Langman advises women who could conceive to take 400 µg of folic acid a day from 3 months before conception. It estimates that this prevents 50–70% of cases.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Mutations in the planar cell polarity genes VANGL occur in some families with neural tube defects.",
+   "cite": "E06.01 CC · R05w",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05w: VANGL1, human families"
+  },
+  {
+   "id": "f10",
+   "text": "After an affected pregnancy, Langman advises 4,000 µg a day from 1 month before trying to conceive through the first 3 months.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "US rates were about 1 in 1,000 births before folic acid was added to flour; Langman now gives about 1 in 1,500.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "more",
+   "note": "rates are book only"
+  },
+  {
+   "id": "f12",
+   "text": "Adding folic acid to flour lowered the number of neural tube defects in the United States.",
+   "cite": "E06.01 CC · R05v",
+   "mark": "✔✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Reviews of studies in India give higher rates: pooled figures of about 4.1 and 9.5 in every 1,000 births. The studies vary widely.",
+   "cite": "· R05x, R05y",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "The folic acid doses here are Langman's general advice, not a personal prescription. Follow your doctor's advice on the dose that is right for you.",
+   "cite": "E06.01 CC",
+   "mark": "✔",
+   "where": "more",
+   "note": "safety line asked for by the owner, 22 Dec 2026; the cite covers whose doses these are"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.anencephaly",
+   "E.t.spina-bifida",
+   "E.t.folic-acid"
+  ],
+  "known": [
+   "E.t.neurulation",
+   "E.t.neuropores"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Anencephaly means there is no brain at all.",
+   "right": "Most of the brain is missing, but not all of it.",
+   "cite": "E06.01 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "The tube closes at the head but stays open low in the back. Which defect follows?",
+   "options": [
+    "Spina bifida",
+    "Anencephaly",
+    "No defect, because skin grows over the gap"
+   ],
+   "answer": 0,
+   "why": "The gap is low in the tube, so the spine is affected, not the brain.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "The tube closes everywhere except at the head end. What will the baby have?",
+   "options": [
+    "A normal brain but weak legs",
+    "Anencephaly",
+    "Spina bifida"
+   ],
+   "answer": 1,
+   "why": "The brain forms from the head end of the tube, so that is where the harm is. Babies cannot survive it.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In anencephaly, how much of the brain is missing?",
+   "options": [
+    "Every part of it",
+    "Most of it",
+    "Only its surface"
+   ],
+   "answer": 1,
+   "why": "The larger part of the brain never forms, but some of it does.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What happens if the head end of the neural tube stays open?",
+   "a": "Anencephaly: most of the brain does not form [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What is spina bifida?",
+   "a": "A gap in the neural tube anywhere from the neck down [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "Where is spina bifida most common?",
+   "a": "In the lower back, the lumbosacral region [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "Which vitamin, started before conception, lowers the risk?",
+   "a": "Folic acid [f7]."
+  }
+ ],
+ "clinical": "For women who could become pregnant, Langman advises 400 micrograms of folic acid a day, started 3 months before conception [f8]. After an affected pregnancy the advised dose is ten times higher, 4,000 micrograms, from 1 month before trying [f10].",
+ "shows_up": [
+  "E18.01.06",
+  "E18.02.08",
+  "E10.02.03",
+  "E09.01.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3BC G-Learn reviewer agents (round 2 full + delta on the final text) + f14 delta reviewer",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f14 (delta): clear for both readers; objective, terms, Checks and Remember unaffected."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3BC G-Sci reviewer agents (round 2 full + delta on the final text) + f14 delta reviewer",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "f14": "ok"
+   },
+   "notes": "f14 (delta): the doses are Langman’s; the doctor line is advice, so the note says what the cite covers. SHOULD: Langman’s higher dose also covers a family history of neural tube defects; f10 leaves this out."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3BC G-A11y reviewer agent (final text) + f14 delta reviewer",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "f14 (delta): More opens by keyboard; 3 sizes at 100 and 125 % text, light theme, no faults.  Earlier: No page overflow, no clipped or overlapping card text or citation chips, no console errors at 360x640, 820x1180, 1440x900 at 100% and 125% light, plus 360x640 dark. Check passed 3/3 by keyboard (1440x900, focus ring seen) and by tap (360x640). No scene: Try it says Coming soon in text. No colour-only cue."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §3 + §5 #16",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 3 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 1 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "f14 added in More: follow your doctor’s advice (owner tweak, C3BC.q2) — card reopened, passes cleared",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta: f14)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (f14 delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta: f14)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (f14 delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (delta: f14)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent (f14 delta)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

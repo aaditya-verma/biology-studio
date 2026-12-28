@@ -1,0 +1,310 @@
+{
+ "spec": 1,
+ "id": "E05.05.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Sacrococcygeal teratoma",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how a sacrococcygeal teratoma forms and why it holds many kinds of tissue."
+ },
+ "body": {
+  "general": "How can one tumour hold many different kinds of tissue? The primitive streak, the groove that feeds cells inward in week 3, normally shrinks away after week 4 [f1]. Sometimes a few of its cells stay behind near the tailbone, the sacrococcygeal region [f2]. These cells can still become almost any tissue (they are pluripotent) [f3]. As they multiply they form a tumour, a teratoma [f2]. It often holds tissue from all three germ layers, the layers that build the body [f3]. No other tumour is as common in newborns, but it is still rare [f4,f5].",
+  "mbbs": "The primitive streak normally regresses and disappears soon after the end of week 4 [f1]. Remnants sometimes persist in the sacrococcygeal region, proliferate and form a sacrococcygeal teratoma [f2]. The remnant cells are pluripotent, so the tumour commonly contains derivatives of all three germ layers [f3]. No other tumour is as common in newborns [f4]. Langman gives a frequency of 1 in 37,000 [f5]. It is more common in females and may become malignant [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The primitive streak normally shrinks fast after the end of week 4 and soon disappears.",
+   "cite": "E05.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Sometimes streak remnants persist in the sacrococcygeal region, multiply and form a tumour: a sacrococcygeal teratoma.",
+   "cite": "E05.05 CC · R10 ch4 p55",
+   "mark": "✔",
+   "where": "main",
+   "note": "R11 ch1 p17 gives germ cells as the origin; see the C3A README"
+  },
+  {
+   "id": "f3",
+   "text": "The remnant cells are pluripotent, so the tumour commonly holds tissue from all three germ layers.",
+   "cite": "E05.05 CC · R10 ch4 p55",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "No other tumour is as common in newborns.",
+   "cite": "E05.05 CC · R10 ch4 p55, R11 ch1 p18",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The book gives its frequency as 1 in 37,000 newborns.",
+   "cite": "E05.05 CC · R05g, R05h, R05i",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-030"
+  },
+  {
+   "id": "f6",
+   "text": "It is more common in females and may become malignant.",
+   "cite": "E05.05 Fig 5.9 · R10 ch4 p55",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "⚑ Newer evidence (D-030): population studies find it more often, from about 1 in 14,000 to 1 in 33,000 births.",
+   "cite": "E05.05 CC · R05g, R05h, R05i",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-030"
+  },
+  {
+   "id": "f8",
+   "text": "In three population studies, between half and three quarters of cases were found on scans before birth.",
+   "cite": "· R05g, R05h, R05i",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "Teratomas can also come from primordial germ cells that fail to reach the gonadal ridge.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.teratoma",
+   "E.t.primitive-streak",
+   "E.t.germ-layers"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The primitive streak always disappears without a trace.",
+   "right": "Remnants sometimes persist in the sacrococcygeal region and can form a teratoma.",
+   "cite": "E05.05 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "A tumour with many tissues must start from many kinds of cell.",
+   "right": "It starts from one kind: pluripotent streak cells, which can form tissue of all three germ layers.",
+   "cite": "E05.05 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why can this tumour hold skin, muscle and gut-like tissue together?",
+   "options": [
+    "Several tumours merged into one",
+    "Its founder cells were pluripotent",
+    "It picked up tissue from nearby organs"
+   ],
+   "answer": 1,
+   "why": "Pluripotent cells can form tissue from all three germ layers, so one source is enough.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which cells does Langman name as the source of a sacrococcygeal teratoma?",
+   "options": [
+    "Leftover notochord cells",
+    "Leftover primitive-streak cells",
+    "Cells of the neural tube",
+    "Cells of the yolk sac"
+   ],
+   "answer": 1,
+   "why": "The streak normally disappears after week 4, but remnants can persist near the tailbone.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where do sacrococcygeal teratomas come from?",
+   "a": "Remnants of the primitive streak in the sacrococcygeal region [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Why do they hold tissue from all three germ layers?",
+   "a": "The remnant cells are pluripotent [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which tumour is the most common in newborns?",
+   "a": "Sacrococcygeal teratoma [f4]."
+  }
+ ],
+ "clinical": "Langman notes that the tumour may become malignant [f6]. It is more common in females [f6].",
+ "shows_up": [
+  "E02.01.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3A cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3A G-Learn reviewer agent (round 2)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "shows_up": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Round-1 body fix landed; the last sentence was reworded and stays clear. Both Checks have one answer, no leaks, refutes match. SHOULD: q2 prompt 'does Langman name' -> 'does the book name', plainer for General. No adult line: ruled acceptable."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3A G-Sci reviewer agent (round 2)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Round-1 fix landed; clinical no longer rests on f8. f5/f7 follow D-030 b (1:13,982; 1:27,000; 0.30 per 10,000). f8 figures confirmed: 50%, 74%, 63.9%. SHOULD (D6): clinical repeats mbbs 6 and gives only the alarming half; R10 p55 says most are benign. Could soften to 'It may become malignant, though ...' only if a cited fact is added."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3A G-A11y reviewer agent (delta on final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Final text. No card layout findings, no console errors; keyboard-only Check passed at 1440x900; tap/click Check worked at all 3 sizes. No scene or image; 'Coming soon' shown in words. No colour-only or picture-only cue."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 + §3 (C3A, not committed: held until after GATE)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail (round 1)",
+   "by": "Research librarian · C3A G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail (round 1)",
+   "by": "Learning designer · C3A G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (round 1 text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes applied; passes cleared (G-A11y)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (round 2)",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (round 2)",
+   "by": "Learning designer · C3A G-Learn reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "status stays draft; held uncommitted until after GATE (owner, 22 Dec 2026)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

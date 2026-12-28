@@ -1,0 +1,386 @@
+{
+ "spec": 1,
+ "id": "E05.00.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Prechordal plate",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe the prechordal plate: where its cells come from, where it lies and what it does."
+ },
+ "body": {
+  "general": "What helps the front of the embryo to build a brain? One helper is the prechordal plate, a small patch of cells near the head end [f2]. Its cells are among the first to slip in at a knot, the primitive node [f1]. The knot sits at the front of the primitive streak, a groove [f1]. The cells move straight toward the head [f1]. They settle ahead of the midline rod, the notochord, and behind the oropharyngeal membrane, where the mouth will open [f2]. Later the plate helps to start the forebrain [f4].",
+  "mbbs": "The prechordal plate forms from some of the first cells to migrate through the primitive node and move cranially in the midline [f1]. The book counts them as mesoderm [f10]. On the fate map these cells pass through the cranial part of the node [f5]. The plate lies in the midline, with the notochord's tip behind it and the oropharyngeal membrane, a two-layered patch at the future mouth, in front [f2]. In the book's day-17 embryo it is already in place [f3]. Spreading mesoderm passes on either side of it [f6]. Later the plate is important for inducing the forebrain [f4]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Some of the first cells through the primitive node, at the front of the streak, move straight toward the head and form the prechordal plate.",
+   "cite": "E05.01",
+   "mark": "✔",
+   "where": "main",
+   "note": "origin rests on fate mapping, so no ✔✔; for the layer see f10 and f11"
+  },
+  {
+   "id": "f2",
+   "text": "The plate lies in the midline, with the notochord's tip just behind it and the oropharyngeal membrane, the future mouth opening, just in front.",
+   "cite": "E05.01, E05.02 · R06 CS8",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R06: in front of the notochordal process (CS7) and behind the oropharyngeal membrane, whose endoderm it helps to form (CS8)"
+  },
+  {
+   "id": "f3",
+   "text": "By about day 17 the plate is in place ahead of the notochord.",
+   "cite": "E05.02 Fig 5.3 · R06 CS7, R06 CS8",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R06: seen in some CS7 embryos (~16 d) and in most CS8 embryos (~18 d)"
+  },
+  {
+   "id": "f4",
+   "text": "Later the plate is important for inducing the forebrain.",
+   "cite": "E05.01 · R10 ch4 p55",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "On the fate map, its cells go in through the cranial part of the node, as notochord cells do.",
+   "cite": "E05.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Mesoderm spreading toward the head passes on each side of the plate.",
+   "cite": "E05.01 · R10 ch4 p58",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The forebrain goes on to form the cerebral hemispheres, the thalamus and the hypothalamus.",
+   "cite": "E18.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "The book counts the plate's cells as mesoderm.",
+   "cite": "E05.02 Fig 5.3 · R06 CS7, R06 CS8",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-175",
+   "note": "also Langman's glossary; owner pick 22 Dec 2026: book answer on the card (option 1)"
+  },
+  {
+   "id": "f8",
+   "text": "The plate makes the signal SHH, which helps pattern the underside of the forebrain, including the hypothalamus.",
+   "cite": "E18.03",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "In stage 8 human embryos (about day 18) the plate is at its most developed, up to eight rows of cells thick.",
+   "cite": "· R06 CS8",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ Human embryo evidence (D-175): at stages 7–8 the plate is a thickened patch of endoderm. At stage 8 it also gives off some mesoderm-type cells.",
+   "cite": "E05.02 Fig 5.3 · R06 CS7, R06 CS8",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-175"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.prechordal-plate",
+   "E.t.notochord",
+   "E.t.oropharyngeal-membrane"
+  ],
+  "known": [
+   "E.t.epiblast",
+   "E.t.primitive-streak",
+   "E.t.primitive-node",
+   "E.t.mesoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The prechordal plate is just the front tip of the notochord.",
+   "right": "It is a separate patch of cells that lies ahead of the notochord.",
+   "cite": "E05.01, E05.02",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The prechordal plate turns into the forebrain.",
+   "right": "It sends signals; the forebrain itself is built from the ectoderm above.",
+   "cite": "E05.01, E06.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How does the prechordal plate form?",
+   "options": [
+    "The front tip of the notochord becomes it",
+    "Early cells move forward from the node",
+    "Cells left in the epiblast thicken",
+    "Late cells leave the tail end of the streak"
+   ],
+   "answer": 1,
+   "why": "Some of the first cells through the node move forward and form the plate; it is its own patch, not part of the notochord.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "order",
+   "prompt": "Put these midline parts in order, starting at the head end.",
+   "options": [
+    "Oropharyngeal membrane",
+    "Prechordal plate",
+    "Notochord",
+    "Primitive node"
+   ],
+   "why": "The plate sits between the membrane at the future mouth and the tip of the notochord; the node is at the notochord's tail end.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What is the plate's part in making the forebrain?",
+   "options": [
+    "Its cells become the forebrain",
+    "It helps signal the forebrain to form",
+    "It keeps mesoderm out of the forebrain"
+   ],
+   "answer": 1,
+   "why": "The plate induces: it signals to the ectoderm, and the ectoderm builds the brain.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "adult": "The forebrain that it helps to start becomes the cerebral hemispheres, thalamus and hypothalamus [f7].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where do the prechordal plate's cells come from?",
+   "a": "They are some of the first cells to go in through the primitive node [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Where does the prechordal plate lie?",
+   "a": "In the midline, just ahead of the notochord's tip and just behind the oropharyngeal membrane [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "What does the plate help to induce?",
+   "a": "The forebrain [f4]."
+  }
+ ],
+ "shows_up": [
+  "E05.00.02",
+  "E05.04.02",
+  "E06.01.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3A cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3A G-Learn reviewer agent (owner-pick delta)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "shows_up": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Re-judged after two edits. r1: the new question asks origin, matches the objective and has one answer (15-word answer, within 25); it no longer invites 'mesoderm'. f11: two short sentences, clearer than before; still in More, labelled, no Check leak. Diff against v1.json shows only f11 text and r1 q/a changed; all other lines stand. No open items."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3A G-Sci reviewer agent (owner-pick delta)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Round 2: f11 fix landed as written; it matches R06 (endoderm thickening at stages 7 and 8; mesoderm-type cells given off at stage 8, one embryo, No. 5960). r1 reworded, still matches f1 and E05.01. Diff against v1.json shows only f11 and r1 changed; other lines stand from round 1. R06 read through WebFetch summaries, not raw page text. D-xxx still to be replaced at commit."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3A G-A11y reviewer agent (owner-pick delta)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "RECHECK (final text: f11 in two sentences, r1 reworded): 360x640 and 1440x900 at 125 %, light, Book view, MBBS with More, sources folds and all 3 Remember prompts open (by keyboard), then Check q1. 0 audit issues, 0 console errors, no sideways scroll, both edited lines wrap; 360x640 shots of f11 and Remember viewed. App-wide, not blocking: Remember answers opened in the first 1.5 s fold shut when the card is marked read (lnPaint redraws the section). NOT rerun on the final text: 844x390, 820x1180, 100 % text, Research view. EARLIER TEXT (before these two edits): Ran: layoutAudit via check.py serve/expected_class, headless Chrome --disable-gpu, light theme only, 360x640, 844x390, 820x1180, 1440x900 at 100 and 125 %, in Book and Research source views (16 runs). States: General, MBBS, More + sources folds open, f10 reference open, Check q1 before and after answering (q2, q3 not run). 0 audit issues, 0 console errors, no sideways scroll; long cites wrap. Level, f10 reference and Check worked by keyboard (Enter); the folds opened by keyboard in Book view. No images without alt, no unnamed controls. Flag in words: f10 'The book counts...', f11 'Human embryo evidence (D-030)', plus the marks key 'book vs newer evidence'; fact-line text contrast 14.95:1. Viewed 360x640 125 % shots of both flag lines: clear. Finding, not blocking, app-wide (lnFactLi/lnCite, same code for every flag card): in the default Book view the More line f11 shows only [E05.02 Fig 5.3], so the endoderm evidence looks cited to the book figure; its real source R06 CS7/CS8 shows on that line only in Research view (R06 is also listed under Sources). Owner asked for the evidence with its source, so raise as an app fix: show source chips on flag lines in More."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 + §3 (C3A, not committed: held until after GATE)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail (round 1)",
+   "by": "Research librarian · C3A G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail (round 1)",
+   "by": "Learning designer · C3A G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (round 1 text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes applied; passes cleared (G-A11y)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (round 2)",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (round 2)",
+   "by": "Learning designer · C3A G-Learn reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "status stays draft; held uncommitted until after GATE (owner, 22 Dec 2026)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "owner pick on the plate's layer (option 1): book answer on the card (f10), human embryo evidence in More (f11); passes cleared",
+   "by": "Aaditya · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail (f11: mesoderm-type cells are reported at stage 8 only); fixed, r1 reworded",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (owner-pick delta)",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (owner-pick delta)",
+   "by": "Learning designer · C3A G-Learn reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (owner-pick delta)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "D-xxx = placeholder: the C3A commit swaps in the real decision id (no wording change)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "D-xxx → D-175 (id only, no words changed); passes stand",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

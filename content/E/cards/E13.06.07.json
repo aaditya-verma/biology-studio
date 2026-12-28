@@ -1,0 +1,448 @@
+{
+ "spec": 1,
+ "id": "E13.06.07",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Ventricular septal defect, tetralogy and transposition",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how faults in the ventricles’ wall and the outflow cause three heart defects."
+ },
+ "body": {
+  "general": "What if the heart’s walls form wrongly? A ventricular septal defect is a hole between the ventricles, the pumping rooms; blood flows from left to right [f1,f2]. In tetralogy of Fallot, the wall dividing the outflow, the tube leaving the heart, sits too far forward [f3]. Four changes follow: a narrow way to the lungs, a hole between the ventricles, the body’s main artery (aorta) above it, a thick right ventricle [f4]. In transposition, that wall runs straight, not spiral [f6]. So the aorta leaves the right ventricle, with low-oxygen blood [f7,f8].",
+  "mbbs": "A ventricular septal defect is a hole in the muscular or membranous part of the wall [f1]. Blood flows through it from left to right, so more goes to the lungs [f2]. In tetralogy of Fallot, the conotruncal (outflow) septum sits too far forward [f3]. This gives a narrow right outflow, a ventricular septal defect, an aorta above the hole, and a thick right ventricle [f4]. The right ventricle thickens because its pressure is higher [f5]. In transposition of the great arteries, the septum runs straight down [f6]. The aorta then leaves the right ventricle, and the pulmonary artery leaves the left [f7]. So blood low in oxygen returns to the body without passing the lungs [f8]. If the outflow ridges do not form, one vessel stays above both ventricles: a persistent truncus arteriosus [f10]. It always comes with a ventricular septal defect [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A ventricular septal defect is a hole in the wall between the ventricles, in its muscular or its membranous part.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Blood flows through the hole from the left ventricle to the right, so more blood goes to the lungs.",
+   "cite": "E13.06 CC, E13.06 Fig 13.33 · R11 ch12 p379",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Tetralogy of Fallot starts with one fault: the septum that divides the outflow sits too far forward, so the outflow is divided unequally.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The four changes are a narrow right outflow, a ventricular septal defect, an aorta that sits above the hole, and a thick right ventricle.",
+   "cite": "E13.06 CC · R10 ch13 p315",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The right ventricle’s wall thickens because the pressure on the right side is higher.",
+   "cite": "E13.06 CC · R11 ch12 p382",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In transposition of the great arteries, the septum that divides the outflow runs straight down instead of in a spiral.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The aorta then leaves the right ventricle, and the pulmonary artery leaves the left.",
+   "cite": "E13.06 CC · R10 ch13 p313",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "So blood low in oxygen, coming back from the body, is sent out to the body again without passing the lungs.",
+   "cite": "E13.06 CC · R10 ch13 p313",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "When blood low in oxygen reaches the body, the skin can look blue. This is cyanosis.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "If the outflow ridges do not form, one vessel stays above both ventricles and takes blood from both: a persistent truncus arteriosus. A ventricular septal defect always comes with it.",
+   "cite": "E13.06 CC · R10 ch13 p311",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Ventricular septal defect is the commonest heart defect, about 3 in 1,000 births; tetralogy of Fallot is the commonest cyanotic one, about 1 in 3,000.",
+   "cite": "E13.06 CC · R05ep",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-068",
+   "note": "D-068 (e), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f12",
+   "text": "Neural crest helps build both the face and the outflow, so 22q11 deletion syndrome can affect both.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "Two sets of rates, per 10,000 births. Langman: ventricular septal defect on its own 12, atrial septal defect 6.4, tetralogy 9.6, transposition 4.8. A pooled study of 260 reports: 30.7, 14.4, 3.6 and 3.0.",
+   "cite": "E13.06 CC · R05ep",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-068"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the rates. Per 10,000 births, Larsen has 12 ventricular septal defects on their own, like Langman, about 10 tetralogies and about 5 transpositions. Moore gives no rate per birth for these three.",
+   "cite": "E13.06 CC · R10 ch13 p311, R10 ch13 p313, R10 ch13 p315, R11 ch12 p379, R11 ch12 p380, R11 ch12 p382",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on the commonest cyanotic heart defect. Larsen names tetralogy. For newborns, Moore names transposition. Langman names none.",
+   "cite": "E13.06 CC · R10 ch13 p314, R11 ch12 p382",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on where most ventricular septal defects are. Langman has 80 in 100 in the muscular part, and says these close with time. Moore says the membranous part is the most common place, and that 30 to 50 in 100 small ones close in the first year.",
+   "cite": "E13.06 CC · R10 ch13 p311",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on the first fault in tetralogy. In Langman the septum is shifted forward. Moore starts with an unequal division of the truncus and a narrow pulmonary trunk. Larsen has an unequal division that favours the aorta, with a septum out of line.",
+   "cite": "E13.06 CC · R10 ch13 p315, R11 ch12 p382",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "In transposition, Langman notes that the ductus arteriosus is usually open too. Moore adds that an open ductus and an open foramen ovale let some of the two kinds of blood mix.",
+   "cite": "E13.06 CC · R10 ch13 p313",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f19",
+   "text": "The 22q11.2 deletion, a missing piece of chromosome 22, is found in about 1 in 4,000 births; many mild cases go unrecognised. An Australian count found at least 1 in 4,558. A review has 1 in 4,000 to 6,000.",
+   "cite": "E17.04 CC · R05fa, R05tg, R05vp",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-176"
+  },
+  {
+   "id": "f20",
+   "text": "In all three books, transposition starts with an outflow wall that does not spiral. Moore adds that most researchers favour a deeper cause: the conus does not grow normally.",
+   "cite": "E13.06 CC · R10 ch13 p313, R11 ch12 p380",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f21",
+   "text": "The rates for a persistent truncus arteriosus nearly agree. Per 10,000 births, Langman has 0.8, Larsen about 1, and the pooled study 0.78.",
+   "cite": "E13.06 CC · R05ep, R11 ch12 p380",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.truncus-arteriosus",
+   "E.t.conus-cordis",
+   "E.t.neural-crest-cells"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Tetralogy of Fallot is four separate defects.",
+   "right": "It starts with one fault: the wall that divides the outflow sits too far forward. The four changes follow from that.",
+   "cite": "E13.06 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "In transposition, the outflow wall twists the wrong way.",
+   "right": "It does not twist at all: it runs straight down. So each of the two main arteries leaves the wrong ventricle.",
+   "cite": "E13.06 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "There is a hole between the ventricles and no other fault. After birth, which way, if any, does blood flow through it?",
+   "options": [
+    "From the right side to the left",
+    "From the left side to the right",
+    "In neither direction: none flows"
+   ],
+   "answer": 1,
+   "why": "So the lungs get more blood than they should.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Why do the four changes of tetralogy of Fallot come together?",
+   "options": [
+    "Four parts fail by chance at once",
+    "The whole heart is turned around",
+    "One misplaced wall leads to them all",
+    "The heart stops growing too early"
+   ],
+   "answer": 2,
+   "why": "The name counts the results, not the causes.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In transposition, what is wrong with the wall that divides the outflow?",
+   "options": [
+    "It runs straight, with no spiral",
+    "It twists the wrong way round",
+    "It twists twice as far as normal",
+    "It lies across the tube like a lid"
+   ],
+   "answer": 0,
+   "why": "So each main artery is joined to the wrong ventricle.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "clinical": "When blood low in oxygen reaches the body, the skin can look blue: this is cyanosis [f9]. Ventricular septal defect is the commonest heart defect, about 3 in 1,000 births; tetralogy of Fallot is the commonest cyanotic one, about 1 in 3,000 [f11]. Neural crest helps build both the face and the outflow, so 22q11 deletion syndrome can affect both [f12].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What single fault starts tetralogy of Fallot?",
+   "a": "The wall that divides the outflow sits too far forward [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "In transposition, which artery leaves the right ventricle?",
+   "a": "The aorta, the body’s main artery [f7]."
+  },
+  {
+   "id": "r3",
+   "q": "Which way does blood flow through a hole between the ventricles, when there is no other fault?",
+   "a": "From left to right, so more goes to the lungs [f2]."
+  }
+ ],
+ "shows_up": [
+  "E13.06.05",
+  "E13.06.06",
+  "E13.06.08",
+  "E06.01.04",
+  "E13.08.05"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read the changed line, Checks, misconceptions and Remember prompts again; the bodies were read whole in round 1 and only re-counted by script now (log: text unchanged). f19: only the cite changed. No wrong option is Moore's or Larsen's version. No adult line: these are birth defects. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and names of the shows_up cards (map.json), not in the folder; shows_up judged from chapter and section."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "f20": "ok",
+    "f21": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Round 2. Re-read f19 and compared the card with the round 1 text: only f19 changed, so the other lines keep my round 1 reading (Langman PDF p221-223, 238, 315; Moore p311, 313-315; Larsen p379, 380, 382). R05vp (Palmer 2022, full text read) carries the missed mild cases: 35 of 63 parents diagnosed after their child, 1 of the 35 with a major heart defect. The rates rest on Langman, R05fa and R05tg (abstracts). R05ep by registry row only. Not checked: drawings (OCR text and captions only) and section numbers against the index (not in the folder)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). Flag, not blocking: the General sentence listing the four changes is 26 words; the map label uses VSD, which the card never spells out."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology flagged",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f19 (CB19NCI = A, D-176), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci fail",
+   "by": "Research librarian · K1 G-Sci reviewer agent B"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f19: R05th → R05vp (G-Sci: R05th does not carry \"mild\"); text unchanged, passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

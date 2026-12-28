@@ -75,7 +75,7 @@ function lnSVPaint(card){const sv=lnSV(card),set=(s,h)=>{const e=$(s);if(e)e.inn
   set('#lnBody',lnBodyHtml(card,lnLevel(card)));if(card.adult)set('#lnAdultP',lnRich(card,card.adult,'adult'));if(card.clinical)set('#lnClinP',lnRich(card,card.clinical,'clin'));
   if(card.misconceptions.length)set('#lnMis',lnMisHtml(card));const mo=$('#lnMore');if(mo)mo.outerHTML=lnMoreHtml(card);set('#lnSrc',lnSrcHtml(card));
   if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');}
-const lnMark=(card,m)=>`<b class="mark" role="img" aria-label="${esc(STR.gn.markSay[m]||'')}" title="${esc(STR.marks[m]||'')}"${m==='✚'&&lnSV(card)==='research'?' aria-hidden="true"':''}>${esc(m)}</b>${m==='✚'&&lnSV(card)==='research'?` <span class="xs src-beyond">${esc(STR.ln.beyond)}</span>`:''}`;
+const lnMark=(card,m)=>!m?'':`<b class="mark" role="img" aria-label="${esc(STR.gn.markSay[m]||'')}" title="${esc(STR.marks[m]||'')}"${m==='✚'&&lnSV(card)==='research'?' aria-hidden="true"':''}>${esc(m)}</b>${m==='✚'&&lnSV(card)==='research'?` <span class="xs src-beyond">${esc(STR.ln.beyond)}</span>`:''}`;
 const lnFactLi=(card,full)=>f=>`<li><span>${esc(f.text)}</span> <span class="xs mut">[${full&&appCite(f.cite)==null?citeHtml(f.cite,f.mark):lnCite(card,f.cite,f.mark)}]</span> ${lnMark(card,f.mark)}${f.decision?` <span class="xs mut">${esc(f.decision)}</span>`:''}</li>`;
 
 /* ---------- #cards ---------- */

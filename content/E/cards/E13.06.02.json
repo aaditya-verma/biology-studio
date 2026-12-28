@@ -1,0 +1,380 @@
+{
+ "spec": 1,
+ "id": "E13.06.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The wall between the atria",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how a wall forms between the atria while blood can still cross."
+ },
+ "body": {
+  "general": "How can a wall grow between the atria, the heart’s receiving rooms, while blood still crosses? The first wall, the septum primum, grows down from the roof [f1]. Before the gap below it is closed, holes open in its upper part [f3,f4]. A second wall, the septum secundum, grows on its right but stays incomplete [f6]. Its opening is the foramen ovale [f7]. What is left of the first wall becomes a flap over that opening [f8]. After birth, higher pressure on the left presses the flap shut [f10].",
+  "mbbs": "At the end of week 4 the septum primum starts to grow from the atrium’s roof toward the endocardial cushions [f1]. The gap below its edge is the ostium primum [f2]. Cushion tissue closes this gap [f3]. Before it does, programmed cell death makes holes in the upper septum primum, which join into the ostium secundum [f4]. Blood can therefore cross from right to left the whole time [f5]. The septum secundum then forms on the right as an incomplete fold [f6]. Its opening is the foramen ovale [f7]. The upper septum primum disappears, and the rest becomes the valve of the foramen ovale [f8]. Blood crosses through an oblique slit [f9]. After birth, left atrial pressure rises and presses the valve against the septum secundum [f10]. The two fuse in about one year [f11]. About 1 in 4 adults keep a foramen ovale that a probe can pass [f12]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "At the end of week 4 the septum primum starts to grow from the roof of the single atrium toward the endocardial cushions.",
+   "cite": "E13.06 · R10 ch13 p294",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The gap between its lower edge and the cushions is the ostium primum.",
+   "cite": "E13.06 · R10 ch13 p294",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Tissue from the cushions closes the ostium primum.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Before that gap is closed, programmed cell death makes holes in the upper septum primum. They join into the ostium secundum.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Blood can therefore pass from right to left the whole time.",
+   "cite": "E13.06 · R11 ch12 p365",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The septum secundum forms to the right of the septum primum. It never becomes complete.",
+   "cite": "E13.06 · R11 ch12 p365",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The opening that the septum secundum leaves is the foramen ovale.",
+   "cite": "E13.06 · R11 ch12 p365",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The septum primum loses its upper part. The rest becomes the valve (flap) of the foramen ovale.",
+   "cite": "E13.06 · R10 ch13 p294",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Before birth, blood crosses from right to left through an oblique slit between the two walls.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "After birth, pressure in the left atrium rises. It presses the flap against the septum secundum, so the foramen ovale closes.",
+   "cite": "E13.06, E13.08 · R11 ch13 p429",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "The two walls fuse in about one year.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "About 1 in 4 adults keep a foramen ovale that a probe can pass.",
+   "cite": "E13.06, E13.08 · R05es",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-068",
+   "note": "D-068 (b), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f13",
+   "text": "Langman says about 20 in 100 people. A study of 965 normal hearts found 27 in 100: 34 in the first 30 years of life, falling to 20 after age 80. Moore says up to 25.",
+   "cite": "E13.06, E13.08 · R05es, R10 ch13 p308",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-068"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on when the two walls fuse. Langman says in about one year. Moore and Larsen say by about three months after birth.",
+   "cite": "E13.08 · R10 ch13 p294, R11 ch13 p429",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on when the ostium secundum opens. Langman draws it at day 33. Moore draws holes at day 32 and the opening at day 35. Larsen draws it at days 38 to 40, but at about week 7 in its time line.",
+   "cite": "E13.06 Fig 13.16 · R10 ch13 p295, R11 ch12 p338, R11 ch12 p364",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on where the holes open. Langman has them high in the septum primum. Moore has the central part in its text and the dorsal part in a drawing. Larsen has an area near the dorsal edge.",
+   "cite": "E13.06 · R10 ch13 p294, R10 ch13 p295, R11 ch12 p365",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on the start of the septum primum. Langman and Moore have the end of week 4. Larsen has day 28 in its text and time line, but week 5 in a drawing’s caption.",
+   "cite": "E13.06 · R10 ch13 p294, R11 ch12 p338, R11 ch12 p362, R11 ch12 p363",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.septum-primum",
+   "E.t.septum-secundum",
+   "E.t.foramen-ovale"
+  ],
+  "known": [
+   "E.t.endocardial-cushions"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The foramen ovale closes before birth.",
+   "right": "It normally stays open until birth. Then pressure in the left atrium presses the flap shut, and the two walls fuse in about one year.",
+   "cite": "E13.06, E13.08",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "The gap below the first wall is closing. How can blood still cross?",
+   "options": [
+    "Through holes higher up in the same wall",
+    "Around the outside of the heart",
+    "Through the roof of the heart",
+    "Through the veins that enter the atria"
+   ],
+   "answer": 0,
+   "why": "The wall gets a second opening while the first is still there.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What becomes the flap over the foramen ovale?",
+   "options": [
+    "The edge of the second wall",
+    "A third wall",
+    "What is left of the first wall",
+    "The roof of the atria"
+   ],
+   "answer": 2,
+   "why": "Its upper part disappears and the lower part stays.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "When does the flap close the foramen ovale?",
+   "options": [
+    "As soon as the second wall forms",
+    "Soon after birth",
+    "A few weeks before birth",
+    "When the holes in the first wall appear"
+   ],
+   "answer": 1,
+   "why": "Higher pressure on the left then presses the flap shut. Until birth, blood pushes it open from the right.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "adult": "In most people the two walls fuse, and the way between the atria is closed permanently [f11,f12].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What does the septum primum become?",
+   "a": "Its upper part disappears; the rest is the flap of the foramen ovale [f8]."
+  },
+  {
+   "id": "r2",
+   "q": "Which wall has the foramen ovale as its opening?",
+   "a": "The septum secundum [f7]."
+  },
+  {
+   "id": "r3",
+   "q": "What closes the foramen ovale after birth?",
+   "a": "Rising pressure in the left atrium, which presses the flap shut [f10]."
+  }
+ ],
+ "shows_up": [
+  "E13.06.03",
+  "E13.08.06",
+  "E13.08.07",
+  "E13.06.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "body.mbbs.12": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. R05en and R05es read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Looked hardest: five More facts, two-line options and a four-line why all fit. Nice-to-have: the flag mark shows a bare decision code, D-068. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology in the card text",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

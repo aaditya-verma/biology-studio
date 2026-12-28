@@ -10,26 +10,26 @@ colourkey|Colour key|A|G|c|none|ori||| Fixed germ-layer colours with patterns an
 section0|Reading a section|A|F|c|none|ori||axes,colourkey| How a flat slice relates to the 3D shape it cuts through.|
 appuse|How to use the app|A||s|none|ori||| Watch it · Try it · Remember deck · Check.|
 @ E01.00
-chromatin|Chromatin and nucleosomes|B|M|s|none|mol||| DNA wound on histone spools; how tightly it is packed decides which genes can be read.|
+chromatin|Chromatin and nucleosomes|B|M|s|none|mol||| DNA wound on histone spools; how tightly it is packed decides which genes can be read.|Packing DNA only saves space.
 @ E01.01
-gene|Gene structure: promoter, exons, introns|B|M|s|none|mol||chromatin| A gene has a promoter where reading starts, exons that code and introns that are cut out.|
-tf|Transcription factors|B|M|x|none|mol||gene| Proteins that bind DNA and switch genes on or off; master regulators of development.|
-enh|Enhancers|B|M|s|none|mol||tf| DNA stretches, often far away, that boost a gene's promoter in particular tissues.|
+gene|Gene structure: promoter, exons, introns|B|M|s|none|mol||chromatin| A gene has a promoter where reading starts, exons that code and introns that are cut out.|Introns are never copied into RNA.
+tf|Transcription factors|B|M|x|none|mol||gene| Proteins that bind DNA and switch genes on or off; master regulators of development.|A transcription factor can only turn genes on.
+enh|Enhancers|B|M|s|none|mol||tf| DNA stretches, often far away, that boost a gene's promoter in particular tissues.|An enhancer must sit right beside its gene.
 @ E01.02
-splice|Alternative splicing|B|M|s|none|mol||gene| One gene can make several proteins by joining its exons in different ways.|
+splice|Alternative splicing|B|M|s|none|mol||gene| One gene can make several proteins by joining its exons in different ways.|One gene always makes one protein.
 methyl|DNA methylation and imprinting|D|M|s|none|mol||chromatin| Chemical tags silence genes without changing the sequence; imprinted genes are read from one parent only.|Imprinting changes the DNA sequence.
 @ E01.03
 induction|Induction|A|M|c|none|mol||tf| One tissue changes the fate of a neighbouring tissue; the responder must be competent to react.|Induction is a one-way, one-off signal (most are reciprocal and repeated).
-epimes|Epithelial–mesenchymal interactions|B|M|s|none|mol||induction| Organs form from repeated two-way talk between an epithelium and the mesenchyme beneath it.|
+epimes|Epithelial–mesenchymal interactions|B|M|s|none|mol||induction| Organs form from repeated two-way talk between an epithelium and the mesenchyme beneath it.|Only the epithelium sends signals; the mesenchyme just follows.
 @ E01.04
-paracrine|Paracrine and juxtacrine signalling|B|M|x|none|mol||induction| Signals that diffuse to nearby cells (paracrine) vs signals passed by direct cell contact (juxtacrine).|
-morphogen|Morphogen gradients|B|M|s|none|mol||paracrine| A signal whose concentration tells cells where they are, so one source can pattern a whole field.|
+paracrine|Paracrine and juxtacrine signalling|B|M|x|none|mol||induction| Signals that diffuse to nearby cells (paracrine) vs signals passed by direct cell contact (juxtacrine).|Paracrine signals reach their target through the blood.
+morphogen|Morphogen gradients|B|M|s|none|mol||paracrine| A signal whose concentration tells cells where they are, so one source can pattern a whole field.|Any signal between cells is a morphogen.
 @ E01.05
-shh|Sonic hedgehog (SHH) pathway|D|M|x|none|mol||paracrine| A key signal for midline, neural tube, limb and gut patterning; its loss causes midline defects.|
-wnt|WNT pathway|D|M|s|none|mol||paracrine| Signals that drive growth and polarity, acting through β-catenin.|
-tgfb|TGF-β superfamily (BMPs, Nodal)|D|M|s|none|mol||paracrine| A large family of growth factors including BMPs and Nodal, used in axis setting and organ shaping.|
-fgf|FGFs and receptor tyrosine kinases|D|M|s|none|mol||paracrine| Growth factors that act through receptor kinases; drive limb outgrowth and many inductions.|
-notch|Notch signalling|D|M|d|none|mol||paracrine| A contact signal between neighbouring cells, used to make cells choose different fates.|
+shh|Sonic hedgehog (SHH) pathway|D|M|x|none|mol||paracrine| A key signal for midline, neural tube, limb and gut patterning; its loss causes midline defects.|SHH switches Smoothened on directly.
+wnt|WNT pathway|D|M|s|none|mol||paracrine| Signals that shape tissues; one route makes a sheet narrower and longer.|A tissue can only get longer by making more cells.
+tgfb|TGF-β superfamily (BMPs, Nodal)|D|M|s|none|mol||paracrine| A large family of growth factors including BMPs and Nodal, used in axis setting and organ shaping.|BMPs only make bone.
+fgf|FGFs and receptor tyrosine kinases|D|M|s|none|mol||paracrine| Growth factors that act through receptor kinases; drive limb outgrowth and many inductions.|The signal alone decides what a cell will do.
+notch|Notch signalling|D|M|d|none|mol||paracrine| A contact signal between neighbouring cells, used to make cells choose different fates.|Like many receptors, Notch needs a chain of molecules to carry its message to the nucleus.
 ~ra|Retinoic acid|D|M|s|none|mol||paracrine| A vitamin A derivative that patterns the head–tail axis; too much is teratogenic.|
 @ E02.01
 pgc|Primordial germ cells|A|T G|x|multi|gam|14-35|epihypo| Germ cells set aside in the epiblast that migrate through the yolk-sac wall and hindgut to the gonads.|Germ cells start in the gonad.
@@ -89,7 +89,7 @@ chcav|Chorionic cavity and connecting stalk|A|G|c|extra|early|11-13|xmeso| The e
 ectopic|Abnormal implantation and ectopic pregnancy|C|C|x|extra|defects||implant| Implantation outside the uterine body, most often the tube; can rupture and bleed.|
 mole|Hydatidiform mole and hCG|C|C|x|extra|defects||troph2| Trophoblast overgrowth without a normal embryo; high hCG; risk of choriocarcinoma.|
 @ E05.00
-prechordal|Prechordal plate|B|F|x|endo|early|14-18|bilam| A thickened area at the cranial end that marks the head and signals the forebrain.|
+prechordal|Prechordal plate|B|F|x|meso|early|14-18|bilam,streak| A thickened area at the cranial end that marks the head and signals the forebrain.|
 oromem|Oropharyngeal and cloacal membranes|B|F|x|multi|early|14-21|prechordal| Places where ectoderm and endoderm touch with no mesoderm: future mouth and future anus.|
 @ E05.01
 gastrul|Gastrulation in one picture|A|G F|c|multi|early|15-21|bilam,colourkey| In week 3 the two-layered disc becomes three layers: ectoderm, mesoderm, endoderm.|
@@ -98,11 +98,11 @@ ingress|Cells move in|A|G F|c|meso|early|15-21|streak| Epiblast cells leave the 
 layers3|Three germ layers from the epiblast|A|G|c|multi|early|16-21|ingress| Epiblast makes all three layers: what stays is ectoderm, what moves in is mesoderm and endoderm.|Mesoderm comes from the hypoblast.
 @ E05.02
 notochord|Notochord|A|F|c|meso|early|17-21|ingress| A midline rod formed from cells entering at the node; signals the neural tube and later the disc core.|The notochord becomes the vertebral column.
-neurenteric|Neurenteric canal|C|F|d|meso|early|17-18|notochord| A brief opening that links the amniotic cavity and yolk sac during notochord formation.|
+neurenteric|Neurenteric canal|C|F|d|meso|early|17-18|notochord| A brief opening that links the amniotic cavity and yolk sac during notochord formation.|The neurenteric canal becomes the canal inside the spinal cord.” · “An open canal through the embryo's disc is a birth defect.
 @ E05.03
 axes3|Body axes are set|B|T F|c|multi|early|7-21|ave,streak| Head–tail, back–belly and left–right axes are fixed before and during gastrulation.|
 lr|Left–right signals|D|M|x|multi|early|16-20|axes3| Cilia at the node move fluid leftward; Nodal and PITX2 become active on the left only.|
-organizer|The node as organizer|D|M|s|multi|early|16-20|streak| Node signals block BMP so the overlying ectoderm becomes neural.|
+organizer|The node as organizer|D|M|s|multi|early|16-20|streak| Node signals block BMP so the overlying ectoderm becomes neural.|The node is called the organizer because all organs grow out of it.” · “Without the node's blockers, mesoderm would still become notochord.
 @ E05.04
 fatemap|Fate map: three layers → what they become|A|G A|c|multi|early||layers3| Ectoderm → skin and nervous system; mesoderm → muscle, bone, blood; endoderm → gut and lung lining.|
 streakfate|Streak position decides mesoderm type|B|G|x|meso|early|15-21|ingress| Cells entering cranially become paraxial; mid-streak intermediate; caudally lateral plate and extraembryonic.|
@@ -112,9 +112,9 @@ gastrclin|When gastrulation goes wrong|C|C|x|meso|defects|15-21|gastrul| Damage 
 sacroter|Sacrococcygeal teratoma|C|C|x|multi|defects||streak| A tumour from leftover primitive-streak cells at the base of the spine.|
 situs|Situs inversus and laterality defects|C|C|x|multi|defects||lr| Organs reversed (situs inversus) or mixed up (heterotaxy) when left–right signals fail.|
 @ E05.06
-villi23|Secondary and tertiary villi|B|T|x|extra|plac|15-21|villi1| Mesoderm grows into the villi, then blood vessels form in them.|
-cytoshell|Cytotrophoblast shell; stem and free villi|B||s|extra|plac|15-21|villi23| Trophoblast spreads to anchor the chorion to the endometrium.|
-villcirc|Villi join the embryo's circulation|B|T|s|extra|plac|19-22|villi23| Vessels in villi connect through the connecting stalk to the heart as it starts to beat.|
+villi23|Secondary and tertiary villi|B|T|x|extra|plac|15-21|villi1,colourkey| Mesoderm grows into the villi, then blood vessels form in them.|
+cytoshell|Cytotrophoblast shell; stem and free villi|B||s|extra|plac|15-21|villi23| Trophoblast spreads to anchor the chorion to the endometrium.|The lining of the uterus makes the outer cell shell.” · “Every villus is fixed to the lining of the uterus.
+villcirc|Villi join the embryo's circulation|B|T|s|extra|plac|19-22|villi23| Vessels in villi connect through the connecting stalk to the heart as it starts to beat.|The vessels of the villi grow in from the embryo.” · “The mother's heartbeat pushes the blood through the vessels of the villi.
 @ E06.00
 embper|Embryonic period: weeks 3–8|A|T C|c|multi|early|15-56|layers3| Embryogenesis proper: every major organ starts forming; the most sensitive time for birth defects.|The most dangerous time for teratogens is late pregnancy.
 @ E06.01
@@ -123,7 +123,7 @@ neurul|Neurulation|A|F|c|ecto|cns|19-28|neuralplate| Neural folds rise and fuse,
 neuropores|Neuropores close|A|T|x|ecto|cns|25-28|neurul| The cranial neuropore closes around day 25, the caudal around day 28.|
 crest|Neural crest cells|A|G|c|crest|cns|19-28|neurul| Cells at the fold edges leave the tube and migrate widely.|Neural crest is part of the CNS.
 crestder|Neural crest derivatives|B|G A|x|crest|cns||crest| Sensory and autonomic ganglia, Schwann cells, melanocytes, adrenal medulla, face bones, heart outflow septum.|
-ectoder|Ectoderm derivatives and placodes|B|G A|x|ecto|cns||neuralplate| Epidermis, hair, nails, glands, enamel, anterior pituitary; placodes for ear and lens.|
+ectoder|Ectoderm derivatives and placodes|B|G A|x|ecto|cns||neuralplate,neurul| Epidermis, hair, nails, glands, enamel, anterior pituitary; placodes for ear and lens.|
 ntd|Neural tube defects|C|C|x|ecto|defects|25-28|neuropores| Failure to close gives spina bifida or anencephaly; folic acid lowers the risk.|
 @ E06.02
 mesosub|Paraxial, intermediate and lateral plate mesoderm|A|G|c|meso|early|17-21|streakfate| Mesoderm beside the midline separates into three strips.|
@@ -153,7 +153,7 @@ somsplanch|Somatopleure vs splanchnopleure|A|G|x|meso|cav|19-28|ieccav| Parietal
 serous|Serous membranes and mesenteries|A|A|c|meso|cav|22-35|somsplanch| Peritoneum, pleura and pericardium; mesenteries are double layers holding the gut.|
 bodywall|Body wall defects|C|C|x|multi|defects||folding| Omphalocele (gut in a sac at the cord), gastroschisis (beside the cord, no sac), ectopia cordis, bladder exstrophy.|Omphalocele and gastroschisis are the same defect.
 @ E07.04
-septtr|Septum transversum|B|F|x|meso|cav|22-28|folding| A thick mesoderm plate between heart and yolk stalk; it gives the liver's connective tissue and the ventral mesentery and is the base the diaphragm forms on.|The septum transversum becomes the central tendon.
+septtr|Septum transversum|B|F|x|meso|cav|22-28|folding,serous| A thick mesoderm plate between heart and yolk stalk; it gives the liver's connective tissue and the ventral mesentery and is the base the diaphragm forms on.|The septum transversum becomes the central tendon.
 pleurop|Separating pleural from pericardial cavities|B|F|x|meso|cav|28-49|septtr| Pleuropericardial folds close the canals between them, carrying the phrenic nerves.|
 @ E07.05
 diaphragm|Diaphragm and its parts|A|F A|c|meso|cav|28-56|septtr,pleurop| Pleuroperitoneal membranes (central tendon + scaffold) grow over the septum transversum; muscle from C3–C5 somites; oesophageal mesentery gives the crura; nerve C3–C5.|The diaphragm forms where it ends up (it starts high in the neck).
@@ -243,28 +243,28 @@ limbinn|Limb musculature and innervation|B|S A|s|meso|limb||limbmus,dermyo| Nerv
 limbdef|Limb defects|C|C|x|meso|defects||limbshape| Amelia, meromelia (e.g. thalidomide phocomelia), polydactyly, syndactyly, split hand.|
 clubfoot|Clubfoot and other limb anomalies|C|C|s|meso|defects||limbshape| Clubfoot, hip dysplasia, arthrogryposis, amniotic bands.|
 @ E13.00
-heartfirst|The heart works first|A|T|c|meso|cv|21-21|vessels,hearttube| The first organ to function; it begins beating at about day 21, while still a tube.|
+heartfirst|The heart works first|A|T|c|meso|cv|21-21|vessels,hearttube| The first organ to function; it begins beating at about day 21, while still a tube.|The heart starts to beat once it has four chambers.
 @ E13.01
-phf|Primary heart field|B|S G|c|meso|cv|16-18|streakfate| Splanchnic mesoderm cranial to the neural plate forms a crescent of heart precursors.|
+phf|Primary heart field|B|S G|c|meso|cv|16-18|streakfate| Splanchnic mesoderm cranial to the neural plate forms a crescent of heart precursors.|The heart starts to form in the chest.
 shf|Secondary heart field|B|S|x|meso|cv|20-35|phf| Cells added later make the outflow tract, right ventricle and parts of the atria.|
 @ E13.02
-hearttube|Heart tube forms|A|F|c|meso|cv|19-22|phf,folding| Folding brings the heart crescent together; it fuses only at its caudal end, and the outflow tract and ventricle form by expansion, giving one tube in the pericardial cavity.|
-tubeparts|Parts of the heart tube|A|S|c|meso|cv|22-28|hearttube| Inflow (sinus venosus), atrium, ventricle and outflow (bulbus: conus and truncus).|
+hearttube|Heart tube forms|A|F|c|meso|cv|19-22|phf,folding| Folding brings the heart crescent together; its caudal parts fuse, except the most caudal ends, and the outflow tract and ventricle form by expansion, giving one tube in the pericardial cavity.|The heart tube is two tubes zipped together along their whole length.
+tubeparts|Parts of the heart tube|A|S|c|meso|cv|22-28|hearttube| Inflow (sinus venosus), atrium, ventricle and outflow (bulbus: conus and truncus).|The early ventricle splits in two to make the left and right ventricles.
 @ E13.03
-looping|Cardiac looping|A|F|c|meso|cv|23-28|tubeparts| The tube bends to the right so the atria move up and back and the ventricle down and forward.|
+looping|Cardiac looping|A|F|c|meso|cv|23-28|tubeparts| The tube bends to the right so the atria move up and back and the ventricle down and forward.|The heart tube just buckles, so it can bend either way.
 dextro|Dextrocardia and heterotaxy|C|C|x|meso|defects||looping,situs| Leftward looping puts the heart on the right; often with other laterality defects.|
 @ E13.04
 cardreg|Molecular regulation of the heart|D|M|s|meso|cv||phf| NKX2.5, TBX5 and BMP/WNT signals specify and pattern the heart.|
 @ E13.05
 sinusv|Sinus venosus|B|S|x|meso|cv|28-56|tubeparts| Blood return shifts right: the right horn forms the smooth atrial wall (edge: crista terminalis), the left the coronary sinus.|
 @ E13.06
-septamech|How septa form|A|S|c|meso|cv|27-37|looping| Endocardial cushions and growing ridges meet to divide the heart.|
+septamech|How septa form|A|S|c|meso|cv|27-37|looping| Endocardial cushions and growing ridges meet to divide the heart.|Every wall in the heart grows across until it closes the space by itself.
 atrsept|Atrial septation|A|S|x|meso|cv|28-42|septamech| Septum primum, two ostia and septum secundum leave a flap valve: the foramen ovale.|The foramen ovale closes before birth.
-asd|Atrial septal defects|C|C|x|meso|defects||atrsept| Secundum defects, probe-patent foramen ovale, cushion defects.|
-avcanal|AV canal and valves|B|S|x|meso|cv|28-42|septamech| Cushions divide the AV canal and help form mitral and tricuspid valves.|
-outflow|Outflow tract septation|A|S G|x|crest|cv|35-56|septamech,crest| Neural-crest ridges spiral and fuse, splitting the truncus into aorta and pulmonary trunk.|
-ventsept|Ventricular septum|B|S|x|meso|cv|35-49|septamech| A muscular part grows up; a membranous part closes the gap.|
-vsd|VSD, tetralogy, transposition, truncus|C|C|x|multi|defects||ventsept,outflow| Membranous VSD; outflow septum shifted (tetralogy) or not spiralling (transposition) or absent (persistent truncus).|
+asd|Atrial septal defects|C|C|x|meso|defects||atrsept| Secundum defects, probe-patent foramen ovale, cushion defects.|The foramen ovale is a hole that should have closed before birth.
+avcanal|AV canal and valves|B|S|x|meso|cv|28-42|septamech| Cushions divide the AV canal and help form mitral and tricuspid valves.|From the start, the canal between the atria and the ventricles opens into both ventricles.
+outflow|Outflow tract septation|A|S G|x|crest|cv|35-56|septamech,crest| Neural-crest ridges spiral and fuse, splitting the truncus into aorta and pulmonary trunk.|The wall that divides the outflow runs straight from one end to the other.
+ventsept|Ventricular septum|B|S|x|meso|cv|35-49|septamech| A muscular part grows up; a membranous part closes the gap.|The wall between the ventricles is thick muscle from bottom to top.
+vsd|VSD, tetralogy, transposition, truncus|C|C|x|multi|defects||ventsept,outflow| Membranous VSD; outflow septum shifted (tetralogy) or not spiralling (transposition) or absent (persistent truncus).|Tetralogy of Fallot is four separate defects.
 valvedef|Valve defects and hypoplastic left heart|C|C|s|meso|defects||avcanal| Stenoses, atresias, Ebstein anomaly (tricuspid displaced) and the hypoplastic left heart.|
 @ E13.07
 conduct|Conducting system|B|S|s|meso|cv||sinusv| Pacemaker in the sinus venosus region, then the AV node and bundle.|
@@ -272,10 +272,10 @@ conduct|Conducting system|B|S|s|meso|cv||sinusv| Pacemaker in the sinus venosus 
 aorticarch|Pharyngeal arch arteries and their fates|A|S A|c|meso|cv|28-49|arches| 3rd → carotids; 4th → aortic arch (left) and right subclavian; 6th → pulmonary arteries and ductus.|All six arches are present at the same time.
 recurrent|Recurrent laryngeal nerve asymmetry|B|A|x|none|cv||aorticarch| The left nerve hooks under the ductus; the right under the subclavian.|
 vitumb|Vitelline and umbilical arteries|B|S A|x|meso|cv||vessels| Vitelline arteries → gut arteries; umbilical arteries → internal iliac branches and medial umbilical ligaments.|
-veins|Vitelline, umbilical and cardinal veins|B|S A|x|meso|cv|28-56|vessels| Become the portal system, ductus venosus, SVC and IVC.|
+veins|Vitelline, umbilical and cardinal veins|B|S A|x|meso|cv|28-56|vessels| Become the portal system, ductus venosus, SVC and IVC.|The great veins lie on the right because they only ever form there.
 archdef|Arterial defects|C|C|x|meso|defects||aorticarch| Patent ductus, coarctation, double aortic arch, aberrant right subclavian.|
 fetcirc|Fetal circulation|A|S|c|multi|cv|57-266|veins,atrsept,aorticarch,cord| Three shunts — ductus venosus, foramen ovale, ductus arteriosus — bypass liver and lungs.|The fetal lungs oxygenate the blood.
-birthcirc|Changes at birth and adult remnants|A|S A|c|multi|cv|266-266|fetcirc| Shunts close and leave ligaments (ligamentum arteriosum, round ligament of the liver) and the fossa ovalis.|
+birthcirc|Changes at birth and adult remnants|A|S A|c|multi|cv|266-266|fetcirc| Shunts close and leave ligaments (ligamentum arteriosum, round ligament of the liver) and the fossa ovalis.|The fetal shortcuts are sealed for good at the moment of birth.
 lymph|Lymphatic system|C|S|d|meso|cv||veins| Lymph sacs and ducts form beside the veins.|
 @ E14.01
 lungbud|Respiratory diverticulum|A|S G|c|endo|resp|22-28|gutparts| A ventral outpouching of the foregut; tracheoesophageal ridges fuse into the tracheoesophageal septum, separating it from the oesophagus.|

@@ -1,0 +1,380 @@
+{
+ "spec": 1,
+ "id": "E13.08.04",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Where the great veins come from",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what becomes of the embryo’s first veins."
+ },
+ "body": {
+  "general": "Why do your two largest veins, the venae cavae, lie on the right? The main veins start as matching pairs, left and right [f1]. New links then carry blood from the left over to the right [f3]. The right veins grow into the venae cavae, and the left ones largely disappear [f4,f5,f6]. The umbilical veins, from the placenta, do the opposite: only the left one stays [f8]. Veins from the yolk sac, a small bag attached to the embryo, help form the portal vein, which leads blood into the liver [f10].",
+  "mbbs": "In week 5 there are three pairs of main veins: vitelline (yolk sac), umbilical (placenta) and cardinal (body) [f1,f2]. Through new links, the left side then drains through the right [f3]. The link between the anterior cardinal veins becomes the left brachiocephalic vein [f7]. The superior vena cava forms from two veins on the right, the common cardinal and part of the anterior cardinal [f4]. The inferior vena cava has three parts, from the right vitelline, right subcardinal and right sacrocardinal veins [f5]. The left subcardinal vein mostly disappears [f6]. The right umbilical vein disappears; the left brings all the placental blood to the liver [f8]. A new channel, the ductus venosus, lets this blood bypass the liver [f9]. The vitelline network around the duodenum becomes the portal vein [f10]. The supracardinal veins become the azygos and hemiazygos veins [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The embryo has three pairs of main veins: vitelline from the yolk sac, umbilical from the placenta, and cardinal from its own body.",
+   "cite": "E13.08 · R11 ch13 p419",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The three pairs can be told apart in week 5.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Links form between the left and right cardinal veins, and the left side then drains through the right.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The superior vena cava forms from two veins on the right: the common cardinal vein and the near part of the anterior cardinal vein.",
+   "cite": "E13.08 · R11 ch13 p424",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The inferior vena cava forms from three parts on the right: the right vitelline, right subcardinal and right sacrocardinal veins.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Much of the left veins disappears. The left subcardinal vein, for example, leaves only the left gonadal vein.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The link between the two anterior cardinal veins becomes the left brachiocephalic vein. It takes blood from the left side of the head and the left arm to the right.",
+   "cite": "E13.08 · R11 ch13 p424",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The right umbilical vein disappears, and so does the near part of the left one. The rest of the left vein brings in all the placental blood.",
+   "cite": "E13.08 · R10 ch13 p285",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "A new channel, the ductus venosus, joins the left umbilical vein to the future inferior vena cava, so blood can bypass the liver.",
+   "cite": "E13.08 · R10 ch13 p285",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "The network of vitelline veins around the duodenum becomes the portal vein, which enters the liver.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "The supracardinal veins drain the body wall. The right one becomes most of the azygos vein, the left one the hemiazygos vein.",
+   "cite": "E13.08 · R11 ch13 p424",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "If the left anterior cardinal vein stays, a person can have a superior vena cava on the left, or one on each side.",
+   "cite": "E13.08 CC · R10 ch13 p288",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on the inferior vena cava. Langman has three parts, the lowest from the right sacrocardinal vein. Moore and Larsen each have four parts, with a lower one from the right supracardinal vein; Larsen’s lowest part comes from the posterior cardinal veins.",
+   "cite": "E13.08 · R10 ch13 p287, R11 ch13 p424",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the portal vein. Langman has it form from the network around the duodenum. Moore and Larsen take it mostly from the right vitelline vein.",
+   "cite": "E13.08 · R10 ch13 p285, R11 ch13 p419",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on the timing. Langman names the three pairs of veins in week 5, but draws them at the end of week 4. Moore has them in a 4-week embryo, Larsen on day 28.",
+   "cite": "E13.08, E13.08 Fig 13.46 · R10 ch13 p285, R11 ch13 p420",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on when the anterior cardinal veins are linked. Langman draws the link in week 7. Moore’s text has it in week 8, but its drawing shows it at 7 weeks. Larsen draws it forming at day 50.",
+   "cite": "E13.08 Fig 13.49 · R10 ch13 p285, R10 ch13 p287, R11 ch13 p422",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on when the right umbilical vein goes. Langman’s drawings still show a thin right vein in the second month and none in the third. Larsen has it gone during the second month, and Moore in week 7.",
+   "cite": "E13.08 Fig 13.48 · R10 ch13 p285, R11 ch13 p421",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "Books differ on the left common iliac vein. In Langman it is a link between the sacrocardinal veins. Moore and Larsen take the common iliac veins from the posterior cardinal veins.",
+   "cite": "E13.08 · R10 ch13 p287, R11 ch13 p424",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.cardinal-veins"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The great veins lie on the right because they only ever form there.",
+   "right": "The embryo’s main veins start as pairs, one on each side. New links then lead the blood to the right, and much of the left veins disappears.",
+   "cite": "E13.08",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How are the embryo’s main veins arranged at first?",
+   "options": [
+    "In one row down the middle",
+    "Only on the right side",
+    "Only on the left side",
+    "In pairs, left and right"
+   ],
+   "answer": 3,
+   "why": "The body plan starts out even on both sides.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "How does blood from the left side of the body come to reach the right-hand veins?",
+   "options": [
+    "Through new links that grow across",
+    "Through a hole in the heart wall",
+    "Through the vessels of the lungs",
+    "Through the arteries of the gut"
+   ],
+   "answer": 0,
+   "why": "One of these is still there in the adult, high in the chest.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which of the two umbilical veins remain just before birth?",
+   "options": [
+    "Only the right one",
+    "Only the left one",
+    "Both of them",
+    "Neither of them"
+   ],
+   "answer": 1,
+   "why": "Here the usual rule for the big veins is turned around.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The links are still there in the adult: one is the left brachiocephalic vein, high in the chest [f7].",
+ "clinical": "If the left anterior cardinal vein stays, a person can have a superior vena cava on the left, or one on each side [f12].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "The embryo’s main veins start as pairs. On which side do the venae cavae form?",
+   "a": "On the right; blood from the left is led across by new links [f3,f4,f5]."
+  },
+  {
+   "id": "r2",
+   "q": "Which umbilical vein stays until birth?",
+   "a": "The left one [f8]."
+  },
+  {
+   "id": "r3",
+   "q": "Which vein, leading blood into the liver, forms from the veins of the yolk sac?",
+   "a": "The portal vein [f10]."
+  }
+ ],
+ "shows_up": [
+  "E13.08.06",
+  "E13.08.07",
+  "E13.05.01",
+  "E13.08.08"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary studies (R05xx) read as PubMed abstracts. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). Long vein names, but each sentence can be followed."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology flagged",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

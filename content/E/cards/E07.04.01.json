@@ -1,0 +1,358 @@
+{
+ "spec": 1,
+ "id": "E07.04.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Septum transversum",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what the septum transversum separates and what it helps to build."
+ },
+ "body": {
+  "general": "What first separates the chest from the belly? It is the septum transversum, a thick plate of middle-layer tissue (mesoderm) [f1]. It starts as tissue around the heart [f2]. As the head end curls under, the plate swings into place below the chest [f1,f3]. The liver grows into it and gets its connective (supporting) tissue there [f4,f5]. It also gives the ventral mesentery, a thin sheet in front of the stomach [f6]. The diaphragm, the main breathing muscle, forms on it [f7]. But it leaves two channels open beside the gut tube, the pericardioperitoneal canals [f8].",
+  "mbbs": "Below the early chest cavity and above the yolk sac stalk sits a thick mesoderm plate, the septum transversum [f1]. It comes from visceral mesoderm around the heart [f2]. Head folding carries it to its place below the heart over days 22–28 [f3]. By about week 5 liver cords grow into it [f4], and it gives the liver its connective tissue [f5]. Thinning of its mesoderm forms the ventral mesentery [f6]. It is a scaffold for the diaphragm [f7], but in Langman 14e the central tendon comes from the pleuroperitoneal membranes [f9]. Chest and belly still connect through two pericardioperitoneal canals, one on each side of the foregut [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Early on, a thick mesoderm plate, the septum transversum, sits below the chest cavity and above the yolk sac stalk.",
+   "cite": "E07.04 · R10 ch8 p145",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "It comes from visceral mesoderm that surrounds the heart.",
+   "cite": "E07.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Folding of the head end, over days 22–28, carries the septum to its place below the heart.",
+   "cite": "E07.04 Fig 7.2",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "By about week 5, cords of liver cells grow into the septum.",
+   "cite": "E07.04 Fig 7.5",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The septum gives the liver its connective tissue.",
+   "cite": "E07.03 · R05ak",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05ak: rat and human, from CS12"
+  },
+  {
+   "id": "f6",
+   "text": "Thinning of the septum’s mesoderm forms the ventral mesentery, the sheet in front of the lower oesophagus, stomach and upper duodenum.",
+   "cite": "E07.03, E07.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The septum is a scaffold on which the diaphragm forms.",
+   "cite": "E07.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Chest and belly still connect past the septum, through two pericardioperitoneal canals, one on each side of the foregut.",
+   "cite": "E07.04 · R06 CS13",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R06 CS13: canals"
+  },
+  {
+   "id": "f9",
+   "text": "In Langman 14e the central tendon of the diaphragm comes from the pleuroperitoneal membranes, which grow over the septum.",
+   "cite": "E07.05, E07.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Human stage embryos: the septum can already be recognised at stage 9, about days 19–21.",
+   "cite": "· R06 CS9",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Mouse study: the pleuroperitoneal folds give rise to the central tendon, which fits Langman’s account.",
+   "cite": "· R05aa",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.septum-transversum",
+   "E.t.pericardioperitoneal-canal"
+  ],
+  "known": [
+   "E.t.mesoderm",
+   "E.t.ventral-mesentery",
+   "E.t.mesentery"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The septum transversum becomes the central tendon, the tough centre of the diaphragm (as many other textbooks say).",
+   "right": "In Langman 14e two later sheets, the pleuroperitoneal membranes, make the tendon; the septum is the base they grow over.",
+   "cite": "E07.05, E07.06",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The septum transversum shuts the chest off from the belly.",
+   "right": "It leaves a canal open on each side of the gut tube; other membranes close them later.",
+   "cite": "E07.04, E07.05 · R06 CS13",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Once the septum transversum is in place, can the chest and belly cavities still connect?",
+   "options": [
+    "No, it seals them apart",
+    "Yes, through a gap on each side of the gut tube",
+    "Yes, through a hole in its centre"
+   ],
+   "answer": 1,
+   "why": "The septum divides the cavities only in part; the canals beside the gut tube stay open for a while.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In Langman 14e, what does the septum transversum do for the diaphragm?",
+   "options": [
+    "It is the base the diaphragm forms on",
+    "It becomes the tough centre, the central tendon",
+    "It supplies the muscle cells"
+   ],
+   "answer": 0,
+   "why": "The tendon comes from the membranes that grow over the septum, and the muscle from neck somites.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which organ grows into the septum and takes its connective tissue from it?",
+   "options": [
+    "The lung",
+    "The liver",
+    "The kidney"
+   ],
+   "answer": 1,
+   "why": "Cords of liver cells push into the septum, and its mesoderm becomes the liver’s supporting tissue.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "In the adult its tissue is the connective tissue of the liver and the mesentery in front of the stomach [f5,f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is the septum transversum?",
+   "a": "A thick plate of mesoderm between the chest cavity and the yolk sac stalk [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "How does it get into place?",
+   "a": "The head end curls under and carries it there [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which organ gets its connective tissue from it?",
+   "a": "The liver [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "What does it leave open?",
+   "a": "A pericardioperitoneal canal on each side of the gut tube [f8]."
+  }
+ ],
+ "shows_up": [
+  "E07.04.02",
+  "E07.05.01",
+  "E15.04.05",
+  "E15.03.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3BC G-Learn reviewer agents (round 2 full + delta on the final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Pass (with planned link E07.03.01). Connective tissue glossed. r2-r4 say 'it', which the card title 'Septum transversum' resolves. SHOULD: name the septum in r2-r4 anyway."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3BC G-Sci reviewer agents (round 2 full + delta on the final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "p 97 says connective tissue in the liver; f4 and f5 carry the line."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3BC G-A11y reviewer agent (final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "No page overflow, no clipped or overlapping card text or citation chips, no console errors at 360x640, 820x1180, 1440x900 at 100% and 125% light, plus 360x640 dark. Check passed 3/3 by keyboard (1440x900, focus ring seen) and by tap (360x640). No scene: Try it says Coming soon in text. No colour-only cue. App note, not failed: at 360x640 100% in the Needs/Unlocks map, the last line of 'Separating pleural from pericardial cavities' is covered by the next node; same fault on reviewed E06.02.04 and E08.04.01."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch07-gut-tube-body-cavities.md §3–§6 #5, #6 (D-043 c)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 6 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 4 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "spec": 1,
+ "id": "E06.02.07",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Two ways to make a blood vessel",
+ "tier": "B",
+ "objective": {
+  "verb": "distinguish",
+  "text": "Distinguish vasculogenesis from angiogenesis by what each new vessel starts from."
+ },
+ "body": {
+  "general": "How does an embryo make its first blood vessels? In vasculogenesis, vessels form from scratch, out of cell clusters called blood islands [f1]. The first islands appear in week 3, around the yolk sac, a sac below the embryo [f3]. Cells in the middle of an island become blood; cells at its edge build vessel walls [f5,f6]. The first main vessels form this way, including the dorsal aorta, the embryo's main artery [f8]. In angiogenesis, new vessels sprout from ones that already exist [f2]. A signal called VEGF drives both [f7,f9].",
+  "mbbs": "Vessels arise by vasculogenesis, from blood islands [f1], or by angiogenesis, sprouting from existing vessels [f2]. Yolk sac mesoderm makes the first blood islands, in week 3; the lateral plate and other regions follow soon after [f3]. FGF2 turns mesoderm cells into haemangioblasts, shared precursors of blood and vessels [f4]. Central ones form blood stem cells [f5]; peripheral ones become angioblasts [f6]. VEGF (vascular endothelial growth factor) makes angioblasts into endothelium, which joins into the first vessels [f7]. The dorsal aorta and the cardinal veins belong to this first bed [f8]. Angiogenesis also needs VEGF, which sets endothelium dividing at each future sprout [f9]. PDGF and TGF-β mature the network [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Vasculogenesis makes new vessels from blood islands, clusters of mesoderm cells.",
+   "cite": "E06.02 · R10 ch4 p62",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Angiogenesis makes new vessels by sprouting from vessels that already exist.",
+   "cite": "E06.02 · R10 ch4 p62",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Week 3 brings the first blood islands, in the mesoderm that wraps the yolk sac; the lateral plate and other areas follow soon after.",
+   "cite": "E06.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "FGF2 induces some mesoderm cells to become haemangioblasts, the shared precursors of blood cells and vessels.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Haemangioblasts in the centre of a blood island form blood stem cells.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Haemangioblasts at the edge of a blood island become angioblasts, which build vessels.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "VEGF makes angioblasts become endothelium, the lining cells of vessels, and join into the first vessels.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The first vessels made by vasculogenesis include the dorsal aorta and the cardinal veins.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Angiogenesis also needs VEGF: at each future sprout, it sets the lining cells dividing.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Two more signals, PDGF and TGF-β, remodel and steady the young network into its adult form.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Arteries are set by a chain of signals: SHH from the notochord raises VEGF, which turns on NOTCH and then EPHRINB2.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "EPHB4 is a gene specific to veins; PROX1 seems to be the main switch for lymphatic vessels.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.vasculogenesis",
+   "E.t.angiogenesis",
+   "E.t.yolk-sac"
+  ],
+  "known": [
+   "E.t.mesoderm",
+   "E.t.lateral-plate-mesoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Vasculogenesis and angiogenesis mean the same thing.",
+   "right": "Vasculogenesis builds vessels from blood islands; angiogenesis sprouts them from existing vessels.",
+   "cite": "E06.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A small vessel grows out as a branch from the side of a larger one. What is this process called?",
+   "options": [
+    "Vasculogenesis",
+    "Angiogenesis",
+    "Either name fits; they mean the same thing"
+   ],
+   "answer": 1,
+   "why": "The new vessel starts from a vessel that already exists, so it is angiogenesis.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "How does the dorsal aorta, one of the first vessels, form?",
+   "options": [
+    "It sprouts from a large vein nearby",
+    "Vessel-forming cells join up into a new tube",
+    "It grows out of the heart"
+   ],
+   "answer": 1,
+   "why": "There is no older vessel to sprout from yet, so cells join up to make it: vasculogenesis.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "prompt": "Put the steps in order, earliest first.",
+   "options": [
+    "Mesoderm cells gather into clusters, the blood islands",
+    "Cells at the edge of a blood island turn into vessel lining",
+    "Lining cells join into the first vessels",
+    "Side branches sprout from the vessels"
+   ],
+   "why": "Clusters form first, their edge cells become lining, the lining joins into tubes, and only then can tubes sprout.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What does vasculogenesis start from?",
+   "a": "Blood islands, clusters of mesoderm cells [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What does angiogenesis start from?",
+   "a": "Vessels that already exist; new ones sprout from them [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "Where do the first blood islands appear in week 3?",
+   "a": "In the mesoderm around the yolk sac [f3]."
+  },
+  {
+   "id": "r4",
+   "q": "Which signal drives both ways of making vessels?",
+   "a": "VEGF [f7,f9]."
+  }
+ ],
+ "shows_up": [
+  "E06.02.08",
+  "E13.00.01",
+  "E13.08.03",
+  "E13.08.04",
+  "E06.02.09"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. Changed line 'a sac below the embryo' explains yolk sac enough. No adult line: the card's facts give none. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent A",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole card against Langman 14e printed pp 85-86 (E06.02 and its molecular regulation box) and Moore ch4 p 62. 'A sac below the embryo' is right: the yolk sac is on the ventral side (E06.03 text). Not checked: figure artwork; the owner approval itself."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, mcq, order (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen, order feedback after an answer. Nice to have: PDGF, TGF-β and FGF2 are not spelled out on the card; q2 right option is the longest."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §3 + §5 #6",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 5 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 2 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "General: \"small\" dropped (XR11B2.q3 = A), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent A"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

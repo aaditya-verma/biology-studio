@@ -1,0 +1,315 @@
+{
+ "spec": 1,
+ "id": "E05.02.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The neurenteric canal",
+ "tier": "C",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe the neurenteric canal: what it links, when it is open and what becomes of it."
+ },
+ "body": {
+  "general": "Can there be a passage through an embryo? For a short time, yes: the neurenteric canal [f1]. In week 3 after fertilization the embryo is a flat disc [f2]. The canal links two spaces: the amniotic cavity above and yolk sac below [f1,f2]. It opens at the primitive pit, a dip at the head end of a groove, the primitive streak [f1,f3]. This is normal while the notochord, a midline rod, forms [f4,f5]. Then it closes [f5]. The spinal cord has another canal: the hollow of the neural tube, which folds up from the top layer [f6].",
+  "mbbs": "The neurenteric canal is a short-lived passage through the germ disc [f1]. It links the amniotic cavity with the yolk sac at the primitive pit [f1]. The pit is a dip in the primitive node, at the cranial end of the streak [f3]. It is open in week 3 after fertilization, while the notochord is forming [f4]. The link is only temporary [f5]. The neurenteric canal differs from the canal inside the spinal cord, which is the hollow of the neural tube [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "For a short time, the neurenteric canal links the amniotic cavity with the yolk sac, at the primitive pit.",
+   "cite": "E05.02 · R05a, R10 ch4 p58, R11 ch3 p85",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05a, human: a link between the two at stages 8 to 10, ending in the primitive pit; full text read. Moore p58 has it as the rest of a canal that starts at the pit"
+  },
+  {
+   "id": "f2",
+   "text": "In week 3 after fertilization the embryo is a flat disc. The amniotic cavity lies above it and the yolk sac below.",
+   "cite": "E04.01, E05.02 Fig 5.3 · R10 ch4 p66",
+   "mark": "✔",
+   "where": "main",
+   "note": "E04.01 has the flat disc, Fig 5.3 the two spaces"
+  },
+  {
+   "id": "f3",
+   "text": "The primitive pit is a dip in the primitive node, at the head end of the primitive streak.",
+   "cite": "E05.01, E05.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The canal is open in week 3 after fertilization, while the notochord is forming.",
+   "cite": "E05.02 Fig 5.3 · R11 ch3 p85",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The canal is a passing stage of normal development: it closes again.",
+   "cite": "E05.02 · R10 ch4 p58",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: a temporary link. Moore: it normally closes"
+  },
+  {
+   "id": "f6",
+   "text": "The spinal cord forms from the neural tube, which folds up from the top layer of the disc. The narrow canal inside the cord is the hollow of that tube.",
+   "cite": "E06.01, E18.01 · R10 ch17 p381",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen ch4 p117: the lowest end forms from the tail bud, by hollowing out"
+  },
+  {
+   "id": "f7",
+   "text": "Books differ on the day after fertilization. Langman draws the open canal at day 17. Moore draws it in embryos slightly older than 18 days. Larsen draws it at day 18, but its text has it open only after about day 20.",
+   "cite": "E05.02 Fig 5.3 · R10 ch4 p57, R11 ch3 p85, R11 ch3 p86",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f8",
+   "text": "In human embryos the canal was found at stages 8 to 10, about days 17 to 23 after fertilization. Some authors had doubted that it exists.",
+   "cite": "· R05a",
+   "mark": "✚",
+   "where": "more",
+   "note": "Full text read. All stage 8 embryos of the study had it"
+  },
+  {
+   "id": "f9",
+   "text": "Study of five human embryos, aged 17 to 21 days (the abstract does not say from when): the canal runs straight down at the node. It links the two cavities.",
+   "cite": "· R05uo",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. It also had two marmoset embryos"
+  },
+  {
+   "id": "f10",
+   "text": "Moore says that the canal is what remains of a longer canal inside the young notochord. It normally closes when the notochord is complete.",
+   "cite": "· R10 ch4 p58",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.notochord",
+   "E.t.yolk-sac",
+   "E.t.primitive-pit",
+   "E.t.primitive-node",
+   "E.t.primitive-streak"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The neurenteric canal becomes the canal inside the spinal cord.",
+   "right": "It closes. The canal inside the spinal cord is the hollow of the neural tube.",
+   "cite": "E05.02, E06.01, E18.01 · R10 ch17 p381",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "An open canal through the embryo's disc is a birth defect.",
+   "right": "In week 3 after fertilization it is a normal stage that soon passes.",
+   "cite": "E05.02 · R10 ch4 p58",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which two spaces does the neurenteric canal link?",
+   "options": [
+    "The yolk sac and the amniotic cavity",
+    "The chorionic cavity and the yolk sac",
+    "The amniotic cavity and the chorionic cavity",
+    "The amniotic cavity and the uterus"
+   ],
+   "answer": 0,
+   "why": "One lies above the embryo's disc and the other below it.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In week 3 after fertilization, there is an open canal through the embryo's disc. What is it?",
+   "options": [
+    "A birth defect",
+    "A normal stage",
+    "A tear in the yolk sac",
+    "The start of twins"
+   ],
+   "answer": 1,
+   "why": "In week 3 the canal is open while the notochord forms.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What happens to the neurenteric canal later?",
+   "options": [
+    "It becomes the canal of the spinal cord",
+    "It closes and leaves no passage",
+    "It widens and becomes the gut",
+    "It becomes the opening of the mouth"
+   ],
+   "answer": 1,
+   "why": "It is only a passing stage. The canal of the spinal cord is the hollow of the neural tube.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where in the embryo's disc does the neurenteric canal open?",
+   "a": "At the primitive pit, at the head end of the primitive streak [f1,f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Which midline rod is forming while the neurenteric canal is open?",
+   "a": "The notochord [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "The neurenteric canal closes. What does the canal inside the spinal cord come from instead?",
+   "a": "The hollow of the neural tube [f6]."
+  }
+ ],
+ "shows_up": [
+  "E05.02.01",
+  "E06.01.02",
+  "E06.03.02",
+  "E04.03.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB22 Ch 5 rest",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB22 Ch 5 rest G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in the frozen text, against the cited pages of Langman, Moore and Larsen as extracted text; figures judged from their captions and labels, not from the drawings. R05a: abstract and the full-text passages on the canal. R05uo: abstract only. Not checked: notes that point to facts on other cards, and publisher licence pages."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB22 Ch 5 rest G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Final frozen text read whole; Checks tried first from the prompts and options alone; Remember prompts read against pack/neighbour-prompts.txt; wrong options checked by word search in the three books, as extracted text. Taken on trust from G-Sci: citations, marks and the papers. Not checked: the card on a screen, or with a real learner. MBBS is short on purpose after a G-Sci deletion. No adult line: none fits, and the map lists nothing that the canal becomes; the adult item is ticked on that ground."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). Flag, not blocking: the bracket in f9 (More) interrupts a 25-word sentence."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 to §9 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB22 Ch 5 rest"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB22 Ch 5 rest G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB22 Ch 5 rest G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

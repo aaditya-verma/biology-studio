@@ -1,6 +1,6 @@
 # Research dossier — Ch 5 · Week 3 · gastrulation (for C1 cards + S1E01)
 
-*(Purpose: cited, marked facts, misconceptions and staging for Ch 5 — the source C1 drafts from. Updated: 27 Dec 2026 · Bio · Fix · Notochord adult claim (E05.02.01, misconception 5, §9: how much notochord is left in adults is disputed, so it is not tested; DSK.q-CB16NUC). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) (§9 third textbook check against R11, D-150). Before: 17 Dec 2026 · Bio · Content · flag answers (§4 X1.05.q1 confirmed). Before: 16 Dec 2026 · Bio · Fix · R10 incorporate (§9 second textbook check against R10, D-122). Before: 15 Dec 2026 · Bio · Fix · R1a end duties (§7 notochord fold direction, R05a, from R1a). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (§9 re-checked: nothing closable, reasons given). Before: 17 Nov 2026 · Bio · Research · X1 Ch 05. Started 17 Nov 2026 (D-011). Own words only; no book sentences or figures (RULES §G).)*
+*(Purpose: cited, marked facts, misconceptions and staging for Ch 5 — the source C1 drafts from. Updated: 28 Dec 2026 · Bio · Content · K1 cards commit (notes from the C3A and CB22 cards; prechordal plate, D-175). Before: 27 Dec 2026 · Bio · Fix · Notochord adult claim (E05.02.01, misconception 5, §9: how much notochord is left in adults is disputed, so it is not tested; DSK.q-CB16NUC). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E00–E05) (§9 third textbook check against R11, D-150). Before: 17 Dec 2026 · Bio · Content · flag answers (§4 X1.05.q1 confirmed). Before: 16 Dec 2026 · Bio · Fix · R10 incorporate (§9 second textbook check against R10, D-122). Before: 15 Dec 2026 · Bio · Fix · R1a end duties (§7 notochord fold direction, R05a, from R1a). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (§9 re-checked: nothing closable, reasons given). Before: 17 Nov 2026 · Bio · Research · X1 Ch 05. Started 17 Nov 2026 (D-011). Own words only; no book sentences or figures (RULES §G).)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (More / Tier D only, "beyond Langman") · **≈** blocks final.
 **Ages:** days after fertilization (the book's convention). R06/R08 count post-ovulation (≈ same, ±1 day). R02's revised ages run older — see D-030.
@@ -84,6 +84,7 @@ Sources: R06 stage pages (via R02/ehd.org and the NMHM copy); R08 NMHM stage tab
 
 **Decided 14 Dec 2026 — D-030 confirmed (X1.05.q1)** (FD → FA; owner Aaditya, 14 Dec 2026 00:49 IST).
 - **Handling of D-029 and D-030 is confirmed as written.** For stage ages, cards use D-039 c's wording: sources disagree in both directions. E00.01.02 already says this.
+- Prechordal plate layer: book mesoderm vs R06 thickened endoderm → D-175, book answer on the card, evidence in More `[E05.02 Fig 5.3 · R06 CS7, R06 CS8]` ⚑
 
 ## 5. Top student misconceptions (refute in cards and Checks — craft §3.4)
 1. **"The hypoblast becomes the endoderm."** Epiblast cells move in and replace it `[E05.01]` ✔. Nuance for More only: a few old-layer cells may mix in (mouse, ✚ R05e).
@@ -125,3 +126,24 @@ Movement *through* the streak and spreading *between* layers is 3D; 2D slides lo
 - [x] GLOSSARY §7 CS06–CS10 + timeline `cs` column
 - [x] **R10 part of Tier 2 done 16 Dec 2026** (note above); **R11 part done 24 Dec 2026** (note above). Tier 2 can't lift ✔ → ✔✔ (D-122)
 - [ ] Left for later — **all three re-checked in X2a (22 Nov 2026) and none can be closed yet**: R01 look check (needs the R01 plate PDFs; not in `references\`, and `references\papers\` does not exist) · ~~Tier 2 second opinion from R11~~ done 24 Dec 2026 (XR11B1) · Tier 1 checks from the R11 note: streak lifespan, teratoma origin; notochord cells in the adult disc: **answered in part** 27 Dec 2026 by R05ro (*human*, abstract only: fits with the cells being gone in early childhood) against R05co (*mouse*); still open: a human study of adult discs · I1 locator fix for E05.01/02 (an I1 run, not research). No open Ch 5 item is answerable from PubMed, so Ch 5 gained no new sources in X2a.
+
+## Notes from the cards · C3A, 28 Dec 2026
+- **Marks lower than the dossier §3:** prechordal plate *origin* ✔, not ✔✔ (sections show position, not origin). E05.05.03 "found before birth" is ✚, not ✔✔ (not in the book). E05.01.02 f7 has it as ✔✔: check it.
+- **Prechordal plate timing:** Moore has it from about day 14 as thickened hypoblast (ch3 p44).
+- **Teratoma:** Larsen gives germ cells as the origin (ch1 p17–18), Langman and Moore the streak. Moore: about 1 in 35,000, 80 % female, most benign (ch4 p55).
+- **Caudal dysgenesis:** Langman treats it as the same as sirenomelia; Larsen makes sirenomelia the extreme form (ch3 p92).
+- **AVE:** Larsen says a human one is unknown (ch3 p73). R05c (2025) has since shown it.
+- **Node cilia:** Larsen says cilia on the human node are unconfirmed (ch3 p74). S1E04 must keep "may".
+- **Entry point and fate:** Larsen says cells entering the streak can still change fate (ch3 p83). The card says "in normal development".
+- **Villi:** R06 sees mesoderm and some vessels at stage 6, earlier than the book's text. G-Sci: not a ⚑; it is E05.06.01 f9 (✚).
+- **Heterotaxy rate:** Larsen 3 in 20,000 (ch12 p353), close to R05eu's 1.18 per 10,000.
+
+## Notes from the cards · CB22, 28 Dec 2026
+- **§3, neurenteric canal:** ✔✔ stands for "links the two cavities, at the pit, for a short time". The days differ (Langman, Moore and Larsen each give another; see E05.02.02). R05uo adds five human embryos.
+- **§3, allantois:** Langman (p60) and Moore (p58) agree on about day 16. Not on a card.
+- **§3, node as organizer:** Langman ties chordin, noggin and follistatin to the cranial region, BRACHYURY to the middle and tail. Larsen's list is longer. All direct tests are in animals (R05ur, R05us), or with human stem cells in chick embryos (R05ut).
+- **§3, villi:** Langman's text and its Fig 5.12 differ on where stem villi lie. Moore's caption of Fig 4-12 (p64) has the umbilical vein carry oxygenated blood *to* the chorion; its Fig 13-2 (p284) has it right. Cite p284.
+- **§3, villi and D-095:** R05up (34 women): contrast in the intervillous space from 6 weeks 3 days of pregnancy, steady climb only at 13 weeks.
+- **§4:** Langman p63 names Xenopus for Spemann's work; the paper used newts (R05uu). Both stay under More, never tested (CB22NEWT = A).
+- **§6 of the map:** the eight misconceptions of the four CB22 cards are in the map (CB22MIS = A).
+- **Page offsets, checked on the page heads:** Moore + 24 at p44, + 26 at p48, + 30 at p57 to p63, + 31 at p65 and p66, + 46 at p109 to p118, + 96 at p284, + 119 at p381. Larsen + 7 in ch 2 and 3, + 5 at p167 and p171, + 3 at p339 and p355. Langman + 19.

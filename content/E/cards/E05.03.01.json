@@ -1,0 +1,336 @@
+{
+ "spec": 1,
+ "id": "E05.03.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Setting the body axes",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the three body axes are set, and in what order."
+ },
+ "body": {
+  "general": "How does a flat disc know which end will be the head? First, a patch of cells in the bottom layer moves to one end [f2,f3]. This patch is the AVE (anterior visceral endoderm) [f3]. It blocks NODAL, the signal that builds the primitive streak, the groove where cells move in [f4,f5]. At the other end NODAL stays on, so the streak forms there: the tail end [f5]. Another signal, BMP4, turns the middle layer toward belly-side fates [f6]. Left–right comes after both, once the streak has appeared [f1,f7].",
+  "mbbs": "The craniocaudal and dorsoventral axes are specified before the left–right axis, probably from the late morula to blastocyst stages [f1]. Future anterior visceral endoderm (AVE) cells migrate to the coming head region [f2]. The AVE lies in the lower layer at the cranial end [f3]. It expresses OTX2, LIM1 and HESX1, and secretes cerberus and LEFTY1, which inhibit NODAL [f4]. Caudally these inhibitors are absent, so NODAL continues and establishes and maintains the primitive streak [f5]. BMP4 with FGF then ventralizes mesoderm, while BMP4 blockers from the node keep dorsal mesoderm dorsal [f6]. Left–right signalling starts once the streak has appeared [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The head–tail and back–belly axes are specified before the left–right axis, probably starting between the late morula and blastocyst stages.",
+   "cite": "E05.03, E03.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Before the streak appears, cells that will form the AVE move to the future head end of the disc.",
+   "cite": "E05.03, E03.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The AVE (anterior visceral endoderm) lies in the lower layer at the head end of the disc.",
+   "cite": "E05.03 · R05c, R05pg",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05c: AVE present in a human CS7 embryo; R05pg: the human hypoblast forms the anterior signalling centre"
+  },
+  {
+   "id": "f4",
+   "text": "The AVE switches on head genes (OTX2, LIM1, HESX1) and releases cerberus and LEFTY1, which block NODAL.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "At the tail end these blockers are missing, so NODAL continues; it sets up and maintains the primitive streak there.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "BMP4, with FGF, turns mesoderm toward belly-side fates; blockers of BMP4 from the node keep back-side fates.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The left–right signals start when the streak appears, from cells of the node and streak.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Many organs are not the same on both sides, including the heart, stomach, liver, spleen, lungs and gut.",
+   "cite": "E05.03 · R11 ch3 p73",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Because the axes start to be set late in week 1, birth defects could begin even earlier than was once thought.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Lab study of human embryos: the lower layer's head-end signalling centre needs NODAL to form, as in the mouse.",
+   "cite": "· R05pg",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.anterior-visceral-endoderm-ave"
+  ],
+  "known": [
+   "E.t.primitive-streak",
+   "E.t.primitive-node",
+   "E.t.gastrulation",
+   "E.t.hypoblast",
+   "E.t.mesoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The primitive streak is the first sign of which end is the head.",
+   "right": "The head end is marked first, by the AVE; the streak then forms at the opposite end.",
+   "cite": "E05.03",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "All three body axes are set at the same moment.",
+   "right": "Head–tail and back–belly come first; left–right comes last.",
+   "cite": "E05.03",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does the AVE do to NODAL at the head end?",
+   "options": [
+    "It blocks it",
+    "It boosts it",
+    "It moves it to the tail end"
+   ],
+   "answer": 0,
+   "why": "Proteins released by the AVE (cerberus and LEFTY1) switch NODAL off at the head end.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "order",
+   "prompt": "Put these steps in order.",
+   "options": [
+    "Lower-layer cells move to the future head end",
+    "The AVE releases blockers of NODAL",
+    "NODAL stays on only at the tail end",
+    "The primitive streak forms"
+   ],
+   "why": "The head end is marked first, and the streak forms where NODAL is not blocked.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which axis is specified last?",
+   "options": [
+    "Head–tail",
+    "Back–belly",
+    "Left–right"
+   ],
+   "answer": 2,
+   "why": "The other two are specified before the streak forms; left–right needs signals from the node and streak.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "adult": "The left–right axis is why organs such as the heart, stomach and liver differ between the two sides [f8].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What marks the future head end before the streak appears?",
+   "a": "The AVE, a patch of cells in the lower layer [f2,f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Why does the streak form only at the tail end?",
+   "a": "NODAL is blocked at the head end by the AVE but continues at the tail end [f4,f5]."
+  },
+  {
+   "id": "r3",
+   "q": "Which body axis is set last?",
+   "a": "Left–right [f1]."
+  }
+ ],
+ "shows_up": [
+  "E05.03.02",
+  "E05.01.01",
+  "E05.05.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3A cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3A G-Learn reviewer agent (round 2)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "shows_up": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "All round-1 fixes landed; new running order (NODAL, order, last axis) has no leak. General 83 words. SHOULD: no Check or Remember prompt tests how back-belly is set. Acceptable, as q3 covers its place in the order."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3A G-Sci reviewer agent (round 2)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "All round-1 fixes landed. f3: R05pg (human hypoblast forms the anterior signalling centre) with R05c (AVE present at CS7) carries the double tick. f10 matches the R05pg abstract."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3A G-A11y reviewer agent (delta on final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Final text. No card layout findings, no console errors; keyboard-only Check passed at 1440x900; tap/click Check worked at all 3 sizes. No scene or image; 'Coming soon' shown in words. No colour-only or picture-only cue. Pre-existing app defect, not the card: two stars in the Needs/Unlocks map overlap at 360x640, 100 % text."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 + §3 (C3A, not committed: held until after GATE)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail (round 1)",
+   "by": "Research librarian · C3A G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail (round 1)",
+   "by": "Learning designer · C3A G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (round 1 text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes applied; passes cleared (G-A11y)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (round 2)",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (round 2)",
+   "by": "Learning designer · C3A G-Learn reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "status stays draft; held uncommitted until after GATE (owner, 22 Dec 2026)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "spec": 1,
+ "id": "E06.04.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Hox genes: an address for each body level",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how Hox genes give each level of the body its head-to-tail identity."
+ },
+ "body": {
+  "general": "How does a level of the body know whether it is near the head or the tail? Hox genes act like an address [f1,f7]. They are homeobox genes: each makes a transcription factor, a protein that controls other genes [f1]. Humans have four sets, with genes numbered up to 13 [f3,f4]. Low numbers switch on first and act nearer the head; high numbers come later and act further back [f5,f6]. Neighbouring levels share some genes, so it is the mix, the HOX code, that marks each level [f8].",
+  "mbbs": "Hox genes are homeobox genes and code for transcription factors [f1]. The fruit fly has one cluster [f2]; humans have four (HOXA–HOXD), on four chromosomes [f3]. Genes carry numbers from 1 to 13; a paralogous group is one number across the clusters, such as HOXA4 and HOXB4 [f4]. Genes nearer the 3′ end are expressed first; those nearer the 5′ end follow in sequence [f5]. The 3′ genes pattern cranial segments and the 5′ genes more caudal ones [f6]. This match of gene order with body order is called colinearity [f6]. Retinoic acid acts most strongly on the 3′ genes [f9]. Overlapping expression gives somites (the paired blocks beside the neural tube) and vertebrae a HOX code [f8]. Knockout mice support a role in patterning all three germ layers [f7,f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Hox genes are homeobox genes: they code for transcription factors, proteins that control other genes.",
+   "cite": "E06.04 · R11 ch5 p152",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The fruit fly has one such gene complex, on a single chromosome.",
+   "cite": "E06.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Humans have four Hox clusters, HOXA to HOXD, each on a different chromosome.",
+   "cite": "E06.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Genes in each cluster carry numbers from 1 to 13. A paralogous group is one number across the clusters, such as HOXA4 and HOXB4.",
+   "cite": "E06.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Hox genes switch on in the order they lie on the chromosome: the 3′ end (low numbers) first, the 5′ end (high numbers) last.",
+   "cite": "E06.04 Fig 6.20",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Genes nearer the 3′ end act in segments nearer the head, and genes nearer the 5′ end act further toward the tail (colinearity).",
+   "cite": "E06.04 · R11 ch5 p153",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Hox genes help set the head-to-tail pattern of tissues from all three germ layers.",
+   "cite": "E06.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "In somites and vertebrae the zones of different Hox genes overlap, so each level has its own mix, a HOX code.",
+   "cite": "E06.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The 3′ genes are the most sensitive to retinoic acid, a signal that adjusts Hox gene activity.",
+   "cite": "E06.04 Fig 6.20",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Mice that lack one or more Hox genes are part of the evidence that these genes pattern the body axis.",
+   "cite": "E06.04",
+   "mark": "✔",
+   "where": "main"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.homeobox-genes",
+   "E.t.transcription-factors"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Each Hox gene builds one body part.",
+   "right": "Hox genes overlap; the mix that is on at a level helps give that level its identity.",
+   "cite": "E06.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What tells one level of the spine apart from the next?",
+   "options": [
+    "One Hox gene that is found only at that level",
+    "The mix of Hox genes that is on there",
+    "The order of its Hox genes on the chromosome"
+   ],
+   "answer": 1,
+   "why": "Hox genes overlap from level to level, so it is the mix that differs, not a single private gene.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where in the body is a Hox gene with number 13 most likely to act?",
+   "options": [
+    "Near the head end",
+    "Near the tail end",
+    "Equally along the whole body"
+   ],
+   "answer": 1,
+   "why": "High-numbered genes act far back; low-numbered genes act nearer the head.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "prompt": "These Hox genes act at different levels. Order them by when they switch on, earliest first.",
+   "options": [
+    "The one acting nearest the head",
+    "One acting at the chest",
+    "One acting at the lower back",
+    "The one acting nearest the tail"
+   ],
+   "why": "Genes switch on in chromosome order, and that order matches head to tail.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Each vertebra of the spine formed under its own mix of Hox genes [f8].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What kind of protein does a Hox gene make?",
+   "a": "A transcription factor, which controls other genes [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "How many Hox sets (clusters) do humans have?",
+   "a": "Four, HOXA to HOXD, on four chromosomes [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which Hox genes switch on first?",
+   "a": "The low-numbered ones, which act nearer the head [f5,f6]."
+  },
+  {
+   "id": "r4",
+   "q": "What is the HOX code?",
+   "a": "The mix of overlapping Hox genes that helps give each level its identity [f8]."
+  }
+ ],
+ "shows_up": [
+  "E18.03.01",
+  "E10.02.01",
+  "E12.02.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3BC G-Learn reviewer agents (round 2 full + delta on the final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Pass. Homeobox genes and HOX code explained at General (83 words); q1 options all name Hox, one right answer. SHOULD: q3's why says 'chromosome order', not in General; write 'Genes that act nearer the head switch on first.'"
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3BC G-Sci reviewer agents (round 2 full + delta on the final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "pp 89-90 support homeobox genes, transcription factors and the overlapping HOX code. Both new q1 distractors are wrong as they should be."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3BC G-A11y reviewer agent (final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "No page overflow, no clipped or overlapping card text or citation chips, no console errors at 360x640, 820x1180, 1440x900 at 100% and 125% light, plus 360x640 dark. Check passed 3/3 by keyboard (1440x900, focus ring seen) and by tap (360x640). No scene: Try it says Coming soon in text. No colour-only cue. App note, not failed: this title is cut to 2 lines in the Related cards row at 125% on phone and tablet; same on reviewed E08.04.01 and E08.04.02. The full title shows on the card itself."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §3 (misconception written from E06.04; none in §5)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 3 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 3 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 3 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

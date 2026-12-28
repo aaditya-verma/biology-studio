@@ -1,0 +1,530 @@
+{
+ "spec": 2,
+ "episode": "S1E07",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "3D+host",
+   "scene": "host / sc-E08.03.01",
+   "day": "21",
+   "view": "the sac in the uterus, slow push-in to the villi; hard cut to Nani on her own plate at 'Where did'",
+   "what": "The villi stand all round the sac, one accent ring on a few of them. Then Nani asks",
+   "labels": [
+    "Villi"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N9"
+   ],
+   "new": "host take",
+   "rows": [
+    "F1"
+   ],
+   "key": "Nani: warm key, no tokens on screen"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "15",
+   "view": "one villus cut lengthwise, base low, tip high, still",
+   "what": "Primer 1: the cytotrophoblast core lit, rest dimmed",
+   "labels": [
+    "Cytotrophoblast"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N3",
+    "N5"
+   ],
+   "new": "villus, stage 1"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "15",
+   "view": "same camera, eases ≤ 15°",
+   "what": "Primer 2: the mesoderm lit below the base, outside the villus core; then both parts in place for the 2 s hold. No movement of tissue",
+   "labels": [
+    "Mesoderm",
+    "Cytotrophoblast"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N3",
+    "N5"
+   ],
+   "new": "villus, stage 1 + its base"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "15",
+   "view": "the whole villus, uncut, among dimmed neighbours; slow push-in",
+   "what": "One villus gets the accent ring and keeps it as 'our villus' until S16. The neighbours stay plain",
+   "labels": [
+    "Villus"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "new": "villus, stage 1, uncut"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "15",
+   "view": "the front opens to the lengthwise cut",
+   "what": "The outer layer lit: one sheet with no cell borders in it",
+   "labels": [
+    "Syncytium"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "villus, stage 1"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "15",
+   "view": "same cut, moves closer to the core",
+   "what": "The core lit: separate cells across its full width, base to tip",
+   "labels": [
+    "Cytotrophoblast"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "villus, stage 1"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "15",
+   "view": "same cut, a little wider, still; 2 s hold",
+   "what": "The guess: one ring steps to the space outside, the base, the core, in time with the voice. The ring leaves our villus for this shot and returns at S08. The labels are edge pointers: an arrow off-frame past the tip (Mother) and past the base (Embryo), no dot on tissue. No vessels drawn anywhere",
+   "labels": [
+    "Mother",
+    "Embryo"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "new": "ring places"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "week 3",
+   "view": "same cut, still, so the change is the only movement",
+   "what": "MORPH 1: mesoderm grows from the base toward the tip inside the core; the cytotrophoblast becomes a layer around it",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N3",
+    "N5",
+    "N6"
+   ],
+   "new": "villus, stage 1 → 2",
+   "tag_also": "Size illustrative"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "week 3",
+   "view": "turns to the cross-section and holds still",
+   "what": "The three layers light up from outside in, as the voice names them. No pencil on screen",
+   "labels": [
+    "Syncytium",
+    "Cytotrophoblast",
+    "Mesoderm"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N4",
+    "N5"
+   ],
+   "new": "cross-section, stage 2"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "week 3",
+   "view": "the same cross-section, twice in one frame: left before, right after, an arrow between; 2 s hold",
+   "what": "Same outline, only the core differs, so it reads as one villus at two times. One ring: on the left picture at 'Before', it moves to the right one at 'With'",
+   "labels": [
+    "Primary villus",
+    "Secondary villus"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N5",
+    "N6",
+    "N7"
+   ],
+   "new": "cross-sections, stages 1 and 2"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "week 3 → 21",
+   "view": "close on the mesoderm core, lengthwise cut, still",
+   "what": "MORPH 2: blood cells and short vessels appear together inside the mesoderm, then the short vessels join. Nothing enters from outside",
+   "labels": [
+    "Blood cells",
+    "Vessels"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N5",
+    "N6",
+    "N8"
+   ],
+   "new": "villus, stage 2 → 3",
+   "tag_also": "Size illustrative"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "21",
+   "view": "turns to the cross-section, still",
+   "what": "The finished cross-section: syncytium, cytotrophoblast, mesoderm core, capillaries in the core",
+   "labels": [
+    "Tertiary villus"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N4",
+    "N5"
+   ],
+   "new": "cross-section, stage 3"
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "new: growing villus + sc-E08.03.01",
+   "day": "21",
+   "view": "back to the lengthwise cut, down to the base; hard cut to the whole sac",
+   "what": "The villus vessels join vessels at the base. Then, on the sac, one lit path runs from a villus through the stalk to the embryo",
+   "labels": [
+    "Embryo"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N5",
+    "N9",
+    "N10"
+   ],
+   "new": "vessels at the base; path on the sac",
+   "scene2": "sc-E08.03.01",
+   "rows": [
+    "F1"
+   ],
+   "tag_also": "Size illustrative"
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "21",
+   "view": "cross-section, a little wider, still",
+   "what": "The space around the villus lit as the mother's blood; the vessels inside stay in the embryo's blood colour, unlabelled. The two never touch",
+   "labels": [
+    "Mother's blood"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N4",
+    "N5"
+   ],
+   "new": "cross-section, stage 3"
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "sc-E08.04.02",
+   "day": "21 → 28",
+   "view": "holds the S14 cross-section through 'a heartbeat'; cuts to the V5b villus on 'the villi can supply'; slow pull-back; 2 s hold",
+   "what": "END STATE: week 4, four layers between the two bloods, core still in the mesoderm pattern. No heart drawn, and nothing crosses before the heartbeat; on 'food and oxygen' a few dots cross from outside to the vessels",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4",
+    "N5",
+    "N11"
+   ],
+   "new": "crossing dots",
+   "tag_also": "Size illustrative",
+   "rows": [
+    "H1"
+   ]
+  },
+  {
+   "id": "S16",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "15 → 21",
+   "view": "cross-section, still",
+   "what": "Payoff: the same villus runs through its three stages in place, one step each on 'a core of cells', 'then mesoderm', 'then vessels'; the ring stays on it",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N5",
+    "N6"
+   ],
+   "new": "cross-section, stages 1–3 in one take",
+   "tag_also": "Size illustrative"
+  },
+  {
+   "id": "S17",
+   "kind": "3D",
+   "scene": "sc-E08.03.01",
+   "day": "56",
+   "view": "the sac in the uterus, slow move to the bushy side",
+   "what": "The villi on one side are bushy and lit, the others thin and dimmed",
+   "labels": [
+    "Baby's part"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N9"
+   ],
+   "new": "none",
+   "rows": [
+    "F3"
+   ]
+  },
+  {
+   "id": "S18",
+   "kind": "check",
+   "scene": "new: growing villus",
+   "day": "week 3",
+   "view": "cross-section, labels and ring off",
+   "what": "Check 1: the plain stage 1 cross-section, so the picture does not give the answer. On the reveal the mesoderm core grows in, with the tag 'Time compressed'",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N5",
+    "N6"
+   ],
+   "new": "cross-section, stage 1 → 2",
+   "tag_also": "Time compressed"
+  },
+  {
+   "id": "S19",
+   "kind": "check",
+   "scene": "new: growing villus",
+   "day": "21",
+   "view": "cross-section, labels off, both bloods in neutral grey",
+   "what": "Check 2: on the reveal the vessels take the embryo's blood colour, then the space outside takes the mother's",
+   "labels": [
+    "Embryo's blood",
+    "Mother's blood"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N4",
+    "N5"
+   ],
+   "new": "cross-section, stage 3, neutral bloods"
+  },
+  {
+   "id": "S20",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Nani closes: one line on a later season, then the teaser question. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "new": "host take",
+   "reuse": "S1E01/S24",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "host+3D",
+   "scene": "new: growing villus",
+   "day": "21",
+   "view": "frame 1: one stage 3 villus, cut open, fills the frame; Nani cut-in at ~1.5 s on her own plate, then back",
+   "what": "Hook: the villus, its vessels and the first caption at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Size illustrative",
+   "needs": [
+    "N1",
+    "N2"
+   ],
+   "new": "villus, stage 3"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "15",
+   "view": "whole villus → cut open → close on the core (3 cuts, none over 3 s)",
+   "what": "Separate cells inside, one fused sheet outside",
+   "labels": [
+    "Villus"
+   ],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "villus, stage 1"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "week 3",
+   "view": "lengthwise cut → cross-section (2 cuts, the morph runs without a cut)",
+   "what": "Morph 1, as S08; ends on the new core",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N5",
+    "N6"
+   ],
+   "new": "stage 1 → 2, as S08",
+   "tag_also": "Size illustrative"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "new: growing villus",
+   "day": "week 3 → 21",
+   "view": "close on the core → cross-section (2 cuts, the morph runs without a cut)",
+   "what": "Morph 2, as S11",
+   "labels": [
+    "Vessels"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N5",
+    "N6",
+    "N8"
+   ],
+   "new": "stage 2 → 3, as S11",
+   "tag_also": "Size illustrative"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "new: growing villus + sc-E08.03.01",
+   "day": "21",
+   "view": "base → sac with the lit path → cross-section with the mother's blood (3 cuts, none over 3 s)",
+   "what": "The link to the embryo, then the two bloods apart",
+   "labels": [
+    "Mother's blood"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4",
+    "N5",
+    "N9",
+    "N10"
+   ],
+   "new": "as S13 and S14",
+   "scene2": "sc-E08.03.01",
+   "rows": [
+    "F1"
+   ],
+   "tag_also": "Size illustrative"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D",
+   "scene": "sc-E08.04.02",
+   "day": "21 → 28",
+   "view": "stage 3 villus, lengthwise cut, on 'made inside' → its cross-section, still day 21, on 'first beat' → in the 1.8 s hold, cut to the V5b cross-section with the stamp 'One week later' (3 cuts)",
+   "what": "The vessels in the core, then the end state, week 4",
+   "labels": [],
+   "tag": "Size illustrative",
+   "needs": [
+    "N2",
+    "N4",
+    "N5",
+    "N11"
+   ],
+   "new": "none",
+   "rows": [
+    "H1"
+   ]
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Villi · Part 7'; backdrop = the SS6 frame",
+   "labels": [],
+   "tag": "Size illustrative",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/SS7"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in and the close (S20), in both cameras. Same rig as S1E01. Step: S1E07V.",
+  "N2": "NEW geometry · one villus with three stages. Parametric: a blunt finger with a lengthwise cut and a cross-section. Stage 1 = cytotrophoblast core under syncytium. Stage 2 = mesoderm core, one layer of cytotrophoblast around it, syncytium outside. Stage 3 = stage 2 + vessels in the core. The stage 3 cross-section must match sc-E08.04.02 day 28 (outline, layer order, colours, number of vessels; patterns as N5) so S14 can cut to S15. No branches. Step: S1E07V.",
+  "N3": "Ends: a villus can point any way, so there is no cranial/caudal key (as sc-E08.04.02). Name the two ends instead: 'Embryo's side' at the base, 'Mother's side' at the tip and around it. Keep the base low in every lengthwise shot. In S07 the ends are pointers, not dots. The stamp gives the embryo's day and length: day 15 ≈ 0.2 mm, day 21 ≈ 2–3 mm, day 28 ≈ 4–6 mm (E06.06 Tbl 6.4), day 56 CRL ≈ 28–30 mm (row F3). Step: S1E07V (G-Sci on stills).",
+  "N4": "Size: no source gives a thickness for these layers this early (Q9). Every villus shot carries 'Size illustrative' and no scale number. Do not let the look suggest a measured ratio. Step: S1E07V (G-Sci on stills).",
+  "N5": "Colour (owner, 24 Dec 2026, Q-d). V5b's placenta palette for the whole villus, in every shot: segment mode only, as visual-style §11, no exception. The link to S1E01–S1E05 is the pattern and the word: the mesoderm core is the dark placenta 'fetal' shade with the series' mesoderm pattern (`hatch`, the 45° stripe; B3), and it is labelled 'Mesoderm' when it first appears and is named (S03 and S08; SS3 in the Short). V5b uses `hatch` for the capillary lining, which lies against the core, so here the lining takes V5b's `speck` and the core takes `hatch`. Syncytium stays `dots`, cytotrophoblast `rings`. G-ART + G-A11Y, on the animatic: (1) pattern legibility at 210 px high and at 720p after compression (period ≥ 6 px), hatch vs speck above all, and also while the core is growing in S08 and S11. (2) Colour-blind contrast, protan / deutan / tritan and greyscale. Weakest pairs by calculation (ΔE00, floor 15): syncytium vs cytotrophoblast ≈ 9 in normal vision and 5–9 simulated, so dots vs rings and the edge line must carry it; core vs fetal blood ≈ 10 in tritan, with the capillary lining always between them. Mother's vs embryo's blood is safe (≥ 42). Check S06, S09, S12, S14, S15, S19 and SS5. Step: S1E07V (G-Art, G-A11y + G-Sci).",
+  "N6": "Morphs, not cuts: S08, S11 and S16 change one villus in place. Never show three villi side by side as three kinds (card m1). S10 is the one double frame: same outline and an arrow. The book gives no day for stage 2, so S08–S10 are stamped 'Week 3', never a day. Step: S1E07V (G-Sci on stills).",
+  "N7": "S10 at 210 px high: two cross-sections and two two-word labels. If it is too small, show 'before' first, then 'after', in the same place. Step: S1E07V animatic (G-Art).",
+  "N8": "S11: vessels appear inside the mesoderm. No vessel tip grows in from the base or from outside, before or during this shot. Fade both in together; do not show which forms first, and name no cell type. The link at the base comes only in S13. Step: S1E07V (G-Sci on stills).",
+  "N9": "The sac shots (S01, S13, S17, SS5) use sc-E08.03.01, rows F1 and F3. It is already built in the app but not in Blender. If Blender time is short, S01 and S17 can be app-scene stills. Step: S1E07V.",
+  "N10": "S13 path: one lit line from a villus, through the stalk, to the embryo. The voice says 'a stalk'; do not label it. sc-E08.03.01 has no vessels in the stalk at day 21, so the line is an overlay. No direction arrow and no flow: the heart has not started. Step: S1E07V (G-Sci on stills).",
+  "N11": "S15 and SS6 end on sc-E08.04.02 day 28 (row H1, four layers). Same colours as the app scene; only the core and capillary-lining patterns are swapped (N5), so nothing changes at the cut. The app scene keeps its own patterns and its label 'Connective tissue'. Show day 28 only once the voice has said when the heart starts (S15 'the villi can supply', SS6 only after the line, with the stamp 'One week later'): by then it is beating, so it can't sit under 'still missing'. The stamp still reads day 28: that frame shows a week later, not the first beat. It exists in the app; S1E07V needs the same shape in Blender. The dots go from the mother's blood, across all four layers, into the vessels; whole blood cells never cross. Do not show the two-layer state (row H2): that is month 4. Step: S1E07V (G-Sci on stills).",
+  "N12": "Draft card: E05.06.01 is gated but not committed. If its wording changes at C3A, re-check the lines marked draft_dep and both Checks. Step: S1E07V start check.",
+  "N13": "Own picture, not the book's: the three cross-sections are a book figure (Fig 5.11). Use our cut villus, our angle and one villus changing over time. No row of three flat circles. Cuts: SS3 and SS4 hold one unbroken morph each, a deliberate exception to a cut every 1–3 s (playbook §5b). Step: S1E07V (G-Sci, G1)."
+ },
+ "retired": []
+}

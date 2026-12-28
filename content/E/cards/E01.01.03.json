@@ -1,0 +1,305 @@
+{
+ "spec": 1,
+ "id": "E01.01.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Enhancers",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how one gene can be used in several tissues."
+ },
+ "body": {
+  "general": "How can one gene work in the eye, the pancreas and the early nervous system? It can have a separate control switch for each [f5,f6]. These switches are stretches of DNA called enhancers [f1]. They help to set when and where a gene is used [f2]. An enhancer can lie far along the DNA from the gene’s starting point, the promoter [f3]. Transcription factors, proteins that turn genes on or off, attach to it [f4]. An enhancer that turns a gene down or off is a silencer [f8].",
+  "mbbs": "Enhancers are regulatory stretches of DNA that control how much a promoter is used [f1]. They help to set the timing of a gene’s use and the cells that use it [f2]. They can lie anywhere along the DNA, even far from the promoter [f3]. Transcription factors bind to them [f4]. Enhancers then act by opening chromatin at the promoter or by helping RNA polymerase to bind [f7]. A gene can have separate enhancers for separate tissues [f5]. PAX6 has them for pancreas, eye and neural tube [f6]. An enhancer that inhibits transcription is called a silencer [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Enhancers are stretches of DNA that control how strongly a gene’s promoter is used.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "They help to set when a gene is used and in which cells.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "An enhancer can lie anywhere along the DNA. It does not have to be close to the promoter.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Transcription factors attach to enhancers.",
+   "cite": "E01.01 · R10 ch21 p496",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "One gene can have separate enhancers for separate tissues. This was tested in mice.",
+   "cite": "E01.01 · R05ni",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The gene PAX6 has separate enhancers for the pancreas, the eye and the neural tube. This was tested in mice.",
+   "cite": "E01.01 · R05ni",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Enhancers work by opening the packed DNA at the promoter, or by helping RNA polymerase to attach.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "An enhancer that turns a gene down or off is called a silencer.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Mouse study: the eye uses more than one control region of Pax6. One serves the lens and cornea, another the retina and iris.",
+   "cite": "· R05ni",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.enhancers"
+  ],
+  "known": [
+   "E.t.promoter-region",
+   "E.t.transcription-factors"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "An enhancer must sit right beside its gene.",
+   "right": "It can lie far away along the DNA and still control the gene.",
+   "cite": "E01.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What do enhancers help to set?",
+   "options": [
+    "When and where a gene is used",
+    "How many genes a cell has",
+    "Which protein a gene makes",
+    "How long the DNA is"
+   ],
+   "answer": 0,
+   "why": "The protein that the gene makes stays the same.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "An enhancer lies far along the DNA from its gene. What is true?",
+   "options": [
+    "It can no longer control the gene",
+    "It can control only genes that lie nearer",
+    "It can still control the gene",
+    "It can control the gene only in the blood"
+   ],
+   "answer": 2,
+   "why": "Distance along the DNA does not stop it.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A gene works in the eye and the pancreas. One DNA change stops it only in the eye. What was probably changed?",
+   "options": [
+    "The code for its protein",
+    "The promoter used in both tissues",
+    "The enhancer used in the pancreas",
+    "The enhancer used in the eye"
+   ],
+   "answer": 3,
+   "why": "Each enhancer serves its own tissue.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is an enhancer?",
+   "a": "A stretch of DNA that controls how strongly a gene’s promoter is used [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Must an enhancer lie close to the promoter?",
+   "a": "No. It can lie anywhere along the DNA [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What is a silencer?",
+   "a": "An enhancer that turns a gene down or off [f8]."
+  }
+ ],
+ "shows_up": [
+  "E01.01.02",
+  "E12.02.02",
+  "E20.07.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Minor: q1 right option is the only one that takes two lines."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass, one optional fix",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

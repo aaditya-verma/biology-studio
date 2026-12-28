@@ -1,0 +1,348 @@
+{
+ "spec": 1,
+ "id": "E13.00.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The heart’s early start",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain why the heart has to start so early, and what it is like when it does."
+ },
+ "body": {
+  "general": "Why does an embryo need a heart before it has much of a body? By the middle of week 3, diffusion alone, the slow spread of food from cell to cell, can no longer feed it [f1]. So blood vessels form, and the heart starts beating at about day 21 after fertilization [f1,f2]. It is still a tube; the walls that make its four chambers, or rooms, come later [f3]. No single pacemaker (pace-setter) is in charge yet: at first every muscle cell in the tube can set the pace [f4].",
+  "mbbs": "Blood vessels appear in the middle of week 3, when diffusion alone can no longer feed the embryo [f1]. The heart starts to beat at about day 21 after fertilization [f2]. It is a tube at that time: its main inner walls form only between days 27 and 37 [f3]. At first every heart muscle cell in the tube has pacemaker activity [f4]. The pacemaker is then limited to the caudal (tail-end) part of the tube’s left side [f5]. Next, the sinus venosus, where the veins enter, takes over [f5]. When the sinus venosus is built into the right atrium, the pacemaker tissue lies near the opening of the superior vena cava [f6]. There it forms the sinuatrial node [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Blood vessels appear in the middle of week 3, when diffusion alone can no longer feed the embryo.",
+   "cite": "E13.01 · R10 ch13 p283",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The heart starts to beat at about day 21 after fertilization.",
+   "cite": "E13.07, E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The heart is a tube when it starts to beat. Its main inner walls form later, between days 27 and 37.",
+   "cite": "E13.06, E13.07",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "At first every muscle cell of the heart tube can set the pace.",
+   "cite": "E13.07",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The pacemaker is soon limited to the caudal part of the tube’s left side. The sinus venosus, where the veins enter, then takes over.",
+   "cite": "E13.07, E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "When the sinus venosus is built into the right atrium, its pacemaker tissue forms the sinuatrial node, near the opening of the superior vena cava.",
+   "cite": "E13.07 · R10 ch13 p301",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Books differ on the first beat. Langman has about day 21, and only “week 4” in an earlier chapter. Moore has day 21 or 22 in one chapter and days 22 to 23 in another. Larsen has day 22.",
+   "cite": "E13.07, E05.06 · R10 ch4 p62, R10 ch13 p284, R11 ch12 p339",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f8",
+   "text": "Books differ on the first pacemaker. Langman starts with the whole tube, then its caudal left part. Moore names the atrium, but on another page starts the first contractions in the sinus venosus. Larsen has cells beating out of step until a cluster near the sinus venosus takes over.",
+   "cite": "E13.07 · R10 ch13 p291, R10 ch13 p301, R11 ch12 p377",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on when blood starts to flow. Moore has it by the end of week 3 in one chapter and during week 4 in another. Larsen has day 24, or days 24 to 25. Langman gives no day.",
+   "cite": "E13.02 · R10 ch4 p62, R10 ch13 p284, R11 ch12 p339, R11 ch12 p355",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Larsen calls the heart the first organ to work. Moore says that the heart and vessels are the first major system to work. Langman does not make this claim.",
+   "cite": "· R10 ch13 p283, R11 ch12 p339",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the first vessels. Langman has the middle of week 3. Moore says the same in one chapter. In another it starts them outside the embryo early in week 3, and inside about two days later.",
+   "cite": "E13.01 · R10 ch4 p62, R10 ch13 p283",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The heart starts to beat once it has four chambers.",
+   "right": "It starts at about day 21, while it is still a tube. Its main inner walls form later, between days 27 and 37.",
+   "cite": "E13.06, E13.07",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why does the embryo need blood vessels and a pump by week 3?",
+   "options": [
+    "Its body has started to move",
+    "Diffusion can no longer feed all of it",
+    "It has to keep itself warm",
+    "It has to send blood to the mother’s body"
+   ],
+   "answer": 1,
+   "why": "Slow spread from cell to cell only works over short distances.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What is the heart like when it starts to beat?",
+   "options": [
+    "Four finished chambers",
+    "Two chambers side by side",
+    "A tube, with no walls inside yet",
+    "A solid ball of muscle"
+   ],
+   "answer": 2,
+   "why": "The walls between the chambers are built while the heart is already at work.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What sets the pace of the very first beats?",
+   "options": [
+    "One pacemaker near the head end",
+    "Signals from the brain",
+    "The mother’s heartbeat",
+    "Any muscle cell in the heart"
+   ],
+   "answer": 3,
+   "why": "A single pacemaker takes charge only later.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The pacemaker tissue ends up as the sinuatrial node, the adult heart’s own pacemaker, in the right atrium [f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "At about which day does the heart start to beat?",
+   "a": "About day 21 after fertilization [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What shape is the heart when it starts to beat?",
+   "a": "A tube; the walls between its chambers form later [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which cells of the early heart can set the pace?",
+   "a": "At first, every muscle cell of the heart tube [f4]."
+  }
+ ],
+ "shows_up": [
+  "E13.02.01",
+  "E13.06.01",
+  "E13.07.01",
+  "E13.08.06",
+  "E06.02.07"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read the whole card, Checks first from prompts and options alone, against card-spec §2, §3, §5, §7, RULES B, D, H and D-174. f10 (no mark) names both books and nothing tested needs it. No wrong option is Moore's or Larsen's version. Objective has one verb but two halves: noted as nice-to-have. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and names of the shows_up cards (map.json), not in the folder; shows_up judged from chapter and section."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Round 2, whole card read. Langman 14e PDF p88, 198, 200-203, 207, 224, 239, 240; Moore p62, 283, 284, 291, 301; Larsen p339, 355, 377. f10 rests on Moore and Larsen alone, null mark, no taught line needs it. f9 keeps its mark: Langman E13.02 has the tube start pumping but gives no day. Not checked: drawings (OCR text and captions only) and section numbers against the index (not in the folder)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. No card fault found. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass, with suggestions",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "owner answers DSK.q-CB3FUS (guard: no wrong option may be Moore’s or Larsen’s version): q2 changed",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass on the changed lines, after fixes",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (owner guard)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass on the changed lines, after fixes",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (owner guard)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f10: no mark (D-174, G-Sci), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "spec": 1,
+ "id": "E13.06.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Holes in the atrial wall",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how faults in the wall between the atria arise, and how they affect blood flow."
+ },
+ "body": {
+  "general": "What if the wall between the atria, the heart’s receiving rooms, is unfinished? It has two parts [f1]. If the first loses too much tissue, or the second stays too small, a hole remains: an atrial septal defect [f1]. After birth, higher pressure on the left makes blood leak to the right [f3]. If the cushions, soft swellings below, fuse only partly, the hole lies low in the wall [f5]. The foramen ovale, a flap-covered opening, is normal before birth [f9]. If it closes early, the right side grows too thick; the left stays small [f10].",
+  "mbbs": "An atrial septal defect is a hole in the wall between the atria [f1]. In an ostium secundum defect, too much of the septum primum is lost, or the septum secundum stays too small [f1,f2]. After birth, blood leaks from the left atrium to the right; how much depends on the size of the hole [f3,f4]. In an ostium primum defect, the endocardial cushions fuse only partly, and the gap below the septum primum stays open [f5]. It usually comes with a cleft (a split) in a valve leaflet [f6]. In an ostium primum defect the cleft is in the anterior leaflet of the mitral valve [f7]. If the cushions do not fuse at all, one shared canal remains, with holes in both the atrial and ventricular walls [f8]. If neither septum forms, the atria stay one room [f11]. If the foramen ovale closes before birth, the right side thickens and the left side stays underdeveloped [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A hole remains in the atrial wall if too much of the septum primum is lost, or if the septum secundum stays too small.",
+   "cite": "E13.06 CC · R10 ch13 p309",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Such a hole is called an ostium secundum defect.",
+   "cite": "E13.06 CC · R10 ch13 p309",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "After birth, pressure is higher in the left atrium, so blood leaks through this hole from the left atrium to the right.",
+   "cite": "E13.06 CC, E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "How much blood leaks depends on the size of the hole.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "If the endocardial cushions fuse only partly, the gap below the septum primum stays open: an ostium primum defect. The wall between the ventricles is closed.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "An ostium primum defect usually comes with a cleft (a split) in a valve leaflet.",
+   "cite": "E13.06 CC · R10 ch13 p309",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In an ostium primum defect the cleft is in the anterior leaflet of the mitral valve.",
+   "cite": "E13.06 CC · R05ey, R10 ch13 p309",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-068",
+   "note": "D-068 (c), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f8",
+   "text": "If the cushions do not fuse at all, one shared canal remains, with holes in both the atrial and ventricular walls: a persistent atrioventricular canal.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Before birth the foramen ovale is normally open, and blood crosses it from right to left.",
+   "cite": "E13.06 · R11 ch12 p365",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "If the foramen ovale closes before birth, the right atrium and ventricle grow very thick, and the left side of the heart stays underdeveloped.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "If neither septum forms, the atria stay one room: a common atrium.",
+   "cite": "E13.06 CC · R10 ch13 p309",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Langman’s text puts the cleft in the tricuspid valve. But the figure it points to (13.24) names an anterior leaflet only in the mitral valve. A study of 11 people who had surgery for this defect also found the cleft in the mitral valve, and so does Moore.",
+   "cite": "E13.06 CC, E13.06 Fig 13.24 · R05ey, R10 ch13 p309",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-068"
+  },
+  {
+   "id": "f13",
+   "text": "Books and studies differ on how common these holes are. Per 10,000 births, Langman has 6.4 atrial septal defects of all kinds, and Larsen about 6 of the secundum kind. A pooled study of 260 reports has 14.4.",
+   "cite": "E13.06 CC · R05ep, R11 ch12 p378",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-068"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on girls and boys. Langman has twice as many girls with these holes; Moore has three times as many.",
+   "cite": "E13.06 CC · R10 ch13 p309",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on what counts as an atrial septal defect. Moore includes a foramen ovale that a probe can still pass, and calls it the commonest form. Langman’s main text describes it apart from the defects, as a slit that lets no blood cross, but its summary lists it with them. Moore says a little blood can cross.",
+   "cite": "E13.06, E13.09 · R10 ch13 p308, R10 ch13 p309",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ a little on the cause of an ostium primum defect. Langman has the cushions fusing only partly. Moore has too little cushion tissue, so the septum primum does not join it.",
+   "cite": "E13.06 CC · R10 ch13 p309",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "For the secundum hole, Larsen adds a cause that Langman and Moore do not give. Strong flow between the atria can widen the foramen ovale and wear away the wall.",
+   "cite": "E13.06 CC · R10 ch13 p309, R11 ch12 p378",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.septum-primum",
+   "E.t.septum-secundum",
+   "E.t.foramen-ovale",
+   "E.t.endocardial-cushions"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The foramen ovale is a hole that should have closed before birth.",
+   "right": "It is an opening with a flap, and it is normally open until birth. If it closes too early, the right side of the heart grows too thick and the left side stays small.",
+   "cite": "E13.06, E13.06 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "There is a large hole in the wall between the atria, and no other heart fault. After birth, which way, if any, does blood leak through it?",
+   "options": [
+    "From the right atrium to the left",
+    "From the left atrium to the right",
+    "In neither direction: none leaks"
+   ],
+   "answer": 1,
+   "why": "After birth, pressure is higher in the left atrium.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "The cushions fuse only partly. Where is the hole in the atrial wall?",
+   "options": [
+    "High up, near the roof",
+    "In the middle, at the flap",
+    "Low down, at the bottom edge",
+    "At the back, near the veins"
+   ],
+   "answer": 2,
+   "why": "The cushions should have closed the last gap there.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What happens if the foramen ovale closes before birth?",
+   "options": [
+    "The left side grows too thick; the right stays small",
+    "The heart grows as usual; neither side changes",
+    "Both sides grow too thick; the rooms stay small",
+    "The right side grows too thick; the left stays small"
+   ],
+   "answer": 3,
+   "why": "Blood can no longer cross over, so one side gets too much and the other too little.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "After birth, which way does blood leak through a hole in the wall between the atria?",
+   "a": "From the left atrium to the right [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "If the cushions below the wall between the atria fuse only partly, where is the hole?",
+   "a": "Low in the wall (ostium primum defect) [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "What happens to the heart if the foramen ovale closes before birth?",
+   "a": "The right side grows too thick and the left side stays small [f10]."
+  }
+ ],
+ "shows_up": [
+  "E13.06.02",
+  "E13.06.04",
+  "E13.06.07",
+  "E13.08.06",
+  "E13.08.07"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary studies (R05xx) read as PubMed abstracts. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Longest q1 prompt (five lines) fits. Nice-to-have: 'CC' in source refs and the code D-068 are not explained on screen. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology flagged",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

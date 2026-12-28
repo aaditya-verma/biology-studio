@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E07",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G20": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. What makes a villus secondary: mesoderm in its core, vessels, or a second branch?",
+   "panel": "What makes a villus secondary?",
+   "options": [
+    "Mesoderm in core",
+    "Vessels in core",
+    "A second branch"
+   ],
+   "answer": 0,
+   "why": "Mesoderm growing into the core is what makes a villus secondary. Vessels come one stage later.",
+   "cite": "E05.06",
+   "card": "E05.06.01",
+   "reveal": "G20a"
+  },
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And whose blood is inside a tertiary villus: the mother's, the embryo's, or a mix?",
+   "panel": "Whose blood flows inside the vessels of a tertiary villus?",
+   "options": [
+    "The mother's",
+    "The embryo's",
+    "A mix"
+   ],
+   "answer": 1,
+   "why": "The vessels in the villus link to the embryo's own. The mother's blood stays in the spaces outside.",
+   "cite": "E05.06",
+   "card": "E05.06.01",
+   "reveal": "G21a"
+  }
+ },
+ "ideas": {}
+}

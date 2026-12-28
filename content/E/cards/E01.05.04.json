@@ -1,0 +1,346 @@
+{
+ "spec": 1,
+ "id": "E01.05.04",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "FGF signalling",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how cells respond to FGF signals."
+ },
+ "body": {
+  "general": "What happens when a growth signal reaches a cell? FGFs, fibroblast growth factors, are signal proteins [f1]. They are named after fibroblasts, a type of cell [f1]. In the laboratory, FGFs made these cells grow [f1]. An FGF attaches to a receptor, a protein in the cell’s membrane [f3]. The receptor then starts signals inside the cell [f4]. The receptor matters as much as the FGF, so two cells can respond differently [f5]. FGFs help blood vessels, nerve fibres and limbs to form [f6,f7]. If one FGF is missing, another can sometimes take its place [f8].",
+  "mbbs": "There are about two dozen fibroblast growth factor (FGF) genes [f2]. FGFs activate FGF receptors (FGFRs), which are tyrosine kinases in the cell membrane [f3]. The activated receptors switch on several signalling pathways inside the cell [f4]. The receptor is as important as the signal in deciding the outcome [f5]. FGFs matter especially for mesoderm, angiogenesis and the growth of axons [f6]. Some have special jobs: the limbs and some brain regions depend on FGF8 [f7]. The family has redundancy, so one FGF can sometimes replace another [f8]. The skull and its sutures also need FGFs and their receptors [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "FGFs are fibroblast growth factors, a family of signal proteins. They got their name because they made fibroblasts, a type of cell, grow in the laboratory.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "There are about two dozen FGF genes.",
+   "cite": "E01.04 · R05nl, R11 ch5 p157",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "FGFs bind FGF receptors (FGFRs) in the cell’s membrane. These receptors are tyrosine kinases, enzymes that add phosphate groups to proteins.",
+   "cite": "E01.04, E10.01 CC · R05nl",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The activated receptor starts several chains of signals inside the cell.",
+   "cite": "E01.04 · R05nl",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The receptor matters as much as the signal in deciding what happens.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "FGFs are especially important for new blood vessels, for the growth of nerve fibres (axons) and for mesoderm.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "FGF8 is important for the limbs and for parts of the brain.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "FGFs can sometimes stand in for one another.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "FGFs and their receptors are needed for the skull to grow and for its sutures, the joints between skull bones, to develop.",
+   "cite": "E01.07",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Changes in FGF receptor genes can make skull sutures close too early. This is craniosynostosis.",
+   "cite": "E10.01 CC · R11 ch5 p158",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "A change in the FGFR3 gene causes achondroplasia, a condition in which the long bones grow less.",
+   "cite": "E10.01 CC · R05cv, R10 ch14 p351",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Counts depend on what is counted. A review lists four FGF receptors. Larsen counts seven, because three of the four are spliced into two forms each.",
+   "cite": "E01.04 · R05nl, R11 ch5 p157",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "A review of mammals counts 18 FGFs that are released as signals. Four related proteins stay inside the cell and do not act as signals.",
+   "cite": "· R05nl",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.growth-factors",
+   "E.t.fibroblast-growth-factors-fgfs"
+  ],
+  "known": [
+   "E.t.ligand",
+   "E.t.paracrine-signaling",
+   "E.t.induction"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The signal alone decides what a cell will do.",
+   "right": "The receptor on the cell matters as much as the signal.",
+   "cite": "E01.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does an FGF do first when it reaches a cell?",
+   "options": [
+    "It cuts the cell’s DNA",
+    "It copies a gene into RNA",
+    "It attaches to a receptor",
+    "It turns into a fibroblast"
+   ],
+   "answer": 2,
+   "why": "The message is then passed on inside the cell.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "The same FGF reaches two kinds of cell. Must they respond in the same way?",
+   "options": [
+    "Yes, the signal alone decides",
+    "No, their receptors may differ",
+    "Yes, all cells have the same receptors",
+    "No, the FGF gives each cell new genes"
+   ],
+   "answer": 1,
+   "why": "What the cell brings matters too.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "One FGF gene is lost, yet the embryo develops normally. What may explain this?",
+   "options": [
+    "Another FGF did its job",
+    "The lost gene grew back",
+    "The receptor made a new FGF",
+    "Embryos do not use FGFs"
+   ],
+   "answer": 0,
+   "why": "Members of this family can overlap in what they do.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Your skull grew with help from FGFs and their receptors [f9].",
+ "clinical": "Changes in FGF receptor genes can make the joints between skull bones, the sutures, close too early [f10]. This is craniosynostosis [f10]. A change in one receptor gene, FGFR3, causes achondroplasia, in which the long bones grow less [f11].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where does an FGF attach to a cell?",
+   "a": "To an FGF receptor in the cell’s membrane [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "What decides the result of an FGF signal, besides the FGF?",
+   "a": "The receptor on the cell [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "Why can an embryo sometimes manage without one FGF?",
+   "a": "Another FGF can stand in for it [f8]."
+  }
+ ],
+ "shows_up": [
+  "E01.03.01",
+  "E10.01.05",
+  "E12.02.01",
+  "E15.05.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.general.9": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, mcq, mcq (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen. Nothing to fix."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass, small changes asked",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

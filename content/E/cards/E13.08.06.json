@@ -1,0 +1,395 @@
+{
+ "spec": 1,
+ "id": "E13.08.06",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Blood flow before birth",
+ "tier": "A",
+ "objective": {
+  "verb": "trace",
+  "text": "Trace the path of blood through the fetus and its three shortcuts."
+ },
+ "body": {
+  "general": "How does a fetus live without breathing? Its blood collects oxygen in the placenta and returns by the umbilical vein [f1]. A shortcut, the ductus venosus, leads most past the liver [f2]. The foramen ovale, a flap-covered opening, lets it cross from right to left atrium, the heart’s receiving rooms [f4]. The left side pumps it into the aorta, the body’s main artery, which feeds heart muscle and brain first [f6]. Blood from the head and arms enters the right side; most takes the ductus arteriosus past the lungs, whose vessels resist flow [f7].",
+  "mbbs": "Blood returns from the placenta through the umbilical vein, about 80% saturated with oxygen [f1,f9]. Most of it bypasses the liver through the ductus venosus and enters the inferior vena cava [f2]. The ductus venosus can narrow to limit flow [f3]. In the right atrium, the valve of the inferior vena cava guides most of this blood through the foramen ovale into the left atrium [f4]. The lower edge of the septum secundum keeps a small part back, which mixes with blood from the superior vena cava [f5]. The left ventricle supplies the heart muscle and the brain first [f6]. Blood from the superior vena cava passes through the right ventricle into the pulmonary trunk [f7]. Lung vessels resist flow, so most of it takes the ductus arteriosus to the descending aorta [f7]. Two umbilical arteries return blood, about 58% saturated, to the placenta [f8,f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The fetus gets its oxygen from the placenta. Blood rich in oxygen comes back from there through the umbilical vein.",
+   "cite": "E13.08 · R10 ch13 p325",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Most of this blood bypasses the liver through the ductus venosus and flows into the inferior vena cava.",
+   "cite": "E13.08 · R10 ch13 p285",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The ductus venosus can narrow to limit flow.",
+   "cite": "E13.08 · R05mi",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-091",
+   "note": "D-091 (b), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f4",
+   "text": "In the right atrium, the valve of the inferior vena cava guides most of this blood through the foramen ovale into the left atrium.",
+   "cite": "E13.08 · R11 ch13 p429",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The lower edge of the septum secundum keeps a small part back in the right atrium. It mixes there with blood from the superior vena cava.",
+   "cite": "E13.08 · R10 ch13 p329",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The left ventricle pumps into the ascending aorta. Its first branches go to the heart muscle and the brain, so they get blood rich in oxygen.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Blood from the head and arms goes through the superior vena cava and the right ventricle into the pulmonary trunk. Lung vessels resist flow, so most of it takes the ductus arteriosus to the descending aorta.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "From the descending aorta, blood returns to the placenta through the two umbilical arteries.",
+   "cite": "E13.08 · R11 ch13 p429",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The blood is about 80% saturated with oxygen in the umbilical vein and about 58% in the umbilical arteries.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "There are five places where rich and poor blood can mix. They are the liver, the inferior vena cava, the right atrium, the left atrium, and where the ductus arteriosus meets the aorta.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Langman describes a sphincter (a muscle ring) where the ductus venosus begins. Moore notes that not everyone accepts a visible ring, but that the duct is agreed to act like one. A study of 28 human fetuses at 13–17 weeks of pregnancy found no muscle ring there.",
+   "cite": "E13.08 · R05mh, R10 ch13 p325",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-091"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on how much blood takes the ductus venosus. Langman says most of it. Moore says most on one page, but about half on others.",
+   "cite": "E13.08 · R10 ch13 p285, R10 ch13 p325, R10 ch13 p328",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on what steers blood to the foramen ovale. Langman and Larsen name the valve of the inferior vena cava. Moore names the lower edge of the septum secundum.",
+   "cite": "E13.08 · R10 ch13 p325, R11 ch13 p429",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ a little on the oxygen numbers. Langman has 80% in the umbilical vein and 58% in the arteries. Larsen’s drawing has about 80% and 57%.",
+   "cite": "E13.08 · R11 ch13 p430",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Moore says that only about 10% of the blood in the pulmonary trunk goes to the lungs. Langman gives no number.",
+   "cite": "· R10 ch13 p325",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.foramen-ovale",
+   "E.t.septum-secundum"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The fetal lungs put oxygen into the blood.",
+   "right": "The placenta does. The lungs’ vessels resist flow, so most of the blood bypasses the lungs.",
+   "cite": "E13.08",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The ductus venosus and the ductus arteriosus do the same job.",
+   "right": "The ductus venosus leads blood past the liver. The ductus arteriosus leads blood past the lungs.",
+   "cite": "E13.08",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where does the blood of a fetus collect its oxygen?",
+   "options": [
+    "In its lungs",
+    "In its liver",
+    "In its heart",
+    "In the placenta"
+   ],
+   "answer": 3,
+   "why": "The mother’s blood is close by there.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "order",
+   "prompt": "Put the stops in order for the blood that feeds the brain.",
+   "options": [
+    "Umbilical vein",
+    "Ductus venosus",
+    "Right atrium",
+    "Left atrium",
+    "Aorta"
+   ],
+   "why": "Two of the three shortcuts lie on this route.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which organs do the ductus venosus and the ductus arteriosus let blood bypass?",
+   "options": [
+    "Venosus: the lungs. Arteriosus: the liver",
+    "Venosus: the liver. Arteriosus: the lungs",
+    "Venosus: the liver. Arteriosus: the liver",
+    "Venosus: the lungs. Arteriosus: the lungs"
+   ],
+   "answer": 1,
+   "why": "One duct lies in the belly, the other beside the heart.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where does the blood of a fetus collect its oxygen?",
+   "a": "In the placenta [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Before birth, what does the foramen ovale let blood do?",
+   "a": "Cross from the right atrium to the left atrium [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "Which organ does blood bypass through the ductus venosus?",
+   "a": "The liver [f2]."
+  },
+  {
+   "id": "r4",
+   "q": "Which organs does blood bypass through the ductus arteriosus?",
+   "a": "The lungs [f7]."
+  },
+  {
+   "id": "r5",
+   "q": "Before birth, which organs are first to get the blood rich in oxygen from the left side of the heart?",
+   "a": "The heart muscle and the brain [f6]."
+  }
+ ],
+ "shows_up": [
+  "E13.08.07",
+  "E13.06.02",
+  "E13.06.03",
+  "E13.08.04",
+  "E08.05.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. f15 (no mark) names Moore and nothing tested needs it. No wrong option is Moore's or Larsen's version. No adult line: the changes at birth are the next card, E13.08.07. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "Read Langman 14e PDF p235-237; Moore p285, 325, 328, 329; Larsen p429, 430. f15 rests on Moore alone and no taught line needs it. D-091 followed. Not checked: the drawings (figures read only as OCR text and captions), the section numbers against the index (not in the folder), and Tier 1 sources beyond their registry rows (R05mh, R05mi)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). The order question has up and down buttons on each row; its state after an answer is not in the render. Flag, not blocking: the decision id D-091 breaks at its hyphen in More."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology flagged",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f15: no mark (D-174), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

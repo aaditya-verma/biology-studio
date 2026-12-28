@@ -35,13 +35,13 @@ Run on real devices. Write each result on its **Result** line, then tick it in `
 3. Settings › Testing mode: the black line under the top bar. Tap it open, tap it shut, reload. Does it stay as you left it, and never cover the page?
 - **Result T39:** ☐ pass ☐ notes · right idea ☐ · name ☐ · pictures ☐ · debug line ☐
 
-## T38. S1E08 Weeks 3 to 8: animatic and stills (T-S1E08V) *(~6 min: phone)* — OPEN (S1E08V, 26 Dec 2026)
+## T38. S1E08 Weeks 3 to 8: animatic and stills (T-S1E08V) *(~6 min: phone)* — **PASS 28 Dec 2026** (S1E08V, 26 Dec 2026)
 Sent in the chat; also `handoff\s1e08v\animatic\ep\S1E08\out\`. Scratch voice, simple shapes; Nani is a placeholder.
 1. Watch the **Short** (51 s). Do you get why it is these six weeks, without a second look?
 2. Watch the **General** (3:10). Does the clay part help? Is the early-loss line calm enough?
 3. Look at the two still sheets. Do the bodies look respectful, and right for a simple model? Is the day-56 face gentle?
 4. ✅ Wording (yes, owner, 26 Dec 2026): "it curls into a tighter C" (G08), "it curls tighter" (R03). The rough cuts still speak the old lines.
-- **Result T38:** ☐ pass ☐ notes · Short ☐ · clay ☐ · loss line ☐ · bodies ☐ · wording ✅ yes
+- **Result T38:** ✅ ok (owner, 28 Dec 2026, in chat): both rough cuts watched on the phone, no changes · wording ✅ yes · the still sheets were not mentioned
 
 ## T37. Look and act together (T-LAT) *(~8 min: tablet, 1 min phone)* — OPEN (LAT, app **v61**, 26 Dec 2026; confirms D-163)
 Tablet in **landscape** (Chrome, testing mode):

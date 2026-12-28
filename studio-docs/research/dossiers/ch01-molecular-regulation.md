@@ -1,6 +1,6 @@
 # Research dossier — Ch 1 · Introduction to molecular regulation and signalling (for C-step cards + episodes)
 
-*(Purpose: cited, marked facts, misconceptions and clinical links for Ch 1, the first chapter of Part 1 — the toolkit chapter (genes, induction, signals) that later chapters lean on. Short: pp 3–13, 5 content sections, no Clinical Correlates box, 2 problems. Read in one pass with sub-locators per subhead. Cards draft from this file. Updated: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X1 Ch 01 · by Aaditya (G-Sci fresh-eyes review: pass with fixes, 6 MUST + 15 SHOULD — 6 MUST + 14 SHOULD applied; SHOULD 2 (lens ⚑) not applied, see note h). Own words only; no book sentences, figures or tables (RULES §G). Lists are regrouped in our own order — **from the gene outward**: how DNA is packed → how a gene is read → how one gene makes many proteins → how cells talk → the four paracrine families plus Notch and PCP, grouped by **how the signal reaches the target** (diffusing ligand · brake-release relay · cell contact) — never the book's page order.)*
+*(Purpose: cited, marked facts, misconceptions and clinical links for Ch 1, the first chapter of Part 1 — the toolkit chapter (genes, induction, signals) that later chapters lean on. Short: pp 3–13, 5 content sections, no Clinical Correlates box, 2 problems. Read in one pass with sub-locators per subhead. Cards draft from this file. Updated: 28 Dec 2026 · Bio · Content · K1 cards commit (notes from the CB5 cards; lines without a mark, D-174). Before: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X1 Ch 01 · by Aaditya (G-Sci fresh-eyes review: pass with fixes, 6 MUST + 15 SHOULD — 6 MUST + 14 SHOULD applied; SHOULD 2 (lens ⚑) not applied, see note h). Own words only; no book sentences, figures or tables (RULES §G). Lists are regrouped in our own order — **from the gene outward**: how DNA is packed → how a gene is read → how one gene makes many proteins → how cells talk → the four paracrine families plus Notch and PCP, grouped by **how the signal reaches the target** (diffusing ligand · brake-release relay · cell contact) — never the book's page order.)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (Tier 1 only; More / Tier D only, "beyond Langman") · **≈** blocks final. **Species tag:** a line from mouse, fly or cell culture says so (*mouse*, *fly*). They confirm a mechanism; they never give a human number. **Rates** are per 10,000 births unless stated. **The book gives no rate in Ch 1** — every rate here is ✚.
 
@@ -190,3 +190,15 @@ E01.00.01 ⚑ (b) · E01.01.01 ⚑ (a) · E01.01.02 ✔ · E01.01.03 ✔ · E01.
 - [ ] **I1:** page ranges for E01.01–E01.06 as above
 - [ ] Hedgehog name origin (note g) — read a Tier 1 history source before any hook uses it
 - [ ] Alagille and TOF rates — population sources (Ch 13 owns TOF)
+
+## Notes from the cards · CB5, 28 Dec 2026
+- **§3f:** the lines citing R05np (cholesterol tether, Dispatched) are ✔✔ there. The paper is on fly Hedgehog, so the card marks them ✔.
+- **§2 lens, note h:** add Larsen p604 and p607, which say that neither the vesicle nor the cup starts the lens.
+- **§2 kidney:** Langman p6 calls the ureteric bud endoderm; p257 does not.
+- **§2 competence:** Langman p260 has a good example, WT1. Now E01.03.01 f8.
+- **§6 no. 6** ("euchromatin has no nucleosomes") is Langman's own picture. By the guard, no Check tests it.
+- **§3b TATA box:** G-Sci notes, from general knowledge and without a source, that most human promoters lack one. The card says "in Langman's typical gene". Needs a Tier 1 source if you want it in More.
+- **§3f, SHH relay (chat 2):** the line cites R05nm for ✔✔. Its abstract names only Patched 1, Smoothened and "GLI proteins". The card marks the Smoothened → GLI step ✔.
+- **§3g, neural plate:** Moore p59 says that the plate broadens. Add it to the three-book table.
+- **Lines that rest on Moore or Larsen alone** have no mark and stand under More (D-174): E01.02.01 f10, f11 · E01.05.02 f13, f15 · E01.05.03 f10 · E01.05.05 f13.
+- **§2 lens:** E01.03.02 f10 is a real difference between the books, so it keeps its mark.

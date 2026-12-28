@@ -1,0 +1,343 @@
+{
+ "spec": 1,
+ "id": "E05.05.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "When gastrulation goes wrong",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain when gastrulation happens in a pregnancy and why harm then can affect many parts of the body."
+ },
+ "body": {
+  "general": "Why is gastrulation, when the body's three layers form, such a sensitive time? Cells for whole organs are being laid down, and harmful agents, called teratogens, can damage them [f1]. In animals, heavy alcohol exposure destroys cells at the front midline [f2]. The forebrain may then not divide fully: holoprosencephaly [f3]. If too little mesoderm, the middle layer, forms at the tail end, the legs, lower spine and kidneys can be affected: caudal dysgenesis [f5,f6]. This stage starts about 4 weeks after the last period, when a woman may not know she is pregnant [f4].",
+  "mbbs": "The start of week 3 is highly sensitive to teratogens, agents that cause birth defects [f1]. Cell groups for organs such as the eyes and brain can already be mapped, and can be damaged [f1]. In animal studies, high-dose alcohol kills anterior midline cells of the disc [f2]. The result is holoprosencephaly: a small forebrain, lateral ventricles often merged into one, and closely set eyes [f3]. In caudal dysgenesis (sirenomelia), too little mesoderm forms in the caudalmost region [f5]. Findings vary: fused or underdeveloped legs, vertebral defects, absent kidneys, imperforate anus and genital anomalies [f6]. It is linked to maternal diabetes, among other causes [f7]. This stage falls about 4 weeks after the last period, often before pregnancy is recognised [f4]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The start of week 3 is highly sensitive to teratogens, because the cell groups for organs such as the eyes and brain can be damaged.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "In animal studies, heavy alcohol exposure at this time destroys cells in the front midline of the disc.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "R10 ch17 p410 agrees only in part (no species or dose), so it is not cited"
+  },
+  {
+   "id": "f3",
+   "text": "Losing these cells gives holoprosencephaly: a small forebrain that does not divide fully, side ventricles often merged into one, and close-set eyes.",
+   "cite": "E05.05 CC · R10 ch17 p410",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "This stage comes 2 weeks after fertilization, about 4 weeks after the last period, so a woman may not know she is pregnant.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "In caudal dysgenesis (sirenomelia) too little mesoderm forms at the tail end of the embryo.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "It can bring fused or small legs, vertebral defects, missing kidneys, a closed anus and genital anomalies, in varying degree.",
+   "cite": "E05.05 CC · R11 ch3 p92",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In humans, maternal diabetes is one known link, among other causes.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "That tail-end mesoderm helps to form the legs, the urogenital system and the lower spine.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "In mice, faults in the genes BRACHYURY (T), WNT and ENGRAILED give a similar picture.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "A California registry found holoprosencephaly in about 1.2 of every 10,000 births; about 4 in 10 cases had a chromosome abnormality.",
+   "cite": "· R05ir",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.teratogen",
+   "E.t.holoprosencephaly",
+   "E.t.caudal-dysgenesis"
+  ],
+  "known": [
+   "E.t.gastrulation",
+   "E.t.mesoderm",
+   "E.t.germ-layers"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Nothing can harm the embryo before the woman knows she is pregnant.",
+   "right": "Gastrulation starts about 4 weeks after the last period, often before the pregnancy is known, and is highly sensitive.",
+   "cite": "E05.05 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Caudal dysgenesis affects only the legs.",
+   "right": "The missing mesoderm also builds the lower spine and the urogenital system, so these are affected too.",
+   "cite": "E05.05 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why can caudal dysgenesis affect the kidneys as well as the legs?",
+   "options": [
+    "Both need mesoderm from the tail end",
+    "Both grow from the same limb bud",
+    "Both are built from ectoderm"
+   ],
+   "answer": 0,
+   "why": "Tail-end mesoderm helps to build the legs, the urogenital system and the lower spine, so a shortage affects them all.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "About how long after the last period does gastrulation start?",
+   "options": [
+    "1 week",
+    "4 weeks",
+    "8 weeks",
+    "12 weeks"
+   ],
+   "answer": 1,
+   "why": "It starts about 2 weeks after fertilization, which is about 4 weeks after the last period, so a woman may not yet know she is pregnant.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In animals, high-dose alcohol at this stage kills cells at the front midline of the disc. What can this lead to?",
+   "options": [
+    "A forebrain that does not divide fully",
+    "A forebrain that grows too large",
+    "Eyes set far apart"
+   ],
+   "answer": 0,
+   "why": "Losing front midline cells leaves the forebrain small and not fully divided: holoprosencephaly.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The tail-end mesoderm at risk here normally builds the legs, the lower spine and the urogenital system [f8].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Why is the start of week 3 so sensitive to teratogens?",
+   "a": "The cell groups for organs such as the eyes and brain can be damaged [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What goes wrong in caudal dysgenesis?",
+   "a": "Too little mesoderm forms at the tail end of the embryo [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "What is holoprosencephaly?",
+   "a": "A small forebrain that does not divide fully, after loss of front midline cells [f3]."
+  }
+ ],
+ "shows_up": [
+  "E05.03.01",
+  "E09.01.02",
+  "E09.01.03",
+  "E18.02.08"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3A cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3A G-Learn reviewer agent (round 2 + delta)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "shows_up": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Delta: General 'can be affected' (90 words, on budget) and r3 answer re-judged: both ok, r3 now matches General and q3. All else unchanged from the card passed in round 2."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3A G-Sci reviewer agent (round 2 + delta)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Delta: changed lines body.general.5 ('can be affected' fits f6's varying degree) and r3 (f3 supports it) are ok. All other lines unchanged from round 2."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3A G-A11y reviewer agent (delta on final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Final text. No card layout findings, no console errors; keyboard-only Check passed at 1440x900; tap/click Check worked at all 3 sizes. No scene or image; 'Coming soon' shown in words. No colour-only or picture-only cue."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 + §3 (C3A, not committed: held until after GATE)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail (round 1)",
+   "by": "Research librarian · C3A G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail (round 1)",
+   "by": "Learning designer · C3A G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (round 1 text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes applied; passes cleared (G-A11y)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci + G-Learn pass (round 2); then small wording edits, passes cleared",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (round 2 + delta)",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (round 2 + delta)",
+   "by": "Learning designer · C3A G-Learn reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "status stays draft; held uncommitted until after GATE (owner, 22 Dec 2026)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

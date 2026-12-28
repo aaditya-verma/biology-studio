@@ -1,0 +1,424 @@
+{
+ "spec": 1,
+ "id": "E07.03.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "When the front body wall stays open",
+ "tier": "C",
+ "objective": {
+  "verb": "distinguish",
+  "text": "Distinguish gastroschisis from omphalocele by cause, position and covering."
+ },
+ "body": {
+  "general": "Why are some babies born with their gut outside the belly? In gastroschisis the front body wall fails to close [f1,f3]. Bare bowel comes out beside the umbilical cord, usually on the right [f3,f4]. Gut loops normally slip into the cord in weeks 6–10, then go back [f5]. In omphalocele they stay in the cord, under a thin covering, the amnion [f5,f6]. Babies with omphalocele more often have other serious problems [f8,f9,f10]. If the wall fails over the chest, the heart lies outside: ectopia cordis [f2].",
+  "mbbs": "Ventral body wall defects follow if the lateral folds do not close the wall in the midline [f1]. In the thorax this gives ectopia cordis [f2]; in the abdomen, gastroschisis [f3]; in the pelvis, bladder or cloacal exstrophy [f12]. In gastroschisis, bowel leaves through the wall, usually right of the umbilicus, into amniotic fluid, uncovered [f3,f4]. Fluid or twisting can damage it [f13]. In omphalocele, midgut that normally enters the cord in weeks 6–10 fails to return [f5]; amnion covers it [f6]. Omphalocele carries high mortality, with cardiac and neural tube defects [f8], and chromosome abnormalities in 15% [f9]. Gastroschisis is not usually linked with chromosome abnormalities [f10]. AFP is raised in both [f14]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Ventral body wall defects follow if the lateral folds do not close the body wall in the midline.",
+   "cite": "E07.03 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "If closure fails over the chest, the heart lies outside the body: ectopia cordis.",
+   "cite": "E07.03 CC · R10 ch13 p307",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "In gastroschisis closure fails in the belly, and bowel comes out beside the umbilicus, usually on the right.",
+   "cite": "E07.03 CC · R10 ch8 p149",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "In gastroschisis the bowel has no covering and floats in the amniotic fluid.",
+   "cite": "E07.03 CC · R10 ch8 p149",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "In omphalocele, midgut loops that normally enter the umbilical cord in weeks 6–10 do not return; failed wall closure is not the main cause.",
+   "cite": "E07.03 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "An omphalocele is covered by amnion, because amnion covers the umbilical cord.",
+   "cite": "E07.03 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "About 3.5 in 10,000 babies are born with gastroschisis, and the rate is rising.",
+   "cite": "E07.03 CC · R05ae",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05ae: 3.06 / 10,000 across 27 programmes, rising in most"
+  },
+  {
+   "id": "f8",
+   "text": "Omphalocele carries a high death rate and often comes with severe defects, such as heart and neural tube defects.",
+   "cite": "E07.03 CC · R05ag",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05ag: about 1 in 3 die by early childhood, mostly with other anomalies or syndromes"
+  },
+  {
+   "id": "f9",
+   "text": "About 15% of babies with an omphalocele have a chromosome abnormality.",
+   "cite": "E07.03 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Gastroschisis is not usually linked with chromosome abnormalities.",
+   "cite": "E07.03 CC · R05af",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05af: chromosomal syndromes in 41 of 3,322 cases"
+  },
+  {
+   "id": "f11",
+   "text": "About 1 in 7 to 1 in 10 babies with gastroschisis has another major defect.",
+   "cite": "E07.03 CC · R05af",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-043"
+  },
+  {
+   "id": "f12",
+   "text": "If closure fails in the pelvis, the bladder is exposed (bladder exstrophy); a larger gap also exposes the rectum (cloacal exstrophy).",
+   "cite": "E07.03 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "In gastroschisis, contact with amniotic fluid or twisting of the loops can damage the bowel.",
+   "cite": "E07.03 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f14",
+   "text": "Alpha-fetoprotein (AFP), a protein measured in the mother's blood and the amniotic fluid, is raised in both gastroschisis and omphalocele.",
+   "cite": "E07.03 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f15",
+   "text": "Omphalocele occurs in about 2.5 in 10,000 births.",
+   "cite": "E07.03 CC · R05ag",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05ag: 2.6 / 10,000"
+  },
+  {
+   "id": "f16",
+   "text": "⚑ Other figures (D-043): Langman gives other defects in 15% of gastroschisis cases and heart defects in 5%. An international study found 14.1% with associated defects and heart defects in 2.5%; its best estimate for unrelated major defects was about 10%.",
+   "cite": "E07.03 CC · R05af",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-043"
+  },
+  {
+   "id": "f17",
+   "text": "Human 3D study: the later muscle layer of the front wall reaches the midline mostly by growth, in weeks 6–10 after fertilization.",
+   "cite": "· R05z",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "Cantrell pentalogy joins defects of the heart, pericardium, front of the diaphragm, lower breastbone and upper belly wall.",
+   "cite": "E07.03 CC · R05ah",
+   "mark": "✔✔",
+   "where": "more"
+  },
+  {
+   "id": "f19",
+   "text": "A routine scan at 11–13 weeks of pregnancy can already show both gastroschisis and omphalocele.",
+   "cite": "· R05an",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.gastroschisis",
+   "E.t.omphalocele",
+   "E.t.ectopia-cordis"
+  ],
+  "known": [
+   "E.t.amnion"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Omphalocele and gastroschisis are the same defect.",
+   "right": "Omphalocele lies in the cord, covered by amnion; gastroschisis lies beside the cord with no covering.",
+   "cite": "E07.03 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Gut in the umbilical cord is always abnormal.",
+   "right": "It is normal in weeks 6–10; it is an omphalocele only if the gut does not return.",
+   "cite": "E07.03 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A newborn has bare loops of bowel coming out just beside the umbilical cord, on its right. What is this?",
+   "options": [
+    "Omphalocele",
+    "Gastroschisis",
+    "Ectopia cordis"
+   ],
+   "answer": 1,
+   "why": "Bare bowel beside the cord is gastroschisis; in an omphalocele the gut lies inside the cord, under amnion.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What goes wrong in an omphalocele?",
+   "options": [
+    "Gut that had entered the cord does not return",
+    "The body wall splits beside the cord",
+    "The gut never enters the cord"
+   ],
+   "answer": 0,
+   "why": "Gut loops enter the cord normally in weeks 6–10. The fault is that they stay there.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In which defect does the belly wall itself fail to close in the embryo?",
+   "options": [
+    "The one with bare gut beside the cord",
+    "The one with gut inside the cord",
+    "Both, in the same way"
+   ],
+   "answer": 0,
+   "why": "Gut inside the cord got there normally and stayed. Bare gut beside the cord came out through a wall that never closed.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where does the bowel come out in gastroschisis?",
+   "a": "Beside the umbilical cord, usually on the right [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "What covers the gut in an omphalocele?",
+   "a": "Amnion, the layer that covers the cord [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "What fails in an omphalocele?",
+   "a": "The gut does not return from the cord after weeks 6–10 [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "What is ectopia cordis?",
+   "a": "The heart lies outside the body because the chest wall did not close [f2]."
+  }
+ ],
+ "clinical": "Gastroschisis is seen in about 3.5 in 10,000 births [f7] and omphalocele in about 2.5 in 10,000 [f15]. A raised level of the protein AFP in the mother’s blood can point to either one [f14]. About 1 in 7 to 1 in 10 babies with gastroschisis has another major defect [f11].",
+ "shows_up": [
+  "E08.05.01",
+  "E15.07.01",
+  "E09.01.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3BC G-Learn reviewer agents (round 2 full + delta on the final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Pass. q1's why no longer gives q3; q1 still refutes m1."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3BC G-Sci reviewer agents (round 2 full + delta on the final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "p 100 supports it; f3, f4 and f6 carry the line."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3BC G-A11y reviewer agent (final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "No page overflow, no clipped or overlapping card text or citation chips, no console errors at 360x640, 820x1180, 1440x900 at 100% and 125% light, plus 360x640 dark. Check passed 3/3 by keyboard (1440x900, focus ring seen) and by tap (360x640). No scene: Try it says Coming soon in text. No colour-only cue. App note, not failed: this title is cut to 2 lines in the Related cards row at 125% on phone and tablet; same on reviewed E08.04.01 and E08.04.02. The full title shows on the card itself."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch07-gut-tube-body-cavities.md §3–§6 #9, #10 (D-043 a, d as decided)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 2 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 2 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 1 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

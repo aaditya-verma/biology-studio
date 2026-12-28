@@ -1,0 +1,342 @@
+{
+ "spec": 1,
+ "id": "E05.06.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How blood comes to flow in the villi",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how blood comes to flow through the villi."
+ },
+ "body": {
+  "general": "How does the embryo's blood reach its placenta? The sac's outer wall carries finger-like growths, villi, and vessels form inside them from mesoderm, a loose tissue [f1]. They also form in the wall and the connecting stalk, the bridge to the embryo [f2]. All join vessels in the embryo [f3]. Its heart starts beating around the end of week 3 after fertilization [f4]. The villi are then ready to supply it with food and oxygen [f4]. Heartbeats send blood through stalk and wall to villi and back [f5,f6,f7]. The mother's blood stays outside the villi [f8].",
+  "mbbs": "By the end of week 3 after fertilization, mesoderm in the core of the villi begins to form blood cells and capillaries [f1]. The chorionic plate, from which the villi grow, and the connecting stalk form vessels too [f2]. The villus capillaries link up with these, and these with the vessels inside the embryo [f3]. Once the heart starts beating, around the end of week 3 after fertilization, the villi are ready to supply nutrients and oxygen [f4]. Umbilical arteries carry the embryo's blood away from its heart to the placenta; umbilical veins bring it back with oxygen [f6]. Maternal blood stays in the intervillous spaces, outside the villi [f8]. The connecting stalk, narrow by day 19 or 20 after fertilization, later becomes the umbilical cord [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Mesoderm is the loose tissue in the core of the villi. By the end of week 3 after fertilization, it begins to form blood cells and small vessels, the capillaries.",
+   "cite": "E05.06",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p60 has vessels by then, no blood cells. E05.06.01 f3 teaches the same step"
+  },
+  {
+   "id": "f2",
+   "text": "Vessels also form in the chorionic plate, which is the part of the sac's wall that the villi grow from, and in the connecting stalk.",
+   "cite": "E05.06 · R10 ch4 p63",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The capillaries of the villi link up with these vessels afterwards. These in turn link up with the vessels inside the embryo.",
+   "cite": "E05.06 · R10 ch4 p63",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Once the heart starts beating, around the end of week 3 after fertilization, the villi are ready to supply the embryo with food and oxygen.",
+   "cite": "E05.06, E13.07",
+   "mark": "✔",
+   "where": "main",
+   "note": "Owner wording for the first beat (DSK.q-SIBEAT), as on E05.06.01 f5: E05.06 has week 4, E13.07 about day 21. What feeds the embryo in the first weeks: f11"
+  },
+  {
+   "id": "f5",
+   "text": "The embryo's own heart pumps its blood.",
+   "cite": "E13.02 · R11 ch12 p339",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Umbilical arteries carry the embryo's blood to the placenta. Umbilical veins bring it back from the villi with oxygen.",
+   "cite": "E13.08 · R10 ch13 p284",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "On its way out, the blood passes the connecting stalk, then the wall that the villi grow from, then the villi.",
+   "cite": "E05.06 Fig 5.13 · R10 ch7 p112",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p112 has the later form: cord, chorionic plate, villi"
+  },
+  {
+   "id": "f8",
+   "text": "The mother's blood stays outside the villi, in the spaces between them.",
+   "cite": "E05.06 Fig 5.13, E08.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "By day 19 or 20 after fertilization the connecting stalk is narrow. Later it becomes the umbilical cord.",
+   "cite": "E05.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on when the embryo's blood starts to flow, counted from fertilization. Moore has it by the end of week 3 in one chapter and in week 4 in another. Larsen has a working circulation by the end of week 3 in one chapter. Elsewhere its heart pumps from day 22, or its blood flows from day 24 or 25. Langman gives no day.",
+   "cite": "E05.06 · R10 ch4 p62, R10 ch4 p63, R10 ch13 p284, R11 Intro p10, R11 ch2 p60, R11 ch12 p339, R11 ch12 p355",
+   "mark": "✔",
+   "where": "more",
+   "note": "First beat of the heart: E13.00.01 f7"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ Being ready does not mean a full supply. Langman has the mother's blood flowing through the trophoblast from days 11 to 12 after fertilization. Newer work: at first, glands in the lining of the uterus feed the embryo. Her full flow opens only in the third month of pregnancy, counted from the last period.",
+   "cite": "E04.03 · R05po",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-095",
+   "note": "D-095 (a), taught on E04.03.01 with its weeks. R05po: abstract read; it counts pregnancy from the last period"
+  },
+  {
+   "id": "f12",
+   "text": "Ultrasound study of 34 women: some of the mother's blood already reached the spaces between the villi at about 4 weeks after fertilization. The flow did not climb steadily until about 11 weeks after fertilization.",
+   "cite": "· R05up",
+   "mark": "✚",
+   "where": "more",
+   "note": "Human. The paper counts from the last period: 6 weeks 3 days, and 13 weeks. Ages by ultrasound are estimates, as the paper says. Abstract read"
+  },
+  {
+   "id": "f13",
+   "text": "Study of human villi: at day 21 after fertilization, cells inside the villi were turning into cords, the forerunners of the capillaries.",
+   "cite": "· R05uq",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. R06 has vessels in some villi from stage 6: E05.06.01 f9"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.connecting-stalk",
+   "E.t.mesoderm",
+   "E.t.chorion"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The vessels of the villi grow in from the embryo.",
+   "right": "They form in the villi themselves, from mesoderm. The link with the embryo's vessels comes afterwards.",
+   "cite": "E05.06 · R10 ch4 p63",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The mother's heartbeat pushes the blood through the vessels of the villi.",
+   "right": "The embryo's own heart does. The mother's blood stays outside the villi.",
+   "cite": "E05.06, E13.02, E13.08",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where do the first vessels of a villus come from?",
+   "options": [
+    "From vessels of the embryo",
+    "From mesoderm, a loose tissue",
+    "From arteries of the uterus",
+    "From vessels of the yolk sac"
+   ],
+   "answer": 1,
+   "why": "Some of the loose tissue inside the villus turns into blood cells and capillaries.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What moves the blood through the vessels of the villi?",
+   "options": [
+    "The mother's heartbeat",
+    "The embryo's heartbeat",
+    "The movements of the uterus",
+    "The growth of the sac"
+   ],
+   "answer": 1,
+   "why": "These vessels link up with those inside the embryo, not with the mother's.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "prompt": "Put these in the order in which blood from the embryo's heart reaches them.",
+   "options": [
+    "Vessels of the connecting stalk",
+    "Vessels in the outer wall of the sac",
+    "Vessels inside a villus"
+   ],
+   "why": "The stalk is the bridge from the embryo to the wall, and the villi grow from the wall.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The connecting stalk, which holds some of these vessels, becomes the umbilical cord [f2,f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which bridge of tissue does blood cross from the early embryo to the outer wall of its sac?",
+   "a": "The connecting stalk [f2,f7]."
+  },
+  {
+   "id": "r2",
+   "q": "Once the embryo's heart beats, what are the villi ready to supply?",
+   "a": "Food and oxygen [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "The embryo's blood flows inside the villi. Where is the mother's blood?",
+   "a": "Outside the villi, in the spaces between them [f8]."
+  }
+ ],
+ "shows_up": [
+  "E05.06.01",
+  "E05.06.02",
+  "E04.04.03",
+  "E04.03.01",
+  "E13.00.01",
+  "E08.04.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB22 Ch 5 rest",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB22 Ch 5 rest G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in the frozen text, against the cited pages of Langman, Moore and Larsen as extracted text; figures judged from their captions and labels, not from the drawings. R05po, R05up, R05uq: abstracts only; that R05po counts from the last period is read from its weeks, the abstract does not name the clock. The wording for the first heartbeat (DSK.q-SIBEAT) and D-095 (a) are taken as the owner decided them. Not checked: notes that point to facts on other cards, and publisher licence pages."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB22 Ch 5 rest G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Final frozen text read whole; Checks tried first from the prompts and options alone; Remember prompts read against pack/neighbour-prompts.txt; wrong options checked by word search in the three books, as extracted text. Taken on trust from G-Sci: citations, marks and the papers. Not checked: the card on a screen, or with a real learner. The Checks avoid the disputed day on which flow starts."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, mcq, order (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen, order feedback after an answer. Nice to have: f11 text starts with a flag that the app also prints as its mark; q1 right option alone carries an explanation; f10 is dense by ear."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 to §9 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB22 Ch 5 rest"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB22 Ch 5 rest G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB22 Ch 5 rest G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

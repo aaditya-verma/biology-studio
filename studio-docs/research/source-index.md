@@ -35,13 +35,13 @@ Peer-reviewed papers via PubMed. — *Topic-specific corrections and depth*
 O'Rahilly & Müller 1987, Developmental Stages in Human Embryos. — *The standard definition of the 23 Carnegie stages of the human embryo.*
 - [Web ↗](https://www.ehd.org/developmental-stages/) · Tier 1 · human · Historic — reference
 - Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch04-second-week](dossiers/ch04-second-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch14-respiratory](dossiers/ch14-respiratory.md), [ch15-digestive](dossiers/ch15-digestive.md), [ch16-urogenital](dossiers/ch16-urogenital.md), [ch17-head-neck](dossiers/ch17-head-neck.md), [ch18-cns](dossiers/ch18-cns.md), [ch19-ear](dossiers/ch19-ear.md), [ch20-eye](dossiers/ch20-eye.md), [ch21-integumentary](dossiers/ch21-integumentary.md)
-- Cards: E00.01.01, E00.01.02, E00.01.03, E00.01.05, E05.01.01, E05.01.02, E05.02.01, E05.05.01, E06.00.01, E06.01.02, E06.02.02, E06.03.02, E07.01.01, E07.02.01, E07.02.02, E07.03.01, E07.05.01
+- Cards: E00.01.01, E00.01.02, E00.01.03, E00.01.05, E05.00.01, E05.00.02, E05.01.01, E05.01.02, E05.02.01, E05.05.01, E05.06.01, E06.00.01, E06.01.02, E06.02.02, E06.03.02, E07.01.01, E07.02.01, E07.02.02, E07.03.01, E07.04.01, E07.05.01
 
 ### R08
 NMHM Human Developmental Anatomy Center stage table. — *The museum that holds the Carnegie embryo collection; its stage table gives the length and age range for each stage.*
 - [Web ↗](https://medicalmuseum.health.mil/index.cfm/collections/hdac/anatomy/index) · Tier 1 · human · US federal work — likely public domain ≈ (check before any reuse beyond numbers)
 - Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch04-second-week](dossiers/ch04-second-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md), [ch11-muscular-system](dossiers/ch11-muscular-system.md), [ch12-limbs](dossiers/ch12-limbs.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md), [ch14-respiratory](dossiers/ch14-respiratory.md), [ch15-digestive](dossiers/ch15-digestive.md), [ch16-urogenital](dossiers/ch16-urogenital.md), [ch17-head-neck](dossiers/ch17-head-neck.md), [ch18-cns](dossiers/ch18-cns.md), [ch19-ear](dossiers/ch19-ear.md), [ch20-eye](dossiers/ch20-eye.md), [ch21-integumentary](dossiers/ch21-integumentary.md)
-- Cards: E00.01.02, E00.01.03, E05.05.01, E06.00.01, E06.01.02, E06.01.03, E06.02.02
+- Cards: E00.01.02, E00.01.03, E05.05.01, E06.00.01, E06.01.02, E06.01.03, E06.01.06, E06.02.02
 
 ### R07
 EHDAA2 human developmental anatomy ontology. — *An anatomy ontology: which structure develops from which, and at what stage. We use it to link concepts in the Book map.*
@@ -51,7 +51,7 @@ EHDAA2 human developmental anatomy ontology. — *An anatomy ontology: which str
 de Bree K, de Bakker BS, Oostra RJ. The development of the human notochord. PLoS ONE 2018;13:e0205752. — *Notochord order/timing; neurenteric canal; prechordal plate; CS day ranges*
 - [DOI ↗](https://doi.org/10.1371/journal.pone.0205752) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30346967/) · Tier 1 · human · CC BY 4.0 → may adapt with credit
 - Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
-- Cards: E05.02.01
+- Cards: E05.02.01, E05.02.02
 
 ### R05b
 Tyser RCV et al. Single-cell transcriptomic characterization of a gastrulating human embryo. Nature 2021;600:285–289. — *Human gastrula at CS7 (16–19 d): cell types present*
@@ -63,7 +63,7 @@ Tyser RCV et al. Single-cell transcriptomic characterization of a gastrulating h
 Cui L et al. Spatial transcriptomic characterization of a Carnegie stage 7 human embryo. Nat Cell Biol 2025;27:360–369. — *AVE present in human CS7; early mesoderm subtypes*
 - [DOI ↗](https://doi.org/10.1038/s41556-024-01597-3) · Tier 1 · human · © Springer Nature → facts only
 - Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
-- Cards: E05.01.01, E05.01.04, E05.04.01
+- Cards: E05.01.01, E05.01.04, E05.03.01, E05.04.01, E05.04.02
 
 ### R05d
 Xiao Z et al. 3D reconstruction of a gastrulating human embryo. Cell 2024;187:2855–2874. — *CS8 3D reference (signalling centres) — not yet used for a mark*
@@ -85,29 +85,31 @@ O'Rahilly R, Müller F. Developmental stages in human embryos: revised and new m
 Swamy R, Embleton N, Hale J. Sacrococcygeal teratoma over two decades. Prenat Diagn 2008;28:1048–51. — *SCT birth prevalence ~1 in 27,000*
 - [DOI ↗](https://doi.org/10.1002/pd.2122) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch02-gametogenesis](dossiers/ch02-gametogenesis.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md)
-- Cards: E05.01.02
+- Cards: E05.01.02, E05.05.03
 
 ### R05h
 Hambraeus M et al. Sacrococcygeal teratoma: a population-based study. J Pediatr Surg 2016;51:481–5. — *SCT ~1 in 14,000 (southern Sweden)*
 - [DOI ↗](https://doi.org/10.1016/j.jpedsurg.2015.09.007) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch02-gametogenesis](dossiers/ch02-gametogenesis.md)
-- Cards: E05.01.02
+- Cards: E05.01.02, E05.05.03
 
 ### R05i
 Ayed A et al. Sacrococcygeal teratoma, West Midlands 1995–2012. Prenat Diagn 2015;35:1037–47. — *SCT 0.30 per 10,000 births; mostly diagnosed prenatally*
 - [DOI ↗](https://doi.org/10.1002/pd.4641) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch02-gametogenesis](dossiers/ch02-gametogenesis.md)
-- Cards: E05.01.02
+- Cards: E05.01.02, E05.05.03
 
 ### R05j
 Breuer K et al. Exome sequencing in cardiovascular laterality defects. Eur J Hum Genet 2022;30:946–954. — *Laterality defects ~1.1/10,000; mostly with complex CHD*
 - [DOI ↗](https://doi.org/10.1038/s41431-022-01100-2) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/35474353/) · Tier 1 · Open access in PMC (licence ≈ check before reuse) → facts only
 - Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E05.05.04
 
 ### R05k
 Huybrechts KF et al. Antidepressant use in pregnancy and the risk of cardiac defects. N Engl J Med 2014;370:2397–407. — *SSRIs: no substantial heart-defect increase after adjustment*
 - [DOI ↗](https://doi.org/10.1056/NEJMoa1312828) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/24941178/) · Tier 1 · human · © MMS (PMC author manuscript) → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E05.05.04
 
 ### R05l
 O'Rahilly R, Müller F. The two sites of fusion of the neural folds and the two neuropores in the human embryo. Teratology 2002;65:162–70. — *Neural-fold fusion starts in the hindbrain region and runs both ways; second forebrain site; neuropores; the forebrain site runs backwards only*
@@ -131,12 +133,13 @@ Müller F, O'Rahilly R. Somitic-vertebral correlation and vertebral levels in th
 Ivanovs A et al. Highly potent human haematopoietic stem cells first emerge in the intraembryonic aorta-gonad-mesonephros region. J Exp Med 2011;208:2417–27. — *Definitive HSCs first in the AGM dorsal aorta*
 - [DOI ↗](https://doi.org/10.1084/jem.20111688) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22042975/) · Tier 1 · human · Open in PMC (JEM licence ≈ check before reuse) → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
-- Cards: E06.03.03
+- Cards: E06.02.08, E06.03.03
 
 ### R05p
 Charbord P, Tavian M, Humeau L, Péault B. Early ontogeny of the human marrow from long bones. Blood 1996;87:4109–19. PMID 8639768. — *Marrow blood formation from ~10.5–15 weeks*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/8639768/) · Tier 1 · human · © ASH → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+- Cards: E06.02.08
 
 ### R05q
 Matsuda M et al. Recapitulating the human segmentation clock with pluripotent stem cells. Nature 2020;580:124–9. — *Human clock period ~5 h (in vitro); HES7, DKK1*
@@ -158,83 +161,91 @@ Munden A et al. Prospective study of infantile haemangiomas. Br J Dermatol 2014;
 MRC Vitamin Study Research Group. Prevention of neural tube defects. Lancet 1991;338:131–7. PMID 1677062. — *Folic acid: 72 % fewer recurrent NTDs (RCT)*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/1677062/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md), [ch18-cns](dossiers/ch18-cns.md)
-- Cards: E06.01.03
+- Cards: E06.01.03, E06.01.07
 
 ### R05u
 Czeizel AE, Dudás I. Prevention of the first occurrence of neural-tube defects by periconceptional vitamin supplementation. N Engl J Med 1992;327:1832–5. — *First-occurrence NTDs prevented (RCT)*
 - [DOI ↗](https://doi.org/10.1056/NEJM199212243272602) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/1307234/) · Tier 1 · human · © MMS → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md), [ch18-cns](dossiers/ch18-cns.md)
-- Cards: E06.01.03
+- Cards: E06.01.03, E06.01.07
 
 ### R05v
 Williams J et al. Updated estimates of NTDs prevented by mandatory folic acid fortification — United States, 1995–2011. MMWR 2015;64:1–5. PMID 25590678. — *Fortification lowered and holds US NTD prevalence*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25590678/) · Tier 1 · US federal work, likely public domain ≈ → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E06.01.07
 
 ### R05w
 Kibar Z et al. Mutations in VANGL1 associated with neural-tube defects. N Engl J Med 2007;356:1432–7. — *VANGL1 (planar cell polarity) mutations in NTD families*
 - [DOI ↗](https://doi.org/10.1056/NEJMoa060651) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/17409324/) · Tier 1 · human · © MMS → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch18-cns](dossiers/ch18-cns.md)
-- Cards: E06.01.02
+- Cards: E01.05.02, E06.01.02, E06.01.07
 
 ### R05x
 Bhide P et al. Systematic review of birth prevalence of NTDs in India. Birth Defects Res A 2013;97:437–43. — *India NTD birth prevalence ~4.1/1,000*
 - [DOI ↗](https://doi.org/10.1002/bdra.23153) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/23873811/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E06.01.07
 
 ### R05y
 Sinha A et al. Burden of NTDs in India: systematic review and meta-analysis. Childs Nerv Syst 2024;40:4123–35. — *India pooled ~9.5/1,000 (very heterogeneous)*
 - [DOI ↗](https://doi.org/10.1007/s00381-024-06627-x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/39365302/) · Tier 1 · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E06.01.07
 
 ### R05z
 Mekonen HK, Hikspoors JPJM, Mommen G, Köhler SE, Lamers WH. Development of the ventral body wall in the human embryo. J Anat 2015. — *Human 3D, CS15–23: body-wall muscles, ribs, sternum spread ventrally; "closure" by differential growth; sternal bars fuse after CS20*
 - [DOI ↗](https://doi.org/10.1111/joa.12380) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/26467243/) · Tier 1 · human · Open access in PMC (licence ≈ check before reuse) → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
-- Cards: E07.01.01
+- Cards: E07.01.01, E07.03.02
 
 ### R05aa
 Merrell AJ et al. Muscle connective tissue controls development of the diaphragm and is a source of congenital diaphragmatic hernias. Nat Genet 2015. — *Mouse: pleuroperitoneal folds make the central tendon + muscle connective tissue*
 - [DOI ↗](https://doi.org/10.1038/ng.3250) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25807280/) · Tier 1 · mouse · © Springer Nature (PMC author manuscript) → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
-- Cards: E07.05.01
+- Cards: E07.04.01, E07.05.01, E07.05.02
 
 ### R05ab
 McGivern MR, Best KE, Rankin J et al. Epidemiology of congenital diaphragmatic hernia in Europe: a register-based study. Arch Dis Child Fetal Neonatal Ed 2015. — *CDH 2.3 / 10,000 births (EUROCAT, 12 million births)*
 - [DOI ↗](https://doi.org/10.1136/archdischild-2014-306174) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25411443/) · Tier 1 · human · © BMJ → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E07.05.02
 
 ### R05ac
 Politis MD et al. Prevalence and mortality in children with congenital diaphragmatic hernia: a multicountry study. Ann Epidemiol 2021. — *CDH 2.6 / 10,000 (19 countries); mortality ~38 %*
 - [DOI ↗](https://doi.org/10.1016/j.annepidem.2020.11.007) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/33253899/) · Tier 1 · human · PMC author manuscript → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch14-respiratory](dossiers/ch14-respiratory.md)
-- Cards: E07.05.01
+- Cards: E07.05.01, E07.05.02
 
 ### R05ad
 Burgos CM, Frenckner B, Luco M et al. (CDH Study Group). Right versus left congenital diaphragmatic hernia — what's the difference? J Pediatr Surg 2017. — *84 % of 3,754 CDH left-sided*
 - [DOI ↗](https://doi.org/10.1016/j.jpedsurg.2017.10.027) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/29122292/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
-- Cards: E07.05.01
+- Cards: E07.05.01, E07.05.02
 
 ### R05ae
 Feldkamp ML, Canfield MA, Krikov S et al. Gastroschisis prevalence patterns in 27 surveillance programs from 24 countries, ICBDSR, 1980–2017. Birth Defects Res 2024. — *Gastroschisis 3.06 / 10,000; rising; highest in mothers < 20*
 - [DOI ↗](https://doi.org/10.1002/bdr2.2306) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38411327/) · Tier 1 · human · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E07.03.02
 
 ### R05af
 Mastroiacovo P et al. Gastroschisis and associated defects: an international study. Am J Med Genet A 2007. — *14.1 % non-isolated; chromosomal rare*
 - [DOI ↗](https://doi.org/10.1002/ajmg.a.31607) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/17357116/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E07.03.02
 
 ### R05ag
 Nembhard WN, Bergman JEH, Politis MD et al. A multi-country study of prevalence and early childhood mortality among children with omphalocele. Birth Defects Res 2020. — *Omphalocele 2.6 / 10,000; ~1/3 die by early childhood*
 - [DOI ↗](https://doi.org/10.1002/bdr2.1822) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/33067932/) · Tier 1 · human · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E07.03.02
 
 ### R05ah
 Williams AP, Marayati R, Beierle EA. Pentalogy of Cantrell. Semin Pediatr Surg 2019. — *Five components of Cantrell pentalogy*
 - [DOI ↗](https://doi.org/10.1053/j.sempedsurg.2019.04.006) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/31072457/) · Tier 1 · PMC author manuscript → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
+- Cards: E07.03.02
 
 ### R05ai
 Nakamura T, Yamada S et al. Three-dimensional morphogenesis of the omental bursa from four recesses in staged human embryos. J Anat 2020;237:166–75. — *Human CS13–21: diaphragm cuts off the infracardiac bursa at CS17–18 (diaphragm staging)*
@@ -251,6 +262,7 @@ Hayashi S et al. Pleuroperitoneal canal closure and the fetal adrenal gland. Ana
 Godlewski G et al. Liver development in the rat and in man during the embryonic period (Carnegie stages 11–23). Microsc Res Tech 1997;39:314–27. PMID 9407542. — *Septum transversum gives liver stroma from CS12*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9407542/) · Tier 1 · rat · © Wiley → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E07.04.01
 
 ### R05al
 Neo DT, Martin CL, Carmichael SL. Are individual-level risk factors for gastroschisis modified by neighborhood-level socioeconomic factors? Birth Defects Res 2023. — *Young maternal age and low/normal BMI = strong gastroschisis risk factors*
@@ -266,6 +278,7 @@ Feldkamp ML, Botto LD, Amar E et al. Cloacal exstrophy: an epidemiologic study f
 Syngelaki A et al. Diagnosis of fetal non-chromosomal abnormalities on routine ultrasound examination at 11–13 weeks' gestation. Ultrasound Obstet Gynecol 2019. — *First-trimester scan detects gastroschisis, exomphalos, ectopia cordis, Cantrell*
 - [DOI ↗](https://doi.org/10.1002/uog.20844) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/31408229/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
+- Cards: E07.03.02
 
 ### R05ao
 Hikspoors JPJM et al. The development of the dorsal mesentery in human embryos and fetuses. Semin Cell Dev Biol 2019;92:18–26. — *Continuous dorsal mesentery; widest at stomach + duodenum*
@@ -575,6 +588,7 @@ Waller DK, Correa A, Vo TM, et al. The population-based prevalence of achondropl
 Horton WA, Hall JG, Hecht JT. Achondroplasia. Lancet 2007;370:162–72. — *> 95 % one FGFR3 point mutation, > 80 % new; gain of function at the growth plate*
 - [DOI ↗](https://doi.org/10.1016/S0140-6736(07)61090-3) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/17630040/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
+- Cards: E01.05.04
 
 ### R05cw
 Henry BM, Vikse J, Sanna B, et al. Cervical rib prevalence and its association with thoracic outlet syndrome: a meta-analysis of 141 studies. World Neurosurg 2018;110:e965–78. — *77,924 people: cervical rib 1.1 % healthy, 29.5 % in TOS; > half unilateral*
@@ -788,8 +802,9 @@ Pai GM, Kamath BNJ. Congenital hand differences: prevalence among school going c
 
 ### R05en
 Hikspoors JPJM, Kruepunga N, Mommen GMC, Köhler SE, Anderson RH, Lamers WH. Human cardiac development. Adv Exp Med Biol 2024;1441:3–55. — *Human: 12 serially sectioned embryos (3.5–8 weeks) segmented into calibrated interactive 3D PDFs: single tube end of week 4, looping week 5*
-- [DOI ↗](https://doi.org/10.1007/978-3-031-44087-81) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38884703/) · Tier 1 · human · © Springer (chapter) → facts only; 3D PDFs look only until licence checked
+- [DOI ↗](https://doi.org/10.1007/978-3-031-44087-8_1) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38884703/) · Tier 1 · human · © Springer (chapter) → facts only; 3D PDFs look only until licence checked
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.02.01, E13.02.02, E13.03.01, E13.06.01, E13.06.05, E13.06.06
 
 ### R05eo
 van der Linde D, Konings EEM, Slager MA, et al. Birth prevalence of congenital heart disease worldwide: a systematic review and meta-analysis. J Am Coll Cardiol 2011;58:2241–7. — *114 studies, 24.1 M live births: CHD 9.1 per 1,000 after 1995; Asia 9.3, Europe 8.2, North America 6.9*
@@ -798,8 +813,9 @@ van der Linde D, Konings EEM, Slager MA, et al. Birth prevalence of congenital h
 
 ### R05ep
 Liu Y, Chen S, Zühlke L, et al. Global birth prevalence of congenital heart defects 1970–2017: updated systematic review and meta-analysis of 260 studies. Int J Epidemiol 2019;48:455–63. — *260 studies, 130.8 M live births: 9.41 per 1,000 in 2010–17*
-- [DOI ↗](https://doi.org/10.1093/ije/dyz009) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30783674/) · Tier 1 · human · OUP, open access in PMC (licence ≈ — check before any reuse) → facts only
+- [DOI ↗](https://doi.org/10.1093/ije/dyz009) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30783674/) · Tier 1 · human · CC BY 4.0 → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.06.03, E13.06.07
 
 ### R05eq
 Dolk H, Loane M, Garne E; EUROCAT Working Group. Congenital heart defects in Europe: prevalence and perinatal mortality, 2000 to 2005. Circulation 2011;123:841–9. — *29 EUROCAT registries, 3.3 M births: CHD total 8.0, live-birth 7.2 per 1,000; severe non-chromosomal 2.0 per 1,000*
@@ -808,23 +824,26 @@ Dolk H, Loane M, Garne E; EUROCAT Working Group. Congenital heart defects in Eur
 
 ### R05er
 Dolk H, Loane M, Garne E. The prevalence of congenital anomalies in Europe. Adv Exp Med Biol 2010;686:349–64. — *EUROCAT 2003–07: major anomalies 23.9 per 1,000; CHD the commonest non-chromosomal group (6.5 per 1,000); limb defects 3.8 per 1,000*
-- [DOI ↗](https://doi.org/10.1007/978-90-481-9485-820) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/20824455/) · Tier 1 · human · © Springer → facts only
+- [DOI ↗](https://doi.org/10.1007/978-90-481-9485-8_20) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/20824455/) · Tier 1 · human · © Springer → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
 
 ### R05es
 Hagen PT, Scholz DG, Edwards WD. Incidence and size of patent foramen ovale during the first 10 decades of life: an autopsy study of 965 normal hearts. Mayo Clin Proc 1984;59:17–20. — *Human autopsy: PFO 27.3 %, 34.3 % (decades 1–3) → 20.2 % (decades 9–10); 1–19 mm, mean 4.9 mm*
 - [DOI ↗](https://doi.org/10.1016/s0025-6196(12)60336-x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/6694427/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.06.02, E13.08.07
 
 ### R05et
 Hiraishi S, Misawa H, Oguchi K, et al. Two-dimensional Doppler echocardiographic assessment of closure of the ductus arteriosus in normal newborn infants. J Pediatr 1987;111:755–60. — *Human, 50 term newborns: ductal narrowing begins in 30 % by 1 h, 80 % by 4 h, 96 % by 8 h, all by 24 h*
 - [DOI ↗](https://doi.org/10.1016/s0022-3476(87)80263-9) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/3668746/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.08.07
 
 ### R05eu
 Lopez KN, Marengo LK, Canfield MA, Belmont JW, Dickerson HA. Racial disparities in heterotaxy syndrome. Birth Defects Res A 2015;103:941–50. — *Texas registry, 2.99 M births: heterotaxy 1.18 per 10,000; maternal diabetes cPR 3.13; first-year mortality 30.9 %*
 - [DOI ↗](https://doi.org/10.1002/bdra.23416) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/26333177/) · Tier 1 · human · © Wiley → facts only
-- Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E05.05.04
 
 ### R05ev
 Smith BJ, Flyer JN, Edwards EM, Soll RF, Horbar JD, Yeager SB. Outcomes for ectopia cordis. J Pediatr 2020;216:67–72. — *180 infants with ectopia cordis in 845 US NICUs (a cohort, not a population rate): 76 % pentalogy of Cantrell; VLBW mortality 96 %*
@@ -835,16 +854,19 @@ Smith BJ, Flyer JN, Edwards EM, Soll RF, Horbar JD, Yeager SB. Outcomes for ecto
 Rana MS, Sizarov A, Christoffels VM, Moorman AFM. Development of the human aortic arch system captured in an interactive three-dimensional reference model. Am J Med Genet A 2014;164A:1372–83. — *Human 3D arch-artery reconstructions + TBX1/TBX2/AP2α/Ki67: postulates pulmonary arteries arise from the aortic sac, not the 6th arch arteries*
 - [DOI ↗](https://doi.org/10.1002/ajmg.a.35881) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/23613216/) · Tier 1 · human · © Wiley → facts only; models look only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md), [ch17-head-neck](dossiers/ch17-head-neck.md)
+- Cards: E13.08.01
 
 ### R05ex
 Bamforth SD, Chaudhry B, Bennett M, et al. Clarification of the identity of the mammalian fifth pharyngeal arch artery. Clin Anat 2013;26:173–82. — *Human + mouse episcopic 3D: a transient true 5th arch artery in one CS14 human embryo; 4–6 collateral channels (1 of 8 human, ~half of mice)*
 - [DOI ↗](https://doi.org/10.1002/ca.22101) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22623372/) · Tier 1 · human, mouse · © Wiley → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.08.01
 
 ### R05ey
 Beppu S, Nimura Y, Sakakibara H, et al. Mitral cleft in ostium primum atrial septal defect assessed by cross-sectional echocardiography. Circulation 1980;62:1099–107. — *Human, cross-sectional echo in 11 surgically treated ostium primum patients: the cleft lies in the anterior mitral leaflet*
 - [DOI ↗](https://doi.org/10.1161/01.cir.62.5.1099) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/7418161/) · Tier 1 · human · © AHA → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.06.03
 
 ### R05ez
 Goldmuntz E, Clark BJ, Mitchell LE, et al. Frequency of 22q11 deletions in patients with conotruncal defects. J Am Coll Cardiol 1998;32:492–8. — *Human, 251 prospectively enrolled: 22q11 deletion in 50 % of IAA, 34.5 % of truncus, 15.9 % of TOF, 0 of 45 TGA*
@@ -855,6 +877,7 @@ Goldmuntz E, Clark BJ, Mitchell LE, et al. Frequency of 22q11 deletions in patie
 Goldmuntz E. 22q11.2 deletion syndrome and congenital heart disease. Am J Med Genet C 2020;184:64–72. — *Review: 22q11.2 deletion 1 in 4–6,000 live births; 60–80 % have a cardiac malformation (TOF, truncus, IAA-B, septal and arch anomalies)*
 - [DOI ↗](https://doi.org/10.1002/ajmg.c.31774) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/32049433/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch02-gametogenesis](dossiers/ch02-gametogenesis.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md), [ch17-head-neck](dossiers/ch17-head-neck.md)
+- Cards: E13.06.07
 
 ### R05fb
 Sutliff KS, Hutchins GM. Septation of the respiratory and digestive tracts in human embryos: crucial role of the tracheoesophageal sulcus. Anat Rec 1994;238:237–47. — *Human (Carnegie collection + fetuses, serial reconstructions): lung bud at CS12*
@@ -1313,8 +1336,8 @@ Salari N, Darvishi N, Heydari M, et al. Global prevalence of cleft palate, cleft
 
 ### R05io
 Blagojevic C, Heung T, Theriault M, et al. Estimate of the contemporary live-birth prevalence of recurrent 22q11.2 deletions: a cross-sectional analysis from population-based newborn screening. — *Unbiased newborn screening, 30,074 Ontario blood spots: ≥ 1 in 2,148 (4.7 per 10,000, 95 % CI 2.5–7.8)*
-- [DOI ↗](https://doi.org/10.9778/cmajo.20200294) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/34404688/) · Tier 1 · human · Open access (licence not checked) → facts only
-- Dossiers: [ch02-gametogenesis](dossiers/ch02-gametogenesis.md), [ch17-head-neck](dossiers/ch17-head-neck.md)
+- [DOI ↗](https://doi.org/10.9778/cmajo.20200294) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/34404688/) · Tier 1 · human · CC BY-NC-ND 4.0 → reference only, not cited
+- Dossiers: [ch02-gametogenesis](dossiers/ch02-gametogenesis.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md), [ch17-head-neck](dossiers/ch17-head-neck.md)
 
 ### R05ip
 Wright M, Cortina-Borja M, Knowles R, et al. Global birth prevalence of Robin sequence in live-born infants: a systematic review and meta-analysis. Eur Respir Rev 2023;32:230133. — *34 studies, 22 countries: 9.5 per 100,000 live births (95 % CI 7.1–12.1); higher in European studies*
@@ -1330,6 +1353,7 @@ Paes EC, van Nunen DPF, Basart H, et al. — *Netherlands: 1 in 5,600 live birth
 Croen LA, Shaw GM, Lammer EJ. Holoprosencephaly: epidemiologic and clinical characteristics of a California population. Am J Med Genet 1996;64:465–72. — *California registry, 1.04 M live births + fetal deaths: 1.2 per 10,000; 41 % chromosomal (mostly trisomy 13); 46 % alobar (AN75.3 link)*
 - [DOI ↗](https://doi.org/10.1002/(SICI)1096-8628(19960823)64:3%3C465::AID-AJMG4%3E3.0.CO;2-O) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/8862623/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md), [ch17-head-neck](dossiers/ch17-head-neck.md), [ch18-cns](dossiers/ch18-cns.md), [ch20-eye](dossiers/ch20-eye.md)
+- Cards: E05.05.02
 
 ### R05is
 Barisic I, Odak L, Loane M, et al. Prevalence, prenatal diagnosis and clinical features of oculo-auriculo-vertebral spectrum: a registry-based study in Europe. Eur J Hum Genet 2014;22:1026–33. — *EUROCAT 34 registries 1990–2009: OAVS (microtia/ear anomaly + ≥ 1 major feature) 3.8 per 100,000; microtia 88.8 %, hemifacial microsomia 49 %*
@@ -1800,11 +1824,13 @@ van Rijn RR, Thodberg HH. Bone age assessment: automated techniques coming of ag
 Mavrides E, Moscoso G, Carvalho JS, et al. The human ductus venosus between 13 and 17 weeks of gestation: histological and morphometric studies. Ultrasound Obstet Gynecol 2002;19:39-46. — *Human histology + SEM, 28 fetuses 13–17 wk of gestation: ductus venosus inlet has an elastin-rich shelf, no smooth-muscle sphincter; narrowed isthmus*
 - [DOI ↗](https://doi.org/10.1046/j.1469-0705.2002.00614.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11851966/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.08.06
 
 ### R05mi
 Bellotti M, Pennati G, Pardi G, et al. Dilatation of the ductus venosus in human fetuses: ultrasonographic evidence and mathematical modeling. Am J Physiol 1998;275:H1759-67. — *Human ultrasound (2 growth-restricted fetuses) + model: ductus venosus diameter changed > 80 % in a 45-min scan; sphincter existence not established*
 - [DOI ↗](https://doi.org/10.1152/ajpheart.1998.275.5.H1759) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9815083/) · Tier 1 · human · © APS → facts only
 - Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.08.06
 
 ### R05mj
 Aiello VD, Ho SY, Anderson RH, et al. Morphologic features of the hypoplastic left heart syndrome--a reappraisal. Pediatr Pathol 1990;10:931-43. — *Human 102 hypoplastic-left-heart specimens (Anderson group): describes septum secundum as the infolded atrial roof*
@@ -1900,31 +1926,37 @@ Ezkurdia I, Juan D, Rodriguez JM, et al. Multiple evidence strands suggest that 
 Luger K, Mäder AW, Richmond RK, et al. Crystal structure of the nucleosome core particle at 2.8 Å resolution. Nature 1997;389:251–60. — *Histone octamer with 146 bp of DNA in a superhelix*
 - [DOI ↗](https://doi.org/10.1038/38444) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9305837/) · Tier 1 · © Springer Nature → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.00.01
 
 ### R05nc
 Bassett A, Cooper S, Wu C, et al. The folding and unfolding of eukaryotic chromatin. Curr Opin Genet Dev 2009;19:159–65. — *Review: chromatin in vivo = nucleosome fibres of differing compaction; less compact fibres enriched in euchromatin, more compact stacking in heterochromatin*
 - [DOI ↗](https://doi.org/10.1016/j.gde.2009.02.010) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/19346124/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.00.01
 
 ### R05nd
 Gendrel AV, Heard E. Noncoding RNAs and epigenetic mechanisms during X-chromosome inactivation. Annu Rev Cell Dev Biol 2014;30:561–80. — *Review: X inactivation is initiated by the Xist lncRNA coating the future inactive X*
 - [DOI ↗](https://doi.org/10.1146/annurev-cellbio-101512-122415) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25000994/) · Tier 1 · © Annual Reviews → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.02.02
 
 ### R05ne
 Csankovszki G, Nagy A, Jaenisch R. Synergism of Xist RNA, DNA methylation, and histone hypoacetylation in maintaining X chromosome inactivation. J Cell Biol 2001;153:773–84. — *Mouse cells: Xist essential to start X inactivation; Xist, DNA methylation and hypoacetylation together keep it*
 - [DOI ↗](https://doi.org/10.1083/jcb.153.4.773) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11352938/) · Tier 1 · mouse · © Rockefeller UP (PMC) → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.02.02
 
 ### R05nf
 Fang F, Hodges E, Molaro A, et al. Genomic landscape of human allele-specific DNA methylation. Proc Natl Acad Sci U S A 2012;109:7332–7. — *Human methylomes: DNA methylation marks maternal vs paternal alleles; allele-specific methylation sits at known imprinted genes and control regions*
 - [DOI ↗](https://doi.org/10.1073/pnas.1201310109) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22523239/) · Tier 1 · human · © PNAS → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.02.02
 
 ### R05ng
 Isles AR. The contribution of imprinted genes to neurodevelopmental and neuropsychiatric disorders. Transl Psychiatry 2022;12:210. — *Review: imprinted genes carry germline parent-specific marks → one-parent expression; clusters at 15q11–q13 and 14q32*
 - [DOI ↗](https://doi.org/10.1038/s41398-022-01972-4) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/35597773/) · Tier 1 · CC BY 4.0 → facts only (may adapt with credit)
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md), [ch02-gametogenesis](dossiers/ch02-gametogenesis.md)
+- Cards: E01.02.02
 
 ### R05nh
 Morison IM, Ramsay JP, Spencer HG. A census of mammalian imprinting. Trends Genet 2005;21:457–65. — *Census: 83 imprinted transcriptional units (human + mouse), 29 in both; much mouse–human discordance — no human-only count*
@@ -1935,26 +1967,31 @@ Morison IM, Ramsay JP, Spencer HG. A census of mammalian imprinting. Trends Gene
 Kammandel B, Chowdhury K, Stoykova A, et al. Distinct cis-essential modules direct the time-space pattern of the Pax6 gene activity. Dev Biol 1999;205:79–97. — *Mouse transgenics: separate Pax6 enhancers for lens/cornea/pancreas, neural retina/iris, and telencephalon/hindbrain/spinal cord; conserved in human DNA*
 - [DOI ↗](https://doi.org/10.1006/dbio.1998.9128) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9882499/) · Tier 1 · mouse · © Elsevier → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.01.03
 
 ### R05nj
 Hammes A, Guo JK, Lutsch G, et al. Two splice variants of the Wilms' tumor 1 gene have distinct functions during sex determination and nephron formation. Cell 2001;106:319–29. — *Mouse: −KTS and +KTS isoform knock-outs — kidney defects; no +KTS → XY sex reversal (low Sry)*
 - [DOI ↗](https://doi.org/10.1016/s0092-8674(01)00453-6) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11509181/) · Tier 1 · mouse · © Elsevier → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.02.01
 
 ### R05nk
 Lechner MS, Dressler GR. The molecular basis of embryonic kidney development. Mech Dev 1997;62:105–20. — *Review (mouse genetics): ureteric bud induces mesenchyme → nephrons; mesenchyme signals drive bud branching; reciprocal induction repeated many times*
 - [DOI ↗](https://doi.org/10.1016/s0925-4773(97)00667-9) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9152004/) · Tier 1 · mouse · © Elsevier → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.03.01, E01.03.02
 
 ### R05nl
 Ornitz DM, Itoh N. The Fibroblast Growth Factor signaling pathway. Wiley Interdiscip Rev Dev Biol 2015;4:215–66. — *Review: 18 secreted FGFs + 4 intracellular non-signalling FGFs; 4 tyrosine-kinase FGFRs*
 - [DOI ↗](https://doi.org/10.1002/wdev.176) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25772309/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.04
 
 ### R05nm
 Briscoe J, Thérond PP. The mechanisms of Hedgehog signalling and its roles in development and disease. Nat Rev Mol Cell Biol 2013;14:416–29. — *Review: HH lipidation; transduction via Patched 1, Smoothened and GLI proteins (primary cilia in vertebrates)*
 - [DOI ↗](https://doi.org/10.1038/nrm3598) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/23719536/) · Tier 1 · © Springer Nature → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.01
 
 ### R05nn
 Porter JA, Young KE, Beachy PA. Cholesterol modification of hedgehog signaling proteins in animal development. Science 1996;274:255–9. — *Autocleavage; cholesterol attached to the N-terminal signalling fragment by the C-terminal domain; may explain effects of faulty cholesterol synthesis*
@@ -1965,31 +2002,37 @@ Porter JA, Young KE, Beachy PA. Cholesterol modification of hedgehog signaling p
 Pepinsky RB, Zeng C, Wen D, et al. Identification of a palmitic acid-modified form of human Sonic hedgehog. J Biol Chem 1998;273:14037–45. — *Human SHH carries cholesterol and an N-terminal palmitoyl group on Cys-24*
 - [DOI ↗](https://doi.org/10.1074/jbc.273.22.14037) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9593755/) · Tier 1 · human · © ASBMB → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.01
 
 ### R05np
 Burke R, Nellen D, Bellotto M, et al. Dispatched, a novel sterol-sensing domain protein dedicated to the release of cholesterol-modified hedgehog from signaling cells. Cell 1999;99:803–15. — *Fly: Dispatched needed in sending cells to release cholesterol-anchored Hh*
 - [DOI ↗](https://doi.org/10.1016/s0092-8674(00)81677-3) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/10619433/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.04.02
 
 ### R05nq
 Kibar Z, Vogan KJ, Groulx N, et al. Ltap, a mammalian homolog of Drosophila Strabismus/Van Gogh, is altered in the mouse neural tube mutant Loop-tail. Nat Genet 2001;28:251–5. — *Mouse: Loop-tail homozygotes — open hindbrain + spinal neural tube (craniorachischisis-like)*
 - [DOI ↗](https://doi.org/10.1038/90081) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11431695/) · Tier 1 · mouse · © Springer Nature → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.02
 
 ### R05nr
 Kopan R, Ilagan MX. The canonical Notch signaling pathway: unfolding the activation mechanism. Cell 2009;137:216–33. — *Review: each Notch is irreversibly activated by proteolysis and signals once, without second-messenger amplification*
 - [DOI ↗](https://doi.org/10.1016/j.cell.2009.03.045) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/19379690/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.05
 
 ### R05ns
 Falix FA, Aronson DC, Lamers WH, et al. Possible roles of DLK1 in the Notch pathway during development and disease. Biochim Biophys Acta 2012;1822:988–95. — *Review: mammals have 4 Notch receptors (NOTCH1–4) and 5 canonical ligands — JAGGED1, JAGGED2, DLL1, DLL3, DLL4*
 - [DOI ↗](https://doi.org/10.1016/j.bbadis.2012.02.003) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22353464/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.05
 
 ### R05nt
 Chapman G, Sparrow DB, Kremmer E, et al. Notch inhibition by the ligand DELTA-LIKE 3 defines the mechanism of abnormal vertebral segmentation in spondylocostal dysostosis. — *DLL3 does not activate neighbours but inhibits Notch in the same cell; DLL3 mutations → spondylocostal dysostosis; mouse Dll3 loss copies it*
 - [DOI ↗](https://doi.org/10.1093/hmg/ddq529) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/21147753/) · Tier 1 · © OUP → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.05
 
 ### R05nu
 Oda T, Elkahloun AG, Pike BL, et al. Mutations in the human Jagged1 gene are responsible for Alagille syndrome. Nat Genet 1997;16:235–42. — *Alagille: autosomal dominant, liver/heart/eye/vertebrae/face; JAG1 at 20p12*
@@ -2004,21 +2047,25 @@ Li L, Krantz ID, Deng Y, et al. Alagille syndrome is caused by mutations in huma
 McDaniell R, Warthen DM, Sanchez-Lara PA, et al. NOTCH2 mutations cause Alagille syndrome, a heterogeneous disorder of the notch signaling pathway. Am J Hum Genet 2006;79:169–73. — *JAG1 mutations in 94 % of Alagille; NOTCH2 in JAG1-negative families, all with kidney disease*
 - [DOI ↗](https://doi.org/10.1086/505332) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/16773578/) · Tier 1 · © Cell Press → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.05
 
 ### R05nx
 Eldadah ZA, Hamosh A, Biery NJ, et al. Familial Tetralogy of Fallot caused by mutation in the jagged1 gene. Hum Mol Genet 2001;10:163–9. — *Dominant TOF family with JAG1 G274D and no Alagille diagnosis; quotes TOF ~1 in 3,000 live births*
 - [DOI ↗](https://doi.org/10.1093/hmg/10.2.163) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11152664/) · Tier 1 · © OUP → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.05
 
 ### R05ny
 Taipale J, Cooper MK, Maiti T, et al. Patched acts catalytically to suppress the activity of Smoothened. Nature 2002;418:892–7. — *Mouse cells: free Patched (unbound by Hh) suppresses Smoothened sub-stoichiometrically, indirectly — the brake that Hh lifts*
 - [DOI ↗](https://doi.org/10.1038/nature00989) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/12192414/) · Tier 1 · mouse · © Springer Nature → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md)
+- Cards: E01.05.01
 
 ### R05nz
 Amaral P, Carbonell-Sala S, De La Vega FM, et al. The status of the human gene catalogue. Nature 2023;622:41–7. — *Review: protein-coding genes currently estimated at fewer than 20,000, with ever more isoforms; non-coding RNA genes growing fast*
 - [DOI ↗](https://doi.org/10.1038/s41586-023-06490-x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/37794265/) · Tier 1 · human · © Springer Nature (PMC) → facts only
 - Dossiers: [ch01-molecular-regulation](dossiers/ch01-molecular-regulation.md), [ch02-gametogenesis](dossiers/ch02-gametogenesis.md)
+- Cards: E01.01.01
 
 ### R05oa
 Graw J. Genetic aspects of embryonic eye development in vertebrates. Dev Genet 1996;18:181–97. — *Review (mouse genetics): lens and cornea from surface ectoderm; Pax6 in the optic cup–overlying ectoderm interaction*
@@ -2184,6 +2231,7 @@ Roode M, Blair K, Snell P, et al. Human hypoblast formation is not dependent on 
 Weatherbee BAT, Weberling A, Gantner CW, et al. Distinct pathways drive anterior hypoblast specification in the implanting human embryo. Nat Cell Biol 2024;26:353–65. — *Human implanting embryos + stem-cell models: hypoblast forms the anterior signalling centre and the yolk sac*
 - [DOI ↗](https://doi.org/10.1038/s41556-024-01367-1) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38443567/) · Tier 1 · human · CC BY 4.0 → facts only
 - Dossiers: [ch03-first-week](dossiers/ch03-first-week.md)
+- Cards: E05.03.01
 
 ### R05ph
 Wilcox AJ, Baird DD, Weinberg CR. Time of implantation of the conceptus and loss of pregnancy. N Engl J Med 1999;340:1796–9. — *Human, 221 women, 189 conceptions: in the 141 pregnancies lasting ≥ 6 weeks past the last period, first urinary hCG 6–12 d after ovulation, 84 % on days 8–10*
@@ -2224,6 +2272,7 @@ Jauniaux E, Watson AL, Hempstock J, et al. Onset of maternal arterial blood flow
 Burton GJ, Watson AL, Hempstock J, et al. Uterine glands provide histiotrophic nutrition for the human fetus during the first trimester of pregnancy. J Clin Endocrinol Metab 2002;87:2954–9. — *Human first-trimester implantation sites: uterine glands stay active to at least week 10 of pregnancy (gestational) and empty into the intervillous space*
 - [DOI ↗](https://doi.org/10.1210/jcem.87.6.8563) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/12050279/) · Tier 1 · human · © Endocrine Society → facts only
 - Dossiers: [ch04-second-week](dossiers/ch04-second-week.md)
+- Cards: E05.06.03
 
 ### R05pp
 Ross C, Boroviak TE. Origin and function of the yolk sac in primate embryogenesis. Nat Commun 2020;11:3760. — *Review (primate, incl. human data): the hypoblast makes a transient primary yolk sac, soon replaced by a secondary yolk sac*
@@ -2335,11 +2384,13 @@ Nakatsu T, Uwabe C, Shiota K. Neural tube closure in humans initiates at multipl
 Atlas of Human Embryos. — *Section-by-section drawings of human embryos; we use it for when the heart and lung cavities part.*
 - [Web ↗](https://www.ehd.org/classics/gasser_ch7.php) · Tier 1 · human · © Gasser → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
+- Cards: E07.04.02
 
 ### R05ql
 Manual of Human Embryology, ch 13: The development of the coelom and diaphragm. — *A classic from 1910 on how the body cavities divide, from human embryos measured by length.*
 - [Web ↗](https://archive.org/details/b3136164x_0001) · Tier 1 · human · Public domain in the US (1910) → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md)
+- Cards: E07.04.02
 
 ### R05qm
 Nonaka S, Yoshiba S, Watanabe D, et al. De novo formation of left-right asymmetry by posterior tilt of nodal cilia. PLoS Biol 2005;3:e268. — *Mouse study: the tiny hairs of the node lean towards the tail end as they spin, which makes the fluid flow left.*
@@ -2379,17 +2430,74 @@ Pazzaglia UE, Salisbury JR, Byers PD. Development and involution of the notochor
 - Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
 - Cards: E05.02.01
 
+### R05tg
+Hui L, Poulton A, Kluckow E, et al. A minimum estimate of the prevalence of 22q11 deletion syndrome and other chromosome abnormalities in a combined prenatal and postnatal cohort. — *Human, Victoria (Australia), 2015–2016, tests before birth and up to 12 months: 22q11.2 deletion in 1 in 4,558 births, a minimum (later diagnoses not counted).*
+- [DOI ↗](https://doi.org/10.1093/humrep/dez286) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/32207823/) · Tier 1 · human · © OUP for ESHRE, all rights reserved → facts only
+- Dossiers: [ch02-gametogenesis](dossiers/ch02-gametogenesis.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.06.07
+
+### R05th
+Liu AP, Chow PC, Lee PP, et al. Under-recognition of 22q11.2 deletion in adult Chinese patients with conotruncal anomalies: implications in transitional care. Eur J Med Genet 2014;57:306–11. — *Human, 156 adults with conotruncal defects: 18 (11.5 %) had an undiagnosed 22q11.2 deletion; a cardiologist saw facial signs in two-thirds. Abstract read*
+- [DOI ↗](https://doi.org/10.1016/j.ejmg.2014.03.014) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/24721633/) · Tier 1 · human · © Elsevier Masson, all rights reserved → facts only
+
+### R05uo
+Rulle A, Tsikolia N, de Bakker B, Drummer C, Behr R, Viebahn C. On the enigma of the human neurenteric canal. Cells Tissues Organs 2018;205:256–78. — *Human, five embryos of 17 to 21 days, and two marmoset embryos, abstract read: the canal is an upright link between the amniotic cavity and the yolk sac cavity*
+- [DOI ↗](https://doi.org/10.1159/000493276) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30481762/) · Tier 1 · human, primate · © S. Karger AG, all rights reserved (publisher page) → facts only
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
+- Cards: E05.02.02
+
+### R05up
+Roberts VHJ, Morgan TK, Bednarek P, et al. — *Human, 34 women at 6+3 to 13+6 weeks' gestation, abstract read: contrast agent entered the intervillous space from 6+3 weeks on*
+- [DOI ↗](https://doi.org/10.1093/humrep/dex301) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/29136193/) · Tier 1 · human · © Oxford University Press, all rights reserved (PMC page) → facts only
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
+- Cards: E05.06.03
+
+### R05uq
+Demir R, Kaufmann P, Castellucci M, Erbengi T, Kotowski A. Fetal vasculogenesis and angiogenesis in human placental villi. Acta Anat (Basel) 1989;136:190–203. — *Human, five exactly dated specimens of days 21 to 42 after conception and 43 others, of about 5 to 40 weeks from the last period*
+- [DOI ↗](https://doi.org/10.1159/000146886) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/2481376/) · Tier 1 · human · © S. Karger AG, all rights reserved (publisher page) → facts only
+- Cards: E05.06.03
+
+### R05ur
+Beddington RS. Induction of a second neural axis by the mouse node. Development 1994;120:613–20. — *Mouse, abstract read: a node grafted to another place in a host embryo induces a second neural axis and extra somites*
+- [DOI ↗](https://doi.org/10.1242/dev.120.3.613) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/8162859/) · Tier 1 · mouse · © The Company of Biologists, no open licence shown (publisher page) → facts only
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
+- Cards: E05.03.03
+
+### R05us
+Bachiller D, Klingensmith J, Kemp C, et al. The organizer factors Chordin and Noggin are required for mouse forebrain development. Nature 2000;403:658–61. — *Mouse, abstract read: embryos without chordin and noggin have severe defects of the forebrain; both are made in the node*
+- [DOI ↗](https://doi.org/10.1038/35001072) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/10688202/) · Tier 1 · mouse · PubMed has no licence data, and the publisher page could not be opened (28 Dec 2
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
+- Cards: E05.03.03
+
+### R05ut
+Martyn I, Kanno TY, Ruzo A, Siggia ED, Brivanlou AH. Self-organization of a human organizer by combined Wnt and Nodal signalling. Nature 2018;558:132–5. — *Human embryonic stem cells grafted into chick embryos, abstract read: colonies treated with WNT and activin induce a second axis, add cells to it*
+- [DOI ↗](https://doi.org/10.1038/s41586-018-0150-y) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/29795348/) · Tier 1 · human, chick, cells · © Springer Nature (author manuscript in PMC, no licence line shown) → facts only
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
+- Cards: E05.03.03
+
+### R05uu
+Spemann H, Mangold H. Induction of embryonic primordia by implantation of organizers from a different species (1924, English translation). Int J Dev Biol 2001;45:13–38. PMID 11291841. — *Newts, paper read through a page reader: upper blastopore lip of the crested newt, grafted into another newt species, induces a second embryo with neural tube*
+- [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11291841/) · Tier 1 · newt · © UPV/EHU Press, all rights reserved (publisher page) → facts only
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
+- Cards: E05.03.03
+
+### R05vp
+Palmer LD, McManus Z, Heung T, et al. Reproductive outcomes in adults with 22q11.2 deletion syndrome. Genes (Basel) 2022;13:2126. — *Human, 368 adults with the deletion: of 63 with a pregnancy history, 35 (55.6 %) were diagnosed only after their child*
+- [DOI ↗](https://doi.org/10.3390/genes13112126) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/36421801/) · Tier 1 · human · CC BY 4.0 → facts only
+- Dossiers: [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E13.06.07
+
 ### R10
 Moore, Persaud & Torchia, The Developing Human, 10e. — *Second opinion on any book fact; clinical correlates*
 - [Web ↗](https://shop.elsevier.com/books/the-developing-human/moore/978-0-323-31338-4) · Tier 2 · human · © Elsevier → facts only, in our own words
-- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
-- Cards: E00.01.01, E00.01.02, E00.01.04, E00.01.05, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.04.01, E06.00.01, E06.01.01, E06.01.02, E06.01.04, E06.02.01, E06.02.04, E06.02.05, E06.02.06, E06.03.01, E06.03.02, E06.03.03, E07.03.01, E07.05.01, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
+- Cards: E00.01.01, E00.01.02, E00.01.04, E00.01.05, E01.00.01, E01.01.02, E01.01.03, E01.02.01, E01.02.02, E01.03.01, E01.03.02, E01.04.01, E01.04.02, E01.05.01, E01.05.02, E01.05.03, E01.05.04, E01.05.05, E05.00.01, E05.00.02, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.02.02, E05.03.03, E05.04.01, E05.05.02, E05.05.03, E05.06.01, E05.06.02, E05.06.03, E06.00.01, E06.01.01, E06.01.02, E06.01.04, E06.01.05, E06.01.06, E06.01.07, E06.02.01, E06.02.04, E06.02.05, E06.02.06, E06.02.07, E06.03.01, E06.03.02, E06.03.03, E07.03.01, E07.03.02, E07.04.01, E07.04.02, E07.05.01, E07.05.02, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01, E13.00.01, E13.01.01, E13.02.01, E13.02.02, E13.03.01, E13.06.01, E13.06.02, E13.06.03, E13.06.04, E13.06.05, E13.06.06, E13.06.07, E13.08.01, E13.08.04, E13.08.06, E13.08.07
 
 ### R11
 Schoenwolf et al., Larsen's Human Embryology, 4e. — *A second textbook: where it states the same fact, we give its chapter and page. It dates from 2009, so we do not use it for newer molecular findings.*
 - [Web ↗](https://shop.elsevier.com/books/larsens-human-embryology/schoenwolf/978-0-443-06811-9) · Tier 2 · human · © Elsevier → facts only, in our own words
 - Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
-- Cards: E00.01.01, E00.01.04, E00.01.05, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.05.01, E06.01.01, E06.01.02, E06.01.04, E06.02.01, E06.02.02, E06.02.04, E06.02.05, E06.02.06, E06.03.01, E06.03.02, E06.03.03, E07.01.01, E07.02.01, E07.03.01, E07.05.01, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01
+- Cards: E00.01.01, E00.01.04, E00.01.05, E01.01.02, E01.02.01, E01.02.02, E01.03.01, E01.03.02, E01.04.01, E01.04.02, E01.05.01, E01.05.02, E01.05.03, E01.05.04, E01.05.05, E05.00.02, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.02.02, E05.03.01, E05.03.02, E05.03.03, E05.04.02, E05.05.01, E05.05.02, E05.05.03, E05.05.04, E05.06.01, E05.06.02, E05.06.03, E06.01.01, E06.01.02, E06.01.04, E06.01.05, E06.02.01, E06.02.02, E06.02.04, E06.02.05, E06.02.06, E06.02.08, E06.03.01, E06.03.02, E06.03.03, E06.04.01, E07.01.01, E07.02.01, E07.03.01, E07.04.02, E07.05.01, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01, E13.00.01, E13.01.01, E13.02.01, E13.02.02, E13.03.01, E13.06.01, E13.06.02, E13.06.03, E13.06.04, E13.06.05, E13.06.06, E13.06.07, E13.08.01, E13.08.04, E13.08.06, E13.08.07
 
 ### R12
 Gilbert, Developmental Biology 6e. — *Mechanisms (signalling, gastrulation movements) — mostly non-human models*

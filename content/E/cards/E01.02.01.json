@@ -1,0 +1,338 @@
+{
+ "spec": 1,
+ "id": "E01.02.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Alternative splicing",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what splicing does to a gene’s message."
+ },
+ "body": {
+  "general": "Can one gene make more than one protein? It can, because its message can be edited [f4]. A gene is first copied into RNA [f1]. The copy holds exons, which can stay in the message, and introns, which are cut out [f1,f2]. Cutting out the introns and joining the exons is called splicing [f2]. Different cells can keep different exons, which is alternative splicing [f4,f6]. The final message, the mRNA, is then read to build a protein [f1]. So bone can make its own version of a protein [f6].",
+  "mbbs": "The first transcript, nuclear RNA (pre-mRNA), still contains introns, so it is longer than mRNA [f1]. Splicing removes the introns and joins the exons [f2]. Spliceosomes, made of small nuclear RNAs and proteins, recognise the splice sites and do this work [f3]. In alternative splicing, the same transcript is cut in different patterns, so one gene can give several proteins [f4]. These are splicing isoforms [f5]. They let different cell types use one gene in their own way [f6]. WT1 isoforms, for example, do different jobs in the kidney and the gonads [f7]. The idea of one gene, one protein is therefore disproved [f8]. A finished protein can be changed too, for example by cleavage or phosphorylation [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The first RNA copy of a gene still contains introns. It is longer than the final message, the mRNA, which is read to build a protein.",
+   "cite": "E01.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The introns are cut out of this RNA copy, and the exons are joined. This is splicing.",
+   "cite": "E01.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Spliceosomes do this work. They are made of small nuclear RNAs and proteins, and they recognise set sites on the RNA.",
+   "cite": "E01.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The same RNA copy can be spliced in different patterns. This is alternative splicing, and it lets one gene give several proteins.",
+   "cite": "E01.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Proteins that come from one gene in this way are called splicing isoforms.",
+   "cite": "E01.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Different cell types can make their own version of a protein from the same gene. In Langman’s drawing of an imagined gene, bone keeps an exon that the other versions leave out.",
+   "cite": "E01.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The WT1 gene is an example. Its isoforms do different jobs in the developing kidney and in the gonads (ovaries or testes). Mouse studies show this too.",
+   "cite": "E01.02 · R05nj",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The old idea that one gene makes one protein has been disproved.",
+   "cite": "E01.00",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "A protein can also be changed after it is made. It may be cut, or given a phosphate group, before it works.",
+   "cite": "E01.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Moore says that NCAM, a protein that helps brain cells to stick together, has three isoforms made by alternative splicing.",
+   "cite": "· R10 ch21 p489",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Larsen says that the kidney’s filters can develop abnormally if the balance between two WT1 splice forms changes, as in Frasier syndrome.",
+   "cite": "· R11 ch15 p494",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.alternative-splicing"
+  ],
+  "known": [
+   "E.t.exon",
+   "E.t.intron"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "One gene always makes one protein.",
+   "right": "One gene can make several proteins, because its RNA can be spliced in different patterns.",
+   "cite": "E01.00, E01.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Bone and skin both use the same gene. Must they make the same protein from it?",
+   "options": [
+    "Yes, one gene always makes one protein",
+    "Yes, a gene’s message cannot be edited",
+    "No, they may keep different exons",
+    "No, skin makes proteins without mRNA"
+   ],
+   "answer": 2,
+   "why": "The same message can be edited in more than one way.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "order",
+   "prompt": "Put the steps in order, from gene to protein.",
+   "options": [
+    "The gene is copied into RNA",
+    "The introns are cut out and the exons are joined",
+    "The mRNA is read to build a protein"
+   ],
+   "why": "The first copy has to be edited before it can be used.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "After splicing, what has happened to the gene in the DNA?",
+   "options": [
+    "It has lost its introns",
+    "It is the same as before",
+    "It has lost one exon",
+    "It has moved to a new place"
+   ],
+   "answer": 1,
+   "why": "Only the RNA copy is cut.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Your bones can make their own version of a protein from a gene that other tissues use too [f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What happens in RNA splicing?",
+   "a": "Introns are cut out of the RNA copy and the exons are joined [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "How can one gene make several proteins?",
+   "a": "Its RNA can be spliced in different patterns [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "How can bone make its own version of a protein from a shared gene?",
+   "a": "It can keep an exon that other tissues leave out [f6]."
+  }
+ ],
+ "shows_up": [
+  "E01.01.01",
+  "E16.01.08",
+  "E16.02.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. f10 and f11 (no mark) name their book and nothing tested needs them. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read Langman 14e PDF p22-25 and 280; Moore p489; Larsen p494. f10 and f11 rest on one book each, are not in Langman, and no taught line needs them. Not checked: the drawings (figures read only as OCR text and captions), the section numbers against the index (not in the folder), and Tier 1 sources beyond their registry rows (R05nj)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Order question seen before the answer only. Minor: mRNA not spelled out; two More facts carry no mark and the legend does not say what that means."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass, small changes asked",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f10, f11: no mark (D-174), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

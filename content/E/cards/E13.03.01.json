@@ -1,0 +1,348 @@
+{
+ "spec": 1,
+ "id": "E13.03.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the heart bends",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how looping brings the parts of the heart tube to their places."
+ },
+ "body": {
+  "general": "Why is your heart not a straight tube? As new cells lengthen its top end, the tube starts to bend; this is looping [f1]. The top part swings forward, down and to the embryo’s right [f3]. The lower part, the future atria (receiving rooms), moves back, up and to the left [f4]. So the atria end up behind the ventricles, the pumping rooms [f5]. The direction is not random: signals that tell the body’s left from its right help to steer it [f7]. Looping runs from day 23 to day 28 after fertilization [f2].",
+  "mbbs": "Cells from the secondary heart field lengthen the cranial end of the tube, and looping depends on this [f1]. The tube starts to bend on day 23 and the loop is complete by day 28 after fertilization [f2]. The cranial part swings to the right, and also ventrally and caudally [f3]. The atrial part shifts dorsally, cranially and to the left [f4]. As a result the atria lie behind and the ventricles more in front [f5]. The future right ventricle lies on the right and the future left ventricle on the left [f6]. Looping depends on the left–right signals of the whole embryo, including the gene PITX2, which is active on the left side [f7]. The bend itself may come from changes in cell shape [f8]. The loop is there before the heart’s inner walls are finished [f13]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Cells from the secondary heart field lengthen the cranial end of the heart tube, and looping depends on this.",
+   "cite": "E13.03 · R11 ch12 p349",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The tube starts to bend on day 23, and the loop is complete by day 28 after fertilization.",
+   "cite": "E13.03 · R10 ch13 p291, R11 ch12 p338",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The cranial part of the tube swings to the right, and also ventrally and caudally.",
+   "cite": "E13.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The atrial (caudal) part shifts dorsally, cranially and to the left.",
+   "cite": "E13.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Looping leaves the atria behind and the ventricles more in front.",
+   "cite": "E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The future right ventricle lies on the right and the future left ventricle on the left.",
+   "cite": "E13.03 Fig 13.9 · R11 ch12 p353",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Looping depends on the embryo’s left–right signals, including the gene PITX2, which is active on the left side.",
+   "cite": "E13.04 · R10 ch13 p291",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The bending may come from changes in the shape of the cells.",
+   "cite": "E13.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "If the tube loops the other way, to the left, the heart comes to lie in the right half of the chest. This is dextrocardia.",
+   "cite": "E13.03 CC · R10 ch13 p307",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on the cause. Langman says it may be changes in cell shape. Larsen says it is still unclear, and that animal hearts grown outside the body still bend.",
+   "cite": "E13.03 · R11 ch12 p352",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the primitive ventricle. Langman’s drawing moves it to the right. Larsen moves it to the left and only the bulbus to the right. Moore says only that the heart’s tip ends up pointing left.",
+   "cite": "E13.03 Fig 13.7 · R10 ch13 p291, R11 ch12 p350",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "In a 3D study of 12 human embryos, the heart loops in week 5. That study uses a newer age scale, so its days run later than the book’s.",
+   "cite": "· R05en",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "The heart tube bends into a loop before its inner walls are finished.",
+   "cite": "E13.03, E13.06 · R05en",
+   "mark": "✔✔",
+   "where": "main"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.cardiac-looping"
+  ],
+  "known": [
+   "E.t.secondary-heart-field-shf"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The heart tube just buckles, so it can bend either way.",
+   "right": "Normal looping has a set direction: the top part goes to the right. The embryo’s left–right signals help to steer it.",
+   "cite": "E13.03, E13.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "As the heart tube loops, which way does its top part swing?",
+   "options": [
+    "Forward, down and to the embryo’s right",
+    "Forward, down and to the embryo’s left",
+    "Left or right, by chance",
+    "Straight back, with no turn"
+   ],
+   "answer": 0,
+   "why": "Every normal heart loops the same way.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where do the future atria end up after looping?",
+   "options": [
+    "In front of the ventricles",
+    "Below the ventricles",
+    "Behind the ventricles",
+    "Inside the ventricles"
+   ],
+   "answer": 2,
+   "why": "The lower part of the tube moves back and up.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What helps to steer the bend?",
+   "options": [
+    "The weight of the blood",
+    "The size of the head",
+    "How fast the heart beats",
+    "The body’s left–right signals"
+   ],
+   "answer": 3,
+   "why": "The same signals act in the whole body, not only in the heart.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Looping is why the adult atria lie behind the ventricles [f5].",
+ "clinical": "If the tube loops the other way, to the left, the heart comes to lie in the right half of the chest [f9]. This is called dextrocardia [f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "On which days does the heart tube loop?",
+   "a": "It starts on day 23 and is complete by day 28 [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Which way does the top (cranial) part of the heart tube bend?",
+   "a": "Forward, down and to the embryo’s right [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What helps to steer the looping of the heart tube?",
+   "a": "The embryo’s left–right signals, including the gene PITX2 [f7]."
+  }
+ ],
+ "shows_up": [
+  "E13.03.02",
+  "E13.06.01",
+  "E13.04.01",
+  "E13.06.05",
+  "E05.03.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. R05en and R05es read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. No card fault found. PITX2 is a gene name, introduced as a gene. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology in the card text",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass, with suggestions",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail in round 2: one deck prompt used an unexplained word, fixed in the reviewer’s words",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

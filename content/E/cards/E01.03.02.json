@@ -1,0 +1,325 @@
+{
+ "spec": 1,
+ "id": "E01.03.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Epithelium and mesenchyme",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how an epithelium and mesenchyme build an organ."
+ },
+ "body": {
+  "general": "Which two kinds of tissue build many of our organs? One is an epithelium: cells joined in a sheet or tube [f1]. The other is mesenchyme: loose cells spread out in the material between them [f2]. In many organs, one changes what the other becomes [f3]. This is an epithelial–mesenchymal interaction, and signals pass both ways [f3,f4]. The lining of the gut and the mesenchyme round it build the liver and pancreas [f5]. A limb grows from mesenchyme and the epithelium that covers it [f6].",
+  "mbbs": "Epithelial cells are joined in sheets or tubes [f1]. Mesenchymal cells look like fibroblasts and lie scattered in extracellular matrix [f2]. Many inductions run between the two and are called epithelial–mesenchymal interactions [f3]. Signals pass both ways while the tissues differentiate [f4]. Gut endoderm and its mesenchyme build the liver and pancreas [f5]. Limb mesenchyme and the ectoderm over it drive the limb’s outgrowth [f6]. The ureteric bud makes the metanephric mesenchyme form nephrons [f7]. Two epithelia can also interact in this way [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Epithelial cells are joined to each other in sheets or tubes.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Mesenchymal cells are loose and look like fibroblasts. They lie spread out in extracellular matrix, the material between cells.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Many inductions take place between an epithelium and mesenchyme. They are called epithelial–mesenchymal interactions.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Signals pass in both directions between the two tissues while they differentiate.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The gut’s endoderm and the mesenchyme round it build organs such as the liver and pancreas.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Limb mesenchyme and the ectoderm that covers it make the limb grow out.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In the kidney, the ureteric bud makes the mesenchyme round it form nephrons. Much of the evidence comes from mice.",
+   "cite": "E01.03 · R05nk, R10 ch12 p246, R11 ch15 p487",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Induction can also run between two epithelia.",
+   "cite": "E01.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Langman’s example of two epithelia is the lens, but books differ on it. Langman names the optic cup here and the earlier optic vesicle in its eye chapter. Moore names the vesicle.",
+   "cite": "E01.03, E20.01 · R10 ch5 p73",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Larsen does not agree that the optic vesicle or cup starts the lens. It says earlier signals from other tissues do. The cup then helps the lens to grow and last.",
+   "cite": "E01.03 · R11 ch17 p604, R11 ch17 p607",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Langman’s first chapter calls the ureteric bud endoderm. Its kidney chapter grows the bud from the mesonephric duct, which comes from mesoderm. The kidney chapter is the one to follow.",
+   "cite": "E01.03, E16.01",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.epithelial-mesenchymal-interactions",
+   "E.t.mesenchyme"
+  ],
+  "known": [
+   "E.t.induction"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Only the epithelium sends signals; the mesenchyme just follows.",
+   "right": "Signals pass both ways between the two tissues while they form an organ.",
+   "cite": "E01.03",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which of these describes mesenchyme?",
+   "options": [
+    "Cells joined in a flat sheet",
+    "Cells joined in a hollow tube",
+    "Cells spread loosely in soft material",
+    "Cells packed into hard bone"
+   ],
+   "answer": 2,
+   "why": "Its cells are not joined to their neighbours in a layer.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "An organ is forming from an epithelium and mesenchyme. Which one sends signals?",
+   "options": [
+    "Only the epithelium",
+    "Only the mesenchyme",
+    "Neither of them",
+    "Both of them"
+   ],
+   "answer": 3,
+   "why": "Each tissue needs the other to finish its work.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which epithelium works with mesenchyme to build the liver?",
+   "options": [
+    "The outer layer of the skin",
+    "The lining of the gut",
+    "The lining of the lungs",
+    "The lining of the brain"
+   ],
+   "answer": 1,
+   "why": "The pancreas is built by the same kind of pair.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Your liver and pancreas were built by gut lining and mesenchyme working together [f5].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "How do an epithelium and mesenchyme look different?",
+   "a": "Epithelial cells are joined in sheets or tubes [f1]; mesenchymal cells are loose [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What are epithelial–mesenchymal interactions?",
+   "a": "Inductions between the two tissues: one changes what the other becomes [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which two tissues make a limb grow out?",
+   "a": "Limb mesenchyme and the epithelium (ectoderm) that covers it [f6]."
+  }
+ ],
+ "shows_up": [
+  "E12.02.01",
+  "E14.03.01",
+  "E15.05.01",
+  "E16.01.08",
+  "E17.11.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Minor: q1 right option is clearly the longest (37 characters against 29) and the only two-line one."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

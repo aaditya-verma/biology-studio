@@ -1,0 +1,343 @@
+{
+ "spec": 1,
+ "id": "E05.06.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The outer cell shell, stem villi and free villi",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe the outer cell shell, the stem villi and the free villi."
+ },
+ "body": {
+  "general": "How does an early embryo get a firm hold on the uterus? In week 3 after fertilization, the outer wall of the sac around it carries finger-like growths, the villi [f1]. Their cells grow outward to the lining of the uterus [f2]. There they join cells from neighbouring villi as a thin layer, the outer cell shell [f3]. It fastens the sac to the uterus [f4]. Villi that reach across to it are stem villi [f5]. Free villi branch from their sides into the open space around them [f6]. Food will reach the embryo through these [f7].",
+  "mbbs": "In the villi, cells of the cytotrophoblast, the inner layer of the trophoblast, grow through the syncytium and reach the endometrium [f2]. They join cells from neighbouring stem villi and form the outer cytotrophoblast shell [f3]. Step by step, the shell encloses the trophoblast and fastens the chorionic sac to the endometrium [f4]. Stem (anchoring) villi run from the chorionic plate to the shell [f5]. Free (terminal) villi branch sideways off the stem villi into the intervillous spaces [f6]. Exchange between mother and embryo will take place through these [f7]. By the end of week 4 after fertilization, vessels of the mother pass through the shell to reach the intervillous spaces [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "In week 3 after fertilization, the trophoblast, the outer wall of the embryo's sac, carries villi.",
+   "cite": "E05.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Cells of the cytotrophoblast, the inner layer of the trophoblast, grow out of the villi through the outer layer, the syncytiotrophoblast. They go on until they reach the lining of the uterus.",
+   "cite": "E05.06, E04.01",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p63 to p64 has the same growth through the outer layer, over two pages"
+  },
+  {
+   "id": "f3",
+   "text": "At the lining, they join cells from neighbouring villi. Together they form a new thin layer, the outer cell shell (outer cytotrophoblast shell).",
+   "cite": "E05.06",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p66: outgrowths of the stem villi unite as the shell. Not the 'shell' of E04.03.02, which is the whole trophoblast"
+  },
+  {
+   "id": "f4",
+   "text": "Step by step, the shell encloses the whole sac. It fastens the sac to the lining of the uterus.",
+   "cite": "E05.06 · R10 ch4 p64",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Stem villi, also called anchoring villi, reach from the chorionic plate, the wall that they grow from, across to the shell.",
+   "cite": "E05.06, E08.02",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p64: villi attached to the mother's tissue through the shell are stem villi. Where they lie: f10"
+  },
+  {
+   "id": "f6",
+   "text": "Free villi are side branches of the stem villi. They end in the intervillous spaces, the open spaces around the villi.",
+   "cite": "E05.06, E08.02",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p64 calls them branch villi: f11"
+  },
+  {
+   "id": "f7",
+   "text": "Food and other substances will pass between mother and embryo through the free villi.",
+   "cite": "E05.06 · R10 ch4 p64",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman p69 writes of the future; Moore has the main exchange there"
+  },
+  {
+   "id": "f8",
+   "text": "By the end of week 4 after fertilization, vessels of the mother pass through the shell to reach the intervillous spaces.",
+   "cite": "E05.06 Fig 5.13",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p109 has gaps in the shell for them, without a week. How much blood flows: E04.03.01"
+  },
+  {
+   "id": "f9",
+   "text": "The villi on the side where the placenta forms go on growing. They become the baby's part of it.",
+   "cite": "E08.03, E08.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on where stem villi lie. Langman's chapter 5 defines them as those that reach the decidua basalis, where the placenta will form. Its figure shows them all round the sac, and its chapter 8 names no side. Moore's definition names no side; its placenta chapter has villi fixed to the decidua basalis. Larsen has them all round the sac by the end of week 4 after fertilization.",
+   "cite": "E05.06 Fig 5.12, E08.02 · R10 ch4 p64, R10 ch7 p109, R11 ch6 p171",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books use different names. Langman calls the side villi free or terminal villi, and Moore calls them branch villi. In Larsen, terminal villi are small knobs that form late, from about week 32 after fertilization. It also uses the word for sprouts that start in week 9 after fertilization.",
+   "cite": "E05.06 · R10 ch4 p64, R11 ch6 p171",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on when villi branch, counted from fertilization. Langman describes side villi in its chapter on week 3, and has many more grow in the months after month 2 begins. Later, branching thickens the placenta. Moore has branching soon after the end of week 2. From week 8, as the other villi are lost, those at the decidua basalis branch a great deal. Larsen has branching all through pregnancy: new growth at the ends from week 9, slender side branches from near the end of month 6.",
+   "cite": "E05.06, E08.02, E08.04 · R10 ch4 p63, R10 ch7 p109, R11 ch6 p167, R11 ch6 p171",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Cells from the ends of the stem villi also move into the mother's spiral arteries and make them wider.",
+   "cite": "E08.02",
+   "mark": "✔",
+   "where": "more",
+   "note": "Moore p118 has these cells rebuild the arteries"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.trophoblast",
+   "E.t.cytotrophoblast",
+   "E.t.syncytiotrophoblast",
+   "E.t.chorion"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The lining of the uterus makes the outer cell shell.",
+   "right": "Cells from the wall of the sac make it. They grow out through the villi and join up at the lining.",
+   "cite": "E05.06 · R10 ch4 p66",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Every villus is fixed to the lining of the uterus.",
+   "right": "Only stem villi are, by way of the shell. Free villi end in the open space around them.",
+   "cite": "E05.06, E08.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which cells build the outer cell shell?",
+   "options": [
+    "Cells of the lining of the uterus",
+    "Cells of the wall of the sac",
+    "Cells of the yolk sac",
+    "Cells of the mother's blood"
+   ],
+   "answer": 1,
+   "why": "They grow out through the villi and join up with cells from neighbouring villi.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Some villi are side branches of stem villi. Where do their tips end?",
+   "options": [
+    "In the lining of the uterus",
+    "In the open space around them",
+    "Inside the yolk sac",
+    "In the body of the embryo"
+   ],
+   "answer": 1,
+   "why": "These side branches are the free villi. A stem villus reaches across to the shell; a free one does not.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What does the outer cell shell do?",
+   "options": [
+    "It fastens the sac to the uterus",
+    "It makes blood for the embryo",
+    "It fills the sac with fluid",
+    "It builds the body of the embryo"
+   ],
+   "answer": 0,
+   "why": "It forms where the villi meet the lining of the uterus, and step by step it encloses the whole sac.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The villi on the side where the placenta forms go on growing and become the baby's part of it [f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is a stem villus of the early placenta?",
+   "a": "A villus that reaches across to the outer cell shell [f5]."
+  },
+  {
+   "id": "r2",
+   "q": "From where do the free villi of the early placenta grow?",
+   "a": "From the sides of stem villi [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "Where do cells of neighbouring villi join up as the outer cell shell?",
+   "a": "At the lining of the uterus [f3]."
+  }
+ ],
+ "shows_up": [
+  "E05.06.01",
+  "E05.06.03",
+  "E08.02.01",
+  "E08.03.01",
+  "E08.04.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB22 Ch 5 rest",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB22 Ch 5 rest G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in the frozen text, against the cited pages of Langman, Moore and Larsen as extracted text; figures judged from their captions and labels, not from the drawings. No papers are cited on this card. Not checked: notes that point to facts on other cards, and publisher licence pages."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB22 Ch 5 rest G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Final frozen text read whole; Checks tried first from the prompts and options alone; Remember prompts read against pack/neighbour-prompts.txt; wrong options checked by word search in the three books, as extracted text. Taken on trust from G-Sci: citations, marks and the papers. Not checked: the card on a screen, or with a real learner. Accepted as it stands: no Check asks about stem villi by themselves; q2's why and r1 cover them."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). All three long More lines wrap cleanly. Flag, not blocking: f10 and f12 are long to follow by ear, though made of short sentences; in q2 the right option is the only one on two lines."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 to §9 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB22 Ch 5 rest"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB22 Ch 5 rest G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB22 Ch 5 rest G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

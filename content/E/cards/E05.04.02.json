@@ -1,0 +1,338 @@
+{
+ "spec": 1,
+ "id": "E05.04.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Where a cell goes in decides its mesoderm",
+ "tier": "B",
+ "objective": {
+  "verb": "relate",
+  "text": "Relate the place where a cell enters the streak to the type of mesoderm it forms."
+ },
+ "body": {
+  "general": "Does it matter where a cell dives into the primitive streak, the groove that feeds cells inward? Yes: the entry point decides which kind of mesoderm, or middle layer, it becomes, like a row of doors [f1]. Doors near the head end lead to paraxial mesoderm, beside the midline, which builds the backbone and muscles [f3,f8]. The middle doors lead to intermediate mesoderm, for the urinary and genital organs [f4]. Farther back is lateral plate mesoderm, for the body wall [f5]. The last doors lead to mesoderm outside the embryo [f6].",
+  "mbbs": "Fate maps link the point of ingression to the type of mesoderm [f1]. Cells entering through the cranial part of the node stay in the midline [f2]. Paraxial mesoderm (somites and somitomeres) comes from cells entering at the node's edges and the front of the streak [f3]. Midstreak cells form intermediate mesoderm, the source of the urogenital system [f4]. More caudal cells form lateral plate mesoderm, which builds the body wall [f5]. The caudalmost cells add to the extraembryonic mesoderm, for example of the chorion [f6]. So the cranial-to-caudal order along the streak is paraxial, intermediate, lateral plate, extraembryonic [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The place where a cell passes through the node or streak decides what type of mesoderm it forms.",
+   "cite": "E05.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "fate maps come from animal embryos (R11 ch3 p84: chick and mouse)"
+  },
+  {
+   "id": "f2",
+   "text": "Cells entering through the cranial part of the node become the midline structures: the prechordal plate and the notochord.",
+   "cite": "E05.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Cells entering at the edges of the node and the front of the streak form paraxial mesoderm, beside the midline, which makes somites and somitomeres.",
+   "cite": "E05.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Cells entering midstreak form intermediate mesoderm, the source of the urogenital system.",
+   "cite": "E05.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Cells entering farther back form lateral plate mesoderm, which builds the body wall.",
+   "cite": "E05.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Cells entering at the very tail end of the streak add to the extraembryonic mesoderm, outside the embryo, such as that of the chorion.",
+   "cite": "E05.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "From the head end of the streak to its tail end the order is paraxial, intermediate, lateral plate, then extraembryonic mesoderm.",
+   "cite": "E05.04 Fig 5.7 · R11 ch3 p85",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Somites go on to build vertebrae, ribs and skeletal muscle; intermediate mesoderm builds the kidneys and gonads.",
+   "cite": "E06.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Extraembryonic mesoderm also has a second source, the primitive yolk sac (hypoblast).",
+   "cite": "E05.04",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Human stage-7 data show early mesoderm subtypes already forming, though not where each one entered.",
+   "cite": "· R05c",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.paraxial-mesoderm",
+   "E.t.intermediate-mesoderm",
+   "E.t.lateral-plate-mesoderm"
+  ],
+  "known": [
+   "E.t.mesoderm",
+   "E.t.primitive-streak",
+   "E.t.primitive-node",
+   "E.t.epiblast"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "All mesoderm starts out the same, wherever its cells go in.",
+   "right": "In normal development the entry point along the node and streak decides which type it forms.",
+   "cite": "E05.04",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Cells from the front of the streak build the head, and cells from its back end build the tail.",
+   "right": "The entry point sets the type of mesoderm; the last part of the streak adds to extraembryonic mesoderm, outside the embryo.",
+   "cite": "E05.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "order",
+   "prompt": "Put the mesoderm types in the order their cells enter, from the head end of the streak to its tail end.",
+   "options": [
+    "Paraxial mesoderm",
+    "Intermediate mesoderm",
+    "Lateral plate mesoderm",
+    "Mesoderm outside the embryo"
+   ],
+   "why": "Entry nearer the node gives mesoderm nearer the midline, and the last stretch supplies tissue outside the embryo.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A cell enters halfway along the streak. What will its descendants most likely help to build?",
+   "options": [
+    "The kidneys",
+    "The vertebrae",
+    "The body wall",
+    "Tissue outside the embryo"
+   ],
+   "answer": 0,
+   "why": "Midstreak cells form intermediate mesoderm, the source of the urinary and genital organs; cells entering elsewhere form other types.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The vertebrae come from cells that entered where?",
+   "options": [
+    "At the head end of the streak",
+    "In the middle of the streak",
+    "At the tail end of the streak"
+   ],
+   "answer": 0,
+   "why": "Vertebrae come from paraxial mesoderm, which enters at the edges of the node and the head end of the streak.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Paraxial cells build your vertebrae, ribs and skeletal muscles; intermediate cells build your kidneys and gonads [f8].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What decides which type of mesoderm a cell forms?",
+   "a": "Where it passes through the node or streak [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Which mesoderm comes from midstreak, and what does it make?",
+   "a": "Intermediate mesoderm, which makes the urogenital system [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "What do cells at the very tail end of the streak form?",
+   "a": "Extraembryonic mesoderm, outside the embryo [f6]."
+  }
+ ],
+ "shows_up": [
+  "E06.02.01",
+  "E05.00.01",
+  "E07.02.01",
+  "E13.01.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3A cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3A G-Learn reviewer agent (round 2)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "shows_up": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "All round-1 fixes landed; General path keeps to three new terms. q2's why removes 'middle' from q3 but does not settle head vs tail. SHOULD: MBBS names somites and somitomeres without a gloss; e.g. '(the source of somites, paired blocks beside the midline)'. This would be a small science wording for G-Sci."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3A G-Sci reviewer agent (round 2)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Round-1 fixes landed. RULING paraxial 'backbone and muscles': allowed, a fair General shortening of f8 (E06.02). SHOULD: 'the backbone and the muscles that move it', since heart and gut muscle are not paraxial. RULING m2: allowed. The 'right' line is Langman (E05.04); the 'wrong' line is false as a rule. It is half true at the front, though: R11 p85 has head mesoderm entering most cranially. SHOULD, cleaner: wrong 'The entry point only decides how near the head or tail a cell ends up.' right 'It sets the type of mesoderm; the last part of the streak even adds to extraembryonic mesoderm, outside the embryo.' q1 still refutes it."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3A G-A11y reviewer agent (delta on final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Final text. No card layout findings, no console errors; keyboard-only Check passed at 1440x900; tap/click Check worked at all 3 sizes. No scene or image; 'Coming soon' shown in words. No colour-only or picture-only cue. Pre-existing app defect, not the card: two stars in the Needs/Unlocks map overlap at 360x640, 100 % text."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 + §3 (C3A, not committed: held until after GATE)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail (round 1)",
+   "by": "Research librarian · C3A G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail (round 1)",
+   "by": "Learning designer · C3A G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (round 1 text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes applied; passes cleared (G-A11y)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (round 2)",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (round 2)",
+   "by": "Learning designer · C3A G-Learn reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "status stays draft; held uncommitted until after GATE (owner, 22 Dec 2026)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

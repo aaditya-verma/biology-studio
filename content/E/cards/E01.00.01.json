@@ -1,0 +1,318 @@
+{
+ "spec": 1,
+ "id": "E01.00.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How DNA is packed",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what DNA packing does in a cell."
+ },
+ "body": {
+  "general": "A gene is a stretch of DNA, so why can a cell read some genes and not others? One reason is packing [f4]. To read a gene, the cell first copies it into RNA [f4]. It cannot do this where the DNA is tightly coiled [f4]. DNA winds round proteins called histones, like thread round spools [f2]. This saves space [f10]. Eight histones with their DNA form one nucleosome [f2]. Where the DNA opens, genes can be read, but the DNA is still wound on nucleosomes [f5].",
+  "mbbs": "In the nucleus, DNA and its proteins, mostly histones, form chromatin [f1]. The basic unit is the nucleosome: eight histones with about 140 base pairs of DNA round them [f2]. Linker DNA and histone H1 join nucleosomes into clusters [f3]. Tightly coiled DNA cannot be transcribed [f4]. Open DNA (euchromatin) and packed DNA (heterochromatin) are both still wound on nucleosomes; genes are read where it opens [f5]. Transcription factors, with partner proteins, help to open the packing [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Genes sit in chromatin, a mix of DNA and proteins. Most of these proteins are histones.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The basic unit of chromatin is the nucleosome: eight histone proteins with about 140 base pairs of DNA wound round them.",
+   "cite": "E01.01 · R05nb, R10 ch21 p498",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Linker DNA, the stretch between two nucleosomes, and histone H1 join nucleosomes into clusters.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "To read a gene, the cell first copies it into RNA. This is transcription, and it cannot happen while the DNA is tightly coiled.",
+   "cite": "E01.01 · R10 ch21 p498",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Open DNA (euchromatin) and packed DNA (heterochromatin) are both still wound on nucleosomes; genes are read where it opens.",
+   "cite": "E01.01 · R05nc",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-092",
+   "note": "D-092 (b), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f6",
+   "text": "Transcription factors, proteins that control genes, help to open the packing together with other proteins.",
+   "cite": "E01.01 · R10 ch21 p498",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Langman describes open DNA differently. Packed DNA looks like beads on a string; to be read, the DNA is unwound off the beads.",
+   "cite": "E01.01",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-092"
+  },
+  {
+   "id": "f8",
+   "text": "A review of chromatin in living cells describes both states as fibres of nucleosomes. The open fibre is less compact; some packed regions are stacked more tightly. Moore’s drawing also keeps open DNA on nucleosomes.",
+   "cite": "E01.01 · R05nc, R10 ch21 p498",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-092"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on what loosens the packing. Langman names transcription factors with other proteins. Moore adds small chemical tags on the histones, such as acetyl groups.",
+   "cite": "E01.01 · R10 ch21 p498",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Winding round histones makes the DNA more compact, which saves space in the nucleus.",
+   "cite": "E01.01 · R10 ch21 p498",
+   "mark": "✔",
+   "where": "main"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.nucleosome"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Packing DNA only saves space.",
+   "right": "The packing also matters for use: a gene in tightly coiled DNA cannot be copied into RNA.",
+   "cite": "E01.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does packing do to DNA and its genes?",
+   "options": [
+    "It saves space but has no effect on genes",
+    "It saves space and affects which genes are read",
+    "It saves space and repairs broken genes",
+    "It saves space and adds new genes"
+   ],
+   "answer": 1,
+   "why": "Packing is one of the ways a cell controls its genes.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What is a nucleosome made of?",
+   "options": [
+    "Histones with DNA wound round them",
+    "Two strands of RNA wound together",
+    "A gene with its finished protein",
+    "A ring of DNA with no protein"
+   ],
+   "answer": 0,
+   "why": "There are eight histones in each one.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A cell needs a gene that lies in tightly coiled DNA. What has to happen first?",
+   "options": [
+    "The gene has to be cut out",
+    "The cell has to divide twice",
+    "The gene has to double in length",
+    "The packing there has to open"
+   ],
+   "answer": 3,
+   "why": "The gene can then be copied into RNA.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is a nucleosome?",
+   "a": "Eight histone proteins with about 140 base pairs of DNA wound round them [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Why can a gene in tightly coiled DNA not be used?",
+   "a": "It cannot be copied into RNA there [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "Are open and packed DNA both wound on nucleosomes?",
+   "a": "Yes. Genes are read where the DNA opens [f5]."
+  }
+ ],
+ "shows_up": [
+  "E01.01.01",
+  "E01.01.02",
+  "E01.02.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as abstract notes only. Pass. After the pass, f10 and its General sentence were reworded on G-Learn's advice (more compact, for packs tightly)."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Minor: decision code D-092 wraps at its hyphen in More."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass on the reworded f10 and its General sentence (no change)",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

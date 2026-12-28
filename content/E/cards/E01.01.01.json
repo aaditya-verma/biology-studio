@@ -1,0 +1,307 @@
+{
+ "spec": 1,
+ "id": "E01.01.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The parts of a gene",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe the main parts of a gene and what each one does."
+ },
+ "body": {
+  "general": "What is inside a gene? At one end is the promoter [f1]. An enzyme, a protein that speeds up a chemical reaction, attaches there to copy the gene into RNA [f1]. The exons hold the code for the protein that the gene makes [f3]. Introns lie between the exons [f4]. The first RNA copy holds both exons and introns [f4]. The introns are then cut out, so they never become protein [f4].",
+  "mbbs": "RNA polymerase attaches to the promoter, which contains the TATA box in Langman’s typical gene [f1,f2]. The promoter lies upstream of the site where transcription starts [f7]. Exons hold the code for the protein [f3]. Introns lie between them; they are copied into the first RNA, then spliced out [f4]. One site codes for the first amino acid, and a termination codon ends the protein [f5]. The 3′ untranslated region has a poly A site [f6]. This helps to keep the mRNA stable, lets it leave the nucleus and allows its translation [f6]. We have far fewer genes than once guessed, and many more proteins than genes [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The promoter is where RNA polymerase, the enzyme that copies DNA into RNA, attaches to begin.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "In Langman’s typical gene, the promoter contains the DNA letters TATA. This spot is called the TATA box.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Exons are the parts of a gene that can stay in the finished RNA. They hold the code for the protein.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Introns lie between the exons. They are copied into the first RNA and then cut out, so they never become protein.",
+   "cite": "E01.01, E01.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "One site codes for the protein’s first amino acid. A termination (stop) codon marks where the protein ends.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The 3′ untranslated region holds the poly A site. It helps to keep the mRNA stable, lets it leave the nucleus and allows its translation.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The 5′ and 3′ ends of a gene are named after its RNA. The promoter lies upstream of the start of transcription.",
+   "cite": "E01.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "We have far fewer genes than once guessed, and many more proteins than genes.",
+   "cite": "E01.00, E01.02 · R05nz",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-092",
+   "note": "D-092 (a), option 3 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f9",
+   "text": "Langman counts about 23,000 human genes. A 2023 review of the human gene list puts protein-coding genes at fewer than 20,000.",
+   "cite": "E01.00 · R05nz",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-092"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.promoter-region",
+   "E.t.exon",
+   "E.t.intron"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Introns are never copied into RNA.",
+   "right": "They are in the first RNA copy. They are cut out before protein is made.",
+   "cite": "E01.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where does the copying enzyme attach?",
+   "options": [
+    "At an exon",
+    "At an intron",
+    "At the promoter",
+    "At the protein"
+   ],
+   "answer": 2,
+   "why": "From there it starts to copy the gene into RNA.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which parts of the gene are in the first RNA copy?",
+   "options": [
+    "Only the exons",
+    "The exons and the introns",
+    "Only the introns",
+    "Neither exons nor introns"
+   ],
+   "answer": 1,
+   "why": "The enzyme copies straight through both.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What job do the exons do?",
+   "options": [
+    "They hold the code for the protein",
+    "They cut out the introns",
+    "They attach to the copying enzyme",
+    "They turn the gene on and off"
+   ],
+   "answer": 0,
+   "why": "The protein is built from their message.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What attaches to a gene’s promoter?",
+   "a": "RNA polymerase, the enzyme that copies DNA into RNA [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What happens to a gene’s introns?",
+   "a": "They are copied into the first RNA, then cut out [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "Which parts of a gene hold the code for its protein?",
+   "a": "The exons [f3]."
+  }
+ ],
+ "shows_up": [
+  "E01.01.02",
+  "E01.01.03",
+  "E01.02.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Minor: 3-prime sign may be skipped aloud; mRNA not spelled out (MBBS)."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

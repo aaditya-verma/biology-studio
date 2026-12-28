@@ -1,0 +1,342 @@
+{
+ "spec": 1,
+ "id": "E01.05.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "TGF-β and BMP signals",
+ "tier": "D",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what TGF-β and BMP signals do in the embryo."
+ },
+ "body": {
+  "general": "What can one family of signals build? The TGF-β (transforming growth factor-β) superfamily is a large group of related signal proteins [f1]. It includes the TGF-βs and the BMPs, short for bone morphogenetic proteins [f1]. TGF-βs help tubes to branch in the lungs and kidneys [f3]. BMPs start bone formation [f4]. They also help to control when cells divide, move and die [f5]. In the early embryo, a high level of BMP turns the top cell layer, the ectoderm, into skin [f6]. A very low level lets it become nerve tissue [f6].",
+  "mbbs": "TGF-β stands for transforming growth factor-β, and its superfamily has more than 30 members [f2]. It includes the TGF-βs, bone morphogenetic proteins (BMPs), activins and anti-müllerian hormone [f1,f2]. TGF-βs are important for extracellular matrix and for epithelial branching in the lung, kidney and salivary glands [f3]. BMPs induce bone formation [f4]. They also take part in cell division, apoptosis and migration [f5]. In the ectoderm, high BMP levels induce epidermis [f6]. Intermediate levels induce neural crest, and very low levels allow neural ectoderm [f6,f7]. Nodal, which starts and maintains the primitive streak, belongs to the same family [f8]. In the spinal cord, TGF-β proteins pattern the dorsal side [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The TGF-β superfamily is a large group of related signal proteins. It includes the TGF-βs (transforming growth factors-β), the bone morphogenetic proteins (BMPs) and the activins.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Langman counts more than 30 members. One of them is anti-müllerian hormone.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "TGF-βs help to make the matrix, the material between cells. They also help epithelium to branch in the lungs, kidneys and salivary glands.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "BMPs make bone form.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "BMPs also help to control cell division, cell death and cell movement.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The amount of BMP matters in the ectoderm, the top cell layer of the early embryo. A high level makes skin (epidermis); a very low level lets nerve tissue form.",
+   "cite": "E06.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Where the BMP level is in between, at the edge of the neural plate, neural crest forms.",
+   "cite": "E06.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Nodal, the signal that starts and maintains the primitive streak, belongs to this family too.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "In the spinal cord, a high level of TGF-β proteins on the dorsal (back) side helps sensory nerve cells to form.",
+   "cite": "E18.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Moore and Larsen describe the route inside the cell, which Langman’s Chapter 1 leaves out. The receptor adds phosphate to SMAD proteins. They enter the nucleus and change which genes are used.",
+   "cite": "· R10 ch21 p490, R11 ch5 p157",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the neural crest. Langman says that it needs a middle level of BMP. Larsen says that a high level, together with WNT, brings it about.",
+   "cite": "E06.01 · R11 ch4 p112",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.growth-factors",
+   "E.t.bone-morphogenetic-proteins-bmps"
+  ],
+  "known": [
+   "E.t.ligand",
+   "E.t.paracrine-signaling"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "BMPs only make bone.",
+   "right": "BMPs start bone formation, but they also help to control cell division, death and movement.",
+   "cite": "E01.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "BMPs are named after bone. What do they do in the embryo?",
+   "options": [
+    "They make bone and nothing else",
+    "They make bone and help control cell death",
+    "They make bone and carry oxygen",
+    "They make bone and break down food"
+   ],
+   "answer": 1,
+   "why": "The name tells only part of the story.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What do TGF-βs help the early lungs to do?",
+   "options": [
+    "Join into a single tube",
+    "Close off from the windpipe",
+    "Move down into the belly",
+    "Branch into many tubes"
+   ],
+   "answer": 3,
+   "why": "The kidneys and salivary glands use the same help.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Cells of the ectoderm, the top layer of the early embryo, get a high level of BMP. What do they become?",
+   "options": [
+    "Skin",
+    "Nerve tissue",
+    "Gut lining",
+    "Heart muscle"
+   ],
+   "answer": 0,
+   "why": "With very little BMP, the same layer takes another path.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The branching airways in your lungs formed with help from TGF-β signals [f3].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What do BMPs do besides making bone?",
+   "a": "They help to control cell division, cell death and cell movement [f5]."
+  },
+  {
+   "id": "r2",
+   "q": "What do TGF-βs do in the lungs and kidneys?",
+   "a": "They help the tubes there to branch [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What does a high level of BMP make from ectoderm?",
+   "a": "Skin, the epidermis [f6]."
+  }
+ ],
+ "shows_up": [
+  "E06.01.01",
+  "E10.01.01",
+  "E14.03.01",
+  "E18.01.07"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read the whole card, Checks first from prompts and options alone, against card-spec §2, §3, §5, §7, RULES B, D, H and D-174. f10 (no mark) names both books and nothing tested needs it. Growth factors is glossed at General only as related signal proteins: enough, noted as nice-to-have. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and names of the shows_up cards (map.json), not in the folder; shows_up judged from chapter and section."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Round 2, whole card read. Langman 14e PDF p27, 81, 89, 91, 95-97, 340, 341; Moore p490; Larsen p112, 157. f10 rests on Moore and Larsen alone (no SMAD in a search of Langman), null mark, no taught line needs it. Not checked: drawings (OCR text and captions only) and section numbers against the index (not in the folder)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, mcq, mcq (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen. Nice to have: q1 right option is slightly the longest."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass, small changes asked",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f10: no mark (D-174, G-Sci); text unchanged, passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

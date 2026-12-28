@@ -1,0 +1,383 @@
+{
+ "spec": 1,
+ "id": "E05.03.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The node as organizer",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain why the primitive node is called the organizer."
+ },
+ "body": {
+  "general": "How do cells know what to become? One answer is the primitive node, a knot at the head end of a groove, the primitive streak [f1]. A signal, BMP4, is released all over the disc [f2]. It turns the middle layer, mesoderm, into kinds named for the belly side, which make blood and kidneys [f2]. The node makes blockers of BMP4 [f3]. So mesoderm near the midline becomes kinds named for the back: the notochord, a rod, and the somites, blocks beside it [f4]. Because it steers cells, the node is called the organizer [f5].",
+  "mbbs": "BMP4, secreted throughout the disc, ventralizes mesoderm together with FGF [f2]. That is, it turns it into kinds named for the belly side: intermediate and lateral plate mesoderm [f2]. The node expresses three antagonists of BMP4: chordin, noggin and follistatin [f3]. The transcription factor GOOSECOID activates chordin [f6]. With BMP4 blocked, mesoderm of the cranial region is dorsalized, turned into kinds named for the back: notochord, somites and somitomeres [f4]. Unblocked, BMP4 would ventralize all mesoderm; this is why the node is called the organizer [f5]. In the middle and caudal regions, BRACHYURY regulates the dorsal mesoderm [f7]. The same three antagonists, also made in the notochord, help to induce the neural plate in the cranial region [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The primitive node is a small raised area at the head end of the primitive streak.",
+   "cite": "E05.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The signal protein BMP4 is released all over the disc. Together with FGF, it turns mesoderm into kinds named for the belly side: those that make the blood, the body wall and the kidneys.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main",
+   "note": "Lateral plate and intermediate mesoderm. The names: f16"
+  },
+  {
+   "id": "f3",
+   "text": "Cells of the node make blockers of BMP4: chordin, noggin and follistatin.",
+   "cite": "E05.03, E06.01 · R11 ch3 p95",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen's list is longer: f10"
+  },
+  {
+   "id": "f4",
+   "text": "Where BMP4 is blocked, mesoderm becomes kinds named for the back: the notochord in the midline, and the somites, blocks beside it. In the head it forms somitomeres, segments that do not become somites.",
+   "cite": "E05.03, E06.02",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman says this of the cranial region"
+  },
+  {
+   "id": "f5",
+   "text": "If nothing in the node blocked BMP4, all mesoderm would become kinds named for the belly side. The node steers what mesoderm becomes; this is why it is called the organizer.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The gene GOOSECOID, active in the node, switches chordin on.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In the middle and tail regions, another gene, BRACHYURY, controls the mesoderm for the back.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "In the head region, the same blockers, also made by the notochord, help the layer above to become the neural plate.",
+   "cite": "E05.03, E06.01",
+   "mark": "✔",
+   "where": "main",
+   "note": "Taught on E06.01.01"
+  },
+  {
+   "id": "f9",
+   "text": "The somites go on to form the bones of the spine and many muscles.",
+   "cite": "E06.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Books list different blockers in the node. Langman names chordin, noggin and follistatin. Larsen adds Nodal and cerberus, and says that WNT signals are blocked too. Moore lists none.",
+   "cite": "E05.03 · R11 ch3 p81, R11 ch3 p95",
+   "mark": "✔",
+   "where": "more",
+   "note": "Moore: whole-book word search"
+  },
+  {
+   "id": "f11",
+   "text": "Langman says that Hans Spemann first described this activity in embryos of Xenopus, a frog.",
+   "cite": "E05.03",
+   "mark": "✔",
+   "where": "more",
+   "note": "See f12"
+  },
+  {
+   "id": "f12",
+   "text": "Newt study of 1924 by Hans Spemann and Hilde Mangold: a graft from one newt species made a second embryo grow in another. They named the graft an organizer.",
+   "cite": "· R05uu",
+   "mark": "✚",
+   "where": "more",
+   "note": "Read in the English translation of 2001. The animals were newts, not Xenopus; DSK.q-CB22NEWT"
+  },
+  {
+   "id": "f13",
+   "text": "Mouse study: a node moved to a new place in another embryo brought about a second nerve axis and extra somites. These came mostly from cells of the host.",
+   "cite": "· R05ur",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. The graft itself gave mostly notochord and endoderm"
+  },
+  {
+   "id": "f14",
+   "text": "Mouse study: embryos that lacked chordin and also noggin had severe defects of the forebrain.",
+   "cite": "· R05us",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read"
+  },
+  {
+   "id": "f15",
+   "text": "Human stem cells, treated in the laboratory with two signals and grafted into chick embryos, brought about a second body axis.",
+   "cite": "· R05ut",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. The signals were WNT and activin"
+  },
+  {
+   "id": "f16",
+   "text": "Larsen explains the names. In the flat human disc, the kinds named for the back lie near the midline. Those named for the belly side lie further out.",
+   "cite": "· R11 ch3 p81",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Moore uses the word organizer for the prechordal plate, as an organizer of the head region. It does not use it for the node.",
+   "cite": "· R10 ch3 p44, R10 ch3 p48",
+   "mark": null,
+   "where": "more",
+   "note": "No conflict: two centres in the same embryo"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.bone-morphogenetic-proteins-bmps",
+   "E.t.somites"
+  ],
+  "known": [
+   "E.t.primitive-node",
+   "E.t.primitive-streak",
+   "E.t.mesoderm",
+   "E.t.notochord",
+   "E.t.ectoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The node is called the organizer because all organs grow out of it.",
+   "right": "It steers what cells become, by blocking BMP4.",
+   "cite": "E05.03",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Without the node's blockers, mesoderm would still become notochord.",
+   "right": "BMP4 would turn all of it into kinds named for the belly side.",
+   "cite": "E05.03",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why is the primitive node called the organizer?",
+   "options": [
+    "All of the organs grow out of it",
+    "It steers what other cells become",
+    "It is the first organ to work",
+    "It sorts the cells of the blood"
+   ],
+   "answer": 1,
+   "why": "It does this by holding back a signal that is released all over the disc.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "If nothing held BMP4 back, what would all the mesoderm become?",
+   "options": [
+    "The notochord",
+    "The kinds named for the belly side",
+    "The brain",
+    "The lining of the gut"
+   ],
+   "answer": 1,
+   "why": "BMP4 turns mesoderm into these kinds, and it is released all over the disc.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The node blocks BMP4 near the midline. What can the mesoderm there become?",
+   "options": [
+    "Kidneys",
+    "Somites",
+    "Brain",
+    "Gut lining"
+   ],
+   "answer": 1,
+   "why": "These blocks beside the notochord are a kind named for the back. Kidneys come from mesoderm that BMP4 has acted on.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The somites go on to form the bones of your spine and many of your muscles [f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which signal, released all over the embryo's disc, turns mesoderm into kinds named for the belly side?",
+   "a": "BMP4 [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What does the primitive node do to the signal BMP4?",
+   "a": "It blocks it [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which blocks of mesoderm form beside the notochord, where BMP4 is held back?",
+   "a": "The somites [f4]."
+  }
+ ],
+ "shows_up": [
+  "E06.01.01",
+  "E05.03.01",
+  "E05.02.01",
+  "E06.02.01",
+  "E05.04.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB22 Ch 5 rest",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB22 Ch 5 rest G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in the frozen text, against the cited pages of Langman, Moore and Larsen as extracted text; figures judged from their captions and labels, not from the drawings. R05ur, R05us, R05ut: abstracts only. R05uu: read by questions through a page reader, not line by line; the graft species, the term organizer and the year 1924 confirmed there. The R05us licence is assumed, because the publisher page could not be opened. Not checked: notes that point to facts on other cards, and publisher licence pages."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB22 Ch 5 rest G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Final frozen text read whole; Checks tried first from the prompts and options alone; Remember prompts read against pack/neighbour-prompts.txt; wrong options checked by word search in the three books, as extracted text. Taken on trust from G-Sci: citations, marks and the papers. Not checked: the card on a screen, or with a real learner. Accepted as it stands: r2 is close in shape to E05.03.01 q1, but names its own subject."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). Flag, not blocking: BMP4 and FGF are never spelled out (BMP4 is explained as a signal, FGF is not explained); q2's right option stands out by length."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 to §9 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB22 Ch 5 rest"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB22 Ch 5 rest G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB22 Ch 5 rest G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

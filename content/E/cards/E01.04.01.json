@@ -1,0 +1,330 @@
+{
+ "spec": 1,
+ "id": "E01.04.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How cells signal to each other",
+ "tier": "B",
+ "objective": {
+  "verb": "compare",
+  "text": "Compare paracrine and juxtacrine signalling."
+ },
+ "body": {
+  "general": "How do cells in an embryo talk to each other? In paracrine signalling, a cell releases a protein that spreads a short way to other cells [f1]. In juxtacrine signalling, no protein drifts across [f2]. A protein fixed on one cell can touch the next cell, or small molecules pass through channels between them [f3,f5]. Many signals fit a receptor, a protein on the cell that receives them [f6]. This starts a chain of events inside the cell [f7].",
+  "mbbs": "Paracrine factors are proteins that diffuse over short distances to act on other cells [f1]. Most belong to four families: FGF, WNT, hedgehog and TGF-β [f9]. Juxtacrine signalling uses no diffusing protein and works in three ways [f2]. A surface protein meets a receptor on the next cell, as in Notch [f3]. Matrix molecules bind receptors such as integrins [f4]. Gap junctions pass small molecules and ions directly [f5]. A ligand changes its receptor’s shape, which activates the part inside the cell [f6]. A cascade then ends at a transcription factor [f7]. Related genes can compensate for a lost one [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "In paracrine signalling, one cell makes a protein that diffuses a short way and acts on other cells.",
+   "cite": "E01.04 · R11 ch5 p154",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Juxtacrine signalling uses no diffusing protein.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "One juxtacrine way: a protein on one cell’s surface meets a receptor on the cell beside it. Notch works like this.",
+   "cite": "E01.04, E01.05 · R11 ch5 p159",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "A second way: molecules in the matrix that one cell has made attach to receptors on its neighbours. Integrins are such receptors.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "A third way: gap junctions, channels between two cells, let small molecules and ions pass straight across.",
+   "cite": "E01.04 · R10 ch21 p488",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The signal molecule is called a ligand. When it binds its receptor, the receptor changes shape and its inner part becomes active.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Inside the cell, proteins pass the message along in a chain. At the end, a transcription factor changes which genes are used.",
+   "cite": "E01.04 · R11 ch5 p154",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Losing one signal gene does not always cause a defect, because related genes can make up for it.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Most paracrine factors fall into four families: FGF, WNT, hedgehog and TGF-β.",
+   "cite": "E01.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Some molecules known from nerves, such as serotonin, also act as paracrine signals in the embryo.",
+   "cite": "E01.04, E01.06",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on whether Notch signals need touch. Langman says that they do. Larsen agrees that the cells must be close, but adds that the ligand’s outer part can be cut off and diffuse.",
+   "cite": "E01.05 · R11 ch5 p158, R11 ch5 p159",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books sort the pathways differently. Langman has four main paracrine families. Larsen describes seven main pathways, among them Notch, integrins and retinoic acid.",
+   "cite": "E01.04 · R11 ch5 p154, R11 ch5 p161",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.paracrine-signaling",
+   "E.t.ligand"
+  ],
+  "known": [
+   "E.t.transcription-factors"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Paracrine signals reach their target through the blood.",
+   "right": "They diffuse only a short distance to other cells.",
+   "cite": "E01.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How does a paracrine signal reach other cells?",
+   "options": [
+    "It travels round in the blood",
+    "It runs along a nerve",
+    "It spreads a short way",
+    "It waits until the cell divides"
+   ],
+   "answer": 2,
+   "why": "It works over short distances only.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which of these is juxtacrine signalling?",
+   "options": [
+    "Small molecules pass through a channel into the next cell",
+    "A cell sets a protein free to drift to a cell nearby",
+    "A hormone reaches a distant organ in the blood",
+    "A cell sets a protein free to drift back to itself"
+   ],
+   "answer": 0,
+   "why": "The message goes straight from one cell to the next.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A paracrine protein reaches a cell. How does the cell usually pick up the message?",
+   "options": [
+    "The protein passes in through a channel",
+    "The protein fits a receptor on the cell",
+    "The protein attaches to the cell’s DNA",
+    "The protein is copied inside the cell"
+   ],
+   "answer": 1,
+   "why": "The message is then passed on inside the cell.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "How does a paracrine signal travel?",
+   "a": "It is a protein that spreads a short way to other cells [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What are two ways for cells to signal without a drifting protein?",
+   "a": "A protein fixed on one cell touches the next [f3]; small molecules pass through channels [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "What does a receptor do in cell signalling?",
+   "a": "It binds the signal, changes shape and becomes active inside the cell [f6]."
+  }
+ ],
+ "shows_up": [
+  "E01.04.02",
+  "E01.05.01",
+  "E01.05.05",
+  "E06.02.03"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 3",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both renders (360 px, 125 %, light and dark): General card, MBBS text, open More and Sources, every Check before and after an answer; read the card JSON. No picture or 3D on the card. Input judged from question type (mcq/order) and the visible buttons, not by pressing keys. Not seen: the folded Each fact with its source list, opened Remember answers, the Check result screen, a real screen reader. Minor: FGF, WNT and TGF-beta never spelled out (MBBS and facts)."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 3"
+  }
+ ]
+}

@@ -79,7 +79,7 @@ function sdDraftHtml(c){
   const lv=Object.keys(c.body),addable=Object.keys(R.budget).filter(l=>!lv.includes(l));
   const fact=(f,i)=>`<fieldset class="st-item" id="sdFact${i}"><legend>${esc(f.id)}</legend>${sdField(S.fText,`facts.${i}.text`,f.text,'str',{area:1})}
     ${sdField(S.fCite,`facts.${i}.cite`,f.cite,'str',{wide:1,nospell:1,ph:secOf+' · R06 CS6',after:`<span class="xs" data-cite-of="${i}">${sdCiteNote(f)}</span>`})}
-    <div class="st-grid">${sdField(S.fMark,`facts.${i}.mark`,f.mark,'str',{select:marks})}${sdField(S.fWhere,`facts.${i}.where`,f.where,'str',{select:[['main',S.where.main],['more',S.where.more]]})}
+    <div class="st-grid">${sdField(S.fMark,`facts.${i}.mark`,f.mark,'mark',{select:marks.concat([['',S.noMark]])})}${sdField(S.fWhere,`facts.${i}.where`,f.where,'str',{select:[['main',S.where.main],['more',S.where.more]]})}
     ${sdField(S.fDecision,`facts.${i}.decision`,f.decision,'opt',{nospell:1,ph:'D-029'})}</div>
     <button type="button" class="btn ghost sm" data-st-act="rmfact" data-i="${i}">${esc(S.removeFact)} ${esc(f.id)}</button></fieldset>`;
   const mis=(m,i)=>`<fieldset class="st-item" id="sdMis${i}"><legend>${esc(m.id)}</legend>${sdField(S.fWrong,`misconceptions.${i}.wrong`,m.wrong,'str',{wide:1})}${sdField(S.fRight,`misconceptions.${i}.right`,m.right,'str',{wide:1})}
@@ -109,11 +109,11 @@ function sdDraftHtml(c){
 function sdCiteNote(f){if(!ST.ctx)return '';
   if(appCite(f.cite)!==null){return `<span class="mut">ⓘ ${esc(STR.st.appCite)}</span>`;}   // guide card (D-050): card-check reports a misuse
   const v=validateCitation(f.cite,ST.ctx.src),s=suggestMark(v.parsed,f.decision,ST.ctx.src);
-  return v.errors.length?`<span class="bad">✗ ${esc(v.errors.join('; '))}</span>`:`<span class="ok">✓ ${esc(STR.st.citeOk)}</span> · <span class="mut">${esc(STR.st.suggested(s))}</span>`;}
+  return v.errors.length?`<span class="bad">✗ ${esc(v.errors.join('; '))}</span>`:`<span class="ok">✓ ${esc(STR.st.citeOk)}</span> · <span class="mut">${esc(s===null?STR.st.noMark:STR.st.suggested(s))}</span>`;}
 function sdSetPath(o,path,v){const ks=path.split('.');for(const k of ks.slice(0,-1))o=Array.isArray(o)?o[+k]:(o[k]=o[k]||{});const k=ks[ks.length-1];
   if(v===undefined){if(Array.isArray(o))o.splice(+k,1);else delete o[k];}else if(Array.isArray(o))o[+k]=v;else o[k]=v;}
 function sdConv(val,k){switch(k){case 'lines':return val.split('\n').map(s=>s.trim()).filter(Boolean);case 'list':return val.split(/[\s,]+/).filter(Boolean);case 'optlist':{const l=val.split(/[\s,]+/).filter(Boolean);return l.length?l:undefined;}
-  case 'int':return val===''?undefined:parseInt(val,10);case 'num':return val===''?undefined:+val;case 'opt':return val.trim()===''?undefined:val;default:return val;}}
+  case 'int':return val===''?undefined:parseInt(val,10);case 'num':return val===''?undefined:+val;case 'opt':return val.trim()===''?undefined:val;case 'mark':return val||null;default:return val;}}
 function sdTouched(c){   // any content edit: drop the review ticks; clear every pass (failed reviews stay as history); a reviewed/shipped card goes back to draft
   Object.keys(ST.rv).filter(k=>k.startsWith(c.id+'|')).forEach(k=>delete ST.rv[k]);
   const passes=Object.keys(c.review||{}).filter(g=>c.review[g].result==='pass');passes.forEach(g=>delete c.review[g]);
@@ -153,7 +153,7 @@ function sdLineHtml(c,ln){const S=STR.st,src=ST.ctx&&ST.ctx.src,refs=t=>esc(stri
   if(ln==='shows_up')return `<span class="xs mut">${esc(S.fShows)}</span> ${(c.shows_up||[]).map(x=>`<span class="mono">${esc(x)}</span> ${esc((MAPD.byId[x]||{}).name||'?')}`).join(' · ')}`;
   const rr=(c.remember||[]).find(x=>x&&x.id===ln);if(rr)return `<span class="xs mut">${esc(S.fRemember)}</span> ${esc(rr.q)} → ${refs(rr.a)}`;
   let m=ln.match(/^body\.(\w+)\.(\d+)$/);if(m)return `<span class="xs mut">${esc(S.fLevel(m[1]))}</span> ${refs(cSentences(c.body[m[1]]||'')[+m[2]-1]||'')}`;
-  const f=c.facts.find(x=>x.id===ln);if(f)return `${esc(f.text)} <span class="mono xs">[${esc(f.cite)}]</span> <b class="mark" title="${esc(STR.marks[f.mark]||'')}">${esc(f.mark)}</b>${f.where==='more'?' <span class="badge">More</span>':''}${f.decision?` <span class="badge">${esc(f.decision)}</span>`:''}`;
+  const f=c.facts.find(x=>x.id===ln);if(f)return `${esc(f.text)} <span class="mono xs">[${esc(f.cite)}]</span>${f.mark?` <b class="mark" title="${esc(STR.marks[f.mark]||'')}">${esc(f.mark)}</b>`:''}${f.where==='more'?' <span class="badge">More</span>':''}${f.decision?` <span class="badge">${esc(f.decision)}</span>`:''}`;
   const mi=c.misconceptions.find(x=>x.id===ln);if(mi)return `✗ ${esc(mi.wrong)} → ✓ ${esc(mi.right)} <span class="mono xs">[${esc(mi.cite)}]</span> <b class="mark">${esc(mi.mark)}</b>`;
   const q=c.checks.find(x=>x.id===ln);if(q)return `${esc(q.prompt)}<ol class="st-opts">${(q.options||[]).map((o,j)=>`<li>${esc(o)}${q.type==='mcq'&&j===q.answer?` <b class="ok">✓ ${esc(S.ans)}</b>`:''}</li>`).join('')}</ol>${q.type==='order'?`<span class="xs mut">${esc(S.order)}</span> · `:''}<span class="xs">${esc(q.why)}</span>${q.refutes?` <span class="badge">${esc(q.refutes)}</span>`:''}`;
   return esc(ln);}
@@ -215,10 +215,10 @@ function sdImpOut(c){const S=STR.st,src=ST.ctx.src,p=sdImpParse(ST.imp.text,src)
   else if(p.hit){const loc=(ST.imp.loc||p.loc||'').trim(),sec=(ST.imp.sec||'').trim();cite=(sec?sec+' · ':'· ')+p.hit.id+(loc?' '+loc:'');}
   else{const key=p.key||ST.imp.text.trim();return `<p class="sm bad">${esc(S.notInReg)}</p><label class="sm" for="sdRegRow">${esc(S.regRow)}</label>
     <textarea id="sdRegRow" readonly rows="3">| R05? | <authors>. <title>. <journal> <year>. ${esc(p.kind==='doi'?'doi:'+key:p.kind==='pmid'?'PMID '+key:key)} | <used for> | <licence> → <our use> |</textarea>`;}
-  const v=validateCitation(cite,src),mk=suggestMark(v.parsed,null,src),txt=(ST.imp.fact||'').trim(),line=`${txt||'<fact in our words>'} [${cite}] ${mk}`;
+  const v=validateCitation(cite,src),mk=suggestMark(v.parsed,null,src),txt=(ST.imp.fact||'').trim(),line=`${txt||'<fact in our words>'} [${cite}]${mk===null?'':' '+mk}`;
   return `${p.hit?`<p class="sm"><b>${esc(p.hit.id)}</b> · ${esc(p.hit.name)} · ${esc(S.tier(p.hit.tier))}${p.hit.ref_only?` · <span class="badge">${esc(S.refOnly)}</span>`:''}<br><span class="xs mut">${esc(p.hit.licence)}</span></p>`:''}
    <p class="sm"><b>${esc(S.lineT)}</b></p><p class="st-cline">${esc(line)}</p>
-   <p class="xs">${v.errors.length?`<span class="bad">✗ ${esc(v.errors.join('; '))}</span>`:`<span class="ok">✓ ${esc(S.citeOk)}</span> · ${esc(S.suggested(mk))}`}</p>
+   <p class="xs">${v.errors.length?`<span class="bad">✗ ${esc(v.errors.join('; '))}</span>`:`<span class="ok">✓ ${esc(S.citeOk)}</span> · ${esc(mk===null?S.noMark:S.suggested(mk))}`}</p>
    <div class="row"><button type="button" class="btn sm" data-st-act="addimp"${v.errors.length||!txt?' disabled':''}>+ ${esc(S.addAsFact)}</button><button type="button" class="btn sm" data-st-act="copyline" data-line="${esc(line)}">${esc(S.copyLine)}</button></div>`;}
 function sdImpRefresh(){const c=sdCard(ROUTE.id),o=$('#sdImpOut');if(c&&o)o.innerHTML=sdImpOut(c);}
 function sdSrcHtml(c){const S=STR.st,src=ST.ctx.src,ch=c.id.slice(0,3);if(!ST.imp.sec)ST.imp.sec=(MAPD.byId[c.id]||{}).sec||'';

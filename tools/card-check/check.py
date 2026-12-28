@@ -33,6 +33,7 @@ DRILL = {"alt_words": 40, "frame_words": 25, "tol": (10, 45), "tol_default": 25,
 BUDGET = {"general": 90, "school": 110, "neet": 140, "mbbs": 160, "pg": 200}
 REQUIRED_LEVELS = ["general", "mbbs"]
 MARKS = ["✔✔", "✔", "⚑", "✚", "≈", "ⓘ"]
+BOOKS2 = {"R10": "Moore", "R11": "Larsen"}   # EDIT: second textbooks whose lines may stand without a mark (CB10BK)
 KINDS = ["concept", "guide"]   # guide = a Part 0 card about the app itself (D-050): facts cite APP <screen>, mark ⓘ
 APP_LOCS = ["Today", "Cards", "Card", "Check", "Explain", "Deck", "Try it", "Watch it", "Status", "Settings", "Lessons", "Mixed review"]
 APP_RE = re.compile(r"^APP(?: (.+))?$")
@@ -688,6 +689,18 @@ def src_url_rule(p, line, src, E):
 
 def mark_rules(f, p, fid, card, src, final, E, W):
     mk = f.get("mark")
+    if mk is None and "mark" in f:   # CB10BK (RULES B7): a line that rests on Moore or Larsen alone — More only, book named, no mark
+        if f.get("where") != "more":
+            E("E-mark", fid, "a line without a mark lives in More only")
+        ids = [s["id"] for s in p["sources"]] if p else []
+        if f.get("decision"):
+            E("E-mark", fid, "a line with a decision is disputed: it carries ⚑, not an empty mark")
+        if p and (p["sections"] or p["xrefs"] or not ids or set(ids) - set(BOOKS2)):
+            E("E-mark", fid, "a line without a mark cites Moore (R10) or Larsen (R11) only, and no Langman section")
+        for i in sorted(set(ids) & set(BOOKS2)):
+            if BOOKS2[i] not in jstr(f.get("text") or ""):
+                E("E-mark", fid, f"a line without a mark names its book in the text ({BOOKS2[i]} says …)")
+        return
     if mk not in MARKS:
         E("E-mark", fid, f"mark missing or unknown ({' '.join(MARKS)})")
         return
@@ -849,12 +862,12 @@ def selftest(a):
         ok = case["expect"] in codes and case.get("not") not in codes   # "not": a code this case must not raise (XR11B1)
         bad += not ok
         print(f"{'✓' if ok else '✗'} {case['name']:<34} expect {case['expect']:<12}{' not ' + case['not'] if case.get('not') else ''} got {', '.join(codes) or '—'}")
-    n = len(st["cases"]) + 1
-    rg = st["registry"]   # XR11B2: a registry row keeps "_" in its link, takes its species token, and shows neither in the title
-    row = parse_registry("## Tier 1\n" + rg["row"])[0]
-    got = {k: row[k] for k in rg["expect"]}
-    bad += got != rg["expect"]
-    print(f"{'✓' if got == rg['expect'] else '✗'} registry row: link, species, title      got {got}")
+    n = len(st["cases"]) + len(st["registry"])
+    for rg in st["registry"]:   # XR11B2: a registry row keeps "_" in its link, takes its species token, and shows neither in the title
+        row = parse_registry("## Tier 1\n" + rg["row"])[0]
+        got = {k: row[k] for k in rg["expect"]}
+        bad += got != rg["expect"]
+        print(f"{'✓' if got == rg['expect'] else '✗'} registry row: link, species, title      got {got}")
     print(f"{'PASS' if not bad else 'FAIL'}: selftest {n - bad}/{n}")
     return 1 if bad else 0
 

@@ -109,7 +109,7 @@ def parse_registry(md):
         lic = _plain(cells[-1]) if len(cells) >= 3 else ""
         use = _plain(cells[1]) if len(cells) >= 2 else ""
         short = re.split(r"\s[—–]\s|\. |\(", src)[0].strip()[:70]
-        doi = re.search(r"doi:\s*(10\.\S+)", src)   # G-Eng r1: a DOI ends only at whitespace — old SICI DOIs hold ';' '<' '>'
+        doi = re.search(r"doi:\s*(10\.\S+)", re.sub(r"[*`]", "", cells[0]))   # G-Eng r1: a DOI ends only at whitespace — old SICI DOIs hold ';' '<' '>'. CK1: from the raw cell, _plain() drops the "_" of a DOI (R05en)
         pmid = re.search(r"PMID\s*(\d+)", src)
         doi = doi.group(1).rstrip(".,;") if doi else None
         pmid = pmid.group(1) if pmid else None
@@ -178,7 +178,7 @@ def _used_by(book, ids):
         got = {}
         for x in c.get("facts", []) + c.get("misconceptions", []):
             for i in re.findall(r"R\d\d[a-z]{0,2}", str(x.get("cite") or "")):
-                got.setdefault(i, set()).add(x.get("mark") or "≈")
+                got.setdefault(i, set()).add(x.get("mark", "≈"))   # CB10BK: null = no mark, on purpose: never ≈
         cards[p.stem] = got
     lessons = {}
     for p in sorted((ROOT / "content" / book / "lessons").glob("*.json")):
@@ -339,13 +339,13 @@ def validate_citation(cite, src):
 
 
 def suggest_mark(parsed, decision, src):
-    """Mark suggester (card-spec §4): decision → ⚑; no book section → ✚; book + Tier 1 → ✔✔; else ✔."""
+    """Mark suggester (card-spec §4): decision → ⚑; no book section → ✚; book + Tier 1 → ✔✔; else ✔. Moore (R10) or Larsen (R11) alone → None, no mark (CB10BK)."""
     if parsed is None:
         return "≈"
     if decision:
         return "⚑"
     if not parsed["sections"]:
-        return "✚"
+        return None if parsed["sources"] and not parsed["xrefs"] and {s["id"] for s in parsed["sources"]} <= {"R10", "R11"} else "✚"
     reg = {r["id"]: r for r in src["registry"]}
     if any(reg.get(s["id"], {}).get("tier") == 1 for s in parsed["sources"]):
         return "✔✔"

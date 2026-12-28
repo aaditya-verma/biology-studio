@@ -11,7 +11,7 @@ const CARD_RULES={
   traceIn:['epiblast','streak','mesoderm','endoderm'],   // where a trace path can end (scene-spec §6 tracer; = TRACE_IN in 14-scene3d.mjs)   // card-spec §2a (V2 drills, D-054)
   drill:{altWords:40,frameWords:25,tol:[10,45],tolDefault:25,zoom:[0.5,6],pins:[2,4],items:[2,5],labelWords:3},
   budget:{general:90,school:110,neet:140,mbbs:160,pg:200}, required:['general','mbbs'],
-  marks:['✔✔','✔','⚑','✚','≈','ⓘ'], kinds:['concept','guide'], appLocs:['Today','Cards','Card','Check','Explain','Deck','Try it','Watch it','Status','Settings','Lessons','Mixed review'], statuses:['draft','reviewed','shipped','retired'],
+  marks:['✔✔','✔','⚑','✚','≈','ⓘ'], books2:{R10:'Moore',R11:'Larsen'}, kinds:['concept','guide'], appLocs:['Today','Cards','Card','Check','Explain','Deck','Try it','Watch it','Status','Settings','Lessons','Mixed review'], statuses:['draft','reviewed','shipped','retired'],
   limits:{sentence:25,newTerms:3,newTermsEx:5,minChecks:2,opt:[3,5],remember:[2,5],showsUp:6},
   gates:{'G-Sci':{checklist:['cited','sections','accuracy','flags','plus','noapprox'],lines:['body','fact','mis','adult','clinical','remember']},
     'G-Learn':{checklist:['objective','checks','refutes','terms','budget','adult'],lines:['obj','terms','check','mis','remember','shows']},
@@ -62,7 +62,7 @@ function validateCitation(cite,src){
   for(const s of [...p.sections,...p.xrefs]){if(s.sec&&!src.sections[s.sec])errs.push(`section ${s.sec} is not in index/tree.json`);else if(!s.sec&&!src.chapters[s.ch])errs.push(`chapter ${s.ch} is not in index/tree.json`);}
   for(const s of p.sources){if(!reg[s.id])errs.push(`${s.id} is not in the source registry`);else if(s.id==='R00')errs.push('R00 is the book — cite its section instead');}
   return {errors:errs,parsed:p};}
-function suggestMark(parsed,decision,src){if(!parsed)return '≈';if(decision)return '⚑';if(!parsed.sections.length)return '✚';
+function suggestMark(parsed,decision,src){if(!parsed)return '≈';if(decision)return '⚑';if(!parsed.sections.length)return parsed.sources.length&&!parsed.xrefs.length&&parsed.sources.every(s=>CARD_RULES.books2[s.id])?null:'✚';
   const reg=Object.fromEntries(src.registry.map(r=>[r.id,r]));return parsed.sources.some(s=>(reg[s.id]||{}).tier===1)?'✔✔':'✔';}
 
 /* ---------- review lines (card-spec §5) ---------- */
@@ -148,6 +148,13 @@ function cardCheck(card,stem,ctx){
     if(appCite(f.cite)!==null){appRules(f.cite,f.mark,fid,guide,E);continue;}
     const v=validateCitation(f.cite,src);v.errors.forEach(e=>E('E-cite',fid,e));srcUrlRule(v.parsed,fid,src,E);
     const mk=f.mark;
+    if(mk===null){   // CB10BK (RULES B7): a line that rests on Moore or Larsen alone — More only, book named, no mark
+      if(f.where!=='more')E('E-mark',fid,'a line without a mark lives in More only');
+      const p=v.parsed,ids=p?p.sources.map(s=>s.id):[];
+      if(f.decision)E('E-mark',fid,'a line with a decision is disputed: it carries ⚑, not an empty mark');
+      if(p&&(p.sections.length||p.xrefs.length||!ids.length||ids.some(i=>!R.books2[i])))E('E-mark',fid,'a line without a mark cites Moore (R10) or Larsen (R11) only, and no Langman section');
+      for(const i of [...new Set(ids)].sort())if(R.books2[i]&&!String(f.text||'').includes(R.books2[i]))E('E-mark',fid,`a line without a mark names its book in the text (${R.books2[i]} says …)`);
+      continue;}
     if(!R.marks.includes(mk)){E('E-mark',fid,'mark missing or unknown');continue;}
     if(mk==='ⓘ'){E('E-mark',fid,'ⓘ needs an APP cite in a guide card');continue;}
     if(!v.parsed)continue;const p=v.parsed,t1=p.sources.some(s=>(reg[s.id]||{}).tier===1);

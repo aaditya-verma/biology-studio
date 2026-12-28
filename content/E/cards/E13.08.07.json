@@ -1,0 +1,431 @@
+{
+ "spec": 1,
+ "id": "E13.08.07",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "What changes at birth",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the three shortcuts of the fetal circulation shut after birth."
+ },
+ "body": {
+  "general": "What changes with the first breaths? Before birth, three shortcuts lead blood past the lungs and liver [f14]. At birth, the placenta’s blood stops and more flows through the lungs [f1,f2]. Pressure rises in the left atrium, a receiving room of the heart, and presses a flap over one shortcut, the foramen ovale [f2,f3]. Muscle in the wall of the second, the ductus arteriosus, squeezes it shut [f5]. The third, the ductus venosus, closes soon after [f8]. Crying can still open the flap for a while [f7]. Full sealing takes months; the two ducts become cords [f9,f10,f11].",
+  "mbbs": "At birth, blood flow from the placenta stops and breathing begins [f1]. More blood passes through the lungs, so pressure rises in the left atrium; without placental blood, it falls in the right [f2]. This pushes the septum primum onto the septum secundum and closes the foramen ovale [f3]. The ductus arteriosus starts to narrow, because the muscle in its wall contracts [f4,f5]. Bradykinin, released by the lungs as they first fill, triggers this [f6]. The umbilical arteries contract within minutes; the umbilical vein and ductus venosus close shortly after [f8]. In the first days, crying can push blood from right to left through the foramen ovale [f7]. Full sealing takes longer: 1–3 months for the ductus arteriosus, about one year for the flap [f9]. The ductus arteriosus becomes the ligamentum arteriosum [f10]. The umbilical vein becomes the ligamentum teres hepatis (round ligament of the liver), and the ductus venosus the ligamentum venosum [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Two things change at birth: blood flow from the placenta stops, and breathing begins.",
+   "cite": "E13.08 · R10 ch13 p325",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "More blood flows through the lungs, so pressure rises in the left atrium. In the right atrium it falls, because no blood comes from the placenta.",
+   "cite": "E13.08 · R11 ch13 p429",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The higher pressure on the left pushes the flap (septum primum) onto the septum secundum, so the foramen ovale closes.",
+   "cite": "E13.08 · R10 ch13 p326",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The ductus arteriosus starts to narrow soon after birth.",
+   "cite": "E13.08 · R05et",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The muscle in its wall contracts and shuts it.",
+   "cite": "E13.08 · R11 ch13 p429",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Bradykinin, a substance released by the lungs as they first fill with air, triggers this contraction.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In the first days the closed foramen ovale can open again. When a baby cries, blood can cross from right to left, and the baby may look blue for a short time.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The umbilical arteries contract within a few minutes after birth. The umbilical vein and the ductus venosus close shortly after them.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Full sealing takes longer. The ductus arteriosus needs 1 to 3 months, the umbilical arteries 2 to 3 months, and the flap about one year.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "What stays of the ductus arteriosus is a cord, the ligamentum arteriosum.",
+   "cite": "E13.08 · R10 ch13 p330",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "The umbilical vein becomes the ligamentum teres hepatis (round ligament of the liver). The ductus venosus becomes the ligamentum venosum.",
+   "cite": "E13.08 · R10 ch13 p329",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "The far parts of the umbilical arteries become the medial umbilical ligaments. The near parts stay open as the superior vesical arteries.",
+   "cite": "E13.08 · R10 ch13 p330",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "Where the foramen ovale was, a shallow dip stays in the wall between the atria: the fossa ovalis.",
+   "cite": "E13 · R10 ch13 p330",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman names the fossa ovalis only in its glossary (p401), not in the Ch 13 text. The cite grammar has no glossary locator."
+  },
+  {
+   "id": "f14",
+   "text": "Before birth, the foramen ovale and the ductus arteriosus lead blood past the lungs, and the ductus venosus leads it past the liver.",
+   "cite": "E13.08",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f15",
+   "text": "About 1 in 4 adults keep a foramen ovale that a probe can pass.",
+   "cite": "E13.06, E13.08 · R05es",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-068",
+   "note": "D-068 (b), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f16",
+   "text": "Langman says a probe can pass in about 20 in 100 people. A study of 965 normal hearts found 27 in 100: 34 in the first 30 years of life, falling to 20 after age 80. Moore says up to 25.",
+   "cite": "E13.06, E13.08 · R05es, R10 ch13 p308",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-068"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on when the flap fuses. Langman says in about one year. Moore and Larsen say by about three months after birth.",
+   "cite": "E13.08 · R10 ch13 p330, R11 ch13 p429",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "Books differ on how fast the ductus arteriosus shuts. Langman says almost at once. Larsen says within 24 hours. Moore has 20 in 100 shut by 24 hours, about 80 by 48 hours and all by 96 hours.",
+   "cite": "E13.08 · R10 ch13 p327, R11 ch13 p429",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f19",
+   "text": "Books differ on what makes the ductus arteriosus contract. Langman names bradykinin. Moore calls oxygen the main factor and adds bradykinin. Larsen names oxygen.",
+   "cite": "E13.08 · R10 ch13 p327, R11 ch13 p429",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f20",
+   "text": "In 50 healthy newborns, the ductus arteriosus had begun to narrow in 30 in 100 within 1 hour. By 24 hours it had begun in all.",
+   "cite": "· R05et",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f21",
+   "text": "Books differ on the umbilical vein. Langman closes it shortly after the umbilical arteries. Moore says it stays open for a considerable time, and that its channel usually does not disappear completely.",
+   "cite": "E13.08 · R10 ch13 p329",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f22",
+   "text": "Books differ on what comes first. In Langman the ductus arteriosus closes, and this sends more blood through the lungs. In Moore and Larsen the lungs open up first, and the ductus arteriosus contracts after that.",
+   "cite": "E13.08 · R10 ch13 p326, R10 ch13 p327, R11 ch13 p429",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.fossa-ovalis",
+   "E.t.round-ligament-of-the-liver-ligamentum-teres-hepatis"
+  ],
+  "known": [
+   "E.t.foramen-ovale",
+   "E.t.septum-primum",
+   "E.t.septum-secundum"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The fetal shortcuts are sealed for good at the moment of birth.",
+   "right": "They are first only pressed or squeezed shut. In the first days the flap can open again, and full sealing takes months.",
+   "cite": "E13.08",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "After the first breaths, why does pressure rise in the left atrium?",
+   "options": [
+    "More blood comes in from the placenta",
+    "More blood comes back from the lungs",
+    "Less blood leaves for the brain",
+    "Less blood is made in the liver"
+   ],
+   "answer": 1,
+   "why": "The lungs now take much more blood than before.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What shuts the ductus arteriosus soon after birth?",
+   "options": [
+    "A flap is pressed across it",
+    "A clot of blood fills it",
+    "The muscle in its wall squeezes",
+    "The growing lungs crush it"
+   ],
+   "answer": 2,
+   "why": "The umbilical arteries close in this way too.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A two-day-old baby cries hard. What can happen at the foramen ovale?",
+   "options": [
+    "Its flap can open for a while",
+    "Its flap can tear for good",
+    "Its flap can fuse at once",
+    "Its flap can turn to muscle"
+   ],
+   "answer": 0,
+   "why": "Pressing it shut is quick; growing together is slow.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "adult": "Remnants stay for life: cords where the vessels were, and a shallow dip, the fossa ovalis, where the foramen ovale was [f10,f11,f13].",
+ "clinical": "About 1 in 4 adults keep a foramen ovale that a probe can pass [f15].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What presses the flap over the foramen ovale after birth?",
+   "a": "Higher pressure in the left atrium [f2,f3]."
+  },
+  {
+   "id": "r2",
+   "q": "What shuts the ductus arteriosus after birth?",
+   "a": "The muscle in its wall squeezes (contracts) [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "What does the ductus arteriosus become after birth?",
+   "a": "A cord (the ligamentum arteriosum) [f10]."
+  },
+  {
+   "id": "r4",
+   "q": "Are the shortcuts of the fetal circulation sealed for good right after birth?",
+   "a": "No. At first the flap of the foramen ovale can open again; full sealing takes months [f7,f9]."
+  }
+ ],
+ "shows_up": [
+  "E13.08.06",
+  "E13.06.02",
+  "E13.06.03",
+  "E08.05.01",
+  "E13.08.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "f20": "ok",
+    "f21": "ok",
+    "f22": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary studies (R05xx) read as PubMed abstracts. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). Flag, not blocking: the decision id D-068 breaks at its hyphen in More."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology flagged",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

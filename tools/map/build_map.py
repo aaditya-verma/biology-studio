@@ -124,6 +124,12 @@ MANUAL = {'E.t.annulus-fibrosis': 'E10.02.02'}
 for tid, cid in MANUAL.items():
     if tid in tby and cid in idx and tid not in linked:
         idx[cid].setdefault('terms_loose', []).append(tid); orphan_terms = [x for x in orphan_terms if x != tby[tid]['term']]
+# EDIT: terms the word match puts on the wrong concept (CK1): {concept: [term ids]}
+STRAY = {'E13.01.01': ['E.t.cloacal-membrane-plate'], 'E13.06.06': ['E.t.intramembranous-membranous-ossification'], 'E13.06.07': ['E.t.intramembranous-membranous-ossification']}
+for cid, ts in STRAY.items():
+    for tid in ts:
+        if tid not in idx[cid]['terms']: sys.exit(f'STRAY: {tid} is not on {cid} any more, drop it from the list')
+        idx[cid]['terms'].remove(tid)
 # unlocks (direct + transitive)
 kids = collections.defaultdict(set)
 for r in rows:

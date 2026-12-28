@@ -1,0 +1,337 @@
+{
+ "spec": 1,
+ "id": "E01.05.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The sonic hedgehog (SHH) pathway",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how an SHH signal reaches a cell’s genes."
+ },
+ "body": {
+  "general": "How can a signal start something by stopping something else? Sonic hedgehog (SHH) does this [f5]. It is a protein that some cells release to guide others [f1]. The receiving cell has two proteins in its membrane, Patched and Smoothened [f3,f4]. Without SHH, Patched works like a brake and holds Smoothened back [f4]. When SHH attaches to Patched, the brake is lifted and Smoothened becomes active [f5]. GLI proteins then change which genes the cell uses [f6]. SHH helps to shape the brain, limbs, gut and eyes [f2].",
+  "mbbs": "Mammals have three hedgehog genes: sonic, Indian and desert [f7]. SHH helps to form the midline, left–right axis, neural tube, limbs, gut and sense organs [f2]. Its receptor is Patched [f3]. In the absence of SHH, Patched inhibits Smoothened [f4]. SHH binding removes this inhibition, and Smoothened becomes active [f5]. Smoothened then raises the activity of GLI1–3, transcription factors that control the target genes [f6]. The signal therefore works by inhibiting an inhibitor [f5]. Separate enhancers switch SHH on in different tissues [f8]. After translation, SHH is cleaved, and cholesterol added to its signalling part links it to the plasma membrane [f9]. Palmitic acid is added at the N-terminus, and SHH is then fully active [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SHH is a protein that cells release as a signal to other cells.",
+   "cite": "E01.04, E01.05 · R10 ch21 p491, R11 ch5 p156",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "SHH is used again and again. It helps to form the midline, the left–right axis, the nervous system, limbs, gut, eyes and ears.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The receptor for SHH is Patched, a protein in the membrane of the receiving cell.",
+   "cite": "E01.05 · R10 ch21 p491, R11 ch5 p156",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Without SHH, Patched keeps a second membrane protein, Smoothened, switched off. Work in mouse cells shows the same.",
+   "cite": "E01.05 · R05ny, R10 ch21 p491, R11 ch5 p156",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "When SHH binds Patched, Patched stops blocking Smoothened, and Smoothened becomes active.",
+   "cite": "E01.05 · R10 ch21 p492, R11 ch5 p156",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Active Smoothened raises the activity of GLI1, GLI2 and GLI3. These are transcription factors that control SHH’s target genes.",
+   "cite": "E01.05 · R05nm",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Mammals have three hedgehog genes: sonic, Indian and desert.",
+   "cite": "E01.04 · R11 ch5 p156",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Separate enhancers switch the SHH gene on in different tissues.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "New SHH protein is cut, and cholesterol is added at the C end of its signalling part. The cholesterol links SHH to the cell membrane.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "A second fat, palmitic acid, is then added at the N end. After this, SHH is fully active.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on which fat sits at which end. Langman puts cholesterol at the C end and palmitic acid at the N end. Moore has them the other way round. A study of human SHH found palmitic acid at the N end.",
+   "cite": "E01.05 · R05no, R10 ch21 p491",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Changes in the SHH gene are one cause of holoprosencephaly, in which the front of the brain does not divide fully into two halves.",
+   "cite": "E18.03 CC · R10 ch21 p491",
+   "mark": "✔",
+   "where": "main"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.sonic-hedgehog"
+  ],
+  "known": [
+   "E.t.ligand",
+   "E.t.paracrine-signaling",
+   "E.t.transcription-factors"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "SHH switches Smoothened on directly.",
+   "right": "SHH binds Patched. This lifts Patched’s brake, and Smoothened becomes active.",
+   "cite": "E01.05 · R05ny",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How does SHH make Smoothened active?",
+   "options": [
+    "It attaches to Smoothened and switches it on",
+    "It carries Smoothened to the genes",
+    "It cuts Smoothened into two parts",
+    "It stops Patched from holding Smoothened back"
+   ],
+   "answer": 3,
+   "why": "The cell takes its foot off a brake.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A cell has lost its Patched, and there is no SHH. What does Smoothened do?",
+   "options": [
+    "It becomes active anyway",
+    "It stays off until SHH comes",
+    "It turns into Patched",
+    "It starts to make SHH"
+   ],
+   "answer": 0,
+   "why": "With no brake, nothing holds it back.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "prompt": "Put the steps in order, from signal to genes.",
+   "options": [
+    "SHH attaches to Patched",
+    "Smoothened becomes active",
+    "GLI proteins become more active",
+    "The cell uses different genes"
+   ],
+   "why": "Each step sets up the next one.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Your brain, limbs, gut and eyes all used this one signal as they formed [f2].",
+ "clinical": "Changes in the SHH gene are one cause of holoprosencephaly, in which the front of the brain does not divide fully into two halves [f12].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What does Patched do when there is no SHH?",
+   "a": "It keeps Smoothened switched off [f4]."
+  },
+  {
+   "id": "r2",
+   "q": "What happens when SHH binds Patched?",
+   "a": "Patched stops blocking Smoothened, and Smoothened becomes active [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "Which proteins change gene use at the end of the SHH pathway?",
+   "a": "The GLI transcription factors [f6]."
+  }
+ ],
+ "shows_up": [
+  "E01.04.02",
+  "E12.02.02",
+  "E18.01.07",
+  "E20.07.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB5 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB5 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, mcq, order (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen, order feedback after an answer. Nothing to fix."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

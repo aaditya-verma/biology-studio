@@ -1,0 +1,359 @@
+{
+ "spec": 1,
+ "id": "E06.01.06",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "What ectoderm builds, and placodes",
+ "tier": "B",
+ "objective": {
+  "verb": "name",
+  "text": "Name the main parts of the body that come from ectoderm."
+ },
+ "body": {
+  "general": "What becomes of the embryo's top layer, the ectoderm? It mostly builds parts that meet or sense the world outside [f1]. It makes the brain, spinal cord and nerves [f2]. It makes the skin's surface, with hair and nails [f3], and the sensing linings of ear, nose and eye [f4]. It also makes skin and breast glands, the pituitary gland and tooth enamel [f5,f6]. Some parts begin as placodes, thick spots on the head [f7]. The otic placode sinks in to start the inner ear, for hearing and balance [f8,f9]. Another becomes the eye's lens [f10].",
+  "mbbs": "Ectoderm mostly gives the parts that meet or sense the outside [f1]. These are the central and peripheral nervous systems [f2] and the epidermis with hair and nails [f3]. They also include the sensory epithelium of the ear, nose and eye [f4]. Other derivatives are the subcutaneous and mammary glands [f5], the pituitary gland and tooth enamel [f6]. Placodes are thickened patches of head ectoderm; the otic and lens pairs are visible once the neural tube has shut [f7]. The otic placodes fold inward into otic vesicles, seen by days 28–30 [f8]. These form the parts for hearing and balance [f9]. In week 5 each lens forms from a lens placode that sinks below the surface [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Ectoderm mostly gives rise to the parts of the body that meet or sense the world outside.",
+   "cite": "E06.01, E06.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Ectoderm forms the central and the peripheral nervous system.",
+   "cite": "E06.01, E06.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Ectoderm forms the epidermis, the surface layer of the skin, with its hair and nails.",
+   "cite": "E06.01 · R10 ch5 p75",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The sensory epithelium of the ear, nose and eye is ectoderm.",
+   "cite": "E06.01, E06.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Glands under the skin and the mammary glands are ectoderm.",
+   "cite": "E06.01 · R10 ch5 p75",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The pituitary gland and the enamel of the teeth are ectoderm.",
+   "cite": "E06.01, E06.06 · R10 ch5 p75",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Placodes are thick patches of ectoderm. Two kinds, otic and lens, can be seen on the head once the neural tube has shut; each comes as a left–right pair.",
+   "cite": "E06.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The otic placodes fold inward and become otic vesicles, seen by days 28–30.",
+   "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS13",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R08 CS13: otic vesicle, 28–32 d"
+  },
+  {
+   "id": "f9",
+   "text": "The otic vesicle develops into the inner ear, the part needed for hearing and balance.",
+   "cite": "E06.01, E19.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Each lens starts as a lens placode that sinks below the surface; this happens in week 5.",
+   "cite": "E06.01 · R08 CS14, R08 CS15",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R08: lens pit CS14, lens vesicle CS15"
+  },
+  {
+   "id": "f11",
+   "text": "Only the surface layer of the skin is ectoderm; most of the dermis below it comes from mesoderm.",
+   "cite": "E06.02, E06.06",
+   "mark": "✔",
+   "where": "main"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.placode"
+  ],
+  "known": [
+   "E.t.ectoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The lens of the eye grows out of the brain.",
+   "right": "The lens comes from the lens placode, a thick spot of ectoderm on the surface of the head.",
+   "cite": "E06.01",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The whole skin comes from ectoderm.",
+   "right": "Only its surface layer, the epidermis, does; most of the dermis below comes from mesoderm.",
+   "cite": "E06.02, E06.06",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does the lens of the eye develop from?",
+   "options": [
+    "An outgrowth of the brain",
+    "A thick spot on the surface of the head",
+    "A block of middle-layer tissue",
+    "The lining of the gut"
+   ],
+   "answer": 1,
+   "why": "A placode on the surface of the head sinks in and forms the lens; the brain does not make it.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which of these comes from ectoderm?",
+   "options": [
+    "Tooth enamel",
+    "The lining of the gut",
+    "The kidneys",
+    "Most of the dermis, the deep skin"
+   ],
+   "answer": 0,
+   "why": "Enamel is ectoderm. Endoderm lines the gut; the kidneys and most of the dermis come from mesoderm.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "If the otic placodes never formed, what would be lost?",
+   "options": [
+    "Sight",
+    "Smell",
+    "Hearing and balance",
+    "Touch"
+   ],
+   "answer": 2,
+   "why": "The otic placode sinks in and becomes the part of the ear used for hearing and balance.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "In the adult, ectoderm is the nervous system, the epidermis with hair and nails, the sensing linings, the pituitary gland and tooth enamel [f2,f3,f4,f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is a placode?",
+   "a": "A thick spot of ectoderm on the head; one kind starts the inner ear, another the lens [f7,f9,f10]."
+  },
+  {
+   "id": "r2",
+   "q": "What does the otic (ear) placode start?",
+   "a": "The parts of the ear for hearing and balance [f8,f9]."
+  },
+  {
+   "id": "r3",
+   "q": "Which layer of the skin is ectoderm?",
+   "a": "Only the surface layer, the epidermis [f11]."
+  },
+  {
+   "id": "r4",
+   "q": "Which part of a tooth comes from ectoderm?",
+   "a": "The enamel [f6]."
+  }
+ ],
+ "shows_up": [
+  "E19.01.01",
+  "E20.01.01",
+  "E21.01.01",
+  "E17.00.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3BC G-Learn reviewer agents (round 2 full + delta on the final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Pass. q3 gloss gone; r1 refs right; new r4 stands alone and is in General. SHOULD: r2 still says 'otic (ear)', half-giving its answer; drop '(ear)'. r4 is loose: E06.01.05 teaches dentine-making cells as crest, so ectoderm too; ask 'Which hard outer layer of a tooth comes from ectoderm?'"
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3BC G-Sci reviewer agents (round 2 full + delta on the final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "All three round-2 fixes landed. E19.01 is Internal Ear; the ch 19 summary (p 359) derives the internal ear from the otic vesicle, so the tick stays. SHOULD: r4, E06.01.05 f11 gives dentine-makers to crest (itself ectoderm); 'Which hard tooth covering comes from ectoderm?' has only one answer. SHOULD: f9 'the part needed' could be 'a part needed', since the middle ear also serves hearing."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3BC G-A11y reviewer agent (final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "No page overflow, no clipped or overlapping card text or citation chips, no console errors at 360x640, 820x1180, 1440x900 at 100% and 125% light, plus 360x640 dark. Check passed 3/3 by keyboard (1440x900, focus ring seen) and by tap (360x640). No scene: Try it says Coming soon in text. No colour-only cue. App note, not failed: this title is cut to 2 lines in the Related cards row at 125% on phone and tablet; same on reviewed E08.04.01 and E08.04.02. The full title shows on the card itself."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §3 + §5 #5, #11",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 5 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 3 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 3 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 1 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

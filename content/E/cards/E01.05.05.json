@@ -1,0 +1,360 @@
+{
+ "spec": 1,
+ "id": "E01.05.05",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Notch signalling",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how Notch passes on a message."
+ },
+ "body": {
+  "general": "How can a cell signal only to its neighbour? It can keep the signal fixed on its own surface [f2]. The neighbour picks it up with a receptor called Notch [f2]. The signals, or ligands, are proteins called Jagged and Delta-like [f1]. When one attaches to Notch, Notch is cut and its inner part comes free [f4]. This piece goes straight to the nucleus, where the genes are [f5]. No chain of other molecules is needed [f5]. There, the piece switches genes on [f6]. Notch helps to form nerve cells, blood vessels and part of the heart [f7].",
+  "mbbs": "Notch is switched on by Jagged and Delta-like ligands on the next cell [f1]. Receptor and ligand both sit in cell membranes, so signalling is juxtacrine and needs contact [f2]. Mammals have four Notch receptors [f3]. Ligand binding leads to cleavage of Notch, which frees its intracellular part [f4]. No second messengers take part; the freed part enters the nucleus directly [f5]. There it binds a repressor and removes its block, so target genes are activated [f6]. Notch is important for neurons, blood vessels, somite segmentation and septation of the outflow tract [f7]. Mutations in JAG1 or NOTCH2 cause Alagille syndrome [f8]. JAG1 mutations are also linked to some cases of tetralogy of Fallot [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Notch is switched on by Jagged and Delta-like ligands on the next cell.",
+   "cite": "E01.05 · R05ns, R10 ch21 p494",
+   "mark": "⚑",
+   "where": "main",
+   "note": "D-092 (d), option 3 (owner, 14 Dec 2026)",
+   "decision": "D-092"
+  },
+  {
+   "id": "f2",
+   "text": "Notch is a receptor in the membrane of one cell. Its ligands are fixed in the membrane of the next cell, so in Langman’s account the cells have to touch.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Mammals have four Notch receptors.",
+   "cite": "E01.05 · R05ns, R10 ch21 p494, R11 ch5 p158",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "When a ligand binds, enzymes cut Notch and its inner part comes free.",
+   "cite": "E01.05 · R05nr, R10 ch21 p494, R11 ch5 p159",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The freed part goes straight to the nucleus. No second messengers, small molecules that relay a signal, are needed.",
+   "cite": "E01.05 · R05nr",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In the nucleus, the freed part lifts a block on certain genes, and these genes switch on.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Notch helps to form nerve cells, blood vessels and somites. It also helps to divide the heart’s outflow tract.",
+   "cite": "E01.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Changes in the JAG1 or NOTCH2 gene cause Alagille syndrome, which can affect the heart, liver, kidneys, eyes and skeleton.",
+   "cite": "E01.05 · R05nw, R10 ch21 p496",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Changes in JAG1 have also been linked to some cases of tetralogy of Fallot, a defect of the heart’s outflow tract.",
+   "cite": "E01.05 · R05nx",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Langman names five ligands in mammals: three Delta proteins (1 to 3) and two Jagged proteins. The five names in use now are JAG1, JAG2, DLL1, DLL3 and DLL4.",
+   "cite": "E01.05 · R05ns, R10 ch21 p494",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-092"
+  },
+  {
+   "id": "f11",
+   "text": "DLL3 is an exception. It does not switch on Notch in the next cell; it blocks Notch in its own cell. The evidence comes mostly from mice.",
+   "cite": "E01.05 · R05nt",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-092"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on contact. Langman says that the cells must touch. Larsen also says that the ligand is fixed in a cell’s membrane. It adds that the outer part can be cut off and spread to nearby cells.",
+   "cite": "E01.05 · R11 ch5 p159",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Moore says what the switched-on genes do in developing nerve tissue. They hold a cell back from specialising, while its neighbour, with less Notch signal, goes ahead.",
+   "cite": "· R10 ch21 p496",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.ligand",
+   "E.t.transcription-factors"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Like many receptors, Notch needs a chain of molecules to carry its message to the nucleus.",
+   "right": "A piece of Notch itself goes straight to the nucleus.",
+   "cite": "E01.05 · R05nr",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How does the message get from Notch to the nucleus?",
+   "options": [
+    "A piece of Notch goes there itself",
+    "A chain of molecules hands it on",
+    "The ligand carries it there",
+    "A copy of the gene carries it there"
+   ],
+   "answer": 0,
+   "why": "This route is shorter than most.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A ligand attaches to Notch, but Notch cannot be cut. What happens?",
+   "options": [
+    "The whole of Notch goes to the nucleus",
+    "The ligand goes to the nucleus instead",
+    "The message does not reach the genes",
+    "The message goes through the blood"
+   ],
+   "answer": 2,
+   "why": "The inner part cannot come free.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which signal can switch Notch on in a cell?",
+   "options": [
+    "A hormone in the blood",
+    "A protein on the next cell",
+    "A gene in the next cell",
+    "A nerve impulse from the brain"
+   ],
+   "answer": 1,
+   "why": "The sender keeps its signal on its surface.",
+   "tests": "objective"
+  }
+ ],
+ "clinical": "Changes in the JAG1 or NOTCH2 gene cause Alagille syndrome, which can affect several organs, such as the heart and liver [f8]. Changes in JAG1 are also linked to some cases of tetralogy of Fallot, a heart defect [f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What switches the Notch receptor on?",
+   "a": "Jagged and Delta-like ligands on the next cell [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What happens to Notch when a ligand binds?",
+   "a": "It is cut, and its inner part comes free [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "How does Notch’s message reach the nucleus?",
+   "a": "The freed inner part goes there directly [f5]."
+  }
+ ],
+ "shows_up": [
+  "E01.04.01",
+  "E06.02.03",
+  "E13.06.05",
+  "E13.06.07"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB5 Ch 1 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. f13 (no mark) names Moore and nothing tested needs it. No adult line: none fits a signalling route. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.general.9": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read Langman 14e PDF p26, 29, 31 and searched the whole book for Notch and lateral inhibition; Moore p494, 496; Larsen p158, 159. f13 rests on Moore alone and no taught line needs it. D-092 followed. Not checked: the drawings (figures read only as OCR text and captions), the section numbers against the index (not in the folder), and Tier 1 sources beyond their registry rows (R05nr, ns, nt, nw, nx)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: mcq, mcq, mcq (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen. Nice to have (app): the decision number D-092 breaks at its hyphen in More."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch01-molecular-regulation.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB5 Ch 1 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB5 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB5 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f13: no mark (D-174), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

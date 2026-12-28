@@ -1,0 +1,351 @@
+{
+ "spec": 1,
+ "id": "E13.06.04",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "One canal becomes two",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how the canal between atria and ventricles is divided and gets its valves."
+ },
+ "body": {
+  "general": "How does blood get from the atria, the receiving rooms, to the ventricles, the pumping rooms? At first through one canal, which opens only into the left ventricle [f1]. The canal then widens to the right, so blood reaches both ventricles [f2]. Cushions, soft swellings in the canal’s wall, grow in from opposite sides and fuse, leaving a right and a left opening [f4]. Tissue around each opening becomes a valve: flowing blood hollows it out from the ventricle side [f5]. Cords keep the valve tied to the ventricle wall [f6].",
+  "mbbs": "At first the atrioventricular canal opens only into the primitive left ventricle [f1]. It widens to the right, and near the end of week 5 blood reaches both ventricles directly [f2]. Four endocardial cushions appear around the canal at the end of week 4: dorsal, ventral and two lateral [f3]. The dorsal and ventral cushions fuse and divide the canal into right and left openings by the end of week 5 [f4]. Cushion tissue then grows around each opening [f5]. Flowing blood wears tissue away on the ventricular side, which leaves thin valve leaflets [f5]. Muscular cords still tie the leaflets to the ventricle wall [f6]. The muscle in them is replaced by dense connective tissue: these are the chordae tendineae, attached to the papillary muscles [f6]. The left (mitral) valve has two leaflets and the right (tricuspid) valve three [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "At first the atrioventricular canal opens only into the primitive left ventricle.",
+   "cite": "E13.06 · R11 ch12 p367",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The canal widens to the right. Near the end of week 5, blood reaches both ventricles directly.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Four endocardial cushions appear around the canal at the end of week 4: dorsal, ventral and two lateral.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The dorsal and ventral cushions fuse and divide the canal into right and left openings by the end of week 5.",
+   "cite": "E13.06 · R10 ch13 p293",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Cushion tissue grows around each opening. Flowing blood wears tissue away on the ventricular side, which leaves thin valve leaflets.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Cords tie the leaflets to the papillary muscles of the ventricle wall. The cords start as muscle, which is replaced by dense connective tissue (chordae tendineae).",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The left (mitral, or bicuspid) valve has two leaflets. The right (tricuspid) valve has three.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The atrial septum, the ventricular septum and the cushions together look like a cross. Doctors look for this cross, unbroken, when they scan the heart with ultrasound.",
+   "cite": "E13.06 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on when the cushions appear. Langman says at the end of week 4, but its drawing shows them at day 26. Moore says toward the end of week 4, but draws them at about day 24. Larsen’s text starts them while the heart is still looping, but its time line has them in week 5.",
+   "cite": "E13.06 Fig 13.19 · R10 ch13 p292, R10 ch13 p293, R11 ch12 p338, R11 ch12 p360",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on when they fuse. Langman and Moore have week 5. Larsen has the end of week 6.",
+   "cite": "E13.06 · R10 ch13 p293, R11 ch12 p363, R11 ch12 p365",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the valves. Langman’s text gives no dates and simply names three leaflets on the right. Larsen starts the valves between weeks 5 and 8 and completes them at about day 63. Its third right leaflet comes in month 3, and not in everyone.",
+   "cite": "E13.06 · R11 ch12 p338, R11 ch12 p369, R11 ch12 p370",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on when the canal lines up with both ventricles. Langman has the end of week 5. Larsen still shows the shift at day 36 and has it finished at day 42.",
+   "cite": "E13.06 · R11 ch12 p366",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.endocardial-cushions"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "From the start, the canal between the atria and the ventricles opens into both ventricles.",
+   "right": "In Langman and Larsen, it opens only into the left ventricle at first. It has to widen to the right before blood can reach both directly.",
+   "cite": "E13.06 · R11 ch12 p367",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "At first, where does the single canal lead?",
+   "options": [
+    "Nowhere yet: its end is closed",
+    "Only into the left ventricle",
+    "Only into the right ventricle",
+    "Straight out of the heart"
+   ],
+   "answer": 1,
+   "why": "The canal has to change before the other side gets its own way in.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What divides the canal into two openings?",
+   "options": [
+    "A ridge that grows up from the ventricles",
+    "The cords of the valves",
+    "Two cushions that meet and fuse",
+    "The canal wall folding in half"
+   ],
+   "answer": 2,
+   "why": "They grow in from opposite sides.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "How does the tissue around an opening become a valve?",
+   "options": [
+    "It grows out of the atrium wall",
+    "Cords pull it out into a thin sheet",
+    "Muscle presses it flat from the atrium side",
+    "Flowing blood hollows it out from the ventricle side"
+   ],
+   "answer": 3,
+   "why": "Only a thin flap is left, still tied to the wall.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The left opening gets the mitral valve and the right one the tricuspid valve [f4,f7].",
+ "clinical": "The walls between the heart’s rooms and the cushions together look like a cross [f8]. Ultrasound scans of the heart check that this cross is intact [f8].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which ventricle does the first canal from the atria (atrioventricular canal) open into?",
+   "a": "Only the left one [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What divides the early canal between the atria and the ventricles into two?",
+   "a": "Two cushions from opposite sides (dorsal and ventral), which fuse by the end of week 5 [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "How does the tissue around each opening between atria and ventricles become a valve?",
+   "a": "Flowing blood hollows it out from the ventricle side [f5]."
+  }
+ ],
+ "shows_up": [
+  "E13.06.01",
+  "E13.06.06",
+  "E13.06.08",
+  "E13.06.03"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 1",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB3 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. R05en and R05es read as abstract notes only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB3 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "25 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 1",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Nice-to-have: q3 right answer is the longest (52 characters against 31-43); map name 'AV canal and valves' not spelled out in the list. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology in the card text",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass, with suggestions",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail in round 2: one line too close to the book, fixed in the reviewer’s words",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "owner answers DSK.q-CB3FUS (guard: no wrong option may be Moore’s or Larsen’s version): q1 and m1 changed",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 1"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass on the changed lines, after fixes",
+   "by": "Research librarian · CB3 chat 1 G-Sci reviewer agent (owner guard)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass on the changed lines, after fixes",
+   "by": "Learning designer · CB3 chat 1 G-Learn reviewer agent (owner guard)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  }
+ ]
+}

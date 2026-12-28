@@ -39,6 +39,108 @@
    "version": 2
   },
   {
+   "id": "E01.00.01",
+   "title": "How DNA is packed",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.01.01",
+   "title": "The parts of a gene",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.01.02",
+   "title": "Transcription factors",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.01.03",
+   "title": "Enhancers",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.02.01",
+   "title": "Alternative splicing",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.02.02",
+   "title": "DNA methylation and imprinting",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.03.01",
+   "title": "Induction",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.03.02",
+   "title": "Epithelium and mesenchyme",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.04.01",
+   "title": "How cells signal to each other",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.04.02",
+   "title": "Morphogens",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.05.01",
+   "title": "The sonic hedgehog (SHH) pathway",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.05.02",
+   "title": "WNT signalling",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.05.03",
+   "title": "TGF-β and BMP signals",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.05.04",
+   "title": "FGF signalling",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E01.05.05",
+   "title": "Notch signalling",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.00.01",
+   "title": "Prechordal plate",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.00.02",
+   "title": "Oropharyngeal and cloacal membranes",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
    "id": "E05.01.01",
    "title": "Gastrulation in one picture",
    "status": "reviewed",
@@ -69,14 +171,80 @@
    "version": 1
   },
   {
+   "id": "E05.02.02",
+   "title": "The neurenteric canal",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.03.01",
+   "title": "Setting the body axes",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.03.02",
+   "title": "Left–right signals",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.03.03",
+   "title": "The node as organizer",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
    "id": "E05.04.01",
    "title": "What each layer builds",
    "status": "reviewed",
    "version": 1
   },
   {
+   "id": "E05.04.02",
+   "title": "Where a cell goes in decides its mesoderm",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
    "id": "E05.05.01",
    "title": "The disc becomes a pear",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.05.02",
+   "title": "When gastrulation goes wrong",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.05.03",
+   "title": "Sacrococcygeal teratoma",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.05.04",
+   "title": "Situs inversus and heterotaxy",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.06.01",
+   "title": "From primary to tertiary villi",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.06.02",
+   "title": "The outer cell shell, stem villi and free villi",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E05.06.03",
+   "title": "How blood comes to flow in the villi",
    "status": "reviewed",
    "version": 1
   },
@@ -111,6 +279,24 @@
    "version": 1
   },
   {
+   "id": "E06.01.05",
+   "title": "What neural crest cells build",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E06.01.06",
+   "title": "What ectoderm builds, and placodes",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E06.01.07",
+   "title": "When the neural tube stays open",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
    "id": "E06.02.01",
    "title": "Three strips of mesoderm",
    "status": "reviewed",
@@ -141,6 +327,18 @@
    "version": 1
   },
   {
+   "id": "E06.02.07",
+   "title": "Two ways to make a blood vessel",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E06.02.08",
+   "title": "Where blood is made before birth",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
    "id": "E06.03.01",
    "title": "Body folding",
    "status": "reviewed",
@@ -155,6 +353,12 @@
   {
    "id": "E06.03.03",
    "title": "What endoderm builds",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E06.04.01",
+   "title": "Hox genes: an address for each body level",
    "status": "reviewed",
    "version": 1
   },
@@ -183,8 +387,32 @@
    "version": 1
   },
   {
+   "id": "E07.03.02",
+   "title": "When the front body wall stays open",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E07.04.01",
+   "title": "Septum transversum",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E07.04.02",
+   "title": "A separate room for the heart",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
    "id": "E07.05.01",
    "title": "Diaphragm and its parts",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E07.05.02",
+   "title": "Congenital diaphragmatic hernia",
    "status": "reviewed",
    "version": 1
   },
@@ -215,6 +443,102 @@
   {
    "id": "E08.05.01",
    "title": "How the umbilical cord forms",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.00.01",
+   "title": "The heart’s early start",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.01.01",
+   "title": "Where the heart begins",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.02.01",
+   "title": "From horseshoe to heart tube",
+   "status": "draft",
+   "version": 1
+  },
+  {
+   "id": "E13.02.02",
+   "title": "The parts of the heart tube",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.03.01",
+   "title": "How the heart bends",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.06.01",
+   "title": "Building walls inside the heart",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.06.02",
+   "title": "The wall between the atria",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.06.03",
+   "title": "Holes in the atrial wall",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.06.04",
+   "title": "One canal becomes two",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.06.05",
+   "title": "One outflow, two great arteries",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.06.06",
+   "title": "The wall between the ventricles",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.06.07",
+   "title": "Ventricular septal defect, tetralogy and transposition",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.08.01",
+   "title": "From arch arteries to adult arteries",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.08.04",
+   "title": "Where the great veins come from",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.08.06",
+   "title": "Blood flow before birth",
+   "status": "reviewed",
+   "version": 1
+  },
+  {
+   "id": "E13.08.07",
+   "title": "What changes at birth",
    "status": "reviewed",
    "version": 1
   }

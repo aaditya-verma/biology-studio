@@ -1,0 +1,346 @@
+{
+ "spec": 1,
+ "id": "E06.02.08",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Where blood is made before birth",
+ "tier": "B",
+ "objective": {
+  "verb": "order",
+  "text": "Order the places where blood is made before birth."
+ },
+ "body": {
+  "general": "Where is blood made before there is working bone marrow? It starts in week 3 in blood islands, cell clusters around the yolk sac, a sac below the embryo [f1]. Those cells are short-lived [f2]. Lasting blood stem cells, which keep making new blood, arise inside the embryo, beside its main artery, the aorta [f3]. They settle in the liver [f4], the main blood-maker from about month 2 to month 7 [f5]. In month 7 stem cells move on to the bone marrow [f6]. The liver then stops making blood [f7].",
+  "mbbs": "Blood formation starts in week 3 in the blood islands of the yolk sac wall [f1], but this population is transitory [f2]. Definitive haematopoietic stem cells come from inside the embryo, from mesoderm beside the aorta [f3]. This is the aorta–gonad–mesonephros (AGM) region [f3]. From about month 2 to month 7 most blood is made in the liver [f5], which AGM stem cells have settled [f4]. In month 7, liver stem cells seed the bone marrow [f6]. Once marrow, the definitive site, has taken over, blood formation in the liver ends [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Blood cells first appear in week 3, in blood islands around the yolk sac.",
+   "cite": "E06.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The blood cells made in the yolk sac are short-lived.",
+   "cite": "E06.02, E06.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Definitive blood stem cells arise in mesoderm around the aorta, in the aorta–gonad–mesonephros (AGM) region.",
+   "cite": "E06.02 · R05o",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05o: human embryos"
+  },
+  {
+   "id": "f4",
+   "text": "Stem cells from the AGM region settle in the liver.",
+   "cite": "E06.02 · R11 ch13 p390",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The liver is the main blood-forming organ from about month 2 to month 7.",
+   "cite": "E06.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In month 7, stem cells leave the liver and settle in the bone marrow.",
+   "cite": "E06.02 · R05p",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-039",
+   "note": "book months count from fertilization; f8 uses weeks of pregnancy"
+  },
+  {
+   "id": "f7",
+   "text": "Bone marrow is the definitive blood-forming tissue; once it takes over, the liver stops forming blood.",
+   "cite": "E06.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "⚑ Newer evidence (D-039): blood-forming spots were seen in human long-bone marrow much earlier, from about 10.5–15 weeks of pregnancy (about 2 weeks less after fertilization).",
+   "cite": "E06.02 · R05p",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-039"
+  },
+  {
+   "id": "f9",
+   "text": "Human study: blood stem cells appeared first in the aorta region and only later in the yolk sac, liver and placenta.",
+   "cite": "· R05o",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.yolk-sac",
+   "E.t.mesoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Blood stem cells come from the yolk sac.",
+   "right": "The yolk sac makes the first, short-lived blood cells; lasting stem cells arise around the aorta.",
+   "cite": "E06.02 · R05o",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "order",
+   "prompt": "Put these blood-making places in order, earliest first.",
+   "options": [
+    "Around the yolk sac",
+    "Beside the aorta",
+    "The liver",
+    "The bone marrow"
+   ],
+   "why": "It starts outside the embryo, moves to the aorta region, then the liver, and ends in the bone marrow.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where do the lasting blood stem cells first arise?",
+   "options": [
+    "Around the aorta",
+    "Around the yolk sac",
+    "In the bone marrow"
+   ],
+   "answer": 0,
+   "why": "The yolk sac makes only short-lived cells. The lasting stem cells arise beside the aorta, then move.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In month 5, which organ makes most of the blood?",
+   "options": [
+    "The bone marrow",
+    "The yolk sac",
+    "The liver",
+    "The kidney"
+   ],
+   "answer": 2,
+   "why": "From about month 2 to month 7 the liver has the main role.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "In the adult, blood is made in the bone marrow [f7].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where are the first blood cells made?",
+   "a": "In blood islands around the yolk sac [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Where do the lasting blood stem cells arise?",
+   "a": "Beside the aorta, the embryo's main artery [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which organ makes most of the blood from month 2 to month 7?",
+   "a": "The liver [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "Which tissue is the lasting home of blood-making?",
+   "a": "The bone marrow [f7]."
+  }
+ ],
+ "shows_up": [
+  "E15.04.05",
+  "E06.03.03"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3B + C3C cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. Changed line 'a sac below the embryo' explains yolk sac enough. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent A",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "adult": "ok"
+   },
+   "notes": "Read whole card against Langman 14e printed pp 85-86 and 89 (E06.02, E06.03), Larsen ch13 pp 389-390, D-039 (d1), and the PubMed abstracts of R05o (doi 10.1084/jem.20111688) and R05p (PMID 8639768). 'A sac below the embryo' is right (ventral yolk sac). Not checked: full texts of R05o and R05p; figure artwork; the owner approval itself."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 4",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at both full renders (light, dark; 360 px, 125 %) and read the card JSON. Nothing cut, overlapping or pushed off the side by the card; the floating back button and bars were ignored as capture effects. No image or 3D; marks have shapes, and answer verdicts have words. Checks: order, mcq, mcq (option buttons; up and down buttons for order). Not checked: live keyboard, touch or screen-reader use (input judged from question types and the visible buttons), spoken labels of marks and arrows, the first body lines hidden behind the bar or header in the capture (read in JSON), the folded fact list, open Remember answers, the result screen, order feedback after an answer. Nice to have: f8 text starts with a flag and D-039 that the app also prints after the cite."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §3 + §5 #7 (D-039 d: book answer on the card)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail — 3 fix line(s)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail — 4 fix line(s)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes: wording further from the book, marks and cites, terms explained at General, Check order and options",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-2 fixes and small wording changes (see README)",
+   "by": "Lead scientist · Bio · Content · C3B + C3C cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (delta on the final text)",
+   "by": "Learning designer · C3BC G-Learn reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (delta on the final text)",
+   "by": "Research librarian · C3BC G-Sci reviewer agent (delta)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3BC G-A11y reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "General: \"small\" dropped (XR11B2.q3 = A), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent A"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 4"
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "spec": 1,
+ "id": "E13.06.06",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The wall between the ventricles",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how the wall between the ventricles is built and finished."
+ },
+ "body": {
+  "general": "What keeps the ventricles, the heart’s two pumping rooms, apart? Late in week 4 both widen [f1]. Their inner sides merge into a thick wall of muscle [f2]. The muscle stops short of the top, so blood can still pass between the rooms [f3]. Three pieces of tissue close this gap [f4]. One is a cushion, a soft swelling; the others are the ridges that divide the outflow, the tube leaving the heart [f4]. The gap is shut by the end of week 7 [f5]. This last part is thin, like a sheet [f6].",
+  "mbbs": "Late in week 4 the ventricles start to widen: muscle is added outside, while pockets and ridges (trabeculae) form inside [f1]. Their medial walls meet and merge into the muscular interventricular septum [f2]. Between its upper edge and the fused endocardial cushions a gap remains, the interventricular foramen [f3]. The gap gets smaller as the conus septum is completed [f7]. Tissue from an endocardial cushion and the right and left conus ridges then closes it [f4]. It is closed by the end of week 7 [f5]. The tissue that closes it is the thin, membranous part of the septum [f6]. Now the left ventricle opens only into the aorta and the right only into the pulmonary trunk [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Late in week 4 the ventricles start to widen. Muscle is added outside, while pockets and ridges (trabeculae) form inside.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The inner (medial) walls of the two ventricles meet and merge into the muscular part of the septum.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "A gap, the interventricular foramen, remains between the edge of the muscle wall and the fused cushions. Blood can pass between the ventricles there.",
+   "cite": "E13.06 · R10 ch13 p298",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Tissue from an endocardial cushion and from the right and left outflow (conus) ridges closes the gap.",
+   "cite": "E13.06 Fig 13.27, E13.09 · R10 ch13 p298",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The gap is closed by the end of week 7.",
+   "cite": "E13.06 Fig 13.27 · R05en, R10 ch13 p298",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The part that closes the gap is thin and membranous; the rest of the wall is thick muscle.",
+   "cite": "E13.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The gap shrinks as the conus septum is completed.",
+   "cite": "E13.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Once the wall is complete, the left ventricle opens into the aorta and the right ventricle into the pulmonary trunk.",
+   "cite": "E13.06, E13.06 Fig 13.29 · R10 ch13 p298",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "If these parts do not fuse, the gap stays open: a ventricular septal defect.",
+   "cite": "E13.09 · R11 ch12 p371",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on the muscle wall. In Langman and Larsen, the walls of the two widening rooms come together. Moore describes a ridge on the floor of the ventricle that first gains height as the rooms widen, and later grows by itself.",
+   "cite": "E13.06 · R10 ch13 p298, R11 ch12 p368",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on when the gap closes. Langman and Moore have the end of week 7. Larsen’s text has the last part form between weeks 5 and 8. Its time line puts this after week 7, and a drawing’s caption by week 9.",
+   "cite": "E13.06 Fig 13.27 · R10 ch13 p298, R11 ch12 p338, R11 ch12 p371, R11 ch12 p373",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Moore says that neural crest cells also help to form the membranous part. Langman does not mention them there.",
+   "cite": "· R10 ch13 p298",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.endocardial-cushions",
+   "E.t.conus-cordis"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The wall between the ventricles is thick muscle from bottom to top.",
+   "right": "Only the lower, larger part is thick muscle. The last part is thin. It is made by a cushion and the two outflow ridges, which close the gap above the muscle.",
+   "cite": "E13.06, E13.09",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "The muscle wall has formed, but the gap above it is still open. What does this gap let blood do?",
+   "options": [
+    "Pass from one ventricle to the other",
+    "Flow back into the body’s veins",
+    "Leak out around the heart",
+    "Skip the heart altogether"
+   ],
+   "answer": 0,
+   "why": "The two pumping rooms are not yet fully apart.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What closes the gap above the muscle wall?",
+   "options": [
+    "The outer wall of the heart",
+    "A clot of hardened blood",
+    "A cushion and the outflow ridges",
+    "The flaps of the heart valves"
+   ],
+   "answer": 2,
+   "why": "These parts lie right beside the gap.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What is the last part of the finished wall like?",
+   "options": [
+    "Thick, like the rest",
+    "Hard, like a bone",
+    "Folded, like a valve",
+    "Thin, like a sheet"
+   ],
+   "answer": 3,
+   "why": "It is made of different tissue from the part below it.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "adult": "In the adult heart, this wall still has a thick muscular part and a thin membranous part [f2,f6].",
+ "clinical": "If these parts do not fuse, a hole stays in the wall: a ventricular septal defect [f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What forms the thick lower part of the wall between the ventricles?",
+   "a": "The inner sides of the two growing ventricles, which meet and merge [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What closes the gap above the muscle wall between the ventricles?",
+   "a": "Tissue from a cushion and the two outflow ridges [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "By when is the wall between the ventricles complete?",
+   "a": "By the end of week 7 [f5]."
+  }
+ ],
+ "shows_up": [
+  "E13.06.07",
+  "E13.06.05",
+  "E13.06.04",
+  "E13.06.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB3 Ch 13 cards, chat 2",
+  "date": "25 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K1 G-Learn reviewer agent",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. f12 (no mark) names Moore and nothing tested needs it. No wrong option is Moore's or Larsen's version. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K1 G-Sci reviewer agent B",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read Langman 14e PDF p218-221, 239-240, 404; Moore p298; Larsen p338, 368, 371, 373. f12 rests on Moore alone and no taught line needs it. Not checked: the drawings (figures read only as OCR text and captions), the section numbers against the index (not in the folder), and Tier 1 sources beyond their registry rows (R05en)."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K1 G-A11y reviewer agent 2",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "notes": "Looked at: both renders (light and dark, 360 px, 125 % text): whole card at General with More open, the MBBS text, every Check question before an answer and every mcq after one; and the card JSON (title, body, facts, checks, misconceptions, remember). Every control seen is a labelled button; right and wrong carry a tick or cross, a word and a solid or dashed border. No image, 3D or drill on this card. Not seen: the folded list 'Each fact with its source' and the folded Remember answers (their text was read in the JSON only), the body lines under the floating bars, the result screen. Not tested: live keyboard, touch or a screen reader (judged from the question types and the visible controls). Flag, not blocking: in q1 and q2 the right option is the longest and the only one on two lines."
+  }
+ },
+ "log": [
+  {
+   "date": "25 Dec 2026",
+   "ev": "drafted from research/dossiers/ch13-cardiovascular.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci fail: fix lines, no wrong biology flagged",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB3 Ch 13 cards, chat 2"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB3 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "25 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB3 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "f12: no mark (D-174), passes cleared",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · K1 G-Learn reviewer agent"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · K1 G-Sci reviewer agent B"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · K1 G-A11y reviewer agent 2"
+  }
+ ]
+}

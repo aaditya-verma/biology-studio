@@ -403,7 +403,7 @@ def _check(W, B, stem, old, E, Wn):
             E("E-fact", at, f"card {cid} is not reviewed")
         if x.get("mark") == "≈":
             E("E-fact", at, f"{ref} is ≈ (not cited yet)")
-        deep = x.get("mark") == "✚" or fact_text(x).startswith("Tier D") or W["tier"].get(cid) == "D"
+        deep = x.get("mark", "") in ("✚", None) or fact_text(x).startswith("Tier D") or W["tier"].get(cid) == "D"
         if deep and not at.endswith(" more"):
             E("E-more", at, f"{ref} is beyond the book or Tier D: it belongs in the stop's more list")
         miss = missing_words(label, fact_text(x))

@@ -1,0 +1,362 @@
+{
+ "spec": 1,
+ "id": "E05.05.04",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Situs inversus and heterotaxy",
+ "tier": "C",
+ "objective": {
+  "verb": "distinguish",
+  "text": "Distinguish situs inversus from heterotaxy by how the organs lie and by the risk of other defects."
+ },
+ "body": {
+  "general": "What if the body's left and right are swapped? This can happen when the embryo's left–right plan is not set up properly [f15]. In situs inversus every organ is on the opposite side, like a full mirror image [f2]. Other defects are not much more common [f3]. In heterotaxy the plan is mixed: some organs are swapped, or both sides look alike [f4]. This is far more serious: about 9 in 10 people with it have complex heart defects [f5].",
+  "mbbs": "Normal organ position is situs solitus [f1]. In situs inversus all organs are reversed as a mirror image [f2]. The risk of other defects is low, with a slightly raised risk of heart defects [f3]. About 20% also have bronchiectasis (widened, damaged airways) and chronic sinusitis from abnormal cilia: Kartagener syndrome [f6]. In heterotaxy (situs ambiguus) one or more organs are reversed, or the two sides are alike (isomerism) [f4]. Left-sided bilaterality brings polysplenia (several spleens); right-sided brings asplenia or a small spleen [f7]. About 90% have complex congenital heart defects, and the risk of midline defects is high [f5,f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Situs solitus is the normal arrangement of the internal organs.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "In situs inversus all the organs are reversed, as in a mirror image.",
+   "cite": "E05.05 CC · R11 ch12 p353",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Situs inversus carries little extra risk of other defects, though heart defects are slightly more likely.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f15",
+   "text": "These conditions arise when the left–right axis is not set up properly.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "In heterotaxy (situs ambiguus) one or more organs are reversed, or the two sides of the body are alike (isomerism).",
+   "cite": "E05.05 CC · R11 ch12 p353",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Most people with heterotaxy have complex heart defects; the book puts it at about 90%.",
+   "cite": "E05.05 CC · R05j",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05j: laterality defects are mostly associated with complex CHD; the 90% figure itself is the book's"
+  },
+  {
+   "id": "f6",
+   "text": "About 20% of people with complete situs inversus also have damaged airways and chronic sinusitis from abnormal cilia: Kartagener syndrome.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In heterotaxy with two left sides there are several spleens; with two right sides the spleen is missing or small.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Midline defects are also much more likely in heterotaxy, for example cleft palate, anal atresia and neural tube defects.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The children of people with situs inversus have a higher risk of laterality defects and of severe heart defects.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Langman links SSRI antidepressants taken in pregnancy, which act on serotonin, with a higher risk of heart defects in the baby.",
+   "cite": "E05.05 CC · R05k",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-030"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ Newer evidence (D-030): among about 950,000 pregnancies, SSRIs gave no substantial rise in heart defects after adjustment.",
+   "cite": "E05.05 CC · R05k",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-030"
+  },
+  {
+   "id": "f12",
+   "text": "The book also links SSRIs with other birth defects.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "more",
+   "note": "book only; not checked against Tier 1 (D-030 c)"
+  },
+  {
+   "id": "f13",
+   "text": "One inherited form of heterotaxy is X-linked: it comes from mutations in the gene ZIC3.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "A Texas registry of about 3 million births found heterotaxy in about 1.2 of every 10,000 live births.",
+   "cite": "· R05eu",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.situs-inversus",
+   "E.t.laterality-sequences-heterotaxy"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Situs inversus always means serious heart disease.",
+   "right": "Its heart-defect risk is only slightly raised; heterotaxy is the one with frequent complex heart defects.",
+   "cite": "E05.05 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Heterotaxy is another name for situs inversus.",
+   "right": "Situs inversus reverses every organ; in heterotaxy the arrangement is mixed or the two sides are alike.",
+   "cite": "E05.05 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A scan shows the heart on the right, the stomach on the left and two right lungs. What is this?",
+   "options": [
+    "Situs inversus",
+    "Heterotaxy",
+    "Situs solitus"
+   ],
+   "answer": 1,
+   "why": "The heart is on the unusual side, the stomach is on its usual side and the two lungs match: a mixed plan, not a full mirror image.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which finding carries the higher risk of a complex heart defect?",
+   "options": [
+    "All organs reversed as a mirror image",
+    "Some organs reversed and others not",
+    "Both carry the same high risk"
+   ],
+   "answer": 1,
+   "why": "A full mirror image raises the risk only slightly; about 90% of people with a mixed arrangement have complex heart defects.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is situs inversus?",
+   "a": "All the organs reversed, as in a mirror image [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "How does heterotaxy differ from situs inversus?",
+   "a": "Only some organs are reversed, or the two sides are alike [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "How common are complex heart defects in heterotaxy?",
+   "a": "About 90% of people with it have them [f5]."
+  }
+ ],
+ "clinical": "The children of someone with situs inversus have a higher risk of left–right defects and severe heart defects [f9]. Langman links SSRIs (selective serotonin reuptake inhibitors, a type of antidepressant) taken in pregnancy with heart defects in the baby [f10]. Newer evidence: among about 950,000 pregnancies there was no substantial rise once other risks were allowed for [f11].",
+ "shows_up": [
+  "E13.03.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · C3A cards draft",
+  "date": "22 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "C3A G-Learn reviewer agent (round 2 + delta)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "shows_up": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Delta: clinical re-judged: plainer, ok at General. Its f10 wording 'taken in pregnancy' and 'in the baby' is a small science wording for G-Sci. SHOULD: f10 clause order -> 'Langman links SSRI antidepressants, which act on serotonin, taken in pregnancy with a higher risk of heart defects in the baby.' All else unchanged from round 2."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "C3A G-Sci reviewer agent (round 2 + delta)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f15": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Delta: changed lines f10 and clinical are ok. Exposure in pregnancy and risk to the baby match the CC box; 'once other risks were allowed for' is a fair plain form of R05k's adjusted result; f11 in clinical stays allowed. All other lines unchanged. SHOULD: f10 word order, 'Langman links SSRI antidepressants, which act on serotonin, with a higher risk of heart defects in the baby when taken in pregnancy.'"
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "C3A G-A11y reviewer agent (delta on final text)",
+   "date": "22 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Final text. No card layout findings, no console errors; keyboard-only Check passed at 1440x900; tap/click Check worked at all 3 sizes. No scene or image; 'Coming soon' shown in words. No colour-only or picture-only cue. SSRI is now expanded in the Clinical link."
+  }
+ },
+ "log": [
+  {
+   "date": "22 Dec 2026",
+   "ev": "drafted from research/dossiers/ch05-gastrulation.md §1 + §3 (C3A, not committed: held until after GATE)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci fail (round 1)",
+   "by": "Research librarian · C3A G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn fail (round 1)",
+   "by": "Learning designer · C3A G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (round 1 text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "round-1 fixes applied; passes cleared (G-A11y)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci + G-Learn pass (round 2); then small wording edits, passes cleared",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Sci pass (round 2 + delta)",
+   "by": "Research librarian · C3A G-Sci reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-Learn pass (round 2 + delta)",
+   "by": "Learning designer · C3A G-Learn reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "G-A11y pass (final text)",
+   "by": "QA & accessibility · C3A G-A11y reviewer agent"
+  },
+  {
+   "date": "22 Dec 2026",
+   "ev": "status stays draft; held uncommitted until after GATE (owner, 22 Dec 2026)",
+   "by": "Lead scientist · Bio · Content · C3A cards draft"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Content · K1 cards commit"
+  }
+ ]
+}

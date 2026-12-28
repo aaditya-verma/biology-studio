@@ -15,10 +15,10 @@
 
 | Id | Concept | Tier | Thr | Imp | Days | Layer | System | Needs | Unlocks | AN | Mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| E00.01.01 | Axes & planes | A | F | core |  | none | ori |  | 223 |  | ✔ |
+| E00.01.01 | Axes & planes | A | F | core |  | none | ori |  | 226 |  | ✔ |
 | E00.01.02 | Days, weeks & Carnegie stages | A | T | core |  | none | ori |  | 2 | AN76.1, AN76.2 | ⚑ |
 | E00.01.03 | Scale | A | T | core |  | none | ori |  |  |  | ✔✔ |
-| E00.01.04 | Colour key | A | G | core |  | none | ori |  | 226 |  | ✔ |
+| E00.01.04 | Colour key | A | G | core |  | none | ori |  | 243 |  | ✔ |
 | E00.01.05 | Reading a section | A | F | core |  | none | ori | E00.01.01, E00.01.04 |  |  | ✔ |
 | E00.01.06 | How to use the app | A |  | s |  | none | ori |  |  |  | ✔ |
 
@@ -44,7 +44,7 @@
 | E01.05.04 | FGFs and receptor tyrosine kinases | D | M | s |  | none | mol | E01.04.01 | 2 | PY1.3 | ✔ |
 | E01.05.05 | Notch signalling | D | M | d |  | none | mol | E01.04.01 | 1 | PY1.3 | ⚑ |
 
-*Misconceptions to refute (cited in the chapter dossier):* E01.02.02 — “Imprinting changes the DNA sequence.” · E01.03.01 — “Induction is a one-way, one-off signal (most are reciprocal and repeated).”
+*Misconceptions to refute (cited in the chapter dossier):* E01.00.01 — “Packing DNA only saves space.” · E01.01.01 — “Introns are never copied into RNA.” · E01.01.02 — “A transcription factor can only turn genes on.” · E01.01.03 — “An enhancer must sit right beside its gene.” · E01.02.01 — “One gene always makes one protein.” · E01.02.02 — “Imprinting changes the DNA sequence.” · E01.03.01 — “Induction is a one-way, one-off signal (most are reciprocal and repeated).” · E01.03.02 — “Only the epithelium sends signals; the mesenchyme just follows.” · E01.04.01 — “Paracrine signals reach their target through the blood.” · E01.04.02 — “Any signal between cells is a morphogen.” · E01.05.01 — “SHH switches Smoothened on directly.” · E01.05.02 — “A tissue can only get longer by making more cells.” · E01.05.03 — “BMPs only make bone.” · E01.05.04 — “The signal alone decides what a cell will do.” · E01.05.05 — “Like many receptors, Notch needs a chain of molecules to carry its message to the nucleus.”
 
 ## E02 — Gametogenesis: Conversion of Germ Cells into Male and Female Gametes · pp 14–33 · 13 concepts
 
@@ -112,10 +112,10 @@
 
 | Id | Concept | Tier | Thr | Imp | Days | Layer | System | Needs | Unlocks | AN | Mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| E05.00.01 | Prechordal plate | B | F | x | 14–18 | endo | early | E04.01.01 | 2 | AN78.4 | ✔ |
+| E05.00.01 | Prechordal plate | B | F | x | 14–18 | meso | early | E04.01.01, E05.01.02 | 2 | AN78.4 | ✔ |
 | E05.00.02 | Oropharyngeal and cloacal membranes | B | F | x | 14–21 | multi | early | E05.00.01 | 1 | AN79.1 | ✔ |
-| E05.01.01 | Gastrulation in one picture | A | GF | core | 15–21 | multi | early | E04.01.01, E00.01.04 | 224 | AN79.1 | ✔ |
-| E05.01.02 | Primitive streak | A | TF | core | 15–28 | multi | early | E05.01.01, E00.01.01 | 221 | AN79.1 | ✔ |
+| E05.01.01 | Gastrulation in one picture | A | GF | core | 15–21 | multi | early | E04.01.01, E00.01.04 | 227 | AN79.1 | ✔ |
+| E05.01.02 | Primitive streak | A | TF | core | 15–28 | multi | early | E05.01.01, E00.01.01 | 224 | AN79.1 | ✔ |
 | E05.01.03 | Cells move in | A | GF | core | 15–21 | meso | early | E05.01.02 | 215 | AN79.1 | ✔ |
 | E05.01.04 | Three germ layers from the epiblast | A | G | core | 16–21 | multi | early | E05.01.03 | 9 | AN79.1 | ✔ |
 | E05.02.01 | Notochord | A | F | core | 17–21 | meso | early | E05.01.03 | 84 | AN79.2, AN79.5 | ⚑ |
@@ -129,11 +129,11 @@
 | E05.05.02 | When gastrulation goes wrong | C | C | x | 15–21 | meso | defects | E05.01.01 |  | AN79.5, AN79.6 | ✔ |
 | E05.05.03 | Sacrococcygeal teratoma | C | C | x |  | multi | defects | E05.01.02 |  | AN79.5 | ⚑ |
 | E05.05.04 | Situs inversus and laterality defects | C | C | x |  | multi | defects | E05.03.02 | 1 | AN79.5 | ⚑ |
-| E05.06.01 | Secondary and tertiary villi | B | T | x | 15–21 | extra | plac | E04.04.01 | 13 | AN78.2, AN80.3 | ✔ |
+| E05.06.01 | Secondary and tertiary villi | B | T | x | 15–21 | extra | plac | E04.04.01, E00.01.04 | 13 | AN78.2, AN80.3 | ✔ |
 | E05.06.02 | Cytotrophoblast shell; stem and free villi | B |  | s | 15–21 | extra | plac | E05.06.01 |  | AN80.3 | ✔ |
 | E05.06.03 | Villi join the embryo's circulation | B | T | s | 19–22 | extra | plac | E05.06.01 |  | AN80.3 | ✔ |
 
-*Misconceptions to refute (cited in the chapter dossier):* E05.01.02 — “The primitive streak is permanent (it shrinks and vanishes).” · E05.01.03 — “The hypoblast becomes the endoderm (epiblast cells replace it).” · E05.01.04 — “Mesoderm comes from the hypoblast.” · E05.02.01 — “The notochord becomes the vertebral column.”
+*Misconceptions to refute (cited in the chapter dossier):* E05.01.02 — “The primitive streak is permanent (it shrinks and vanishes).” · E05.01.03 — “The hypoblast becomes the endoderm (epiblast cells replace it).” · E05.01.04 — “Mesoderm comes from the hypoblast.” · E05.02.01 — “The notochord becomes the vertebral column.” · E05.02.02 — “The neurenteric canal becomes the canal inside the spinal cord.” · “An open canal through the embryo's disc is a birth defect.” · E05.03.03 — “The node is called the organizer because all organs grow out of it.” · “Without the node's blockers, mesoderm would still become notochord.” · E05.06.02 — “The lining of the uterus makes the outer cell shell.” · “Every villus is fixed to the lining of the uterus.” · E05.06.03 — “The vessels of the villi grow in from the embryo.” · “The mother's heartbeat pushes the blood through the vessels of the villi.”
 
 ## E06 — Third to Eighth Weeks: The Embryonic Period · pp 72–95 · 23 concepts
 
@@ -141,11 +141,11 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | E06.00.01 | Embryonic period: weeks 3–8 | A | TC | core | 15–56 | multi | early | E05.01.04 | 7 | AN79.5, AN79.6 | ✔ |
 | E06.01.01 | Neural induction and neural plate | A | G | core | 18–19 | ecto | cns | E05.03.03, E05.02.01 | 77 | AN79.3 | ✔ |
-| E06.01.02 | Neurulation | A | F | core | 19–28 | ecto | cns | E06.01.01 | 73 | AN79.3 | ✔ |
+| E06.01.02 | Neurulation | A | F | core | 19–28 | ecto | cns | E06.01.01 | 76 | AN79.3 | ✔ |
 | E06.01.03 | Neuropores close | A | T | x | 25–28 | ecto | cns | E06.01.02 | 2 | AN79.3 | ✔ |
 | E06.01.04 | Neural crest cells | A | G | core | 19–28 | crest | cns | E06.01.02 | 46 | AN79.3 | ✔ |
 | E06.01.05 | Neural crest derivatives | B | GA | x |  | crest | cns | E06.01.04 | 10 | AN79.3 | ✔ |
-| E06.01.06 | Ectoderm derivatives and placodes | B | GA | x |  | ecto | cns | E06.01.01 | 18 |  | ✔ |
+| E06.01.06 | Ectoderm derivatives and placodes | B | GA | x |  | ecto | cns | E06.01.01, E06.01.02 | 18 |  | ✔ |
 | E06.01.07 | Neural tube defects | C | C | x | 25–28 | ecto | defects | E06.01.03 | 1 | AN79.5, AN79.6 | ✔ |
 | E06.02.01 | Paraxial, intermediate and lateral plate mesoderm | A | G | core | 17–21 | meso | early | E05.04.02 | 154 | AN79.4 | ✔ |
 | E06.02.02 | Somites | A | TG | core | 20–35 | meso | msk | E06.02.01 | 59 | AN79.4 | ⚑ |
@@ -170,11 +170,11 @@
 | Id | Concept | Tier | Thr | Imp | Days | Layer | System | Needs | Unlocks | AN | Mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | E07.01.01 | Body plan after folding | A | F | core | 22–28 | multi | cav | E06.03.01, E06.01.02 |  | AN52.6 | ✔ |
-| E07.02.01 | Intraembryonic body cavity | A | FG | core | 19–28 | meso | cav | E06.02.06 | 5 | AN79.4 | ✔ |
-| E07.02.02 | Somatopleure vs splanchnopleure | A | G | x | 19–28 | meso | cav | E07.02.01 | 4 | AN79.4 | ✔ |
-| E07.03.01 | Serous membranes and mesenteries | A | A | core | 22–35 | meso | cav | E07.02.02 | 3 | AN79.4, AN25.2 | ✔ |
+| E07.02.01 | Intraembryonic body cavity | A | FG | core | 19–28 | meso | cav | E06.02.06 | 13 | AN79.4 | ✔ |
+| E07.02.02 | Somatopleure vs splanchnopleure | A | G | x | 19–28 | meso | cav | E07.02.01 | 12 | AN79.4 | ✔ |
+| E07.03.01 | Serous membranes and mesenteries | A | A | core | 22–35 | meso | cav | E07.02.02 | 11 | AN79.4, AN25.2 | ✔ |
 | E07.03.02 | Body wall defects | C | C | x |  | multi | defects | E06.03.01 |  | AN52.4, AN79.5, AN79.6 | ⚑ |
-| E07.04.01 | Septum transversum | B | F | x | 22–28 | meso | cav | E06.03.01 | 7 | AN52.5 | ✔ |
+| E07.04.01 | Septum transversum | B | F | x | 22–28 | meso | cav | E06.03.01, E07.03.01 | 7 | AN52.5 | ✔ |
 | E07.04.02 | Separating pleural from pericardial cavities | B | F | x | 28–49 | meso | cav | E07.04.01 | 3 | AN25.2 | ✔ |
 | E07.05.01 | Diaphragm and its parts | A | FA | core | 28–56 | meso | cav | E07.04.01, E07.04.02 | 1 | AN52.5 | ✔ |
 | E07.05.02 | Congenital diaphragmatic hernia | C | C | x |  | meso | defects | E07.05.01 |  | AN52.5, AN47.14 | ⚑ |
@@ -304,7 +304,7 @@
 | E13.08.07 | Changes at birth and adult remnants | A | SA | core | 266–266 | multi | cv | E13.08.06 |  | AN25.3 | ⚑ |
 | E13.08.08 | Lymphatic system | C | S | d |  | meso | cv | E13.08.04 |  | AN5.1, AN23.2, AN23.7 | ✔ |
 
-*Misconceptions to refute (cited in the chapter dossier):* E13.06.02 — “The foramen ovale closes before birth.” · E13.08.01 — “All six arches are present at the same time.” · E13.08.06 — “The fetal lungs oxygenate the blood.”
+*Misconceptions to refute (cited in the chapter dossier):* E13.00.01 — “The heart starts to beat once it has four chambers.” · E13.01.01 — “The heart starts to form in the chest.” · E13.02.01 — “The heart tube is two tubes zipped together along their whole length.” · E13.02.02 — “The early ventricle splits in two to make the left and right ventricles.” · E13.03.01 — “The heart tube just buckles, so it can bend either way.” · E13.06.01 — “Every wall in the heart grows across until it closes the space by itself.” · E13.06.02 — “The foramen ovale closes before birth.” · E13.06.03 — “The foramen ovale is a hole that should have closed before birth.” · E13.06.04 — “From the start, the canal between the atria and the ventricles opens into both ventricles.” · E13.06.05 — “The wall that divides the outflow runs straight from one end to the other.” · E13.06.06 — “The wall between the ventricles is thick muscle from bottom to top.” · E13.06.07 — “Tetralogy of Fallot is four separate defects.” · E13.08.01 — “All six arches are present at the same time.” · E13.08.04 — “The great veins lie on the right because they only ever form there.” · E13.08.06 — “The fetal lungs oxygenate the blood.” · E13.08.07 — “The fetal shortcuts are sealed for good at the moment of birth.”
 
 ## E14 — Respiratory System · pp 223–229 · 8 concepts
 
@@ -514,7 +514,7 @@
 | E02 | · | · | · | · | · | 2 | 11 | 13 |
 | E03 | · | · | · | · | 2 | 2 | 13 | 17 |
 | E04 | · | · | · | · | 11 | 1 | 1 | 13 |
-| E05 | · | 5 | 1 | · | 3 | 11 | · | 20 |
+| E05 | · | 6 | · | · | 3 | 11 | · | 20 |
 | E06 | 5 | 9 | 2 | 2 | · | 5 | · | 23 |
 | E07 | · | 7 | · | · | · | 2 | · | 9 |
 | E08 | · | · | · | · | 14 | 2 | 2 | 18 |
@@ -570,8 +570,8 @@
 | | Wk 1 | Wk 2 | Wk 3 | Wk 4 | Wk 5–8 | Fetal | No day | Σ |
 |---|---|---|---|---|---|---|---|---|
 | Ectoderm | · | · | 2 | 10 | 6 | 3 | 10 | 31 |
-| Mesoderm | · | · | 17 | 19 | 11 | · | 41 | 88 |
-| Endoderm | · | 1 | · | 12 | 4 | 2 | 11 | 30 |
+| Mesoderm | · | 1 | 17 | 19 | 11 | · | 41 | 89 |
+| Endoderm | · | · | · | 12 | 4 | 2 | 11 | 29 |
 | Neural crest | · | · | 1 | 1 | 4 | · | 7 | 13 |
 | Extraembryonic | 2 | 9 | 3 | 1 | · | 3 | 13 | 31 |
 | Several layers | 3 | 3 | 9 | 7 | 12 | 5 | 25 | 64 |
@@ -630,13 +630,13 @@ Full matrix: `crosstabs.concept_x_chapter` in map.json (explorer → Crosstabs �
 | E04 | · | 1 | 5 | 7 | · | 11 | 7 | 5 | 11 | 5 | 2 | 2 | 2 | 6 | 3 | 6 | 7 | 4 | 3 | 2 | 3 | 2 |
 | E05 | · | 9 | 8 | 7 | 11 | · | 16 | 13 | 14 | 8 | 11 | 12 | 9 | 19 | 12 | 16 | 11 | 13 | 14 | 10 | 11 | 10 |
 | E06 | · | 14 | 2 | 4 | 7 | 13 | · | 14 | 11 | 5 | 12 | 11 | 10 | 16 | 10 | 16 | 9 | 15 | 15 | 10 | 8 | 13 |
-| E07 | · | 4 | · | 1 | 4 | 5 | 4 | · | 3 | 1 | 4 | 4 | 4 | 5 | 4 | 6 | 5 | 4 | 4 | 4 | 2 | 4 |
+| E07 | · | 4 | · | 1 | 4 | 5 | 4 | · | 3 | 1 | 4 | 4 | 4 | 5 | 5 | 6 | 5 | 4 | 4 | 4 | 2 | 4 |
 | E08 | · | · | · | 1 | 4 | 5 | 4 | 3 | · | 5 | · | · | 3 | 4 | 3 | 3 | · | 3 | 3 | · | 3 | · |
 | E09 | · | 1 | 2 | 1 | 1 | 3 | 2 | · | 4 | · | 4 | 1 | 3 | 3 | 1 | · | 1 | 3 | 3 | 1 | 1 | 1 |
 | E10 | · | 3 | · | · | · | 2 | 6 | 1 | · | 3 | · | 3 | 3 | 4 | 2 | 3 | 2 | 4 | 7 | 2 | 2 | 2 |
 | E11 | · | 6 | 1 | 1 | 4 | 6 | 7 | 6 | 4 | 1 | 8 | · | 10 | 6 | 4 | 5 | 5 | 6 | 8 | 4 | 3 | 7 |
 | E12 | · | 3 | 1 | 1 | 1 | 4 | 5 | 1 | 2 | 4 | 5 | 4 | · | 4 | 2 | 4 | 5 | 3 | 2 | 1 | 2 | 2 |
-| E13 | · | 1 | · | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 4 | 2 | 3 | · | 2 | 3 | 3 | 5 | 1 | 1 | · | 1 |
+| E13 | · | 1 | · | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 3 | · | 2 | 3 | 3 | 5 | 1 | 1 | · | 1 |
 | E14 | · | 1 | · | 1 | 3 | 3 | 3 | 3 | 2 | 1 | 2 | 2 | 3 | 4 | · | 4 | 5 | 5 | 2 | 1 | · | 1 |
 | E15 | · | 4 | · | 2 | 5 | 6 | 13 | 12 | 5 | 5 | 2 | 4 | 8 | 15 | 9 | · | 13 | 9 | 8 | 5 | 4 | 2 |
 | E16 | · | 3 | 2 | · | · | 3 | 4 | 1 | 2 | 3 | 1 | · | 2 | 4 | 2 | 5 | · | 2 | · | 1 | · | 1 |
@@ -661,12 +661,12 @@ Full matrix: `crosstabs.concept_x_chapter` in map.json (explorer → Crosstabs �
 | E03.03.01 Cleavage and morula | 266 | 1 |
 | E03.03.02 Compaction; inner and outer cell mass | 265 | 1 |
 | E03.04.01 Blastocyst | 264 | 3 |
+| E00.01.04 Colour key | 243 | 3 |
 | E03.05.01 Epiblast and hypoblast | 241 | 4 |
 | E04.01.01 Bilaminar disc | 236 | 4 |
-| E00.01.04 Colour key | 226 | 2 |
-| E05.01.01 Gastrulation in one picture | 224 | 3 |
-| E00.01.01 Axes & planes | 223 | 2 |
-| E05.01.02 Primitive streak | 221 | 4 |
+| E05.01.01 Gastrulation in one picture | 227 | 3 |
+| E00.01.01 Axes & planes | 226 | 2 |
+| E05.01.02 Primitive streak | 224 | 5 |
 | E05.01.03 Cells move in | 215 | 3 |
 | E05.04.02 Streak position decides mesoderm type | 158 | 2 |
 | E06.02.01 Paraxial, intermediate and lateral plate mesoderm | 154 | 4 |
