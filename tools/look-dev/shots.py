@@ -150,6 +150,7 @@ def check(timings=None):
     """Data rules for render.json: every 3D shot covered in every cut, segments tile the shot, two cameras, one move per camera,
     subject share 45-60 %, marked-cell shots carry a trace + an exaggeration, tags present."""
     MESO_SAME.clear()      # the queue keeps this module loaded: ask again after a repair
+    BODY_SAME.clear()      # the queue keeps this module loaded: ask again after a repair
     errs = []
     R = jload(EP / "render.json")
     meta = {s["id"]: s for s in jload(EP / "shots.json")["shots"]}
@@ -171,6 +172,11 @@ def check(timings=None):
                 if build_of(s["id"], spec) == "mesoderm":
                     errs += mesoderm_errors(f"{cut} {s['id']} seg {i}", spec, g, cams_of(cut))
                     continue
+                if build_of(s["id"], spec) == "pot":
+                    errs += pot_errors(f"{cut} {s['id']} seg {i}", g)
+                    continue
+                if build_of(s["id"], spec) == "body":
+                    errs += body_errors(f"{cut} {s['id']} seg {i}", g, cams_of(cut))
                 for cam in cams_of(cut):
                     c = cam_of(g, cam)
                     moves = [k for k in ("fill", "az", "el", "pan") if isinstance(c.get(k), list) and c[k][0] != c[k][1]]
@@ -534,6 +540,10 @@ def blender_main(a):
         # EDIT: a new kind of shot = its own function + one `elif build == "…"` here (never an edit inside embryo_seg): then no other shot's look id changes
         if build == "adult_disc":
             built = adult_disc(scene, subj, seg)
+        elif build == "body":
+            return body_shot(a, info, spec, cam_id)      # the whole shot: its own camera and frame loop (S1E08)
+        elif build == "pot":
+            return pot_shot(a, info, spec, cam_id)      # as body (S1E08 S10)
         elif build == "disc_core":
             built = embryo_seg(scene, subj, seg, R, D, info, (sa, sb), a.seed) if seg.get("scene") else disc_core(scene, subj, seg)      # a segment with a scene file = the embryo, cut to before the disc (S1E03 SS6)
         elif build == "mesoderm":
@@ -1037,6 +1047,637 @@ def embryo_seg(scene, coll, seg, R, D, info, span, seed):
             return Vector((E.cut0[1] + 0.03, ctr.y, ctr.z))
         return Vector((ctr.x, ctr.y, float(d.epi_top(np.array(ctr.x), np.array(ctr.y)))))
     return update, fit_pts, anchors_at, focus, unit
+
+
+# ------------------------------------------------------------------------------------------------- body + pot (S1E08): whole bodies, clay pots
+# Units mm; x front, y the embryo's left, z head. bodies.mjs makes the tubes from the app's own code at render time; body_skin() turns them into one smooth skin.
+BODY_SCENE = "sc-E06.00.01"
+BODY_DAYS = (21, 28, 35, 56)
+BODY_PRINT = {21: "1218f58fc6ac6029", 28: "5ac7b433d07c5f0f", 35: "913bd5b85e86d7ea", 56: "27041ab557803ade"}      # accepted shapes (bodies.mjs `print`); a new value here = somebody looked at the changed bodies
+BODY_POSE = {21: (90, 24), 28: (90, 4), 35: (90, 4), 56: (118, 4)}      # EDIT: (az, el) of each body in a line-up; its az also fixes where a turning body's centre sits
+BODY_LINE_Y, BODY_STACK_X = 0.39, 0.215      # EDIT: `bodies` side by side sit at this height (16:9), one above the other at this x (9:16)
+BODY_VOX = {21: 260, 28: 260, 35: 260, 56: 430}      # EDIT: voxels along the body
+BODY_SMOOTH = {21: 14, 28: 90, 35: 90, 56: 260}      # EDIT: smoothing passes on the big masses
+BODY_KEEP = {"lip": .06, "helix": .06, "cheek": .9, "chin": .9, "eye": .10, "nose": .12, "ear": .16, "finger": .07, "toe": .02, "palm": .12, "foot": .2, "somite": .5, "fold": .5,
+             "face": .9, "arm": .45, "leg": .6, "cord": .04, "tail": .5}      # EDIT: share of the smoothing each small part takes
+BODY_LIMBS = {28: {"arm": .9, "leg": 1.0}, 35: {"arm": .5, "leg": .9, "tail": .5}}      # EDIT: per-day overrides (soft, rounded buds)
+BODY_DENT = {56: [((.215, .085, .222), .042, .020), ((.215, -.085, .222), .042, .020), ((.215, 0, .098), .022, .008), ((.262, .0, .222), .020, .010)]}      # EDIT: soft hollows (place, radius, depth; shares of the length): eye sockets, under the lip, nose bridge
+BODY_LID = {56: ((.212, .088, .220), .026, .016, .0045, .005)}      # EDIT: closed eyelid, both sides (place, bulge radius, bulge height, line half-width, line depth)
+BODY_LONG = 29.0            # the length (mm) the shares above belong to
+BODY_CORD = .22             # EDIT: hollow of the cord's cut face (share of its radius), so its rim shows it is cut
+BODY_SCULPT = 1             # raise when the smoothing or sculpting code changes: a stored skin is then made again
+BODY_LOOK = {"sss": .55, "rough": .46, "coat": .3}                                            # EDIT: skin; its one neutral colour is the token ctx
+BODY_GRAIN = {21: 2.5, 28: 5.0, 35: 8.5, 56: 29.0}                                             # EDIT: skin grain follows the body's size (mm)
+BODY_LIGHT = {"Key": .72, "Back": 1.5, "Back2": 1.4, "Fill": .45, "EnvKey": .55, "EnvRim": .45}      # EDIT: x the shared light rig; the ground stays dim, never a red glow (D6)
+BODY_AXES = (("cranial", (0, 0, 1)), ("dorsal", (-1, 0, 0)), ("left", (0, 1, 0)))
+BODY_EEVEE = 2.2             # EDIT: the light scale at which Eevee's blur equals Cycles'
+BODY_SAME = {}              # --check: "" or the error of bodies.mjs (asked once)
+# S1E08's own touches on the app's scene (gate asks, 26 Dec 2026; the scene file is not edited). Keys: [front, left, head, half-width, half-depth], shares of the size.
+BODY_TOUCH = {      # tube: {day: keys}. Cord: a short cut stump, never a tail or limb · day 35: rounded paddle, tail in view · day 21: groove open at the head end
+    "cord": {"28": [[-0.0312, 0, -0.1293, 0.0462, 0.0405], [0.08, 0, -0.112, 0.05, 0.047], [0.15, 0, -0.103, 0.048, 0.046], [0.205, 0, -0.098, 0.047, 0.045]],
+             "35": [[0.0954, 0, -0.1818, 0.0594, 0.054], [0.14, 0, -0.174, 0.053, 0.049], [0.18, 0, -0.167, 0.05, 0.047], [0.215, 0, -0.161, 0.049, 0.046]],
+             "56": [[0, 0, -0.17, 0.027, 0.027], [0.04, 0, -0.171, 0.027, 0.027], [0.07, 0, -0.173, 0.027, 0.027], [0.092, 0, -0.175, 0.027, 0.027]]},
+    "tail": {"35": [[0.1494, 0, -0.3221, 0.0669, 0.0561], [0.265, 0, -0.305, 0.047, 0.04], [0.335, 0, -0.262, 0.031, 0.027], [0.36, 0, -0.205, 0.0165, 0.0165]]},
+    "arm": {"35": [[-0.1204, 0.0863, 0.0125, 0.055, 0.0486], [-0.075, 0.135, -0.015, 0.053, 0.042], [-0.01, 0.17, -0.044, 0.062, 0.032], [0.042, 0.183, -0.071, 0.082, 0.025],
+                   [0.085, 0.1889, -0.093, 0.08, 0.021], [0.118, 0.19, -0.109, 0.046, 0.015]]},
+    "leg": {"28": [[0.05, 0.02, -0.3, 0.085, 0.06], [0.056, 0.03, -0.298, 0.085, 0.058], [0.061, 0.039, -0.296, 0.083, 0.056], [0.066, 0.047, -0.294, 0.08, 0.053],
+                   [0.07, 0.054, -0.292, 0.074, 0.049], [0.073, 0.06, -0.29, 0.064, 0.043]],
+            "35": [[0.0631, 0.0594, -0.2951, 0.0594, 0.0432], [0.0857, 0.0853, -0.2821, 0.06, 0.0393], [0.1094, 0.1079, -0.2692, 0.0608, 0.0354], [0.1354, 0.1241, -0.2562, 0.06, 0.0315],
+                   [0.16, 0.134, -0.245, 0.05, 0.027], [0.183, 0.1403, -0.2353, 0.026, 0.017]]},
+    "fold": {"21": [[-0.012, 0.028, -0.32, 0.012, 0.012], [-0.028, 0.0365, -0.17, 0.026, 0.025], [-0.0333, 0.04, 0, 0.0289, 0.0267], [-0.0333, 0.052, 0.1334, 0.0289, 0.0267],
+                    [-0.0333, 0.08, 0.2778, 0.0289, 0.0267], [-0.0333, 0.086, 0.39, 0.0289, 0.0267], [-0.0333, 0.07, 0.452, 0.0289, 0.0267]]}}
+BODY_BUTTOCK = [-0.045, 0, -0.41, 0.088, 0.09]      # day 56: the trunk's first key
+BODY_CORD_ANCHOR = 0.85
+BODY_ADD = (      # (tube, mirrored, across, {day: keys}). Day 56: a gentle, more human face; fuller joins; no new named structure
+    ("lip-up", False, "z", {"56": [[0.212, -0.038, 0.141, 0.011, 0.009], [0.229, 0, 0.146, 0.014, 0.012], [0.212, 0.038, 0.141, 0.011, 0.009]]}),
+    ("lip-low", False, "z", {"56": [[0.203, -0.032, 0.119, 0.012, 0.01], [0.218, 0, 0.116, 0.015, 0.012], [0.203, 0.032, 0.119, 0.012, 0.01]]}),
+    ("chin", False, "y", {"56": [[0.14, 0, 0.09, 0.05, 0.06], [0.172, 0, 0.083, 0.032, 0.042]]}),
+    ("cheek", True, "y", {"56": [[0.13, 0.095, 0.165, 0.06, 0.05], [0.172, 0.08, 0.15, 0.042, 0.036]]}),
+    ("helix", True, "y", {"56": [[0.024, 0.196, 0.182, 0.008, 0.008], [0.012, 0.204, 0.204, 0.009, 0.009], [-0.014, 0.206, 0.204, 0.009, 0.009], [-0.026, 0.204, 0.176, 0.009, 0.009],
+                                 [-0.016, 0.201, 0.146, 0.009, 0.009], [0.002, 0.197, 0.132, 0.01, 0.01]]}),
+    ("join", False, "y", {"28": [[-0.02, 0, -0.11, 0.085, 0.075], [0.08, 0, -0.06, 0.055, 0.055], [0.14, 0, -0.045, 0.04, 0.045]],      # on later days it lies inside the body
+                          "35": [[-0.12, 0, -0.1, 0.02, 0.02], [-0.1, 0, -0.1, 0.02, 0.02], [-0.08, 0, -0.1, 0.02, 0.02]],
+                          "56": [[-0.1, 0, -0.15, 0.02, 0.02], [-0.09, 0, -0.15, 0.02, 0.02], [-0.08, 0, -0.15, 0.02, 0.02]]}),
+    ("buttock", True, "y", {"56": [[-0.075, 0.045, -0.36, 0.1, 0.085], [-0.02, 0.062, -0.385, 0.092, 0.078], [0.035, 0.08, -0.352, 0.072, 0.064]]}))
+
+
+def body_scene():
+    """The app's scene with S1E08's touches (BODY_TOUCH, BODY_ADD)"""
+    sc = jload(SCENES / f"{BODY_SCENE}.json")
+    tubes = sc["parts"][0]["tubes"]
+    by = {t["id"]: t for t in tubes}
+    for n, keys in BODY_TOUCH.items():
+        by[n]["keys"].update(keys)
+    by["cord"]["anchor"] = BODY_CORD_ANCHOR
+    by["trunk"]["keys"]["56"][0] = BODY_BUTTOCK
+    for n, mirror, across, keys in BODY_ADD:
+        tubes.append({"id": n, "layer": by["eye"]["layer"], "mirror": mirror, "across": across, "fine": False, "anchor": 0.5, "keys": keys})
+    return sc
+
+
+def body_shapes(days):
+    """{day: {turn, size_mm, stage, tubes}} from the app's code (bodies.mjs, node); stops when a shape is not the accepted one"""
+    import tempfile
+    node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+    with tempfile.TemporaryDirectory(prefix="s1e08-") as d:
+        src, dst = Path(d) / "scene.json", Path(d) / "bodies.json"
+        src.write_text(json.dumps(body_scene()), encoding="utf-8")
+        r = subprocess.run([node, str(HERE.parent / "bodies.mjs"), str(src), str(dst), ",".join(str(x) for x in days)], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=120, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+        if r.returncode:
+            raise SystemExit(f"[r1a] FAILED: bodies.mjs: {(r.stdout + r.stderr).strip()[-400:]}")
+        T = {int(k): v for k, v in jload(dst).items()}
+    new = {k: v["print"] for k, v in T.items() if v["print"] != BODY_PRINT.get(k)}
+    if new:
+        raise SystemExit(f"[r1a] FAILED: the app's body shapes moved at day {', '.join(map(str, new))}: look at them, then put the new fingerprints into BODY_PRINT (shots.py): {new}")
+    return T
+
+
+def body_errors(name, seg, cams):
+    """The --check rules of one body segment (README §8)"""
+    if seg.get("build"):
+        return []      # a plate made outside shots.py
+    if "all" not in BODY_SAME:
+        try:
+            BODY_SAME["all"] = "" if body_shapes(BODY_DAYS) else "no shapes"
+        except (SystemExit, OSError, KeyError, IndexError, ValueError, subprocess.SubprocessError) as e:      # KeyError: a tube that BODY_TOUCH names is gone from the scene
+            BODY_SAME["all"] = f"{type(e).__name__}: {e}".replace("SystemExit: [r1a] FAILED: ", "")
+    errs = [f"{name}: {BODY_SAME['all']}"] if BODY_SAME["all"] else []      # on every segment: the queue asks per shot
+    if seg.get("scene") != BODY_SCENE:
+        errs.append(f"{name}: a body is drawn from {BODY_SCENE}, not {seg.get('scene')}")
+    try:
+        bodies = [d for d, _ in seg["bodies"]] if "bodies" in seg else [seg.get("day")]
+    except (TypeError, ValueError):
+        return errs + [f"{name}: bodies = [[day, place], …]"]
+    if not bodies or any(d not in BODY_DAYS for d in bodies):
+        errs.append(f"{name}: day {bodies}: bodies exist at days {', '.join(map(str, BODY_DAYS))} only")
+    if any(not isinstance(p, (int, float)) or not 0 <= p <= 1 for _, p in seg.get("bodies", [])):
+        errs.append(f"{name}: a place in `bodies` is a share of the frame, 0..1")
+    for cam in cams:
+        try:
+            v = body_cam(seg, cam)
+            if min(v["ortho_mm"]) <= 0 or len(v["at"]) != 2 or v["el"][0] != v["el"][1]:
+                raise ValueError
+            grows, turns, fill = v["ortho_mm"][0] != v["ortho_mm"][1], v["az"][0] != v["az"][1], cam_of(seg, cam)["fill"]
+            if grows and turns:
+                errs.append(f"{name} {cam}: az and ortho_mm move together (one move per camera)")
+            if grows and not (isinstance(fill, list) and fill[0] != fill[1]):
+                errs.append(f"{name} {cam}: ortho_mm moves, so `fill` must be a pair too (the easing and label checks look at it)")
+        except (IndexError, KeyError, TypeError, ValueError, ZeroDivisionError):
+            errs.append(f"{name} {cam}: az, el (one value), ortho_mm (mm per frame height, above 0), fill or at missing or malformed")
+    return errs
+
+
+def body_cam(seg, cam):
+    """{az, el, ortho_mm: (start, end), at}. A cam_short without its own ortho_mm keeps the body's size at its `fill`."""
+    c = cam_of(seg, cam)
+    two = lambda v: (float(v[0]), float(v[1])) if isinstance(v, list) else (float(v), float(v))  # noqa: E731
+    o = two(c["ortho_mm"])
+    if cam == "short" and "cam_lesson" in seg and "ortho_mm" not in seg.get("cam_short", {}):
+        o = (o[1] * two(seg["cam_lesson"]["fill"])[1] / two(c["fill"])[1],) * 2
+    return {"az": two(c["az"]), "el": two(c["el"]), "ortho_mm": o, "at": [float(x) for x in c.get("at", AT[cam])]}
+
+
+def body_tube(t, flip):
+    """(points, faces) of one closed tube"""
+    import numpy as np
+    R, m = np.array(t["rings"]), 40
+    f = np.arange(m) / m * 2 * np.pi
+    V = (R[:, None, :3] + R[:, None, 3:6] * (np.cos(f)[None, :, None] * R[:, None, None, 9]) + R[:, None, 6:9] * (np.sin(f)[None, :, None] * R[:, None, None, 10])).reshape(-1, 3)
+    F = [(i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j) for i in range(len(R) - 1) for j in range(m)]
+    F += [tuple(range(m))[::-1], tuple((len(R) - 1) * m + j for j in range(m))]
+    return V * [1, -1, 1] if flip else V, F
+
+
+def body_points(data):
+    """Every tube's surface points, turned as the scene turns the body: what the framing measures"""
+    import numpy as np
+    a = math.radians(data["turn"])
+    P = np.vstack([body_tube(t, flip)[0] for t in data["tubes"] for flip in ((False, True) if t["mirror"] else (False,))])
+    return P @ np.array([[math.cos(a), math.sin(a), 0], [-math.sin(a), math.cos(a), 0], [0, 0, 1]])
+
+
+def body_basis(az, el):
+    """columns: right, up, towards the camera (az 90 = the embryo's left side)"""
+    import numpy as np
+    A, E = math.radians(az), math.radians(el)
+    return np.array([[-math.sin(A), math.cos(A), 0], [-math.sin(E) * math.cos(A), -math.sin(E) * math.sin(A), math.cos(E)], [math.cos(E) * math.cos(A), math.cos(E) * math.sin(A), math.sin(E)]]).T
+
+
+def body_mesh(name, V, F):
+    """A mesh of quads from arrays"""
+    import numpy as np
+    me = bpy.data.meshes.new(name)
+    me.vertices.add(len(V))
+    me.vertices.foreach_set("co", np.asarray(V, np.float32).ravel())
+    me.loops.add(F.size)
+    me.loops.foreach_set("vertex_index", F.ravel())
+    me.polygons.add(len(F))
+    me.polygons.foreach_set("loop_start", np.arange(0, F.size, 4, dtype=np.int32))
+    me.update(calc_edges=True)
+    me.shade_smooth()
+    return me
+
+
+def body_skin(day, data):
+    """tubes -> voxel union -> smoothing that spares fingers, toes and the face -> hollows, eyelids, the cord's cut face. About 35 s at day 56, so a finished
+    skin is stored in <Studio home>/renders/cache (named by everything that shapes it; safe to delete)."""
+    import bmesh
+    import numpy as np
+    from mathutils.kdtree import KDTree
+    key = hashlib.sha256(json.dumps([data["tubes"], BODY_VOX[day], BODY_SMOOTH[day], BODY_KEEP, BODY_LIMBS.get(day), BODY_DENT.get(day), BODY_LID.get(day), BODY_LONG, BODY_CORD, BODY_SCULPT, bpy.app.version_string]).encode()).hexdigest()[:16]
+    store, t0 = STUDIO_HOME / "renders" / "cache" / f"body{day}-{key}.npz", time.time()
+    try:
+        with np.load(store) as z:
+            me = body_mesh(f"skin{day}", z["V"], z["F"])
+        print(f"[r1a] body day {day}: stored skin, {time.time() - t0:.1f} s", flush=True)
+        return me
+    except Exception:  # noqa: BLE001 — no store yet, or a damaged one: make it
+        pass
+    V, F, W, C, n = [], [], [], [], 0
+    for t in data["tubes"]:
+        if day in BODY_LID and t["id"].startswith("eye"):
+            continue      # closed lids are sculpted below
+        w = next((x for k, x in BODY_KEEP.items() if t["id"].startswith(k)), 1.0)
+        w = next((x for k, x in BODY_LIMBS.get(day, {}).items() if t["id"].startswith(k)), w)
+        for flip in (False, True) if t["mirror"] else (False,):
+            v, f = body_tube(t, flip)
+            V.append(v)
+            F += [tuple(i + n for i in q) for q in f]
+            W.append(np.full(len(v), w))
+            C.append(np.full(len(v), t["id"] == "cord"))
+            n += len(v)
+    pts, W, C = np.concatenate(V), np.concatenate(W), np.concatenate(C)
+    me = bpy.data.meshes.new("tubes")
+    me.from_pydata(pts.tolist(), [], F)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("tubes", me)
+    bpy.context.scene.collection.objects.link(ob)
+    r = ob.modifiers.new("fuse", "REMESH")
+    r.mode, r.voxel_size = "VOXEL", max(np.ptp(pts, axis=0)) / BODY_VOX[day]
+    fused = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(me)
+    N = len(fused.vertices)
+    X, E, Q = np.empty(N * 3), np.empty(len(fused.edges) * 2, np.int64), np.empty(len(fused.loops), np.int32)
+    fused.vertices.foreach_get("co", X)
+    fused.edges.foreach_get("vertices", E)
+    fused.loops.foreach_get("vertex_index", Q)
+    if len(Q) != 4 * len(fused.polygons):
+        raise SystemExit(f"[r1a] FAILED: body day {day}: the fused skin is not all quads")
+    bpy.data.meshes.remove(fused)
+    X, E, Q = X.reshape(-1, 3), E.reshape(-1, 2), Q.reshape(-1, 4)
+    kd = KDTree(len(pts))
+    for i, q in enumerate(pts.tolist()):
+        kd.insert(q, i)
+    kd.balance()
+    near = np.array([kd.find(q)[1] for q in X.tolist()])
+    w, cord = W[near], C[near]      # each skin point smooths like the tube it came from
+    deg = np.bincount(E.ravel(), minlength=N).astype(float)
+
+    def lap(A):
+        return np.stack([np.bincount(E[:, 0], A[E[:, 1], j], N) + np.bincount(E[:, 1], A[E[:, 0], j], N) for j in range(A.shape[1])], 1) / deg[:, None]
+    ww = w[:, None]
+    for _ in range(10):
+        ww = lap(ww)
+    for i in range(BODY_SMOOTH[day]):
+        X = X + .5 * ww * (lap(X) - X)
+        X = X - .505 * ww * (lap(X) - X) * (.93 if i % 2 else 0)
+    L = BODY_LONG
+    for c, rad, dep in BODY_DENT.get(day, []):      # hollows first, then lids and lips are smoothed back over them
+        g = np.exp(-((np.linalg.norm(X - np.array(c) * L, axis=1) / (rad * L)) ** 2)) * np.clip(w * 1.1, 0, 1)
+        out = X - np.array([.02, 0, .25]) * L
+        X = X - (out / np.linalg.norm(out, axis=1)[:, None]) * (g * dep * L)[:, None]
+    if day in BODY_LID:
+        c, rad, high, lw, ld = BODY_LID[day]
+        for sgn in (1, -1):
+            q = X / L - np.array([c[0], sgn * c[1], c[2]])
+            o = np.array([c[0] - .02, sgn * c[1], 0])
+            o /= np.linalg.norm(o)
+            s, z = q @ np.array([-o[1], o[0], 0]), q[:, 2]
+            bulge = np.exp(-(s / (rad * 1.25)) ** 2 - (z / rad) ** 2) * high
+            line = np.exp(-((z + .006 - 9 * s ** 2) / lw) ** 2) * np.exp(-(s / (rad * .95)) ** 4) * ld
+            X = X + ((bulge - line) * np.exp(-((q @ o) / .05) ** 2) * np.clip(w * 1.1, 0, 1))[:, None] * o * L
+    for _ in range(3):
+        X = X + .5 * np.maximum(ww, .15) * (lap(X) - X)
+    R = np.array(next(t for t in data["tubes"] if t["id"] == "cord")["rings"])      # the cord ends in a flat cut face with a hollow
+    k = np.where(R[:, 9] > .93 * R[len(R) * 3 // 4, 9])[0][-1]
+    end, rr, ax = R[k, :3], R[k, 9], R[k, :3] - R[k - 3, :3]
+    ax /= np.linalg.norm(ax)
+    h = (X - end) @ ax
+    rad = np.linalg.norm(X - end - h[:, None] * ax, axis=1) / rr
+    X = X - (np.clip(h, 0, None) * cord * (h < 2 * rr))[:, None] * ax
+    h = (X - end) @ ax
+    X = X - (BODY_CORD * rr * np.clip(1 - (rad / .8) ** 6, 0, 1) * (np.abs(h) < .25 * rr) * (rad < .8) * cord)[:, None] * ax
+    part = store.with_name(f"{store.stem}-{os.getpid()}.tmp.npz")
+    try:
+        store.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(part, V=X.astype(np.float32), F=Q)
+        os.replace(part, store)
+    except OSError as e:
+        try:
+            part.unlink(missing_ok=True)
+        except OSError:
+            pass      # held by another program: harmless, the skin is made
+        print(f"[r1a] body day {day}: skin not stored ({e})", flush=True)
+    print(f"[r1a] body day {day}: {N} points, {time.time() - t0:.1f} s", flush=True)
+    return body_mesh(f"skin{day}", X, Q)
+
+
+def body_material(name, scale):
+    """One neutral skin (token ctx): soft light under the surface, a paler rim, fine grain"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    t, b = S.N(m.node_tree), m.node_tree.nodes["Principled BSDF"]
+    c = S.hex_lin(S.TOKENS["ctx"])
+    at = t.add("ShaderNodeTexCoord").outputs["Object"]
+    blot = t.add("ShaderNodeTexNoise", {"Vector": at, "Scale": 2.2 / scale, "Detail": 6.0}).outputs["Fac"]
+    rim = t.add("ShaderNodeLayerWeight", {"Blend": .35}).outputs["Facing"]
+    col = t.mix(t.math("MULTIPLY", blot, .35), S.col4(c), S.col4(tuple(v * .72 for v in c)))
+    col = t.mix(t.math("MULTIPLY", t.math("POWER", rim, 2.5), .5), col, S.col4(tuple(min(1, v * 1.7) for v in c)))
+    t.link(col, b.inputs["Base Color"])
+    for k, v in (("Roughness", BODY_LOOK["rough"]), ("Coat Weight", BODY_LOOK["coat"]), ("Coat Roughness", .42), ("Subsurface Weight", BODY_LOOK["sss"]),
+                 ("Subsurface Radius", (1.0, .95, .92)), ("Subsurface Scale", .15 * scale)):
+        b.inputs[k].default_value = v
+    fine = t.add("ShaderNodeTexNoise", {"Vector": at, "Scale": 14 / scale, "Detail": 4.0}).outputs["Fac"]
+    t.link(t.add("ShaderNodeBump", {"Height": fine, "Strength": .09, "Distance": .05 * scale}).outputs[0], b.inputs["Normal"])
+    return m
+
+
+def body_anchors(data, B):
+    """{tube: its label point on the skin nearest the camera, of a pair the near one} + crown, rump; in the app's turned body space. B = body_basis of the view"""
+    import numpy as np
+    a = math.radians(data["turn"])
+    turn, A, best = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]), {}, {}
+    eye = np.array([B[0, 2], B[1, 2], 0])
+    lo, hi = None, None
+    for t in data["tubes"]:
+        R = np.array(t["rings"])
+        r = R[round(t["anchor"] * (len(R) - 1))]
+        for flip in (1, -1) if t["mirror"] else (1,):
+            for j in range(12):
+                f = j / 6 * math.pi
+                p = turn @ ((r[:3] + r[3:6] * math.cos(f) * r[9] + r[6:9] * math.sin(f) * r[10]) * [1, flip, 1])
+                if t["id"] not in best or p @ eye > best[t["id"]]:
+                    best[t["id"]], A[t["id"]] = p @ eye, p
+        if t["size"]:      # the parts the crown-rump length is measured on
+            for q in R:
+                e = math.hypot(q[5] * q[9], q[8] * q[10])
+                top, low = turn @ q[:3] + [0, 0, e], turn @ q[:3] - [0, 0, e]
+                hi, lo = top if hi is None or top[2] > hi[2] else hi, low if lo is None or low[2] < lo[2] else lo
+    return {**A, **({"crown": hi, "rump": lo} if hi is not None else {})}
+
+
+def clean_blender(keep=()):
+    """An empty Blender file, but for the meshes in `keep`"""
+    for coll in (bpy.data.objects, bpy.data.materials, bpy.data.curves, bpy.data.lights, bpy.data.cameras, bpy.data.collections, bpy.data.meshes):
+        for x in list(coll):
+            if x not in keep:
+                coll.remove(x)
+
+
+def plate_frames(a, info, cam_id, frs, what, size, frames, times):
+    """A 2D plate or the host fills this part of the shot: an even dark frame holds its place"""
+    import numpy as np
+    out, (w, h) = Path(a.out).resolve(), size
+    im = bpy.data.images.new("plate", w, h, alpha=False)
+    im.pixels.foreach_set(np.tile(np.array([0.10, 0.07, 0.07, 1.0], np.float32), w * h))
+    im.file_format, im.filepath_raw = "PNG", str(out / f"{frs[0]:05d}.png")
+    im.save()
+    bpy.data.images.remove(im)
+    for fr in frs:
+        if fr != frs[0]:
+            shutil.copyfile(out / f"{frs[0]:05d}.png", out / f"{fr:05d}.png")
+        frames[fr] = {"anchors": {}, "bbox": [0, 0, 1, 1], "day": 0, "stage": None, "size_mm": None, "px_per_unit": 0, "axes_px": {}, "share": 0, "dist": 0, "plate": what}
+        times.append(0.0)
+        print(f"[r1a] {a.shot} {cam_id} frame {fr}/{info['frames']} 0.00s plate: {what}", flush=True)
+
+
+def shot_files(a, info, cam_id, size, samples, frames, times, meta, tris, mm):
+    """anchors.json + blender.json, as blender_main writes them"""
+    out, want = Path(a.out).resolve(), wanted(a, info["frames"])
+    if len(times) != len(want):
+        raise RuntimeError(f"{len(times)} of {len(want)} frames rendered")
+    shares = [f["share"] for f in frames.values()]
+    (out / "anchors.json").write_text(json.dumps({"shot": a.shot, "cut": a.cut, "cam": f"cam_{cam_id}", "fps": FPS, "size": list(size), "labels": info["onset"], "mm_per_unit": mm, "frames": frames}), encoding="utf-8")
+    bl = {"scene_hash": scene_hash(a.shot, a.cut, cam_id, {"engine": a.engine, "res": list(size), "samples": samples, "seed": a.seed}, a.timings), "code_sha256": code_hash(), "gpu": S.gpu_info(),
+          "blender": bpy.app.version_string, "build_hash": bpy.app.build_hash.decode(), "engine": bpy.context.scene.render.engine, **meta, "view_transform": "AgX", "triangles": tris,
+          "share_range": [min(shares), max(shares)], "timing": {"frames": len(times), "median_s": round(statistics.median(times), 2), "mean_s": round(statistics.mean(times), 2), "max_s": max(times)}}
+    (out / "blender.json").write_text(json.dumps(bl, indent=1), encoding="utf-8")
+
+
+def film(scene, a, size, eng, meta):
+    """Frame size, AgX and engine. Cycles keeps scene.py's own path settings, as the approved S1E08 stills; R1A_TUNE = timing tests only"""
+    rd = scene.render
+    rd.resolution_x, rd.resolution_y, rd.resolution_percentage, rd.fps = *size, 100, FPS
+    rd.image_settings.file_format, rd.image_settings.color_mode = "PNG", "RGB"
+    scene.view_settings.view_transform, scene.view_settings.look = "AgX", S.AGX_LOOK
+    meta["device"], meta["denoiser"] = S.engine(scene, eng)
+    rd.use_persistent_data = False
+    if a.engine == "cycles":
+        meta["cycles"] = json.loads(os.environ.get("R1A_TUNE", "{}"))
+        for k, v in meta["cycles"].items():
+            if hasattr(scene.cycles, k):
+                setattr(scene.cycles, k, v)
+        for m in bpy.data.materials:
+            m.cycles.emission_sampling = "NONE"
+
+
+def snap(scene, a, info, cam_id, fr, now, last, times, meta):
+    """Render one frame, or copy the one before when nothing changed (`now` = everything that moves). Returns the new `last`."""
+    png, t0 = Path(a.out).resolve() / f"{fr:05d}.png", time.perf_counter()
+    if last and last[0] == now:
+        shutil.copyfile(last[1], png)
+        meta["copied"] += 1
+    else:
+        scene.frame_set(fr)
+        scene.render.filepath = str(png)
+        bpy.ops.render.render(write_still=True)
+    times.append(round(time.perf_counter() - t0, 3))
+    print(f"[r1a] {a.shot} {cam_id} frame {fr}/{info['frames']} {times[-1]:.2f}s", flush=True)
+    return now, png
+
+
+def body_shot(a, info, spec, cam_id):
+    """A whole S1E08 body shot: orthographic camera (size bars are exact), the light and background stay with the frame, the body turns and grows in it.
+    A frame that shows the same as the one before is copied. Writes what blender_main writes."""
+    import numpy as np
+    from mathutils import Matrix, Vector
+    size = w, h = size_of(a, cam_id)
+    want, samples = wanted(a, info["frames"]), a.samples or (SAMPLES_PREVIEW if a.preview else SAMPLES)[a.engine]
+    eng = {"engine": a.engine, "samples": samples, "seed": a.seed, "debug": a.debug}
+    env_seed, ons = jload(EP / "render.json")["env_seed"], [v for v in info["onset"].values() if v is not None]
+    frames, times, tris, meta, skins, shapes = {}, [], 0, {"copied": 0}, {}, None
+    meta["device"], meta["denoiser"] = S.engine(bpy.context.scene, eng)      # also when only plate frames are asked for: the manifest names the engine
+    for gi, seg in enumerate(spec["segs"]):
+        g0, g1 = (round(share_key(x, info) * info["frames"]) for x in seg["f"])
+        g0 += 1
+        mine = [f for f in want if g0 <= f <= g1]
+        if not mine:
+            continue
+        if seg.get("build"):
+            plate_frames(a, info, cam_id, mine, seg["build"], size, frames, times)
+            continue
+        shapes = shapes or body_shapes(BODY_DAYS)
+        v, n = body_cam(seg, cam_id), g1 - g0 + 1
+        prog = move_progress(n, (g0 - 1) / FPS, FPS, ons)
+        if "bodies" in seg:      # a line-up at one scale: each body in its own pose
+            if (a.cut == "short") != (h > w):
+                raise SystemExit(f"[r1a] FAILED: {a.shot} {cam_id}: a line-up is set for its own cut's frame only")
+            who = [(d, [BODY_POSE[d][0]] * 2, BODY_POSE[d][1], [p, BODY_LINE_Y] if w > h else [BODY_STACK_X, p]) for d, p in seg["bodies"]]
+        else:
+            who = [(seg["day"], v["az"], v["el"][1], v["at"])]
+        clean_blender(skins.values())
+        scene = bpy.context.scene
+        subj, env = bpy.data.collections.new("Subject"), bpy.data.collections.new("Environment")
+        scene.collection.children.link(subj)
+        scene.collection.children.link(env)
+        view = body_basis(90, 4)      # the camera never turns: the body does
+        right, up, back = (Vector(view[:, i].tolist()) for i in range(3))
+        rot = Matrix(view.tolist()).to_4x4()
+        scale = v["ortho_mm"][1] / (4.39 if w > h else 7.8)      # light, background and focus are set once, from the end of the move
+        items = []
+        for d, az, el, at in who:
+            if d not in skins:
+                skins[d] = body_skin(d, shapes[d])
+            P, home = body_points(shapes[d]), body_basis(BODY_POSE[d][0], el)      # the centre is measured in the home pose, so a turning body stays put
+            box = np.stack([P @ home[:, 0], P @ home[:, 1]], 1)
+            ob = bpy.data.objects.new(f"Body{d}", skins[d])
+            subj.objects.link(ob)
+            skins[d].materials.clear()
+            skins[d].materials.append(body_material(f"skin{d}", BODY_GRAIN[d] * .376))
+            items.append({"day": d, "az": az, "el": el, "at": at, "ob": ob, "P": P, "mid": (box.min(0) + box.max(0)) / 2})
+        cd = bpy.data.cameras.new("Cam")
+        cd.type, cd.clip_start, cd.clip_end = "ORTHO", .01 * scale, 200 * scale
+        cam = bpy.data.objects.new("Cam", cd)
+        scene.collection.objects.link(cam)
+        scene.camera = cam
+        cam.matrix_world = Matrix.Translation(back * 13 * scale) @ rot
+        S.light_rig(scene, subj, env, Vector((0, 0, 0)), back, scale)
+        for ob in bpy.data.objects:
+            if ob.type == "LIGHT":
+                ob.data.energy *= BODY_LIGHT.get(ob.name, 1.0)
+        S.tissue_environment(scene, env, rot, scale, 7 + env_seed)
+        world = bpy.data.worlds.get("World") or bpy.data.worlds.new("World")
+        scene.world, world.use_nodes = world, True
+        bg = world.node_tree.nodes["Background"]
+        bg.inputs["Color"].default_value, bg.inputs["Strength"].default_value = (.20, .15, .15, 1), .22
+        stop = scale / BODY_EEVEE if a.engine == "eevee" else 1      # Eevee blurs more the larger an orthographic picture is, Cycles does not: a draft gets the final's focus
+        cd.dof.use_dof, cd.dof.focus_distance, cd.dof.aperture_fstop = True, 13 * scale, stop / (.60 * scale)      # EDIT: background blur
+        film(scene, a, size, eng, meta)
+        S.grade_nodes(scene, {"none": ["none"]})
+        last = None
+        for fr in mine:
+            q = prog[fr - g0]
+            high = v["ortho_mm"][0] + (v["ortho_mm"][1] - v["ortho_mm"][0]) * q
+            cd.ortho_scale = high * max(w, h) / h
+            A, lo, hi = {}, [], []
+            for it in items:
+                B = body_basis(it["az"][0] + (it["az"][1] - it["az"][0]) * q, it["el"])
+                shift = np.array([(it["at"][0] - .5) * w / h * high, (.5 - it["at"][1]) * high]) - it["mid"]
+                it["ob"].matrix_world = Matrix.Translation(right * float(shift[0]) + up * float(shift[1])) @ (Matrix((view @ B.T).tolist()) @ Matrix.Rotation(math.radians(shapes[it["day"]]["turn"]), 3, "Z")).to_4x4()
+                xy = lambda p: (np.stack([np.atleast_2d(p) @ B[:, 0], np.atleast_2d(p) @ B[:, 1]], 1) + shift) / [high * w / h, high] * [1, -1] + .5  # noqa: E731,B023
+                box = xy(it["P"])
+                lo.append(box.min(0))
+                hi.append(box.max(0))
+                tag = f"@{it['day']}" if len(items) > 1 else ""
+                A.update({nm + tag: [round(float(x), 4) for x in xy(p)[0]] for nm, p in body_anchors(shapes[it["day"]], B).items()})
+            lo, hi, big = np.min(lo, 0), np.max(hi, 0), items[-1]
+            turned = B @ np.eye(3)      # one body: its own axes; a line-up: those of its last body
+            a_ = math.radians(shapes[big["day"]]["turn"])
+            spin = np.array([[math.cos(a_), -math.sin(a_), 0], [math.sin(a_), math.cos(a_), 0], [0, 0, 1]])
+            frames[fr] = {"anchors": A, "bbox": [round(float(x), 4) for x in (*lo, *hi)], "day": big["day"], "stage": shapes[big["day"]]["stage"], "size_mm": shapes[big["day"]]["size_mm"], "px_per_unit": round(h / high, 3),
+                          "axes_px": {nm: [round(float(spin @ np.array(x) @ turned[:, 0]) * .1 * h, 1), round(-float(spin @ np.array(x) @ turned[:, 1]) * .1 * h, 1)] for nm, x in BODY_AXES},
+                          "share": round(float(hi[1] - lo[1]), 3), "dist": round(13 * scale, 3)}
+            bpy.context.view_layer.update()
+            last = snap(scene, a, info, cam_id, fr, (round(high, 6), *(round(x, 6) for it in items for row in it["ob"].matrix_world for x in row)), last, times, meta)
+        tris = max(tris, S.tri_count(bpy, scene))
+        if a.debug:
+            bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out).resolve() / f"seg{gi}.blend"))
+    shot_files(a, info, cam_id, size, samples, frames, times, meta, tris, 1.0)
+
+
+# ---- pot (S1E08 S10): a plain grey pot on a wheel, pressed by a round wooden tool. The same press dents soft clay and barely marks firmer clay. 1 unit = 1 pot of 1.5 high; no scale, no anatomy.
+POT_CLAY = {"soft": ((.200, .180, .162), .42, .18), "firm": ((.36, .33, .30), .80, 0)}      # EDIT: colour, roughness, coat: wet clay is darker and shiny, firmer clay paler and matt
+POT_DENT = {"none": 0, "soft": .46, "firm": .05}                                              # EDIT: depth of the press
+POT_GAP = {"none": .35, "soft": -.004, "firm": .10}                                           # EDIT: from the tool's tip to the clay
+POT_VIEWS = {"wide": ([("soft", "none", .55)], 0., 82), "soft": ([("soft", "soft", .16)], 0., 82), "firm": ([("firm", "firm", 0), ("soft", "soft", 2.15)], .95, 66)}      # EDIT: pots (clay, dent, x; the tool is at the first), camera x, lens
+POT_H, POT_R, POT_PRESS = 1.5, .62, 205      # EDIT: height, radius; the side that is pressed, degrees (180 = screen left; a little towards the camera)
+
+
+def pot_errors(name, seg):
+    """The --check rules of one pot segment (README §8)"""
+    return [] if seg.get("build") or seg.get("view") in list(POT_VIEWS) else [f"{name}: view {seg.get('view')!r}, known: {', '.join(POT_VIEWS)}"]
+
+
+def pot_material(name, col, rough, coat=0, bump=0, bscale=30, wood=False):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    t, b = S.N(m.node_tree), m.node_tree.nodes["Principled BSDF"]
+    for k, v in (("Base Color", (*col, 1)), ("Roughness", rough), ("Coat Weight", coat), ("Coat Roughness", .25)):
+        b.inputs[k].default_value = v
+    if bump:
+        at = t.add("ShaderNodeMapping", {"Vector": t.add("ShaderNodeTexCoord").outputs["Object"], "Scale": (1, 14, 14) if wood else (1, 1, 7)}).outputs[0]
+        grain = t.add("ShaderNodeTexNoise", {"Vector": at, "Scale": bscale, "Detail": 5.0}).outputs["Fac"]
+        t.link(t.add("ShaderNodeBump", {"Height": grain, "Strength": bump, "Distance": .02}).outputs[0], b.inputs["Normal"])
+    return m
+
+
+def pot_lathe(name, P, mat, n=96, bend=None):
+    """A profile [(radius, height), …] turned round z; bend(V) reshapes the points"""
+    import numpy as np
+    P, th = np.array(P, float), np.arange(n) / n * 2 * np.pi
+    V = np.stack([P[:, None, 0] * np.cos(th), P[:, None, 0] * np.sin(th), np.repeat(P[:, None, 1], n, 1)], -1).reshape(-1, 3)
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(P) - 1) for j in range(n)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata((bend(V) if bend else V).tolist(), [], F)
+    me.shade_smooth()
+    me.materials.append(mat)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+def pot_wall(v):
+    """Outer radius at a share of the height"""
+    import numpy as np
+    return POT_R * (.62 + .46 * np.sin(np.pi * (.10 + .80 * v)) - .06 * np.exp(-((v - .93) / .05) ** 2) + .05 * np.exp(-((v - 1) / .03) ** 2))
+
+
+def pot_build(x, clay, dent):
+    """One pot with its dent; returns the radius of the clay under the tool"""
+    import numpy as np
+    v = np.linspace(0, 1, 160)
+    P = np.concatenate([[[0, 0]], np.stack([pot_wall(v), v * POT_H], 1), [[pot_wall(1.) - .02, POT_H + .028], [pot_wall(1.) - .055, POT_H + .026]],
+                        np.stack([pot_wall(v[::-1]) - .075, v[::-1] * POT_H * .96 + .06], 1), [[0, .06]]])
+
+    def press(V):
+        V = V.copy()
+        r, vv = np.hypot(V[:, 0], V[:, 1]) + 1e-6, V[:, 2] / POT_H
+        d = np.angle(np.exp(1j * (np.arctan2(V[:, 1], V[:, 0]) - math.radians(POT_PRESS))))
+        g = dent * POT_R * 1.25 * np.exp(-(d / .52) ** 2 - ((vv - .56) / .155) ** 2)
+        side = dent * .10 * POT_R * (np.exp(-((np.abs(d) - 1.1) / .4) ** 2) + .5 * np.exp(-((vv - .86) / .10) ** 2 - (d / .8) ** 2))
+        f = np.clip((r - g + side) / r, .05, 2)
+        V[:, 0] *= f
+        V[:, 1] *= f
+        V[:, 2] -= dent * .10 * POT_H * np.exp(-(d / .8) ** 2) * vv ** 3      # the rim sags over the dent
+        return V
+    col, rough, coat = POT_CLAY[clay]
+    pot_lathe("Pot", P, pot_material("clay", col, rough, coat, .16, 4), 220, press).location.x = x
+    return float(pot_wall(.56)) - dent * POT_R * 1.25
+
+
+def pot_shot(a, info, spec, cam_id):
+    """S10: one still picture per segment (`view`), its frames copied. Composed for 16:9."""
+    import numpy as np
+    from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Vector
+    size = w, h = size_of(a, cam_id)
+    if h > w:
+        raise SystemExit(f"[r1a] FAILED: {a.shot} {cam_id}: the clay pots are composed for 16:9 only")
+    want, samples = wanted(a, info["frames"]), a.samples or (SAMPLES_PREVIEW if a.preview else SAMPLES)[a.engine]
+    eng = {"engine": a.engine, "samples": samples, "seed": a.seed, "debug": a.debug}
+    frames, times, tris, meta = {}, [], 0, {"copied": 0}
+    meta["device"], meta["denoiser"] = S.engine(bpy.context.scene, eng)
+    for gi, seg in enumerate(spec["segs"]):
+        g0, g1 = (round(share_key(x, info) * info["frames"]) for x in seg["f"])
+        mine = [f for f in want if g0 < f <= g1]
+        if not mine:
+            continue
+        if seg.get("build"):
+            plate_frames(a, info, cam_id, mine, seg["build"], size, frames, times)
+            continue
+        clean_blender()
+        scene, (pots, cx, lens) = bpy.context.scene, POT_VIEWS[seg["view"]]
+        wood, wheel = pot_material("wood", (.30, .17, .085), .5, .1, .06, 9, True), pot_material("wheel", (.055, .046, .040), .45, .1, .1, 8)
+        A = {}
+        for i, (clay, dent, x) in enumerate(pots):
+            edge = pot_build(x, clay, POT_DENT[dent])
+            for P in ([(0, -.09), (1.0, -.09), (1.02, -.07), (1.02, -.015), (1.0, 0), (0, 0)], [(.16, -.6), (.16, -.08)]):
+                pot_lathe("Wheel", P, wheel).location.x = x
+            A[f"pot-{clay}"] = (x, 0, POT_H / 2)
+            if i == 0:
+                u = Vector((math.cos(math.radians(POT_PRESS)), math.sin(math.radians(POT_PRESS)), .10)).normalized()
+                tip, r = Vector((x, 0, .56 * POT_H)) + u * (edge + POT_GAP[dent]), .085
+                tool = pot_lathe("Tool", [(r * math.sin(q), r - r * math.cos(q)) for q in np.linspace(0, math.pi / 2, 14)] + [(r, 1.0), (r * 1.1, 4)], wood)
+                tool.location, tool.rotation_euler = tip, u.to_track_quat("Z", "Y").to_euler()
+                A["tool"] = tuple(tip)
+        pot_lathe("Table", [(0, 0), (12, 0), (300, 0)], pot_material("table", (.060, .042, .033), .7)).location.z = -.5
+        for name, at, to, wide, power, col in (("Key", (-3.2, -3.6, 4.2), (0, 0, .7), 2.2, 330, (1, .93, .84)), ("Rim", (3.4, 3.2, 3.2), (0, 0, .8), 1.6, 300, (1, .86, .70)), ("Fill", (4, -4, 1.4), (0, 0, .7), 3.5, 45, (.86, .90, 1))):      # EDIT
+            lamp = bpy.data.lights.new(name, "AREA")      # not scene.area(): wet clay needs the lamps' own shine
+            lamp.size, lamp.energy, lamp.color = wide, power, col
+            ob = bpy.data.objects.new(name, lamp)
+            scene.collection.objects.link(ob)
+            ob.location, ob.rotation_euler = at, (Vector(to) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
+        world = bpy.data.worlds.get("World") or bpy.data.worlds.new("World")
+        scene.world, world.use_nodes = world, True
+        bg = world.node_tree.nodes["Background"]
+        bg.inputs["Color"].default_value, bg.inputs["Strength"].default_value = (.055, .038, .028, 1), .8
+        cd = bpy.data.cameras.new("Cam")
+        cam = bpy.data.objects.new("Cam", cd)
+        scene.collection.objects.link(cam)
+        scene.camera = cam
+        cam.location = (cx, -9.2, 2.6)
+        cam.rotation_euler = (Vector((cx, 0, .56)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+        cd.lens, cd.dof.use_dof, cd.dof.focus_distance, cd.dof.aperture_fstop = lens, True, 9.1, 2.0
+        film(scene, a, size, eng, meta)
+        scene.use_nodes = False      # no grade: a kitchen table, not tissue
+        bpy.context.view_layer.update()
+        see = lambda p: (lambda v: [round(v.x, 4), round(1 - v.y, 4)])(world_to_camera_view(scene, cam, Vector(p)))  # noqa: E731
+        box = np.array([see(ob.matrix_world @ Vector(c)) for ob in bpy.data.objects if ob.name.startswith("Pot") for c in ob.bound_box])
+        lo, hi, last = box.min(0), box.max(0), None
+        for fr in mine:
+            frames[fr] = {"anchors": {k: see(p) for k, p in A.items()}, "bbox": [round(float(x), 4) for x in (*lo, *hi)], "day": 0, "stage": None, "size_mm": None, "px_per_unit": 0, "axes_px": {},
+                          "share": round(float(hi[1] - lo[1]), 3), "dist": 0}
+            last = snap(scene, a, info, cam_id, fr, seg["view"], last, times, meta)
+        tris = max(tris, S.tri_count(bpy, scene))
+        if a.debug:
+            bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out).resolve() / f"seg{gi}.blend"))
+    shot_files(a, info, cam_id, size, samples, frames, times, meta, tris, None)
 
 
 def adult_disc(scene, coll, seg):

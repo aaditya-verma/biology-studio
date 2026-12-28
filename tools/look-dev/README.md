@@ -1,6 +1,6 @@
 # tools/look-dev — the Blender look + the S1E01 shot builder
 
-*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 27 Dec 2026 · Bio · Build · S1E11 builder port (§7: builder `mesoderm`, the app's own shapes, orthographic camera). Before: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
+*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 28 Dec 2026 · Bio · Build · S1E08 builder port (§8: builders `body` and `pot`). Before: 27 Dec 2026 · Bio · Build · S1E11 builder port (§7: builder `mesoderm`, the app's own shapes, orthographic camera). Before: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
 
 GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Changes after R1a go through a lock-lane Fix.
 
@@ -10,6 +10,7 @@ GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Change
 | `disc.py` | the embryo geometry as a function of the day (numpy only, no Blender); `--selftest` |
 | `shots.py` | every S1E01 3D shot: segments, cameras, marked cell, label anchors, manifests (§6) |
 | `shapes.mjs`, `shapes/` | the app's own 3D shapes for the builder `mesoderm` + their fingerprints (§7) |
+| `bodies.mjs` | the app's own body shapes for the builder `body` (§8) |
 | `look_dev.py` | the LD1 hero shot (§1–§5), now on top of `scene.py` |
 
 ## 1. The LD1 hero shot
@@ -138,3 +139,23 @@ node tools/look-dev/shapes.mjs --write --dry-run  # what would change; without -
 ```
 **Same picture as the frame before** (nothing moves, no light change) is copied, not rendered (`copied` in `blender.json`).
 **Not to scale:** cell size larger than life. Day 18 draws the lateral plate as one sheet; just after it, two. **EDIT:** the `MESO_*` constants in `shots.py`.
+
+## 8. Builders `body` and `pot` (S1E08)
+Both build and render the whole shot with their own camera and frame loop, so no other shot's look id changes. Outputs as in §6. A frame that shows the same as the one before is copied (`copied` in `blender.json`). A segment with its own `build` (`host`, `ruler` …) is a plate made elsewhere: here an even dark frame.
+
+**`body`**: the whole body at day 21, 28, 35 or 56, as one smooth skin over the app's own shapes (`sc-E06.00.01`) plus S1E08's touches (`BODY_TOUCH`, `BODY_ADD`: short cut cord, open folds, paddle, face). Needs Node.
+
+| Key (per segment) | Meaning |
+|---|---|
+| `scene`, `day` | `sc-E06.00.01` · 21, 28, 35 or 56 (no days between) |
+| `cam_lesson`, `cam_short` | orthographic: `az` (90 = the embryo's left side; a pair = the body turns, light and background stay), `el` (one value), `ortho_mm` (mm per frame height, so size bars are exact; a pair = push-in, then `fill` is a pair too), `at` (where the body's centre sits). A `cam_short` without `ortho_mm` keeps the body at its `fill` |
+| `bodies` | `[[day, place], …]`: a line-up at one scale. 16:9 = side by side, place = x, all at height `BODY_LINE_Y`; 9:16 = one above the other, place = y, all at `BODY_STACK_X`. Each body in its `BODY_POSE`. A line-up renders only in its own cut's frame (S09 has no `cam_short` picture) |
+
+Anchors: each tube of the scene (`arm`, `cord`, `head` …; of a pair the side nearest the camera), `crown`, `rump`; in a line-up `arm@35` and so on.
+**Shapes:** `bodies.mjs` asks the app's code for them while rendering. `BODY_PRINT` holds the accepted fingerprints: if the app's code or scene moves a shape, `--check` and the render stop until somebody has looked at the bodies and put in the new values. The queue remembers a `--check` result until an input file changes: after a repair in the app's code or a Node fault, restart the runner.
+**Drafts:** in Eevee the lens is stopped down with the camera's scale (`BODY_EEVEE`), because Eevee blurs an orthographic picture more the larger it is and Cycles does not. Finals are not touched. Bright edges and gloss are weaker in a draft: judge light on Cycles frames.
+**Skin store:** `<Studio home>\renders\cache\body*.npz` (day 56 takes about 35 s to make). Safe to delete.
+
+**`pot`**: S10, a plain grey pot pressed by a round wooden tool. Per segment `view`: `wide` (before the press), `soft` (soft clay dents), `firm` (firmer clay barely marks, the soft one beside it). Camera fixed, 16:9 only (another shape is refused). S1E08's `render.json` has no S10 entry yet: until a render chat adds it, the runner makes no pot shot. Tag "Not to scale". No scene file, no grade.
+
+**EDIT:** the `BODY_*` and `POT_*` constants in `shots.py`.
