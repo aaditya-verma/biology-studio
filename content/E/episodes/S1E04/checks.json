@@ -1,0 +1,100 @@
+{
+ "errors": [],
+ "warnings": [
+  "short R05: chapter 9.6s (grammar 8 s)"
+ ],
+ "lengths": {
+  "general": 189.4,
+  "short": 49.4
+ },
+ "words": {
+  "general": 372,
+  "short": 97
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 117.8,
+  "short": 117.8
+ },
+ "new_terms": {
+  "general": [
+   [
+    "primitive node",
+    16.3
+   ],
+   [
+    "AVE",
+    37.5
+   ],
+   [
+    "NODAL",
+    37.5
+   ],
+   [
+    "PITX2",
+    107.9
+   ]
+  ],
+  "short": [
+   [
+    "NODAL",
+    14.2
+   ],
+   [
+    "PITX2",
+    27.8
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 2
+ },
+ "card_body_overlaps": [
+  [
+   "general",
+   "G03"
+  ],
+  [
+   "general",
+   "G06"
+  ]
+ ],
+ "ideas": {
+  "general": [
+   [
+    "S1E04.G.i01",
+    "G01",
+    "G07",
+    49.6
+   ],
+   [
+    "S1E04.G.i02",
+    "G08",
+    "G11",
+    35.4
+   ],
+   [
+    "S1E04.G.i03",
+    "G12",
+    "G16b",
+    52.1
+   ],
+   [
+    "S1E04.G.i04",
+    "G17",
+    "G21",
+    52.3
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 13.1
+ },
+ "review_terms": {
+  "general": {
+   "primitive streak": "E00.01.01"
+  },
+  "short": {}
+ }
+}

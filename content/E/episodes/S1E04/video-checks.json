@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E04",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G18": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. What does the patch at the head end do to NODAL: block it, boost it, or move it?",
+   "panel": "What does the patch at the head end (the AVE) do to NODAL?",
+   "options": [
+    "Blocks it",
+    "Boosts it",
+    "Moves it"
+   ],
+   "answer": 0,
+   "why": "The patch releases blockers that switch NODAL off at the head end. NODAL doesn't travel to the tail end: it just stays on there.",
+   "cite": "E05.03",
+   "card": "E05.03.01",
+   "reveal": "G18a"
+  },
+  "G19": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And which direction is set last: head and tail, back and belly, or left and right?",
+   "panel": "Which direction is set last?",
+   "options": [
+    "Head and tail",
+    "Back and belly",
+    "Left and right"
+   ],
+   "answer": 2,
+   "why": "Head and tail, and back and belly, are set before the streak forms. Left and right need signals from the node and streak.",
+   "cite": "E05.03",
+   "card": "E05.03.01",
+   "reveal": "G19a"
+  }
+ },
+ "ideas": {}
+}

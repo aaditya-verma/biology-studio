@@ -1,0 +1,39 @@
+{
+ "spec": 1,
+ "episode": "S1E10",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G20": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "The head end is closed, but a gap stays open in the mid-back. Anencephaly, or spina bifida?",
+   "panel": "The head end is closed. A gap stays open in the mid-back. Which defect is it?",
+   "options": [
+    "Anencephaly",
+    "Spina bifida"
+   ],
+   "answer": 1,
+   "why": "The gap is below the head end, so this is spina bifida. Anencephaly follows when the head end stays open.",
+   "cite": "E06.01 CC",
+   "card": "E06.01.07",
+   "reveal": "G20a"
+  },
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Which came from the tube itself: gut nerve cells, spinal cord, or cells that wrap nerves?",
+   "panel": "Which one came from the tube itself?",
+   "options": [
+    "Gut nerve cells",
+    "Spinal cord",
+    "Nerve-wrapping cells"
+   ],
+   "answer": 1,
+   "why": "The narrow part of the closed tube becomes the spinal cord. The gut wall's nerve cells and the cells that wrap nerves are crest cells, which left its edges.",
+   "cite": "E06.01, E06.01 Tbl 6.1",
+   "card": "E06.01.03",
+   "reveal": "G21a"
+  }
+ },
+ "ideas": {}
+}

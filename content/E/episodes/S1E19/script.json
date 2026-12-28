@@ -1,0 +1,1092 @@
+{
+ "spec": 2,
+ "episode": "S1E19",
+ "title": "Connect the dots",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "season recap, Tier A core",
+   "type": "Retrieval, you tell the story",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "How does a flat disc become a body? This time, you tell the story.",
+    "facts": [
+     "E00.01.04#f1",
+     "E06.03.01#f1"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E00.01.04#f1",
+      "mark": "✔✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R05b, R11 ch3 p69"
+     },
+     {
+      "ref": "E06.03.01#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "First, the disc's three layers. Can you name them?",
+    "facts": [],
+    "hold": 2.8,
+    "kind": "primer",
+    "_start": 6.7,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "On top, the ectoderm.",
+    "facts": [
+     "E00.01.04#f2"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 13.3,
+    "_words": 4,
+    "_dur": 1.7,
+    "refs": [
+     {
+      "ref": "E00.01.04#f2",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R11 ch3 p71"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "In the middle, the mesoderm.",
+    "facts": [
+     "E00.01.04#f3"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 15.2,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E00.01.04#f3",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p66, R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "At the bottom, the endoderm.",
+    "facts": [
+     "E00.01.04#f4"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 17.6,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E00.01.04#f4",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 One sheet, three layers",
+    "shot": "S03",
+    "text": "All three came from one sheet. How?",
+    "facts": [
+     "E05.01.04#f4"
+    ],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 21.7,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E05.01.04#f4",
+      "mark": "✔",
+      "section": "E05.01, E05.07",
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 One sheet, three layers",
+    "shot": "S04",
+    "text": "Cells dived in through a groove, the primitive streak, and spread underneath.",
+    "facts": [
+     "E05.01.02#f1",
+     "E05.01.03#f1",
+     "E05.01.03#f2",
+     "E05.01.03#f3",
+     "E05.01.03#f4"
+    ],
+    "hold": 0.7,
+    "_start": 26.7,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E05.01.02#f1",
+      "mark": "✔✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R06 CS6"
+     },
+     {
+      "ref": "E05.01.03#f1",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01"
+     },
+     {
+      "ref": "E05.01.03#f2",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R11 ch3 p78"
+     },
+     {
+      "ref": "E05.01.03#f3",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R11 ch3 p70"
+     },
+     {
+      "ref": "E05.01.03#f4",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 One sheet, three layers",
+    "shot": "S05",
+    "text": "Some went in at its head end and became a rod: the notochord. What did it do?",
+    "facts": [
+     "E05.02.01#f1",
+     "E05.02.01#f3"
+    ],
+    "hold": 2.0,
+    "_start": 32.4,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E05.02.01#f1",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R06 CS7"
+     },
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R11 ch3 p85"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 The sheet becomes a tube",
+    "shot": "S06",
+    "text": "It sent signals. Above it, the top layer thickened into a plate: your future brain and spinal cord.",
+    "facts": [
+     "E06.01.01#f1"
+    ],
+    "hold": 0.6,
+    "_start": 41.5,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 The sheet becomes a tube",
+    "shot": "S07",
+    "text": "Its edges rose, met first in the neck, and zipped into a tube.",
+    "facts": [
+     "E06.01.02#f3",
+     "E06.01.02#f4",
+     "E06.01.02#f1"
+    ],
+    "hold": 0.6,
+    "_start": 49.7,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.01.02#f3",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R06 CS9"
+     },
+     {
+      "ref": "E06.01.02#f4",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R08 CS10, R11 ch4 p107"
+     },
+     {
+      "ref": "E06.01.02#f1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 The sheet becomes a tube",
+    "shot": "S08",
+    "text": "But that tube was growing fast. What does that do to a flat sheet?",
+    "facts": [
+     "E06.03.01#f1",
+     "E06.01.02#f1"
+    ],
+    "hold": 2.0,
+    "_start": 55.7,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E06.03.01#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     },
+     {
+      "ref": "E06.01.02#f1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "3 The body folds",
+    "shot": "S09",
+    "text": "It bulges, then folds. Head and tail curl under, and the sides meet in front.",
+    "facts": [
+     "E06.03.01#f1",
+     "E06.03.01#f2",
+     "E06.03.01#f4"
+    ],
+    "hold": 0.8,
+    "_start": 63.6,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.03.01#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     },
+     {
+      "ref": "E06.03.01#f2",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     },
+     {
+      "ref": "E06.03.01#f4",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The body folds",
+    "shot": "S10",
+    "text": "The bottom layer is tucked inside: the gut. One gap stays for the umbilical cord: your navel.",
+    "facts": [
+     "E06.03.02#f1",
+     "E06.03.01#f5"
+    ],
+    "hold": 1.0,
+    "_start": 70.7,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.03.02#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03 · R11 ch4 p101"
+     },
+     {
+      "ref": "E06.03.01#f5",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03 · R11 ch4 p105"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The body folds",
+    "shot": "S11",
+    "text": "But where did the space around the gut come from?",
+    "facts": [
+     "E07.01.01#f2"
+    ],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 78.8,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E07.01.01#f2",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "4 Rooms inside",
+    "shot": "S12",
+    "text": "Small gaps had opened inside the middle layer. Folding closed the space in.",
+    "facts": [
+     "E07.02.01#f2",
+     "E07.02.02#f5",
+     "E07.01.01#f2"
+    ],
+    "hold": 0.7,
+    "_start": 85.0,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E07.02.01#f2",
+      "mark": "✔✔",
+      "section": "E07.02",
+      "cite": "E07.02 · R06 CS9"
+     },
+     {
+      "ref": "E07.02.02#f5",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     },
+     {
+      "ref": "E07.01.01#f2",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "4 Rooms inside",
+    "shot": "S13",
+    "text": "But heart, lungs and gut shared one space. What swung the first wall into place?",
+    "facts": [
+     "E07.02.01#f3"
+    ],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 91.2,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.02.01#f3",
+      "mark": "✔",
+      "section": "E07.01",
+      "cite": "E07.01 · R11 ch11 p329"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "4 Rooms inside",
+    "shot": "S14",
+    "text": "The head, as it curled under. It carried that wall below the heart: the septum transversum.",
+    "facts": [
+     "E07.04.01#f3",
+     "E07.04.01#f1",
+     "E07.04.01#m2"
+    ],
+    "hold": 0.7,
+    "draft_dep": true,
+    "_start": 99.5,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.04.01#f3",
+      "mark": "✔",
+      "section": "E07.04 Fig 7.2",
+      "cite": "E07.04 Fig 7.2"
+     },
+     {
+      "ref": "E07.04.01#f1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p145"
+     },
+     {
+      "ref": "E07.04.01#m2",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "4 Rooms inside",
+    "shot": "S15",
+    "text": "But two channels still joined chest and belly. Folds closed them, muscle moved in: your diaphragm. What if a step isn't finished?",
+    "facts": [
+     "E07.05.01#f1",
+     "E07.05.01#f3",
+     "E07.05.01#f5"
+    ],
+    "hold": 2.0,
+    "_start": 106.9,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E07.05.01#f1",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13, R11 ch11 p333"
+     },
+     {
+      "ref": "E07.05.01#f3",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p146, R11 ch11 p332"
+     },
+     {
+      "ref": "E07.05.01#f5",
+      "mark": "✔",
+      "section": "E07.05, E07.06",
+      "cite": "E07.05, E07.06"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "5 A step unfinished",
+    "shot": "S16",
+    "text": "Suppose a gap stays open, low in the back. Which step was it: the layers, the tube, or the walls?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E06.01.03 f5; chips 'The layers' / 'The tube' / 'The walls'",
+    "_start": 118.1,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": []
+   },
+   {
+    "id": "G19a",
+    "seg": "5 A step unfinished",
+    "shot": "S16",
+    "text": "The tube. This is spina bifida.",
+    "facts": [
+     "E06.01.03#f5"
+    ],
+    "new": [
+     "spina bifida"
+    ],
+    "hold": 1.4,
+    "kind": "reveal",
+    "_start": 130.5,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E06.01.03#f5",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "5 A step unfinished",
+    "shot": "S17",
+    "text": "If muscle misses part of the diaphragm, belly organs can slip through the weak patch. Which step finishes last?",
+    "facts": [
+     "E07.05.01#f9",
+     "E07.05.02#f2",
+     "E07.05.02#f5"
+    ],
+    "hold": 2.0,
+    "draft_dep": true,
+    "_start": 134.4,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E07.05.01#f9",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC · R05aa"
+     },
+     {
+      "ref": "E07.05.02#f2",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC"
+     },
+     {
+      "ref": "E07.05.02#f5",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Is it the tube closing, the sides meeting, or the channels closing?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E07.05.01 f2 with E06.01.03 f2, E07.01.01 f2; chips 'Tube closes' / 'Sides meet' / 'Channels close'",
+    "_start": 144.4,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": []
+   },
+   {
+    "id": "G21a",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "The channels. The other two finish around the end of week four.",
+    "facts": [
+     "E07.05.01#f2",
+     "E06.01.03#f2",
+     "E07.01.01#f2"
+    ],
+    "hold": 1.0,
+    "kind": "reveal",
+    "_start": 153.4,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E07.05.01#f2",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     },
+     {
+      "ref": "E06.01.03#f2",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS12, R05l"
+     },
+     {
+      "ref": "E07.01.01#f2",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "So, how does a flat disc become a body?",
+    "facts": [
+     "E06.03.01#f1"
+    ],
+    "hold": 3.4,
+    "kind": "question",
+    "_start": 159.5,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E06.03.01#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     }
+    ]
+   },
+   {
+    "id": "G23",
+    "seg": "Close",
+    "shot": "S20",
+    "text": "One sheet became three layers. A rod's signal started a tube. The growing tube bent the body, and walls made rooms inside.",
+    "facts": [
+     "E05.01.04#f4",
+     "E06.01.01#f1",
+     "E06.01.02#f1",
+     "E06.03.01#f1",
+     "E06.03.01#f2",
+     "E07.05.01#f3"
+    ],
+    "hold": 1.2,
+    "_start": 166.7,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E05.01.04#f4",
+      "mark": "✔",
+      "section": "E05.01, E05.07",
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
+     },
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.02#f1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R11 ch4 p107"
+     },
+     {
+      "ref": "E06.03.01#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     },
+     {
+      "ref": "E06.03.01#f2",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     },
+     {
+      "ref": "E07.05.01#f3",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p146, R11 ch11 p332"
+     }
+    ]
+   },
+   {
+    "id": "G24",
+    "seg": "Close",
+    "shot": "S21",
+    "text": "You told it. But where does it all begin? That's season two.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 177.1,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "title": "DISC TO BODY?",
+    "text": "How does a flat disc become a body? Watch it happen in five steps.",
+    "facts": [
+     "E00.01.04#f1",
+     "E06.03.01#f1"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E00.01.04#f1",
+      "mark": "✔✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R05b, R11 ch3 p69"
+     },
+     {
+      "ref": "E06.03.01#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "THREE LAYERS",
+    "text": "Week three. Cells dive in through a groove, and one sheet becomes three layers.",
+    "facts": [
+     "E05.01.04#f2",
+     "E05.01.02#f1",
+     "E05.01.03#f1",
+     "E05.01.04#f4"
+    ],
+    "hold": 1.5,
+    "_start": 6.9,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E05.01.04#f2",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p52, R11 ch3 p78"
+     },
+     {
+      "ref": "E05.01.02#f1",
+      "mark": "✔✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R06 CS6"
+     },
+     {
+      "ref": "E05.01.03#f1",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01"
+     },
+     {
+      "ref": "E05.01.04#f4",
+      "mark": "✔",
+      "section": "E05.01, E05.07",
+      "cite": "E05.01, E05.07 · R10 ch4 p54"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "A TUBE",
+    "text": "Some cells form a rod. Its signal starts a tube above: your future brain and spinal cord.",
+    "facts": [
+     "E05.02.01#f3",
+     "E06.01.01#f1",
+     "E06.01.02#f1"
+    ],
+    "hold": 1.5,
+    "_start": 14.2,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E05.02.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R05a, R11 ch3 p85"
+     },
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.02#f1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "IT BENDS",
+    "text": "The brain grows, the tube lengthens, and the flat sheet bends. Head and tail curl under.",
+    "facts": [
+     "E06.03.01#f1",
+     "E06.03.01#f2"
+    ],
+    "hold": 1.5,
+    "_start": 22.9,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.03.01#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     },
+     {
+      "ref": "E06.03.01#f2",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "IT CLOSES",
+    "text": "The sides fold down and meet in front, with the gut tucked inside.",
+    "facts": [
+     "E06.03.01#f4",
+     "E06.03.02#f1"
+    ],
+    "hold": 1.5,
+    "_start": 31.1,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.03.01#f4",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03"
+     },
+     {
+      "ref": "E06.03.02#f1",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03 · R11 ch4 p101"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "ROOMS INSIDE",
+    "text": "A wall divides the space inside: chest and belly. That's how a disc becomes a body.",
+    "facts": [
+     "E07.02.01#f3",
+     "E07.05.01#f3"
+    ],
+    "hold": 1.5,
+    "_start": 38.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.02.01#f3",
+      "mark": "✔",
+      "section": "E07.01",
+      "cite": "E07.01 · R11 ch11 p329"
+     },
+     {
+      "ref": "E07.05.01#f3",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p146, R11 ch11 p332"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 46.3,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 183.1,
+  "short": 49.4
+ },
+ "needs": {
+  "N1": "REUSE, NO NEW GEOMETRY: every shot with a `reuse` field takes its picture from a finished shot of that episode. S1E19V can start only when S1E01, S1E03, S1E08, S1E09, S1E10, S1E13, S1E15, S1E17 and S1E18 have rendered. Use the raw frames without overlay, and put this episode's own labels, stamp and tag on them. If a source shot is cut or changed at its animatic, pick its nearest end state and log it. Step: S1E19V.",
+  "N2": "HOST: one new take of Nani for S01 (question, open palm) and one for S21. No other new picture in the episode. Step: S1E19V.",
+  "N3": "NOTHING GIVES THE ANSWER AWAY. The picture under every question and its pause is still, unlabelled and does not show the answer (S02, S03, S05, S08, S11, S13, S15–S19). A label comes on only with its word. G-Learn checks this on the animatic. Step: S1E19V.",
+  "N4": "PRIMER AS RECALL. The spec wants a primer that names parts and asks nothing new. Here the viewer is asked to name them first, with a 2.8 s pause (visual-style §15: a recap opens with a retrieval question). The builder's primer target still holds. G-Learn signs this. Step: S1E19V.",
+  "N5": "TIME JUMPS. The story goes back several times (tube day 28 → disc day 18; closed slice day 28 → gaps day 18). The day stamp must count back on screen before each picture, and nothing un-grows. Weeks and days are after fertilization. One size per day, as the scenes hold it: day 21 ≈ 2.5 mm · day 28 = CS12, ≈ 5 mm · day 35 ≈ 8.5 mm · day 56 ≈ 29 mm crown to rump. Stamps in weeks keep the source episode's range. S1E09's second join near the front of the brain stays dim, no ring. Step: S1E19V (G-Sci).",
+  "N6": "MIXED SCALES in S20 and SS6: a disc of about a millimetre, a month-4 diaphragm and a 3 cm embryo in one run. Tag 'Not to scale' for the whole shot, and each picture carries its own stamp. S09 cuts from day 35 back to a day-28 slice: the stamp says so. Step: S1E19V (G-Sci).",
+  "N7": "HAND-OFF RULES STILL HOLD: S1E18 N5 (weak patch: thin, never a hole; body's left on the frame's left from below and on its right from the front, L and R marked), N8 (no date on the frame where the channels shut: the book gives none; consistency C01), N9 (plate covered, centre in the folds' colour); S1E10's spina bifida shot (no child, no wound); 'Clinical link' tag from S16's reveal through S17. Step: S1E19V (G-Sci).",
+  "N8": "S1E01's shots carry a marked cell with an accent ring, its S13 and S22 included. Render S02, S04, S20 and SS2 again with the cell and ring off (same scene, camera and seed) if the ring is baked into the frames; if it is overlay, just leave it out. Step: S1E19V.",
+  "N9": "THE SHORT IN 9:16. Its pictures come from the same scenes, reframed for 9:16; where the source episode has a Short shot of the same state, take that one. New framing, no new geometry. Step: S1E19V.",
+  "N10": "SIDES AND PART COLOURS (consistency C05, C16). Trunk slices (S09, S11–S13, SS5) are seen from the tail side and the diaphragm (S15, S17, S18, SS6) from below: the body's left is on the frame's left. The primer section (S02) is seen from the head and the chest (S17) from the front: the body's left is on the frame's right. L and R stay on screen, and S15, S17, S18 and SS6 carry their view chip. Never mirror a frame. The chip 'Colours: diaphragm parts' is on for every diaphragm picture, because the first wall changes from the middle layer's colour (S14) to its part colour (S15). Step: S1E19V (G-Sci, G-Art).",
+  "N11": "END CARD (consistency C13, DSK.q-S1ENDCARD). Plain backdrop, no embryo, so no stamp. If S1E19V puts a finished picture behind it, that picture keeps its own day, size and scale bar. Step: S1E19V.",
+  "N12": "UP NEXT (consistency C17, DSK.q-S1ORDER). S1E19 is last in the season's release order (01 → 03 → 05 → 02 → 04 → 06, then by number to 19). 'Up next' leads from S1E18 to S1E19. After S1E19 it offers Season 2's first episode once that is out; until then nothing autoplays, and never S1E20 or a jump back by episode number. Step: S1E19L."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E19.G.i01",
+    "from": "G01",
+    "to": "G08",
+    "objective": "Say how one sheet of cells becomes three layers.",
+    "check_by": "E05.01.03",
+    "title": "One sheet, three layers",
+    "next_q": "What did the rod do?",
+    "_start": 0.0,
+    "_dur": 41.5,
+    "_break": 41.2
+   },
+   {
+    "id": "S1E19.G.i02",
+    "from": "G09",
+    "to": "G11",
+    "objective": "Explain how the rod's signal starts the brain and spinal cord.",
+    "check_by": "E06.01.01",
+    "title": "The tube",
+    "next_q": "What does fast growth do?",
+    "_start": 41.5,
+    "_dur": 22.1,
+    "_break": 63.3
+   },
+   {
+    "id": "S1E19.G.i03",
+    "from": "G12",
+    "to": "G14",
+    "objective": "Explain what makes the flat sheet fold, and what ends up inside.",
+    "check_by": "E06.03.01",
+    "title": "The body folds",
+    "next_q": "Where did the space come from?",
+    "_start": 63.6,
+    "_dur": 21.4,
+    "_break": 84.7
+   },
+   {
+    "id": "S1E19.G.i04",
+    "from": "G15",
+    "to": "G18",
+    "objective": "Say where the body's space comes from, and that it starts as one.",
+    "check_by": "E07.02.01",
+    "title": "Rooms inside",
+    "next_q": "What if a step isn't finished?",
+    "_start": 85.0,
+    "_dur": 33.1,
+    "_break": 117.8
+   },
+   {
+    "id": "S1E19.G.i05",
+    "from": "G19",
+    "to": "G20",
+    "objective": "Match an unfinished step to the birth defect it causes.",
+    "check_by": "G19",
+    "title": "A step unfinished",
+    "next_q": "Which step finishes last?",
+    "_start": 118.1,
+    "_dur": 26.3,
+    "_break": 144.1
+   },
+   {
+    "id": "S1E19.G.i06",
+    "from": "G21",
+    "to": "G24",
+    "objective": "Say which step finishes last, then retell the story.",
+    "check_by": "G21",
+    "title": "The whole story",
+    "_start": 144.4,
+    "_dur": 38.7
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "ectoderm",
+     "line": "G03",
+     "card": "E00.01.04",
+     "token": "ecto",
+     "view": "day 17 cut across, still"
+    },
+    {
+     "term": "mesoderm",
+     "line": "G04",
+     "card": "E00.01.04",
+     "token": "meso",
+     "view": "day 17 cut across, still"
+    },
+    {
+     "term": "endoderm",
+     "line": "G05",
+     "card": "E00.01.04",
+     "token": "endo",
+     "view": "day 17 cut across, still; then all parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 6.7,
+   "_dur": 15.0
+  }
+ },
+ "retired": []
+}

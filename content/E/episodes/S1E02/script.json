@@ -1,0 +1,901 @@
+{
+ "spec": 2,
+ "episode": "S1E02",
+ "title": "Prechordal plate",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier B core + one spoken ⚑ pointer",
+   "type": "Map, three marks",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "This flat embryo has no mouth and no brain yet. But three small spots show what is coming. What are they?",
+    "facts": [
+     "E05.00.02#f2",
+     "E05.00.02#m2",
+     "E05.00.01#f4"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E05.00.02#f2",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02"
+     },
+     {
+      "ref": "E05.00.02#m2",
+      "mark": "✔",
+      "section": "E05.01, E05.02, E06.03, E15.08",
+      "cite": "E05.01, E05.02, E06.03, E15.08"
+     },
+     {
+      "ref": "E05.00.01#f4",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p55"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To find them, meet the embryo's three layers.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 9.8,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The ectoderm: the top layer.",
+    "facts": [
+     "E05.00.02#f1"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 13.5,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "The mesoderm: the middle layer.",
+    "facts": [
+     "E05.00.02#f1"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 15.9,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "Open",
+    "shot": "S04",
+    "text": "And the endoderm: the bottom layer.",
+    "facts": [
+     "E05.00.02#f1"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 18.3,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 No filling",
+    "shot": "S05",
+    "text": "Does the middle layer lie everywhere in between? Almost. It's missing at two of our spots.",
+    "facts": [
+     "E05.00.02#f1",
+     "E05.00.02#m1"
+    ],
+    "hold": 1.0,
+    "_start": 22.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     },
+     {
+      "ref": "E05.00.02#m1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 No filling",
+    "shot": "S06",
+    "text": "Picture a sandwich with the filling left out at two spots: bread on bread. Nothing was squeezed away. The mesoderm just stays out.",
+    "facts": [
+     "E05.00.02#f1"
+    ],
+    "hold": 1.0,
+    "kind": "analogy",
+    "_start": 30.5,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 No filling",
+    "shot": "S07",
+    "text": "Here ectoderm sticks tightly to endoderm. So neither spot is a hole: each is a closed sheet, a membrane. What will they become?",
+    "facts": [
+     "E05.00.02#f1",
+     "E05.00.02#m2"
+    ],
+    "hold": 2.0,
+    "_start": 41.1,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     },
+     {
+      "ref": "E05.00.02#m2",
+      "mark": "✔",
+      "section": "E05.01, E05.02, E06.03, E15.08",
+      "cite": "E05.01, E05.02, E06.03, E15.08"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 Two openings",
+    "shot": "S08",
+    "text": "The first is at the head end, where your mouth will open: the oropharyngeal membrane.",
+    "facts": [
+     "E05.00.02#f2"
+    ],
+    "new": [
+     "oropharyngeal membrane"
+    ],
+    "hold": 1.0,
+    "_start": 52.8,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E05.00.02#f2",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 Two openings",
+    "shot": "S09",
+    "text": "The second is at the tail end. It marks the future anus, and the urinary and genital opening: the cloacal membrane.",
+    "facts": [
+     "E05.00.02#f3",
+     "E05.00.02#f4"
+    ],
+    "new": [
+     "cloacal membrane"
+    ],
+    "hold": 1.0,
+    "_start": 60.1,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E05.00.02#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R06 CS7, R10 ch4 p58"
+     },
+     {
+      "ref": "E05.00.02#f4",
+      "mark": "✔",
+      "section": "E15.08",
+      "cite": "E15.08 · R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 Two openings",
+    "shot": "S10",
+    "text": "They don't open together. The front one breaks in week four, the back one at the end of week seven. And the third spot?",
+    "facts": [
+     "E05.00.02#f5",
+     "E05.00.02#f6"
+    ],
+    "hold": 2.0,
+    "_start": 69.9,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E05.00.02#f5",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03 · R11 ch3 p78"
+     },
+     {
+      "ref": "E05.00.02#f6",
+      "mark": "✔",
+      "section": "E15.08",
+      "cite": "E15.08 · R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "3 The helper",
+    "shot": "S11",
+    "text": "Just behind the mouth spot is the third: not a membrane, but a patch of cells, the prechordal plate.",
+    "facts": [
+     "E05.00.01#f2"
+    ],
+    "new": [
+     "prechordal plate"
+    ],
+    "hold": 1.0,
+    "_start": 82.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E05.00.01#f2",
+      "mark": "✔✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R06 CS8"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The helper",
+    "shot": "S12",
+    "text": "Its cells were among the first to go in at the front of a groove, the primitive streak. Then they moved straight towards the head.",
+    "facts": [
+     "E05.00.01#f1"
+    ],
+    "hold": 1.0,
+    "_start": 90.9,
+    "_words": 25,
+    "_dur": 10.5,
+    "refs": [
+     {
+      "ref": "E05.00.01#f1",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The helper",
+    "shot": "S13",
+    "text": "Our book counts them as mesoderm. Studies of human embryos suggest a different layer. The card in the app has more.",
+    "facts": [
+     "E05.00.01#f10",
+     "E05.00.01#f11"
+    ],
+    "hold": 1.0,
+    "kind": "flag-pointer",
+    "flex": "f10/f11 are the ⚑ pair; decision D-175",
+    "_start": 102.4,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E05.00.01#f10",
+      "mark": "⚑",
+      "section": "E05.02 Fig 5.3",
+      "cite": "E05.02 Fig 5.3 · R06 CS7, R06 CS8"
+     },
+     {
+      "ref": "E05.00.01#f11",
+      "mark": "⚑",
+      "section": "E05.02 Fig 5.3",
+      "cite": "E05.02 Fig 5.3 · R06 CS7, R06 CS8"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The helper",
+    "shot": "S14",
+    "text": "Its job? Later, it helps to start the front of the brain. It sends signals, but the ectoderm above builds that part itself.",
+    "facts": [
+     "E05.00.01#f4",
+     "E05.00.01#m2"
+    ],
+    "hold": 1.0,
+    "_start": 112.2,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E05.00.01#f4",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p55"
+     },
+     {
+      "ref": "E05.00.01#m2",
+      "mark": "✔",
+      "section": "E05.01, E06.01",
+      "cite": "E05.01, E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 The helper",
+    "shot": "S15",
+    "text": "Behind the plate lies a rod, the notochord. They are separate parts. So what are our three spots?",
+    "facts": [
+     "E05.00.01#f2",
+     "E05.00.01#m1"
+    ],
+    "new": [
+     "notochord"
+    ],
+    "hold": 2.0,
+    "_start": 122.9,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E05.00.01#f2",
+      "mark": "✔✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R06 CS8"
+     },
+     {
+      "ref": "E05.00.01#m1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "From the head end: the oropharyngeal membrane marks your future mouth. Next, the prechordal plate will help start the forebrain, the front of the brain. Last, the cloacal membrane marks the future anus.",
+    "facts": [
+     "E05.00.02#f2",
+     "E05.00.02#f3",
+     "E05.00.02#f4",
+     "E05.00.01#f2",
+     "E05.00.01#f4"
+    ],
+    "new": [
+     "forebrain"
+    ],
+    "hold": 2.0,
+    "_start": 132.4,
+    "_words": 33,
+    "_dur": 13.8,
+    "refs": [
+     {
+      "ref": "E05.00.02#f2",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02"
+     },
+     {
+      "ref": "E05.00.02#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R06 CS7, R10 ch4 p58"
+     },
+     {
+      "ref": "E05.00.02#f4",
+      "mark": "✔",
+      "section": "E15.08",
+      "cite": "E15.08 · R11 ch3 p78"
+     },
+     {
+      "ref": "E05.00.01#f2",
+      "mark": "✔✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R06 CS8"
+     },
+     {
+      "ref": "E05.00.01#f4",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p55"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "Quick check. Which layer is missing at the mouth spot: ectoderm, mesoderm or endoderm?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options, after card E05.00.02 q1 (refutes m1); chips 'Ectoderm' / 'Mesoderm' / 'Endoderm'",
+    "_start": 148.3,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": []
+   },
+   {
+    "id": "G18a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "The mesoderm. The other two stick together.",
+    "facts": [
+     "E05.00.02#f1"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 158.2,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "And what builds the forebrain itself: the notochord, the prechordal plate or the ectoderm?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options, after card E05.00.01 q3 (refutes m2); chips 'Notochord' / 'Prechordal plate' / 'Ectoderm'",
+    "_start": 163.1,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": []
+   },
+   {
+    "id": "G19a",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "The ectoderm. The plate signals to it.",
+    "facts": [
+     "E05.00.01#m2"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 173.0,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E05.00.01#m2",
+      "mark": "✔",
+      "section": "E05.01, E06.01",
+      "cite": "E05.01, E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "How the embryo first became flat is a later story.",
+    "facts": [],
+    "hold": 0.5,
+    "kind": "frame",
+    "_start": 177.9,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": []
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "Next: how does it get a head end and a tail end?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 182.6,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "Your mouth's opening began sealed shut, a spot on a flat disc. What sealed it?",
+    "facts": [
+     "E05.00.02#f2",
+     "E05.00.02#m2"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E05.00.02#f2",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02"
+     },
+     {
+      "ref": "E05.00.02#m2",
+      "mark": "✔",
+      "section": "E05.01, E05.02, E06.03, E15.08",
+      "cite": "E05.01, E05.02, E06.03, E15.08"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "THREE LAYERS",
+    "text": "Week three. The embryo is flat, with three layers: top, middle and bottom.",
+    "facts": [
+     "E05.00.02#f1",
+     "E05.00.01#f3"
+    ],
+    "hold": 1.5,
+    "_start": 7.1,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     },
+     {
+      "ref": "E05.00.01#f3",
+      "mark": "✔✔",
+      "section": "E05.02 Fig 5.3",
+      "cite": "E05.02 Fig 5.3 · R06 CS7, R06 CS8"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "NO FILLING",
+    "text": "But at two small spots, the middle is missing. Top sticks to bottom, like a sandwich with no filling.",
+    "facts": [
+     "E05.00.02#f1"
+    ],
+    "hold": 1.0,
+    "_start": 14.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "TWO ENDS",
+    "text": "One is at the head end: the future mouth. The other is at the tail end: the future anus.",
+    "facts": [
+     "E05.00.02#f2",
+     "E05.00.02#f3",
+     "E05.00.02#f4"
+    ],
+    "hold": 1.0,
+    "_start": 23.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E05.00.02#f2",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02"
+     },
+     {
+      "ref": "E05.00.02#f3",
+      "mark": "✔✔",
+      "section": "E05.02",
+      "cite": "E05.02 · R06 CS7, R10 ch4 p58"
+     },
+     {
+      "ref": "E05.00.02#f4",
+      "mark": "✔",
+      "section": "E15.08",
+      "cite": "E15.08 · R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "NEXT DOOR",
+    "text": "And just behind the mouth spot: the prechordal plate. Later, it helps to start the front of the brain.",
+    "facts": [
+     "E05.00.01#f2",
+     "E05.00.01#f4"
+    ],
+    "new": [
+     "prechordal plate"
+    ],
+    "hold": 1.0,
+    "_start": 32.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E05.00.01#f2",
+      "mark": "✔✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R06 CS8"
+     },
+     {
+      "ref": "E05.00.01#f4",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p55"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "SEALED SHUT",
+    "text": "So what sealed your mouth's opening? Two layers, stuck together. In week four, they broke open.",
+    "facts": [
+     "E05.00.02#f1",
+     "E05.00.02#f2",
+     "E05.00.02#m2",
+     "E05.00.02#f5"
+    ],
+    "hold": 1.8,
+    "_start": 41.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.00.02#f1",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     },
+     {
+      "ref": "E05.00.02#f2",
+      "mark": "✔",
+      "section": "E05.01, E05.02",
+      "cite": "E05.01, E05.02"
+     },
+     {
+      "ref": "E05.00.02#m2",
+      "mark": "✔",
+      "section": "E05.01, E05.02, E06.03, E15.08",
+      "cite": "E05.01, E05.02, E06.03, E15.08"
+     },
+     {
+      "ref": "E05.00.02#f5",
+      "mark": "✔",
+      "section": "E06.03",
+      "cite": "E06.03 · R11 ch3 p78"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 49.5,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 188.6,
+  "short": 52.6
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in and the close (S19), in both cameras. Same rig as S1E01. Step: S1E02V.",
+  "N2": "NEW geometry, front (oropharyngeal) membrane: a small patch in the midline at the head end where ectoderm and endoderm touch, no mesoderm, no gap, no hole. The scene has none (its disclaimer says so). Place it just ahead of the plate (plate sits at 0.86 of the length from the tail). Both layers keep their own colours: a membrane is two layers, not a new tissue. Step: S1E02V.",
+  "N3": "NEW geometry, back (cloacal) membrane: same build, at the tail end, behind the streak. Two problems. (1) Room: the streak starts at 0.04 of the length, so there is almost none. Start the streak a little further forward in this episode, or make the membrane very small; check it against S1E01, whose streak viewers have seen. (2) disc.py has full-thickness mesoderm in the midline there at day 17. Remove it at this patch so ectoderm and endoderm touch, or S07, S10 and S16 show three layers. Step: S1E02V (G-Sci + G-Art).",
+  "N4": "Seen from above, all three spots are hidden by the top layer (for a membrane, the ectoderm is its own top layer). Mark each place with the ring only. No dip, dark patch or hole. Step: S1E02V (G-Sci on stills).",
+  "N5": "Ahead of the node, mesoderm in the scene stops at the midline ('mesoderm sheet drawn stopping at the midline'). So a midline section there shows no mesoderm even where there is no membrane, and the episode's point is lost. For S05–S07, S17, SS3 and SS6 use cross slices: mesoderm on both sides, none in the middle, and the two layers touching. Take the comparison slice in S05 and SS3 through the streak, where mesoderm is continuous. In S10 and S16 the gap between the layers must close only at the membranes. Step: S1E02V (G-Sci on stills).",
+  "N6": "Plate: it exists in the app scene (day 16–18, grey ctx colour), but tools/look-dev/disc.py only uses its position; no plate mesh was found there. S1E02V must build it: a small flat patch of its own, touching the rod's tip but not part of it. Colour: mesoderm token, as the book and card f10 say. The app scene keeps grey until C3A changes the map colour: settle both together. Step: lock chat + S1E02V.",
+  "N7": "Weeks 4 and 7 are said over a day-17 picture (S10, SS6). Never animate a rupture on the flat disc: by then the embryo has folded. Keep the day stamp on. Step: S1E02V (G-Sci).",
+  "N8": "S12: two groups of cells, never one stream. The first cells settle as the plate; later ones, the notochord's, stop behind it. One stream feeding both would teach that the plate is the notochord's tip (card m1). The card gives no day for the journey, only 'in place by about day 17': tag 'Time compressed', no extra day in the voice. The app scene already draws the plate at day 16, so fade it in. Step: S1E02V (G-Sci on stills).",
+  "N9": "⚑ for G-Sci: G14 is the one hedged line (card f10 book, f11 human evidence, stages 7–8). It names no layer. Never draw the plate in the endoderm colour, or change its colour, while G14 plays. If the owner's pick or f10/f11 changes, G14 and S13 change. Step: S1E02V + S1E02R (G-Sci).",
+  "N10": "S16: the two long membrane names must fit beside their spots at 210 px high, and each must stay up at least 1.5 s after its name. Front membrane and plate are close together, so stagger their labels. Step: S1E02V."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E02.G.i01",
+    "from": "G01",
+    "to": "G08",
+    "objective": "Say which layer is missing at the two membranes.",
+    "check_by": "G18",
+    "title": "No filling",
+    "next_q": "What will they become?",
+    "_start": 0.0,
+    "_dur": 52.8,
+    "_break": 52.5
+   },
+   {
+    "id": "S1E02.G.i02",
+    "from": "G09",
+    "to": "G11",
+    "objective": "Say which membrane opens first.",
+    "check_by": "E05.00.02",
+    "title": "Two future openings",
+    "next_q": "What is the third spot?",
+    "_start": 52.8,
+    "_dur": 29.2,
+    "_break": 81.7
+   },
+   {
+    "id": "S1E02.G.i03",
+    "from": "G12",
+    "to": "G16",
+    "objective": "Tell the plate's job (it signals) from the ectoderm's job (it builds the forebrain).",
+    "check_by": "G19",
+    "title": "The helper",
+    "next_q": "So what are the three spots?",
+    "_start": 82.0,
+    "_dur": 50.4,
+    "_break": 132.1
+   },
+   {
+    "id": "S1E02.G.i04",
+    "from": "G17",
+    "to": "G21",
+    "objective": "Put the three spots in order from the head end.",
+    "check_by": "E05.00.01",
+    "title": "Three spots, named",
+    "_start": 132.4,
+    "_dur": 56.2
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "ectoderm",
+     "line": "G03",
+     "card": "E00.01.04",
+     "token": "ecto",
+     "view": "day 17 slice, still"
+    },
+    {
+     "term": "mesoderm",
+     "line": "G04",
+     "card": "E00.01.04",
+     "token": "meso",
+     "view": "day 17 slice, still"
+    },
+    {
+     "term": "endoderm",
+     "line": "G05",
+     "card": "E00.01.04",
+     "token": "endo",
+     "view": "day 17 slice, ≤ 15° ease; then all parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 9.8,
+   "_dur": 13.0
+  }
+ },
+ "retired": []
+}

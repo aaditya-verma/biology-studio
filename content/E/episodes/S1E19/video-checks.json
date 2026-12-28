@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E19",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G19": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Suppose a gap stays open, low in the back. Which step was it: the layers, the tube, or the walls?",
+   "panel": "A gap stays open low in the back. Which step was unfinished?",
+   "options": [
+    "The layers",
+    "The tube",
+    "The walls"
+   ],
+   "answer": 1,
+   "why": "The tail end is the tube's last part to shut. If it stays open low down, the result is spina bifida.",
+   "cite": "E06.01 · R05l",
+   "card": "E06.01.03",
+   "reveal": "G19a"
+  },
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Is it the tube closing, the sides meeting, or the channels closing?",
+   "panel": "Which of these comes last?",
+   "options": [
+    "Tube closes",
+    "Sides meet",
+    "Channels close"
+   ],
+   "answer": 2,
+   "why": "The tube shuts at about day 28, and the sides meet by the end of week 4. In week 5, the folds that will close the channels are only starting to grow.",
+   "cite": "E06.01, E06.06 Tbl 6.4, E07.01, E07.02, E07.05",
+   "card": "E07.05.01",
+   "reveal": "G21a"
+  }
+ },
+ "ideas": {}
+}

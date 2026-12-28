@@ -1,0 +1,93 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 187.2,
+  "short": 50.1
+ },
+ "words": {
+  "general": 355,
+  "short": 97
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 113.8,
+  "short": 116.2
+ },
+ "new_terms": {
+  "general": [
+   [
+    "septum transversum",
+    12.0
+   ],
+   [
+    "somites",
+    16.1
+   ],
+   [
+    "central tendon",
+    65.1
+   ],
+   [
+    "phrenic nerve",
+    85.4
+   ],
+   [
+    "congenital diaphragmatic hernia",
+    118.2
+   ]
+  ],
+  "short": [
+   [
+    "phrenic nerve",
+    38.4
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [],
+ "ideas": {
+  "general": [
+   [
+    "S1E18.G.i01",
+    "G01",
+    "G06",
+    38.2
+   ],
+   [
+    "S1E18.G.i02",
+    "G07",
+    "G12",
+    40.5
+   ],
+   [
+    "S1E18.G.i03",
+    "G13",
+    "G16",
+    33.3
+   ],
+   [
+    "S1E18.G.i04",
+    "G17",
+    "G20",
+    28.8
+   ],
+   [
+    "S1E18.G.i05",
+    "G21",
+    "G24",
+    46.4
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 12.7
+ },
+ "review_terms": {
+  "general": {},
+  "short": {}
+ }
+}

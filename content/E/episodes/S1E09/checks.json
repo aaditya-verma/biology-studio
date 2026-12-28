@@ -1,0 +1,91 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 184.7,
+  "short": 50.0
+ },
+ "words": {
+  "general": 360,
+  "short": 101
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 116.9,
+  "short": 121.2
+ },
+ "new_terms": {
+  "general": [
+   [
+    "notochord",
+    16.8
+   ],
+   [
+    "neural plate",
+    50.2
+   ],
+   [
+    "neural folds",
+    63.3
+   ],
+   [
+    "neural tube",
+    96.1
+   ]
+  ],
+  "short": [
+   [
+    "notochord",
+    22.0
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [],
+ "ideas": {
+  "general": [
+   [
+    "S1E09.G.i01",
+    "G01",
+    "G08",
+    50.2
+   ],
+   [
+    "S1E09.G.i02",
+    "G09",
+    "G12",
+    30.1
+   ],
+   [
+    "S1E09.G.i03",
+    "G13",
+    "G16",
+    31.3
+   ],
+   [
+    "S1E09.G.i04",
+    "G17",
+    "G20",
+    26.0
+   ],
+   [
+    "S1E09.G.i05",
+    "G21",
+    "G24",
+    47.1
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 14.0
+ },
+ "review_terms": {
+  "general": {
+   "ectoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

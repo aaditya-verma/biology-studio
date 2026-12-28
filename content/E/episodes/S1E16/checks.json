@@ -1,0 +1,91 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 188.5,
+  "short": 48.9
+ },
+ "words": {
+  "general": 362,
+  "short": 92
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 115.2,
+  "short": 112.9
+ },
+ "new_terms": {
+  "general": [
+   [
+    "parietal",
+    12.6
+   ],
+   [
+    "visceral",
+    16.3
+   ],
+   [
+    "dorsal mesentery",
+    54.8
+   ],
+   [
+    "serous membrane",
+    72.8
+   ],
+   [
+    "gastroschisis",
+    102.3
+   ],
+   [
+    "omphalocele",
+    126.2
+   ]
+  ],
+  "short": [
+   [
+    "dorsal mesentery",
+    37.2
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [],
+ "ideas": {
+  "general": [
+   [
+    "S1E16.G.i01",
+    "G01",
+    "G08",
+    54.8
+   ],
+   [
+    "S1E16.G.i02",
+    "G09",
+    "G13",
+    42.1
+   ],
+   [
+    "S1E16.G.i03",
+    "G14",
+    "G18",
+    41.4
+   ],
+   [
+    "S1E16.G.i04",
+    "G19",
+    "G22",
+    50.2
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 14.3
+ },
+ "review_terms": {
+  "general": {},
+  "short": {}
+ }
+}

@@ -1,0 +1,445 @@
+{
+ "spec": 2,
+ "episode": "S1E06",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "host+3D",
+   "scene": "host / sc-E00.01.02",
+   "day": "15→18",
+   "view": "frame 1: the day-15 disc and the day-18 pear side by side, one scale, one ruler, from the back; ring on the disc, then on the pear; then Nani on her own plate for 'Why a pear?'",
+   "what": "The puzzle: a tiny round disc and a pear six times longer. Nani asks; no diagram beside her",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N2"
+   ],
+   "new": "host take; two discs at one scale",
+   "key": "warm key, no tokens on screen with her"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "from the back (az 180, el 85), still",
+   "what": "Primer 1: the streak lit, rest dimmed",
+   "labels": [
+    "Primitive streak"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N3"
+   ],
+   "new": "none",
+   "reuse": "S1E05/S02"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "same camera, eases ≤ 15° down; top layer goes see-through",
+   "what": "Primer 2: the mesoderm lit between the other two layers; then both parts in place for the 2 s hold. The streak label carries over",
+   "labels": [
+    "Mesoderm",
+    "Primitive streak"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N3"
+   ],
+   "new": "none",
+   "reuse": "S1E05/S04"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "15→17",
+   "view": "from the back, tilted (az 180, el 60), ruler in frame",
+   "what": "The day-15 disc beside the 1 mm ruler; plain cells start to go in at the streak and stream forward under the top layer. The streak is still getting longer here, so nothing is said about its size",
+   "labels": [
+    "Primitive streak"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "forward stream"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "17→18",
+   "view": "same camera, slow pull-back that keeps the ruler in frame",
+   "what": "The stream goes on. The part ahead of the streak lengthens and widens; the streak region hardly changes",
+   "labels": [
+    "Head end",
+    "Streak region"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "growth morph"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "18",
+   "view": "same camera, pull-back ends on the whole disc",
+   "what": "The pear, held: outline ring on 'broad', then on 'narrow'. The ruler shows it is now longer than 1 mm",
+   "labels": [
+    "Head end",
+    "Tail end"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "none beyond S05"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "18",
+   "view": "cut 1: close on the head end; cut 2, on 'The tail end': close on the tail end",
+   "what": "The two ends: the head end brightens on 'forming its parts'; at the tail end cells still go in at the streak on 'keeps making layers'. No parts are drawn",
+   "labels": [
+    "Head end",
+    "Tail end"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "two ends lit in turn"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "15",
+   "view": "from the back (az 180, el 60), slow push-in",
+   "what": "Calm wide view of the day-15 disc. No warning colours, no clock. The stamp stays 'Day 15'; the voice gives the pregnancy date",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "new": "none",
+   "clinical": true
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "15",
+   "view": "close on the front midline of the disc (az 180, el 60)",
+   "what": "Replay the plain disc for 2 s, then ring the front midline; a few cells there fade out, softly. No brain, no face, no bottle or glass",
+   "labels": [
+    "Head end"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6",
+    "N7"
+   ],
+   "new": "front-midline cells fade",
+   "clinical": true
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "tracks to the tail end, top layer see-through",
+   "what": "Normal mesoderm at the tail end; on 'Too little', a thinner sheet there. No child, legs, spine or kidneys drawn",
+   "labels": [
+    "Tail end",
+    "Mesoderm"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N6",
+    "N8"
+   ],
+   "new": "thinner tail-end mesoderm",
+   "clinical": true
+  },
+  {
+   "id": "S11",
+   "kind": "diagram",
+   "scene": "new: sc-S1E01-21 (caudal remnant diagram)",
+   "day": null,
+   "view": "our own outline diagram, still",
+   "what": "The streak shrinks away on 'shrinks'; then one small remnant is left near the tailbone, ringed. No newborn's face, no photo-like tumour",
+   "labels": [
+    "Sacrococcygeal teratoma"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N9"
+   ],
+   "new": "shrink step before the S21 picture",
+   "reuse": "S1E01/S21",
+   "clinical": true
+  },
+  {
+   "id": "S12",
+   "kind": "diagram",
+   "scene": "new: sc-S1E01-21 (caudal remnant diagram)",
+   "day": null,
+   "view": "same diagram, push-in to the remnant",
+   "what": "The remnant shows the three layer colours, each with its pattern. On 'rare', pull back to the plain outline; no number on screen",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N9"
+   ],
+   "new": "three layer patterns inside the remnant",
+   "reuse": "S1E01/S21",
+   "clinical": true
+  },
+  {
+   "id": "S13",
+   "kind": "diagram",
+   "scene": "new: sc-S1E06-13 (mirrored-organs diagram)",
+   "day": "adult",
+   "view": "front view of a plain adult torso outline, still; the usual layout first, then the mirrored one",
+   "what": "Usual layout for 1 s, on the name, before the heart is mentioned. Heart, lungs and stomach flip together by 'heart on the right': the heart is ringed and 'Meera's right' lights. Ring off on 'Every organ'",
+   "labels": [
+    "Situs inversus"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N10",
+    "N11",
+    "N12"
+   ],
+   "new": "mirrored-organs diagram",
+   "clinical": true
+  },
+  {
+   "id": "S14",
+   "kind": "diagram",
+   "scene": "new: sc-S1E06-13 (mirrored-organs diagram) → sc-E00.01.02 day 18",
+   "day": "adult → 18",
+   "view": "same outline, no longer Meera; ends on a cut to the still day-18 pear",
+   "what": "One example of a mixed layout: heart on the person's right, stomach on the left, two right lungs, ringed on 'both sides match inside'. It holds to the end of the heart line. On 'why the pear?', cut to the still day-18 pear from S06 with its stamp and scale, clinical tag off; the idea pause lands there",
+   "labels": [
+    "Heterotaxy"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N10",
+    "N11",
+    "N12"
+   ],
+   "new": "mixed layout",
+   "clinical": true
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "15→18",
+   "view": "as S06, whole growth in one take",
+   "what": "Payoff: the disc grows from round to pear once more. The head end brightens on 'grows most', the tail end on 'follows'",
+   "labels": [
+    "Head end",
+    "Tail end"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "S05 + S06 as one move"
+  },
+  {
+   "id": "S16",
+   "kind": "check",
+   "scene": "sc-E00.01.02",
+   "day": "18",
+   "view": "from the back, tilted (az 180, el 60), still",
+   "what": "Check 1: the pear with the tail label and the moving cells off. On the reveal, cells stream forward from the streak",
+   "labels": [
+    "Head end"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N4"
+   ],
+   "new": "none beyond S05"
+  },
+  {
+   "id": "S17",
+   "kind": "check",
+   "scene": "new: sc-S1E06-13 (mirrored-organs diagram)",
+   "day": "adult",
+   "view": "front view, one plain outline, still",
+   "what": "Check 2: heart on the person's right, stomach on the person's left; no lungs drawn, no name. On the reveal, 'Heterotaxy' lands beside it",
+   "labels": [
+    "Heterotaxy"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N10",
+    "N11"
+   ],
+   "new": "mixed layout, heart and stomach only",
+   "clinical": true
+  },
+  {
+   "id": "S18",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani asks. No props, no diagram, no food",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "new": "host take",
+   "reuse": "S1E01/S24",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "host+3D",
+   "scene": "host / sc-E00.01.02",
+   "day": "15→18",
+   "view": "frame 1: tiny day-15 disc and day-18 pear together, one scale, ring on the disc → pear alone, same scale → Nani on 'Why?' (3 cuts, none over 3 s)",
+   "what": "Hook: both shapes and the first caption at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N2"
+   ],
+   "new": "as S01"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "15",
+   "view": "whole disc → ruler → close on the outline (3 cuts, none over 3 s)",
+   "what": "The tiny round disc beside the 1 mm ruler",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "new": "none",
+   "reuse": "S1E06/S04"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "15→17",
+   "view": "close on the streak → cells going in → stream to the head end (3 cuts, none over 3 s)",
+   "what": "Cells go in at the streak and stream forward",
+   "labels": [
+    "Primitive streak"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N4"
+   ],
+   "new": "as S05"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "17→18",
+   "view": "head end widening → streak region → whole disc (3 cuts, none over 3 s)",
+   "what": "The head end grows; the streak region hardly changes",
+   "labels": [
+    "Head end"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N4"
+   ],
+   "new": "as S05, S06"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "18",
+   "view": "whole pear with the ruler → outline → head end → tail end (4 cuts, none over 3 s)",
+   "what": "The pear beside the 1 mm ruler",
+   "labels": [
+    "Head end",
+    "Tail end"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "new": "as S06"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D",
+   "scene": "sc-E00.01.02",
+   "day": "15→18",
+   "view": "round to pear in one move → head end lit → tail end, cells still going in → 1.8 s hold (4 cuts, none over 3 s)",
+   "what": "The answer: the head end grows most, the tail end follows with cells still going in",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "as S07, S15"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Growth · Part 6'; backdrop = the SS6 frame",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/SS7"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's 'Why?' and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E06V.",
+  "N2": "Scale is the point here. Day 15 (≈0.2 mm) and day 18 (≈1.25 mm) share one scale and one ruler wherever they are compared (S01, SS1, S04–S06, S14, S15). At that scale the day-15 disc is small: use the ruler, a ring and a held frame, never a silent zoom. If the camera moves in, the ruler grows with it. sc-E00.01.02 widens the streak on day 18 (streak_scale 2.5): set it to 1 for S01, S05–S07, S14–S16, SS1 and SS4–SS6. Layer thickness is not to scale: say so in the description. Step: S1E06V animatic (G-Sci, G-Art).",
+  "N3": "Primer on day 17, when all three layers are there. Streak and mesoderm must both read at 210 px high. Step: S1E06V animatic (G-Art).",
+  "N4": "NEW · growth morph. Length added ahead of the streak by cells streaming forward; the streak region keeps about its real size. G06 says 'about the same size' only over day 17→18. Before that the scene's streak still lengthens (about 0.05 mm on day 15, 0.18 on day 17, 0.23 on day 18), so measure its drawn length on the stills. Never a stretch of the whole sheet, and never one even zoom (that is wrong idea m2). Real growth is gradual; the 17→18 jump comes from two book sources (scene disclaimer). Cells drawn larger than life. Step: S1E06V (G-Sci on stills of S05, S06, S15).",
+  "N5": "Head end 'forming its parts' is a soft brightening only. Do not draw a neural plate, folds or somites: the scene leaves them out and no line names them. The stamp stays day 18; the voice says 'until the end of week four'. Step: S1E06V (G-Sci).",
+  "N6": "Clinical slot, humane (D6, playbook §8.5): 'Clinical link' tag top-left; same calm light and music level as the rest; no red, no alarm sound, no blame. Nothing that points at a mother: no bottle, glass, test strip or calendar. Step: S1E06V + S1E06R.",
+  "N7": "S09 shows an animal-study finding on our human disc. Say so in the description, and keep the picture to 'a few cells fade in the middle of the head end'. No dose, no species, no face. Step: S1E06V (G-Sci on stills).",
+  "N8": "S10: thinner mesoderm at the tail end only, at the real place, both sides. Not a hole, not a missing tail end. Step: S1E06V (G-Sci on stills).",
+  "N9": "Teratoma diagram: start from S1E01 S21. Add the shrinking streak before it and the three layer patterns inside the remnant. The picture shows the book's answer (leftover streak cells); germ cells are not drawn or named. If owner pick 4d (research pack §5) becomes 'thought to', re-check G12, G13, S11 and S12. Step: S1E06V.",
+  "N10": "NEW · mirrored-organs diagram, sc-S1E06-13. Our own drawing, 2D, one plain adult outline, three layouts from the same organ shapes: usual · all mirrored · mixed (heart right, stomach left, two right lungs, as card E05.05.04 Check q1). Draw only heart, two lungs and stomach. No liver, spleen or gut: the four cards give no side for them. Organs in --g-ctx greys with one accent ring; no germ-layer colours. Step: S1E06V.",
+  "N11": "Sides: a front view shows the person's right on the viewer's left. Mark 'Meera's right' and 'Meera's left' on S13 for the whole shot; on S14 and S17 use 'Right' and 'Left' in the same places. These are orientation marks, like the axes, not labels (so MM7 does not apply). In the usual layout the heart lies to the person's left. The clearest line in the diagram's G-Sci check: left and right are never swapped by a flipped image file. Step: S1E06V (G-Sci on stills).",
+  "N12": "Citation gap for the picture, not for the voice: the usual side of heart and stomach, and how the two lungs normally differ, rest only on card E05.05.04 Check q1. Add a book section (Ch 13, 14 or 15) to the scene's facts before stills. Step: S1E06V start check.",
+  "N13": "Description of both cuts: sizes are approximate and sources differ. General only: the alcohol finding comes from animal studies; Meera is an invented case; layer thickness is not to scale; newer studies put the teratoma at about 1 in 14,000 to 1 in 33,000 births; this video is not medical advice, so questions about a pregnancy, alcohol or a medicine go to a doctor. Step: S1E06R.",
+  "N14": "Closed: E05.05.02, .03 and .04 on main since 28 Dec 2026, CK1; compared with the drafts there, no spoken word changed."
+ },
+ "retired": []
+}

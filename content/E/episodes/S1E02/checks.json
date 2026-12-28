@@ -1,0 +1,96 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 188.6,
+  "short": 52.6
+ },
+ "words": {
+  "general": 370,
+  "short": 106
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 117.7,
+  "short": 120.9
+ },
+ "new_terms": {
+  "general": [
+   [
+    "oropharyngeal membrane",
+    52.8
+   ],
+   [
+    "cloacal membrane",
+    60.1
+   ],
+   [
+    "prechordal plate",
+    82.0
+   ],
+   [
+    "notochord",
+    122.9
+   ],
+   [
+    "forebrain",
+    132.4
+   ]
+  ],
+  "short": [
+   [
+    "prechordal plate",
+    32.0
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [
+  [
+   "general",
+   "G11"
+  ]
+ ],
+ "ideas": {
+  "general": [
+   [
+    "S1E02.G.i01",
+    "G01",
+    "G08",
+    52.8
+   ],
+   [
+    "S1E02.G.i02",
+    "G09",
+    "G11",
+    29.2
+   ],
+   [
+    "S1E02.G.i03",
+    "G12",
+    "G16",
+    50.4
+   ],
+   [
+    "S1E02.G.i04",
+    "G17",
+    "G21",
+    56.2
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 13.0
+ },
+ "review_terms": {
+  "general": {
+   "ectoderm": "E00.01.04",
+   "mesoderm": "E00.01.04",
+   "endoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

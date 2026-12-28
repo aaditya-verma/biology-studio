@@ -1,0 +1,944 @@
+{
+ "spec": 2,
+ "episode": "S1E04",
+ "title": "Body axes are set",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier B core + Tier D core",
+   "type": "Mystery, one signal and two jobs",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Your heart leans to one side. But how did a flat embryo tell head from tail, and left from right?",
+    "facts": [
+     "E05.03.01#f8",
+     "E05.03.02#f5"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E05.03.01#f8",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03 · R11 ch3 p73"
+     },
+     {
+      "ref": "E05.03.02#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To find out, meet two parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 9.4,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The primitive streak: a groove where cells move in.",
+    "facts": [
+     "E05.03.01#f5"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 12.2,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E05.03.01#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "And the primitive node: a knot at the streak's tip.",
+    "facts": [
+     "E05.03.02#f1"
+    ],
+    "new": [
+     "primitive node"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 16.3,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E05.03.02#f1",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "1 Head end first",
+    "shot": "S04",
+    "text": "You might think the streak comes first. But before it appears, the head end is already marked.",
+    "facts": [
+     "E05.03.01#m1",
+     "E05.03.01#f2"
+    ],
+    "hold": 0.8,
+    "draft_dep": "m1",
+    "_start": 22.5,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E05.03.01#m1",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.01#f2",
+      "mark": "✔",
+      "section": "E05.03, E03.05",
+      "cite": "E05.03, E03.05"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 Head end first",
+    "shot": "S05",
+    "text": "A patch of cells in the bottom layer has moved to the future head end.",
+    "facts": [
+     "E05.03.01#f2",
+     "E05.03.01#f3"
+    ],
+    "hold": 0.8,
+    "draft_dep": "f2",
+    "_start": 30.4,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E05.03.01#f2",
+      "mark": "✔",
+      "section": "E05.03, E03.05",
+      "cite": "E05.03, E03.05"
+     },
+     {
+      "ref": "E05.03.01#f3",
+      "mark": "✔✔",
+      "section": "E05.03",
+      "cite": "E05.03 · R05c, R05pg"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 Head end first",
+    "shot": "S06",
+    "text": "Cells send each other signals. One, NODAL, sets up the streak. But this patch, the AVE, blocks it. So where can a streak form?",
+    "facts": [
+     "E05.03.01#f3",
+     "E05.03.01#f4",
+     "E05.03.01#f5"
+    ],
+    "new": [
+     "AVE",
+     "NODAL"
+    ],
+    "hold": 2.0,
+    "draft_dep": "f4, f5",
+    "_start": 37.5,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E05.03.01#f3",
+      "mark": "✔✔",
+      "section": "E05.03",
+      "cite": "E05.03 · R05c, R05pg"
+     },
+     {
+      "ref": "E05.03.01#f4",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.01#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "2 The other end",
+    "shot": "S07",
+    "text": "At the other end. NODAL isn't blocked there, so it stays on, and the streak forms. That's the tail end.",
+    "facts": [
+     "E05.03.01#f5"
+    ],
+    "hold": 1.0,
+    "draft_dep": "f5",
+    "_start": 49.6,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E05.03.01#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 The other end",
+    "shot": "S08",
+    "text": "Picture a corridor with every light on. Switch off one end. No light moved; the other end just stays lit.",
+    "facts": [
+     "E05.03.01#f4",
+     "E05.03.01#f5"
+    ],
+    "hold": 0.8,
+    "kind": "analogy",
+    "_start": 59.0,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E05.03.01#f4",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.01#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 The other end",
+    "shot": "S09",
+    "text": "Back and belly are set early too. Then other signals steer the middle layer toward back or belly.",
+    "facts": [
+     "E05.03.01#f1",
+     "E05.03.01#f6"
+    ],
+    "hold": 1.0,
+    "draft_dep": "f1, f6",
+    "_start": 68.2,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E05.03.01#f1",
+      "mark": "✔",
+      "section": "E05.03, E03.05",
+      "cite": "E05.03, E03.05"
+     },
+     {
+      "ref": "E05.03.01#f6",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 The other end",
+    "shot": "S10",
+    "text": "One direction still isn't set: left and right. How does a disc choose a side?",
+    "facts": [
+     "E05.03.01#f1",
+     "E05.03.01#f7"
+    ],
+    "hold": 2.0,
+    "_start": 76.7,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E05.03.01#f1",
+      "mark": "✔",
+      "section": "E05.03, E03.05",
+      "cite": "E05.03, E03.05"
+     },
+     {
+      "ref": "E05.03.01#f7",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "3 Kept to one side",
+    "shot": "S11",
+    "text": "It uses NODAL again. A signal from the streak and its node switches it on for a second job.",
+    "facts": [
+     "E05.03.02#f1",
+     "E05.03.01#f7"
+    ],
+    "hold": 0.8,
+    "draft_dep": "f1",
+    "_start": 85.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E05.03.02#f1",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.01#f7",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 Kept to one side",
+    "shot": "S11",
+    "text": "The node is a place; NODAL is a signal.",
+    "facts": [
+     "E05.03.02#f1",
+     "E05.03.02#f2"
+    ],
+    "hold": 1.0,
+    "_start": 93.8,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E05.03.02#f1",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.02#f2",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 Kept to one side",
+    "shot": "S12",
+    "text": "Now NODAL is kept to the left. Signals along the midline act like a fence, so it can't cross over.",
+    "facts": [
+     "E05.03.02#f2",
+     "E05.03.02#f3"
+    ],
+    "hold": 1.0,
+    "draft_dep": "f2, f3",
+    "_start": 98.6,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E05.03.02#f2",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.02#f3",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 Kept to one side",
+    "shot": "S13",
+    "text": "On the left, it switches on PITX2, the left side's master gene. Later, PITX2 is back, on the left of the forming heart.",
+    "facts": [
+     "E05.03.02#f4",
+     "E05.03.02#f5"
+    ],
+    "new": [
+     "PITX2"
+    ],
+    "hold": 1.0,
+    "draft_dep": "f4, f5",
+    "_start": 107.9,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E05.03.02#f4",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03 · R11 ch3 p73"
+     },
+     {
+      "ref": "E05.03.02#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 Kept to one side",
+    "shot": "S14",
+    "text": "But why the left? Nobody knows. In mice, tiny hairs on the node beat, and may push the signal that way. In humans, that isn't confirmed.",
+    "facts": [
+     "E05.03.02#f6"
+    ],
+    "hold": 1.0,
+    "draft_dep": "f6 and its note",
+    "_start": 118.6,
+    "_words": 26,
+    "_dur": 10.9,
+    "refs": [
+     {
+      "ref": "E05.03.02#f6",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03 · R11 ch3 p74"
+     }
+    ]
+   },
+   {
+    "id": "G16b",
+    "seg": "3 Kept to one side",
+    "shot": "S15",
+    "text": "So how did the disc tell its ends and sides apart?",
+    "facts": [],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 130.5,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": []
+   },
+   {
+    "id": "G17",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "One signal, two jobs. Kept to one end, it marks the tail. Kept to one side, it marks the left. That's why your heart leans.",
+    "facts": [
+     "E05.03.01#f4",
+     "E05.03.01#f5",
+     "E05.03.01#f8",
+     "E05.03.02#f2",
+     "E05.03.02#f5"
+    ],
+    "hold": 2.0,
+    "draft_dep": "both cards' adult lines",
+    "_start": 137.1,
+    "_words": 25,
+    "_dur": 10.5,
+    "refs": [
+     {
+      "ref": "E05.03.01#f4",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.01#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.01#f8",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03 · R11 ch3 p73"
+     },
+     {
+      "ref": "E05.03.02#f2",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.02#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Quick check. What does the patch at the head end do to NODAL: block it, boost it, or move it?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "E05.03.01 q1; chips 'Blocks it' / 'Boosts it' / 'Moves it'",
+    "_start": 149.6,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": []
+   },
+   {
+    "id": "G18a",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "It blocks NODAL; it doesn't move it.",
+    "facts": [
+     "E05.03.01#f4",
+     "E05.03.01#f5"
+    ],
+    "hold": 1.5,
+    "kind": "reveal",
+    "_start": 162.0,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E05.03.01#f4",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.01#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "And which direction is set last: head and tail, back and belly, or left and right?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "E05.03.01 q3 (refutes m2); chips 'Head and tail' / 'Back and belly' / 'Left and right'",
+    "_start": 166.4,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": []
+   },
+   {
+    "id": "G19a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "Left and right.",
+    "facts": [
+     "E05.03.01#f1",
+     "E05.03.01#m2"
+    ],
+    "hold": 1.5,
+    "kind": "reveal",
+    "_start": 177.2,
+    "_words": 3,
+    "_dur": 1.3,
+    "refs": [
+     {
+      "ref": "E05.03.01#f1",
+      "mark": "✔",
+      "section": "E05.03, E03.05",
+      "cite": "E05.03, E03.05"
+     },
+     {
+      "ref": "E05.03.01#m2",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Some of this probably starts even earlier. That's another story.",
+    "facts": [
+     "E05.03.01#f1"
+    ],
+    "hold": 0.5,
+    "draft_dep": "f1",
+    "_start": 179.9,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E05.03.01#f1",
+      "mark": "✔",
+      "section": "E05.03, E03.05",
+      "cite": "E05.03, E03.05"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Next: how does a round disc become a pear?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 184.6,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "Why does your heart lean to one side? It started when you were a flat disc.",
+    "facts": [
+     "E05.03.02#f5",
+     "E05.03.02#f8"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E05.03.02#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.02#f8",
+      "mark": "✔",
+      "section": "E05.03, E13.03",
+      "cite": "E05.03, E13.03"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "WEEK THREE",
+    "text": "In week three, a groove appears, with a knot at its head end.",
+    "facts": [
+     "E05.03.02#f1",
+     "E05.03.02#f8"
+    ],
+    "hold": 1.2,
+    "_start": 7.5,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E05.03.02#f1",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.02#f8",
+      "mark": "✔",
+      "section": "E05.03, E13.03",
+      "cite": "E05.03, E13.03"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "ONE SIGNAL",
+    "text": "Cells here switch on NODAL, a signal they send each other.",
+    "facts": [
+     "E05.03.02#f1"
+    ],
+    "new": [
+     "NODAL"
+    ],
+    "hold": 1.6,
+    "_start": 14.2,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E05.03.02#f1",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "LEFT ONLY",
+    "text": "NODAL is kept to the left. Signals along the midline act like a fence.",
+    "facts": [
+     "E05.03.02#f2",
+     "E05.03.02#f3"
+    ],
+    "hold": 1.5,
+    "draft_dep": "f2, f3",
+    "_start": 20.4,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E05.03.02#f2",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.02#f3",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "THE LEFT GENE",
+    "text": "On the left, it switches on PITX2, the left side's master gene. Later, PITX2 is on again as your heart forms.",
+    "facts": [
+     "E05.03.02#f4",
+     "E05.03.02#f5"
+    ],
+    "new": [
+     "PITX2"
+    ],
+    "hold": 0.8,
+    "draft_dep": "f4, f5",
+    "_start": 27.8,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E05.03.02#f4",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03 · R11 ch3 p73"
+     },
+     {
+      "ref": "E05.03.02#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "ONE SIDE",
+    "text": "So your heart leans because one signal stayed on one side. Why the left? Still a mystery.",
+    "facts": [
+     "E05.03.02#f2",
+     "E05.03.02#f5",
+     "E05.03.02#f6"
+    ],
+    "hold": 1.8,
+    "draft_dep": "f6",
+    "_start": 37.4,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E05.03.02#f2",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.02#f5",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03"
+     },
+     {
+      "ref": "E05.03.02#f6",
+      "mark": "✔",
+      "section": "E05.03",
+      "cite": "E05.03 · R11 ch3 p74"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 46.3,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 189.4,
+  "short": 49.4
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in, and the close (S18), in both cameras. Same rig as S1E01. She must not point left or right: her left is not the viewer's. Step: S1E04V.",
+  "N2": "NEW · the disc before the streak: the day-15 disc with streak and node hidden, no new scene. Stamp on every such shot (owner, 23 Dec 2026): 'Day ≈ 14 · before the streak (day 15) · ≈0.2 mm'. Day from E05.01.01 f2 [E05.01, E06.06 Tbl 6.4 · R06 CS6], size from E00.01.03 f1 [E06.06 Tbl 6.4 · R06, R08]. A size exists, so the scale bar stays on and the tag is not 'Not to scale'. f2 gives the streak as days 14–15: keep the ≈. In S04, S07, S15 and SS2 the size stamp and scale bar change with the day: never carry ≈0.2 mm onto day 16 or 17. It is a long stamp: check it at 210 px high and in the Short's stamp band. Step: S1E04V (G-Sci on stills, G-Art).",
+  "N3": "NEW · AVE patch, in the bottom layer at the head end. It keeps the --g-hypo colour (B3): pattern and outline only, no new hue. It is already in place on day ≈ 14: never animate its move, which the book puts at about days 5.5–6 (E03.05). Do not draw or name it as the prechordal plate (S1E02), which comes later and from other cells. Step: S1E04V (G-Sci on stills).",
+  "N4": "NEW · signal fields, for NODAL and PITX2. A fine still stipple on the disc surface in the neutral --g-ctx, one pattern each. Its label or a legend chip stays on whenever the field shows (playbook §2 item 8: no unlabelled glow). Not a layer token, not the accent, not floating dots (they read as cells). The field dims or appears in place; it never slides from one end to the other, because that is the wrong answer in Check 1. PITX2 is a gene switched on inside cells: its pattern sits on the middle layer, not between cells. The head–tail step and the left–right step happen at different times: never show both fields at once (S15). Step: S1E04V (G-Sci + G-Art on stills).",
+  "N5": "NEW · node cilia, S14 only. A flat diagram with its own frame, labelled 'Mouse' for as long as it shows, no human day or size stamp and 'Not to scale'. Never drawn on our human disc. The arrow to the left is dashed with a question mark ('may'). Draw only what E05.03.02 f6 and its note say: hairs that beat. Hairs per cell and the exact motion need a source: Nonaka 1998, Cell 95:829 (PMID 9865700) is a lead, not yet read or registered. RESEARCH TO-DO, blocks S14 (owner, 23 Dec 2026): no drawing until a source is in the registry. Step: librarian, then S1E04V (G-Sci).",
+  "N6": "Left and right are the embryo's own. Every left–right shot looks at the back with the head end up, so the embryo's left is on the viewer's left. Never cut to a view from the belly or from the head during G12–G17 or in the Short: the sides would swap on screen. Keep 'Left' on whenever a one-sided field shows; add 'Right' in S12 and SS4, and at the S17 reveal. The midline is a thin dashed guide, not a wall and not the notochord. Step: S1E04V (G-Sci on stills).",
+  "N7": "S15 must read at 210 px high: two beats, never more than two labels at once, each up for at least 1.5 s. Allow time for the change of stamp. Step: S1E04V (G-Art).",
+  "N8": "Honesty lines for the description of both cuts: the beating hairs are known from mice and not confirmed on the human node; part of the left–right story (the serotonin step, not spoken) also rests on animal work; NODAL fading at the head end is shown step by step to explain it, not in real time (S06, S08). Step: S1E04R (description).",
+  "N9": "Closed: E05.03.01 and E05.03.02 on main since 28 Dec 2026, CK1; compared with the drafts there, no spoken word changed."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E04.G.i01",
+    "from": "G01",
+    "to": "G07",
+    "objective": "Say what the patch at the head end does to NODAL.",
+    "check_by": "G18",
+    "title": "Head end first",
+    "next_q": "Where can a streak form?",
+    "_start": 0.0,
+    "_dur": 49.6,
+    "_break": 49.3
+   },
+   {
+    "id": "S1E04.G.i02",
+    "from": "G08",
+    "to": "G11",
+    "objective": "Explain why the streak forms at the tail end.",
+    "check_by": "E05.03.01",
+    "title": "The other end",
+    "next_q": "How does it choose a side?",
+    "_start": 49.6,
+    "_dur": 35.4,
+    "_break": 84.7
+   },
+   {
+    "id": "S1E04.G.i03",
+    "from": "G12",
+    "to": "G16b",
+    "objective": "Explain how NODAL marks the left side.",
+    "check_by": "E05.03.02",
+    "title": "Kept to one side",
+    "next_q": "So how did the disc tell?",
+    "_start": 85.0,
+    "_dur": 52.1,
+    "_break": 136.8
+   },
+   {
+    "id": "S1E04.G.i04",
+    "from": "G17",
+    "to": "G21",
+    "objective": "Say which of the three body axes is set last.",
+    "check_by": "G19",
+    "title": "One signal, two jobs",
+    "_start": 137.1,
+    "_dur": 52.3
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "primitive streak",
+     "line": "G03",
+     "card": "E00.01.01",
+     "token": "ctx, lit",
+     "view": "day 17, still"
+    },
+    {
+     "term": "primitive node",
+     "line": "G04",
+     "card": "E05.01.02",
+     "token": "ctx + accent ring",
+     "view": "day 17, still; then both parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 9.4,
+   "_dur": 13.1
+  }
+ },
+ "retired": []
+}

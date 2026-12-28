@@ -1,0 +1,39 @@
+{
+ "spec": 1,
+ "episode": "S1E06",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G19": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Why is the head end broad: the tail shrinks, the disc folds, or cells stream forward?",
+   "panel": "Why is the head end of the disc broad by day 18?",
+   "options": [
+    "Tail shrinks",
+    "Disc folds",
+    "Cells stream forward"
+   ],
+   "answer": 2,
+   "why": "Cells stream forward from the streak, so the head end grows most. The streak region stays about the same size.",
+   "cite": "E05.05",
+   "card": "E05.05.01",
+   "reveal": "G19a"
+  },
+  "G20": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Now the heart is swapped, but the stomach isn't: heterotaxy, or situs inversus?",
+   "panel": "The heart is swapped, the stomach isn't. Which is it?",
+   "options": [
+    "Heterotaxy",
+    "Situs inversus"
+   ],
+   "answer": 0,
+   "why": "In situs inversus every organ is swapped. Here only some are, so the layout is mixed: heterotaxy.",
+   "cite": "E05.05 CC",
+   "card": "E05.05.04",
+   "reveal": "G20a"
+  }
+ },
+ "ideas": {}
+}

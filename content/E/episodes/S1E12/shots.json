@@ -1,0 +1,457 @@
+{
+ "spec": 2,
+ "episode": "S1E12",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "3D+host",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3)",
+   "day": "19",
+   "view": "wide on the embryo and its yolk sac, slow push-in; hard cut to Nani on her own plate at 'Is that'",
+   "what": "The puzzle: on 'narrow strip' the strip is lit; on 'outside' the light moves to the yolk sac wall. Then Nani asks to camera",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N9"
+   ],
+   "cover": "new",
+   "key": "Nani: warm key, no layer colours on her plate"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "cut face, from the tail side (az 180, el 8), still",
+   "what": "G02: the whole slice. G03: all of the mesoderm lit, rest dimmed",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "same camera as S02, still",
+   "what": "The narrow strip lit on both sides, rest dimmed",
+   "labels": [
+    "Intermediate mesoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N8"
+   ],
+   "cover": "V5a"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3)",
+   "day": "19",
+   "view": "wide side view, still",
+   "what": "The yolk sac outlined below the embryo, rest dimmed; then all three parts in place for the 2 s hold",
+   "labels": [
+    "Yolk sac"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N3",
+    "N9"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S05",
+   "kind": "diagram",
+   "scene": "new: sc-S1E12-strip (the strip lengthwise, N5)",
+   "day": null,
+   "view": "the back, head end up, slow move from the lower trunk up to the neck",
+   "what": "The strip on both sides: one unbroken cord low down, then small repeating clusters from the upper chest to the neck. Three or more clusters, no exact count",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N5"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S06",
+   "kind": "diagram",
+   "scene": "new: sc-S1E12-strip (the strip lengthwise, N5)",
+   "day": null,
+   "view": "pull back from S05 to the whole strip, ends still",
+   "what": "The whole strip lit, held. No kidney and no sex gland is drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N5"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3)",
+   "day": "19",
+   "view": "from S04's wide view, push in to the yolk sac wall",
+   "what": "Opens with one or two clumps already formed, so the label has a target. More loose mesoderm cells draw together into clumps. Ends still",
+   "labels": [
+    "Blood islands"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N3"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3)",
+   "day": "19",
+   "view": "one island, cut open, close, still",
+   "what": "The middle cells lit, then the edge cells, each on its word. The edge flattens into a lining",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N3",
+    "N7"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3)",
+   "day": "19",
+   "view": "pull back to S04's wide view, still",
+   "what": "The islands on the yolk sac lit, the embryo above dimmed. On 'do not last' the light on the islands goes down and the day stamp goes with it, because they do not end on day 19. No cell is shown dying",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N3",
+    "N9"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "new: sc-E07.01.01 + first vessels (N4)",
+   "day": "20→21",
+   "view": "cut face, close on the lateral plate, still",
+   "what": "Clumps appear in the lateral plate mesoderm; their edge cells join end to end into a tube. Ends on an open tube",
+   "labels": [
+    "Vasculogenesis"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N4",
+    "N7"
+   ],
+   "cover": "V5a, part"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "new: sc-E07.01.01 + first vessels (N4)",
+   "day": "28",
+   "view": "cut face, from the tail side (az 180, el 8), still",
+   "what": "Hard cut to day 28. One vessel under the notochord, ringed",
+   "labels": [
+    "Aorta"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4",
+    "N10"
+   ],
+   "cover": "V5a, part"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "new: sc-E07.01.01 + first vessels (N4)",
+   "day": "28",
+   "view": "close on a stretch of one small vessel, lengthwise, still",
+   "what": "A bud grows from the vessel's side and opens into a branch. The road is spoken, never drawn",
+   "labels": [
+    "Angiogenesis"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N4"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "new: sc-E07.01.01 + first vessels (N4)",
+   "day": "28",
+   "view": "same camera as S11, slow push-in, ends still",
+   "what": "The tissue around the aorta is ringed and a few marked cells light up in it. This says where, not which day (N10)",
+   "labels": [
+    "Blood stem cells"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4",
+    "N10"
+   ],
+   "cover": "V5a, part"
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "new: sc-E07.01.01 + first vessels (N4)",
+   "day": "28",
+   "view": "same camera as S13's end, still",
+   "what": "On 'our strip' the narrow strip near the aorta lights up on both sides. The marked cells stay beside the aorta, dimmed; none in the strip. No gland and no kidney is drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4",
+    "N8"
+   ],
+   "cover": "V5a, part"
+  },
+  {
+   "id": "S15",
+   "kind": "diagram",
+   "scene": "new: sc-S1E12-relay (our own body diagram, N6)",
+   "day": "none, then months 2–7",
+   "view": "flat body diagram, side view, still",
+   "what": "The stop beside the aorta is lit, with no month. Then the liver lights up, and only now the stamp 'months 2–7' appears. No route is drawn",
+   "labels": [
+    "Liver"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N6"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S16",
+   "kind": "diagram",
+   "scene": "new: sc-S1E12-relay (our own body diagram, N6)",
+   "day": "from month 7",
+   "view": "same as S15, still",
+   "what": "The bone marrow in the thigh bone lights up; then the liver's light goes down",
+   "labels": [
+    "Bone marrow"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N6",
+    "N11"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S17",
+   "kind": "3D",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3) + first vessels",
+   "day": "19, then 28",
+   "view": "S09's wide view; hard cut to S11's slice, still",
+   "what": "Payoff: the yolk sac islands lit, then dimmed as the day stamp goes; then the slice with the spot beside the aorta lit and held",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N3",
+    "N4",
+    "N10"
+   ],
+   "cover": "new + V5a"
+  },
+  {
+   "id": "S18",
+   "kind": "check",
+   "scene": "new: sc-E07.01.01 + first vessels (N4)",
+   "day": "28",
+   "view": "a different vessel and angle from S12, still",
+   "what": "Check 1: a branch already halfway out of a larger vessel, labels off; on the reveal the parent vessel is lit",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N4"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S19",
+   "kind": "check",
+   "scene": "new: sc-S1E12-relay (our own body diagram, N6)",
+   "day": "month 5",
+   "view": "as S15, labels off, still",
+   "what": "Check 2: the diagram evenly lit, no stop lit; on the reveal the liver is lit and labelled",
+   "labels": [
+    "Liver"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N6"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "S20",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani, light. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "cover": "host kit",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "3D+host",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3)",
+   "day": "19",
+   "view": "frame 1: embryo and yolk sac fill the frame, islands lit; Nani cut-in at ~2 s on her own plate; back",
+   "what": "Hook: the lit islands sit clearly outside the embryo in frame 1, and the first caption is on screen at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N9"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3)",
+   "day": "19",
+   "view": "wide → the wall → one clump, close (3 views, each under 3 s)",
+   "what": "Clumps gather in the yolk sac wall",
+   "labels": [
+    "Yolk sac"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N3",
+    "N9"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3)",
+   "day": "19",
+   "view": "one island → cut open, close → wide (3 views), 1.5 s hold",
+   "what": "The middle cells lit; then, wide, the islands' light goes down and the day stamp goes with it",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N3",
+    "N7"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "new: sc-E07.01.01 + first vessels (N4)",
+   "day": "28",
+   "view": "cut face, wide → under the notochord → closer beside the aorta (3 views)",
+   "what": "The aorta ringed, then a few marked cells lit beside it",
+   "labels": [
+    "Aorta",
+    "Blood stem cells"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4",
+    "N10"
+   ],
+   "cover": "V5a, part"
+  },
+  {
+   "id": "SS5",
+   "kind": "diagram",
+   "scene": "new: sc-S1E12-relay (our own body diagram, N6)",
+   "day": "months 2–7, then from month 7",
+   "view": "body diagram, wide → liver → thigh bone (3 views), 1.5 s hold",
+   "what": "The liver lights up, then the bone marrow; the liver's light goes down",
+   "labels": [
+    "Liver",
+    "Bone marrow"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N6",
+    "N11"
+   ],
+   "cover": "new"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D",
+   "scene": "new: sc-S1E12-islands (yolk sac and blood islands, N3) + first vessels",
+   "day": "19, then 28",
+   "view": "wide yolk sac view → slice → closer beside the aorta (3 views), 1.8 s hold",
+   "what": "The islands lit, then dimmed as the day stamp goes; then the spot beside the aorta lit and held",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N3",
+    "N4",
+    "N10"
+   ],
+   "cover": "new + V5a"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": "28",
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Intermediate mesoderm · Part 12'; backdrop = the day-28 slice with its stamp and scale bar",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N4"
+   ],
+   "cover": "V5a, part"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's cut-in, and the teaser (S20), in both cameras. Same rig as S1E01. Step: S1E12V.",
+  "N2": "Reuse the shared Blender trunk loft that S1E11V builds from sc-E07.01.01 (S1E11's N2). S1E12V must wait for it. Days used: 18, 20, 21, 28. Step: S1E11V, then S1E12V.",
+  "N3": "NEW, the blood islands. One small set, two states. (a) Wide: the day-19 embryo in side section, with its yolk sac below. (b) Close: a patch of yolk sac wall where loose mesoderm cells gather into clumps, one clump cut open to show middle and edge. The card says only 'week 3'; day 19 sits inside it and matches the age of the book's own picture of this stage (E06.02, Fig. 6.15; not copied). Draw the islands in the mesoderm outside the sac's endoderm lining, never inside the sac's space. Do not draw the sac smaller than the embryo. Step: S1E12V.",
+  "N4": "NEW, the first vessels in the trunk slice: sc-E07.01.01 lists 'blood vessels not shown'. Add clumps in the lateral plate that join into a tube (days 20 to 21; the book says only a little later than the yolk sac's), the aorta (day 28, in the midline, between the notochord and the root of the dorsal mesentery), drawn as one vessel (add that to the simplifications), and one small vessel with a side branch. Any other vessel in the slice stays unlabelled or is left out, with the tag. S1E13, S1E15 and S1E16 use the same slice without vessels: keep them on a switch. Step: S1E12V.",
+  "N5": "NEW and not on the schedule's list: the narrow strip seen lengthwise. The trunk slice is one level only, so it cannot show clusters above and a cord below. A flat, own-design back view, no copied figure (G1). It carries no day, because the card gives none. Segmentation follows the book: clusters at the neck and upper chest, one unsegmented cord below. If it slips: S05 and S06 hold on the day-18 slice and the voice carries it. Step: S1E12V (G-Sci, G-Art).",
+  "N6": "NEW and not on the schedule's list: a flat body diagram before birth, side view, with four stops: yolk sac (outside the body outline, on the belly side), beside the aorta (which runs in front of the spine), liver, bone marrow (thigh bone). Used in S15, S16, S19, SS5. Neutral ctx colour; a lit stop gets the ring and a label. Stamp in months 'after fertilization'. Tag 'Not to scale'. One outline for all months: do not suggest a size. Step: S1E12V (G-Sci, G-Art).",
+  "N7": "Blood and vessel cells are mesoderm: use the mesoderm token, not red (B3). Tell middle from edge by light and outline. Check at 210 px high. Step: S1E12V animatic (G-Art).",
+  "N8": "The narrow strip shares the mesoderm colour with its neighbours. Light, outline and label tell it apart. Same rule as S1E11's N7. Step: S1E12V animatic (G-Art).",
+  "N9": "The wide side view of the day-19 embryo is close to what V5d will build for S1E13 (sc-E06.03.01, flat disc, day 18). If V5d is done first, use its embryo, amnion and yolk sac, and add only the islands. Step: V5d if ready, else S1E12V.",
+  "N10": "The cards give no day for the stem cells beside the aorta. S13, S17, SS4 and SS6 show the place on the day-28 slice, the last day the scene has. Tag it, and do not say or write that they arise on day 28. The aorta forms earlier too: day 28 shows where it is, not when it starts. Day 28 also has an open stage clash, CS12 or CS13 (S1E11's N10): use V5c's answer. Step: V5c, then G-Sci on stills.",
+  "N11": "⚑ D-039 (d): the voice states no month for the marrow, but G18 into G19 implies the book's month 7. Re-check both lines if D-039 (d) changes. The stamp on S16 and SS5 says 'from month 7', the book's answer. The newer finding (marrow earlier) stays in the More line of card E06.02.08. Step: G-Sci on stills."
+ },
+ "retired": []
+}

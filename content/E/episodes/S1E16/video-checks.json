@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E16",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G20": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. Are the two layers two separate bags, two loose sheets, or one folded sheet?",
+   "panel": "How are the parietal and visceral layers related?",
+   "options": [
+    "Two separate bags",
+    "Two loose sheets",
+    "One folded sheet"
+   ],
+   "answer": 2,
+   "why": "They are one sheet. It lines the body wall, turns at the back, and covers the gut, like a fist pushed into a balloon.",
+   "cite": "E07.06",
+   "card": "E07.03.01",
+   "reveal": "G20a"
+  },
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And in an omphalocele: the wall never closed, the gut never returned, or it never entered the cord?",
+   "panel": "What went wrong in an omphalocele?",
+   "options": [
+    "Wall never closed",
+    "Gut never returned",
+    "Gut never entered"
+   ],
+   "answer": 1,
+   "why": "Gut loops enter the cord normally in weeks 6–10. The fault is that they stay there. In gastroschisis, it is the belly wall that did not close.",
+   "cite": "E07.03 CC",
+   "card": "E07.03.02",
+   "reveal": "G21a"
+  }
+ },
+ "ideas": {}
+}

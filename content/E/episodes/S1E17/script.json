@@ -1,0 +1,1021 @@
+{
+ "spec": 2,
+ "episode": "S1E17",
+ "title": "Septum transversum",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier B cards, core ideas only",
+   "type": "Mystery, the wall with two gaps",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Your heart, lungs and gut each have a room of their own. But they began in one space. What built the walls?",
+    "facts": [
+     "E07.04.02#f4",
+     "E07.04.02#f7",
+     "E07.04.01#f8"
+    ],
+    "rows": [
+     "A3"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E07.04.02#f4",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     },
+     {
+      "ref": "E07.04.02#f7",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     },
+     {
+      "ref": "E07.04.01#f8",
+      "mark": "✔✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet two parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 10.2,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The mesoderm: the embryo's middle layer.",
+    "facts": [
+     "E07.04.01#f1"
+    ],
+    "hold": 0.5,
+    "kind": "primer",
+    "_start": 13.0,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E07.04.01#f1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p145"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "And the septum transversum: a thick plate of mesoderm, close to the heart.",
+    "facts": [
+     "E07.04.01#f1",
+     "E07.04.01#f2"
+    ],
+    "rows": [
+     "C2"
+    ],
+    "new": [
+     "septum transversum"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 16.1,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E07.04.01#f1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p145"
+     },
+     {
+      "ref": "E07.04.01#f2",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "1 The first wall",
+    "shot": "S04",
+    "text": "From about day twenty-two, the head end curls under, and the plate swings with it.",
+    "facts": [
+     "E07.04.01#f3"
+    ],
+    "rows": [
+     "C2",
+     "C3"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 23.5,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.04.01#f3",
+      "mark": "✔",
+      "section": "E07.04 Fig 7.2",
+      "cite": "E07.04 Fig 7.2"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 The first wall",
+    "shot": "S04",
+    "text": "By about day twenty-eight it lies below the heart: the first wall between chest and belly.",
+    "facts": [
+     "E07.04.01#f3",
+     "E07.04.01#f1",
+     "E07.04.01#m2"
+    ],
+    "rows": [
+     "C4"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 31.2,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.04.01#f3",
+      "mark": "✔",
+      "section": "E07.04 Fig 7.2",
+      "cite": "E07.04 Fig 7.2"
+     },
+     {
+      "ref": "E07.04.01#f1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p145"
+     },
+     {
+      "ref": "E07.04.01#m2",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 The first wall",
+    "shot": "S05",
+    "text": "The liver grows into it by about week five, and gets its supporting tissue there.",
+    "facts": [
+     "E07.04.01#f4",
+     "E07.04.01#f5"
+    ],
+    "rows": [
+     "C5"
+    ],
+    "hold": 0.8,
+    "_start": 39.9,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.04.01#f4",
+      "mark": "✔",
+      "section": "E07.04 Fig 7.5",
+      "cite": "E07.04 Fig 7.5"
+     },
+     {
+      "ref": "E07.04.01#f5",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ak"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 The first wall",
+    "shot": "S05",
+    "text": "And the diaphragm, your main breathing muscle, will form on it.",
+    "facts": [
+     "E07.04.01#f7"
+    ],
+    "rows": [
+     "C5"
+    ],
+    "hold": 0.6,
+    "draft_dep": true,
+    "_start": 47.0,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E07.04.01#f7",
+      "mark": "✔",
+      "section": "E07.03",
+      "cite": "E07.03"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "1 The first wall",
+    "shot": "S06",
+    "text": "So, a wall. Does it shut the chest off from the belly?",
+    "facts": [],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 52.2,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": []
+   },
+   {
+    "id": "G10",
+    "seg": "2 Two gaps",
+    "shot": "S07",
+    "text": "Not fully. On each side of the gut tube, a channel is still open.",
+    "facts": [
+     "E07.04.01#f8",
+     "E07.04.01#m2"
+    ],
+    "rows": [
+     "D1"
+    ],
+    "hold": 1.2,
+    "_start": 59.2,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E07.04.01#f8",
+      "mark": "✔✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R06 CS13"
+     },
+     {
+      "ref": "E07.04.01#m2",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 Two gaps",
+    "shot": "S07",
+    "text": "Picture a pipe passing a wall, with a gap on each side. The pipe is the gut tube.",
+    "facts": [
+     "E07.04.01#f8"
+    ],
+    "rows": [
+     "D1"
+    ],
+    "hold": 1.0,
+    "kind": "analogy",
+    "_start": 66.3,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E07.04.01#f8",
+      "mark": "✔✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 Two gaps",
+    "shot": "S08",
+    "text": "Through these channels, chest and belly still connect. But what grows into them?",
+    "facts": [
+     "E07.04.01#f8",
+     "E07.04.02#f1"
+    ],
+    "rows": [
+     "D1"
+    ],
+    "hold": 2.0,
+    "_start": 74.8,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E07.04.01#f8",
+      "mark": "✔✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R06 CS13"
+     },
+     {
+      "ref": "E07.04.02#f1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p145"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The heart's room",
+    "shot": "S09",
+    "text": "The lung buds: the first, tiny lungs. But they share one room with the heart.",
+    "facts": [
+     "E07.04.02#f1",
+     "E07.04.02#f4"
+    ],
+    "rows": [
+     "ch07 ~5 wk"
+    ],
+    "new": [
+     "lung buds"
+    ],
+    "hold": 1.0,
+    "_start": 82.3,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.04.02#f1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p145"
+     },
+     {
+      "ref": "E07.04.02#f4",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The heart's room",
+    "shot": "S10",
+    "text": "Soon they outgrow the channels, and push out into the body wall, the sides of the chest.",
+    "facts": [
+     "E07.04.02#f2"
+    ],
+    "rows": [
+     "D1",
+     "D2"
+    ],
+    "hold": 1.0,
+    "_start": 89.6,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.04.02#f2",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The heart's room",
+    "shot": "S10",
+    "text": "They split it: its outer part stays, its inner part becomes a sheet on each side.",
+    "facts": [
+     "E07.04.02#f3"
+    ],
+    "rows": [
+     "D1",
+     "D2"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 97.7,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.04.02#f3",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 The heart's room",
+    "shot": "S11",
+    "text": "These are the pleuropericardial membranes: pleuro for the lungs, pericardial for the heart.",
+    "facts": [
+     "E07.04.02#f3",
+     "E07.04.02#f7"
+    ],
+    "rows": [
+     "D2"
+    ],
+    "new": [
+     "pleuropericardial membranes"
+    ],
+    "hold": 1.5,
+    "_start": 105.9,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E07.04.02#f3",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     },
+     {
+      "ref": "E07.04.02#f7",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "3 The heart's room",
+    "shot": "S12",
+    "text": "They carry large veins. As the heart moves down, the veins pull the sheets inward.",
+    "facts": [
+     "E07.04.02#f5",
+     "E07.04.02#f6"
+    ],
+    "rows": [
+     "D2"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 112.9,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.04.02#f5",
+      "mark": "✔",
+      "section": "E07.04, E07.04 Fig 7.6",
+      "cite": "E07.04, E07.04 Fig 7.6"
+     },
+     {
+      "ref": "E07.04.02#f6",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "3 The heart's room",
+    "shot": "S13",
+    "text": "Later, the sheets join, closing against the lung roots too. A second wall: the heart is sealed in.",
+    "facts": [
+     "E07.04.02#f7"
+    ],
+    "rows": [
+     "D2",
+     "D3"
+    ],
+    "hold": 2.0,
+    "draft_dep": true,
+    "_start": 120.2,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E07.04.02#f7",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S14",
+    "text": "What built the walls? The curling head carried in the first. The growing lungs freed two sheets: the second wall.",
+    "facts": [
+     "E07.04.01#f3",
+     "E07.04.02#f3",
+     "E07.04.02#f7"
+    ],
+    "rows": [
+     "C4",
+     "D3"
+    ],
+    "hold": 1.2,
+    "draft_dep": true,
+    "_start": 129.7,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E07.04.01#f3",
+      "mark": "✔",
+      "section": "E07.04 Fig 7.2",
+      "cite": "E07.04 Fig 7.2"
+     },
+     {
+      "ref": "E07.04.02#f3",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     },
+     {
+      "ref": "E07.04.02#f7",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S14",
+    "text": "Today, the sheets are your heart's tough outer sac.",
+    "facts": [
+     "E07.04.02#f8"
+    ],
+    "rows": [
+     "D3"
+    ],
+    "hold": 2.0,
+    "_start": 139.3,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E07.04.02#f8",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p148"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "With the first wall, the septum transversum, in place, where do chest and belly connect: nowhere, through its centre, or beside the gut?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E07.04.01 q1 (refutes m2); chips 'Nowhere' / 'Through its centre' / 'Beside the gut'",
+    "_start": 145.1,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": []
+   },
+   {
+    "id": "G21a",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "Beside the gut: a channel on each side.",
+    "facts": [
+     "E07.04.01#f8",
+     "E07.04.01#m2"
+    ],
+    "rows": [
+     "D1"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 158.8,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E07.04.01#f8",
+      "mark": "✔✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R06 CS13"
+     },
+     {
+      "ref": "E07.04.01#m2",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "What walls the heart off from the lungs: the growing lungs, two sheets, or the diaphragm?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E07.04.02 q1 (refutes m1); chips 'The growing lungs' / 'Two sheets' / 'The diaphragm'",
+    "_start": 164.1,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": []
+   },
+   {
+    "id": "G22a",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Two sheets from the body wall, freed by the lungs.",
+    "facts": [
+     "E07.04.02#f3",
+     "E07.04.02#f7",
+     "E07.04.02#m1"
+    ],
+    "rows": [
+     "D3"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 174.8,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E07.04.02#f3",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     },
+     {
+      "ref": "E07.04.02#f7",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     },
+     {
+      "ref": "E07.04.02#m1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "G23",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "But in the embryo, each lung's space still opens into the belly. Next: what closes those gaps?",
+    "facts": [
+     "E07.04.02#f11"
+    ],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 181.0,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.04.02#f11",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R11 ch11 p331"
+     }
+    ]
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "What first divided your chest from your belly? A wall that wasn't fully shut.",
+    "facts": [
+     "E07.04.01#f1",
+     "E07.04.01#f8"
+    ],
+    "rows": [
+     "D1"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E07.04.01#f1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p145"
+     },
+     {
+      "ref": "E07.04.01#f8",
+      "mark": "✔✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "A THICK PLATE",
+    "text": "In the early embryo, a thick plate of tissue lies close to the heart: the septum transversum.",
+    "facts": [
+     "E07.04.01#f1",
+     "E07.04.01#f2"
+    ],
+    "rows": [
+     "C2"
+    ],
+    "new": [
+     "septum transversum"
+    ],
+    "hold": 1.2,
+    "_start": 6.7,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.04.01#f1",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R10 ch8 p145"
+     },
+     {
+      "ref": "E07.04.01#f2",
+      "mark": "✔",
+      "section": "E07.04",
+      "cite": "E07.04"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "THE HEAD CURLS",
+    "text": "As the head curls under, the plate swings below the heart, by about day twenty-eight.",
+    "facts": [
+     "E07.04.01#f3"
+    ],
+    "rows": [
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 15.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.04.01#f3",
+      "mark": "✔",
+      "section": "E07.04 Fig 7.2",
+      "cite": "E07.04 Fig 7.2"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "A BUSY WALL",
+    "text": "The liver grows into it. And your main breathing muscle, the diaphragm, will form on it.",
+    "facts": [
+     "E07.04.01#f4",
+     "E07.04.01#f7"
+    ],
+    "rows": [
+     "C5"
+    ],
+    "hold": 1.2,
+    "draft_dep": true,
+    "_start": 23.2,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.04.01#f4",
+      "mark": "✔",
+      "section": "E07.04 Fig 7.5",
+      "cite": "E07.04 Fig 7.5"
+     },
+     {
+      "ref": "E07.04.01#f7",
+      "mark": "✔",
+      "section": "E07.03",
+      "cite": "E07.03"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "TWO GAPS",
+    "text": "But look beside the gut tube. A channel on each side still joins chest and belly.",
+    "facts": [
+     "E07.04.01#f8",
+     "E07.04.01#m2"
+    ],
+    "rows": [
+     "D1"
+    ],
+    "hold": 1.8,
+    "_start": 31.1,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.04.01#f8",
+      "mark": "✔✔",
+      "section": "E07.04",
+      "cite": "E07.04 · R06 CS13"
+     },
+     {
+      "ref": "E07.04.01#m2",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "NOT SHUT YET",
+    "text": "So the first wall doesn't shut the chest off. Other sheets will close those gaps later.",
+    "facts": [
+     "E07.04.01#m2"
+    ],
+    "rows": [
+     "D1"
+    ],
+    "hold": 1.8,
+    "draft_dep": true,
+    "_start": 39.6,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.04.01#m2",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 48.2,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 189.1,
+  "short": 51.3
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S17), in both cameras. Same rig as S1E01. Step: S1E17V.",
+  "N2": "Primer: the mesoderm in S02 and the plate in S03 share one colour token, because the plate is mesoderm. Check at 210 px high that the plate stands out from the mesoderm around it. Dim the notochord in S02: same colour, not one of the strips. Step: S1E17V animatic (G-Art).",
+  "N3": "Side view sc-E06.03.01 (V5d) is planned, not built. V5d must give: the septum transversum as its own layer with an anchor, at days 22, 24, 28 and 35; the heart in its space; liver cords inside the plate at day 35. S1E13V builds the Blender version. Row S1E17V doesn't list S1E13V as a need: add it. Step: lock chat + V5d.",
+  "N4": "NEW WORK, chest slice, base model. No app scene is planned. A cut across the chest, back side up as in sc-E07.01.01: body wall, heart in front, the plate as a floor below it, the gut tube running down behind the plate's back edge on its own sheet from the back wall, one open channel on each side of the gut tube. Follow the cut-face direction of sc-E07.01.01, and state left and right with the axes. V5e's sc-E07.05.01 (day ~32) also draws the plate and both channels, from below: share that geometry if V5e is built first. Step: S1E17V (G-Sci on stills).",
+  "N5": "The channels (pericardioperitoneal canals) are open passages beside the gut tube, behind the plate, never holes in the plate. The plate never rings the gut tube. They must be open from the chest space to the belly space in every frame. The on-screen name is left to the cards. Stamp: 'Week 5 · ≈ 7–10 mm' (S-D row D1). Step: S1E17V (G-Sci).",
+  "N6": "Stamps (owner, 24 Dec 2026): each frame carries the week and size of the embryo in it, from the S-D rows [E07.05]: D1 'Week 5 · ≈ 7–10 mm', D2 'Week 6 · ≈ 9–14 mm', D3 'Week 7 · ≈ 13–22 mm', with the scale bar. The stamp dates the embryo, not the membranes: no label, title or voice line ties a week to them. Draw a low ridge on each side in every chest slice where it would be in view, from week 5 on, so it never pops in between two stamps. 'Not to scale' only on a frame where the size doesn't apply, such as an enlarged part. CHECK in week 7 frames (S13, S14, S16): row D3 has the channels closed at about day 46, but this story needs them open to the belly (G23). Keep them open: the card has them closing by week 7 (E07.05.01 f3; the date is from Larsen, D-152), and the research pack §5 4b counts most human embryos still open at CS18 and moves D3 to about day 49. So these frames show a week 7 embryo before the channels close. Don't write 'early' or a day. S13: the stamp changes to Week 7 while the sheets are still apart; they join only under Week 7. Step: S1E17V overlay + G-Sci on stills.",
+  "N7": "NEW WORK, pleuropericardial membranes: a low ridge on each side in the shared chest space (E07.04.02 f4), then the lung buds swelling behind it into the body wall; the wall splitting into an outer part and an inner sheet that extends the ridge; a large vein (common cardinal) in each sheet moving inward; the sheets thinning, then joining each other and the lung roots. End state: one heart space, two lung spaces, and both lung spaces still open to the belly. The lungs push the wall apart; they never become the wall. Step: S1E17V (G-Sci on stills of S10, S12, S13).",
+  "N8": "Labels: 'Pleuropericardial membranes' is long for a phone frame, so test it at 210 px. 'Large veins' is the plain name for the common cardinal veins. GLOSSARY.md has no line for Septum transversum, Lung buds or Pleuropericardial membranes: add them before the overlay. The phrenic nerves run in the sheets too: leave them out of the picture, because the voice doesn't name them. Step: lock chat + S1E17V.",
+  "N9": "S04, SS3: S-C has a day-24 key between 22 and 28. Its liver bud (day 24 to 26, D-074 e) may show, unlabelled; the voice speaks of the liver only from day 35. Check the frames between keys: the plate swings with the head end, it doesn't slide or grow there. Step: S1E17V (G-Sci on stills).",
+  "N10": "S01 cuts to S1E15's picture of the one space (day 20, trunk level), a key before the first wall comes into place. If S1E16's script changes the hand-over, revisit it. Step: S1E17V."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E17.G.i01",
+    "from": "G01",
+    "to": "G09",
+    "objective": "Say what the septum transversum does for the liver and the diaphragm.",
+    "check_by": "E07.04.01",
+    "title": "The first wall",
+    "next_q": "Does it shut the chest off?",
+    "_start": 0.0,
+    "_dur": 59.2,
+    "_break": 58.9
+   },
+   {
+    "id": "S1E17.G.i02",
+    "from": "G10",
+    "to": "G12",
+    "objective": "Say where the chest and belly still connect past the septum transversum.",
+    "check_by": "G21",
+    "title": "Two gaps",
+    "next_q": "What grows into the channels?",
+    "_start": 59.2,
+    "_dur": 23.1,
+    "_break": 82.0
+   },
+   {
+    "id": "S1E17.G.i03",
+    "from": "G13",
+    "to": "G18",
+    "objective": "Say what walls the heart off from the lungs.",
+    "check_by": "G22",
+    "title": "The heart's room",
+    "next_q": "So what built the walls?",
+    "_start": 82.3,
+    "_dur": 47.4,
+    "_break": 129.4
+   },
+   {
+    "id": "S1E17.G.i04",
+    "from": "G19",
+    "to": "G23",
+    "objective": "Put the steps of the second wall in order, from lung buds to sealed heart.",
+    "check_by": "E07.04.02",
+    "title": "Back to our question",
+    "_start": 129.7,
+    "_dur": 59.4
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "mesoderm",
+     "line": "G03",
+     "card": "E00.01.04",
+     "token": "meso",
+     "view": "day 18 slice, still"
+    },
+    {
+     "term": "septum transversum",
+     "line": "G04",
+     "card": "E07.04.01",
+     "token": "meso",
+     "view": "day 22 side view, still"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 10.2,
+   "_dur": 13.3
+  }
+ },
+ "retired": []
+}

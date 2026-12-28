@@ -1,0 +1,894 @@
+{
+ "spec": 2,
+ "episode": "S1E16",
+ "title": "Serous membranes and mesenteries",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A core + the clinical card's main contrast",
+   "type": "Journey, follow the sheet",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "When you jump, your gut moves, but it doesn't drop. What holds it in place?",
+    "facts": [
+     "E07.03.01#f4"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.03.01#f4",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ao, R11 ch14 p440"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet two layers, in a slice across an embryo.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 7.3,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The parietal layer: it lines the body wall.",
+    "facts": [
+     "E07.03.01#f1"
+    ],
+    "new": [
+     "parietal"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 12.6,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E07.03.01#f1",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R06 CS16"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "And the visceral layer: it covers the gut.",
+    "facts": [
+     "E07.03.01#f2"
+    ],
+    "new": [
+     "visceral"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 16.3,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E07.03.01#f2",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R06 CS14"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "1 One sheet",
+    "shot": "S04",
+    "text": "They look like two separate bags. Are they?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 21.6,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": []
+   },
+   {
+    "id": "G06",
+    "seg": "1 One sheet",
+    "shot": "S05",
+    "text": "Follow the wall layer. It turns at the back, runs down to the gut, wraps around it, and runs back up.",
+    "facts": [
+     "E07.03.01#f3",
+     "E07.03.01#f4"
+    ],
+    "hold": 1.0,
+    "_start": 26.0,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E07.03.01#f3",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     },
+     {
+      "ref": "E07.03.01#f4",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ao, R11 ch14 p440"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 One sheet",
+    "shot": "S05",
+    "text": "So the two are one sheet, folded back on itself.",
+    "facts": [
+     "E07.03.01#f3",
+     "E07.03.01#m1"
+    ],
+    "hold": 1.5,
+    "_start": 35.8,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E07.03.01#f3",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     },
+     {
+      "ref": "E07.03.01#m1",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 One sheet",
+    "shot": "S06",
+    "text": "Push a fist into a balloon. The rubber on your fist and the rubber outside are one piece. It's only a comparison. So what holds the gut?",
+    "facts": [
+     "E07.03.01#f3"
+    ],
+    "hold": 2.0,
+    "kind": "analogy",
+    "_start": 41.5,
+    "_words": 27,
+    "_dur": 11.3,
+    "refs": [
+     {
+      "ref": "E07.03.01#f3",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 The hanger",
+    "shot": "S07",
+    "text": "Look at the back. The sheet runs down, then up: a double sheet, the dorsal mesentery. It hangs the gut from the back wall.",
+    "facts": [
+     "E07.03.01#f4"
+    ],
+    "new": [
+     "dorsal mesentery"
+    ],
+    "hold": 2.0,
+    "_start": 54.8,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E07.03.01#f4",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ao, R11 ch14 p440"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 The hanger",
+    "shot": "S08",
+    "text": "Blood vessels and nerves reach the gut through it too.",
+    "facts": [
+     "E07.03.01#f6"
+    ],
+    "hold": 1.7,
+    "_start": 66.9,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E07.03.01#f6",
+      "mark": "✔",
+      "section": "E07.03",
+      "cite": "E07.03"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 The hanger",
+    "shot": "S09",
+    "text": "From both layers comes a serous membrane: thin and slippery, so your gut can slide.",
+    "facts": [
+     "E07.03.01#f1",
+     "E07.03.01#f2"
+    ],
+    "new": [
+     "serous membrane"
+    ],
+    "hold": 1.0,
+    "_start": 72.8,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.03.01#f1",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R06 CS16"
+     },
+     {
+      "ref": "E07.03.01#f2",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R06 CS14"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 The hanger",
+    "shot": "S10",
+    "text": "And in front? In this slice, no hanging sheet. There's a short front one, but only near the stomach.",
+    "facts": [
+     "E07.03.01#f7",
+     "E07.03.01#m2"
+    ],
+    "hold": 1.0,
+    "_start": 80.1,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E07.03.01#f7",
+      "mark": "✔",
+      "section": "E07.03, E07.06",
+      "cite": "E07.03, E07.06 · R10 ch8 p143, R11 ch14 p441"
+     },
+     {
+      "ref": "E07.03.01#m2",
+      "mark": "✔",
+      "section": "E07.03",
+      "cite": "E07.03"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "2 The hanger",
+    "shot": "S11",
+    "text": "So here, a closed body wall keeps the gut in. What if something goes wrong?",
+    "facts": [
+     "E07.03.02#f1"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 89.1,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.03.02#f1",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 Two babies",
+    "shot": "S12",
+    "text": "Imagine two newborns with gut outside the belly, for different reasons.",
+    "facts": [
+     "E07.03.02#f3",
+     "E07.03.02#f5"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 96.9,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E07.03.02#f3",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC · R10 ch8 p149"
+     },
+     {
+      "ref": "E07.03.02#f5",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 Two babies",
+    "shot": "S13",
+    "text": "In the first, the belly wall did not close. Bare gut lies beside the umbilical cord, usually on the baby's right. This is gastroschisis.",
+    "facts": [
+     "E07.03.02#f1",
+     "E07.03.02#f3",
+     "E07.03.02#f4"
+    ],
+    "new": [
+     "gastroschisis"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 102.3,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E07.03.02#f1",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC"
+     },
+     {
+      "ref": "E07.03.02#f3",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC · R10 ch8 p149"
+     },
+     {
+      "ref": "E07.03.02#f4",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC · R10 ch8 p149"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 Two babies",
+    "shot": "S14",
+    "text": "In the second, gut lies in the cord. In weeks six to ten of development, that is normal: it slips in, then goes back. This gut stayed.",
+    "facts": [
+     "E07.03.02#f5",
+     "E07.03.02#m2"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 113.8,
+    "_words": 27,
+    "_dur": 11.3,
+    "refs": [
+     {
+      "ref": "E07.03.02#f5",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC"
+     },
+     {
+      "ref": "E07.03.02#m2",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "3 Two babies",
+    "shot": "S15",
+    "text": "It lies under the cord's thin cover, the amnion: an omphalocele.",
+    "facts": [
+     "E07.03.02#f6"
+    ],
+    "new": [
+     "omphalocele"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 126.2,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E07.03.02#f6",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "3 Two babies",
+    "shot": "S16",
+    "text": "Telling them apart matters: an omphalocele often comes with other serious problems.",
+    "facts": [
+     "E07.03.02#f8"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 131.8,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E07.03.02#f8",
+      "mark": "✔✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC · R05ag"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "So, what holds your gut in place? The dorsal mesentery at the back, and a closed wall in front.",
+    "facts": [
+     "E07.03.01#f4",
+     "E07.03.02#f1"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 138.3,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E07.03.01#f4",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ao, R11 ch14 p440"
+     },
+     {
+      "ref": "E07.03.02#f1",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Quick check. Are the two layers two separate bags, two loose sheets, or one folded sheet?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options, after card E07.03.01 q1 (refutes m1); chips 'Two separate bags' / 'Two loose sheets' / 'One folded sheet'",
+    "_start": 147.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": []
+   },
+   {
+    "id": "G20a",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "One folded sheet. It turns at the back wall.",
+    "facts": [
+     "E07.03.01#f3",
+     "E07.03.01#m1"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 158.5,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E07.03.01#f3",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     },
+     {
+      "ref": "E07.03.01#m1",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "And in an omphalocele: the wall never closed, the gut never returned, or it never entered the cord?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E07.03.02 q2 (refutes m2); chips 'Wall never closed' / 'Gut never returned' / 'Gut never entered'",
+    "_start": 164.3,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": []
+   },
+   {
+    "id": "G21a",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "The gut never returned from the cord.",
+    "facts": [
+     "E07.03.02#f5"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "draft_dep": true,
+    "_start": 175.8,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E07.03.02#f5",
+      "mark": "✔",
+      "section": "E07.03 CC",
+      "cite": "E07.03 CC"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S20",
+    "text": "The short front sheet comes from a plate below the heart. Next: what is that plate?",
+    "facts": [
+     "E07.03.01#f7",
+     "E07.03.01#f8"
+    ],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 180.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.03.01#f7",
+      "mark": "✔",
+      "section": "E07.03, E07.06",
+      "cite": "E07.03, E07.06 · R10 ch8 p143, R11 ch14 p441"
+     },
+     {
+      "ref": "E07.03.01#f8",
+      "mark": "✔",
+      "section": "E07.03, E07.06",
+      "cite": "E07.03, E07.06 · R11 ch14 p441"
+     }
+    ]
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "What holds your gut in place? Follow one sheet and find out.",
+    "facts": [
+     "E07.03.01#f4"
+    ],
+    "hold": 1.5,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E07.03.01#f4",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ao, R11 ch14 p440"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "ON THE WALL",
+    "text": "This is a slice across an embryo. A thin sheet lines the inside of the body wall.",
+    "facts": [
+     "E07.03.01#f1"
+    ],
+    "hold": 1.2,
+    "_start": 6.5,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.03.01#f1",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R06 CS16"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "IT TURNS",
+    "text": "At the back, the sheet turns and runs down to the gut.",
+    "facts": [
+     "E07.03.01#f3",
+     "E07.03.01#f4"
+    ],
+    "hold": 1.8,
+    "_start": 14.9,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E07.03.01#f3",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     },
+     {
+      "ref": "E07.03.01#f4",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ao, R11 ch14 p440"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "AROUND THE GUT",
+    "text": "It wraps around the gut, then runs back up. Still the same sheet.",
+    "facts": [
+     "E07.03.01#f2",
+     "E07.03.01#f3",
+     "E07.03.01#m1"
+    ],
+    "hold": 1.8,
+    "_start": 21.7,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E07.03.01#f2",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R06 CS14"
+     },
+     {
+      "ref": "E07.03.01#f3",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     },
+     {
+      "ref": "E07.03.01#m1",
+      "mark": "✔",
+      "section": "E07.06",
+      "cite": "E07.06"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "A DOUBLE SHEET",
+    "text": "Down, then up: the sheet is double here. It hangs the gut from the back wall.",
+    "facts": [
+     "E07.03.01#f4"
+    ],
+    "hold": 1.5,
+    "_start": 29.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.03.01#f4",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ao, R11 ch14 p440"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "THE HANGER",
+    "text": "That is your answer: the dorsal mesentery. It brings the gut its blood vessels and nerves too.",
+    "facts": [
+     "E07.03.01#f4",
+     "E07.03.01#f6"
+    ],
+    "new": [
+     "dorsal mesentery"
+    ],
+    "hold": 1.5,
+    "_start": 37.2,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.03.01#f4",
+      "mark": "✔✔",
+      "section": "E07.03",
+      "cite": "E07.03 · R05ao, R11 ch14 p440"
+     },
+     {
+      "ref": "E07.03.01#f6",
+      "mark": "✔",
+      "section": "E07.03",
+      "cite": "E07.03"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 45.8,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 188.5,
+  "short": 48.9
+ },
+ "needs": {
+  "N1": "Blender loft: sc-E07.01.01 exists only in the app. S1E11V builds the first Blender version as a shared module and S1E15V reuses it, but row S1E16V lists neither. Add S1E11V to its needs. Keep the scene's own notes on screen: layer thickness not to scale, head-to-tail curl not shown, amnion drawn close and cut short. Step: lock chat + S1E16V.",
+  "N2": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S20), in both cameras. She does not jump and holds no prop. Step: S1E16V.",
+  "N3": "Parietal and visceral share one scene layer (`lateral`): each needs its own light, and the double sheet needs its own on top of that. Keep both in the mesoderm colour and pattern (B3); tell them apart by light and label, never by a new colour. Step: S1E16V.",
+  "N4": "The sheet's path (S05, S18, SS2–SS4). At day 28 the scene draws parietal and visceral as two separate outlines that only just touch where they turn at the back (a seam of about 0.001 mm). Join them in the Blender version, or a close-up says 'two bags'. The ring and its trail follow the free, smooth side that faces the space. One ring at a time. Step: S1E16V (G-Sci on stills).",
+  "N5": "S09: at day 28 this sheet is still mesoderm; the serous membrane is what some of its cells become. So the label reads 'Future serous membrane' and lands on the spoken words (set `words`). Step: S1E16V overlay.",
+  "N6": "S08 and SS6: one vessel line and one nerve line are a sketch laid over the scene, which shows no vessels or nerves. Neutral `--g-ctx` with a pattern and a label each; no red or blue, no artery named. Lymph vessels are on the card, not said here. Step: S1E16V (G-Sci).",
+  "N7": "NEW WORK: body-wall defects diagram. One flat drawing with four states: closed and normal · wall never closed beside the cord (its own drawing, no morph from the closed state) · loops in the cord, then back · loops staying in the cord. It is the trunk slice redrawn at the level of the cord, back side up, in the same layer colours, so the fault reads as a change of the normal (visual-style §14). Drawn by us from the card's words, not from a book figure. No day stamp, no scale bar number; media tag 'Diagram'. No app scene is planned. Step: S1E16V (G-Sci, G-Art).",
+  "N8": "HUMANE (playbook §8.5, RULES D6): a clean line drawing in calm colours. Never a baby, a face, skin, blood, wet tissue, a wound edge or a scream-red. No sound effect and no sudden cut on the reveal; music stays level. No real patient image, no case detail beyond 'invented'. Step: S1E16V (G-Art, G-A11y).",
+  "N9": "S10: this slice is mid-trunk, further toward the tail than the stomach, so the empty front is right here and only here. Never slide the slice to the stomach: that geometry doesn't exist. If a non-medical viewer misses the point at the animatic, add a small side-view line drawing (long back sheet, short front sheet). Step: S1E16V (G-Learn).",
+  "N10": "⚑ D-043 (a), decided: S11 and S17 show the book's closure, at this level, by day 28. Never animate the later muscle spread: it stays in the More line. Check the frames between day 24 and 28, as S1E15's N11 does; reuse its fix. Step: S1E16V + S1E16R (G-Sci).",
+  "N11": "Clinical slots: the tag 'Clinical link' stays top-left from S12 to S16. Two slots: S12–S13 and S14–S16. Grammar as visual-style §14: normal, one ring on the step that fails, result, why it matters, back to normal (S17). The honesty tag beside the scale bar stays on as well. Step: S1E16V overlay.",
+  "N12": "SIDES: the opening is on the baby's right. Label the side on screen and check it against the scene's own left and right in this view, so no mirror flip slips in. Step: S1E16V (G-Sci).",
+  "N13": "Weeks 6–10 are weeks after fertilization, the book's clock. The label reads 'Weeks 6–10', the voice adds 'of development'; no day and no embryo size. Never link this diagram to the day-28 slice by a morph: the events are weeks apart. The gut returning fits the ch08 scene (sc-E08.03.01) but is not taken from it. Step: S1E16V (G-Sci).",
+  "N14": "GLOSSARY has no line for: Parietal layer, Visceral layer, Serous membrane, Dorsal mesentery, Amnion, Gastroschisis, Omphalocele. Add them before the overlay is built. Step: lock chat."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E16.G.i01",
+    "from": "G01",
+    "to": "G08",
+    "objective": "Explain that the parietal and visceral layers are one continuous sheet.",
+    "check_by": "G20",
+    "title": "One sheet",
+    "next_q": "So what holds the gut?",
+    "_start": 0.0,
+    "_dur": 54.8,
+    "_break": 54.5
+   },
+   {
+    "id": "S1E16.G.i02",
+    "from": "G09",
+    "to": "G13",
+    "objective": "Locate the dorsal mesentery, the sheet that hangs the gut from the back wall.",
+    "check_by": "E07.03.01",
+    "title": "The hanger",
+    "next_q": "What if the front goes wrong?",
+    "_start": 54.8,
+    "_dur": 42.1,
+    "_break": 96.6
+   },
+   {
+    "id": "S1E16.G.i03",
+    "from": "G14",
+    "to": "G18",
+    "objective": "Tell gastroschisis from omphalocele by cause, position and cover.",
+    "check_by": "E07.03.02",
+    "title": "Two babies",
+    "next_q": "So what holds your gut?",
+    "_start": 96.9,
+    "_dur": 41.4,
+    "_break": 138.0
+   },
+   {
+    "id": "S1E16.G.i04",
+    "from": "G19",
+    "to": "G22",
+    "objective": "Name the sheet that holds the gut at the back.",
+    "check_by": "E07.03.01",
+    "title": "Back to our question",
+    "_start": 138.3,
+    "_dur": 50.2
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "parietal",
+     "line": "G03",
+     "card": "E07.03.01",
+     "token": "meso",
+     "view": "day 28 slice, still"
+    },
+    {
+     "term": "visceral",
+     "line": "G04",
+     "card": "E07.03.01",
+     "token": "meso",
+     "view": "day 28 slice, still; then both in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 7.3,
+   "_dur": 14.3
+  }
+ },
+ "retired": []
+}

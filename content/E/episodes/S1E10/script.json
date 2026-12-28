@@ -1,0 +1,1073 @@
+{
+ "spec": 2,
+ "episode": "S1E10",
+ "title": "Neural crest derivatives",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A + Tier B core, Tier C clinical",
+   "type": "Puzzle, what came from one seam?",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "In week four, a seam closed along your back. Bones of your face began at its edges. What else came from it?",
+    "facts": [
+     "E06.01.05#f1",
+     "E06.01.05#f2",
+     "E06.01.03#f1",
+     "E06.01.03#f2"
+    ],
+    "scene_refs": [
+     "B3",
+     "B6"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "draft_dep": true,
+    "_start": 0.0,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     },
+     {
+      "ref": "E06.01.05#f2",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.03#f1",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS11, R05l"
+     },
+     {
+      "ref": "E06.01.03#f2",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS12, R05l"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet three parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 10.2,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The ectoderm: the embryo's top layer. The neural tube, made from it.",
+    "facts": [
+     "E06.01.05#f1"
+    ],
+    "scene_refs": [
+     "B1",
+     "B3"
+    ],
+    "new": [
+     "neural tube"
+    ],
+    "hold": 0.8,
+    "kind": "primer",
+    "draft_dep": true,
+    "_start": 13.0,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "And the neuropores: its two open ends.",
+    "facts": [
+     "E06.01.03#f1",
+     "E06.01.03#f2"
+    ],
+    "scene_refs": [
+     "B3"
+    ],
+    "new": [
+     "neuropores"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 18.9,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E06.01.03#f1",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS11, R05l"
+     },
+     {
+      "ref": "E06.01.03#f2",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS12, R05l"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "1 The travellers",
+    "shot": "S04",
+    "text": "The tube starts as two raised edges. They join first in the neck; the seam zips both ways.",
+    "facts": [
+     "E06.01.03#m1",
+     "E06.01.05#f1"
+    ],
+    "scene_refs": [
+     "B2",
+     "B3"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 23.8,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.01.03#m1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l"
+     },
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 The travellers",
+    "shot": "S05",
+    "text": "Along those edges, some top-layer cells break free and spread. These are neural crest cells.",
+    "facts": [
+     "E06.01.05#f1"
+    ],
+    "scene_refs": [
+     "B6"
+    ],
+    "new": [
+     "neural crest cells"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 32.2,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 The travellers",
+    "shot": "S06",
+    "text": "The cells leave the seam. Where do they go?",
+    "facts": [
+     "E06.01.05#f1"
+    ],
+    "scene_refs": [
+     "B7"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 39.7,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "2 What they build",
+    "shot": "S07",
+    "text": "In the head, crest cells help build face and skull bones.",
+    "facts": [
+     "E06.01.05#f2"
+    ],
+    "hold": 0.6,
+    "draft_dep": true,
+    "_start": 45.0,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E06.01.05#f2",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 What they build",
+    "shot": "S07",
+    "text": "Bone doesn't always come from the embryo's middle layer. These cells came from the top.",
+    "facts": [
+     "E06.01.05#m1",
+     "E06.01.05#f1"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 50.2,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.01.05#m1",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 What they build",
+    "shot": "S08",
+    "text": "In the skin, they become pigment cells. In the gut wall, nerve cells. Elsewhere, they wrap nerves.",
+    "facts": [
+     "E06.01.05#f3",
+     "E06.01.05#f6",
+     "E06.01.05#f7"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 57.3,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.01.05#f3",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f6",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R11 ch4 p126"
+     },
+     {
+      "ref": "E06.01.05#f7",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R11 ch4 p126"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 What they build",
+    "shot": "S09",
+    "text": "They also form the core of the adrenal gland, and help divide the heart's outlet in two.",
+    "facts": [
+     "E06.01.05#f4",
+     "E06.01.05#f8"
+    ],
+    "hold": 1.2,
+    "draft_dep": true,
+    "_start": 65.2,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.01.05#f4",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R10 ch4 p59"
+     },
+     {
+      "ref": "E06.01.05#f8",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1, E13.06",
+      "cite": "E06.01 Tbl 6.1, E13.06"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 What they build",
+    "shot": "S10",
+    "text": "But was that seam fully shut?",
+    "facts": [
+     "E06.01.03#f1",
+     "E06.01.03#f2"
+    ],
+    "hold": 1.5,
+    "_start": 73.5,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E06.01.03#f1",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS11, R05l"
+     },
+     {
+      "ref": "E06.01.03#f2",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS12, R05l"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The seam shuts",
+    "shot": "S11",
+    "text": "Not at first: the tube's neuropores were open. The head end closed at about day twenty-five, the tail end at about day twenty-eight.",
+    "facts": [
+     "E06.01.03#f1",
+     "E06.01.03#f2"
+    ],
+    "scene_refs": [
+     "B4",
+     "B5",
+     "B6"
+    ],
+    "hold": 0.8,
+    "_start": 77.6,
+    "_words": 25,
+    "_dur": 10.5,
+    "refs": [
+     {
+      "ref": "E06.01.03#f1",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS11, R05l"
+     },
+     {
+      "ref": "E06.01.03#f2",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS12, R05l"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The seam shuts",
+    "shot": "S12",
+    "text": "Now the tube is sealed. Its broad head end is the future brain; the narrow part, the future spinal cord.",
+    "facts": [
+     "E06.01.03#f2",
+     "E06.01.03#f3"
+    ],
+    "scene_refs": [
+     "B6"
+    ],
+    "hold": 0.8,
+    "_start": 88.8,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E06.01.03#f2",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS12, R05l"
+     },
+     {
+      "ref": "E06.01.03#f3",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The seam shuts",
+    "shot": "S12",
+    "text": "Counted from the last period, that's about six weeks, often before pregnancy is known. What if part stays open?",
+    "facts": [
+     "E06.01.03#f7"
+    ],
+    "scene_refs": [
+     "B6"
+    ],
+    "hold": 1.5,
+    "_start": 98.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.01.03#f7",
+      "mark": "✔✔",
+      "section": "E06.01 CC, E06.06",
+      "cite": "E06.01 CC, E06.06 · R05t, R05u"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "4 If it stays open",
+    "shot": "S13",
+    "text": "What happens depends on where. An open head end leads to anencephaly: most of the brain never forms. Babies cannot survive it.",
+    "facts": [
+     "E06.01.07#f1",
+     "E06.01.07#f2",
+     "E06.01.07#f3"
+    ],
+    "new": [
+     "anencephaly"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 107.5,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E06.01.07#f1",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC"
+     },
+     {
+      "ref": "E06.01.07#f2",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC"
+     },
+     {
+      "ref": "E06.01.07#f3",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "4 If it stays open",
+    "shot": "S14",
+    "text": "A gap lower down is spina bifida, most often in the lower back. Its effect on movement and feeling varies.",
+    "facts": [
+     "E06.01.07#f4",
+     "E06.01.07#f5",
+     "E06.01.07#f6"
+    ],
+    "new": [
+     "spina bifida"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 118.2,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E06.01.07#f4",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC"
+     },
+     {
+      "ref": "E06.01.07#f5",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC"
+     },
+     {
+      "ref": "E06.01.07#f6",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC · R10 ch17 p390"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "4 If it stays open",
+    "shot": "S15",
+    "text": "Folic acid, a vitamin, started before pregnancy, prevents many such defects, not all. Follow your doctor's advice. When the seam closes, what comes from it?",
+    "facts": [
+     "E06.01.07#f7",
+     "E06.01.07#f14",
+     "E06.01.03#f7"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 127.6,
+    "_words": 25,
+    "_dur": 10.5,
+    "refs": [
+     {
+      "ref": "E06.01.07#f7",
+      "mark": "✔✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC · R05t, R05u"
+     },
+     {
+      "ref": "E06.01.07#f14",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC"
+     },
+     {
+      "ref": "E06.01.03#f7",
+      "mark": "✔✔",
+      "section": "E06.01 CC, E06.06",
+      "cite": "E06.01 CC, E06.06 · R05t, R05u"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Neural crest cells left the seam and helped build your face, skin colour and gut nerves. The closed tube became your brain and spinal cord.",
+    "facts": [
+     "E06.01.05#f1",
+     "E06.01.05#f2",
+     "E06.01.05#f3",
+     "E06.01.05#f6",
+     "E06.01.03#f3"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 139.6,
+    "_words": 25,
+    "_dur": 10.5,
+    "refs": [
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     },
+     {
+      "ref": "E06.01.05#f2",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f3",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f6",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R11 ch4 p126"
+     },
+     {
+      "ref": "E06.01.03#f3",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "The head end is closed, but a gap stays open in the mid-back. Anencephaly, or spina bifida?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "after card E06.01.07 q1, gap moved to the mid-back (f4); chips 'Anencephaly' / 'Spina bifida'",
+    "_start": 151.6,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": []
+   },
+   {
+    "id": "G20a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "Spina bifida. It's below the head.",
+    "facts": [
+     "E06.01.07#f4"
+    ],
+    "hold": 1.2,
+    "kind": "reveal",
+    "draft_dep": true,
+    "_start": 163.2,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E06.01.07#f4",
+      "mark": "✔",
+      "section": "E06.01 CC",
+      "cite": "E06.01 CC"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Which came from the tube itself: gut nerve cells, spinal cord, or cells that wrap nerves?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "own options (E06.01.03 f3, r3; E06.01.05 f6, f7); chips 'Gut nerve cells' / 'Spinal cord' / 'Nerve-wrapping cells'",
+    "_start": 166.9,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": []
+   },
+   {
+    "id": "G21a",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "The spinal cord. Crest cells built the others.",
+    "facts": [
+     "E06.01.03#f3",
+     "E06.01.05#f6",
+     "E06.01.05#f7"
+    ],
+    "hold": 1.5,
+    "kind": "reveal",
+    "draft_dep": true,
+    "_start": 177.6,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.01.03#f3",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.05#f6",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R11 ch4 p126"
+     },
+     {
+      "ref": "E06.01.05#f7",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R11 ch4 p126"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "Next: where did your arm bones and muscles begin?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 182.4,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "title": "WHAT LINKS THESE?",
+    "text": "Face bones, skin colour, nerve cells in your gut. What do they share?",
+    "facts": [
+     "E06.01.05#f2",
+     "E06.01.05#f3",
+     "E06.01.05#f6"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "draft_dep": true,
+    "_start": 0.0,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.01.05#f2",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f3",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f6",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R11 ch4 p126"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "TWO EDGES MEET",
+    "text": "Go back to week four. Two raised edges meet along the embryo's back and zip into a tube.",
+    "scene_refs": [
+     "B2",
+     "B3",
+     "B6"
+    ],
+    "facts": [
+     "E06.01.03#m1",
+     "E06.01.03#f2",
+     "E06.01.05#f1"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 6.5,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.01.03#m1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l"
+     },
+     {
+      "ref": "E06.01.03#f2",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS12, R05l"
+     },
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "SOME CELLS LEAVE",
+    "text": "Some cells along those edges break free and travel. These are neural crest cells.",
+    "facts": [
+     "E06.01.05#f1"
+    ],
+    "scene_refs": [
+     "B6"
+    ],
+    "new": [
+     "neural crest cells"
+    ],
+    "hold": 1.3,
+    "draft_dep": true,
+    "_start": 15.0,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "FACE AND SKIN",
+    "text": "In the head, they help build face and skull bones. In the skin, they become pigment cells.",
+    "facts": [
+     "E06.01.05#f2",
+     "E06.01.05#f3"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 22.2,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.01.05#f2",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f3",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "INTO THE GUT",
+    "text": "And in the gut wall, they become its own nerve cells.",
+    "facts": [
+     "E06.01.05#f6"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 30.1,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E06.01.05#f6",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R11 ch4 p126"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "ONE STARTING LINE",
+    "text": "So what do they share? They all began with cells that left the edges of one forming tube.",
+    "facts": [
+     "E06.01.05#f1",
+     "E06.01.05#f2",
+     "E06.01.05#f3",
+     "E06.01.05#f6"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 36.2,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.01.05#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     },
+     {
+      "ref": "E06.01.05#f2",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f3",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1"
+     },
+     {
+      "ref": "E06.01.05#f6",
+      "mark": "✔",
+      "section": "E06.01 Tbl 6.1",
+      "cite": "E06.01 Tbl 6.1 · R11 ch4 p126"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 45.3,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 187.2,
+  "short": 48.4
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01's last sentence, the Short's 'What do they share?' and the teaser (S19), in both cameras. Same rig as S1E01. Step: S1E10V.",
+  "N2": "Every tube shot needs sc-E06.01.02 (V5c, not built). Use its days 20, 22, 24, 25, 28 and 30, its sizes, and its line 'body curling not shown'. On this episode's tube shots the stamp reads 'Day N after fertilization': the voice gives a second clock in G15. Day 28 is CS12 in the facts draft and CS13 in the trunk scene: take V5c's one answer. S1E09's Blender tube is the model to reuse. Step: V5c, then S1E10V.",
+  "N3": "Closure follows D-079 (d): the first join is in the neck region and runs both ways; the forebrain site appears at day 24, only from 14 somite pairs, and runs backwards only. The voice does not mention that second site, so it gets no label here; the description does. Never draw the mouse's extra sites. Days are the book's: 25 and 28. Larsen's 24 and 26 is a dossier note, not on screen. Step: S1E10V (G-Sci on stills of S04, S11, SS2).",
+  "N4": "Primer on day 22: the tube, the top layer beside it and both open ends must read at 210 px high. The two rings of S03 count as one signal, on and off together. Step: S1E10V animatic (G-Art).",
+  "N5": "NEW · crest cells leaving. Show the trunk after closure (rows B6, B7), never cells leaving an open trunk. Head crest leaves earlier (card E06.01.04, S1E09), so no head cells are drawn leaving, and a trunk picture never stands beside the face. Cells larger than life. Crest colour --g-crest with its pattern. Step: V5c or S1E10V (G-Sci on stills of S05, S06, SS3).",
+  "N6": "NEW · crest map diagram, sc-S1E10-07: our own drawing, one plain adult outline (start from S1E06's outline if it is built). Places: face, part of the skull, skin, gut wall, nerves, adrenal core, heart's outlet; brain and spinal cord for S16, S18. Skin is a patch with no real skin tone: pigment dots only, so no one skin colour stands for all. Step: S1E10V.",
+  "N7": "Citation gap for the picture, not the voice: the cards say what crest builds, not where each organ sits, nor which skull bones are crest. Add the book sections for the skull's crest part, adrenal gland, gut wall and heart's outlet to the diagram's facts before stills. Crest and tube are both ectoderm: name the colour key 'cells that left' and 'closed tube', never by germ layer. Everything else --g-ctx. Step: S1E10V start check (G-Sci).",
+  "N8": "Clinical slot, humane (D6, playbook §8.5): 'Clinical link' tag top-left on S13 to the middle of S15; same light and music level as the rest; no red, no alarm sound, no blame. Nothing that points at a mother: no calendar, test strip, tablet or packet. No baby or child is drawn. No name or person: this episode has no case. Step: S1E10V + S1E10R.",
+  "N9": "NEW · open-tube defects, sc-S1E10-13: three extra states of sc-E06.01.02 at day 28. (a) S13: head end still open, one opening only, the day-24 forebrain join not drawn. (b) S14: head end closed, the tail opening never finished shutting, a short gap low in the back. (c) S17: head end closed, one short gap in the mid-back. Only the closure line differs from the normal tube; same colours and scale. Never a vertebra number. Step: S1E10V (G-Sci on stills of S13, S14, S17).",
+  "N10": "Description of both cuts: ages count from fertilization; sizes are approximate; time is compressed and cells are drawn larger; a second closing point near the front of the brain is in the picture; cells in the head leave earlier than in the trunk, and only the trunk is shown. General only: the open-tube pictures are simplified; folic acid advice is general, not personal, so follow your doctor's advice on whether, when and how much; the book's dose is on the card, not in the video; this video is not medical advice. Step: S1E10R.",
+  "N11": "Closed: E06.01.05 and E06.01.07 on main since 28 Dec 2026, CK1; compared with the drafts there, no spoken word changed.",
+  "N12": "Hand-overs. S1E09 is not written yet: its last line should lead into G01 (suggestion in the README). G22 leads into S1E11's G01. Step: S1E09P, then S1E10V start check.",
+  "N13": "The voice names three primer parts, but 'neural tube' is not a term on any card or in the GLOSSARY, so the data lists two. When the term exists, add the third part. Step: C3B or S1E09P."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E10.G.i01",
+    "from": "G01",
+    "to": "G07",
+    "objective": "Name the layer that neural crest cells start in.",
+    "check_by": "E06.01.05",
+    "title": "Some cells leave",
+    "next_q": "Where do they go?",
+    "_start": 0.0,
+    "_dur": 45.0,
+    "_break": 44.7
+   },
+   {
+    "id": "S1E10.G.i02",
+    "from": "G08",
+    "to": "G12",
+    "objective": "Name the main tissues that neural crest cells build.",
+    "check_by": "E06.01.05",
+    "title": "What they build",
+    "next_q": "Was the seam fully shut?",
+    "_start": 45.0,
+    "_dur": 32.6,
+    "_break": 77.3
+   },
+   {
+    "id": "S1E10.G.i03",
+    "from": "G13",
+    "to": "G15",
+    "objective": "Order the last events that seal the neural tube.",
+    "check_by": "E06.01.03",
+    "title": "The seam shuts",
+    "next_q": "What if part stays open?",
+    "_start": 77.6,
+    "_dur": 29.9,
+    "_break": 107.2
+   },
+   {
+    "id": "S1E10.G.i04",
+    "from": "G16",
+    "to": "G18",
+    "objective": "Predict which defect follows from where the tube stays open.",
+    "check_by": "G20",
+    "title": "If it stays open",
+    "next_q": "What comes from the seam?",
+    "_start": 107.5,
+    "_dur": 32.1,
+    "_break": 139.3
+   },
+   {
+    "id": "S1E10.G.i05",
+    "from": "G19",
+    "to": "G22",
+    "objective": "Tell what crest cells built from what the closed tube became.",
+    "check_by": "G21",
+    "title": "What one seam gave",
+    "_start": 139.6,
+    "_dur": 47.6
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "ectoderm",
+     "line": "G03",
+     "card": "E00.01.04",
+     "token": "ecto",
+     "view": "day 22, still; top layer first, then the tube made from it"
+    },
+    {
+     "term": "neuropores",
+     "line": "G04",
+     "card": "E06.01.03",
+     "token": "accent ring",
+     "view": "day 22, still; then all three parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 10.2,
+   "_dur": 13.6
+  }
+ },
+ "retired": []
+}

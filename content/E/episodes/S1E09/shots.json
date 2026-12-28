@@ -1,0 +1,553 @@
+{
+ "spec": 2,
+ "episode": "S1E09",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "host+3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "18",
+   "view": "the sheet from above, head end up, slow push-in; cut to Nani on 'How did part of it'",
+   "what": "Frame 1: one flat sheet, whole and evenly lit, so it reads as one thing. Then Nani asks to camera, on her own plate, no diagram beside her",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N2"
+   ],
+   "new": "host take",
+   "rows": [
+    "B1"
+   ]
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "slice across the trunk, tilted, still",
+   "what": "Primer 1: the top layer lights, everything else dimmed",
+   "labels": [
+    "Ectoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N3"
+   ],
+   "new": "none"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18",
+   "view": "same camera, still",
+   "what": "Primer 2: the rod under the midline, ringed; then both parts in place for the 2 s hold",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N3"
+   ],
+   "new": "none"
+  },
+  {
+   "id": "S04",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-04 (signal diagram)",
+   "day": null,
+   "view": "the slice drawn flat: sheet above, rod below; still",
+   "what": "Small dots reach the sheet from edge to edge. Where they land, the sheet takes the skin pattern",
+   "labels": [
+    "Signal"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "signal diagram"
+  },
+  {
+   "id": "S05",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-04 (signal diagram)",
+   "day": null,
+   "view": "same frame, still",
+   "what": "Wind back: the dots go, and the whole sheet takes the nerve pattern. Marked as a what-if by a dashed frame",
+   "labels": [
+    "Nerve tissue"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "what-if state"
+  },
+  {
+   "id": "S06",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-04 (signal diagram)",
+   "day": null,
+   "view": "same frame, slow push-in to the midline",
+   "what": "The dots return. A second kind of dot rises from the rod and the tissue in line with it, and pairs off with the skin dots over the midline only",
+   "labels": [
+    "Blockers"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "blockers rise"
+  },
+  {
+   "id": "S07",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-04 (signal diagram)",
+   "day": null,
+   "view": "same frame, pull-back",
+   "what": "The middle holds the nerve pattern, both sides the skin pattern. The border between them is soft. This frame holds to the end of the pause; S08 opens on the 3D sheet",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "none beyond S06"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "18",
+   "view": "from above, then a low tilt to show thickness",
+   "what": "The middle of the sheet stands thicker than its sides, ringed once",
+   "labels": [
+    "Neural plate"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2"
+   ],
+   "new": "none",
+   "rows": [
+    "B1"
+   ]
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "18→20",
+   "view": "from above, still",
+   "what": "Cells slide in from both sides towards the midline and the plate gets longer and narrower. Never one even stretch",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2",
+    "N6"
+   ],
+   "new": "cells crowd inwards",
+   "rows": [
+    "B1",
+    "B2"
+   ]
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "20",
+   "view": "three-quarter view from the tail end, low",
+   "what": "Both edges rise into ridges with the groove between; the name lands after the shape",
+   "labels": [
+    "Neural folds"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2"
+   ],
+   "new": "none",
+   "rows": [
+    "B2"
+   ]
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "20",
+   "view": "cut across, looking along the groove",
+   "what": "The valley, seen end-on. The hold is the question",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "new": "none",
+   "rows": [
+    "B2"
+   ]
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "20→22",
+   "view": "from the back, close on the neck",
+   "what": "The folds touch at one place, in the neck region, level with the fifth somite; that place is ringed",
+   "labels": [
+    "Future neck"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "new": "none",
+   "rows": [
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "22→24",
+   "view": "from the back, slow pull-back until both ends are in frame",
+   "what": "The join runs towards the head and towards the tail. The second human join near the front of the brain appears at day 24 and runs backwards only: dim, no ring, no label. The moving focus stays on the neck seam",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "new": "none",
+   "rows": [
+    "B3",
+    "B4"
+   ]
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "24→28",
+   "view": "whole tube from the back; ends on a cut across the trunk",
+   "what": "The head end closes, then the tail end. The name lands on the closed tube, then the cut shows it round and hollow under the surface",
+   "labels": [
+    "Neural tube"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "new": "none",
+   "rows": [
+    "B4",
+    "B5",
+    "B6"
+   ]
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "28",
+   "view": "trunk, top of the closed tube; then drift sideways to the surface sheet",
+   "what": "A few cells leave the top of the closed trunk tube, no name. On 'the rest', the surface layer lights",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2",
+    "N8"
+   ],
+   "new": "a few cells leave",
+   "rows": [
+    "B6"
+   ]
+  },
+  {
+   "id": "S16",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-16 (top-layer map diagram)",
+   "day": "adult",
+   "view": "plain adult outline, front view, still",
+   "what": "One second on S07's frame, the skin pattern on both sides; then the outline, where the label lands: its surface lights, then hair, then nails",
+   "labels": [
+    "Skin's surface"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N9"
+   ],
+   "new": "top-layer map"
+  },
+  {
+   "id": "S17",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-16 (top-layer map diagram)",
+   "day": "adult",
+   "view": "same outline, push-in to one tooth",
+   "what": "A tooth: only its outer coat lights, the rest stays grey",
+   "labels": [
+    "Enamel"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N9"
+   ],
+   "new": "tooth inset"
+  },
+  {
+   "id": "S18",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-16 (top-layer map diagram)",
+   "day": "adult",
+   "view": "an inset beside the head, then the head",
+   "what": "Inset: a flat spot thickens, then sinks in, once. Then the inner ears light on the outline, then the lenses. Each on its word",
+   "labels": [
+    "Inner ears",
+    "Lenses"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N9",
+    "N10"
+   ],
+   "new": "thick-spot inset"
+  },
+  {
+   "id": "S19",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "18",
+   "view": "S01's opening frame again",
+   "what": "The one flat sheet, as in frame 1. The question is asked again over the same picture",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "new": "none",
+   "rows": [
+    "B1"
+   ]
+  },
+  {
+   "id": "S20",
+   "kind": "diagram+3D",
+   "scene": "new: sc-S1E09-04 (signal diagram) → sc-E06.01.02 days 18, 20, 28",
+   "day": "18→28",
+   "view": "one slow move; ends on the cut across the closed tube",
+   "what": "Payoff: blockers over the midline → plate → folds → tube, seen in the same cut each time",
+   "labels": [
+    "Neural plate"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N4",
+    "N5"
+   ],
+   "new": "S06, S08, S10 and S14 as one move",
+   "rows": [
+    "B1",
+    "B2",
+    "B6"
+   ]
+  },
+  {
+   "id": "S21",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-04 (signal diagram)",
+   "day": null,
+   "view": "S04's frame, still",
+   "what": "Check 1: skin dots are held still beside the sheet, with no source shown, no blockers leave the rod, the middle is plain grey. On the reveal the dots land everywhere and the middle takes the skin pattern",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "no-blockers state"
+  },
+  {
+   "id": "S22",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "20, then 22",
+   "view": "whole length from the back, still",
+   "what": "Check 2: the two folds at day 20, nowhere joined and nothing ringed. On the reveal, the first join in the neck, then the seam running both ways (label cue: G23a only)",
+   "labels": [
+    "Neck"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "new": "none",
+   "rows": [
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "id": "S23",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani asks. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "new": "host take",
+   "reuse": "S1E01/S24"
+  },
+  {
+   "id": "SS1",
+   "kind": "3D+host",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "18",
+   "view": "the sheet from above → closer → Nani on 'What made the difference' (3 cuts, none over 3 s)",
+   "what": "Hook: frame 1 is the one flat sheet, with the title and first caption at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N2"
+   ],
+   "new": "as S01",
+   "rows": [
+    "B1"
+   ]
+  },
+  {
+   "id": "SS2",
+   "kind": "3D+diagram",
+   "scene": "sc-E07.01.01 → signal diagram",
+   "day": "18",
+   "view": "slice with the top layer lit → drawn flat → dots land (3 cuts, none over 3 s)",
+   "what": "The top layer lights in the slice; then the signal dots land and the skin pattern spreads",
+   "labels": [
+    "Signal"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "new": "as S02, S04"
+  },
+  {
+   "id": "SS3",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-04 (signal diagram)",
+   "day": null,
+   "view": "whole sheet → dots go → nerve pattern, then the hold (3 cuts, none over 3 s)",
+   "what": "The what-if: no dots, dashed frame, the whole sheet takes the nerve pattern",
+   "labels": [
+    "Nerve tissue"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "as S05"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D+diagram",
+   "scene": "sc-E07.01.01 → signal diagram",
+   "day": "18",
+   "view": "the rod in the slice → blockers rise → skin dots stop over the midline → closer, held (4 cuts, none over 3 s)",
+   "what": "The rod ringed, then the blockers at work",
+   "labels": [
+    "Notochord",
+    "Blockers"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "new": "as S03, S06"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "18→28",
+   "view": "plate → folds → tube, all in the same cut across (3 cuts, none over 3 s)",
+   "what": "The middle thickens, rises, closes",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N7"
+   ],
+   "new": "as S20",
+   "rows": [
+    "B1",
+    "B2",
+    "B3",
+    "B6"
+   ]
+  },
+  {
+   "id": "SS6",
+   "kind": "diagram",
+   "scene": "new: sc-S1E09-04 (signal diagram)",
+   "day": null,
+   "view": "whole sheet → midline → pull-back, then the hold (3 cuts, none over 3 s)",
+   "what": "The answer: nerve pattern in the middle, skin pattern on both sides, blockers over the midline only (as S06)",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N5"
+   ],
+   "new": "as S07"
+  },
+  {
+   "id": "SS7",
+   "kind": "end card",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Neural plate · Part 9'; backdrop = the SS6 frame",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/SS7"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's 'What made the difference?' and the teaser (S23), in both cameras. Same rig as S1E01. Step: S1E09V.",
+  "N2": "Every shot of the back needs sc-E06.01.02 (V5c, not built), then the neural tube in Blender: S1E09V builds it, S1E10 and S1E14 reuse it. Use days 18, 20, 22, 24, 25 and 28, their sizes, and 'body curling not shown'. Day 28 is CS12 in the facts draft and CS13 in the note to its row: take V5c's one answer, as in S1E10. The plate is broad at the head end and narrow at the tail end. At day 18 a shallow groove has already started (row B1): S01, S08, S09, S19, SS1 and SS5 show it faintly and no line denies it. Step: V5c, then S1E09V.",
+  "N3": "Primer uses sc-E07.01.01 day 18, already built. Its middle strip is already thick there: light the whole top layer as one, with no border round the plate, and give no hint of the answer. Both parts must read at 210 px high. Step: S1E09V animatic (G-Art).",
+  "N4": "NEW · signal diagram, sc-S1E09-04: our own 2D drawing of S02's slice, laid flat. Two dot kinds, told apart by shape as well as shade (H5). The whole sheet stays --g-ecto; skin and nerve are two patterns on it, never a second layer colour. The rod keeps --g-meso with its pattern. No accent colour on the dots. It shows the choice before the plate has thickened, so it carries no day; the media tag says 'Diagram'. Step: S1E09V (G-Sci on stills of S04–S07, S21).",
+  "N5": "Signals, exactly: the skin signal is BMP4; the blockers are noggin, chordin and follistatin; they come from the notochord, the node and the tissue in front of the notochord, not from the rod alone. The voice says 'the notochord and its neighbours'. In the picture some blockers rise from the tissue in line with the rod, in front of and behind the cut. They bind the skin signal: never show a source for the skin signal, and never draw the blockers killing cells or pushing cells inwards. The what-if (S05, SS3) and the no-blockers state (S21) sit in a dashed frame. Step: S1E09V (G-Sci).",
+  "N6": "S09: length comes from cells crowding inwards. Mark three or four cells on each side and let the viewer see them end up in one long line. No even stretch, no arrows. Step: S1E09V (G-Sci on stills).",
+  "N7": "Closure follows D-079 (d): first join in the neck region, running both ways; a second join near the front of the brain appears only from day 24 (14 or more somite pairs) and runs backwards only. Day 24 for it is our inference (research pack §3: Carnegie stage 11), not a date printed in the source: V5c confirms it with G-Sci before stills. The voice does not mention it, so it gets no label; the description does. S1E10 has the same rule. Never draw the mouse's extra joins. No closing day is spoken: days 25 and 28 belong to S1E10. The stamp runs; it is not pointed at. Step: S1E09V (G-Sci on stills of S12–S14, S22, SS5).",
+  "N8": "S15: cells leave only from the closed trunk tube, as in S1E10 (its N5). In the head they leave earlier: no head cells are drawn. No label and no name: S1E10 names them. Crest colour --g-crest with its pattern. Step: S1E09V (G-Sci on the still).",
+  "N9": "NEW · top-layer map, sc-S1E09-16: one plain adult outline (start from S1E06's outline if it is built; S1E10's crest map should start from this one). Lights: surface, hair, nails, enamel, inner ears, lenses. Brain and spinal cord stay dim, not lit: they are the other half of the sheet. No real skin tone. For the ear, light the inner ear's lining only, not its bony case. Only the skin's surface is lit, not its depth (card E06.01.06 f11, m2). Everything lit is --g-ecto. The cards do not say where the inner ear and the lens sit: add a book section (Ch 19, Ch 20) to the diagram's facts before stills. Step: S1E09V start check (G-Sci).",
+  "N10": "S18's inset shows one generic thick spot sinking in, once, with no day and no name. Ears and lenses do not start at the same time (days 28–30 and week 5), so the inset never shows the two together. Each comes as a left–right pair. Step: S1E09V (G-Sci on the still).",
+  "N11": "Description of both cuts: ages count from fertilization; sizes are approximate; time is compressed and cells are drawn larger; the skin signal is BMP4; stopping it is the first step, and the hindbrain and spinal cord need further signals. That last sentence is mandatory (G-Sci: the voice says the signal is stopped, never that this alone is enough). General only: a second joining point near the front of the brain is in the picture; some skin comes from the middle layer, only the surface from this sheet; cells leave the head's folds earlier than the trunk's, and only the trunk is shown. Step: S1E09R.",
+  "N12": "Closed: E06.01.06 on main since 28 Dec 2026, CK1; compared with the drafts there, no spoken word changed."
+ },
+ "retired": []
+}

@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E02",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G18": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. Which layer is missing at the mouth spot: ectoderm, mesoderm or endoderm?",
+   "panel": "Which layer is missing at the mouth spot?",
+   "options": [
+    "Ectoderm",
+    "Mesoderm",
+    "Endoderm"
+   ],
+   "answer": 1,
+   "why": "Ectoderm and endoderm stick together there. The mesoderm, the middle layer, stays out.",
+   "cite": "E05.01, E05.02",
+   "card": "E05.00.02",
+   "reveal": "G18a"
+  },
+  "G19": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And what builds the forebrain itself: the notochord, the prechordal plate or the ectoderm?",
+   "panel": "Which one builds the forebrain itself?",
+   "options": [
+    "Notochord",
+    "Prechordal plate",
+    "Ectoderm"
+   ],
+   "answer": 2,
+   "why": "The ectoderm above the plate builds the forebrain. The plate helps to start the forebrain by sending signals; it does not turn into it.",
+   "cite": "E05.01, E06.01",
+   "card": "E05.00.01",
+   "reveal": "G19a"
+  }
+ },
+ "ideas": {}
+}

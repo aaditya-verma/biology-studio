@@ -1,0 +1,515 @@
+{
+ "spec": 2,
+ "episode": "S1E10",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "host+3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "22→28",
+   "view": "the back from above, head end up, slow push-in; cut to Nani on 'What else'",
+   "what": "Frame 1: the seam zipping shut along the back, ringed. Then Nani asks to camera, on her own plate, no diagram beside her",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "new": "host take",
+   "rows": [
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+   ],
+   "key": "warm key, no tokens on screen with her"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "22",
+   "view": "from the back, tilted, still",
+   "what": "Primer 1 and 2: the top layer lights first, the rest dimmed; then the tube made from it, joined at the neck and open at both ends",
+   "labels": [
+    "Ectoderm",
+    "Neural tube"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4",
+    "N13"
+   ],
+   "new": "none",
+   "rows": [
+    "B3"
+   ]
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "22",
+   "view": "same camera, still",
+   "what": "Primer 3: both open ends outlined together as one ring pair, then all three parts in place for the 2 s hold",
+   "labels": [
+    "Neuropores"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "none",
+   "rows": [
+    "B3"
+   ]
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "20→22",
+   "view": "from the back; starts close on the neck, one slow pull-back",
+   "what": "Two raised edges with a groove between. They touch in the neck region on 'join first'; the join then runs towards the head and towards the tail, and stays in frame",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "new": "none",
+   "rows": [
+    "B2",
+    "B3"
+   ]
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "20, then 28→30",
+   "view": "trunk level, three-quarter view of the top of the tube, cut across",
+   "what": "First the day-20 edges for 1 s, edge line lit, stamp on day 20; then the closed trunk tube. Crest cells, in their own colour and pattern, come off the top line where the edges met. The label stays up into S06",
+   "labels": [
+    "Neural crest cells"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2",
+    "N5"
+   ],
+   "new": "crest cells leaving",
+   "rows": [
+    "B2",
+    "B6"
+   ]
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "30",
+   "view": "same camera, pull-back",
+   "what": "The two trunk routes: one under the skin, one through the front half of each somite. Neither is named",
+   "labels": [
+    "Neural crest cells"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2",
+    "N5"
+   ],
+   "new": "crest routes",
+   "rows": [
+    "B7"
+   ]
+  },
+  {
+   "id": "S07",
+   "kind": "diagram",
+   "scene": "new: sc-S1E10-07 (crest map diagram)",
+   "day": "adult",
+   "view": "plain adult outline, front view; push-in to the head",
+   "what": "Face bones light in the crest colour and pattern; the skull lights only in the parts cited at N7, the rest stays grey. On 'the top', a small inset of S04's raised edges returns, head end, edge line lit in the crest colour. No cells shown leaving",
+   "labels": [
+    "Face and skull"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6",
+    "N7"
+   ],
+   "new": "crest map diagram"
+  },
+  {
+   "id": "S08",
+   "kind": "diagram",
+   "scene": "new: sc-S1E10-07 (crest map diagram)",
+   "day": "adult",
+   "view": "same outline; one light at a time, in the order of the voice",
+   "what": "Pigment cells in a patch of skin; dots in the gut wall, its lining grey; then the wrapping along a few nerves",
+   "labels": [
+    "Pigment cells",
+    "Nerve cells"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6",
+    "N7"
+   ],
+   "new": "crest map diagram"
+  },
+  {
+   "id": "S09",
+   "kind": "diagram",
+   "scene": "new: sc-S1E10-07 (crest map diagram)",
+   "day": "adult",
+   "view": "same outline, slow move from gland to heart",
+   "what": "The core of the adrenal gland lights, then the wall in the heart's outlet. In the hold after 'in two', every place the cells reached lights together, calm",
+   "labels": [
+    "Adrenal gland",
+    "Heart's outlet"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6",
+    "N7"
+   ],
+   "new": "crest map diagram"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "30→24",
+   "view": "whole tube from the back, still",
+   "what": "Opens on the tube on 'But': the day stamp visibly rewinds from 30 to 24 and the ends open again. The crest cells go as the stamp rewinds; none are drawn at day 24. The pause lands on day 24",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N3",
+    "N5"
+   ],
+   "new": "none",
+   "rows": [
+    "B4",
+    "B7"
+   ]
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "24→28",
+   "view": "from the back; the head end for day 25, then tilt down to the tail end for day 28",
+   "what": "Both openings ringed as one pair on 'neuropores'. Each closes as it is named; the stamp runs with the voice",
+   "labels": [
+    "Neuropores",
+    "Head end",
+    "Tail end"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "new": "none",
+   "rows": [
+    "B4",
+    "B5",
+    "B6"
+   ]
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "28",
+   "view": "whole closed tube, from the back: still for G14; in G15 one slow drift to the head end",
+   "what": "The sealed tube. The broad head part lights on 'brain', the narrow part on 'spinal cord'. The drift lands on the head end on 'What if'. No calendar, no test strip",
+   "labels": [
+    "Future brain",
+    "Future spinal cord"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N8"
+   ],
+   "new": "none",
+   "rows": [
+    "B6"
+   ]
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "new: sc-S1E10-13 (open-tube states of sc-E06.01.02)",
+   "day": "28",
+   "view": "from the back, close to the head end",
+   "what": "Replay the head end closing for 2 s, then the same view with it still open, softly ringed: one opening only. Only the tube: no baby, no face, no brain",
+   "labels": [
+    "Anencephaly"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N8",
+    "N9"
+   ],
+   "new": "head end stays open",
+   "clinical": true
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "new: sc-S1E10-13 (open-tube states of sc-E06.01.02)",
+   "day": "28",
+   "view": "same camera family, slides down to the lower back",
+   "what": "Head end closed; the tail opening never finished shutting, which leaves a short gap low in the back, softly ringed. No child, no wheelchair, no wound",
+   "labels": [
+    "Spina bifida"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N8",
+    "N9"
+   ],
+   "new": "low gap",
+   "clinical": true
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "28",
+   "view": "same camera, pull-back",
+   "what": "Back to normal: the closed tube, whole and calm. No tablet, no packet, no dose on screen. In the long pause the clinical tag leaves; on 'when the seam closes' the seam line glows softly end to end",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N8"
+   ],
+   "new": "none",
+   "rows": [
+    "B6"
+   ]
+  },
+  {
+   "id": "S16",
+   "kind": "3D+diagram",
+   "scene": "new: sc-S1E10-07 (crest map diagram) + sc-E06.01.02 day 28",
+   "day": "28 → adult",
+   "view": "the tube, then a match dissolve to the adult outline",
+   "what": "Payoff: face, skin and gut light on the outline as they are named; then brain and spinal cord light in the closed tube's colour, down the midline",
+   "labels": [
+    "Brain",
+    "Spinal cord"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N6",
+    "N7"
+   ],
+   "new": "both origins on one map"
+  },
+  {
+   "id": "S17",
+   "kind": "3D",
+   "scene": "new: sc-S1E10-13 (open-tube states of sc-E06.01.02)",
+   "day": "28",
+   "view": "from the back, whole tube, still",
+   "what": "Check 1: head end closed, one short gap in the mid-back, no name shown. On the reveal, the name lands beside the gap (label cue: G20a only)",
+   "labels": [
+    "Spina bifida"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N8",
+    "N9"
+   ],
+   "new": "gap in the mid-back",
+   "clinical": true
+  },
+  {
+   "id": "S18",
+   "kind": "diagram",
+   "scene": "new: sc-S1E10-07 (crest map diagram)",
+   "day": "adult",
+   "view": "same outline as S16, still",
+   "what": "Check 2: the outline with nothing lit. On the reveal, the spinal cord lights in the closed tube's colour, then gut wall and nerve wrapping in the crest colour (label cue: G21a only)",
+   "labels": [
+    "Spinal cord"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6",
+    "N7"
+   ],
+   "new": "none beyond S16"
+  },
+  {
+   "id": "S19",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani asks. No props, no diagram, she does not point at her own arm",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "new": "host take",
+   "reuse": "S1E01/S24"
+  },
+  {
+   "id": "SS1",
+   "kind": "diagram+host",
+   "scene": "new: sc-S1E10-07 (crest map diagram)",
+   "day": "adult",
+   "view": "all three places → face → skin → gut → Nani on 'What do they share' (5 cuts, none over 3 s)",
+   "what": "Hook: frame 1 is one adult outline with face, skin and gut lit together, the title and the first caption at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N6",
+    "N7"
+   ],
+   "new": "as S07, S08"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "20→28",
+   "view": "two raised edges → neck join and zip towards the head → zip towards the tail (3 cuts, none over 3 s)",
+   "what": "The two raised edges meet and close into a tube",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "new": "as S04, S11",
+   "rows": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+   ]
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "28→30",
+   "view": "top of the closed trunk tube → cells leaving → cells spreading (3 cuts, none over 3 s)",
+   "what": "Crest cells leave the line where the edges met",
+   "labels": [
+    "Neural crest cells"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N2",
+    "N5"
+   ],
+   "new": "as S05, S06",
+   "rows": [
+    "B6",
+    "B7"
+   ]
+  },
+  {
+   "id": "SS4",
+   "kind": "diagram",
+   "scene": "new: sc-S1E10-07 (crest map diagram)",
+   "day": "adult",
+   "view": "head → face and part of the skull → skin patch (3 cuts, none over 3 s)",
+   "what": "Face bones and the cited skull parts light, then pigment cells in the skin",
+   "labels": [
+    "Pigment cells"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6",
+    "N7"
+   ],
+   "new": "as S07, S08"
+  },
+  {
+   "id": "SS5",
+   "kind": "diagram",
+   "scene": "new: sc-S1E10-07 (crest map diagram)",
+   "day": "adult",
+   "view": "whole outline → gut → dots in the gut wall (3 cuts, none over 3 s)",
+   "what": "Nerve cells light as dots in the gut wall; the gut's lining stays grey",
+   "labels": [
+    "Nerve cells"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6",
+    "N7"
+   ],
+   "new": "as S08"
+  },
+  {
+   "id": "SS6",
+   "kind": "diagram+3D",
+   "scene": "new: sc-S1E10-07 (crest map diagram) → sc-E06.01.02 day 20",
+   "day": "adult → 20",
+   "view": "all three places → the raised edges, whole length → edge line lit, then a 1.5 s hold (3 cuts, none over 3 s before the hold)",
+   "what": "The answer: all three lights, then the raised edges they came from, edge line lit in the crest colour. No cells shown leaving",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N6"
+   ],
+   "new": "as S04, S16",
+   "rows": [
+    "B2"
+   ]
+  },
+  {
+   "id": "SS7",
+   "kind": "end card",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Neural crest · Part 10'; backdrop = the SS6 frame",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/SS7"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01's last sentence, the Short's 'What do they share?' and the teaser (S19), in both cameras. Same rig as S1E01. Step: S1E10V.",
+  "N2": "Every tube shot needs sc-E06.01.02 (V5c, not built). Use its days 20, 22, 24, 25, 28 and 30, its sizes, and its line 'body curling not shown'. On this episode's tube shots the stamp reads 'Day N after fertilization': the voice gives a second clock in G15. Day 28 is CS12 in the facts draft and CS13 in the trunk scene: take V5c's one answer. S1E09's Blender tube is the model to reuse. Step: V5c, then S1E10V.",
+  "N3": "Closure follows D-079 (d): the first join is in the neck region and runs both ways; the forebrain site appears at day 24, only from 14 somite pairs, and runs backwards only. The voice does not mention that second site, so it gets no label here; the description does. Never draw the mouse's extra sites. Days are the book's: 25 and 28. Larsen's 24 and 26 is a dossier note, not on screen. Step: S1E10V (G-Sci on stills of S04, S11, SS2).",
+  "N4": "Primer on day 22: the tube, the top layer beside it and both open ends must read at 210 px high. The two rings of S03 count as one signal, on and off together. Step: S1E10V animatic (G-Art).",
+  "N5": "NEW · crest cells leaving. Show the trunk after closure (rows B6, B7), never cells leaving an open trunk. Head crest leaves earlier (card E06.01.04, S1E09), so no head cells are drawn leaving, and a trunk picture never stands beside the face. Cells larger than life. Crest colour --g-crest with its pattern. Step: V5c or S1E10V (G-Sci on stills of S05, S06, SS3).",
+  "N6": "NEW · crest map diagram, sc-S1E10-07: our own drawing, one plain adult outline (start from S1E06's outline if it is built). Places: face, part of the skull, skin, gut wall, nerves, adrenal core, heart's outlet; brain and spinal cord for S16, S18. Skin is a patch with no real skin tone: pigment dots only, so no one skin colour stands for all. Step: S1E10V.",
+  "N7": "Citation gap for the picture, not the voice: the cards say what crest builds, not where each organ sits, nor which skull bones are crest. Add the book sections for the skull's crest part, adrenal gland, gut wall and heart's outlet to the diagram's facts before stills. Crest and tube are both ectoderm: name the colour key 'cells that left' and 'closed tube', never by germ layer. Everything else --g-ctx. Step: S1E10V start check (G-Sci).",
+  "N8": "Clinical slot, humane (D6, playbook §8.5): 'Clinical link' tag top-left on S13 to the middle of S15; same light and music level as the rest; no red, no alarm sound, no blame. Nothing that points at a mother: no calendar, test strip, tablet or packet. No baby or child is drawn. No name or person: this episode has no case. Step: S1E10V + S1E10R.",
+  "N9": "NEW · open-tube defects, sc-S1E10-13: three extra states of sc-E06.01.02 at day 28. (a) S13: head end still open, one opening only, the day-24 forebrain join not drawn. (b) S14: head end closed, the tail opening never finished shutting, a short gap low in the back. (c) S17: head end closed, one short gap in the mid-back. Only the closure line differs from the normal tube; same colours and scale. Never a vertebra number. Step: S1E10V (G-Sci on stills of S13, S14, S17).",
+  "N10": "Description of both cuts: ages count from fertilization; sizes are approximate; time is compressed and cells are drawn larger; a second closing point near the front of the brain is in the picture; cells in the head leave earlier than in the trunk, and only the trunk is shown. General only: the open-tube pictures are simplified; folic acid advice is general, not personal, so follow your doctor's advice on whether, when and how much; the book's dose is on the card, not in the video; this video is not medical advice. Step: S1E10R.",
+  "N11": "Closed: E06.01.05 and E06.01.07 on main since 28 Dec 2026, CK1; compared with the drafts there, no spoken word changed.",
+  "N12": "Hand-overs. S1E09 is not written yet: its last line should lead into G01 (suggestion in the README). G22 leads into S1E11's G01. Step: S1E09P, then S1E10V start check.",
+  "N13": "The voice names three primer parts, but 'neural tube' is not a term on any card or in the GLOSSARY, so the data lists two. When the term exists, add the third part. Step: C3B or S1E09P."
+ },
+ "retired": []
+}

@@ -1,0 +1,459 @@
+{
+ "spec": 2,
+ "episode": "S1E04",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "host+3D",
+   "scene": "host / sc-E00.01.01",
+   "day": "14 (before the streak)",
+   "view": "Nani to camera on her own plate; hard cut to the disc from the back (az 180, el 85) at 'a flat embryo'",
+   "what": "Nani asks. Then the plain disc, no streak, no labels: nothing tells you which way is which. No heart drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N2"
+   ],
+   "new": "host take + pre-streak disc",
+   "reuse": "S1E01/S01",
+   "key": "Nani: warm key, no tokens on screen",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E00.01.01",
+   "day": "17",
+   "view": "from the back (az 180, el 85), still",
+   "what": "Primer 1: the streak lit, rest dimmed",
+   "labels": [
+    "Primitive streak"
+   ],
+   "tag": "Simplified",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/S04"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E00.01.01",
+   "day": "17",
+   "view": "same camera as S02, still",
+   "what": "Primer 2: the node ringed at the streak's tip; then both parts in place for the 2 s hold. The streak label carries over",
+   "labels": [
+    "Primitive node",
+    "Primitive streak"
+   ],
+   "tag": "Simplified",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/S05"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E00.01.01",
+   "day": "17 → 14 (before the streak)",
+   "view": "same camera, still",
+   "what": "The streak lit; on 'before it appears', streak and node fade out, the stamp changes to the pre-streak one and the empty head end is ringed",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "new": "streak fades to the pre-streak disc",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E00.01.01",
+   "day": "14 (before the streak)",
+   "view": "from below and the right (az −120, el −35), slow; the bottom layer faces us",
+   "what": "The patch is already at the head end: its outline fades in there. No sliding: the voice says it has moved, and that happened much earlier than this day. Same colour as the bottom layer, marked by a pattern and an outline",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N3"
+   ],
+   "new": "pre-streak disc + AVE patch",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "sc-E00.01.01",
+   "day": "14 (before the streak)",
+   "view": "lengthwise cut, from the right (az −90, el 14), still; 2 s hold",
+   "what": "The NODAL field covers the whole disc; on 'blocks it' it fades out over the patch. The other end keeps it",
+   "labels": [
+    "NODAL",
+    "AVE"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "new": "AVE patch + NODAL field, blocked at the head end",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "sc-E00.01.01",
+   "day": "14 (before the streak) → 15",
+   "view": "from the back (az 180, el 85), still",
+   "what": "The field stays at one end only; the streak appears inside it",
+   "labels": [
+    "NODAL",
+    "Primitive streak"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "NODAL field, tail end",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "sc-E00.01.01",
+   "day": "14 (before the streak)",
+   "view": "same camera as S07, still",
+   "what": "A step back in time, with streak and node hidden and the pre-streak stamp. While the voice makes the corridor comparison, the field shows it: whole disc on, head end off, tail end still on. It dims in place and never slides. No corridor and no lamps drawn",
+   "labels": [
+    "NODAL"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "new": "NODAL field, replay",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "lengthwise cut, from the right (az −90, el 14), still",
+   "what": "Dorsal and ventral arrows light in turn on 'back' and 'belly'; the middle layer is lit. No second field drawn: these signals are said, not shown",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/S10"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "15",
+   "view": "from the back (az 180, el 85), still; 2 s hold",
+   "what": "The stamp steps back to day 15, when the streak has just appeared. The midline is a thin dashed guide; the two halves look exactly the same",
+   "labels": [
+    "Midline"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "new": "midline guide"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "15→16",
+   "view": "close on the node (az 180, el 70), still",
+   "what": "The node and streak pulse once, plain; the NODAL field comes on evenly around the node. On G13 the ring sits on the node, then the NODAL label lifts",
+   "labels": [
+    "Primitive node",
+    "NODAL"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N4",
+    "N6"
+   ],
+   "new": "NODAL field at the node"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "from the back (az 180, el 85), eases back until both halves show",
+   "what": "The right part of the field fades in place and the left stays. It then keeps to the left of the dashed midline",
+   "labels": [
+    "NODAL",
+    "Left",
+    "Right",
+    "Midline"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N6"
+   ],
+   "new": "NODAL field, left side only"
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "same camera as S12, still",
+   "what": "The top layer fades so the middle layer shows. In it, on the left and away from the midline, a second pattern comes on: PITX2. The right stays plain. The heart is said, not drawn",
+   "labels": [
+    "PITX2",
+    "Left"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N6"
+   ],
+   "new": "PITX2 pattern, left side only"
+  },
+  {
+   "id": "S14",
+   "kind": "3D+diagram",
+   "scene": "sc-E00.01.04 (first beat), then new: sc-S1E04-14 (mouse node diagram)",
+   "day": "17, then none",
+   "view": "S13's camera, still; then an own flat diagram in its own frame, seen from the back with the head end up",
+   "what": "First beat, on 'Nobody knows': the disc of S13, still. Then the diagram: the node with a few short hairs that beat, and a dashed arrow to the left with a question mark. On 'In humans', the diagram dims",
+   "labels": [
+    "Mouse",
+    "Cilia",
+    "Left"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N5"
+   ],
+   "new": "node cilia diagram"
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "sc-E00.01.04 / sc-E00.01.01",
+   "day": "17 → 14 (before the streak) → 17",
+   "view": "from the back (az 180, el 85), still; 2 s hold on the question, 2 s at the end",
+   "what": "Opens on the plain day-17 disc for the question (idea pause). Beat 1, pre-streak stamp, streak hidden: the field on at the tail end only, then it fades out. Beat 2, stamp 'Day 17': the left side on, the right plain. No ring on the head end: Check 1 comes next. No heart drawn",
+   "labels": [
+    "NODAL",
+    "Tail end",
+    "Left"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N2",
+    "N4",
+    "N6",
+    "N7"
+   ],
+   "new": "both NODAL steps, one after the other",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "S16",
+   "kind": "check",
+   "scene": "sc-E00.01.01",
+   "day": "14 (before the streak)",
+   "view": "lengthwise cut, as S06, labels off",
+   "what": "Check 1: the patch ringed, no field shown. On the reveal, the field shows again with its label: off over the patch, on at the other end",
+   "labels": [
+    "NODAL"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "new": "as S06",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "S17",
+   "kind": "check",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "tilted view (az 150, el 45)",
+   "what": "Check 2: no labels, all three axis arrows evenly lit. On the reveal, the left–right arrow lights and its two labels fade in",
+   "labels": [
+    "Left",
+    "Right"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "new": "left–right arrow in the axis set",
+   "note": "Left and Right come on at the reveal only"
+  },
+  {
+   "id": "S18",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Nani closes: one line on a later season, then the teaser question. No pear, no props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "new": "host take",
+   "reuse": "S1E01/S24",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "host+3D",
+   "scene": "host / sc-E00.01.04",
+   "day": "17",
+   "view": "frame 1: the disc from the back (az 180, el 85); Nani cut-in at ~1.5 s on her own plate; back to the disc at 'It started', closer on 'flat disc'",
+   "what": "Hook: the left half outlined and the first caption at 0 s, so it works muted. Outline only, no stipple and no glow. No heart drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N6"
+   ],
+   "new": "left half outlined"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E00.01.01",
+   "day": "14 (before the streak) → 16",
+   "view": "whole disc → close on the streak → close on its head end (3 cuts, none over 3 s)",
+   "what": "The groove appears; the knot ringed at its head end, not named",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N2"
+   ],
+   "new": "pre-streak disc",
+   "reuse": "S1E01/SS2",
+   "stamp": "Day ≈ 14 · before the streak (day 15) · ≈0.2 mm",
+   "stamp_cite": "E05.01.01#f2 (streak day) · E00.01.03#f1 (size)"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "close on the knot, then wider (3 cuts, none over 3 s)",
+   "what": "The knot and streak pulse once; the NODAL field comes on evenly around the knot",
+   "labels": [
+    "NODAL"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4"
+   ],
+   "new": "as S11"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "from the back (az 180, el 85): whole disc → the midline, close → whole disc (3 cuts, none over 3 s)",
+   "what": "The right part of the field fades in place; the left stays, up to the dashed midline",
+   "labels": [
+    "NODAL",
+    "Left",
+    "Right"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N6"
+   ],
+   "new": "as S12"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "from the back (az 180, el 85): left side close → whole disc → left side close → whole disc (4 cuts, none over 3 s)",
+   "what": "The top layer fades; the PITX2 pattern comes on in the left middle layer. No heart drawn",
+   "labels": [
+    "PITX2",
+    "Left"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N6"
+   ],
+   "new": "as S13"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "from the back (az 180, el 85): whole disc → left side → whole disc, 1.8 s hold (3 cuts, none over 3 s)",
+   "what": "The NODAL field on the left, the right plain; ends on the outline of frame 1, so it loops. No hairs drawn: the Short does not mention them",
+   "labels": [
+    "NODAL",
+    "Left"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N4",
+    "N6"
+   ],
+   "new": "as S15, beat 2"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Body axes · Part 4'; backdrop = the SS6 frame",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/SS7"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in, and the close (S18), in both cameras. Same rig as S1E01. She must not point left or right: her left is not the viewer's. Step: S1E04V.",
+  "N2": "NEW · the disc before the streak: the day-15 disc with streak and node hidden, no new scene. Stamp on every such shot (owner, 23 Dec 2026): 'Day ≈ 14 · before the streak (day 15) · ≈0.2 mm'. Day from E05.01.01 f2 [E05.01, E06.06 Tbl 6.4 · R06 CS6], size from E00.01.03 f1 [E06.06 Tbl 6.4 · R06, R08]. A size exists, so the scale bar stays on and the tag is not 'Not to scale'. f2 gives the streak as days 14–15: keep the ≈. In S04, S07, S15 and SS2 the size stamp and scale bar change with the day: never carry ≈0.2 mm onto day 16 or 17. It is a long stamp: check it at 210 px high and in the Short's stamp band. Step: S1E04V (G-Sci on stills, G-Art).",
+  "N3": "NEW · AVE patch, in the bottom layer at the head end. It keeps the --g-hypo colour (B3): pattern and outline only, no new hue. It is already in place on day ≈ 14: never animate its move, which the book puts at about days 5.5–6 (E03.05). Do not draw or name it as the prechordal plate (S1E02), which comes later and from other cells. Step: S1E04V (G-Sci on stills).",
+  "N4": "NEW · signal fields, for NODAL and PITX2. A fine still stipple on the disc surface in the neutral --g-ctx, one pattern each. Its label or a legend chip stays on whenever the field shows (playbook §2 item 8: no unlabelled glow). Not a layer token, not the accent, not floating dots (they read as cells). The field dims or appears in place; it never slides from one end to the other, because that is the wrong answer in Check 1. PITX2 is a gene switched on inside cells: its pattern sits on the middle layer, not between cells. The head–tail step and the left–right step happen at different times: never show both fields at once (S15). Step: S1E04V (G-Sci + G-Art on stills).",
+  "N5": "NEW · node cilia, S14 only. A flat diagram with its own frame, labelled 'Mouse' for as long as it shows, no human day or size stamp and 'Not to scale'. Never drawn on our human disc. The arrow to the left is dashed with a question mark ('may'). Draw only what E05.03.02 f6 and its note say: hairs that beat. Hairs per cell and the exact motion need a source: Nonaka 1998, Cell 95:829 (PMID 9865700) is a lead, not yet read or registered. RESEARCH TO-DO, blocks S14 (owner, 23 Dec 2026): no drawing until a source is in the registry. Step: librarian, then S1E04V (G-Sci).",
+  "N6": "Left and right are the embryo's own. Every left–right shot looks at the back with the head end up, so the embryo's left is on the viewer's left. Never cut to a view from the belly or from the head during G12–G17 or in the Short: the sides would swap on screen. Keep 'Left' on whenever a one-sided field shows; add 'Right' in S12 and SS4, and at the S17 reveal. The midline is a thin dashed guide, not a wall and not the notochord. Step: S1E04V (G-Sci on stills).",
+  "N7": "S15 must read at 210 px high: two beats, never more than two labels at once, each up for at least 1.5 s. Allow time for the change of stamp. Step: S1E04V (G-Art).",
+  "N8": "Honesty lines for the description of both cuts: the beating hairs are known from mice and not confirmed on the human node; part of the left–right story (the serotonin step, not spoken) also rests on animal work; NODAL fading at the head end is shown step by step to explain it, not in real time (S06, S08). Step: S1E04R (description).",
+  "N9": "Closed: E05.03.01 and E05.03.02 on main since 28 Dec 2026, CK1; compared with the drafts there, no spoken word changed."
+ },
+ "retired": []
+}

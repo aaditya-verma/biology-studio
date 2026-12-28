@@ -1,0 +1,445 @@
+{
+ "spec": 2,
+ "episode": "S1E02",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "3D+host",
+   "scene": "host / sc-E05.02.01",
+   "day": "17",
+   "view": "the disc from above (az 180, el 88), slow push-in; hard cut to Nani on her own plate at 'What are they?'",
+   "what": "Opens on the empty flat disc. On 'three small spots' one ring steps head end, just behind it, tail end: one ring at a time, no names. Then Nani asks",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N6"
+   ],
+   "covered": "part: membranes are new; plate not in Blender",
+   "key": "Nani: warm key, no tokens on screen"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "cut across, from the head, still",
+   "what": "Primer 1: the ectoderm alone is lit, rest dimmed",
+   "labels": [
+    "Ectoderm"
+   ],
+   "tag": "Not to scale",
+   "needs": [],
+   "covered": "yes",
+   "reuse": "S1E01/S13"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "same camera as S02, still",
+   "what": "Primer 2: the mesoderm alone is lit, rest dimmed",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Not to scale",
+   "needs": [],
+   "covered": "yes",
+   "reuse": "S1E01/S13"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "same camera, eases ≤ 15° up",
+   "what": "Primer 3: the endoderm lit; then all three in place for the 2 s hold (first two labels stay on, dimmed)",
+   "labels": [
+    "Endoderm",
+    "Mesoderm",
+    "Ectoderm"
+   ],
+   "tag": "Not to scale",
+   "needs": [],
+   "covered": "yes",
+   "reuse": "S1E01/S13"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "cut across, from the head: a slice through the streak, then hard cut to the front-membrane slice at 'two of our spots'",
+   "what": "First slice: mesoderm between the other two all the way across. Second slice: mesoderm to the left and right, none in the middle, the two layers touching",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N5"
+   ],
+   "covered": "new: front-membrane slice"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "front-membrane slice, slow push-in",
+   "what": "The place where top meets bottom, while the voice makes the sandwich comparison. No bread on screen; nothing is squeezed or moves",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N5"
+   ],
+   "covered": "new: front-membrane slice"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "front-membrane slice, close, still; hard cut to the back-membrane slice at 'each is'; 2 s hold",
+   "what": "A closed sheet, two layers thick: no gap between them, no hole through them. Then the same at the back membrane, with both labels off",
+   "labels": [
+    "Ectoderm",
+    "Endoderm"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N3",
+    "N5"
+   ],
+   "covered": "new: both membrane slices"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "from above (az 180, el 88), slow move to the head end",
+   "what": "The front spot ringed; label on its name",
+   "labels": [
+    "Oropharyngeal membrane"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N4"
+   ],
+   "covered": "new: front membrane"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "from above, slow move to the tail end",
+   "what": "The back spot ringed, behind the streak; label on its name",
+   "labels": [
+    "Cloacal membrane"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "covered": "new: back membrane"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "cut lengthwise in the midline, from the right (az −90, el 14), wide, still; 2 s hold",
+   "what": "Both membranes in one picture, both closed. The ring sits on the front one, then the back one, as the voice says them. The openings are said, not drawn",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N3",
+    "N5",
+    "N7"
+   ],
+   "covered": "new: both membranes"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "same lengthwise cut, moves in to the head end (az −75, el 14)",
+   "what": "The plate lit, just behind the front membrane; the membrane stays dimmed in frame",
+   "labels": [
+    "Prechordal plate"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N6"
+   ],
+   "covered": "part: plate only in the app scene, and in grey"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "16→17",
+   "view": "low behind the node, looking to the head end (az 180, el 28)",
+   "what": "The first cells go in at the front of the streak, move forward in the midline and settle as the plate. Later cells, which form the notochord, stop behind it. The top layer is epiblast colour at day 16 and morphs to ectoderm by day 17. No marked cell",
+   "labels": [
+    "Primitive streak"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N6",
+    "N8"
+   ],
+   "covered": "part: S1E01 S14's stream stops short of the plate",
+   "reuse": "S1E01/S14"
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "lengthwise cut, close on the plate (az −75, el 14), still",
+   "what": "The plate in the mesoderm colour, as the book has it. The picture does not change when the voice mentions the other layer",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Colours illustrative",
+   "needs": [
+    "N6",
+    "N9"
+   ],
+   "covered": "part: as S11"
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "same cut, pulls back a little",
+   "what": "The plate with the ectoderm above it lit. No glow, no waves, no brain drawn: signalling is said, not drawn",
+   "labels": [
+    "Ectoderm"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "covered": "part: as S11"
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "same cut, slides back to show the plate and the front of the rod; 2 s hold",
+   "what": "Plate and rod meet at a visible boundary, with no empty space between them",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N6"
+   ],
+   "covered": "part: as S11"
+  },
+  {
+   "id": "S16",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "continues S15 without a cut: pulls back to the whole lengthwise section (az −90, el 14); 2 s hold",
+   "what": "Payoff on the section (D9): the ring and the label land on front membrane, plate, back membrane, each as it is named. Both membranes closed",
+   "labels": [
+    "Oropharyngeal membrane",
+    "Prechordal plate",
+    "Cloacal membrane"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N3",
+    "N5",
+    "N6",
+    "N10"
+   ],
+   "covered": "new: both membranes; plate as S11"
+  },
+  {
+   "id": "S17",
+   "kind": "check",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "from above, front spot ringed, labels off; on the reveal, hard cut to the front-membrane slice",
+   "what": "Check 1: from above no layer can be counted, so the picture does not give the answer away",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N5"
+   ],
+   "covered": "new: front membrane"
+  },
+  {
+   "id": "S18",
+   "kind": "check",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "lengthwise cut, as S14, labels off",
+   "what": "Check 2: all layers evenly lit; on the reveal, the ectoderm above the plate lights up",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N6"
+   ],
+   "covered": "part: as S11"
+  },
+  {
+   "id": "S19",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Nani closes: one line on a later season, then the teaser question. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "covered": "no 3D",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "host+3D",
+   "scene": "host / sc-E05.02.01",
+   "day": "17",
+   "view": "frame 1: the disc from above fills the frame, front spot ringed; Nani cut-in at ~1.5 s on her own plate, then back to the spot",
+   "what": "Hook: disc, ring and first caption at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N2",
+    "N4"
+   ],
+   "covered": "new: front membrane"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "from above → cut across, from the head (2 cuts)",
+   "what": "Three layers, stacked",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [],
+   "covered": "yes",
+   "reuse": "S1E01/S13"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "slice through the streak → front-membrane slice, close (2 cuts)",
+   "what": "The middle layer missing, top touching bottom. No bread on screen",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N5"
+   ],
+   "covered": "new: front-membrane slice"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "from above: head end → tail end (2 cuts)",
+   "what": "Front spot ringed, then back spot ringed",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N3",
+    "N4"
+   ],
+   "covered": "new: both membranes"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "lengthwise cut, head end, close (2 cuts)",
+   "what": "The plate lit, just behind the front membrane. No brain, no signals drawn",
+   "labels": [
+    "Prechordal plate"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N6"
+   ],
+   "covered": "part: as S11"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "17",
+   "view": "front-membrane slice, slow push-in; 1.8 s hold",
+   "what": "Two layers stuck together. The opening is said, not drawn",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N2",
+    "N5",
+    "N7"
+   ],
+   "covered": "new: front-membrane slice"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Prechordal plate · Part 2'; backdrop = the lengthwise section",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N2",
+    "N6"
+   ],
+   "covered": "part: as S16"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in and the close (S19), in both cameras. Same rig as S1E01. Step: S1E02V.",
+  "N2": "NEW geometry, front (oropharyngeal) membrane: a small patch in the midline at the head end where ectoderm and endoderm touch, no mesoderm, no gap, no hole. The scene has none (its disclaimer says so). Place it just ahead of the plate (plate sits at 0.86 of the length from the tail). Both layers keep their own colours: a membrane is two layers, not a new tissue. Step: S1E02V.",
+  "N3": "NEW geometry, back (cloacal) membrane: same build, at the tail end, behind the streak. Two problems. (1) Room: the streak starts at 0.04 of the length, so there is almost none. Start the streak a little further forward in this episode, or make the membrane very small; check it against S1E01, whose streak viewers have seen. (2) disc.py has full-thickness mesoderm in the midline there at day 17. Remove it at this patch so ectoderm and endoderm touch, or S07, S10 and S16 show three layers. Step: S1E02V (G-Sci + G-Art).",
+  "N4": "Seen from above, all three spots are hidden by the top layer (for a membrane, the ectoderm is its own top layer). Mark each place with the ring only. No dip, dark patch or hole. Step: S1E02V (G-Sci on stills).",
+  "N5": "Ahead of the node, mesoderm in the scene stops at the midline ('mesoderm sheet drawn stopping at the midline'). So a midline section there shows no mesoderm even where there is no membrane, and the episode's point is lost. For S05–S07, S17, SS3 and SS6 use cross slices: mesoderm on both sides, none in the middle, and the two layers touching. Take the comparison slice in S05 and SS3 through the streak, where mesoderm is continuous. In S10 and S16 the gap between the layers must close only at the membranes. Step: S1E02V (G-Sci on stills).",
+  "N6": "Plate: it exists in the app scene (day 16–18, grey ctx colour), but tools/look-dev/disc.py only uses its position; no plate mesh was found there. S1E02V must build it: a small flat patch of its own, touching the rod's tip but not part of it. Colour: mesoderm token, as the book and card f10 say. The app scene keeps grey until C3A changes the map colour: settle both together. Step: lock chat + S1E02V.",
+  "N7": "Weeks 4 and 7 are said over a day-17 picture (S10, SS6). Never animate a rupture on the flat disc: by then the embryo has folded. Keep the day stamp on. Step: S1E02V (G-Sci).",
+  "N8": "S12: two groups of cells, never one stream. The first cells settle as the plate; later ones, the notochord's, stop behind it. One stream feeding both would teach that the plate is the notochord's tip (card m1). The card gives no day for the journey, only 'in place by about day 17': tag 'Time compressed', no extra day in the voice. The app scene already draws the plate at day 16, so fade it in. Step: S1E02V (G-Sci on stills).",
+  "N9": "⚑ for G-Sci: G14 is the one hedged line (card f10 book, f11 human evidence, stages 7–8). It names no layer. Never draw the plate in the endoderm colour, or change its colour, while G14 plays. If the owner's pick or f10/f11 changes, G14 and S13 change. Step: S1E02V + S1E02R (G-Sci).",
+  "N10": "S16: the two long membrane names must fit beside their spots at 210 px high, and each must stay up at least 1.5 s after its name. Front membrane and plate are close together, so stagger their labels. Step: S1E02V."
+ },
+ "retired": []
+}

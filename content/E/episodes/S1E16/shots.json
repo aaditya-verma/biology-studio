@@ -1,0 +1,508 @@
+{
+ "spec": 2,
+ "episode": "S1E16",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "host+3D",
+   "scene": "host / sc-E07.01.01",
+   "day": "28",
+   "view": "Nani to camera on her own plate; hard cut at 'What holds' to the cut face, back side up (az 180, el 8), wide",
+   "what": "Nani asks. Then the day-28 slice, where S1E15 ended: gut tube in the middle, the space around it, the closed wall",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N2"
+   ],
+   "covered": "part: no adult body in the scene, so the jump is Nani's voice only",
+   "rows": "S-A A6",
+   "key": "Nani: warm key, no tokens on screen"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, back side up (az 180, el 8), still",
+   "what": "Primer 1: the parietal layer alone is lit, rest dimmed",
+   "labels": [
+    "Parietal layer"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N14"
+   ],
+   "covered": "part: the two layers share one scene layer, so each needs its own light",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "same camera as S02, still",
+   "what": "Primer 2: the visceral layer lit where it covers the gut only; the double sheet stays dim. Then both layers in place for the 2 s hold, first label still on",
+   "labels": [
+    "Visceral layer",
+    "Parietal layer"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N14"
+   ],
+   "covered": "part: as S02",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "same camera, still",
+   "what": "The guess: the two layers lit, with the place where they join kept dim. No outline of a bag is drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "covered": "part: as S02",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, close on the back and the gut (az 180, el 8), slow follow",
+   "what": "One ring glides along the sheet: wall, turn at the back, down one side to the gut, around it, up the other side. Its trail stays lit, so by G07 one unbroken line is on screen. Still through G07",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "covered": "part: the path and trail are new; the scene draws a hairline seam at the turn",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "same camera as S05, still",
+   "what": "The lit sheet stays while the voice makes the balloon comparison. No fist and no balloon on screen",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N1"
+   ],
+   "covered": "yes",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, push-in to the double sheet (az 180, el 8), then still",
+   "what": "Two layers side by side between the back wall and the gut; label lands on the name",
+   "labels": [
+    "Dorsal mesentery"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N14"
+   ],
+   "covered": "yes",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S08",
+   "kind": "3D+diagram",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "same camera as S07, still",
+   "what": "One plain vessel line and one plain nerve line are drawn between the two layers, from the back wall to the gut. No branching, no blood flow",
+   "labels": [
+    "Blood vessel",
+    "Nerve"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N6",
+    "N14"
+   ],
+   "covered": "part: the scene has no vessels or nerves",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, slow pull-back to the whole slice",
+   "what": "The whole sheet lit, on wall and gut, with the space between. The gut does not move: the sliding is said, not drawn",
+   "labels": [
+    "Future serous membrane"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N5",
+    "N14"
+   ],
+   "covered": "part: no such label in the scene",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, eases down to the space in front of the gut, still",
+   "what": "The ring rests on the empty space between the gut and the front wall. The short front sheet near the stomach is said, not drawn",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N9"
+   ],
+   "covered": "part: this slice lies below the stomach, so the front sheet isn't in it",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "24→28",
+   "view": "cut face, still; frame widens with the slice",
+   "what": "The normal step replayed: the two sides come down and meet. Holds closed for 2 s",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N10"
+   ],
+   "covered": "part: yolk sac is drawn at day 24 but not at day 28",
+   "rows": "S-A A5, A6"
+  },
+  {
+   "id": "S12",
+   "kind": "diagram",
+   "scene": "new: body-wall defects diagram",
+   "day": null,
+   "view": "straight on, still",
+   "what": "Two plain slices side by side, both normal, each with a cord at the front. On 'gut outside', one ring marks the front of the first slice, then of the second; no gut is drawn outside yet. No baby, no face, no body outline. Tag 'Clinical link' comes on",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N7",
+    "N8",
+    "N11"
+   ],
+   "covered": "no: new diagram",
+   "clinical": true,
+   "media": "Diagram"
+  },
+  {
+   "id": "S13",
+   "kind": "diagram",
+   "scene": "new: body-wall defects diagram",
+   "day": null,
+   "view": "left slice fills the frame, still",
+   "what": "Fade through the plain background to a slice whose wall never met beside the cord, on the baby's right: the gap is there from the first frame. Never closed to open. A few plain gut loops lie outside with nothing over them. The cord itself is normal",
+   "labels": [
+    "Baby's right",
+    "Gastroschisis"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N7",
+    "N8",
+    "N11",
+    "N12",
+    "N14"
+   ],
+   "covered": "no: new diagram",
+   "clinical": true,
+   "media": "Diagram"
+  },
+  {
+   "id": "S14",
+   "kind": "diagram",
+   "scene": "new: body-wall defects diagram",
+   "day": null,
+   "view": "right slice fills the frame, still",
+   "what": "Opens on loops in the cord, wall closed. On 'that is normal' the normal step plays: loops slip in, then go back. On 'stayed', back to the loops in the cord. The cord's thin cover is drawn in every state",
+   "labels": [
+    "Weeks 6–10"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N7",
+    "N8",
+    "N11",
+    "N13",
+    "N14"
+   ],
+   "covered": "no: new diagram",
+   "clinical": true,
+   "media": "Diagram"
+  },
+  {
+   "id": "S15",
+   "kind": "diagram",
+   "scene": "new: body-wall defects diagram",
+   "day": null,
+   "view": "same camera as S14, slow push-in to the cord",
+   "what": "The loops in the widened cord, with the thin cover lit as one unbroken line around them",
+   "labels": [
+    "Amnion",
+    "Omphalocele"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N7",
+    "N8",
+    "N11",
+    "N14"
+   ],
+   "covered": "no: new diagram",
+   "clinical": true,
+   "media": "Diagram"
+  },
+  {
+   "id": "S16",
+   "kind": "diagram",
+   "scene": "new: body-wall defects diagram",
+   "day": null,
+   "view": "both slices side by side, still",
+   "what": "The two compared: beside the cord and bare; in the cord and covered. 'Omphalocele' is carried from S15; the first slice has no name label, because the voice doesn't say it here. No other defect is drawn",
+   "labels": [
+    "Omphalocele"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N7",
+    "N8",
+    "N11",
+    "N12",
+    "N14"
+   ],
+   "covered": "no: new diagram",
+   "clinical": true,
+   "media": "Diagram"
+  },
+  {
+   "id": "S17",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, slow pull-back from the double sheet to the whole slice",
+   "what": "Payoff, back to normal: the double sheet lights at the back, then the closed wall in front",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N10"
+   ],
+   "covered": "yes",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S18",
+   "kind": "check",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, still",
+   "what": "Check 1, labels off, both layers dim; on the reveal the sheet lights along its whole path from wall to gut and back",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "covered": "part: as S05",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "S19",
+   "kind": "check",
+   "scene": "new: body-wall defects diagram",
+   "day": null,
+   "view": "right slice, closed and normal, still",
+   "what": "Check 2, labels off, on the normal closed slice; on the reveal, the loops lie in the cord under the thin cover",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N7",
+    "N8",
+    "N11"
+   ],
+   "covered": "no: new diagram",
+   "media": "Diagram"
+  },
+  {
+   "id": "S20",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani asks. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N2"
+   ],
+   "covered": "no 3D",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "3D+host",
+   "scene": "host / sc-E07.01.01",
+   "day": "28",
+   "view": "frame 1: the day-28 slice fills the frame; Nani cut-in at ~2 s on her own plate",
+   "what": "Hook: the sheet is lit from frame 1 with one ring on the wall, and the caption 'What holds your gut in place?' is up at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "covered": "yes: an embryo, so the day stamp stays on",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face: wide → close on the wall (2 cuts)",
+   "what": "The ring starts on the wall sheet; rest dimmed",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "covered": "part: as S05",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, close on the back (2 cuts)",
+   "what": "The ring reaches the back, turns, and runs down toward the gut; the trail stays lit",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "covered": "part: as S05",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, close on the gut (2 cuts), 1.8 s hold",
+   "what": "The ring goes round the gut and back up beside its own trail",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "covered": "part: as S05",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, push-in to the double sheet (2 cuts)",
+   "what": "Two lit lines side by side between the back wall and the gut",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3"
+   ],
+   "covered": "yes",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D+diagram",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, close → wide (2 cuts), 1.5 s hold",
+   "what": "The name lands on the double sheet; one vessel line and one nerve line appear in it. Ends on the whole slice (D9)",
+   "labels": [
+    "Dorsal mesentery",
+    "Blood vessel",
+    "Nerve"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N6",
+    "N14"
+   ],
+   "covered": "part: as S08",
+   "rows": "S-A A6"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Mesenteries · Part 16'; backdrop = plain colour, no embryo",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [],
+   "covered": "yes"
+  }
+ ],
+ "needs": {
+  "N1": "Blender loft: sc-E07.01.01 exists only in the app. S1E11V builds the first Blender version as a shared module and S1E15V reuses it, but row S1E16V lists neither. Add S1E11V to its needs. Keep the scene's own notes on screen: layer thickness not to scale, head-to-tail curl not shown, amnion drawn close and cut short. Step: lock chat + S1E16V.",
+  "N2": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S20), in both cameras. She does not jump and holds no prop. Step: S1E16V.",
+  "N3": "Parietal and visceral share one scene layer (`lateral`): each needs its own light, and the double sheet needs its own on top of that. Keep both in the mesoderm colour and pattern (B3); tell them apart by light and label, never by a new colour. Step: S1E16V.",
+  "N4": "The sheet's path (S05, S18, SS2–SS4). At day 28 the scene draws parietal and visceral as two separate outlines that only just touch where they turn at the back (a seam of about 0.001 mm). Join them in the Blender version, or a close-up says 'two bags'. The ring and its trail follow the free, smooth side that faces the space. One ring at a time. Step: S1E16V (G-Sci on stills).",
+  "N5": "S09: at day 28 this sheet is still mesoderm; the serous membrane is what some of its cells become. So the label reads 'Future serous membrane' and lands on the spoken words (set `words`). Step: S1E16V overlay.",
+  "N6": "S08 and SS6: one vessel line and one nerve line are a sketch laid over the scene, which shows no vessels or nerves. Neutral `--g-ctx` with a pattern and a label each; no red or blue, no artery named. Lymph vessels are on the card, not said here. Step: S1E16V (G-Sci).",
+  "N7": "NEW WORK: body-wall defects diagram. One flat drawing with four states: closed and normal · wall never closed beside the cord (its own drawing, no morph from the closed state) · loops in the cord, then back · loops staying in the cord. It is the trunk slice redrawn at the level of the cord, back side up, in the same layer colours, so the fault reads as a change of the normal (visual-style §14). Drawn by us from the card's words, not from a book figure. No day stamp, no scale bar number; media tag 'Diagram'. No app scene is planned. Step: S1E16V (G-Sci, G-Art).",
+  "N8": "HUMANE (playbook §8.5, RULES D6): a clean line drawing in calm colours. Never a baby, a face, skin, blood, wet tissue, a wound edge or a scream-red. No sound effect and no sudden cut on the reveal; music stays level. No real patient image, no case detail beyond 'invented'. Step: S1E16V (G-Art, G-A11y).",
+  "N9": "S10: this slice is mid-trunk, further toward the tail than the stomach, so the empty front is right here and only here. Never slide the slice to the stomach: that geometry doesn't exist. If a non-medical viewer misses the point at the animatic, add a small side-view line drawing (long back sheet, short front sheet). Step: S1E16V (G-Learn).",
+  "N10": "⚑ D-043 (a), decided: S11 and S17 show the book's closure, at this level, by day 28. Never animate the later muscle spread: it stays in the More line. Check the frames between day 24 and 28, as S1E15's N11 does; reuse its fix. Step: S1E16V + S1E16R (G-Sci).",
+  "N11": "Clinical slots: the tag 'Clinical link' stays top-left from S12 to S16. Two slots: S12–S13 and S14–S16. Grammar as visual-style §14: normal, one ring on the step that fails, result, why it matters, back to normal (S17). The honesty tag beside the scale bar stays on as well. Step: S1E16V overlay.",
+  "N12": "SIDES: the opening is on the baby's right. Label the side on screen and check it against the scene's own left and right in this view, so no mirror flip slips in. Step: S1E16V (G-Sci).",
+  "N13": "Weeks 6–10 are weeks after fertilization, the book's clock. The label reads 'Weeks 6–10', the voice adds 'of development'; no day and no embryo size. Never link this diagram to the day-28 slice by a morph: the events are weeks apart. The gut returning fits the ch08 scene (sc-E08.03.01) but is not taken from it. Step: S1E16V (G-Sci).",
+  "N14": "GLOSSARY has no line for: Parietal layer, Visceral layer, Serous membrane, Dorsal mesentery, Amnion, Gastroschisis, Omphalocele. Add them before the overlay is built. Step: lock chat."
+ },
+ "retired": []
+}

@@ -1,0 +1,933 @@
+{
+ "spec": 2,
+ "episode": "S1E18",
+ "title": "Diaphragm and its parts",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A core, plus one clinical link",
+   "type": "Mystery, follow the nerve",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "In the embryo, closing two gaps helps build your diaphragm, the breathing muscle. Why does a neck nerve run it?",
+    "facts": [
+     "E07.05.01#f1",
+     "E07.05.01#f3",
+     "E07.05.01#f4",
+     "E07.05.01#f7"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E07.05.01#f1",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13, R11 ch11 p333"
+     },
+     {
+      "ref": "E07.05.01#f3",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p146, R11 ch11 p332"
+     },
+     {
+      "ref": "E07.05.01#f4",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R05aa"
+     },
+     {
+      "ref": "E07.05.01#f7",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p148"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet two parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 9.2,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The septum transversum: a plate between chest and belly.",
+    "facts": [
+     "E07.05.01#f1"
+    ],
+    "new": [
+     "septum transversum"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 12.0,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E07.05.01#f1",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13, R11 ch11 p333"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "And the somites: tissue blocks, here at neck level.",
+    "facts": [
+     "E07.05.01#f5"
+    ],
+    "new": [
+     "somites"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 16.1,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E07.05.01#f5",
+      "mark": "✔",
+      "section": "E07.05, E07.06",
+      "cite": "E07.05, E07.06"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "1 A gap inside",
+    "shot": "S04",
+    "text": "By the end of week four, the embryo's front has almost closed.",
+    "facts": [
+     "E07.01.01#f2",
+     "E07.01.01#f4"
+    ],
+    "hold": 0.5,
+    "_start": 21.9,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E07.01.01#f2",
+      "mark": "✔",
+      "section": "E07.01, E07.02",
+      "cite": "E07.01, E07.02"
+     },
+     {
+      "ref": "E07.01.01#f4",
+      "mark": "✔✔",
+      "section": "E07.01",
+      "cite": "E07.01 · R06 CS12"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 A gap inside",
+    "shot": "S05",
+    "text": "But inside, the plate leaves those gaps: two channels beside the gut. Chest and belly still connect. What closes the channels?",
+    "facts": [
+     "E07.05.01#f1"
+    ],
+    "hold": 2.0,
+    "_start": 27.4,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E07.05.01#f1",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13, R11 ch11 p333"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "2 Building the diaphragm",
+    "shot": "S06",
+    "text": "In week five, a fold grows from the wall of each channel.",
+    "facts": [
+     "E07.05.01#f2"
+    ],
+    "hold": 1.2,
+    "_start": 38.2,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E07.05.01#f2",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "2 Building the diaphragm",
+    "shot": "S07",
+    "text": "By week seven, the folds have thinned, joined the plate and closed both channels.",
+    "facts": [
+     "E07.05.01#f3"
+    ],
+    "hold": 1.5,
+    "_start": 44.4,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E07.05.01#f3",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p146, R11 ch11 p332"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 Building the diaphragm",
+    "shot": "S08",
+    "text": "Now the muscle. It comes from those somites, at neck levels three, four and five.",
+    "facts": [
+     "E07.05.01#f5"
+    ],
+    "hold": 1.0,
+    "_start": 51.8,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.05.01#f5",
+      "mark": "✔",
+      "section": "E07.05, E07.06",
+      "cite": "E07.05, E07.06"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 Building the diaphragm",
+    "shot": "S09",
+    "text": "One more part comes from the sheet that holds the food pipe.",
+    "facts": [
+     "E07.05.01#f6"
+    ],
+    "hold": 1.0,
+    "_start": 59.1,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E07.05.01#f6",
+      "mark": "✔",
+      "section": "E07.05, E07.06",
+      "cite": "E07.05, E07.06 · R10 ch8 p148"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 Building the diaphragm",
+    "shot": "S10",
+    "text": "And the middle? Both folds fuse into the tough centre, the central tendon.",
+    "facts": [
+     "E07.05.01#f4"
+    ],
+    "new": [
+     "central tendon"
+    ],
+    "hold": 1.5,
+    "_start": 65.1,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E07.05.01#f4",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R05aa"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 Building the diaphragm",
+    "shot": "S11",
+    "text": "So the muscle came from the neck. What about the nerve?",
+    "facts": [
+     "E07.05.01#f5"
+    ],
+    "hold": 2.0,
+    "_start": 72.1,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E07.05.01#f5",
+      "mark": "✔",
+      "section": "E07.05, E07.06",
+      "cite": "E07.05, E07.06"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The way down",
+    "shot": "S12",
+    "text": "Go back to week four. The diaphragm starts up here, level with the neck.",
+    "facts": [
+     "E07.05.01#f7"
+    ],
+    "hold": 0.8,
+    "_start": 78.7,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E07.05.01#f7",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p148"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The way down",
+    "shot": "S12",
+    "text": "So its nerve comes from the neck too: the phrenic nerve, from the same three levels.",
+    "facts": [
+     "E07.05.01#f7"
+    ],
+    "new": [
+     "phrenic nerve"
+    ],
+    "hold": 1.0,
+    "_start": 85.4,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.05.01#f7",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p148"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The way down",
+    "shot": "S13",
+    "text": "From week six, the back outgrows the front, so the diaphragm moves down. The nerve grows longer with it.",
+    "facts": [
+     "E07.05.01#f8"
+    ],
+    "hold": 1.0,
+    "_start": 93.1,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E07.05.01#f8",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 The way down",
+    "shot": "S13",
+    "text": "The diaphragm's like a lamp moved away, still plugged in, but this cable grows. What if muscle misses a patch?",
+    "facts": [
+     "E07.05.01#f8"
+    ],
+    "hold": 1.5,
+    "kind": "analogy",
+    "_start": 102.1,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E07.05.01#f8",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "4 A weak patch",
+    "shot": "S14",
+    "text": "Sometimes, muscle never fills one patch of the diaphragm, and it stays weak.",
+    "facts": [
+     "E07.05.02#f2"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 112.0,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E07.05.02#f2",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "4 A weak patch",
+    "shot": "S15",
+    "text": "Belly organs can slip through into the chest: a congenital diaphragmatic hernia. Congenital means present at birth.",
+    "facts": [
+     "E07.05.02#f2",
+     "E07.05.02#f5"
+    ],
+    "note": "second sentence: a word meaning, no fact",
+    "new": [
+     "congenital diaphragmatic hernia"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 118.2,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.05.02#f2",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC"
+     },
+     {
+      "ref": "E07.05.02#f5",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "4 A weak patch",
+    "shot": "S16",
+    "text": "The weak patch is not the biggest danger. Those organs crowd the lungs, so the lungs stay small.",
+    "facts": [
+     "E07.05.02#m1",
+     "E07.05.02#f6"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 126.9,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E07.05.02#m1",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC · R10 ch8 p149"
+     },
+     {
+      "ref": "E07.05.02#f6",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC · R10 ch8 p149"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "4 A weak patch",
+    "shot": "S16",
+    "text": "So even the first breath can be hard.",
+    "facts": [
+     "E07.05.02#f12"
+    ],
+    "hold": 2.0,
+    "draft_dep": true,
+    "_start": 135.4,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E07.05.02#f12",
+      "mark": "✔",
+      "section": "E07.07",
+      "cite": "E07.07 · R10 ch8 p148"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "So, why a neck nerve: lungs dragged it down, the diaphragm began there, or the nerve went searching?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E07.05.01 q2 (refutes m2); chips 'Lungs dragged it' / 'Diaphragm began there' / 'Nerve went searching'",
+    "_start": 140.8,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": []
+   },
+   {
+    "id": "G21a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "The diaphragm began there, then moved down.",
+    "facts": [
+     "E07.05.01#f7",
+     "E07.05.01#f8"
+    ],
+    "hold": 1.5,
+    "kind": "reveal",
+    "_start": 152.3,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E07.05.01#f7",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p148"
+     },
+     {
+      "ref": "E07.05.01#f8",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Now take a breath. Muscle from the neck, nerve from the neck, still working together.",
+    "facts": [
+     "E07.05.01#f5",
+     "E07.05.01#f7",
+     "E07.05.01#f8"
+    ],
+    "hold": 2.0,
+    "_start": 156.8,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.05.01#f5",
+      "mark": "✔",
+      "section": "E07.05, E07.06",
+      "cite": "E07.05, E07.06"
+     },
+     {
+      "ref": "E07.05.01#f7",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p148"
+     },
+     {
+      "ref": "E07.05.01#f8",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     }
+    ]
+   },
+   {
+    "id": "G23",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "In that hernia, what is the biggest danger: the weak patch, small lungs, or a missing nerve?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E07.05.02 q1 (refutes m1); chips 'Weak patch' / 'Small lungs' / 'Missing nerve'",
+    "draft_dep": true,
+    "_start": 165.0,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": []
+   },
+   {
+    "id": "G23a",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "Small lungs. They had too little room to grow.",
+    "facts": [
+     "E07.05.02#m1",
+     "E07.05.02#f6"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "draft_dep": true,
+    "_start": 176.2,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E07.05.02#m1",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC · R10 ch8 p149"
+     },
+     {
+      "ref": "E07.05.02#f6",
+      "mark": "✔",
+      "section": "E07.05 CC",
+      "cite": "E07.05 CC · R10 ch8 p149"
+     }
+    ]
+   },
+   {
+    "id": "G24",
+    "seg": "Close",
+    "shot": "S20",
+    "text": "Next, the season recap. Can you tell the whole story?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 182.0,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "title": "WHY A NECK NERVE?",
+    "text": "Take a breath. Why is your diaphragm, the breathing muscle, run by a neck nerve?",
+    "facts": [
+     "E07.05.01#f7"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.05.01#f7",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p148"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "A GAP INSIDE",
+    "text": "In week five, an embryo's diaphragm isn't closed. Two channels still link chest and belly.",
+    "facts": [
+     "E07.05.01#f1",
+     "E07.05.01#f2"
+    ],
+    "hold": 1.0,
+    "_start": 7.1,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.05.01#f1",
+      "mark": "✔✔",
+      "section": "E07.04, E07.05",
+      "cite": "E07.04, E07.05 · R06 CS13, R11 ch11 p333"
+     },
+     {
+      "ref": "E07.05.01#f2",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "FOLDS CLOSE IT",
+    "text": "A fold grows from the wall of each one. By week seven, both channels are closed.",
+    "facts": [
+     "E07.05.01#f2",
+     "E07.05.01#f3"
+    ],
+    "hold": 1.5,
+    "_start": 14.4,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E07.05.01#f2",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     },
+     {
+      "ref": "E07.05.01#f3",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p146, R11 ch11 p332"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "FROM THE NECK",
+    "text": "Its muscle comes from tissue blocks at neck level. That is where the diaphragm began.",
+    "facts": [
+     "E07.05.01#f5",
+     "E07.05.01#f7"
+    ],
+    "hold": 1.8,
+    "_start": 22.6,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E07.05.01#f5",
+      "mark": "✔",
+      "section": "E07.05, E07.06",
+      "cite": "E07.05, E07.06"
+     },
+     {
+      "ref": "E07.05.01#f7",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p148"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "THE WAY DOWN",
+    "text": "From week six, the back outgrows the front, so the whole diaphragm moves down.",
+    "facts": [
+     "E07.05.01#f8"
+    ],
+    "hold": 1.8,
+    "_start": 30.7,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E07.05.01#f8",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "A LONG NERVE",
+    "text": "Its nerve, the phrenic nerve, grows longer with it. So you still breathe with a neck nerve.",
+    "facts": [
+     "E07.05.01#f7",
+     "E07.05.01#f8"
+    ],
+    "new": [
+     "phrenic nerve"
+    ],
+    "hold": 1.5,
+    "_start": 38.4,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E07.05.01#f7",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05 · R10 ch8 p148"
+     },
+     {
+      "ref": "E07.05.01#f8",
+      "mark": "✔",
+      "section": "E07.05",
+      "cite": "E07.05"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 47.0,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 187.2,
+  "short": 50.1
+ },
+ "needs": {
+  "N1": "The app scene sc-E07.05.01 (V5e) is built (D-162); its 3D builder for video is not. Keys used: week 5, 6, 7 and month 4 (S-D D1–D4). The video needs smooth motion between them, and a still, plain frame at every hold. Step: V5e, then S1E18V.",
+  "N2": "Host takes: Nani breathes in for G01 and again in S18, the Short's cut-in, and asks the teaser (S20), in both cameras. One hand below her ribs while she breathes in; nothing is drawn on her. Step: S1E18V.",
+  "N3": "PART COLOURS (B3, visual-style §11): every part of the diaphragm is mesoderm, so the layer colour can't tell them apart. Four segment tokens are needed in content/E/segments.json, each with a pattern and a legend chip: plate, folds (kept by the central tendon), muscle (shared by the neck somites), food-pipe sheet (kept by its part). Never a layer token or the accent. Same four colours in the side diagram and the hernia diagram. sc-E07.01.01 (S04) stays in layer mode, so the chip changes at the cut to S05. Log as a proposed decision. Step: lock lane, with V5e (G-Art, G-A11y).",
+  "N4": "NEW WORK: the side diagram (S01–S03, S11–S13, S17, S18, SS1, SS4–SS6). Straightened body, head end up, back on the left, three neck blocks marked as levels 3, 4, 5, the plate, the nerve. Two embryo states, week 4 and 'adult position', with one eased move between; tag 'Not to scale', note 'body curve not shown'. Plus a plain adult outline (S01, S11, S17, S18, SS1, SS6). Draw one nerve; there are two, left and right, so say so in the description. No scene planned covers it: S-D is seen from below, with only a ruler for the levels. Step: S1E18V.",
+  "N5": "NEW WORK: the hernia (S14–S16, S19). S14 is the app scene with one patch without muscle, the thin sheet still in place: a weak patch, never an open channel. Put it where the left fold lay, away from the breastbone edge (bottom of the frame), or it reads as another type. S15, S16 and S19 use a flat diagram with a normal chest beside it. Humane (D6, playbook §8.5): plain outlines, no baby, no face, no wound, no red. 'Clinical link' tag top-left through S14–S16 and from S19's reveal. Patch on the body's left (E07.05.02 f4); check the side in BOTH views: it is on the frame's left in S14 (from below) and on the frame's right in S15, S16 and S19 (from the front), so L and R stay marked across the S14–S15 cut. Step: S1E18V (G-Sci).",
+  "N6": "S04 is the day-28 slice, closed only because it lies above the cord. Mark the cut level on the locator, as S1E13 N6 does. The voice says 'almost closed' for the same reason. Step: S1E18V (G-Sci).",
+  "N7": "The channels and folds go by plain words in this cut; the Lesson names them pericardioperitoneal canals and pleuroperitoneal folds (slots M1, M2). The long names must not appear on screen here. They lie beside the gut tube, behind the plate, as in S1E17; never draw them as holes in the plate. S1E17's new chest slice shows the same plate and channels: share one base if you can. The liver, lungs and heart are left out of the view from below: say so in the description. Step: S1E18V.",
+  "N8": "CLOSING TIME. The voice says 'by week seven' (f3): Larsen's date; Langman gives none (D-152). The picture must not close early: human embryos in the research pack (§4b) are mostly still open at about day 46 and close around days 44–53, the right side often first. End S07 and SS3 at the end of week 7 (~day 49, not V5's ~day 46). The right-first detail stays a note, never spoken. Moore gives week 6; Larsen's text has the canals closed by the 7th week, his table day 52, week 8 (three-book point 3: note only). Step: V5e scope + S1E18V (G-Sci).",
+  "N9": "CENTRAL TENDON (D-043 c). The centre keeps the folds' colour, not the plate's: that is the book's answer. Many other textbooks, Moore and Larsen among them, give the plate; the Lesson says so (slot M4). In the General no picture may show the plate turning into the tendon, and the folds must be seen spreading over it. From month 4 the plate is never shown uncovered. Muscle stops short of the centre. Step: S1E18V (G-Sci).",
+  "N10": "THE WAY DOWN. The book's reason is uneven growth: the back lengthens more than the front. Draw growth, not a slide and not a pull by the lungs (it is Check 1's wrong answer). The nerve gets longer by growing; its neck end never moves. The card gives a start (week 6) and no arrival day, so the stamp says 'from week 6' and the end state carries no week. S01, S18, SS1 and SS6 share one framing. At the animatic, ask a non-medical viewer after G01 what the line is. Step: S1E18V (G-Sci + G-Story)."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E18.G.i01",
+    "from": "G01",
+    "to": "G06",
+    "objective": "Say what still links the chest and the belly before the diaphragm closes.",
+    "check_by": "E07.05.01",
+    "title": "A gap inside",
+    "next_q": "What closes the channels?",
+    "_start": 0.0,
+    "_dur": 38.2,
+    "_break": 37.9
+   },
+   {
+    "id": "S1E18.G.i02",
+    "from": "G07",
+    "to": "G12",
+    "objective": "Say what the diaphragm's muscle and central tendon each come from.",
+    "check_by": "E07.05.01",
+    "title": "Building the diaphragm",
+    "next_q": "Why a neck nerve?",
+    "_start": 38.2,
+    "_dur": 40.5,
+    "_break": 78.4
+   },
+   {
+    "id": "S1E18.G.i03",
+    "from": "G13",
+    "to": "G16",
+    "objective": "Explain why the diaphragm's nerve comes from the neck.",
+    "check_by": "G21",
+    "title": "The way down",
+    "next_q": "What if muscle misses a patch?",
+    "_start": 78.7,
+    "_dur": 33.3,
+    "_break": 111.7
+   },
+   {
+    "id": "S1E18.G.i04",
+    "from": "G17",
+    "to": "G20",
+    "objective": "Explain why small lungs are the bigger danger in a diaphragmatic hernia.",
+    "check_by": "G23",
+    "title": "A weak patch",
+    "next_q": "So, why a neck nerve?",
+    "_start": 112.0,
+    "_dur": 28.8,
+    "_break": 140.5
+   },
+   {
+    "id": "S1E18.G.i05",
+    "from": "G21",
+    "to": "G24",
+    "objective": "Say where the diaphragm begins and which way it moves.",
+    "check_by": "G21",
+    "title": "Back to our question",
+    "_start": 140.8,
+    "_dur": 46.4
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "septum transversum",
+     "line": "G03",
+     "card": "E07.05.01",
+     "token": "new: diaphragm-plate (N3)",
+     "view": "side diagram, week 4, still"
+    },
+    {
+     "term": "somites",
+     "line": "G04",
+     "card": "E07.05.01",
+     "token": "new: diaphragm-muscle (N3)",
+     "view": "side diagram, week 4, still"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 9.2,
+   "_dur": 12.7
+  }
+ },
+ "retired": []
+}

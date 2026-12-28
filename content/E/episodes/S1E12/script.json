@@ -1,0 +1,1044 @@
+{
+ "spec": 2,
+ "episode": "S1E12",
+ "title": "Intermediate mesoderm",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A and B core of three cards",
+   "type": "Mystery with a false lead",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Your kidneys began in one narrow strip. But your first blood formed outside your body. Is that where your blood comes from?",
+    "facts": [
+     "E06.02.05#f4",
+     "E06.02.05#f5",
+     "E06.02.08#f1"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E06.02.05#f4",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · E16"
+     },
+     {
+      "ref": "E06.02.05#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet three parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 10.0,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "Mesoderm: the embryo's middle layer.",
+    "facts": [
+     "E06.02.05#f5"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 12.8,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": [
+     {
+      "ref": "E06.02.05#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "Intermediate mesoderm: the narrow strip, between two wider ones.",
+    "facts": [
+     "E06.02.05#f5"
+    ],
+    "new": [
+     "intermediate mesoderm"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 15.2,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E06.02.05#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "Open",
+    "shot": "S04",
+    "text": "The yolk sac: a sac below the embryo.",
+    "facts": [
+     "E06.02.07#f3"
+    ],
+    "new": [
+     "yolk sac"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 19.3,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.02.07#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 The narrow strip",
+    "shot": "S05",
+    "text": "Low down, the strip is one long cord. Higher up, from neck to upper chest, it is small repeating clusters.",
+    "facts": [
+     "E06.02.05#f3",
+     "E06.02.05#f2"
+    ],
+    "hold": 1.0,
+    "_start": 24.7,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E06.02.05#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.05#f2",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 The narrow strip",
+    "shot": "S06",
+    "text": "This strip builds the sex glands, and the kidney's urine-making units.",
+    "facts": [
+     "E06.02.05#f4"
+    ],
+    "hold": 2.0,
+    "_start": 34.1,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.02.05#f4",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · E16"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "2 Blood islands",
+    "shot": "S07",
+    "text": "Now, blood islands: clumps of mesoderm cells that gather around the yolk sac in week three.",
+    "facts": [
+     "E06.02.08#f1",
+     "E06.02.07#f1",
+     "E06.02.07#f3"
+    ],
+    "new": [
+     "blood islands"
+    ],
+    "hold": 1.0,
+    "_start": 41.1,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.07#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p62"
+     },
+     {
+      "ref": "E06.02.07#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 Blood islands",
+    "shot": "S08",
+    "text": "Cells in the middle become blood. Cells at the edge go on to line new vessels.",
+    "facts": [
+     "E06.02.07#f5",
+     "E06.02.07#f6",
+     "E06.02.07#f7",
+     "E06.02.08#f1"
+    ],
+    "hold": 1.5,
+    "_start": 48.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.02.07#f5",
+      "mark": "✔",
+      "section": "E06.02 MR",
+      "cite": "E06.02 MR"
+     },
+     {
+      "ref": "E06.02.07#f6",
+      "mark": "✔",
+      "section": "E06.02 MR",
+      "cite": "E06.02 MR"
+     },
+     {
+      "ref": "E06.02.07#f7",
+      "mark": "✔",
+      "section": "E06.02 MR",
+      "cite": "E06.02 MR"
+     },
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 Blood islands",
+    "shot": "S09",
+    "text": "So blood does start outside your body. But these first cells do not last. Something else must take over.",
+    "facts": [
+     "E06.02.08#f1",
+     "E06.02.08#f2",
+     "E06.02.08#f3"
+    ],
+    "hold": 2.0,
+    "_start": 57.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.08#f2",
+      "mark": "✔",
+      "section": "E06.02, E06.03",
+      "cite": "E06.02, E06.03"
+     },
+     {
+      "ref": "E06.02.08#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05o"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "3 The first vessels",
+    "shot": "S10",
+    "text": "To find it, follow the vessels. Soon, islands form inside the embryo too. Their edge cells join into tubes.",
+    "facts": [
+     "E06.02.07#f3",
+     "E06.02.07#f1",
+     "E06.02.07#f6",
+     "E06.02.07#f7"
+    ],
+    "hold": 0.5,
+    "_start": 67.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.02.07#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.07#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p62"
+     },
+     {
+      "ref": "E06.02.07#f6",
+      "mark": "✔",
+      "section": "E06.02 MR",
+      "cite": "E06.02 MR"
+     },
+     {
+      "ref": "E06.02.07#f7",
+      "mark": "✔",
+      "section": "E06.02 MR",
+      "cite": "E06.02 MR"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "3 The first vessels",
+    "shot": "S10",
+    "text": "Building a vessel from scratch is vasculogenesis.",
+    "facts": [
+     "E06.02.07#f1"
+    ],
+    "new": [
+     "vasculogenesis"
+    ],
+    "hold": 1.5,
+    "_start": 75.5,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E06.02.07#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p62"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The first vessels",
+    "shot": "S11",
+    "text": "One of these first vessels is the aorta, the embryo's main artery.",
+    "facts": [
+     "E06.02.07#f8"
+    ],
+    "hold": 1.0,
+    "_start": 79.9,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.02.07#f8",
+      "mark": "✔",
+      "section": "E06.02 MR",
+      "cite": "E06.02 MR"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The first vessels",
+    "shot": "S12",
+    "text": "Later, new vessels can sprout from old ones, like side streets off a main road. That is angiogenesis. So which blood lasts?",
+    "facts": [
+     "E06.02.07#f2"
+    ],
+    "new": [
+     "angiogenesis"
+    ],
+    "hold": 2.0,
+    "kind": "analogy",
+    "_start": 85.9,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E06.02.07#f2",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p62"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "4 The lasting cells",
+    "shot": "S13",
+    "text": "Now look beside the aorta. Here the lasting cells begin.",
+    "facts": [
+     "E06.02.08#f3"
+    ],
+    "hold": 0.5,
+    "_start": 97.2,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E06.02.08#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05o"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "4 The lasting cells",
+    "shot": "S13",
+    "text": "These cells keep making new blood. They are blood stem cells.",
+    "facts": [
+     "E06.02.08#f3"
+    ],
+    "new": [
+     "blood stem cells"
+    ],
+    "hold": 1.0,
+    "_start": 101.9,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E06.02.08#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05o"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "4 The lasting cells",
+    "shot": "S14",
+    "text": "Remember our strip? This spot is named after the aorta and two things the strip builds: sex glands and an early kidney.",
+    "facts": [
+     "E06.02.08#f3",
+     "E06.02.05#f1",
+     "E06.02.05#f4"
+    ],
+    "hold": 1.0,
+    "_start": 107.5,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E06.02.08#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05o"
+     },
+     {
+      "ref": "E06.02.05#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · E16, R11 ch15 p483"
+     },
+     {
+      "ref": "E06.02.05#f4",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · E16"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "4 The lasting cells",
+    "shot": "S15",
+    "text": "From here, stem cells settle in the liver. It makes most of the blood from about month two to seven, before birth.",
+    "facts": [
+     "E06.02.08#f4",
+     "E06.02.08#f5"
+    ],
+    "hold": 1.0,
+    "_start": 117.7,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E06.02.08#f4",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R11 ch13 p390"
+     },
+     {
+      "ref": "E06.02.08#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "4 The lasting cells",
+    "shot": "S16",
+    "text": "Then stem cells settle in the bone marrow. It takes over, and the liver stops making blood.",
+    "facts": [
+     "E06.02.08#f6",
+     "E06.02.08#f7"
+    ],
+    "hold": 2.0,
+    "_start": 128.0,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.02.08#f6",
+      "mark": "⚑",
+      "section": "E06.02",
+      "cite": "E06.02 · R05p"
+     },
+     {
+      "ref": "E06.02.08#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "Does your blood come from outside? No. Blood starts twice. First, short-lived cells outside. Then the lasting cells, inside, beside the aorta.",
+    "facts": [
+     "E06.02.08#f1",
+     "E06.02.08#f2",
+     "E06.02.08#f3"
+    ],
+    "hold": 2.0,
+    "_start": 137.1,
+    "_words": 23,
+    "_dur": 9.7,
+    "refs": [
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.08#f2",
+      "mark": "✔",
+      "section": "E06.02, E06.03",
+      "cite": "E06.02, E06.03"
+     },
+     {
+      "ref": "E06.02.08#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05o"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Quick check. A small vessel grows from a larger one. Vasculogenesis or angiogenesis?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E06.02.07 q1; chips 'Vasculogenesis' / 'Angiogenesis'",
+    "_start": 148.7,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": []
+   },
+   {
+    "id": "G21a",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Angiogenesis. It starts from a vessel already there.",
+    "facts": [
+     "E06.02.07#f2"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 158.2,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.02.07#f2",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p62"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "Month five, before birth. What makes most of the blood: bone marrow, yolk sac, or liver?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E06.02.08 q3, three of its options; chips 'Bone marrow' / 'Yolk sac' / 'Liver'",
+    "_start": 163.5,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": []
+   },
+   {
+    "id": "G22a",
+    "seg": "Close",
+    "shot": "S19",
+    "text": "The liver. The bone marrow takes over later.",
+    "facts": [
+     "E06.02.08#f5",
+     "E06.02.08#f6",
+     "E06.02.08#f7"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 174.3,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.02.08#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.08#f6",
+      "mark": "⚑",
+      "section": "E06.02",
+      "cite": "E06.02 · R05p"
+     },
+     {
+      "ref": "E06.02.08#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "G23",
+    "seg": "Close",
+    "shot": "S20",
+    "text": "Next: how a flat sheet becomes a body.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 179.6,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "Your first blood cells were made outside your body. Is that where your blood comes from?",
+    "facts": [
+     "E06.02.08#f1",
+     "E06.02.08#f3"
+    ],
+    "hold": 0.8,
+    "_start": 0.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.08#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05o"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "OUTSIDE FIRST",
+    "text": "Week three. Cells gather in clumps around the yolk sac, a sac below the embryo.",
+    "facts": [
+     "E06.02.08#f1",
+     "E06.02.07#f1",
+     "E06.02.07#f3"
+    ],
+    "new": [
+     "yolk sac"
+    ],
+    "hold": 1.0,
+    "_start": 7.5,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.07#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R10 ch4 p62"
+     },
+     {
+      "ref": "E06.02.07#f3",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "NOT FOR LONG",
+    "text": "Cells in the middle of each clump become blood. But these first cells do not last.",
+    "facts": [
+     "E06.02.07#f5",
+     "E06.02.08#f1",
+     "E06.02.08#f2"
+    ],
+    "hold": 1.5,
+    "_start": 14.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.02.07#f5",
+      "mark": "✔",
+      "section": "E06.02 MR",
+      "cite": "E06.02 MR"
+     },
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.08#f2",
+      "mark": "✔",
+      "section": "E06.02, E06.03",
+      "cite": "E06.02, E06.03"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "THE LASTING CELLS",
+    "text": "The lasting cells begin inside, beside the main artery, the aorta. These blood stem cells keep making new blood.",
+    "facts": [
+     "E06.02.08#f3",
+     "E06.02.07#f8"
+    ],
+    "new": [
+     "blood stem cells"
+    ],
+    "hold": 1.0,
+    "_start": 23.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.02.08#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05o"
+     },
+     {
+      "ref": "E06.02.07#f8",
+      "mark": "✔",
+      "section": "E06.02 MR",
+      "cite": "E06.02 MR"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "TWO MOVES",
+    "text": "Stem cells settle in the liver first, and make blood there. Later, the bone marrow takes over.",
+    "facts": [
+     "E06.02.08#f4",
+     "E06.02.08#f5",
+     "E06.02.08#f6",
+     "E06.02.08#f7"
+    ],
+    "hold": 1.5,
+    "_start": 32.0,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.02.08#f4",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R11 ch13 p390"
+     },
+     {
+      "ref": "E06.02.08#f5",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.08#f6",
+      "mark": "⚑",
+      "section": "E06.02",
+      "cite": "E06.02 · R05p"
+     },
+     {
+      "ref": "E06.02.08#f7",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "BLOOD STARTS TWICE",
+    "text": "So, no. Blood starts twice. Once outside, for a short time. Then inside, to last.",
+    "facts": [
+     "E06.02.08#f1",
+     "E06.02.08#f2",
+     "E06.02.08#f3"
+    ],
+    "hold": 1.8,
+    "_start": 40.6,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.02.08#f1",
+      "mark": "✔",
+      "section": "E06.02",
+      "cite": "E06.02"
+     },
+     {
+      "ref": "E06.02.08#f2",
+      "mark": "✔",
+      "section": "E06.02, E06.03",
+      "cite": "E06.02, E06.03"
+     },
+     {
+      "ref": "E06.02.08#f3",
+      "mark": "✔✔",
+      "section": "E06.02",
+      "cite": "E06.02 · R05o"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 48.7,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 184.0,
+  "short": 51.8
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's cut-in, and the teaser (S20), in both cameras. Same rig as S1E01. Step: S1E12V.",
+  "N2": "Reuse the shared Blender trunk loft that S1E11V builds from sc-E07.01.01 (S1E11's N2). S1E12V must wait for it. Days used: 18, 20, 21, 28. Step: S1E11V, then S1E12V.",
+  "N3": "NEW, the blood islands. One small set, two states. (a) Wide: the day-19 embryo in side section, with its yolk sac below. (b) Close: a patch of yolk sac wall where loose mesoderm cells gather into clumps, one clump cut open to show middle and edge. The card says only 'week 3'; day 19 sits inside it and matches the age of the book's own picture of this stage (E06.02, Fig. 6.15; not copied). Draw the islands in the mesoderm outside the sac's endoderm lining, never inside the sac's space. Do not draw the sac smaller than the embryo. Step: S1E12V.",
+  "N4": "NEW, the first vessels in the trunk slice: sc-E07.01.01 lists 'blood vessels not shown'. Add clumps in the lateral plate that join into a tube (days 20 to 21; the book says only a little later than the yolk sac's), the aorta (day 28, in the midline, between the notochord and the root of the dorsal mesentery), drawn as one vessel (add that to the simplifications), and one small vessel with a side branch. Any other vessel in the slice stays unlabelled or is left out, with the tag. S1E13, S1E15 and S1E16 use the same slice without vessels: keep them on a switch. Step: S1E12V.",
+  "N5": "NEW and not on the schedule's list: the narrow strip seen lengthwise. The trunk slice is one level only, so it cannot show clusters above and a cord below. A flat, own-design back view, no copied figure (G1). It carries no day, because the card gives none. Segmentation follows the book: clusters at the neck and upper chest, one unsegmented cord below. If it slips: S05 and S06 hold on the day-18 slice and the voice carries it. Step: S1E12V (G-Sci, G-Art).",
+  "N6": "NEW and not on the schedule's list: a flat body diagram before birth, side view, with four stops: yolk sac (outside the body outline, on the belly side), beside the aorta (which runs in front of the spine), liver, bone marrow (thigh bone). Used in S15, S16, S19, SS5. Neutral ctx colour; a lit stop gets the ring and a label. Stamp in months 'after fertilization'. Tag 'Not to scale'. One outline for all months: do not suggest a size. Step: S1E12V (G-Sci, G-Art).",
+  "N7": "Blood and vessel cells are mesoderm: use the mesoderm token, not red (B3). Tell middle from edge by light and outline. Check at 210 px high. Step: S1E12V animatic (G-Art).",
+  "N8": "The narrow strip shares the mesoderm colour with its neighbours. Light, outline and label tell it apart. Same rule as S1E11's N7. Step: S1E12V animatic (G-Art).",
+  "N9": "The wide side view of the day-19 embryo is close to what V5d will build for S1E13 (sc-E06.03.01, flat disc, day 18). If V5d is done first, use its embryo, amnion and yolk sac, and add only the islands. Step: V5d if ready, else S1E12V.",
+  "N10": "The cards give no day for the stem cells beside the aorta. S13, S17, SS4 and SS6 show the place on the day-28 slice, the last day the scene has. Tag it, and do not say or write that they arise on day 28. The aorta forms earlier too: day 28 shows where it is, not when it starts. Day 28 also has an open stage clash, CS12 or CS13 (S1E11's N10): use V5c's answer. Step: V5c, then G-Sci on stills.",
+  "N11": "⚑ D-039 (d): the voice states no month for the marrow, but G18 into G19 implies the book's month 7. Re-check both lines if D-039 (d) changes. The stamp on S16 and SS5 says 'from month 7', the book's answer. The newer finding (marrow earlier) stays in the More line of card E06.02.08. Step: G-Sci on stills."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E12.G.i01",
+    "from": "G01",
+    "to": "G07",
+    "objective": "Say how the narrow strip is laid out and what it builds.",
+    "check_by": "E06.02.05",
+    "title": "The narrow strip",
+    "next_q": "And where does blood start?",
+    "_start": 0.0,
+    "_dur": 41.1,
+    "_break": 40.8
+   },
+   {
+    "id": "S1E12.G.i02",
+    "from": "G08",
+    "to": "G10",
+    "objective": "Say where the first blood cells form.",
+    "check_by": "E06.02.08",
+    "title": "Blood islands",
+    "next_q": "So what takes over?",
+    "_start": 41.1,
+    "_dur": 25.9,
+    "_break": 66.7
+   },
+   {
+    "id": "S1E12.G.i03",
+    "from": "G11",
+    "to": "G14",
+    "objective": "Tell the two ways to make a vessel apart by what each starts from.",
+    "check_by": "G21",
+    "title": "Two ways to build",
+    "next_q": "So which blood lasts?",
+    "_start": 67.0,
+    "_dur": 30.2,
+    "_break": 96.9
+   },
+   {
+    "id": "S1E12.G.i04",
+    "from": "G15",
+    "to": "G19",
+    "objective": "Put the later blood-making places in order: beside the aorta, liver, bone marrow.",
+    "check_by": "E06.02.08",
+    "title": "The lasting cells",
+    "next_q": "So what is our answer?",
+    "_start": 97.2,
+    "_dur": 39.9,
+    "_break": 136.8
+   },
+   {
+    "id": "S1E12.G.i05",
+    "from": "G20",
+    "to": "G23",
+    "objective": "Say where the lasting blood stem cells begin.",
+    "check_by": "E06.02.08",
+    "title": "Blood starts twice",
+    "_start": 137.1,
+    "_dur": 46.9
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "mesoderm",
+     "line": "G03",
+     "card": "E00.01.04",
+     "token": "meso",
+     "view": "day 18 slice, still"
+    },
+    {
+     "term": "intermediate mesoderm",
+     "line": "G04",
+     "card": "E06.02.05",
+     "token": "meso, lit",
+     "view": "day 18 slice, still"
+    },
+    {
+     "term": "yolk sac",
+     "line": "G05",
+     "card": "E06.02.07",
+     "token": "ctx + pattern",
+     "view": "day 19 side view, still; then all three in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 10.0,
+   "_dur": 14.7
+  }
+ },
+ "retired": []
+}

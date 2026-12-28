@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E17",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "With the first wall, the septum transversum, in place, where do chest and belly connect: nowhere, through its centre, or beside the gut?",
+   "panel": "With the first wall in place, where do chest and belly connect?",
+   "options": [
+    "Nowhere",
+    "Through its centre",
+    "Beside the gut"
+   ],
+   "answer": 2,
+   "why": "The septum transversum divides them only in part. A channel stays open on each side of the gut tube for a while.",
+   "cite": "E07.04, E07.05 · R06 CS13",
+   "card": "E07.04.01",
+   "reveal": "G21a"
+  },
+  "G22": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "What walls the heart off from the lungs: the growing lungs, two sheets, or the diaphragm?",
+   "panel": "What closes the heart off from the lungs?",
+   "options": [
+    "The growing lungs",
+    "Two sheets",
+    "The diaphragm"
+   ],
+   "answer": 1,
+   "why": "The lungs take up space but don't build the wall. Two sheets from the body wall, the pleuropericardial membranes, join up and do.",
+   "cite": "E07.04",
+   "card": "E07.04.02",
+   "reveal": "G22a"
+  }
+ },
+ "ideas": {}
+}

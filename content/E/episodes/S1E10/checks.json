@@ -1,0 +1,103 @@
+{
+ "errors": [],
+ "warnings": [
+  "general G18: E06.01.07#f14 is a More fact",
+  "short R06: chapter 9.1s (grammar 8 s)"
+ ],
+ "lengths": {
+  "general": 187.2,
+  "short": 48.4
+ },
+ "words": {
+  "general": 369,
+  "short": 96
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 118.3,
+  "short": 119.0
+ },
+ "new_terms": {
+  "general": [
+   [
+    "neural tube",
+    13.0
+   ],
+   [
+    "neuropores",
+    18.9
+   ],
+   [
+    "neural crest cells",
+    32.2
+   ],
+   [
+    "anencephaly",
+    107.5
+   ],
+   [
+    "spina bifida",
+    118.2
+   ]
+  ],
+  "short": [
+   [
+    "neural crest cells",
+    15.0
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [
+  [
+   "general",
+   "G18"
+  ]
+ ],
+ "ideas": {
+  "general": [
+   [
+    "S1E10.G.i01",
+    "G01",
+    "G07",
+    45.0
+   ],
+   [
+    "S1E10.G.i02",
+    "G08",
+    "G12",
+    32.6
+   ],
+   [
+    "S1E10.G.i03",
+    "G13",
+    "G15",
+    29.9
+   ],
+   [
+    "S1E10.G.i04",
+    "G16",
+    "G18",
+    32.1
+   ],
+   [
+    "S1E10.G.i05",
+    "G19",
+    "G22",
+    47.6
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 13.6
+ },
+ "review_terms": {
+  "general": {
+   "ectoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

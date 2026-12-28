@@ -1,0 +1,92 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 187.6,
+  "short": 48.1
+ },
+ "words": {
+  "general": 354,
+  "short": 93
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 113.2,
+  "short": 116.0
+ },
+ "new_terms": {
+  "general": [
+   [
+    "somites",
+    11.0
+   ],
+   [
+    "homeobox genes",
+    14.6
+   ],
+   [
+    "Hox genes",
+    14.6
+   ],
+   [
+    "HOX code",
+    96.7
+   ],
+   [
+    "transcription factors",
+    118.3
+   ]
+  ],
+  "short": [
+   [
+    "Hox genes",
+    14.4
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [
+  [
+   "general",
+   "G18"
+  ]
+ ],
+ "ideas": {
+  "general": [
+   [
+    "S1E14.G.i01",
+    "G01",
+    "G08",
+    53.3
+   ],
+   [
+    "S1E14.G.i02",
+    "G09",
+    "G12",
+    30.8
+   ],
+   [
+    "S1E14.G.i03",
+    "G13",
+    "G19",
+    48.5
+   ],
+   [
+    "S1E14.G.i04",
+    "G20",
+    "G24",
+    55.0
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 12.7
+ },
+ "review_terms": {
+  "general": {},
+  "short": {}
+ }
+}

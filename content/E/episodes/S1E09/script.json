@@ -1,0 +1,1016 @@
+{
+ "spec": 2,
+ "episode": "S1E09",
+ "title": "Neural plate",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier A core, one Tier B card",
+   "type": "Puzzle, one sheet, two fates",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Your brain and your skin's surface began in one sheet of cells. How did part of it become the brain?",
+    "facts": [
+     "E06.01.01#f1",
+     "E06.01.06#f2",
+     "E06.01.06#f3"
+    ],
+    "scene_refs": [
+     "B1"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "draft_dep": true,
+    "_start": 0.0,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.06#f2",
+      "mark": "✔",
+      "section": "E06.01, E06.06",
+      "cite": "E06.01, E06.06"
+     },
+     {
+      "ref": "E06.01.06#f3",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch5 p75"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet two parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 9.4,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The ectoderm: the embryo's top layer. That's our sheet.",
+    "facts": [
+     "E00.01.04#f2",
+     "E06.01.01#f1"
+    ],
+    "scene_refs": [
+     "B1"
+    ],
+    "hold": 0.8,
+    "kind": "primer",
+    "_start": 12.2,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E00.01.04#f2",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R11 ch3 p71"
+     },
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "The notochord: a rod of cells beneath it, along the midline.",
+    "facts": [
+     "E06.01.01#f1"
+    ],
+    "scene_refs": [
+     "B1"
+    ],
+    "new": [
+     "notochord"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 16.8,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "1 Skin or nerve",
+    "shot": "S04",
+    "text": "One chemical signal pushes this sheet to become skin.",
+    "facts": [
+     "E06.01.01#f2"
+    ],
+    "hold": 0.8,
+    "_start": 23.4,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E06.01.01#f2",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     }
+    ]
+   },
+   {
+    "id": "G06",
+    "seg": "1 Skin or nerve",
+    "shot": "S05",
+    "text": "And without it? Left alone, the sheet tends to become nerve tissue.",
+    "facts": [
+     "E06.01.01#f2"
+    ],
+    "hold": 1.0,
+    "_start": 28.0,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.01.01#f2",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 Skin or nerve",
+    "shot": "S06",
+    "text": "In the embryo, the notochord and its neighbours send out blockers. Above them, the skin signal is stopped.",
+    "facts": [
+     "E06.01.01#f3"
+    ],
+    "hold": 0.8,
+    "_start": 34.0,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.01.01#f3",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 Skin or nerve",
+    "shot": "S07",
+    "text": "So the middle of the sheet turns to nerve tissue, not skin. What happens next?",
+    "facts": [
+     "E06.01.01#f3",
+     "E06.01.01#f1"
+    ],
+    "hold": 1.5,
+    "_start": 42.4,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.01.01#f3",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     },
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 Plate and folds",
+    "shot": "S08",
+    "text": "The middle thickens. This is the neural plate, the start of your brain and spinal cord.",
+    "facts": [
+     "E06.01.01#f1"
+    ],
+    "scene_refs": [
+     "B1"
+    ],
+    "new": [
+     "neural plate"
+    ],
+    "hold": 1.0,
+    "_start": 50.2,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 Plate and folds",
+    "shot": "S09",
+    "text": "The plate grows longer as its cells crowd towards the midline.",
+    "facts": [
+     "E06.01.02#f2"
+    ],
+    "scene_refs": [
+     "B1",
+     "B2"
+    ],
+    "hold": 0.8,
+    "_start": 57.9,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E06.01.02#f2",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 Plate and folds",
+    "shot": "S10",
+    "text": "Around day nineteen or twenty, its edges rise into two ridges, with a groove between. Those ridges are the neural folds.",
+    "facts": [
+     "E06.01.02#f3"
+    ],
+    "scene_refs": [
+     "B2"
+    ],
+    "new": [
+     "neural folds"
+    ],
+    "hold": 0.8,
+    "_start": 63.3,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E06.01.02#f3",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R06 CS9"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 Plate and folds",
+    "shot": "S11",
+    "text": "Now the plate looks like a valley. How does a valley become a tube?",
+    "facts": [
+     "E06.01.02#f3",
+     "E06.01.02#f1"
+    ],
+    "scene_refs": [
+     "B2"
+    ],
+    "hold": 1.5,
+    "_start": 72.9,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E06.01.02#f3",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R06 CS9"
+     },
+     {
+      "ref": "E06.01.02#f1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "G13",
+    "seg": "3 The seam",
+    "shot": "S12",
+    "text": "The two folds meet. Not at one end, and not all at once: they join first in the future neck.",
+    "facts": [
+     "E06.01.02#f4",
+     "E06.01.02#m1"
+    ],
+    "scene_refs": [
+     "B3"
+    ],
+    "hold": 0.8,
+    "_start": 80.3,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E06.01.02#f4",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R08 CS10, R11 ch4 p107"
+     },
+     {
+      "ref": "E06.01.02#m1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The seam",
+    "shot": "S13",
+    "text": "From there, the seam zips both ways, towards the head and towards the tail.",
+    "facts": [
+     "E06.01.02#f4"
+    ],
+    "scene_refs": [
+     "B3",
+     "B4"
+    ],
+    "hold": 0.8,
+    "_start": 89.5,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E06.01.02#f4",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R08 CS10, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The seam",
+    "shot": "S14",
+    "text": "The two ends close last. That plate has now become the neural tube.",
+    "facts": [
+     "E06.01.02#m1",
+     "E06.01.02#f1"
+    ],
+    "scene_refs": [
+     "B5",
+     "B6"
+    ],
+    "new": [
+     "neural tube"
+    ],
+    "hold": 1.0,
+    "_start": 96.1,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.01.02#m1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l"
+     },
+     {
+      "ref": "E06.01.02#f1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 The seam",
+    "shot": "S15",
+    "text": "Some cells along the seam break free. That's another story. But what about the rest of the sheet?",
+    "facts": [
+     "E06.01.04#f1"
+    ],
+    "scene_refs": [
+     "B6"
+    ],
+    "hold": 1.5,
+    "_start": 102.6,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.01.04#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch4 p59"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "4 The rest",
+    "shot": "S16",
+    "text": "Beyond the middle, the skin signal does its work: your skin's surface, hair and nails.",
+    "facts": [
+     "E06.01.01#f2",
+     "E06.01.06#f3"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 111.6,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.01.01#f2",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     },
+     {
+      "ref": "E06.01.06#f3",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch5 p75"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "4 The rest",
+    "shot": "S17",
+    "text": "This sheet even made your tooth enamel.",
+    "facts": [
+     "E06.01.06#f6"
+    ],
+    "hold": 0.8,
+    "draft_dep": true,
+    "_start": 118.7,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E06.01.06#f6",
+      "mark": "✔",
+      "section": "E06.01, E06.06",
+      "cite": "E06.01, E06.06 · R10 ch5 p75"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "4 The rest",
+    "shot": "S18",
+    "text": "On the head, thick spots sink in. One pair starts the inner ears. Another becomes the lenses of your eyes.",
+    "facts": [
+     "E06.01.06#f7",
+     "E06.01.06#f8",
+     "E06.01.06#f9",
+     "E06.01.06#f10"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 122.5,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": [
+     {
+      "ref": "E06.01.06#f7",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.06#f8",
+      "mark": "✔✔",
+      "section": "E06.01, E06.06 Tbl 6.4",
+      "cite": "E06.01, E06.06 Tbl 6.4 · R08 CS13"
+     },
+     {
+      "ref": "E06.01.06#f9",
+      "mark": "✔",
+      "section": "E06.01, E19.01",
+      "cite": "E06.01, E19.01"
+     },
+     {
+      "ref": "E06.01.06#f10",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R08 CS14, R08 CS15"
+     }
+    ]
+   },
+   {
+    "id": "G20",
+    "seg": "4 The rest",
+    "shot": "S19",
+    "text": "So, how did part of that sheet become the brain?",
+    "facts": [
+     "E06.01.01#f1"
+    ],
+    "hold": 1.5,
+    "_start": 131.9,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S20",
+    "text": "Midline blockers stopped the skin signal. The sheet's middle became the neural plate, then folded into a tube: your future brain and spinal cord.",
+    "facts": [
+     "E06.01.01#f3",
+     "E06.01.01#f1",
+     "E06.01.02#f1"
+    ],
+    "hold": 1.5,
+    "_start": 137.6,
+    "_words": 24,
+    "_dur": 10.1,
+    "refs": [
+     {
+      "ref": "E06.01.01#f3",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     },
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.02#f1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S21",
+    "text": "Now suppose the blockers never came. What would the middle become: skin, brain or neither?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "after card E06.01.01 q2 and q3, turned into a what-if (f2, f3); chips 'Skin' / 'Brain' / 'Neither'",
+    "_start": 149.1,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": []
+   },
+   {
+    "id": "G22a",
+    "seg": "Close",
+    "shot": "S21",
+    "text": "Skin. Nothing would stop the skin signal.",
+    "facts": [
+     "E06.01.01#f2",
+     "E06.01.01#f3"
+    ],
+    "hold": 1.2,
+    "kind": "reveal",
+    "_start": 159.4,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": [
+     {
+      "ref": "E06.01.01#f2",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     },
+     {
+      "ref": "E06.01.01#f3",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     }
+    ]
+   },
+   {
+    "id": "G23",
+    "seg": "Close",
+    "shot": "S22",
+    "text": "Where do the two folds first meet: at the head end, in the neck, or at the tail end?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E06.01.02 q1, three of its four options (refutes m1); chips 'Head end' / 'Neck' / 'Tail end'",
+    "_start": 163.6,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": []
+   },
+   {
+    "id": "G23a",
+    "seg": "Close",
+    "shot": "S22",
+    "text": "In the neck. Then the seam zips both ways.",
+    "facts": [
+     "E06.01.02#f4"
+    ],
+    "hold": 1.5,
+    "kind": "reveal",
+    "_start": 175.5,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": [
+     {
+      "ref": "E06.01.02#f4",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R08 CS10, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "G24",
+    "seg": "Close",
+    "shot": "S23",
+    "text": "Next: what else came from that seam?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 180.8,
+    "_words": 7,
+    "_dur": 2.9,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "title": "BRAIN OR SKIN?",
+    "text": "Your brain and your skin's surface began in one sheet of cells. What made the difference?",
+    "facts": [
+     "E06.01.01#f1",
+     "E06.01.06#f2",
+     "E06.01.06#f3"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "draft_dep": true,
+    "_start": 0.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.06#f2",
+      "mark": "✔",
+      "section": "E06.01, E06.06",
+      "cite": "E06.01, E06.06"
+     },
+     {
+      "ref": "E06.01.06#f3",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R10 ch5 p75"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "THE SKIN SIGNAL",
+    "text": "Here is that sheet, the embryo's top layer. One chemical signal pushes it to become skin.",
+    "facts": [
+     "E00.01.04#f2",
+     "E06.01.01#f2"
+    ],
+    "hold": 1.0,
+    "_start": 7.7,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E00.01.04#f2",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R11 ch3 p71"
+     },
+     {
+      "ref": "E06.01.01#f2",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "LEFT ALONE",
+    "text": "Without that signal, the sheet tends to become something else: nerve tissue.",
+    "facts": [
+     "E06.01.01#f2"
+    ],
+    "hold": 1.5,
+    "_start": 15.4,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.01.01#f2",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "THE BLOCKERS",
+    "text": "Under the middle lies a rod, the notochord. It helps release blockers that stop the skin signal above it.",
+    "facts": [
+     "E06.01.01#f1",
+     "E06.01.01#f3"
+    ],
+    "scene_refs": [
+     "B1"
+    ],
+    "new": [
+     "notochord"
+    ],
+    "hold": 0.8,
+    "_start": 22.0,
+    "_words": 19,
+    "_dur": 8.0,
+    "refs": [
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.01#f3",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "PLATE TO TUBE",
+    "text": "So the middle thickens into a plate, then folds into a tube: your future brain and spinal cord.",
+    "facts": [
+     "E06.01.01#f1",
+     "E06.01.02#f1"
+    ],
+    "scene_refs": [
+     "B1",
+     "B2",
+     "B3",
+     "B6"
+    ],
+    "hold": 0.8,
+    "_start": 30.7,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.01.01#f1",
+      "mark": "✔",
+      "section": "E06.01",
+      "cite": "E06.01"
+     },
+     {
+      "ref": "E06.01.02#f1",
+      "mark": "✔✔",
+      "section": "E06.01",
+      "cite": "E06.01 · R05l, R11 ch4 p107"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "ONE SIGNAL, STOPPED",
+    "text": "What made the difference? In the middle of the sheet, the skin signal was stopped.",
+    "facts": [
+     "E06.01.01#f2",
+     "E06.01.01#f3"
+    ],
+    "hold": 1.5,
+    "_start": 39.1,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.01.01#f2",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     },
+     {
+      "ref": "E06.01.01#f3",
+      "mark": "✔",
+      "section": "E06.01 MR, E06.06",
+      "cite": "E06.01 MR, E06.06"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 46.9,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 184.7,
+  "short": 50.0
+ },
+ "needs": {
+  "N1": "Host takes: Nani asks G01's question, the Short's 'What made the difference?' and the teaser (S23), in both cameras. Same rig as S1E01. Step: S1E09V.",
+  "N2": "Every shot of the back needs sc-E06.01.02 (V5c, not built), then the neural tube in Blender: S1E09V builds it, S1E10 and S1E14 reuse it. Use days 18, 20, 22, 24, 25 and 28, their sizes, and 'body curling not shown'. Day 28 is CS12 in the facts draft and CS13 in the note to its row: take V5c's one answer, as in S1E10. The plate is broad at the head end and narrow at the tail end. At day 18 a shallow groove has already started (row B1): S01, S08, S09, S19, SS1 and SS5 show it faintly and no line denies it. Step: V5c, then S1E09V.",
+  "N3": "Primer uses sc-E07.01.01 day 18, already built. Its middle strip is already thick there: light the whole top layer as one, with no border round the plate, and give no hint of the answer. Both parts must read at 210 px high. Step: S1E09V animatic (G-Art).",
+  "N4": "NEW · signal diagram, sc-S1E09-04: our own 2D drawing of S02's slice, laid flat. Two dot kinds, told apart by shape as well as shade (H5). The whole sheet stays --g-ecto; skin and nerve are two patterns on it, never a second layer colour. The rod keeps --g-meso with its pattern. No accent colour on the dots. It shows the choice before the plate has thickened, so it carries no day; the media tag says 'Diagram'. Step: S1E09V (G-Sci on stills of S04–S07, S21).",
+  "N5": "Signals, exactly: the skin signal is BMP4; the blockers are noggin, chordin and follistatin; they come from the notochord, the node and the tissue in front of the notochord, not from the rod alone. The voice says 'the notochord and its neighbours'. In the picture some blockers rise from the tissue in line with the rod, in front of and behind the cut. They bind the skin signal: never show a source for the skin signal, and never draw the blockers killing cells or pushing cells inwards. The what-if (S05, SS3) and the no-blockers state (S21) sit in a dashed frame. Step: S1E09V (G-Sci).",
+  "N6": "S09: length comes from cells crowding inwards. Mark three or four cells on each side and let the viewer see them end up in one long line. No even stretch, no arrows. Step: S1E09V (G-Sci on stills).",
+  "N7": "Closure follows D-079 (d): first join in the neck region, running both ways; a second join near the front of the brain appears only from day 24 (14 or more somite pairs) and runs backwards only. Day 24 for it is our inference (research pack §3: Carnegie stage 11), not a date printed in the source: V5c confirms it with G-Sci before stills. The voice does not mention it, so it gets no label; the description does. S1E10 has the same rule. Never draw the mouse's extra joins. No closing day is spoken: days 25 and 28 belong to S1E10. The stamp runs; it is not pointed at. Step: S1E09V (G-Sci on stills of S12–S14, S22, SS5).",
+  "N8": "S15: cells leave only from the closed trunk tube, as in S1E10 (its N5). In the head they leave earlier: no head cells are drawn. No label and no name: S1E10 names them. Crest colour --g-crest with its pattern. Step: S1E09V (G-Sci on the still).",
+  "N9": "NEW · top-layer map, sc-S1E09-16: one plain adult outline (start from S1E06's outline if it is built; S1E10's crest map should start from this one). Lights: surface, hair, nails, enamel, inner ears, lenses. Brain and spinal cord stay dim, not lit: they are the other half of the sheet. No real skin tone. For the ear, light the inner ear's lining only, not its bony case. Only the skin's surface is lit, not its depth (card E06.01.06 f11, m2). Everything lit is --g-ecto. The cards do not say where the inner ear and the lens sit: add a book section (Ch 19, Ch 20) to the diagram's facts before stills. Step: S1E09V start check (G-Sci).",
+  "N10": "S18's inset shows one generic thick spot sinking in, once, with no day and no name. Ears and lenses do not start at the same time (days 28–30 and week 5), so the inset never shows the two together. Each comes as a left–right pair. Step: S1E09V (G-Sci on the still).",
+  "N11": "Description of both cuts: ages count from fertilization; sizes are approximate; time is compressed and cells are drawn larger; the skin signal is BMP4; stopping it is the first step, and the hindbrain and spinal cord need further signals. That last sentence is mandatory (G-Sci: the voice says the signal is stopped, never that this alone is enough). General only: a second joining point near the front of the brain is in the picture; some skin comes from the middle layer, only the surface from this sheet; cells leave the head's folds earlier than the trunk's, and only the trunk is shown. Step: S1E09R.",
+  "N12": "Closed: E06.01.06 on main since 28 Dec 2026, CK1; compared with the drafts there, no spoken word changed."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E09.G.i01",
+    "from": "G01",
+    "to": "G08",
+    "objective": "Explain why the middle of the sheet becomes nerve tissue, not skin.",
+    "check_by": "G22",
+    "title": "Skin or nerve",
+    "next_q": "What happens next?",
+    "_start": 0.0,
+    "_dur": 50.2,
+    "_break": 49.9
+   },
+   {
+    "id": "S1E09.G.i02",
+    "from": "G09",
+    "to": "G12",
+    "objective": "Describe how the flat neural plate becomes two folds with a groove.",
+    "check_by": "E06.01.02",
+    "title": "Plate and folds",
+    "next_q": "How does it become a tube?",
+    "_start": 50.2,
+    "_dur": 30.1,
+    "_break": 80.0
+   },
+   {
+    "id": "S1E09.G.i03",
+    "from": "G13",
+    "to": "G16",
+    "objective": "Say where the two neural folds first meet.",
+    "check_by": "G23",
+    "title": "The seam",
+    "next_q": "What about the rest?",
+    "_start": 80.3,
+    "_dur": 31.3,
+    "_break": 111.3
+   },
+   {
+    "id": "S1E09.G.i04",
+    "from": "G17",
+    "to": "G20",
+    "objective": "Name parts of the body, besides the brain, that come from ectoderm.",
+    "check_by": "E06.01.06",
+    "title": "The rest",
+    "next_q": "How did part become brain?",
+    "_start": 111.6,
+    "_dur": 26.0,
+    "_break": 137.3
+   },
+   {
+    "id": "S1E09.G.i05",
+    "from": "G21",
+    "to": "G24",
+    "objective": "Put the steps from neural plate to neural tube in order.",
+    "check_by": "E06.01.02",
+    "title": "From sheet to brain",
+    "_start": 137.6,
+    "_dur": 47.1
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "ectoderm",
+     "line": "G03",
+     "card": "E00.01.04",
+     "token": "ecto",
+     "view": "day 18 slice, still; top layer lit, rest dimmed"
+    },
+    {
+     "term": "notochord",
+     "line": "G04",
+     "card": "E06.01.01",
+     "token": "meso",
+     "view": "same slice, still; the rod ringed, then both parts in place"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 9.4,
+   "_dur": 14.0
+  }
+ },
+ "retired": []
+}

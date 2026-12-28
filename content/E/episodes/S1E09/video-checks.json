@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E09",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G22": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Now suppose the blockers never came. What would the middle become: skin, brain or neither?",
+   "panel": "The blockers never come. What does the middle of the sheet become?",
+   "options": [
+    "Skin",
+    "Brain",
+    "Neither"
+   ],
+   "answer": 0,
+   "why": "The skin signal would reach the middle too, so it would become skin. Nerve tissue forms only where that signal is missing or stopped.",
+   "cite": "E06.01 MR, E06.06",
+   "card": "E06.01.01",
+   "reveal": "G22a"
+  },
+  "G23": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Where do the two folds first meet: at the head end, in the neck, or at the tail end?",
+   "panel": "Where do the two folds first meet?",
+   "options": [
+    "Head end",
+    "Neck",
+    "Tail end"
+   ],
+   "answer": 1,
+   "why": "The first join is in the neck region. From there the seam runs both ways, and the two ends close last.",
+   "cite": "E06.01 · R05l",
+   "card": "E06.01.02",
+   "reveal": "G23a"
+  }
+ },
+ "ideas": {}
+}

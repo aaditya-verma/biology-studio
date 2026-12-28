@@ -1,0 +1,112 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 184.0,
+  "short": 51.8
+ },
+ "words": {
+  "general": 351,
+  "short": 103
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 114.5,
+  "short": 119.3
+ },
+ "new_terms": {
+  "general": [
+   [
+    "intermediate mesoderm",
+    15.2
+   ],
+   [
+    "yolk sac",
+    19.3
+   ],
+   [
+    "blood islands",
+    41.1
+   ],
+   [
+    "vasculogenesis",
+    75.5
+   ],
+   [
+    "angiogenesis",
+    85.9
+   ],
+   [
+    "blood stem cells",
+    101.9
+   ]
+  ],
+  "short": [
+   [
+    "yolk sac",
+    7.5
+   ],
+   [
+    "blood stem cells",
+    23.0
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 2
+ },
+ "card_body_overlaps": [
+  [
+   "general",
+   "G05"
+  ],
+  [
+   "short",
+   "R02"
+  ]
+ ],
+ "ideas": {
+  "general": [
+   [
+    "S1E12.G.i01",
+    "G01",
+    "G07",
+    41.1
+   ],
+   [
+    "S1E12.G.i02",
+    "G08",
+    "G10",
+    25.9
+   ],
+   [
+    "S1E12.G.i03",
+    "G11",
+    "G14",
+    30.2
+   ],
+   [
+    "S1E12.G.i04",
+    "G15",
+    "G19",
+    39.9
+   ],
+   [
+    "S1E12.G.i05",
+    "G20",
+    "G23",
+    46.9
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 14.7
+ },
+ "review_terms": {
+  "general": {
+   "mesoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

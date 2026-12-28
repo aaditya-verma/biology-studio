@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E18",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "So, why a neck nerve: lungs dragged it down, the diaphragm began there, or the nerve went searching?",
+   "panel": "Why is the diaphragm's nerve a neck nerve?",
+   "options": [
+    "Lungs dragged it",
+    "Diaphragm began there",
+    "Nerve went searching"
+   ],
+   "answer": 1,
+   "why": "The diaphragm begins at neck level in week 4. It moves down as the back outgrows the front, and its nerve grows longer with it.",
+   "cite": "E07.05",
+   "card": "E07.05.01",
+   "reveal": "G21a"
+  },
+  "G23": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "In that hernia, what is the biggest danger: the weak patch, small lungs, or a missing nerve?",
+   "panel": "In this hernia, what is the biggest danger?",
+   "options": [
+    "Weak patch",
+    "Small lungs",
+    "Missing nerve"
+   ],
+   "answer": 1,
+   "why": "Organs in the chest hold back lung growth, so the lungs are small at birth. That can make breathing very hard.",
+   "cite": "E07.05 CC · R10 ch8 p149",
+   "card": "E07.05.02",
+   "reveal": "G23a"
+  }
+ },
+ "ideas": {}
+}

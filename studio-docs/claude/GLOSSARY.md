@@ -1,6 +1,6 @@
 # Glossary
 
-*(Purpose: one name per thing — terms by thread, production, app and project terms. Updated: 28 Dec 2026 · Bio · Fix · GATE split (GATE, CK1–CK6). Before: 26 Dec 2026 · Bio · Build · GPU night queue (GPU runner). Before: 26 Dec 2026 · Bio · Fix · CI layout check split (shard, unit). Before: 25 Dec 2026 · Bio · Build · CB1 board engine (board, stop, fact ref). Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) (Organ scene; drill name). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (segment colours §2; sac/villi, primitive umbilical cord §6). Before: 19 Dec 2026 · Bio · Build · L3 player (player terms §6). Before: 16 Dec 2026 · Bio · Fix · render queue (Render queue). Before: 13 Dec 2026 · Bio · Build · W5b job queue (Job queue, Owner command, Queued, Run by hand; Dispatcher tick runs the queue). Before: 10 Dec 2026 · Bio · Build · K5 map views (Book map views). Before: 26 Nov 2026 · Bio · Fix · video craft (Idea (episode), Primer, MM checklist; D-107). Before: 24 Nov 2026 · Bio · Episode · S1E01 commit (Marked cell). Before: 24 Nov 2026 · Bio · Build · W5 dispatcher (desk.json home, Dispatcher tick, Desk answers). Before: 24 Nov 2026 · Bio · Fix · tentative rows (Desk, desk.json, Tentative step; §9 Step ids). Before: 22 Nov 2026 · Bio · Build · L2 lessons (lesson, sitting, lesson step, On the go, Study, Mixed review, recall stats). Before: 21 Nov 2026 · Bio · Build · W2 scheduler (plan, resource row, critical path, run, professor suggestion). Before: 21 Nov 2026 · Bio · Build · H2 reviewer mode (Reviewer mode, human science pass, plain line). Before: 21 Nov 2026 · Bio · Build · V2 3D drills (drill, pin, masked stamp, scene view, demo card; notochord looks). Before: 21 Nov 2026 · Bio · Build · L1 learning core (statuses, deck, guide card). Before: 20 Nov 2026 · Bio · Fix · Visual style 2 port — §5 Lesson, Part, segment mode, leader line, media tag, clinical link slot, honesty tag, end-state handoff (D-046). Before: 20 Nov 2026 · Bio · Content · C1 Part 0 + Ch 5 — §6 Remember prompt, Clinical link, Where it shows up (D-042). Before: 20 Nov 2026 · Bio · Build · Visual style commit — §8 five look terms (D-041). Before: 19 Nov 2026 · Bio · Build · W1 progress map — §8 progress map, steps.json, owner input, can start now, proposed status (D-040). Before: 19 Nov 2026 · Bio · Research · X1 Ch 06 — §7 CS11–CS23 events + R02 age note (D-039). Before: 19 Nov 2026 · Bio · Build · V1 viewer — day key, stamp, cut plane, axis gizmo, still; embryo axes + planes. Before: 18 Nov 2026 · Bio · Fix · doc reconcile — ported from the uploaded copy: §5 rendition, §6 device class, input class, test matrix, layout check, contact sheet (D-033); added host, Short, kinetic captions (D-032). Our own words. Each embryology term gets its book citation once I1 numbers the sections. New term → add it here.)*
+*(Purpose: one name per thing — terms by thread, production, app and project terms. Updated: 28 Dec 2026 · Bio · Content · S1 scripts commit (Season 1 script terms). Before: 28 Dec 2026 · Bio · Fix · GATE split (GATE, CK1–CK6). Before: 26 Dec 2026 · Bio · Build · GPU night queue (GPU runner). Before: 26 Dec 2026 · Bio · Fix · CI layout check split (shard, unit). Before: 25 Dec 2026 · Bio · Build · CB1 board engine (board, stop, fact ref). Before: 23 Dec 2026 · Bio · Build · V5b placenta scenes (part 2) (Organ scene; drill name). Before: 22 Dec 2026 · Bio · Build · V5b placenta scenes (segment colours §2; sac/villi, primitive umbilical cord §6). Before: 19 Dec 2026 · Bio · Build · L3 player (player terms §6). Before: 16 Dec 2026 · Bio · Fix · render queue (Render queue). Before: 13 Dec 2026 · Bio · Build · W5b job queue (Job queue, Owner command, Queued, Run by hand; Dispatcher tick runs the queue). Before: 10 Dec 2026 · Bio · Build · K5 map views (Book map views). Before: 26 Nov 2026 · Bio · Fix · video craft (Idea (episode), Primer, MM checklist; D-107). Before: 24 Nov 2026 · Bio · Episode · S1E01 commit (Marked cell). Before: 24 Nov 2026 · Bio · Build · W5 dispatcher (desk.json home, Dispatcher tick, Desk answers). Before: 24 Nov 2026 · Bio · Fix · tentative rows (Desk, desk.json, Tentative step; §9 Step ids). Before: 22 Nov 2026 · Bio · Build · L2 lessons (lesson, sitting, lesson step, On the go, Study, Mixed review, recall stats). Before: 21 Nov 2026 · Bio · Build · W2 scheduler (plan, resource row, critical path, run, professor suggestion). Before: 21 Nov 2026 · Bio · Build · H2 reviewer mode (Reviewer mode, human science pass, plain line). Before: 21 Nov 2026 · Bio · Build · V2 3D drills (drill, pin, masked stamp, scene view, demo card; notochord looks). Before: 21 Nov 2026 · Bio · Build · L1 learning core (statuses, deck, guide card). Before: 20 Nov 2026 · Bio · Fix · Visual style 2 port — §5 Lesson, Part, segment mode, leader line, media tag, clinical link slot, honesty tag, end-state handoff (D-046). Before: 20 Nov 2026 · Bio · Content · C1 Part 0 + Ch 5 — §6 Remember prompt, Clinical link, Where it shows up (D-042). Before: 20 Nov 2026 · Bio · Build · Visual style commit — §8 five look terms (D-041). Before: 19 Nov 2026 · Bio · Build · W1 progress map — §8 progress map, steps.json, owner input, can start now, proposed status (D-040). Before: 19 Nov 2026 · Bio · Research · X1 Ch 06 — §7 CS11–CS23 events + R02 age note (D-039). Before: 19 Nov 2026 · Bio · Build · V1 viewer — day key, stamp, cut plane, axis gizmo, still; embryo axes + planes. Before: 18 Nov 2026 · Bio · Fix · doc reconcile — ported from the uploaded copy: §5 rendition, §6 device class, input class, test matrix, layout check, contact sheet (D-033); added host, Short, kinetic captions (D-032). Our own words. Each embryology term gets its book citation once I1 numbers the sections. New term → add it here.)*
 
 ## 1. Timeline & staging (thread T)
 - **Fertilization age vs gestational age:** embryology counts from fertilization; clinicians count from the last menstrual period (about 2 weeks earlier). Always say which.
@@ -25,6 +25,36 @@
 - **Neural plate → neural tube:** ectoderm thickens, folds and closes into the tube that becomes the brain and spinal cord.
 - **Somites:** paired blocks of paraxial mesoderm along the axis.
 - **Embryo folding:** the flat disc folds head-to-tail and side-to-side into a body shape (week 4).
+
+### Season 1 script terms (S1E02–S1E19; own words, from the reviewed cards)
+- **Primitive node:** the front end of the primitive streak. The first cells through it go toward the head.
+- **Prechordal plate:** a small midline patch just ahead of the notochord's tip; later it helps start the forebrain.
+- **Oropharyngeal membrane / cloacal membrane:** two places, at the head end and the tail end, where ectoderm and endoderm stick together with no mesoderm between; the future mouth opening, and the anus and urogenital opening.
+- **Forebrain:** the front part of the brain; it forms the cerebral hemispheres, thalamus and hypothalamus.
+- **AVE (anterior visceral endoderm):** cells in the lower layer at the future head end that switch on head genes and block NODAL.
+- **NODAL:** a signal that sets up and keeps the primitive streak, and later marks the left side.
+- **PITX2:** the master gene for left-sidedness, switched on by NODAL on the left.
+- **Paraxial / intermediate / lateral plate mesoderm:** three strips on each side, from the midline out: somites · kidneys and sex glands · two sheets, one for limb bones and part of the body wall, one for the gut wall (around its endoderm lining).
+- **Neural tube:** the closed tube that becomes the brain and spinal cord.
+- **Neuropores:** the tube's open ends; the head end closes at about day 25, the tail end at about day 28.
+- **Anencephaly:** most of the brain is missing because the tube's head end never shut.
+- **Spina bifida:** a closure failure somewhere below the head, most often in the lower back.
+- **Folic acid:** a vitamin that prevents a large share of neural tube defects when it is started before conception.
+- **Transcription factor:** a protein that controls other genes.
+- **Homeobox genes / Hox genes:** genes that code for transcription factors; the Hox genes help set the head-to-tail pattern. **HOX code:** which Hox genes are on at a body level.
+- **Parietal layer / visceral layer:** the outer sheet lining the body wall, and the inner sheet covering the organs; one folded sheet, joined at each organ's root.
+- **Serous membrane:** the thin, slippery sheet that lines the belly, lung and heart cavities and covers the organs in them (peritoneum, pleura, pericardium).
+- **Dorsal mesentery:** a double layer of peritoneum that hangs the gut from the back body wall.
+- **Amnion:** the membrane of the fluid-filled sac round the embryo; it also covers the umbilical cord.
+- **Gastroschisis / omphalocele:** bare bowel beside the umbilicus, because the wall did not close · gut that stayed in the cord, covered by amnion.
+- **Septum transversum:** a thick plate of mesoderm that folding carries to below the heart; the scaffold on which the diaphragm forms.
+- **Lung buds:** the first, tiny lungs; they grow into the two channels beside the foregut.
+- **Pleuropericardial membranes:** thin sheets split off the body wall by the growing lungs; they wall off the heart from the lungs.
+- **Central tendon:** the diaphragm's tough centre; in Langman 14e it comes from the fused pleuroperitoneal membranes.
+- **Phrenic nerve:** the diaphragm's nerve, from neck levels C3–C5.
+- **Congenital diaphragmatic hernia:** belly organs push into the chest, usually through a patch of diaphragm that never got muscle.
+- **Sacrococcygeal teratoma:** a tumour at the base of the spine, from remnants of the primitive streak.
+- **Situs inversus / heterotaxy:** all organs mirrored · only some reversed, or both sides alike.
 
 ## 4. Don't confuse (feeds Check distractors)
 | These | The difference |
@@ -204,7 +234,7 @@ Each letter is one track. Lane = where it sits on the Plan (lock lane runs one a
 | **R** | Render a video | R1 | GPU |
 | **F…** | Flags (⚑ decisions) | FD digest, FA answers | You / Lock |
 | **GATE** | Use gate: 1 day of real use + a 24-h cold Check (D-171) | GATE | You |
-| **CK1–CK6** | Card batches K1 to K6: six commits of drafted cards | CK1 | Claude |
+| **CK1–CK7** | Card batches K1 to K7: seven commits of drafted cards | CK1 | Claude |
 | **D / G** | After-gate: Drive sync, Guide | D1, G1 | Ideas |
 | **IB** | Ideas backlog items | IB01–IB25 | Ideas |
 | **Fixes** | One-off repairs | CIG (CI guard), MAPF (map compare), WCON (Windows UTF-8) | Lock |

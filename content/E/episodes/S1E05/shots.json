@@ -1,0 +1,440 @@
+{
+ "spec": 2,
+ "episode": "S1E05",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera, on her own plate",
+   "what": "Nani asks the question. No adult organs and no diagram beside her",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "new": "host take",
+   "reuse": "S1E01/S01",
+   "key": "warm key, no tokens on screen"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "from the back (az 180, el 85), still",
+   "what": "Primer 1: the streak lit, rest dimmed",
+   "labels": [
+    "Primitive streak"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "new": "none",
+   "reuse": "S1E01/S04"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "same camera as S02, still",
+   "what": "Primer 2: the node ringed at the streak's head end, rest dimmed",
+   "labels": [
+    "Primitive node"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "new": "none",
+   "reuse": "S1E01/S05"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "same camera, eases ≤ 15° down; top layer goes see-through",
+   "what": "Primer 3: the mesoderm lit under the see-through top layer; then all three parts in place for the 2 s hold. The streak and node labels carry over, no new fade-in",
+   "labels": [
+    "Mesoderm",
+    "Primitive streak",
+    "Primitive node"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N2"
+   ],
+   "new": "none",
+   "reuse": "S1E01/S11"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "from the back, tilted (az 180, el 60), slow push-in to the streak",
+   "what": "The whole disc; a few plain cells go in at several places along the streak",
+   "labels": [
+    "Mesoderm"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N4"
+   ],
+   "new": "entering cells at several places",
+   "reuse": "S1E01/S06"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "same camera as S05, still",
+   "what": "The guess: one ring steps to the head end, halfway, the tail end, in time with the voice. No paths, no zone names",
+   "labels": [
+    "Head end",
+    "Halfway",
+    "Tail end"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N3"
+   ],
+   "new": "ring places on the streak"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "same camera, still",
+   "what": "Three cells go in at the three ringed places and their paths part. They stop short of any named part. No stadium, ticket or gate is drawn",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4"
+   ],
+   "new": "three paths"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "close on the node (az 180, el 60)",
+   "what": "Zone 0: the front of the node ringed; its cells run straight forward in the midline",
+   "labels": [
+    "Primitive node"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4"
+   ],
+   "new": "entry zone 0 + path",
+   "reuse": "S1E01/S14"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "close on node and front of the streak (az 180, el 60), eases back",
+   "what": "Zone 1: node edges and front of the streak marked; cells settle on both sides, right beside the midline. No vertebrae or ribs drawn",
+   "labels": [
+    "Paraxial mesoderm"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "new": "entry zone 1 + paths"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "tracks back along the streak, same height",
+   "what": "Zone 2: the middle of the streak marked; cells settle a little farther out on both sides",
+   "labels": [
+    "Intermediate mesoderm"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "new": "entry zone 2 + paths"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "tracks back along the streak, same height",
+   "what": "Zone 3: the part behind the middle marked; cells settle farther out, still inside the disc",
+   "labels": [
+    "Lateral plate mesoderm"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4",
+    "N5"
+   ],
+   "new": "entry zone 3 + paths"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "tracks to the tail end, then pulls back until the disc edge is clear",
+   "what": "Zone 4: the last stretch marked; cells cross the disc edge and join the tissue outside it. 2 s hold",
+   "labels": [
+    "Outside the embryo"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4",
+    "N6"
+   ],
+   "new": "entry zone 4 + paths + tissue outside the disc"
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "from the back, tilted (az 180, el 60), whole disc, still",
+   "what": "All four zones and their paths together. The ring steps node → tail; at each stop it holds, then the matching settled place lights, midline → edge",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N5",
+    "N6"
+   ],
+   "new": "all zones at once"
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "same camera as S13, still",
+   "what": "The four names light up in order on their settled places; 2 s hold",
+   "labels": [
+    "Paraxial",
+    "Intermediate",
+    "Lateral plate",
+    "Outside the embryo"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N5",
+    "N6",
+    "N7"
+   ],
+   "new": "four labels in one frame"
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "same camera, push-in to the front half of the streak",
+   "what": "Payoff: zone 1 and its paths light on 'Backbone', zone 2 on 'Kidneys'. No adult organs drawn",
+   "labels": [
+    "Head end",
+    "Halfway"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N5"
+   ],
+   "new": "zones 1 and 2, relit"
+  },
+  {
+   "id": "S16",
+   "kind": "check",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "from the back, tilted (az 180, el 60), still",
+   "what": "Check 1: labels and paths off; one cell waits behind the middle of the streak, clearly short of the tail end, ringed. On the reveal it goes in and settles in the lateral plate place",
+   "labels": [
+    "Lateral plate mesoderm"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4"
+   ],
+   "new": "one cell, zone 3"
+  },
+  {
+   "id": "S17",
+   "kind": "check",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "same camera as S16, a little wider",
+   "what": "Check 2: labels and paths off; one cell waits at the very tail end, ringed. On the reveal it crosses the disc edge",
+   "labels": [
+    "Outside the embryo"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N4",
+    "N6"
+   ],
+   "new": "one cell, zone 4"
+  },
+  {
+   "id": "S18",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Teaser: Nani tilts her head and asks. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N1"
+   ],
+   "new": "host take",
+   "reuse": "S1E01/S24",
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "host+3D",
+   "scene": "host / sc-E00.01.04",
+   "day": "16",
+   "view": "frame 1: the disc from the back fills the frame, two places on the streak lit in turn; Nani cut-in at ~1.5 s on her own plate",
+   "what": "Hook: disc, two places and first caption at 0 s, so it works muted; then Nani; back to the disc on 'where it goes in'",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3"
+   ],
+   "new": "two ring places"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16",
+   "view": "whole disc → close on the streak → cells going in (3 cuts, none over 3 s)",
+   "what": "The streak, then cells going in and the middle layer lit below",
+   "labels": [
+    "Primitive streak"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N4"
+   ],
+   "new": "entering cells",
+   "reuse": "S1E01/SS2"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "head end ringed → cells going in → wider (3 cuts, none over 3 s)",
+   "what": "Zone 1: cells go in and settle beside the midline",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4"
+   ],
+   "new": "entry zone 1, as S09"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "halfway ringed → cells going in → wider (3 cuts, none over 3 s)",
+   "what": "Zone 2: cells go in and settle farther out",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4"
+   ],
+   "new": "entry zone 2, as S10"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "16→17",
+   "view": "behind halfway, cells settling → tail end ringed → disc edge, cells crossing (3 cuts, none over 3 s)",
+   "what": "Zone 3 settles inside the disc; zone 4 crosses the edge on 'Tissue outside'",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N4",
+    "N6"
+   ],
+   "new": "entry zones 3 and 4, as S11 and S12"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "close along the streak → all zones → whole disc, paths lit → wider, 2 s hold (4 cuts, none over 3 s)",
+   "what": "Close on 'One groove', all zones on 'many ways in', then the whole disc with every path lit",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N3",
+    "N5",
+    "N6"
+   ],
+   "new": "all zones, as S13"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Mesoderm · Part 5'; backdrop = the SS6 frame",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [],
+   "new": "none",
+   "reuse": "S1E01/SS7"
+  }
+ ],
+ "needs": {
+  "N1": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E05V.",
+  "N2": "Primer: streak, node and mesoderm must all read in one day-16 frame at 210 px high. The mesoderm sits under the top layer, so the top layer goes see-through, as S1E01 S11. Step: S1E05V animatic (G-Art).",
+  "N3": "NEW · entry zones. Overlay on the disc, no new anatomy. Zone 0 front of the node · 1 node edges + front of the streak · 2 middle · 3 behind the middle · 4 very tail end. The book gives the order but no lengths, so the borders are ours: soft ends, no numbers, never a hard line. A bracket and a pattern beside the streak, plus one accent ring at a time. Step: S1E05V.",
+  "N4": "NEW · entering cells and paths. Zone 0: straight forward in the midline. Zones 1–3: in through the streak, then sideways and forward under the top layer, on both sides. Zone 4: out over the nearest disc edge at the tail end, not toward the head. No cell crosses back over the streak. Same cell size and look as the S1E01 marked cell, but no 'our cell' and no cell-size claim. Step: S1E05V (G-Sci on stills).",
+  "N5": "Colour: every kind of mesoderm keeps the one --g-meso token (B3). Tell the kinds apart by place, pattern and label, never by a new hue. Do not draw finished strips: on day 17 these are places cells settle, not the separate strips of S1E11. Step: S1E05V (G-Sci on stills).",
+  "N6": "NEW · tissue outside the disc. sc-E00.01.04 draws nothing beyond the disc edge. Add a plain, soft-edged margin (--g-ctx, with a few faint --g-meso cells already there before zone 4 cells arrive, because this tissue has a second source: f9), named only 'Outside the embryo'. Do not draw or label a chorion, amnion, yolk sac or stalk. Step: S1E05V (G-Sci on stills).",
+  "N7": "S14 has four labels of up to 3 words, in the short form the voice says. Primitive node in S08 is carried by the overlay's recall. Allowed (≤ 6), but check that the leaders don't cross at 210 px high. All four are on the same side of the midline. Step: S1E05V (G-Art).",
+  "N8": "Own picture, not the book's: the fate map is a book figure (Fig 5.7). Use our tilted camera, our disc shape and one zone at a time. No flat top-down chart with curved arrows. Step: S1E05V (G-Sci, G1).",
+  "N9": "Honesty line for the description of both cuts: fate maps like this come from animal embryos (note on E05.04.02 f1). The voice gives the book's answer and does not say 'in humans'. Step: S1E05R (description).",
+  "N10": "Closed: E05.04.02 on main since 28 Dec 2026, CK1; compared with the drafts there, no spoken word changed."
+ },
+ "retired": []
+}

@@ -1,0 +1,86 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 184.3,
+  "short": 50.3
+ },
+ "words": {
+  "general": 359,
+  "short": 98
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 116.9,
+  "short": 116.9
+ },
+ "new_terms": {
+  "general": [
+   [
+    "primitive node",
+    16.3
+   ],
+   [
+    "paraxial mesoderm",
+    67.0
+   ],
+   [
+    "intermediate mesoderm",
+    82.6
+   ],
+   [
+    "lateral plate mesoderm",
+    89.9
+   ]
+  ],
+  "short": [
+   [
+    "primitive streak",
+    6.7
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [],
+ "ideas": {
+  "general": [
+   [
+    "S1E05.G.i01",
+    "G01",
+    "G09",
+    59.3
+   ],
+   [
+    "S1E05.G.i02",
+    "G10",
+    "G15",
+    46.6
+   ],
+   [
+    "S1E05.G.i03",
+    "G16",
+    "G18",
+    25.0
+   ],
+   [
+    "S1E05.G.i04",
+    "G19",
+    "G22",
+    53.4
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 15.1
+ },
+ "review_terms": {
+  "general": {
+   "primitive streak": "E00.01.01",
+   "mesoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}

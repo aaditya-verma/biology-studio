@@ -1,0 +1,500 @@
+{
+ "spec": 2,
+ "episode": "S1E19",
+ "shots": [
+  {
+   "id": "S01",
+   "kind": "3D+host",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "18",
+   "view": "Nani to camera; hard cut on 'a flat disc' to the disc from the side, head end on the left, still; back to Nani on 'This time'",
+   "what": "Nani asks the season's question, then hands it over with an open palm. The flat disc lies between its two sacs, unlabelled",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N2"
+   ],
+   "reuse": "S1E13/S05",
+   "key": "Nani: warm key, no tokens on screen"
+  },
+  {
+   "id": "S02",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "17",
+   "view": "from the head, cut across, still (so the body's left is on the right of the frame)",
+   "what": "Primer. The three layers with labels off through G02's 2.8 s pause. Each layer lights and gets its label only as it is named; all three stay lit for the end hold",
+   "labels": [
+    "Ectoderm",
+    "Mesoderm",
+    "Endoderm"
+   ],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "reuse": "S1E01/S13"
+  },
+  {
+   "id": "S03",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "15",
+   "view": "from the right, cut lengthwise, still, framed on the head half",
+   "what": "Stamp counts back to day 15. The two-layer starting disc, its upper sheet lit. The groove is out of frame, because it is the answer. Still through the pause",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N3",
+    "N5"
+   ],
+   "reuse": "S1E01/S02e"
+  },
+  {
+   "id": "S04",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "15→17",
+   "view": "from the right, cut lengthwise; then from the back",
+   "what": "Cells move to the groove, slip under and spread. The marked cell and its ring are left out: this is not one cell's story",
+   "labels": [
+    "Primitive streak"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N1",
+    "N5",
+    "N8"
+   ],
+   "reuse": "S1E01/S08, S1E01/S10, S1E01/S11"
+  },
+  {
+   "id": "S05",
+   "kind": "3D",
+   "scene": "sc-E05.02.01",
+   "day": "16→18",
+   "view": "low behind the node, looking to the head end; then from the right and above, still",
+   "what": "Cells go in at the front of the streak and stream straight towards the head; dissolve to the finished rod. Still through the pause",
+   "labels": [
+    "Notochord"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5"
+   ],
+   "reuse": "S1E03/S07, S1E03/S14"
+  },
+  {
+   "id": "S06",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "18",
+   "view": "cut across, from the head; then from above with a low tilt",
+   "what": "The rod under the top layer, then the same place with the middle of the top layer thickened, ringed once. The signal is said, not drawn",
+   "labels": [
+    "Plate"
+   ],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N1",
+    "N5"
+   ],
+   "reuse": "S1E03/S11, S1E09/S08",
+   "scene2": "sc-E05.02.01"
+  },
+  {
+   "id": "S07",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "20→28",
+   "view": "from the tail end, low; then from the back, pulling back",
+   "what": "Edges rise, touch at the neck (ringed), and the seam runs both ways until both ends are shut",
+   "labels": [
+    "Neck",
+    "Tube"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5"
+   ],
+   "reuse": "S1E09/S10, S1E09/S12, S1E09/S13, S1E09/S14"
+  },
+  {
+   "id": "S08",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "18→22",
+   "view": "half cut along the midline, from the side, head end on the left, still",
+   "what": "Stamp counts back to day 18. The flat disc again; the plate, then the closing tube, lights along its back, broad head end first. Stops before the bulge, so the picture doesn't answer. Still through the pause",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N5"
+   ],
+   "reuse": "S1E13/S05, S1E13/S06"
+  },
+  {
+   "id": "S09",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "18→35, then 28",
+   "view": "as S08, one take; hard cut on 'the sides' to the cut face of the trunk (seen from the tail side: L on the left of the frame, L and R marked)",
+   "what": "The whole fold, once, head end first. Then the closed day-28 slice (CS12, ≈ 5 mm)",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5",
+    "N6"
+   ],
+   "reuse": "S1E13/S19",
+   "scene2": "sc-E07.01.01"
+  },
+  {
+   "id": "S10",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "22→28",
+   "view": "half cut along the midline, from the side, head end on the left; close on the belly for the gap",
+   "what": "Part of the lower sac is taken in and becomes the gut; then the one open gap, ringed",
+   "labels": [
+    "Gut"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5"
+   ],
+   "reuse": "S1E13/S15, S1E13/S14"
+  },
+  {
+   "id": "S11",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "28",
+   "view": "cut face, still (seen from the tail side: L on the left of the frame, L and R marked)",
+   "what": "Gut tube, closed wall, and the space between them, ringed as the voice says 'space'. Still through the pause",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3"
+   ],
+   "reuse": "S1E15/S15"
+  },
+  {
+   "id": "S12",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "18→20, then 21→28",
+   "view": "cut face, close on one side; then wide (seen from the tail side: L on the left of the frame, L and R marked)",
+   "what": "Gaps open in the outer strip and join; then the sides fold down and shut the space in",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5"
+   ],
+   "reuse": "S1E15/S07, S1E15/S14"
+  },
+  {
+   "id": "S13",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "28 → 22",
+   "view": "cut face, still (seen from the tail side: L on the left of the frame, L and R marked); then the midsagittal half, head on the left, still",
+   "what": "The one space, lit. On 'What swung', cut to the first frame of S1E17's swing: the plate is there, unlabelled and not ringed. Still through the pause",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N5"
+   ],
+   "reuse": "S1E15/S15, S1E17/S04",
+   "scene2": "sc-E07.01.01"
+  },
+  {
+   "id": "S14",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "22→28",
+   "view": "midsagittal half, head on the left, still",
+   "what": "The head end curls under and the plate swings with it, to lie below the heart",
+   "labels": [
+    "Septum transversum"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N7"
+   ],
+   "reuse": "S1E17/S04"
+  },
+  {
+   "id": "S15",
+   "kind": "3D",
+   "scene": "new: sc-E07.05.01 (V5e, not built yet)",
+   "day": "week 5→month 4",
+   "view": "from below, back at the top: the body's left on the left of the frame, L and R marked, chip 'Seen from below'",
+   "what": "Two open channels, ringed one after the other; folds close them; muscle fills the rim. One unbroken stamp, 'Week 5 → month 4': the channels close inside it, on no date. Labels off and still through the question",
+   "labels": [
+    "Channels",
+    "Diaphragm"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5",
+    "N7",
+    "N10"
+   ],
+   "reuse": "S1E18/S05, S1E18/S07, S1E18/S08"
+  },
+  {
+   "id": "S16",
+   "kind": "check",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "28",
+   "view": "plain plate with the chips; on the reveal, from the back, low on the trunk, still",
+   "what": "Check 1: no anatomy until the reveal, because a ringed gap would show the answer. Then the gap low in the tube, ringed, with its label and the Clinical link tag. No child, no wound",
+   "labels": [
+    "Spina bifida"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N7"
+   ],
+   "reuse": "S1E10/S14",
+   "clinical": true
+  },
+  {
+   "id": "S17",
+   "kind": "3D+diagram",
+   "scene": "new: sc-E07.05.01 (V5e, not built yet)",
+   "day": "month 4",
+   "view": "from below, back at the top (chip 'Seen from below', patch on the left of the frame); hard cut on 'belly organs' to the chest (chip 'Seen from the front', patch on the right of the frame); L and R marked in both",
+   "what": "The patch without muscle, ringed: thin, not a hole. Then the plain outline, with bowel and stomach in the chest. No face, no baby; its stamp is the word 'Newborn'. On 'Which step', cut to S18's plain plate, no chips yet; still through the pause",
+   "labels": [
+    "Weak patch"
+   ],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3",
+    "N7",
+    "N10"
+   ],
+   "reuse": "S1E18/S14, S1E18/S15",
+   "clinical": true
+  },
+  {
+   "id": "S18",
+   "kind": "check",
+   "scene": "new: sc-E07.05.01 (V5e, not built yet)",
+   "day": "week 6→month 4",
+   "view": "plain plate with the chips; on the reveal, from below, back at the top (chip 'Seen from below', L and R marked)",
+   "what": "Check 2: no anatomy until the reveal, because any slice would show what is shut. Then the channels shut under one unbroken stamp, 'Week 6 → month 4', with no date on the closing frame",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N3",
+    "N7",
+    "N10"
+   ],
+   "reuse": "S1E18/S07, S1E18/S08"
+  },
+  {
+   "id": "S19",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "18",
+   "view": "the disc from the side, head end on the left, still",
+   "what": "The opening picture again, unlabelled, with the season's question. Still through the pause",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N3"
+   ],
+   "reuse": "S1E13/S05"
+  },
+  {
+   "id": "S20",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "17 · 28 · 28 · month 4 · end of week 8",
+   "view": "five end states, one per phrase, hard cuts, each still",
+   "what": "Payoff. Layers, rod and tube, folded body, diaphragm; on the hold, the end-of-week-8 body. Each is an end state from its own episode, with its own stamp; the step from month 4 back to week 8 counts back on screen. Layers: seen from the head, L on the right of the frame. Tube: whole, from the back, before its cut. Body slice: from the tail side, L on the left. Diaphragm: from below, L on the left. L and R marked",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N5",
+    "N6",
+    "N10"
+   ],
+   "reuse": "S1E01/S22, S1E09/S14, S1E13/S19, S1E18/S08, S1E08/S08",
+   "scene2": "new: sc-E06.00.01 (growth strip, step V5e, not built)"
+  },
+  {
+   "id": "S21",
+   "kind": "host",
+   "scene": "host",
+   "day": null,
+   "view": "to camera",
+   "what": "Nani, pleased, then curious. No props, no diagram",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N2",
+    "N12"
+   ],
+   "key": "warm key"
+  },
+  {
+   "id": "SS1",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "18",
+   "view": "the disc: wide, the head end, the tail end (3 set-ups)",
+   "what": "Hook: the disc and the title on screen at 0 s, so it works muted",
+   "labels": [],
+   "tag": "Simplified",
+   "needs": [
+    "N1",
+    "N9"
+   ],
+   "reuse": "S1E13/S05"
+  },
+  {
+   "id": "SS2",
+   "kind": "3D",
+   "scene": "sc-E00.01.04",
+   "day": "15→17",
+   "view": "lengthwise cut, close, then the section (3 set-ups), 1.5 s hold",
+   "what": "Cells slip under; the section ends with three layers. No marked cell",
+   "labels": [],
+   "tag": "Exaggerated for clarity",
+   "needs": [
+    "N1",
+    "N5",
+    "N8",
+    "N9"
+   ],
+   "reuse": "S1E01/S08, S1E01/S10, S1E01/S13"
+  },
+  {
+   "id": "SS3",
+   "kind": "3D",
+   "scene": "new: sc-E06.01.02 (V5c, not built yet)",
+   "day": "18→28",
+   "view": "the rod, the plate, the closed tube (3 set-ups), 1.5 s hold",
+   "what": "Rod, plate, tube, in step with the words",
+   "labels": [
+    "Rod",
+    "Tube"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5",
+    "N9"
+   ],
+   "reuse": "S1E03/S14, S1E09/S08, S1E09/S14",
+   "scene2": "sc-E05.02.01"
+  },
+  {
+   "id": "SS4",
+   "kind": "3D",
+   "scene": "new: sc-E06.03.01 (V5d, not built yet)",
+   "day": "18→28",
+   "view": "from the side: wide, head end, tail end (3 set-ups), 1.5 s hold",
+   "what": "The disc bulges; both ends curl under",
+   "labels": [],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5",
+    "N9"
+   ],
+   "reuse": "S1E13/S06, S1E13/S07"
+  },
+  {
+   "id": "SS5",
+   "kind": "3D",
+   "scene": "sc-E07.01.01",
+   "day": "22→28",
+   "view": "cut face (seen from the tail side: L on the left of the frame, L and R marked): wide, one side, closed (3 set-ups), 1.5 s hold",
+   "what": "The sides fold down and meet; the gut tube is inside",
+   "labels": [
+    "Gut"
+   ],
+   "tag": "Time compressed",
+   "needs": [
+    "N1",
+    "N5",
+    "N9"
+   ],
+   "reuse": "S1E15/S14"
+  },
+  {
+   "id": "SS6",
+   "kind": "3D",
+   "scene": "new: sc-E07.05.01 (V5e, not built yet)",
+   "day": "week 5→month 4, then end of week 8",
+   "view": "from below, back at the top (chip 'Seen from below', L and R marked): open, closed; then the whole body from its left (3 set-ups), 1.5 s hold",
+   "what": "The channels close under one unbroken stamp, on no date; the last picture is the body the disc became",
+   "labels": [],
+   "tag": "Not to scale",
+   "needs": [
+    "N1",
+    "N5",
+    "N6",
+    "N9",
+    "N10"
+   ],
+   "reuse": "S1E18/S05, S1E18/S08, S1E08/S08",
+   "scene2": "new: sc-E06.00.01 (growth strip, step V5e, not built)"
+  },
+  {
+   "id": "SS7",
+   "kind": "endcard",
+   "scene": "end card",
+   "day": null,
+   "view": "—",
+   "what": "'Full episode in the app' + chip 'Season recap · Part 19'; backdrop = plain colour, no embryo, so no stamp is due",
+   "labels": [],
+   "tag": null,
+   "needs": [
+    "N11"
+   ]
+  }
+ ],
+ "needs": {
+  "N1": "REUSE, NO NEW GEOMETRY: every shot with a `reuse` field takes its picture from a finished shot of that episode. S1E19V can start only when S1E01, S1E03, S1E08, S1E09, S1E10, S1E13, S1E15, S1E17 and S1E18 have rendered. Use the raw frames without overlay, and put this episode's own labels, stamp and tag on them. If a source shot is cut or changed at its animatic, pick its nearest end state and log it. Step: S1E19V.",
+  "N2": "HOST: one new take of Nani for S01 (question, open palm) and one for S21. No other new picture in the episode. Step: S1E19V.",
+  "N3": "NOTHING GIVES THE ANSWER AWAY. The picture under every question and its pause is still, unlabelled and does not show the answer (S02, S03, S05, S08, S11, S13, S15–S19). A label comes on only with its word. G-Learn checks this on the animatic. Step: S1E19V.",
+  "N4": "PRIMER AS RECALL. The spec wants a primer that names parts and asks nothing new. Here the viewer is asked to name them first, with a 2.8 s pause (visual-style §15: a recap opens with a retrieval question). The builder's primer target still holds. G-Learn signs this. Step: S1E19V.",
+  "N5": "TIME JUMPS. The story goes back several times (tube day 28 → disc day 18; closed slice day 28 → gaps day 18). The day stamp must count back on screen before each picture, and nothing un-grows. Weeks and days are after fertilization. One size per day, as the scenes hold it: day 21 ≈ 2.5 mm · day 28 = CS12, ≈ 5 mm · day 35 ≈ 8.5 mm · day 56 ≈ 29 mm crown to rump. Stamps in weeks keep the source episode's range. S1E09's second join near the front of the brain stays dim, no ring. Step: S1E19V (G-Sci).",
+  "N6": "MIXED SCALES in S20 and SS6: a disc of about a millimetre, a month-4 diaphragm and a 3 cm embryo in one run. Tag 'Not to scale' for the whole shot, and each picture carries its own stamp. S09 cuts from day 35 back to a day-28 slice: the stamp says so. Step: S1E19V (G-Sci).",
+  "N7": "HAND-OFF RULES STILL HOLD: S1E18 N5 (weak patch: thin, never a hole; body's left on the frame's left from below and on its right from the front, L and R marked), N8 (no date on the frame where the channels shut: the book gives none; consistency C01), N9 (plate covered, centre in the folds' colour); S1E10's spina bifida shot (no child, no wound); 'Clinical link' tag from S16's reveal through S17. Step: S1E19V (G-Sci).",
+  "N8": "S1E01's shots carry a marked cell with an accent ring, its S13 and S22 included. Render S02, S04, S20 and SS2 again with the cell and ring off (same scene, camera and seed) if the ring is baked into the frames; if it is overlay, just leave it out. Step: S1E19V.",
+  "N9": "THE SHORT IN 9:16. Its pictures come from the same scenes, reframed for 9:16; where the source episode has a Short shot of the same state, take that one. New framing, no new geometry. Step: S1E19V.",
+  "N10": "SIDES AND PART COLOURS (consistency C05, C16). Trunk slices (S09, S11–S13, SS5) are seen from the tail side and the diaphragm (S15, S17, S18, SS6) from below: the body's left is on the frame's left. The primer section (S02) is seen from the head and the chest (S17) from the front: the body's left is on the frame's right. L and R stay on screen, and S15, S17, S18 and SS6 carry their view chip. Never mirror a frame. The chip 'Colours: diaphragm parts' is on for every diaphragm picture, because the first wall changes from the middle layer's colour (S14) to its part colour (S15). Step: S1E19V (G-Sci, G-Art).",
+  "N11": "END CARD (consistency C13, DSK.q-S1ENDCARD). Plain backdrop, no embryo, so no stamp. If S1E19V puts a finished picture behind it, that picture keeps its own day, size and scale bar. Step: S1E19V.",
+  "N12": "UP NEXT (consistency C17, DSK.q-S1ORDER). S1E19 is last in the season's release order (01 → 03 → 05 → 02 → 04 → 06, then by number to 19). 'Up next' leads from S1E18 to S1E19. After S1E19 it offers Season 2's first episode once that is out; until then nothing autoplays, and never S1E20 or a jump back by episode number. Step: S1E19L."
+ },
+ "retired": []
+}

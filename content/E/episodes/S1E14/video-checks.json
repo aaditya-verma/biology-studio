@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E14",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G22": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. Where is a gene numbered thirteen most likely to act: near the head, near the tail, or everywhere?",
+   "panel": "Where does a gene numbered 13 act?",
+   "options": [
+    "Near the head",
+    "Near the tail",
+    "Everywhere"
+   ],
+   "answer": 1,
+   "why": "High-numbered genes act far back; low-numbered genes act nearer the head.",
+   "cite": "E06.04",
+   "card": "E06.04.01",
+   "reveal": "G22a"
+  },
+  "G23": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "What tells one level from the next: one private gene, its mix of genes, or the order its genes sit in?",
+   "panel": "What tells one level from the next?",
+   "options": [
+    "One private gene",
+    "Mix of genes",
+    "Order of genes"
+   ],
+   "answer": 1,
+   "why": "Hox genes overlap from level to level, so it is the mix that differs, not a single private gene.",
+   "cite": "E06.04",
+   "card": "E06.04.01",
+   "reveal": "G23a"
+  }
+ },
+ "ideas": {}
+}

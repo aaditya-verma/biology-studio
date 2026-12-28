@@ -1,0 +1,39 @@
+{
+ "spec": 1,
+ "episode": "S1E12",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. A small vessel grows from a larger one. Vasculogenesis or angiogenesis?",
+   "panel": "A small vessel grows from the side of a larger one. Which is it?",
+   "options": [
+    "Vasculogenesis",
+    "Angiogenesis"
+   ],
+   "answer": 1,
+   "why": "The new vessel starts from one that is already there, so it is angiogenesis. Vasculogenesis starts from clumps of cells, with no vessel yet.",
+   "cite": "E06.02",
+   "card": "E06.02.07",
+   "reveal": "G21a"
+  },
+  "G22": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Month five, before birth. What makes most of the blood: bone marrow, yolk sac, or liver?",
+   "panel": "Month five before birth: what makes most of the blood?",
+   "options": [
+    "Bone marrow",
+    "Yolk sac",
+    "Liver"
+   ],
+   "answer": 2,
+   "why": "The liver has the main role from about month 2 to month 7. The yolk sac came first, and the bone marrow takes over after the liver.",
+   "cite": "E06.02",
+   "card": "E06.02.08",
+   "reveal": "G22a"
+  }
+ },
+ "ideas": {}
+}

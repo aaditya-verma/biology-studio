@@ -1,0 +1,40 @@
+{
+ "spec": 1,
+ "episode": "S1E05",
+ "tool": "tools/episode/video_checks.py",
+ "checks": {
+  "G20": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "Quick check. A cell enters between halfway and the tail end. Will it help build a kidney, the body wall, or tissue outside the embryo?",
+   "panel": "A cell enters between halfway and the tail end of the streak. What will it help build?",
+   "options": [
+    "A kidney",
+    "The body wall",
+    "Outside the embryo"
+   ],
+   "answer": 1,
+   "why": "Behind the halfway point, cells form lateral plate mesoderm, which helps build the body wall. Kidneys come from cells that go in halfway along.",
+   "cite": "E05.04",
+   "card": "E05.04.02",
+   "reveal": "G20a"
+  },
+  "G21": {
+   "cut": "general",
+   "kind": "mcq",
+   "prompt": "And cells from the very tail end: do they build the feet, tissue outside the embryo, or the hips?",
+   "panel": "Around day 16, what do cells from the very tail end of the streak build?",
+   "options": [
+    "The feet",
+    "Outside the embryo",
+    "The hips"
+   ],
+   "answer": 1,
+   "why": "The last stretch of the streak adds to mesoderm outside the embryo. Where a cell goes in sets its kind of mesoderm, not simply how near the head or tail it ends up.",
+   "cite": "E05.04",
+   "card": "E05.04.02",
+   "reveal": "G21a"
+  }
+ },
+ "ideas": {}
+}

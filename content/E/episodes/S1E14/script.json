@@ -1,0 +1,863 @@
+{
+ "spec": 2,
+ "episode": "S1E14",
+ "title": "Hox genes pattern the head–tail axis",
+ "wpm": 143,
+ "profiles": {
+  "general": {
+   "name": "General Lesson cut",
+   "frame": "16:9 (1920×1080 master, 1280×720 ship)",
+   "level": "General",
+   "depth": "Tier D card, core idea only",
+   "type": "Mystery, crack the code",
+   "length_target": [
+    100,
+    190
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  },
+  "short": {
+   "name": "9:16 Short",
+   "frame": "9:16 (1080×1920 master, 720×1280 ship)",
+   "level": "General / pre-med",
+   "depth": "one idea",
+   "type": "Short (6 × 8 s)",
+   "length_target": [
+    44,
+    60
+   ],
+   "language": "English",
+   "host": "Nani (H-a)"
+  }
+ },
+ "scripts": {
+  "general": [
+   {
+    "id": "G01",
+    "seg": "Open",
+    "shot": "S01",
+    "text": "Run a finger down your spine. In the embryo, how did each level know where it belonged?",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G02",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "To answer that, meet two parts.",
+    "facts": [],
+    "hold": 0.3,
+    "kind": "primer",
+    "_start": 8.1,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": []
+   },
+   {
+    "id": "G03",
+    "seg": "Open",
+    "shot": "S02",
+    "text": "The somites: paired blocks along the embryo's back.",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "new": [
+     "somites"
+    ],
+    "hold": 0.3,
+    "kind": "primer",
+    "draft_dep": true,
+    "_start": 11.0,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G04",
+    "seg": "Open",
+    "shot": "S03",
+    "text": "And the Hox genes: homeobox genes, drawn here as bars.",
+    "facts": [
+     "E06.04.01#f1"
+    ],
+    "new": [
+     "homeobox genes",
+     "Hox genes"
+    ],
+    "hold": 2.0,
+    "kind": "primer",
+    "_start": 14.6,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E06.04.01#f1",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04 · R11 ch5 p152"
+     }
+    ]
+   },
+   {
+    "id": "G05",
+    "seg": "1 Numbered genes",
+    "shot": "S04",
+    "text": "Now pick two blocks: one near the head, one near the tail. What tells them apart?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "question",
+    "_start": 20.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": []
+   },
+   {
+    "id": "G06",
+    "seg": "1 Numbered genes",
+    "shot": "S05",
+    "text": "The clue is in these genes. They are numbered, from one to thirteen.",
+    "facts": [
+     "E06.04.01#f4"
+    ],
+    "hold": 0.8,
+    "_start": 28.5,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.04.01#f4",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G07",
+    "seg": "1 Numbered genes",
+    "shot": "S06",
+    "text": "Humans have four sets of these genes, numbered the same way. A fruit fly has one.",
+    "facts": [
+     "E06.04.01#f2",
+     "E06.04.01#f3",
+     "E06.04.01#f4"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 34.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.04.01#f2",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     },
+     {
+      "ref": "E06.04.01#f3",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     },
+     {
+      "ref": "E06.04.01#f4",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G08",
+    "seg": "1 Numbered genes",
+    "shot": "S07",
+    "text": "The genes switch on in the order they sit: low numbers first, high numbers last. But where does each one act?",
+    "facts": [
+     "E06.04.01#f5"
+    ],
+    "hold": 2.0,
+    "draft_dep": true,
+    "_start": 42.5,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": [
+     {
+      "ref": "E06.04.01#f5",
+      "mark": "✔",
+      "section": "E06.04 Fig 6.20",
+      "cite": "E06.04 Fig 6.20"
+     }
+    ]
+   },
+   {
+    "id": "G09",
+    "seg": "2 Head to tail",
+    "shot": "S08",
+    "text": "Now the body. We've drawn zones for just five genes. Low numbers act nearer the head, high numbers further toward the tail.",
+    "facts": [
+     "E06.04.01#f6"
+    ],
+    "hold": 1.2,
+    "draft_dep": true,
+    "_start": 53.3,
+    "_words": 22,
+    "_dur": 9.2,
+    "refs": [
+     {
+      "ref": "E06.04.01#f6",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04 · R11 ch5 p153"
+     }
+    ]
+   },
+   {
+    "id": "G10",
+    "seg": "2 Head to tail",
+    "shot": "S08",
+    "text": "So the order they sit in matches their order along the body.",
+    "facts": [
+     "E06.04.01#f6"
+    ],
+    "hold": 1.0,
+    "_start": 63.7,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.04.01#f6",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04 · R11 ch5 p153"
+     }
+    ]
+   },
+   {
+    "id": "G11",
+    "seg": "2 Head to tail",
+    "shot": "S09",
+    "text": "How do we know they shape the body? Partly from mice with some Hox genes missing.",
+    "facts": [
+     "E06.04.01#f10"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 69.8,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.04.01#f10",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G12",
+    "seg": "2 Head to tail",
+    "shot": "S10",
+    "text": "So here is our guess: one gene for each level. Right?",
+    "facts": [],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 77.5,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": []
+   },
+   {
+    "id": "G13",
+    "seg": "3 The mix",
+    "shot": "S11",
+    "text": "No. Look closely: their zones overlap.",
+    "facts": [
+     "E06.04.01#f8",
+     "E06.04.01#m1"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 84.1,
+    "_words": 6,
+    "_dur": 2.5,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     },
+     {
+      "ref": "E06.04.01#m1",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G14",
+    "seg": "3 The mix",
+    "shot": "S12",
+    "text": "So stop at one level, and read which genes are on. Move along, and the mix changes.",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 88.1,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G15",
+    "seg": "3 The mix",
+    "shot": "S12",
+    "text": "Each level has its own mix. That mix is the HOX code.",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "new": [
+     "HOX code"
+    ],
+    "hold": 2.0,
+    "draft_dep": true,
+    "_start": 96.7,
+    "_words": 12,
+    "_dur": 5.0,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G16",
+    "seg": "3 The mix",
+    "shot": "S13",
+    "text": "Think of an address. The street alone won't find your house. You need every part.",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "hold": 0.5,
+    "kind": "analogy",
+    "_start": 103.8,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G17",
+    "seg": "3 The mix",
+    "shot": "S13",
+    "text": "But an address only names a place. This mix helps make the place what it is.",
+    "facts": [
+     "E06.04.01#f8",
+     "E06.04.01#m1"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 110.6,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     },
+     {
+      "ref": "E06.04.01#m1",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G18",
+    "seg": "3 The mix",
+    "shot": "S14",
+    "text": "How? Each Hox gene makes a transcription factor: a protein that controls other genes. More on that later.",
+    "facts": [
+     "E06.04.01#f1"
+    ],
+    "new": [
+     "transcription factors"
+    ],
+    "hold": 1.0,
+    "_start": 118.3,
+    "_words": 18,
+    "_dur": 7.6,
+    "refs": [
+     {
+      "ref": "E06.04.01#f1",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04 · R11 ch5 p152"
+     }
+    ]
+   },
+   {
+    "id": "G19",
+    "seg": "3 The mix",
+    "shot": "S14",
+    "text": "So, how did each level know where it belonged?",
+    "facts": [],
+    "hold": 2.0,
+    "kind": "question",
+    "_start": 126.8,
+    "_words": 9,
+    "_dur": 3.8,
+    "refs": []
+   },
+   {
+    "id": "G20",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "Not from one gene. Each level's mix helped set it apart.",
+    "facts": [
+     "E06.04.01#f8",
+     "E06.04.01#m1"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 132.6,
+    "_words": 11,
+    "_dur": 4.6,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     },
+     {
+      "ref": "E06.04.01#m1",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G21",
+    "seg": "Close",
+    "shot": "S15",
+    "text": "And your spine? Each bone formed under its own mix of Hox genes.",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "hold": 2.0,
+    "draft_dep": true,
+    "_start": 138.2,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G22",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Quick check. Where is a gene numbered thirteen most likely to act: near the head, near the tail, or everywhere?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E06.04.01 q2; chips 'Near the head' / 'Near the tail' / 'Everywhere'",
+    "_start": 145.7,
+    "_words": 20,
+    "_dur": 8.4,
+    "refs": []
+   },
+   {
+    "id": "G22a",
+    "seg": "Close",
+    "shot": "S16",
+    "text": "Near the tail. The low numbers act nearer the head.",
+    "facts": [
+     "E06.04.01#f6"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 158.1,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": [
+     {
+      "ref": "E06.04.01#f6",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04 · R11 ch5 p153"
+     }
+    ]
+   },
+   {
+    "id": "G23",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "What tells one level from the next: one private gene, its mix of genes, or the order its genes sit in?",
+    "facts": [],
+    "hold": 4.0,
+    "kind": "check",
+    "check": "card E06.04.01 q1 (refutes m1); chips 'One private gene' / 'Mix of genes' / 'Order of genes'",
+    "_start": 164.3,
+    "_words": 21,
+    "_dur": 8.8,
+    "refs": []
+   },
+   {
+    "id": "G23a",
+    "seg": "Close",
+    "shot": "S17",
+    "text": "The mix: its HOX code. Hox zones overlap.",
+    "facts": [
+     "E06.04.01#f8",
+     "E06.04.01#m1"
+    ],
+    "hold": 2.0,
+    "kind": "reveal",
+    "_start": 177.1,
+    "_words": 8,
+    "_dur": 3.4,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     },
+     {
+      "ref": "E06.04.01#m1",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "G24",
+    "seg": "Close",
+    "shot": "S18",
+    "text": "Next: where do the spaces inside your body come from?",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "teaser",
+    "_start": 182.4,
+    "_words": 10,
+    "_dur": 4.2,
+    "refs": []
+   }
+  ],
+  "short": [
+   {
+    "id": "R01",
+    "seg": "Ch1 hook",
+    "shot": "SS1",
+    "text": "Head end or tail end? How did each level of your spine know where it belonged?",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "hold": 0.8,
+    "kind": "question",
+    "_start": 0.0,
+    "_words": 16,
+    "_dur": 6.7,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "R02",
+    "seg": "Ch2",
+    "shot": "SS2",
+    "title": "PAIRED BLOCKS",
+    "text": "In the embryo, paired blocks line the back. What tells one from the next?",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "hold": 1.0,
+    "draft_dep": true,
+    "_start": 7.5,
+    "_words": 14,
+    "_dur": 5.9,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "R03",
+    "seg": "Ch3",
+    "shot": "SS3",
+    "title": "NUMBERED GENES",
+    "text": "Part of the answer: Hox genes, numbered one to thirteen. Low numbers switch on first.",
+    "facts": [
+     "E06.04.01#f4",
+     "E06.04.01#f5"
+    ],
+    "new": [
+     "Hox genes"
+    ],
+    "hold": 1.2,
+    "_start": 14.4,
+    "_words": 15,
+    "_dur": 6.3,
+    "refs": [
+     {
+      "ref": "E06.04.01#f4",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     },
+     {
+      "ref": "E06.04.01#f5",
+      "mark": "✔",
+      "section": "E06.04 Fig 6.20",
+      "cite": "E06.04 Fig 6.20"
+     }
+    ]
+   },
+   {
+    "id": "R04",
+    "seg": "Ch4",
+    "shot": "SS4",
+    "title": "HEAD TO TAIL",
+    "text": "Low numbers act nearer the head. High numbers act further toward the tail.",
+    "facts": [
+     "E06.04.01#f6"
+    ],
+    "hold": 1.8,
+    "draft_dep": true,
+    "_start": 21.9,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.04.01#f6",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04 · R11 ch5 p153"
+     }
+    ]
+   },
+   {
+    "id": "R05",
+    "seg": "Ch5",
+    "shot": "SS5",
+    "title": "ZONES OVERLAP",
+    "text": "But it is not one gene for each level. Look: their zones overlap.",
+    "facts": [
+     "E06.04.01#f8",
+     "E06.04.01#m1"
+    ],
+    "hold": 1.8,
+    "draft_dep": true,
+    "_start": 29.1,
+    "_words": 13,
+    "_dur": 5.5,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     },
+     {
+      "ref": "E06.04.01#m1",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "R06",
+    "seg": "Ch6 payoff",
+    "shot": "SS6",
+    "title": "THE MIX",
+    "text": "So each level has its own mix of Hox genes. Each spine bone formed under its own.",
+    "facts": [
+     "E06.04.01#f8"
+    ],
+    "hold": 1.5,
+    "draft_dep": true,
+    "_start": 36.4,
+    "_words": 17,
+    "_dur": 7.1,
+    "refs": [
+     {
+      "ref": "E06.04.01#f8",
+      "mark": "✔",
+      "section": "E06.04",
+      "cite": "E06.04"
+     }
+    ]
+   },
+   {
+    "id": "R07",
+    "seg": "End card",
+    "shot": "SS7",
+    "text": "Full episode in the app.",
+    "facts": [],
+    "hold": 1.0,
+    "kind": "endcard",
+    "_start": 45.0,
+    "_words": 5,
+    "_dur": 2.1,
+    "refs": []
+   }
+  ]
+ },
+ "lengths_s": {
+  "general": 187.6,
+  "short": 48.1
+ },
+ "needs": {
+  "N1": "V5c is not built: every sc-E06.01.02 shot waits for it. Only its day-28 key is used (S-B B6: ≈ 4–6 mm, 26–29 somite pairs, tube closed). S1E09V builds the tube in Blender first. Step: V5c, S1E09V, then S1E14V.",
+  "N2": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S18), in both cameras. In G01 she draws a fingertip down through the air; she never touches or shows a spine. Step: S1E14V.",
+  "N3": "The spine is spoken over an embryo's back, not an adult spine: no such scene exists. At the animatic, ask a non-medical viewer after G01 and G21 what the blocks have to do with their spine. If they can't say, add a plain adult backbone outline (new asset). G-Story made this test a condition of its pass at the animatic. Step: S1E14V (G-Story).",
+  "N4": "The scene shows the back flat, but S1E13 ended on a curled embryo. Keep the scene's 'body curling not shown' note on screen with the tag. The day stamp stays at 28 in every embryo shot. Step: S1E14V (G-Sci).",
+  "N5": "NEW WORK: the numbered row, the five colour bands and the level marker. No app scene is planned. Bands lie beside the back as see-through lanes, never painted on tissue and never blended where they overlap (side by side). Step: S1E14V.",
+  "N6": "The row of 1 to 13 is a number line, not one real set: the book's Fig 6.20 shows gaps in every set (picture guard only, never spoken). So it sits on a plain line, not a DNA strand, and S06's strips carry no numbers. Low numbers always sit at the head end. Step: S1E14V (G-Sci).",
+  "N7": "Timing is order only. The card gives no day, so nothing may switch on while an embryo or a day stamp is in frame. S07 and SS3 are the only switch-on shots. In S08 and SS4 only the joining lines move. Step: S1E14V (G-Sci).",
+  "N8": "Bands are illustrative. No gene name, no vertebra name and no exact border may be read from them, and five bands must not look like the four sets. Each band starts at its own level and fades out toward the tail. The five joined bars are spread along the row and include 1 and 13; the same five in every shot. The legend chip on every band shot reads 'Hox zones (sketch)'. In the description: 'Hox zones are a sketch, not measured'. Step: S1E14V (G-Sci).",
+  "N9": "S09 is a mouse and says so on screen. Never show a whole strip: it would read as a set count. Never put a mouse result on the human embryo, and draw no effect: the card names none. The label lands on 'mice' (set `words`). Step: S1E14V (G-Sci).",
+  "N10": "S10 and SS5 show a wrong idea. Dashed outline only, never full colour, and it leaves on a hard cut at 'No' (S11) or 'overlap' (SS5). Step: S1E14V (G-Learn).",
+  "N11": "The marker is the one accent ring or line on screen. The column of chips repeats each band's colour and pattern, so it reads without colour. Chips carry no numbers. The label 'HOX code' lands on 'code'. Step: S1E14V (G-A11y).",
+  "N12": "S14 is a sketch of one protein acting on other genes. No DNA-binding detail, no cascade: S3E01 owns that. Label is singular, 'Transcription factor'. Step: S1E14V (G-Sci).",
+  "N13": "BAND COLOURS (B3): new tokens only, `--s-hox-1` to `--s-hox-5`, in content/E/segments.json with a legend chip. Never a germ-layer colour, --g-ctx or --accent: at least ΔE00 15 from each of those and from each other, also in simulated protan, deutan and tritan vision. Each band has its own pattern. Bands and germ-layer colours never share a frame, so the tissue goes grey in every band shot (visual-style §11). That section covers regions of ONE germ layer, and Hox zones cross all three: log a small extension first. Step: lock lane before S1E14V (G-Art, G-A11y)."
+ },
+ "ideas": {
+  "general": [
+   {
+    "id": "S1E14.G.i01",
+    "from": "G01",
+    "to": "G08",
+    "objective": "Order Hox genes by when they switch on, earliest first.",
+    "check_by": "E06.04.01",
+    "title": "Numbered genes",
+    "next_q": "Where does each one act?",
+    "_start": 0.0,
+    "_dur": 53.3,
+    "_break": 53.0
+   },
+   {
+    "id": "S1E14.G.i02",
+    "from": "G09",
+    "to": "G12",
+    "objective": "Say which end of the body a high-numbered Hox gene acts near.",
+    "check_by": "G22",
+    "title": "Head to tail",
+    "next_q": "One gene for each level?",
+    "_start": 53.3,
+    "_dur": 30.8,
+    "_break": 83.8
+   },
+   {
+    "id": "S1E14.G.i03",
+    "from": "G13",
+    "to": "G19",
+    "objective": "Tell the HOX code from the one-gene-per-level guess.",
+    "check_by": "G23",
+    "title": "The mix",
+    "next_q": "How did each level know?",
+    "_start": 84.1,
+    "_dur": 48.5,
+    "_break": 132.3
+   },
+   {
+    "id": "S1E14.G.i04",
+    "from": "G20",
+    "to": "G24",
+    "objective": "Explain how Hox genes give each level its head-to-tail identity.",
+    "check_by": "E06.04.01",
+    "title": "Back to our question",
+    "_start": 132.6,
+    "_dur": 55.0
+   }
+  ]
+ },
+ "primer": {
+  "general": {
+   "parts": [
+    {
+     "term": "somites",
+     "line": "G03",
+     "card": "E06.02.02",
+     "token": "meso",
+     "view": "day 28, still"
+    },
+    {
+     "term": "homeobox genes",
+     "line": "G04",
+     "card": "E06.04.01",
+     "token": "none: numbered bars, neutral",
+     "view": "diagram, still"
+    }
+   ],
+   "hold": 2.0,
+   "_start": 8.1,
+   "_dur": 12.7
+  }
+ },
+ "retired": []
+}

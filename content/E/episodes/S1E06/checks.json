@@ -1,0 +1,109 @@
+{
+ "errors": [],
+ "warnings": [],
+ "lengths": {
+  "general": 186.9,
+  "short": 48.7
+ },
+ "words": {
+  "general": 375,
+  "short": 96
+ },
+ "wpm_speech": 143,
+ "wpm_overall": {
+  "general": 120.4,
+  "short": 118.3
+ },
+ "new_terms": {
+  "general": [
+   [
+    "sacrococcygeal teratoma",
+    90.2
+   ],
+   [
+    "situs inversus",
+    119.3
+   ],
+   [
+    "heterotaxy",
+    138.1
+   ]
+  ],
+  "short": [
+   [
+    "primitive streak",
+    13.3
+   ]
+  ]
+ },
+ "max_terms_per_60s": {
+  "general": 3,
+  "short": 1
+ },
+ "card_body_overlaps": [
+  [
+   "general",
+   "G03"
+  ],
+  [
+   "general",
+   "G06"
+  ],
+  [
+   "general",
+   "G08"
+  ],
+  [
+   "general",
+   "G09"
+  ],
+  [
+   "general",
+   "G16"
+  ]
+ ],
+ "ideas": {
+  "general": [
+   [
+    "S1E06.G.i01",
+    "G01",
+    "G07",
+    43.1
+   ],
+   [
+    "S1E06.G.i02",
+    "G08",
+    "G11",
+    47.1
+   ],
+   [
+    "S1E06.G.i03",
+    "G12",
+    "G14",
+    29.1
+   ],
+   [
+    "S1E06.G.i04",
+    "G15",
+    "G17",
+    29.1
+   ],
+   [
+    "S1E06.G.i05",
+    "G18",
+    "G21",
+    38.5
+   ]
+  ]
+ },
+ "primer_s": {
+  "general": 12.5
+ },
+ "review_terms": {
+  "general": {
+   "primitive streak": "E00.01.01",
+   "mesoderm": "E00.01.04"
+  },
+  "short": {}
+ }
+}
