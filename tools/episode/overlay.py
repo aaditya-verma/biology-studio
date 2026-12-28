@@ -27,7 +27,8 @@ per frame the named points in 0–1 frame space, the subject box, day, stage, si
             tag per shot (render.json overlay.tag, else the shot sheet's tag/tag_also by the §15 order), media tag on non-3D shots,
             Lesson idea title (top-left; "Clinical link" on clinical shots; none on host shots), Part chip (render.json overlay.part),
             legend chip (render.json shot overlay.legend, segment mode only).
-  rings     accent-ring spans from render.json (`ring`), for render_check MM6.
+  rings     accent-ring spans from render.json (`ring`), for render_check MM6. The renderer draws its own (cell, node, streak, entry, caudal);
+            a ring named after an anchor in RINGS (or render.json overlay.rings {"anchor": radius in scene units}) is drawn HERE, tracking it.
 In : <render>/<cut>-mix.json (final line starts), <render>/timings.json (final words), <shots>/shots-log.json + frames/<shot>/*.png
      (+ anchors.json), content/E/episodes/<ep>/script.json + shots.json + render.json.
 Out: <render>/overlay.json (spec §5) and <render>/shots-ov/clips/<shot>.mp4 + shots-ov/shots-log.json — hand that log to renditions.py
@@ -39,7 +40,7 @@ Usage: python tools/episode/overlay.py --cut lesson --render <render folder> [--
 Exit 1 on any error (a label that can't be placed, a dwell under the limit, a missing anchor at the label's start …).
 An episode adds its own labels in render.json: overlay.labels {"text": [[anchor keys], [colour tokens]]} + words {"text": regex}.
 EDIT: LABELS, TERM, STYLE, TIMING, TAG_ORDER below; bands in bands.json."""
-import json, math, re, subprocess, sys, time
+import json, math, os, re, subprocess, sys, time
 from pathlib import Path
 import rtools as R
 
@@ -57,8 +58,15 @@ LABELS = {"Germ layers": (["mesoderm", "mesoderm_b"], ["ecto", "meso", "endo"]),
           "Primitive streak": (["streak"], ["ctx"]), "Primitive node": (["node"], ["ctx"]), "Notochord": (["notochord"], ["noto"]),
           "Marked cell": (["cell"], ["accent"]), "Nucleus pulposus": (["nucleus"], ["noto"]),
           "Sacrococcygeal teratoma": (["teratoma"], ["ctx"])}   # S21 diagram: its renderer writes the anchor
+# EDIT (S1 scripts commit, 28 Dec 2026): `ring` names this tool draws itself → radius in scene units (× px_per_unit = px, so it scales with the
+# camera). The renderer only writes the anchor. s9-lower-edge: S1E11 S14 + SS5, 0.30 as in its animatic. More per episode: render.json overlay.rings
+RINGS = {"s9-lower-edge": 0.30}
+RINGS_3D = ("cell", "node", "streak", "entry", "caudal")   # drawn in the frames by tools/look-dev/shots.py: never here
+RING_W = {"ring": 5, "halo": 9, "halo_rgb": (255, 240, 245)}   # EDIT: px at 1080 (halo under the plum ring: ≥ 3:1 on any tissue, visual-style §3)
 TERM = {}                       # EDIT: label text → GLOSSARY term when it is not the text lower-cased
 FONT = R.REPO / "assets/fonts/atkinson-hyperlegible-next-latin-wght.woff2"   # EDIT: OFL, in the app already (titles: Josefin/Inter not yet in the registry)
+FALLBACK_CHARS = "≈"            # EDIT: characters FONT has no glyph for; drawn from FALLBACK_FONT (Inter Bold, OFL, registry T36: on the laptop, not in the repo)
+FALLBACK_FONT = "apps/fonts/Inter-Bold.ttf"     # under Studio home (STUDIO_HOME, or the first parent folder that has it)
 # EDIT: sizes in px at 1080 (Lesson: frame height; Short: frame width) — visual-style §1, §3, §12, §13, §15
 STYLE = {"label_cap": {"lesson": 32, "short": 40}, "title_cap": 48, "part_cap": 32, "tag_cap": 32, "stamp_cap": 32, "leader": 2, "leader_720": 3,
          "dot": 6, "pad": 0.45, "scrim": (16, 16, 16, 196), "text": (245, 245, 245, 255), "edge": (16, 16, 16, 255), "dim": 0.4}
@@ -298,6 +306,12 @@ def shift_in(b, reg):
 
 
 # ------------------------------------------------------------------------------------------------------------------ drawing
+def fallback_font():
+    """→ path of the fallback font, or None (CI, or a laptop without apps/fonts)"""
+    homes = [Path(os.environ["STUDIO_HOME"])] if os.environ.get("STUDIO_HOME") else list(R.REPO.parents)
+    return next((h / FALLBACK_FONT for h in homes if (h / FALLBACK_FONT).exists()), None)
+
+
 class Ink:
     """fonts + sizes for one frame size and cut"""
     def __init__(self, W, H, cut):
@@ -316,8 +330,47 @@ class Ink:
             f = self._mk(px); f.set_variation_by_name("Bold"); self._f[px] = f
         return self._f[px]
 
+    def mixed(self, text, cap):
+        """None when FONT has every character (the usual case: drawn exactly as before), else [(run, font), …] with FALLBACK_CHARS in the
+        fallback font, sized to the same cap height"""
+        if not any(ch in FALLBACK_CHARS for ch in text):
+            return None
+        from PIL import ImageFont
+        fp = fallback_font()
+        if not fp:
+            raise SystemExit(f"overlay: '{text}' needs {FALLBACK_FONT} under Studio home for '{FALLBACK_CHARS}' (Inter, OFL; tools/m1b-host/README.md §Setup 2)")
+        main = self.font(cap); key = ("fallback", main.size)
+        if key not in self._f:
+            r = ImageFont.truetype(str(fp), 200).getbbox("H"); self._f[key] = ImageFont.truetype(str(fp), max(8, round(main.size * self.cap_ratio * 200 / (r[3] - r[1]))))
+        runs = []
+        for ch in text:
+            f = self._f[key] if ch in FALLBACK_CHARS else main
+            if runs and runs[-1][1] is f:
+                runs[-1][0] += ch
+            else:
+                runs.append([ch, f])
+        return runs
+
+    def bbox(self, text, cap):
+        """ink box of the text drawn at (0, 0), as font.getbbox; mixed runs share the main font's baseline"""
+        runs = self.mixed(text, cap)
+        if not runs:
+            return self.font(cap).getbbox(text)
+        asc = self.font(cap).getmetrics()[0]; x, bs = 0.0, []
+        for t, f in runs:
+            b = f.getbbox(t, anchor="ls"); bs.append((x + b[0], asc + b[1], x + b[2], asc + b[3])); x += f.getlength(t)
+        return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
+
+    def draw(self, dr, xy, text, cap, fill):
+        runs = self.mixed(text, cap)
+        if not runs:
+            dr.text(xy, text, font=self.font(cap), fill=fill); return
+        x, y = xy[0], xy[1] + self.font(cap).getmetrics()[0]
+        for t, f in runs:
+            dr.text((x, y), t, font=f, fill=fill, anchor="ls"); x += f.getlength(t)
+
     def text_box(self, text, cap, chip=False):
-        f = self.font(cap); b = f.getbbox(text); c = cap * self.sc; pad = STYLE["pad"] * c
+        b = self.bbox(text, cap); c = cap * self.sc; pad = STYLE["pad"] * c
         w = (b[2] - b[0]) + 2 * pad + (1.6 * c if chip else 0); h = c + 2 * pad + 0.35 * c
         return w, h
 
@@ -369,8 +422,8 @@ def draw_text_box(layer, ink, box, text, cap, alpha, toks=None, chip_alpha=1.0):
     tx = pad
     if toks:
         s = c * 1.15; chip(tile, pad, (y1 - y0 - s) / 2, s, toks, round(255 * alpha * chip_alpha)); tx = pad + 1.6 * c
-    f = ink.font(cap); b = f.getbbox(text)
-    dr.text((tx - b[0], (y1 - y0) / 2 - (b[1] + b[3]) / 2 + 0.05 * c), text, font=f, fill=STYLE["text"][:3] + (round(255 * alpha),))
+    b = ink.bbox(text, cap)
+    ink.draw(dr, (tx - b[0], (y1 - y0) / 2 - (b[1] + b[3]) / 2 + 0.05 * c), text, cap, STYLE["text"][:3] + (round(255 * alpha),))
     layer.alpha_composite(tile, (x0, y0))
 
 
@@ -382,6 +435,19 @@ def draw_leader(dr, ink, pts, dot, alpha):
         dr.line([tuple(p) for p in pts], fill=e, width=w + 2); dr.line([tuple(p) for p in pts], fill=t, width=w)
     r = max(3, STYLE["dot"] * ink.sc / 2)
     dr.ellipse([dot[0] - r - 1, dot[1] - r - 1, dot[0] + r + 1, dot[1] + r + 1], fill=e); dr.ellipse([dot[0] - r, dot[1] - r, dot[0] + r, dot[1] + r], fill=t)
+
+
+def draw_ring(layer, ink, ctr, r, alpha):
+    """accent ring (plum on a light halo, never a fill: D-036) of radius r px round ctr; drawn 4 × larger and scaled down for smooth edges"""
+    from PIL import Image, ImageColor, ImageDraw
+    k = 4; wr, wh = max(2.0, RING_W["ring"] * ink.sc), max(4.0, RING_W["halo"] * ink.sc)
+    m = math.ceil(r + wh / 2 + 2); x0, y0 = math.floor(ctr[0]) - m, math.floor(ctr[1]) - m; n = 2 * m + 1
+    cx, cy = (ctr[0] - x0) * k, (ctr[1] - y0) * k
+    big = Image.new("RGBA", (n * k, n * k), RING_W["halo_rgb"] + (0,)); dr = ImageDraw.Draw(big)
+    for w, rgb in ((wh, RING_W["halo_rgb"]), (wr, ImageColor.getrgb(TOK["accent"]))):
+        o = (r + w / 2) * k; dr.ellipse([cx - o, cy - o, cx + o, cy + o], outline=rgb + (255,), width=round(w * k))
+    t = big.resize((n, n), Image.LANCZOS); t.putalpha(t.getchannel("A").point(lambda v: round(v * alpha)))
+    tile = Image.new("RGBA", layer.size, (0, 0, 0, 0)); tile.paste(t, (x0, y0)); layer.alpha_composite(tile)     # paste clips at the frame edge
 
 
 def draw_bar(dr, ink, x, y, px, alpha):
@@ -534,6 +600,7 @@ def build(cut, render, shots_dir, epdir, only=None):
     render, shots_dir, epdir = Path(render), Path(shots_dir), Path(epdir)
     script = R.jload(epdir / "script.json"); metas = {s["id"]: s for s in R.jload(epdir / "shots.json")["shots"]}
     rj = R.jload(epdir / "render.json"); rshots = rj.get("shots", {}); rov = rj.get("overlay", {})
+    ring_r = {**RINGS, **rov.get("rings", {})}      # rings drawn here, not by the renderer
     known = {**LABELS, **{k: tuple(v) for k, v in rov.get("labels", {}).items()}}; words_of_label = {**SH.WORD, **rj.get("words", {})}   # an episode's own label anchors + spoken words (render.json, EPT)
     mix = R.jload(render / f"{cut}-mix.json"); tim = R.jload(render / "timings.json"); log = R.jload(shots_dir / "shots-log.json")
     fps = log["fps"]; W, H = log["size"]; S = min(W, H); errs, warns = [], []
@@ -613,6 +680,15 @@ def build(cut, render, shots_dir, epdir, only=None):
             if rg and (not isinstance(rg, list) or any(v for _, v in rg)):
                 f0, f1 = [share(f) for f in sg.get("f", [0, 1])]
                 ov["rings"].append({"t0": round(c["t0"] + f0 * (c["t1"] - c["t0"]), 3), "t1": round(c["t0"] + f1 * (c["t1"] - c["t0"]), 3), "shot": sid})
+                for nm in {rg} if isinstance(rg, str) else {v for _, v in rg if isinstance(v, str)} if isinstance(rg, list) else set():
+                    if nm in RINGS_3D:
+                        continue
+                    if nm not in ring_r or not isinstance(rg, str):
+                        errs.append(f"{sid}: ring '{nm}' is drawn by nobody — add it to overlay.RINGS or render.json overlay.rings (one name per segment)")
+                    elif not any(nm in (frames[k].get("anchors") or {}) and frames[k].get("px_per_unit") for k in fkeys):
+                        errs.append(f"{sid}: ring '{nm}': no such anchor (or no px_per_unit) in anchors.json")
+                    else:      # fades in only where it starts inside the shot
+                        sp.setdefault("rings", []).append({"anchor": nm, "r": ring_r[nm], "t0": ov["rings"][-1]["t0"], "t1": ov["rings"][-1]["t1"], "_fade": f0 > 1e-6})
         # labels
         names = meta.get("labels_general", meta.get("labels", [])) if cut == "general" else meta.get("labels", [])
         # LOB: render.json overlay.add {"lesson": ["Mesoderm"]} adds a label for one cut without touching shots.json (whose labels are in the
@@ -899,6 +975,15 @@ def compose(img, t, sid, plan, ink, cut, frame, checks):
     sp = plan[sid]; A = (frame or {}).get("anchors", {})
     live = []
     hf = 0.5 / getattr(ink, "fps", 30)
+    for g in sp.get("rings", []):      # under the leaders and the text
+        if not g["t0"] - hf <= t < g["t1"] - hf:
+            continue
+        p = A.get(g["anchor"]); ppu_ = (frame or {}).get("px_per_unit")
+        if not (p and ppu_):
+            checks.append(f"{sid} ring: anchor '{g['anchor']}' missing at {t:.2f} s — ring hidden"); continue
+        a = min(1.0, max(0.0, (t - g["t0"]) / TIMING["fade"])) if g["_fade"] else 1.0
+        if a > 0.003:
+            draw_ring(layer, ink, [p[0] * W, p[1] * H], g["r"] * ppu_, a)
     for lb in sp["labels"]:
         a = alpha_of(lb, t, hf)
         if a <= 0:
@@ -1478,6 +1563,50 @@ def selftest():
         return im.crop([int(v) for v in pb]).convert("L").getextrema()[1]
     T.check("corner_fade draw: the Part chip is drawn in corner_box before the hide and gone inside it",
             part_ink(0.2) > 0 and part_ink(1.7) == 0, [part_ink(0.2), part_ink(1.7)])
+    # S1 scripts commit, 28 Dec 2026: rings drawn here · "≈" from the fallback font · an episode's own labels
+    def ring_world(ring, rov=None, f=(0, 1)):
+        ep, rd, sd = world("lesson", 640, 360, {"R1": []}, rov=rov); rj = R.jload(ep / "render.json")
+        rj["shots"]["R1"]["segs"] = ([{"f": [0, f[0]]}] if f[0] else []) + [{"f": list(f), "ring": ring}]; R.jsave(ep / "render.json", rj)
+        return ep, rd, sd
+    accent = tuple(int(TOK["accent"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    def plum(im):
+        a_ = np.asarray(im.convert("RGB")).astype(int); ys, xs = np.nonzero(np.abs(a_ - np.array(accent)).sum(-1) < 40)
+        return (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())) if len(xs) else None
+    ep, rd, sd = ring_world("streak-x", rov={"rings": {"streak-x": 0.3}})
+    an_ = R.jload(sd / "frames/R1/anchors.json")
+    for q in an_["frames"].values():
+        q["anchors"]["streak-x"] = [0.5, 0.5]
+    R.jsave(sd / "frames/R1/anchors.json", an_)
+    o_, pl, _, ik = build("lesson", rd, sd, ep); fr_ = an_["frames"]["1"]; r_px = 0.3 * fr_["px_per_unit"]
+    def shot_at(t, fr=fr_, pl=None, chk=None):
+        im = Image.new("RGBA", (640, 360), (90, 90, 90, 255)); compose(im, t, "R1", pl, ik, "lesson", fr, chk if chk is not None else []); return im
+    bx = plum(shot_at(0.5, pl=pl)); want = [320 - r_px, 180 - r_px, 320 + r_px, 180 + r_px]
+    T.check("ring on a named anchor (overlay.rings): plum circle, radius × px_per_unit, round its anchor", not o_["errors"] and bx and all(abs(a_ - b_) <= 3 for a_, b_ in zip(bx, want)), [bx, want, o_["errors"]])
+    T.check("… the same span is in overlay.json for MM6", len(o_["rings"]) == 1, o_["rings"])
+    chk = []; shot_at(0.5, fr={"anchors": {}, "px_per_unit": 100}, pl=pl, chk=chk)
+    T.check("… its anchor gone on a frame → hidden, reported", any("ring hidden" in m for m in chk), chk)
+    ep, rd, sd = ring_world("streak-x", rov={"rings": {"streak-x": 0.3}}, f=(0.5, 1)); R.jsave(sd / "frames/R1/anchors.json", an_)
+    _, pl2, _, _ = build("lesson", rd, sd, ep); g0 = pl2["R1"]["rings"][0]
+    T.check("… starting mid-shot: absent before, fades in, then full", plum(shot_at(g0["t0"] - 0.1, pl=pl2)) is None and plum(shot_at(g0["t0"] + 0.05, pl=pl2)) is None and plum(shot_at(g0["t0"] + 0.4, pl=pl2)), g0)
+    ep, rd, sd = ring_world("nobody")
+    T.check("a ring nobody draws → error", any("drawn by nobody" in e for e in build("lesson", rd, sd, ep)[0]["errors"]))
+    ep, rd, sd = ring_world("s9-lower-edge")
+    T.check("a ring whose anchor is not in anchors.json → error", any("no such anchor" in e for e in build("lesson", rd, sd, ep)[0]["errors"]))
+    ep, rd, sd = ring_world("cell"); o_, pl, _, _ = build("lesson", rd, sd, ep)
+    T.check("the renderer's own rings (cell …) are never drawn twice", not o_["errors"] and "rings" not in pl["R1"], o_["errors"])
+    ep, rd, sd = world("lesson", 640, 360, {"F2": ["Somite"]}, rov={"labels": {"Somite": [["node"], ["meso"]]}}); r = run("lesson", rd, sd, ep, dry=True)
+    T.check("render.json overlay.labels gives an episode's own label its anchor and chip", not any("LABELS" in e for e in r["errors"]) and [x["text"] for x in r["overlay"]["labels"]] == ["Somite"], r["errors"])
+    T.check("text without a fallback character takes the old path (byte-identical overlays)", ik.mixed("Day 17 · CS07", 32) is None and ik.bbox("Day 17", 32) == ik.font(32).getbbox("Day 17"))
+    if fallback_font():
+        ik2 = Ink(1920, 1080, "lesson")
+        def word_px(text):
+            w, h = ik2.text_box(text, 32); im = Image.new("RGBA", (round(w), round(h)), (0, 0, 0, 255)); draw_text_box(im, ik2, [0, 0, w, h], text, 32, 1.0); return np.asarray(im.convert("L")) > 128
+        sg = word_px("≈"); rows = sg.any(1); bands = int(rows[0]) + int(np.sum(rows[1:] & ~rows[:-1]))
+        T.check("≈ is drawn as two strokes, not an empty box", bands == 2, bands)
+        b_ = ik2.bbox("≈ 5 mm", 32); m_ = ik2.bbox("5 mm", 32)
+        T.check("≈ 5 mm: one baseline, wider than 5 mm", abs(b_[3] - m_[3]) <= 1 and b_[2] > m_[2], [b_, m_])
+    else:
+        print("  note: no fallback font on this machine (it is not in the repo) — the ≈ drawing check is skipped")
     T.done()
 
 
