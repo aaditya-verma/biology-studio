@@ -3,7 +3,7 @@
  "id": "L-E05",
  "book": "E",
  "ch": "E05",
- "version": 2,
+ "version": 3,
  "budget": {
   "min": 10,
   "max": 15
@@ -127,7 +127,7 @@
      "id": "E05.02.01:read",
      "card": "E05.02.01",
      "kind": "read",
-     "est_s": 96
+     "est_s": 109
     },
     {
      "id": "E05.02.01:check",

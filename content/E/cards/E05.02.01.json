@@ -8,11 +8,11 @@
  "tier": "A",
  "objective": {
   "verb": "describe",
-  "text": "Describe how the notochord forms in the midline and what is left of it in the adult."
+  "text": "Describe how the notochord forms in the midline and what becomes of it as the spine forms."
  },
  "body": {
-  "general": "What is the first stiff rod in the embryo's midline? Cells go in at the node, at the head end of the streak, and travel straight forward along the midline [f1]. For a short time they lie inside the endoderm as a flat plate [f2]. The plate then peels off and rolls up into a solid rod, the notochord [f3]. The book says the rod forms head end first [f4]. It signals the spine to form, but does not become it [f5,f7].",
-  "mbbs": "Prenotochordal cells invaginate at the primitive node and migrate cranially along the midline [f1]. For a time they are intercalated in the endoderm as the notochordal plate [f2]. The plate then detaches from the endoderm and forms a solid rod, the definitive notochord [f3]. In Langman the cranial end forms first, by about day 17, and caudal parts are added as the streak regresses [f4]. The notochord lies beneath the neural tube and signals the axial skeleton; in adults it survives only in the nucleus pulposus [f5,f7]."
+  "general": "What is the first stiff rod in the embryo's midline? Cells go in at the node, at the head end of the streak, and travel straight forward along the midline [f1]. For a short time they lie inside the endoderm as a flat plate [f2]. The plate then peels off and rolls up into a solid rod, the notochord [f3]. The book says the rod forms head end first [f4]. It signals the spine to form [f5]. It does not become the bones, but helps form the core of each disc between them [f7].",
+  "mbbs": "Prenotochordal cells invaginate at the primitive node and migrate cranially along the midline [f1]. For a time they are intercalated in the endoderm as the notochordal plate [f2]. The plate then detaches from the endoderm and forms a solid rod, the definitive notochord [f3]. In Langman the cranial end forms first, by about day 17, and caudal parts are added as the streak regresses [f4]. The notochord lies beneath the neural tube and signals the axial skeleton [f5]. It does not become the vertebrae [f7]. As the intervertebral discs form, it contributes to their core, the nucleus pulposus [f7]."
  },
  "facts": [
   {
@@ -53,10 +53,11 @@
   },
   {
    "id": "f7",
-   "text": "In adults only bits of it remain, in the nucleus pulposus at the core of each intervertebral disc.",
+   "text": "The notochord does not become the vertebrae. Between them, it takes part in the core of each intervertebral disc, the nucleus pulposus, as the disc forms.",
    "cite": "E05.02 · E10, R10 ch4 p58",
    "mark": "✔",
-   "where": "main"
+   "where": "main",
+   "note": "What is left of it in adults: f8 to f10"
   },
   {
    "id": "f6",
@@ -65,6 +66,27 @@
    "mark": "⚑",
    "where": "more",
    "decision": "D-029"
+  },
+  {
+   "id": "f8",
+   "text": "Books differ on what is left of the notochord later in life. Langman: it persists in the discs, with no age given. Moore: small parts of it persist. Larsen: its cells die in early childhood, and other cells replace them. For exams, learn that it takes part in the nucleus pulposus as the disc forms; for adults, follow your set book.",
+   "cite": "E10.02 · R10 ch4 p58, R11 ch3 p85",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "Human study of embryonic and fetal spines: it fits the view that the notochord adds little to the core of the adult disc. It also fits with its cells normally being gone in early childhood, but could not rule out a few survivors.",
+   "cite": "· R05ro",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Mouse study, pointing the other way: all cells of the core of the adult disc came from the notochord.",
+   "cite": "· R05co",
+   "mark": "✚",
+   "where": "more"
   }
  ],
  "terms": {
@@ -84,7 +106,7 @@
   {
    "id": "m1",
    "wrong": "The notochord becomes the vertebral column.",
-   "right": "It signals the vertebrae to form; only the nucleus pulposus keeps notochord cells.",
+   "right": "It signals the vertebrae to form. It takes part only in the core of the discs between them.",
    "cite": "E05.02 · E10",
    "mark": "✔"
   },
@@ -100,15 +122,15 @@
   {
    "id": "q1",
    "type": "mcq",
-   "prompt": "In the adult, where do notochord cells remain?",
+   "prompt": "As the spine forms, which structure does the notochord itself become part of?",
    "options": [
-    "In the nucleus pulposus of the discs",
-    "In the vertebral bodies",
-    "In the spinal cord",
-    "Nowhere at all"
+    "The core of the discs",
+    "The bones of the spine",
+    "The spinal cord",
+    "The muscles of the back"
    ],
    "answer": 0,
-   "why": "The notochord signals the spine to form, but only the nucleus pulposus keeps its cells.",
+   "why": "The notochord signals the bones of the spine to form, but does not become them. Between the bones, it takes part in the core of each disc.",
    "tests": "objective",
    "refutes": "m1"
   },
@@ -238,7 +260,7 @@
    "refutes": "m2"
   }
  ],
- "adult": "In adults its only remnant is the nucleus pulposus, the core of each intervertebral disc [f7].",
+ "adult": "As the spine forms, the notochord takes part in the core of each intervertebral disc, the nucleus pulposus [f7]. What is left of it later in life is disputed: see More [f8].",
  "remember": [
   {
    "id": "r1",
@@ -252,8 +274,8 @@
   },
   {
    "id": "r3",
-   "q": "What remains of the notochord in adults?",
-   "a": "Bits in the nucleus pulposus of each disc [f7]."
+   "q": "What does the notochord become part of as the spine forms?",
+   "a": "The core of each intervertebral disc, the nucleus pulposus [f7]."
   }
  ],
  "shows_up": [
@@ -276,8 +298,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "XR11B1 G-Learn reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "NAC G-Learn reviewer agent (round 3)",
+   "date": "27 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -301,14 +323,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Delta review: teaching text, checks, facts and marks identical to the version passed on 16 Dec 2026 (XR10 G-Learn reviewer agent (round 1)). Pass."
+   "notes": "Delta review: compared field by field with the version passed in round 2; only the cites of f7 and m1 differ, all teaching text and checks are identical. From round 2: q1 and r3 ask for the same key fact, once as recognition and once as free recall; accepted. q4 and q5 were judged on their text, not in the 3D viewer. The cites themselves are G-Sci's."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "XR11B1 G-Sci reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "NAC G-Sci reviewer agent (round 3)",
+   "date": "27 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -324,11 +346,14 @@
     "body.general.4": "ok",
     "body.general.5": "ok",
     "body.general.6": "ok",
+    "body.general.7": "ok",
     "body.mbbs.1": "ok",
     "body.mbbs.2": "ok",
     "body.mbbs.3": "ok",
     "body.mbbs.4": "ok",
     "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
     "f1": "ok",
     "f2": "ok",
     "f3": "ok",
@@ -336,6 +361,9 @@
     "f5": "ok",
     "f7": "ok",
     "f6": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
     "m1": "ok",
     "m2": "ok",
     "adult": "ok",
@@ -343,14 +371,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Delta review: every R11 cite read on its page in Larsen 4e; all other text identical to the version passed on 16 Dec 2026 (XR10 G-Sci reviewer agent (round 1)). Pass."
+   "notes": "Delta review: only the cites of f7 and m1 changed since round 2; both support their lines (Langman ch 5 and ch 10, Moore p58), mark ✔ right. E10 is a chapter locator; the support is in E10.02. From round 2: books opened on their pages; R05a, R05ro and R05co read as PubMed abstracts only; R06 (f1) and the stage numbers in f6 not reopened, unchanged since the 24 Dec 2026 pass."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "XR11B1 G-A11y reviewer agent (round 1)",
-   "date": "24 Dec 2026",
+   "agent": "NAC G-A11y reviewer agent (round 2)",
+   "date": "27 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -358,7 +386,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Delta review: only cites changed since the version passed on 16 Dec 2026 (XR10 G-A11y reviewer agent (round 1)); source chips wrap whole and open by keyboard (all 9 cards rendered). Pass."
+   "notes": "Delta review by diff, no browser: since round 1 only the f7 and m1 cites changed, to the shorter ones on main. Round 1 (same day, app v66) rendered the text at 360x720, 740x360, 1024x553 and 1440x900, 100 and 125 % text, plus 200 % on the phone, light theme: q1 by keyboard and emulated touch; f8 ref, More and the R05ro and R05co chips by keyboard. Not rendered again on app v68, whose changes are to the 3D panel height and testing banner. Alt texts and q2 to q5 are unchanged; their pictures were not re-rendered. Not checked: a real screen reader, real devices, dark theme."
   }
  },
  "log": [
@@ -511,6 +539,61 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E00–E05)"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "draft fix (DSK.q-CB16NUC): the adult claim leaves q1, r3, the objective and the main text; the disputed point goes under More; passes cleared",
+   "by": "Lead scientist · Bio · Content · CB16 Ch 10 cards, chat 2"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "round-1 fixes: q1 options made parallel, its why explains the answer; the text says again that it does not become the bones; objective and r3 say \"as the spine forms\"; f8 exam line; f9 names embryonic and fetal spines and the limit; f10 points the other way; no stamps yet (G-Sci r1 pass with notes, G-Learn r1 fail)",
+   "by": "Lead scientist · Bio · Fix · Notochord adult claim"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · NAC G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · NAC G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · NAC G-A11y reviewer agent (round 1)"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · Notochord adult claim"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "f7 and m1 keep their old cites (still true for the new text), so that the S1E03 script data, which copies them, stays untouched until the Professor answers no. 16; the finer locators (E10.02, R10 ch14 p342, R11 ch3 p85) come with the videos' fix; f8 has the first and the last; passes cleared, status → draft",
+   "by": "Lead scientist · Bio · Fix · Notochord adult claim"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "G-Learn pass (delta: f7 and m1 cites only)",
+   "by": "Learning designer · NAC G-Learn reviewer agent (round 3)"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · NAC G-Sci reviewer agent (round 3)"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "G-A11y pass",
+   "by": "QA & accessibility · NAC G-A11y reviewer agent (round 2)"
+  },
+  {
+   "date": "27 Dec 2026",
+   "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
+   "by": "Lead scientist · Bio · Fix · Notochord adult claim"
   }
  ]
 }

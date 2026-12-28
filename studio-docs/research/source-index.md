@@ -538,7 +538,8 @@ Takahashi Y, Yasuhiko Y, Takahashi J, et al. — *Mouse: caudal sclerotome → d
 ### R05co
 McCann MR, Tamplin OJ, Rossant J, Séguin CA. Tracing notochord-derived cells using a Noto-cre mouse: implications for intervertebral disc development. Dis Model Mech 2012;5:73–82. — *Mouse lineage tracing: nucleus pulposus cells are notochord-descended*
 - [DOI ↗](https://doi.org/10.1242/dmm.008128) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22028328/) · Tier 1 · mouse · CC BY → facts only
-- Dossiers: [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
+- Cards: E05.02.01
 
 ### R05cp
 Jiang X, Iseki S, Maxson RE, Sucov HM, Morriss-Kay GM. Tissue origins and interactions in the mammalian skull vault. Dev Biol 2002;241:106–16. — *Mouse Wnt1-Cre: frontal bone crest, parietal mesoderm; coronal + sagittal sutures at crest–mesoderm interfaces*
@@ -2372,6 +2373,12 @@ Honein MA, Paulozzi LJ, Mathews TJ, et al. Impact of folic acid fortification of
 - [DOI ↗](https://doi.org/10.1001/jama.285.23.2981) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11410096/) · Tier 1 · human · © AMA → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
 
+### R05ro
+Pazzaglia UE, Salisbury JR, Byers PD. Development and involution of the notochord in the human spine. J R Soc Med 1989;82:413–5. — *Human embryonic and fetal spines: the results fit the view that the notochord adds little to the core of the adult disc.*
+- [DOI ↗](https://doi.org/10.1177/014107688908200714) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/2585428/) · Tier 1 · human · © RSM (PMC) → facts only
+- Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
+- Cards: E05.02.01
+
 ### R10
 Moore, Persaud & Torchia, The Developing Human, 10e. — *Second opinion on any book fact; clinical correlates*
 - [Web ↗](https://shop.elsevier.com/books/the-developing-human/moore/978-0-323-31338-4) · Tier 2 · human · © Elsevier → facts only, in our own words
@@ -2381,7 +2388,7 @@ Moore, Persaud & Torchia, The Developing Human, 10e. — *Second opinion on any 
 ### R11
 Schoenwolf et al., Larsen's Human Embryology, 4e. — *A second textbook: where it states the same fact, we give its chapter and page. It dates from 2009, so we do not use it for newer molecular findings.*
 - [Web ↗](https://shop.elsevier.com/books/larsens-human-embryology/schoenwolf/978-0-443-06811-9) · Tier 2 · human · © Elsevier → facts only, in our own words
-- Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
 - Cards: E00.01.01, E00.01.04, E00.01.05, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.05.01, E06.01.01, E06.01.02, E06.01.04, E06.02.01, E06.02.02, E06.02.04, E06.02.05, E06.02.06, E06.03.01, E06.03.02, E06.03.03, E07.01.01, E07.02.01, E07.03.01, E07.05.01, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01
 
 ### R12

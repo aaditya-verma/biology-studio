@@ -2310,6 +2310,9 @@
     {
      "n": "the disc",
      "rel": "context",
+     "not_in": [
+      "E05.02.01"
+     ],
      "only_in": [
       "E00",
       "E03",

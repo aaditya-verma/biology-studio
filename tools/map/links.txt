@@ -19,7 +19,7 @@ becomes|E07.02.02|gut wall (splanchnopleure)|ch07-gut-tube-body-cavities.md|it i
 becomes|E07.03.01|parietal layers of peritoneum, pleura and pericardium|ch07-gut-tube-body-cavities.md|Some parietal-layer cells become mesothelium
 becomes|E07.03.01|visceral layers covering abdominal organs, lungs and heart|ch07-gut-tube-body-cavities.md|Some visceral-layer cells become the visceral layer
 becomes|E07.04.02|fibrous pericardium|ch07-gut-tube-body-cavities.md|adult: fibrous pericardium (phrenic nerve runs in it)
-becomes|E10.02.02|intervertebral disc (nucleus pulposus + annulus fibrosus)|ch10-axial-skeleton.md|Disc = **nucleus pulposus** (notochord remnant)
+becomes|E10.02.02|intervertebral disc (nucleus pulposus + annulus fibrosus)|ch10-axial-skeleton.md|Disc = **nucleus pulposus** (forms from the notochord)
 becomes|E11.00.01|skeletal muscle (via the myotome) and back dermis|ch11-muscular-system.md|Inside the somite: the ventromedial wall becomes **sclerotome**
 becomes|E11.08.01|heart muscle with intercalated discs|ch11-muscular-system.md|the future **intercalated discs**
 becomes|E12.01.01|limb bones and connective tissue|ch12-limbs.md|which becomes the limb's **bones and connective tissue**
@@ -36,7 +36,7 @@ becomes|E13.08.04|portal vein; superior vena cava|ch13-cardiovascular.md|the ple
 becomes|E13.08.07|ligamentum arteriosum, teres and venosum; medial umbilical ligaments; fossa ovalis|ch13-cardiovascular.md|**Adult remnants:** ductus arteriosus → **ligamentum arteriosum**
 becomes|E14.03.01|bronchopulmonary segments|ch14-respiratory.md|the adult **bronchopulmonary segments**
 becomes|E14.03.02|visceral and parietal pleura|ch14-respiratory.md|**Visceral pleura** = splanchnic mesoderm on the lung
-becomes|E05.02.01|nucleus pulposus (bits only — not the vertebrae)|ch05-gastrulation.md|in adults only bits remain (nucleus pulposus)
+becomes|E05.02.01|nucleus pulposus (takes part in the core of the discs, not the vertebrae)|ch05-gastrulation.md|it takes part in the core of the discs (nucleus pulposus) as they form
 becomes|E07.05.01|central tendon and the muscular rim of the diaphragm|ch07-gut-tube-body-cavities.md|Fused membranes = central tendon; muscle from C3–C5 fills the rim
 becomes|E13.06.04|mitral and tricuspid valves, chordae tendineae|ch13-cardiovascular.md|| E13.06.04 AV canal and valves (B)
 becomes|E13.06.05|ascending aorta and pulmonary trunk (spiral septum)|ch13-cardiovascular.md|**The spiral is why the great arteries twist:**

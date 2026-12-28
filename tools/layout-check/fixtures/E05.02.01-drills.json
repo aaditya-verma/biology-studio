@@ -8,11 +8,11 @@
  "tier": "A",
  "objective": {
   "verb": "describe",
-  "text": "Describe how the notochord forms in the midline and what is left of it in the adult."
+  "text": "Describe how the notochord forms in the midline and what becomes of it as the spine forms."
  },
  "body": {
-  "general": "What is the first stiff rod in the embryo's midline? Cells go in at the node, at the head end of the streak, and travel straight forward along the midline [f1]. For a short time they lie inside the endoderm as a flat plate [f2]. The plate then peels off and rolls up into a solid rod, the notochord [f3]. The book says the rod forms head end first [f4]. It signals the spine to form, but does not become it [f5,f7].",
-  "mbbs": "Prenotochordal cells invaginate at the primitive node and migrate cranially along the midline [f1]. For a time they are intercalated in the endoderm as the notochordal plate [f2]. The plate then detaches from the endoderm and forms a solid rod, the definitive notochord [f3]. In Langman the cranial end forms first, by about day 17, and caudal parts are added as the streak regresses [f4]. The notochord lies beneath the neural tube and signals the axial skeleton; in adults it survives only in the nucleus pulposus [f5,f7]."
+  "general": "What is the first stiff rod in the embryo's midline? Cells go in at the node, at the head end of the streak, and travel straight forward along the midline [f1]. For a short time they lie inside the endoderm as a flat plate [f2]. The plate then peels off and rolls up into a solid rod, the notochord [f3]. The book says the rod forms head end first [f4]. It signals the spine to form [f5]. It does not become the bones, but helps form the core of each disc between them [f7].",
+  "mbbs": "Prenotochordal cells invaginate at the primitive node and migrate cranially along the midline [f1]. For a time they are intercalated in the endoderm as the notochordal plate [f2]. The plate then detaches from the endoderm and forms a solid rod, the definitive notochord [f3]. In Langman the cranial end forms first, by about day 17, and caudal parts are added as the streak regresses [f4]. The notochord lies beneath the neural tube and signals the axial skeleton [f5]. It does not become the vertebrae [f7]. As the intervertebral discs form, it contributes to their core, the nucleus pulposus [f7]."
  },
  "facts": [
   {
@@ -53,10 +53,11 @@
   },
   {
    "id": "f7",
-   "text": "In adults only bits of it remain, in the nucleus pulposus at the core of each intervertebral disc.",
-   "cite": "E05.02 · E10",
+   "text": "The notochord does not become the vertebrae. Between them, it takes part in the core of each intervertebral disc, the nucleus pulposus, as the disc forms.",
+   "cite": "E05.02 · E10, R10 ch4 p58",
    "mark": "✔",
-   "where": "main"
+   "where": "main",
+   "note": "What is left of it in adults: f8 to f10"
   },
   {
    "id": "f6",
@@ -65,6 +66,27 @@
    "mark": "⚑",
    "where": "more",
    "decision": "D-029"
+  },
+  {
+   "id": "f8",
+   "text": "Books differ on what is left of the notochord later in life. Langman: it persists in the discs, with no age given. Moore: small parts of it persist. Larsen: its cells die in early childhood, and other cells replace them. For exams, learn that it takes part in the nucleus pulposus as the disc forms; for adults, follow your set book.",
+   "cite": "E10.02 · R10 ch4 p58, R11 ch3 p85",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "Human study of embryonic and fetal spines: it fits the view that the notochord adds little to the core of the adult disc. It also fits with its cells normally being gone in early childhood, but could not rule out a few survivors.",
+   "cite": "· R05ro",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Mouse study, pointing the other way: all cells of the core of the adult disc came from the notochord.",
+   "cite": "· R05co",
+   "mark": "✚",
+   "where": "more"
   }
  ],
  "terms": {
@@ -84,7 +106,7 @@
   {
    "id": "m1",
    "wrong": "The notochord becomes the vertebral column.",
-   "right": "It signals the vertebrae to form; only the nucleus pulposus keeps notochord cells.",
+   "right": "It signals the vertebrae to form. It takes part only in the core of the discs between them.",
    "cite": "E05.02 · E10",
    "mark": "✔"
   },
@@ -302,7 +324,7 @@
    "refutes": "m1"
   }
  ],
- "adult": "In adults its only remnant is the nucleus pulposus, the core of each intervertebral disc [f7].",
+ "adult": "As the spine forms, the notochord takes part in the core of each intervertebral disc, the nucleus pulposus [f7]. What is left of it later in life is disputed: see More [f8].",
  "remember": [
   {
    "id": "r1",
@@ -316,8 +338,8 @@
   },
   {
    "id": "r3",
-   "q": "What remains of the notochord in adults?",
-   "a": "Bits in the nucleus pulposus of each disc [f7]."
+   "q": "What does the notochord become part of as the spine forms?",
+   "a": "The core of each intervertebral disc, the nucleus pulposus [f7]."
   }
  ],
  "shows_up": [
