@@ -149,6 +149,7 @@ def cams_of(cut):
 def check(timings=None):
     """Data rules for render.json: every 3D shot covered in every cut, segments tile the shot, two cameras, one move per camera,
     subject share 45-60 %, marked-cell shots carry a trace + an exaggeration, tags present."""
+    MESO_SAME.clear()      # the queue keeps this module loaded: ask again after a repair
     errs = []
     R = jload(EP / "render.json")
     meta = {s["id"]: s for s in jload(EP / "shots.json")["shots"]}
@@ -167,6 +168,9 @@ def check(timings=None):
                 if abs(a - at) > 1e-6 or b <= a:
                     errs.append(f"{cut} {s['id']} seg {i}: starts at {a}, expected {at}")
                 at = b
+                if build_of(s["id"], spec) == "mesoderm":
+                    errs += mesoderm_errors(f"{cut} {s['id']} seg {i}", spec, g, cams_of(cut))
+                    continue
                 for cam in cams_of(cut):
                     c = cam_of(g, cam)
                     moves = [k for k in ("fill", "az", "el", "pan") if isinstance(c.get(k), list) and c[k][0] != c[k][1]]
@@ -204,7 +208,7 @@ def check(timings=None):
                         q_ = [track(g.get("day", 17), min(1, max(0, (o + x * HOLD - a_ * info["dur"]) / ((b_ - a_) * info["dur"])))) for x in (0, 0.5, 1)]
                         if a_ * info["dur"] <= o < b_ * info["dur"] and max(q_) - min(q_) > 1e-9:
                             errs.append(f"{cut} {s['id']} seg {i}: the following camera moves in a label's first {HOLD} s")
-                moving = any(isinstance(cam_of(g, cm).get(k), list) and cam_of(g, cm)[k][0] != cam_of(g, cm)[k][1] for cm in cams_of(cut) for k in ("fill", "az", "el", "pan"))
+                moving = any(isinstance(cam_of(g, cm).get(k), list) and cam_of(g, cm)[k][0] != cam_of(g, cm)[k][1] for cm in cams_of(cut) for k in ("fill", "az", "el", "pan", "ortho_mm")) or any(isinstance(v, list) and isinstance(v[0], list) and v[0] != v[1] for v in (cam_of(g, cm).get("look") for cm in cams_of(cut)))
                 if not moving:      # a still camera has no easing to judge, whatever the voice timing
                     continue
                 mid_ = [o for o in ons if o - 0.25 > t0 + 2 and o < t0 + n / FPS]
@@ -300,6 +304,8 @@ def scene_hash(shot, cut, cam, settings, timings=None):
     h = hashlib.sha256(code_hash().encode() + os.environ.get("R1A_TUNE", "").encode())
     for f in (EP / "shots.json", EP / "render.json", EP / "script.json", Path(timings or TIMINGS), *scene_files()):
         h.update(text_bytes(f) if Path(f).is_file() else b"-")
+    for f in (shot_spec(cut, shot) or {}).get("files", []):      # what else the builder reads
+        h.update(text_bytes(REPO / f) if (REPO / f).is_file() else b"-")
     h.update(json.dumps([shot, cut, cam, settings], sort_keys=True).encode())
     return h.hexdigest()
 
@@ -530,6 +536,8 @@ def blender_main(a):
             built = adult_disc(scene, subj, seg)
         elif build == "disc_core":
             built = embryo_seg(scene, subj, seg, R, D, info, (sa, sb), a.seed) if seg.get("scene") else disc_core(scene, subj, seg)      # a segment with a scene file = the embryo, cut to before the disc (S1E03 SS6)
+        elif build == "mesoderm":
+            return mesoderm_shot(a, info, spec, cam_id)      # the whole shot: its own camera and frame loop (S1E11)
         elif build != "embryo":
             raise SystemExit(f"[r1a] FAILED: {a.shot}: no builder {build!r}")
         else:
@@ -1132,6 +1140,434 @@ def disc_core(scene, coll, seg):
     def anchors(st):
         return {**anchors_at(st), "nucleus": (float(mid[0]) + 0.45, float(mid[1]) + 0.2, top - 0.02)}
     return update, fit_pts, anchors, lambda st, ctr: Vector((float(mid[0]), float(mid[1]), top)), unit
+
+
+# --------------------------------------------------------------------------------------------- mesoderm (S1E11): the app's own shapes
+# Units 0.1 mm; x + head, y + left, z + back. shapes.mjs makes the shapes from the app's code at render time, one file per day drawn.
+MESO_KINDS = {"trunk": ("sc-E07.01.01", ("neural", "surface", "notochord", "paraxial", "intermediate", "parietal", "visceral", "endoderm", "amnion", "yolk"), (18, 20)),
+              "back": ("sc-E06.01.02", ("neural", "surface", "notochord", "endoderm", "somites", "paraxial", "sclerotome"), (20, 24)),
+              "pair9": ("sc-E06.01.02", ("neural", "surface", "notochord", "endoderm", "somites", "sclerotome"), (24, 30))}      # state: (scene, parts, days shapes.mjs fingerprints)
+MESO_TOKEN = {"neural": "ecto", "surface": "ecto", "endoderm": "endo", "amnion": "ctx", "yolk": "ctx"}      # every other part = meso
+MESO_CELL = {"trunk": 0.17, "pair9": 0.26, "back": 0.42}                                                     # EDIT: drawn cell size, larger than life so it reads at 720p
+MESO_VOXEL = {"trunk": 0.022, "pair9": 0.035, "back": 0.06}                                                  # EDIT: mesh fineness
+MESO_LOOK = {"nuc": 0.42, "border": 0.42, "pattern": 0.13, "dim": 0.84, "glow": 0.10, "lit": 0.16, "dark": 0.02, "sss": 0.5, "membrane": 0.16, "skin": 0.10}      # EDIT
+MESO_LIGHT = {"Key": 0.8, "Back": 0.16, "Back2": 0.16, "Fill": 1.6, "EnvKey": 0.42, "EnvRim": 0.35}            # EDIT: x the shared light rig; the back lamps are low so the dimmed tops stay darker than the lit part
+MESO_STOP = {"back": 8}                                                                                     # EDIT: x the lens stop. The back is seen at a slant: every pair must be sharp to be counted, and Eevee tears the see-through skin where it leaves the focus. A state listed here also gets no vessels: in focus they would compete
+MESO_FADE = 0.3                                                                                             # EDIT: seconds a part takes to light up or grey out
+MESO_SAME = {}                                                                                             # --check: state -> error or "" (shapes.mjs asked once)
+MESO_AXES = (("cranial", (1, 0, 0)), ("dorsal", (0, 0, 1)), ("left", (0, 1, 0)))
+
+
+def mesoderm_errors(name, spec, seg, cams):
+    """The --check rules of one mesoderm segment (README §7: orthographic camera, so no subject share)"""
+    if seg.get("build"):
+        return []      # a plate made outside shots.py
+    errs, kind = [], seg.get("state")
+    if kind not in MESO_KINDS:
+        return [f"{name}: state {kind!r}, known: {', '.join(MESO_KINDS)}"]
+    scene, parts, (d0, d1) = MESO_KINDS[kind]
+    if seg.get("scene") != scene:
+        errs.append(f"{name}: state {kind} is drawn from {scene}, not {seg.get('scene')}")
+    if f"tools/look-dev/shapes/{kind}.json" not in spec.get("files", []):
+        errs.append(f"{name}: `files` must list tools/look-dev/shapes/{kind}.json (else the look id misses a change of the app's shapes)")
+    if kind not in MESO_SAME:
+        try:
+            MESO_SAME[kind] = mesoderm_shapes(kind, None, ".") or ""
+        except (SystemExit, OSError) as e:
+            MESO_SAME[kind] = str(e).replace("[r1a] FAILED: ", "")
+    if MESO_SAME[kind]:
+        errs.append(f"{name}: {MESO_SAME[kind]}")
+    if seg.get("day") is None or not all(d0 <= d <= d1 for d in days_in(seg["day"])):
+        errs.append(f"{name}: day {seg.get('day')} is outside {d0}..{d1} for state {kind}")
+    lit = seg.get("lit", [[0, None]])
+    if not lit or lit[0][0] != 0 or any(b[0] <= a[0] for a, b in zip(lit, lit[1:])) or not isinstance(seg["f"][1], str) and lit[-1][0] >= seg["f"][1]:
+        errs.append(f"{name}: lit = [[0, parts], [share of the shot, parts], …], rising, inside the segment")
+    for x in sorted({p for _, ps in lit for p in ps or []} - set(parts)):
+        errs.append(f"{name}: lit part {x!r} is not in state {kind} ({', '.join(parts)})")
+    for cam in cams:
+        c = cam_of(seg, cam)
+        try:
+            fine = min(ends_of(c.get("ortho_mm"))) > 0
+        except (IndexError, TypeError, ValueError):
+            fine = False
+        if not fine:
+            errs.append(f"{name} {cam}: ortho_mm (mm per frame height) missing or not above 0")
+        for k, n in (("az", 0), ("el", 0), ("look", 3), ("at", 2)):
+            try:
+                ends_of(c[k], n)
+            except (IndexError, KeyError, TypeError, ValueError):
+                errs.append(f"{name} {cam}: {k} missing or malformed")
+        moves = [k for k in ("az", "el", "ortho_mm", "look") if isinstance(c.get(k), list) and (k != "look" or c[k] and isinstance(c[k][0], list))]
+        if len(moves) > 1 and not c.get("why"):
+            errs.append(f"{name} {cam}: {', '.join(moves)} move together without a reason (why)")
+    return errs
+
+
+def ends_of(v, n=0):
+    """(start, end) of a camera value; n = its length when it is a point"""
+    two = isinstance(v, list) and (n == 0 or isinstance(v[0], list))
+    if two and len(v) != 2:
+        raise ValueError(v)
+    a, b = v if two else (v, v)
+    if n and not (len(a) == len(b) == n):
+        raise ValueError(v)
+    if not all(isinstance(x, (int, float)) for x in ([*a, *b] if n else [a, b])):
+        raise TypeError(v)
+    return a, b
+
+
+def mesoderm_shapes(kind, day, folder):
+    """The app's shapes at one day, made by shapes.mjs (node)"""
+    node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+    p = Path(folder) / "shapes.json"
+    r = subprocess.run([node, str(HERE.parent / "shapes.mjs"), *(["--check", kind] if day is None else [str(p), f"{kind}:{day:g}"])], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode:
+        raise SystemExit(f"[r1a] FAILED: shapes.mjs {kind}: {(r.stdout + r.stderr).strip()[-400:]}" + (" · the app's shapes moved: look at them, then shapes.mjs --write" if r.returncode == 3 else ""))
+    return None if day is None else jload(p)[f"{kind}_{day:g}"]
+
+
+def mesoderm_solid(name, V, F, voxel, smooth):
+    """One closed body: voxel remesh fuses the pieces, a few smoothing steps round the edges"""
+    import bmesh
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in V], [], F)
+    me.validate()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("tmp", me)
+    bpy.context.scene.collection.objects.link(ob)
+    if voxel:
+        r = ob.modifiers.new("fuse", "REMESH")
+        r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", voxel, True
+        q = ob.modifiers.new("round", "SMOOTH")
+        q.factor, q.iterations = 0.5, smooth
+    done = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(me)
+    done.shade_smooth()
+    return done
+
+
+def mesoderm_parts(kind, data):
+    """{part: (mesh, outlines on the cut face [(points, closed)])}"""
+    import bmesh
+    import numpy as np
+    from mathutils import Matrix
+    out, vox = {}, MESO_VOXEL[kind]
+    if kind != "trunk":
+        for p in data["pieces"]:
+            n = p["name"]
+            if n == "crest":
+                continue      # not in this episode: never named, so never drawn
+            if "cells" in p:
+                bm = bmesh.new()
+                for c in p["cells"]:
+                    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=p["r"] * 1.12, matrix=Matrix.Translation(c))
+                me = bpy.data.meshes.new(n)
+                bm.to_mesh(me)
+                bm.free()
+                me.shade_smooth()
+            else:
+                V, F = np.array(p["pos"]).reshape(-1, 3), np.array(p["idx"]).reshape(-1, 3)
+                me = mesoderm_solid(n, V.tolist(), F.tolist(), vox if n in ("somites", "paraxial", "neural", "notochord") else 0, 5 if n in ("somites", "paraxial") else 3)
+            out[n] = (me, [])
+        return out
+
+    def halves(q):
+        """an outline and its mirror; one piece where the two meet on the midline"""
+        P = q["pts"]
+        M = [[-y, z] for y, z in P]
+        if not q["mirror"]:
+            return [P]
+        if abs(P[0][0]) < 0.02 and abs(P[-1][0]) < 0.12:
+            return [P + [m for i, m in enumerate(M[::-1]) if not (i == len(M) - 1 and abs(m[0]) < 1e-3)]]
+        return [P, M]
+
+    Q = {q["id"]: halves(q) for q in data["shapes"] if q["draw"]}
+    bodies = {n: (pol, [(P, True) for P in pol]) for n, pol in Q.items()}
+    if data["day"] <= 18:      # one sheet: both halves of the lateral strip are one body, with one outline that stays open at the rim
+        a, b = bodies.pop("parietal")[0], bodies.pop("visceral")[0]
+        rim = [(v[len(v) // 2:] + p[:len(p) // 2], False) for p, v in zip(a, b)]      # visceral tip -> inner end -> parietal tip
+        bodies["lateral"] = (a + b, rim)
+    for n, (pol, lines) in bodies.items():
+        V, F = [], []
+        for P in pol:      # a slab 0.1 mm thick
+            k, b = len(P), len(V)
+            V += [(-0.5, *p) for p in P] + [(0.5, *p) for p in P]
+            F += [tuple(range(b, b + k)), tuple(range(b + 2 * k - 1, b + k - 1, -1))] + [(b + i, b + (i + 1) % k, b + k + (i + 1) % k, b + k + i) for i in range(k)]
+        out[n] = (mesoderm_solid(n, V, F, vox, 4 if n in ("amnion", "yolk") else 6), lines)
+    return out
+
+
+def mesoderm_tissue(name, token, cell, alpha=1.0):
+    """Cells with nuclei and pale borders, a pattern per layer (H5). Live values: dim (0..1 grey), on (0..1 lit)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    t = S.N(m.node_tree)
+    b, o = m.node_tree.nodes["Principled BSDF"], m.node_tree.nodes["Material Output"]
+    dim, on, look = t.value("dim", 0.0), t.value("on", 0.0), MESO_LOOK
+    at = t.add("ShaderNodeTexCoord").outputs["Object"]
+    c = S.col4(S.hex_lin(S.ALBEDO_ALL[token]))
+    grid = {"Vector": at, "Scale": 1 / cell, "Randomness": 0.75}
+    mid = t.add("ShaderNodeTexVoronoi", grid).outputs["Distance"]
+    edge = t.add("ShaderNodeTexVoronoi", grid, feature="DISTANCE_TO_EDGE").outputs["Distance"]
+    nuc = t.add("ShaderNodeMapRange", {"Value": mid, "From Min": 0.34, "From Max": 0.24}).outputs["Result"]
+    border = t.add("ShaderNodeMapRange", {"Value": edge, "From Min": 0.09, "From Max": 0.02}).outputs["Result"]
+    base = c
+    if token != "ctx":
+        if token == "ecto":
+            mark = t.math("LESS_THAN", t.add("ShaderNodeTexVoronoi", {"Vector": at, "Scale": 1 / (cell * 0.75), "Randomness": 0.0}).outputs["Distance"], 0.26)
+        else:
+            diag = token == "meso"
+            w = t.add("ShaderNodeTexWave", {"Vector": at, "Distortion": 0.0, "Scale": 2 * math.pi / ((10 * math.sqrt(2) if diag else 20) * cell * 0.8)}, bands_direction="DIAGONAL" if diag else "Z")
+            mark = t.math("GREATER_THAN", w.outputs["Fac"], 0.74)
+        base = t.mix(t.math("MULTIPLY", mark, look["pattern"]), c, (0, 0, 0, 1))
+    pale = S.col4(tuple(0.45 * x + 0.55 * y for x, y in zip(c[:3], (1.0, 0.93, 0.86))))
+    col = t.mix(t.math("MULTIPLY", border, look["border"]), base, pale)
+    col = t.mix(t.math("MULTIPLY", nuc, look["nuc"]), col, S.col4(tuple(x * 0.22 for x in c[:3])))
+    grey = t.mix(t.math("MULTIPLY", border, 0.5), (0.075, 0.070, 0.080, 1), (0.20, 0.185, 0.195, 1))
+    col = t.mix(t.math("MULTIPLY", dim, look["dim"]), col, grey)
+    t.link(col, b.inputs["Base Color"])
+    t.link(col, b.inputs["Emission Color"])
+    glow = t.math("ADD", look["glow"], t.math("ADD", t.math("MULTIPLY", on, look["lit"] - look["glow"]), t.math("MULTIPLY", dim, look["dark"] - look["glow"])))
+    t.link(glow, b.inputs["Emission Strength"])
+    for k, v in (("Roughness", 0.38), ("Coat Weight", 0.35), ("Coat Roughness", 0.25), ("Subsurface Weight", look["sss"]), ("Subsurface Radius", (1.0, 0.62, 0.45)), ("Subsurface Scale", cell * 0.3)):
+        b.inputs[k].default_value = v
+    if alpha < 1:
+        rim = t.math("POWER", t.add("ShaderNodeLayerWeight", {"Blend": 0.3}).outputs["Facing"], 1.6)
+        see = t.math("ADD", alpha, t.math("MULTIPLY", rim, 0.45), True)
+        mixed = t.add("ShaderNodeMixShader", {0: see, 1: t.add("ShaderNodeBsdfTransparent").outputs[0], 2: b.outputs[0]})
+        t.link(mixed.outputs[0], o.inputs["Surface"])
+        m.surface_render_method = "DITHERED"
+    return m
+
+
+def mesoderm_lit(seg, share, dur):
+    """{part: (dim, on)} at a share of the shot: a change of `lit` fades in over MESO_FADE seconds. "lateral" = the one sheet of day 18."""
+    keys = seg.get("lit", [[0, None]])
+    i = max(k for k, x in enumerate(keys) if k == 0 or x[0] <= share + 1e-9)
+    w = 1.0 if i == 0 else min(1.0, max(0.0, (share - keys[i][0]) * dur / MESO_FADE))
+
+    def of(parts, n):
+        if parts is None:
+            return 0.0, 0.0
+        yes = n in parts or n == "lateral" and bool({"parietal", "visceral"} & set(parts))
+        return (0.0, 1.0) if yes else (1.0, 0.0)
+    out = {}
+    for n in (*MESO_KINDS[seg["state"]][1], "lateral"):
+        a, b = of(keys[max(0, i - 1)][1], n), of(keys[i][1], n)
+        out[n] = tuple(round(x + (y - x) * w, 4) for x, y in zip(a, b))
+    return out
+
+
+def mesoderm_anchors(kind, data):
+    """Label points in scene units. No suffix = the embryo's right (the frame's right, seen from the tail), _b = its left."""
+    A = {}
+
+    def both(n, x, y, z):
+        A[n], A[n + "_b"] = (x, -y, z), (x, y, z)
+    if kind == "trunk":
+        for q in data["shapes"]:
+            both(q["id"], -0.5, *q["anchor"])
+        both("lateral", -0.5, 2.7, -0.06)
+    else:
+        n = min(5, len(data["som"])) if kind == "back" else 0
+        if n:
+            x, y, z, rz = data["som"][n - 1][:4]
+            both("somite", x, y + 0.3, z + rz)
+        if kind == "pair9":
+            A["neural-cut"] = (data["x0"], 0, data["anchors"]["neural-cut"][2] * 2 - 0.25)
+            s9, h = data["s9"], 0.776 - 1.45      # the lower outer edge of the muscle plate: `ring` "s9-lower-edge" (not drawn here)
+            both("s9-lower-edge", data["x0"], s9["y"] + 0.82 * s9["ry"] * math.cos(h), s9["z"] + 0.82 * s9["rz"] * math.sin(h))
+    return A
+
+
+def mesoderm_shot(a, info, spec, cam_id):
+    """A whole S1E11 shot (its own frame loop: the camera is orthographic, so size bars are exact, and a frame that shows the same as the one
+    before is copied, not rendered again). Writes what blender_main writes: 00001.png …, anchors.json, blender.json."""
+    import tempfile
+    import numpy as np
+    from mathutils import Matrix, Vector
+    env_seed = jload(EP / "render.json")["env_seed"]
+    w, h = size_of(a, cam_id)
+    n_all, want, out = info["frames"], wanted(a, info["frames"]), Path(a.out).resolve()
+    samples = a.samples or (SAMPLES_PREVIEW if a.preview else SAMPLES)[a.engine]
+    ons = [v for v in info["onset"].values() if v is not None]
+    frames, times, shares, probes, tris, meta, checked = {}, [], [], {}, 0, {"copied": 0}, set()
+    eng = {"engine": a.engine, "samples": samples, "seed": a.seed, "debug": a.debug}
+    meta["device"], meta["denoiser"] = S.engine(bpy.context.scene, eng)      # also when only plate frames are asked for: the manifest names the engine
+    if a.engine == "cycles":
+        meta["cycles"] = {**CYCLES, **json.loads(os.environ.get("R1A_TUNE", "{}"))}
+    tmp = tempfile.TemporaryDirectory(prefix="s1e11-")
+    for gi, seg in enumerate(spec["segs"]):
+        g0, g1 = (round(share_key(x, info) * n_all) for x in seg["f"])
+        g0 += 1
+        mine = [f for f in want if g0 <= f <= g1]
+        if not mine:
+            continue
+        for coll in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.curves, bpy.data.lights, bpy.data.cameras, bpy.data.collections):
+            for x in list(coll):
+                coll.remove(x)
+        scene, rd = bpy.context.scene, bpy.context.scene.render
+        if seg.get("build"):      # a 2D plate or the host fills this part of the shot: an even dark frame holds its place
+            im = bpy.data.images.new("plate", w, h, alpha=False)
+            im.pixels.foreach_set(np.tile(np.array([0.10, 0.07, 0.07, 1.0], np.float32), w * h))
+            im.file_format = "PNG"
+            im.filepath_raw = str(out / f"{mine[0]:05d}.png")
+            im.save()
+            for fr in mine:
+                if fr != mine[0]:
+                    shutil.copyfile(out / f"{mine[0]:05d}.png", out / f"{fr:05d}.png")
+                frames[fr] = {"anchors": {}, "bbox": [0, 0, 1, 1], "day": 0, "stage": None, "size_mm": None, "px_per_unit": 0, "axes_px": {}, "share": 0, "dist": 0, "plate": seg["build"]}
+                times.append(0.0)
+                print(f"[r1a] {a.shot} {cam_id} frame {fr}/{n_all} 0.00s plate: {seg['build']}", flush=True)
+            bpy.data.images.remove(im)
+            continue
+        kind, c, n = seg["state"], cam_of(seg, cam_id), g1 - g0 + 1
+        if kind not in checked:
+            mesoderm_shapes(kind, None, tmp.name)
+            checked.add(kind)
+        prog = move_progress(n, (g0 - 1) / FPS, FPS, ons)
+        ends = {k: ends_of(c[k], m) for k, m in (("az", 0), ("el", 0), ("ortho_mm", 0), ("look", 3), ("at", 2))}
+
+        def place(q):
+            """(camera turn, the point in the middle of the frame, frame height in units)"""
+            v = {k: np.asarray(x, float) + (np.asarray(y, float) - np.asarray(x, float)) * q for k, (x, y) in ends.items()}
+            A_, E_ = math.radians(v["az"]), math.radians(v["el"])
+            right = Vector((-math.sin(A_), math.cos(A_), 0))
+            up = Vector((-math.sin(E_) * math.cos(A_), -math.sin(E_) * math.sin(A_), math.cos(E_)))
+            back = Vector((math.cos(E_) * math.cos(A_), math.cos(E_) * math.sin(A_), math.sin(E_)))
+            high = float(v["ortho_mm"]) * 10
+            mid = Vector(v["look"].tolist()) - right * float((v["at"][0] - 0.5) * w / h * high) - up * float((0.5 - v["at"][1]) * high)
+            return Matrix((right, up, back)).transposed().to_4x4(), mid, high
+
+        subj, env = bpy.data.collections.new("Subject"), bpy.data.collections.new("Environment")
+        scene.collection.children.link(subj)
+        scene.collection.children.link(env)
+        rot, mid, high = place(0.5)      # lights, background and focus are set once, from the middle of the move
+        scale = high / (4.39 if w > h else 7.8)
+        cd = bpy.data.cameras.new("Cam")
+        cd.type, cd.clip_start, cd.clip_end = "ORTHO", 0.01 * scale, 200 * scale
+        cam = bpy.data.objects.new("Cam", cd)
+        scene.collection.objects.link(cam)
+        scene.camera = cam
+        S.light_rig(scene, subj, env, mid, rot.to_3x3() @ Vector((0, 0, 1)), scale)
+        for ob in bpy.data.objects:
+            if ob.type == "LIGHT":
+                ob.data.energy *= MESO_LIGHT.get(ob.name, 1.0)
+                ob.visible_glossy = False      # at 8 degrees the flat tops would mirror the back lamp itself: a cream patch with a hard edge (G-Art)
+        S.tissue_environment(scene, env, Matrix.Translation(mid) @ rot, scale, a.seed + env_seed, vessels=kind not in MESO_STOP)
+        world = bpy.data.worlds.get("World") or bpy.data.worlds.new("World")
+        scene.world, world.use_nodes = world, True
+        bg = world.node_tree.nodes["Background"]
+        bg.inputs["Color"].default_value, bg.inputs["Strength"].default_value = (0.20, 0.16, 0.16, 1), 0.35
+        cd.dof.use_dof, cd.dof.focus_distance, cd.dof.aperture_fstop = True, 13 * scale - (0.5 if kind == "trunk" else 0), MESO_STOP.get(kind, 1) / (0.60 * scale)
+        rd.resolution_x, rd.resolution_y, rd.resolution_percentage, rd.fps = w, h, 100, FPS
+        rd.image_settings.file_format, rd.image_settings.color_mode = "PNG", "RGB"
+        scene.view_settings.view_transform, scene.view_settings.look = "AgX", S.AGX_LOOK
+        meta["device"], meta["denoiser"] = S.engine(scene, eng)
+        rd.use_persistent_data = False      # the shapes are new on every rendered frame
+        if a.engine == "cycles":
+            for k, v in meta["cycles"].items():
+                if hasattr(scene.cycles, k):
+                    setattr(scene.cycles, k, v)
+        mats = {}
+        for p in (*MESO_KINDS[kind][1], "lateral"):
+            see = MESO_LOOK["membrane"] if p in ("amnion", "yolk") else MESO_LOOK["skin"] if p == "surface" and kind != "trunk" else 1.0
+            mats[p] = mesoderm_tissue(p, MESO_TOKEN.get(p, "meso"), MESO_CELL[kind], see)
+        white = S.flat_emission("outline", (1.0, 0.93, 0.86), 1.1)
+        if a.engine == "cycles":
+            for m in bpy.data.materials:
+                m.cycles.emission_sampling = "NONE"      # the tissue's own glow is a look, not a lamp
+        layers = {}
+        for p in mats:
+            if MESO_TOKEN.get(p, "meso") != "ctx":
+                layers.setdefault(MESO_TOKEN.get(p, "meso"), []).append(f"Part_{p}")
+        nt, crypto, graded, raw = S.grade_nodes(scene, {**layers, "outline": ["Outline"]})
+        if a.probe:
+            S.probe_outputs(nt, crypto, graded, raw, out / "probe", list(layers.items()))
+        last, shown, data, bodies = None, None, None, {}
+        for fr in mine:
+            k = fr - g0
+            q, f = prog[k], k / max(1, n - 1)
+            day = round(track(seg["day"], f), 2)
+            rot, mid, high = place(q)
+            lit = mesoderm_lit(seg, (fr - 1) / max(1, n_all), info["dur"])
+            if day != shown:
+                for ob in [x for x in bpy.data.objects if x.name.startswith("Part_")]:
+                    bpy.data.objects.remove(ob)
+                for me, _ in bodies.values():
+                    bpy.data.meshes.remove(me)
+                data = {**mesoderm_shapes(kind, day, tmp.name), "day": day}
+                bodies, shown = mesoderm_parts(kind, data), day
+                for p, (me, _) in bodies.items():
+                    me.materials.clear()
+                    me.materials.append(mats[p])
+                    subj.objects.link(bpy.data.objects.new(f"Part_{p}", me))
+            for p in bodies:
+                S.set_values(mats[p], dim=lit[p][0], on=lit[p][1])
+            old = bpy.data.objects.get("Outline")
+            if old:
+                cu = old.data
+                bpy.data.objects.remove(old)
+                bpy.data.curves.remove(cu)
+            cu = bpy.data.curves.new("Outline", "CURVE")      # a white line round each lit part of a cut face
+            cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", high * 0.0016, 2
+            for p, (_, lines) in bodies.items():
+                for P, closed in lines if lit[p][1] > 0 else []:
+                    s = cu.splines.new("POLY")
+                    s.points.add(len(P) - 1)
+                    s.use_cyclic_u = closed
+                    for pt, (y, z) in zip(s.points, P):
+                        pt.co, pt.radius = (-0.515, y, z, 1), lit[p][1]
+            cu.materials.append(white)
+            line = bpy.data.objects.new("Outline", cu)
+            subj.objects.link(line)
+            line.visible_shadow = False
+            cd.ortho_scale = high * max(w, h) / h
+            cam.matrix_world = Matrix.Translation(mid + rot.to_3x3() @ Vector((0, 0, 13 * scale))) @ rot
+            bpy.context.view_layer.update()
+            R3 = np.array(rot.to_3x3())
+            to2d = lambda P: np.stack([0.5 + (np.atleast_2d(P) - np.array(mid)) @ R3[:, 0] / (high * w / h), 0.5 - (np.atleast_2d(P) - np.array(mid)) @ R3[:, 1] / high], 1)  # noqa: E731
+            box = to2d(np.vstack([np.array(bpy.data.objects[f"Part_{p}"].bound_box) for p in bodies if p not in ("amnion", "yolk")]))
+            lo, hi = box.min(0), box.max(0)
+            shares.append(round(float(hi[1] - lo[1]), 3))
+            frames[fr] = {"anchors": {nm: [round(float(x), 4) for x in to2d(p)[0]] for nm, p in mesoderm_anchors(kind, data).items()},
+                          "bbox": [round(float(x), 4) for x in (*lo, *hi)], "day": round(day, 3), "stage": data["stage"], "size_mm": data["size"], "px_per_unit": round(h / high, 2),
+                          "axes_px": {nm: [round(float(np.dot(v, R3[:, 0])) * 0.5 * h / high, 1), round(-float(np.dot(v, R3[:, 1])) * 0.5 * h / high, 1)] for nm, v in MESO_AXES},
+                          "share": shares[-1], "dist": round(13 * scale, 3), **({"ring": seg["ring"]} if seg.get("ring") else {})}
+            now, png = (day, tuple(sorted(lit.items())), tuple(round(x, 6) for row in cam.matrix_world for x in row), round(high, 6)), out / f"{fr:05d}.png"
+            t0 = time.perf_counter()
+            if last and last[0] == now and not a.probe:
+                shutil.copyfile(last[1], png)
+                meta["copied"] += 1
+            else:
+                scene.frame_set(fr)
+                rd.filepath = str(png)
+                bpy.ops.render.render(write_still=True)
+                tris = max(tris, S.tri_count(bpy, scene))
+            last = (now, png)
+            times.append(round(time.perf_counter() - t0, 3))
+            print(f"[r1a] {a.shot} {cam_id} frame {fr}/{n_all} {times[-1]:.2f}s day {day:g}", flush=True)
+            if a.probe:
+                probes[fr] = S.delta_e_probe_at(out / "probe", fr, png, tuple(layers), S.TOKENS_ALL)
+        if a.debug:
+            bpy.ops.wm.save_as_mainfile(filepath=str(out / f"seg{gi}.blend"))
+    tmp.cleanup()
+    if len(times) != len(want):
+        raise RuntimeError(f"{len(times)} of {len(want)} frames rendered")
+    (out / "anchors.json").write_text(json.dumps({"shot": a.shot, "cut": a.cut, "cam": f"cam_{cam_id}", "fps": FPS, "size": [w, h], "labels": info["onset"], "mm_per_unit": 0.1, "frames": frames}), encoding="utf-8")
+    bl = {"scene_hash": scene_hash(a.shot, a.cut, cam_id, {"engine": a.engine, "res": [w, h], "samples": samples, "seed": a.seed}, a.timings), "code_sha256": code_hash(), "gpu": S.gpu_info(),
+          "blender": bpy.app.version_string, "build_hash": bpy.app.build_hash.decode(), "engine": bpy.context.scene.render.engine, **meta, "view_transform": "AgX", "triangles": tris,
+          "share_range": [min(shares, default=0), max(shares, default=0)],
+          "timing": {"frames": len(times), "median_s": round(statistics.median(times), 2), "mean_s": round(statistics.mean(times), 2), "max_s": max(times)}}
+    if probes:
+        bl["delta_e00"] = probes
+    (out / "blender.json").write_text(json.dumps(bl, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

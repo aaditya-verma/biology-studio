@@ -1,0 +1,10 @@
+{
+ "about": "Fingerprints of the app shapes that tools/look-dev/shapes.mjs hands to Blender. Made by --write, never by hand.",
+ "kind": "pair9",
+ "days": {
+  "24": "e9de6daff2a314f1",
+  "26": "99ba4dbe0f120b0f",
+  "28": "766347aca8cc01de",
+  "30": "cb5553cf1a32b4a7"
+ }
+}

@@ -1,2 +1,4 @@
 # The hook is a shell script: Windows line endings would break it (PCH).
 tools/hooks/pre-commit text eol=lf
+# Hashed byte for byte into the look id of the shots that use them (shapes.mjs): the same line ends in every clone.
+tools/look-dev/shapes/*.json text eol=lf

@@ -8,7 +8,7 @@
 |---|---|
 | **Neither: needs the new arm diagram (N5)** | S01, S10, SS1 |
 | V5a, built (`sc-E07.01.01`) | S02, S03, S04, S05, S06, S07, S08, S09, S16, SS2, SS3, SS7 |
-| V5c, not built yet (`sc-E06.01.02`) | S11, S12, S17, SS4 |
+| V5c, built (`sc-E06.01.02`) | S11, S12, S17, SS4 |
 | V5c, but it needs something extra (N4, N6) | S13, SS5 |
 | V5c with something extra, plus the arm diagram (N4–N6) | S14 |
 | V5a, plus the new arm diagram (N5) | S15, SS6 |
@@ -18,7 +18,7 @@
 
 ## Rules for every shot
 
-- **3D shots** carry the day, stage and size stamp, the scale bar and the axes (B2, H4). Stamps: day 18 · CS08 · ≈ 1.25 mm; day 19 · CS08 · ≈ 1.5 mm; day 20 · CS09 · ≈ 2 mm; day 22 · CS10 · ≈ 3 mm; day 24 · CS11 · ≈ 3–4.5 mm; day 26 · CS12 · ≈ 3.5–5 mm; day 28 · see N10; day 30 · CS13 · ≈ 4–6 mm.
+- **3D shots** carry the day, stage and size stamp, the scale bar and the axes (B2, H4). Stamps: day 18 · CS08 · ≈ 1.25 mm; day 19 · CS08 · ≈ 1.5 mm; day 20 · CS09 · ≈ 2 mm; day 22 · CS10 · ≈ 3 mm; day 24 · CS11 · ≈ 3–4.5 mm; day 26 · CS12 · ≈ 3.5–5 mm; day 28 · CS12 · ≈ 5 mm; day 30 · CS13 · ≈ 4–6 mm.
 - **Slices are seen from the tail side**, as in the app's trunk scene (az 180). S1E03 used the head side. Never match-cut between the two.
 - **Slices from S13 on** are a different level and scene from S02–S09. Always hard-cut between them.
 - **Three strips, one colour.** Light, outline and label tell them apart (B3).
@@ -181,19 +181,19 @@ Primer: 17.6 s, with a 2 s hold at the end.
 | S08 | G09 | sc-E07.01.01 | 20 | Simplified | N2, N7 |
 | S09 | G10 | sc-E07.01.01 | 20 | Simplified | N2, N7 |
 | S10 | G11 | new: sc-S1E11-arm (our own arm diagram) | adult | Simplified | N5 |
-| S11 | G12, G13 | new: sc-E06.01.02 (V5c, not built) | 20→24 | Time compressed | N3 |
-| S12 | G14 | new: sc-E06.01.02 (V5c, not built) | 24 | Simplified | N3 |
-| S13 | G15 | new: sc-E06.01.02 (V5c, not built) | 24→30 | Time compressed | N3, N4, N10 |
-| S14 | G16 | new: sc-E06.01.02 (V5c, not built) | 30, plus adult arm | Simplified | N3, N4, N5, N6 |
+| S11 | G12, G13 | sc-E06.01.02 | 20→24 | Time compressed | N3 |
+| S12 | G14 | sc-E06.01.02 | 24 | Simplified | N3 |
+| S13 | G15 | sc-E06.01.02 | 24→30 | Time compressed | N3, N4, N10 |
+| S14 | G16 | sc-E06.01.02 | 30, plus adult arm | Simplified | N3, N4, N5, N6 |
 | S15 | G17 | sc-E07.01.01 + arm diagram | 20, then adult | Simplified | N2, N5, N7 |
 | S16 | G18, G18a | sc-E07.01.01 | 20 | Simplified | N2 |
-| S17 | G19, G19a | new: sc-E06.01.02 (V5c, not built) | 24 | Simplified | N3 |
+| S17 | G19, G19a | sc-E06.01.02 | 24 | Simplified | N3 |
 | S18 | G20 | host | — | — | N1 |
 | SS1 | R01 | new: sc-S1E11-arm (our own arm diagram) | adult | Simplified | N1, N5 |
 | SS2 | R02 | sc-E07.01.01 | 18 | Simplified | N2, N7 |
 | SS3 | R03 | sc-E07.01.01 | 18→20 | Time compressed | N2 |
-| SS4 | R04 | new: sc-E06.01.02 (V5c, not built) | 20→24 | Time compressed | N3 |
-| SS5 | R05 | new: sc-E06.01.02 (V5c, not built) | 30 | Simplified | N3, N4, N6 |
+| SS4 | R04 | sc-E06.01.02 | 20→24 | Time compressed | N3 |
+| SS5 | R05 | sc-E06.01.02 | 30 | Simplified | N3, N4, N6 |
 | SS6 | R06 | sc-E07.01.01 + arm diagram | 20, then adult | Simplified | N2, N5, N7 |
 | SS7 | R07 | end card | 20 | Simplified | — |
 
@@ -223,13 +223,13 @@ Primer: 17.6 s, with a 2 s hold at the end.
 
 - **N1** — Host takes: Nani asks G01's question, the Short's cut-in, and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E11V.
 - **N2** — First Blender build of the trunk-section loft: read the outlines of sc-E07.01.01 by day, mirror them, sweep the 0.1 mm slab, and ease between day keys. Keep it a shared module, because S1E12, S1E13, S1E15 and S1E16 reuse it. Match the app's stills for days 18, 19, 20. Step: S1E11V.
-- **N3** — V5c must exist first: sc-E06.01.02, the back view with somite pairs by day (day 20: 1–4 · 22: 7–10 · 24: 13–17). The pairs drawn must sit inside the stamp's range on every frame. Its camera angles here are guesses until it is built. Step: V5c, then S1E11V.
+- **N3** — Built (V5c, 25 Dec 2026): sc-E06.01.02, the back view with somite pairs by day (day 20: 1–4 · 22: 7–10 · 24: 13–17). The pairs drawn must sit inside the stamp's range on every frame. Its camera angles here are guesses until it is built. Step: V5c, then S1E11V.
 - **N4** — Ask V5c for a cut across ONE fixed somite, at arm level (about pair 9 or 10): a closed block at day 24, split by day 30, with the change in between. Never show it splitting at day 22, when only somite 1 is starting to. The level and timing are G-Sci's inference from the arm-bud level and three pairs a day, not a card fact: G-Sci checks them again on the scene. If V5c only has day 30, S13 becomes two stills with a hard cut. Step: V5c.
 - **N5** — NOT COVERED by V5a or V5c: the adult arm. A flat, own-design diagram (one upper-arm bone, one muscle, skin outline), drawn once and used in S01, S10, S14, S15, SS1, SS6. No copied figure (G1). If it slips: S01 and SS1 open on Nani alone, and S10, S14, S15 and SS6 stay on the slice. Step: S1E11V (G-Art, G-Sci).
 - **N6** — NOT COVERED by V5a or V5c: cells moving from a somite into a limb. Neither scene has a limb. The voice says it, the picture holds on the ringed edge, with the adult arm beside it in S14. Do not improvise a route. Step: S1E11V (G-Sci on stills).
 - **N7** — The three strips share the one mesoderm colour (B3). Tell them apart by light, outline and label, never by a new hue. Check at 210 px high. Step: S1E11V animatic (G-Art).
 - **N8** — S05 shows full names (Paraxial mesoderm …) while the voice says 'thick paraxial, narrow intermediate, thin lateral plate'. Set each label's spoken word in the overlay data so MM3 and MM7 land on it. In the S04 hold the first two labels are carried from S02 and S03. Step: S1E11V.
-- **N10** — Day 28 clash to settle before V5c: the dossier staging table puts 28–30 days at CS13 (≈ 4–6 mm); the built trunk scene stamps day 28 as CS12 (≈ 5 mm). S13 passes through day 28. Step: V5c (G-Sci).
+- **N10** — Closed (s1-consistency C03, 24 Dec 2026): day 28 = CS12, ≈ 5 mm, as both scenes stamp it.
 - **N9** — NOT COVERED by V5a or V5c, Lesson only: the somite as a ball that becomes a hollow ring (E06.02.04 f1), and the loose somitomeres of the head (E06.02.02 f1–f2). Ask V5c whether they are cheap to add; if not, the Lesson says them over a held picture. Step: V5c or S1E11M.
 
 ## Left out on purpose (for the description)

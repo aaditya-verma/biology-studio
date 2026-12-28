@@ -15,7 +15,7 @@ Primer (17.6 s): paraxial mesoderm (G03, `E06.02.01`, meso, lit) · intermediate
 - **G01** `0:00` · S01 — Your arm bones began in one part of the embryo. Most of the muscle began in another. Where did each start?  
   ↳ `E06.02.01#f7` [E06.02] ✔; `E06.02.04#f7` [E06.02] ✔
 - **G02** `0:10` · S02 — To answer that, meet three strips of mesoderm, the embryo's middle layer.  
-  ↳ `E06.02.01#f1` [E06.02] ✔; `E06.02.01#f2` [E06.02] ✔; `E06.02.01#f3` [E06.02] ✔
+  ↳ `E06.02.01#f1` [E06.02] ✔; `E06.02.01#f2` [E06.02] ✔; `E06.02.01#f3` [E06.02] ✔; `E00.01.04#f3` [E05.01] ✔
 - **G03** `0:15` · S02 — Paraxial mesoderm: the thick strip, beside the midline.  
   ↳ `E06.02.01#f1` [E06.02] ✔ · **new:** paraxial mesoderm
 - **G04** `0:19` · S03 — Intermediate mesoderm: the narrow strip, next out.  

@@ -1,6 +1,6 @@
 # tools/look-dev — the Blender look + the S1E01 shot builder
 
-*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
+*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 27 Dec 2026 · Bio · Build · S1E11 builder port (§7: builder `mesoderm`, the app's own shapes, orthographic camera). Before: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
 
 GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Changes after R1a go through a lock-lane Fix.
 
@@ -9,6 +9,7 @@ GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Change
 | `scene.py` | the look: tokens, materials, lights, background, engine settings, masked grade, the ΔE00 probe. First half = the LD1 v1.3 look, unchanged; second half = the R1a look (LD1.q5 = carry) |
 | `disc.py` | the embryo geometry as a function of the day (numpy only, no Blender); `--selftest` |
 | `shots.py` | every S1E01 3D shot: segments, cameras, marked cell, label anchors, manifests (§6) |
+| `shapes.mjs`, `shapes/` | the app's own 3D shapes for the builder `mesoderm` + their fingerprints (§7) |
 | `look_dev.py` | the LD1 hero shot (§1–§5), now on top of `scene.py` |
 
 ## 1. The LD1 hero shot
@@ -113,3 +114,27 @@ python tools/look-dev/shots.py --cut lesson --cam lesson --plan plan.json     # 
 The camera stands still in the first 0.5 s of every label (`--check` tests the easing; every render tests the real camera and stops if it moves). The marked cell is kept in frame by one constant sideways shift per segment. **Simplifications** (shot sheet, "Not to scale"): layer thickness and cell size exaggerated · the marked cell and earlier cells drawn on the cut face, larger than their neighbours · notochord drawn as rows of seven cells · no chorionic cavity, connecting stalk or extraembryonic mesoderm · the sacs are left out of S15–S17 and the S02d section (the scene file says so too) · the S02d hold draws the rod all the way to the node and wider than life · the notochordal process, the oropharyngeal and the cloacal membrane are not drawn in the `sc-E00.01.04` shots, so there mesoderm crosses the midline cranial to the node · in a cross cut (S15) the flat notochordal plate is one row of tall cells from the ectoderm to the endoderm's base; the mesoderm keeps its depth beside it, and as the plate rolls up the endoderm stays closed and rises in a narrow slot to touch it until the rod has formed (S15P, `disc.py` `plate_fill`, `arch_depth`; 0 in every other view, so no other shot's geometry changes; the selftest checks both) · S18 uses our own simplified spine segment, not the Z-Anatomy mesh.
 
 **Edit points:** `# EDIT:` lines in `scene.py` (edges, nucleus, light power, tissue colours), `disc.py` (thickness, groove, node, cell size, S15P plate: `PLATE_FILL_FOLD`, `PLATE_FILL_SLOT`, `PLATE_FILL_WIDE`) and `shots.py` (lens, depth of field, framing, Cycles paths). `R1A_TUNE` (JSON of Cycles settings) is for timing tests only; it is recorded in the manifest.
+
+## 7. Builder `mesoderm` (S1E11): the app's own shapes
+Draws the same shapes as the app's 3D scenes, in the studio look. `shots.py` `mesoderm_shot` builds and renders the whole shot with its own camera and frame loop, so no other shot's look id changes. Outputs as in §6. Needs Node (PATH or `C:\Program Files\nodejs`).
+
+**render.json**, per shot: `build: "mesoderm"`, `files: ["tools/look-dev/shapes/<state>.json"]` (each state the shot uses). Per segment:
+
+| Key | Meaning |
+|---|---|
+| `state` | `trunk` = slice of the trunk, days 18–20 (`sc-E07.01.01`) · `back` = whole embryo from the back, days 20–24 (`sc-E06.01.02`) · `pair9` = the cut at somite pair 9, days 24–30 (same scene); its cut face is always at x = 0 |
+| `scene`, `day` | that scene file · a day, `[a, b]` or `[[f, day], …]` (drawn in steps of 0.01 day) |
+| `lit` | `[[share of the shot, parts], …]`: the parts that keep their colour from then on, the rest goes grey; `null` = all in colour. Fades over 0.3 s. A lit part of a trunk slice gets a white outline |
+| `cam_lesson`, `cam_short` | orthographic: `az` (180 = from the tail end, the embryo's left on the left), `el` (90 = from the back), `ortho_mm` (mm per frame height, so size bars are exact), `look` (`[x, y, z]`, 0.1 mm: the point that sits at `at`), `at` (`[x, y]`, shares of the frame). Each one value or `[start, end]`. More than one moving needs a `why`. No `fill`, no share rule |
+| `ring` | the name of the anchor a ring should sit on (`s9-lower-edge`). **Nobody draws it yet:** this builder writes the anchor, `overlay.py` must learn to draw the ring (S1E11R) |
+| `build` (on a segment) | `arm`, `host` …: a plate made elsewhere fills this part; here it is an even dark frame |
+
+Parts: trunk `neural surface notochord paraxial intermediate parietal visceral endoderm amnion yolk` · back and pair9 `neural surface notochord endoderm somites sclerotome` (back also `paraxial`). Crest cells are never drawn (not in this episode). Anchors: each trunk part + `lateral`, `cavity` (from about day 18.1), `somite` (back), `neural-cut`, `s9-lower-edge` (pair9); no suffix = the embryo's right, `_b` = its left.
+
+**Shapes:** `shapes.mjs` asks the app's code (`src/js/14-scene3d.mjs`) for the shapes of each day while rendering. `shapes/<state>.json` holds fingerprints of a few days and is part of the look id. So an app change that leaves these shapes alone voids nothing; one that moves them fails `shots.py --check` and stops the render with a message:
+```
+node tools/look-dev/shapes.mjs --check            # same shapes as accepted?
+node tools/look-dev/shapes.mjs --write --dry-run  # what would change; without --dry-run: accept (new look ids)
+```
+**Same picture as the frame before** (nothing moves, no light change) is copied, not rendered (`copied` in `blender.json`).
+**Not to scale:** cell size larger than life. Day 18 draws the lateral plate as one sheet; just after it, two. **EDIT:** the `MESO_*` constants in `shots.py`.

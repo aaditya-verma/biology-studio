@@ -1,0 +1,1232 @@
+{
+ "spec": 1,
+ "episode": "S1E11",
+ "about": "State + cameras per 3D shot (format: tools/look-dev/README.md section 7). Views follow the S1E11V animatic, 26 Dec 2026. `build: mesoderm` = tools/look-dev/shots.py mesoderm_shot; `files` = the fingerprints of the app shapes it draws (tools/look-dev/shapes.mjs). `ortho_mm` = mm per frame height, so size bars are exact; `look` = the point (0.1 mm) that sits at `at`; `lit` = [share of the shot, lit parts].",
+ "fps": 30,
+ "env_seed": 0,
+ "words": {
+  "Paraxial mesoderm": "Paraxial",
+  "Intermediate mesoderm": "Intermediate",
+  "Lateral plate mesoderm": "Lateral",
+  "Future body cavity": "future",
+  "Somites": "somites",
+  "Future spinal cord": "future"
+ },
+ "overlay": {
+  "part": "Mesoderm strips · Part 11"
+ },
+ "shots": {
+  "S02": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.578,
+       [
+        "paraxial"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.7,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.575,
+       0.38
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S03": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       [
+        "intermediate"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.7,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.575,
+       0.38
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S04": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       [
+        "parietal",
+        "visceral"
+       ]
+      ],
+      [
+       0.657,
+       [
+        "paraxial",
+        "intermediate",
+        "parietal",
+        "visceral"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.7,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.575,
+       0.38
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S05": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.589,
+       [
+        "paraxial"
+       ]
+      ],
+      [
+       0.673,
+       [
+        "paraxial",
+        "intermediate"
+       ]
+      ],
+      [
+       0.759,
+       [
+        "paraxial",
+        "intermediate",
+        "parietal",
+        "visceral"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": [
+       155.0,
+       180.0
+      ],
+      "el": [
+       45.0,
+       8.0
+      ],
+      "ortho_mm": [
+       0.8,
+       0.7
+      ],
+      "look": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "at": [
+       [
+        0.575,
+        0.42
+       ],
+       [
+        0.575,
+        0.38
+       ]
+      ],
+      "why": "one swing from above to face-on: turn, tilt and size ease together and arrive together"
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ],
+   "overlay": {
+    "words": {
+     "Paraxial mesoderm": "thick",
+     "Intermediate mesoderm": "narrow",
+     "Lateral plate mesoderm": "thin"
+    },
+    "why": "N8: the label lands on the word spoken here"
+   }
+  },
+  "S06": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       [
+        "intermediate"
+       ]
+      ],
+      [
+       0.411,
+       [
+        "paraxial",
+        "parietal",
+        "visceral"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.42,
+      "look": [
+       0,
+       -2.1,
+       0
+      ],
+      "at": [
+       0.6,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S07": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": [
+      18,
+      20
+     ],
+     "lit": [
+      [
+       0,
+       [
+        "parietal",
+        "visceral"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.36,
+      "look": [
+       0,
+       -2.75,
+       0
+      ],
+      "at": [
+       0.7,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S08": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 20,
+     "lit": [
+      [
+       0,
+       [
+        "visceral"
+       ]
+      ],
+      [
+       0.36,
+       [
+        "parietal",
+        "visceral"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.36,
+      "look": [
+       0,
+       -2.75,
+       0
+      ],
+      "at": [
+       0.7,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S09": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 20,
+     "lit": [
+      [
+       0,
+       [
+        "parietal"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.36,
+      "look": [
+       0,
+       -2.75,
+       0
+      ],
+      "at": [
+       0.7,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S11": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/back.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "back",
+     "day": [
+      20,
+      24
+     ],
+     "lit": [
+      [
+       0,
+       [
+        "somites",
+        "paraxial"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 66,
+      "ortho_mm": 2.3,
+      "look": [
+       [
+        3.2,
+        0,
+        0.4
+       ],
+       [
+        -1.2000000000000002,
+        0,
+        0.4
+       ]
+      ],
+      "at": [
+       0.5,
+       0.46
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S12": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/back.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "back",
+     "day": 24,
+     "lit": [
+      [
+       0,
+       [
+        "somites",
+        "paraxial"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 66,
+      "ortho_mm": 2.3,
+      "look": [
+       -1.2,
+       0,
+       0.4
+      ],
+      "at": [
+       0.5,
+       0.46
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S13": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/pair9.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "pair9",
+     "day": [
+      24,
+      30
+     ],
+     "lit": [
+      [
+       0,
+       [
+        "somites",
+        "sclerotome"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.78,
+      "look": [
+       0,
+       0,
+       0.75
+      ],
+      "at": [
+       0.4,
+       0.45
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S14": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/pair9.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "pair9",
+     "day": 30,
+     "lit": [
+      [
+       0,
+       [
+        "somites"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.78,
+      "look": [
+       0,
+       0,
+       0.75
+      ],
+      "at": [
+       0.4,
+       0.45
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     },
+     "ring": "s9-lower-edge"
+    }
+   ]
+  },
+  "S15": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.717
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 20,
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.276,
+       [
+        "parietal"
+       ]
+      ],
+      [
+       0.559,
+       [
+        "paraxial"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.7,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.575,
+       0.38
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    },
+    {
+     "f": [
+      0.717,
+      1
+     ],
+     "build": "arm",
+     "note": "host or 2D plate: made outside shots.py"
+    }
+   ]
+  },
+  "S16": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 20,
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.661,
+       [
+        "parietal"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 0.7,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.575,
+       0.38
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "S17": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/back.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "back",
+     "day": 24,
+     "lit": [
+      [
+       0,
+       [
+        "somites",
+        "paraxial"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 66,
+      "ortho_mm": 2.3,
+      "look": [
+       -1.2,
+       0,
+       0.4
+      ],
+      "at": [
+       0.5,
+       0.46
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.45,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots"
+     }
+    }
+   ]
+  },
+  "SS2": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.677
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       null
+      ]
+     ],
+     "cam_short": {
+      "az": 155,
+      "el": 45,
+      "ortho_mm": 1.95,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.45,
+       0.565
+      ]
+     }
+    },
+    {
+     "f": [
+      0.677,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       [
+        "paraxial"
+       ]
+      ],
+      [
+       0.734,
+       [
+        "paraxial",
+        "intermediate"
+       ]
+      ],
+      [
+       0.792,
+       [
+        "paraxial",
+        "intermediate",
+        "parietal",
+        "visceral"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 1.85,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.45,
+       0.565
+      ]
+     }
+    }
+   ]
+  },
+  "SS3": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.328
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": [
+      18,
+      20
+     ],
+     "lit": [
+      [
+       0,
+       [
+        "parietal",
+        "visceral"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 1.85,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.45,
+       0.565
+      ]
+     }
+    },
+    {
+     "f": [
+      0.328,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 20,
+     "lit": [
+      [
+       0,
+       [
+        "parietal"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 1.02,
+      "look": [
+       0,
+       -2.4,
+       0
+      ],
+      "at": [
+       0.45,
+       0.555
+      ]
+     }
+    }
+   ]
+  },
+  "SS4": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/back.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.364
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "back",
+     "day": [
+      20,
+      22
+     ],
+     "lit": [
+      [
+       0,
+       [
+        "somites",
+        "paraxial"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 66,
+      "ortho_mm": 5.6,
+      "look": [
+       0.0,
+       0,
+       0.4
+      ],
+      "at": [
+       0.45,
+       0.565
+      ]
+     }
+    },
+    {
+     "f": [
+      0.364,
+      1
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "back",
+     "day": [
+      22,
+      24
+     ],
+     "lit": [
+      [
+       0,
+       [
+        "somites",
+        "paraxial"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 66,
+      "ortho_mm": 4.2,
+      "look": [
+       [
+        1.5,
+        0,
+        0.4
+       ],
+       [
+        -1.0,
+        0,
+        0.4
+       ]
+      ],
+      "at": [
+       0.45,
+       0.565
+      ]
+     }
+    }
+   ]
+  },
+  "SS5": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/pair9.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.243
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "pair9",
+     "day": 30,
+     "lit": [
+      [
+       0,
+       [
+        "somites"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 2.05,
+      "look": [
+       0,
+       0,
+       0.75
+      ],
+      "at": [
+       0.45,
+       0.565
+      ]
+     }
+    },
+    {
+     "f": [
+      0.243,
+      1
+     ],
+     "scene": "sc-E06.01.02",
+     "state": "pair9",
+     "day": 30,
+     "lit": [
+      [
+       0,
+       [
+        "somites"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 1.2,
+      "look": [
+       0,
+       -1.9,
+       0.9
+      ],
+      "at": [
+       0.45,
+       0.604
+      ]
+     },
+     "ring": "s9-lower-edge"
+    }
+   ]
+  },
+  "SS6": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.62
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 20,
+     "lit": [
+      [
+       0,
+       [
+        "parietal"
+       ]
+      ],
+      [
+       0.231,
+       [
+        "parietal",
+        "paraxial"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 1.85,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.45,
+       0.565
+      ]
+     }
+    },
+    {
+     "f": [
+      0.62,
+      1
+     ],
+     "build": "arm",
+     "note": "host or 2D plate: made outside shots.py"
+    }
+   ]
+  },
+  "SS7": {
+   "build": "mesoderm",
+   "files": [
+    "tools/look-dev/shapes/trunk.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0.0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "trunk",
+     "day": 20,
+     "lit": [
+      [
+       0,
+       null
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "ortho_mm": 1.85,
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "at": [
+       0.45,
+       0.565
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

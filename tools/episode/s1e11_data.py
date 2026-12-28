@@ -21,7 +21,7 @@ P = lambda *n: [f"E06.02.06#f{i}" for i in n]   # lateral plate
 GENERAL = [
   dict(id="G01", seg="Open", shot="S01", text="Your arm bones began in one part of the embryo. Most of the muscle began in another. Where did each start?", facts=A(7)+D(7), hold=1.0, kind="question"),
   # Meet the parts — names and looks only
-  dict(id="G02", seg="Open", shot="S02", text="To answer that, meet three strips of mesoderm, the embryo's middle layer.", facts=A(1, 2, 3), hold=0.3, kind="primer"),
+  dict(id="G02", seg="Open", shot="S02", text="To answer that, meet three strips of mesoderm, the embryo's middle layer.", facts=A(1, 2, 3)+["E00.01.04#f3"], hold=0.3, kind="primer"),
   dict(id="G03", seg="Open", shot="S02", text="Paraxial mesoderm: the thick strip, beside the midline.", facts=A(1), new=["paraxial mesoderm"], hold=0.3, kind="primer"),
   dict(id="G04", seg="Open", shot="S03", text="Intermediate mesoderm: the narrow strip, next out.", facts=A(3), new=["intermediate mesoderm"], hold=0.3, kind="primer"),
   dict(id="G05", seg="Open", shot="S04", text="Lateral plate mesoderm: the thin strip, further out.", facts=A(2), new=["lateral plate mesoderm"], hold=2.0, kind="primer"),
@@ -60,7 +60,7 @@ SHORT = [
 SCRIPTS = {"general": GENERAL, "short": SHORT}
 
 TR = "sc-E07.01.01"
-NS = "new: sc-E06.01.02 (V5c, not built)"
+NS = "sc-E06.01.02"
 ARM = "new: sc-S1E11-arm (our own arm diagram)"
 def shot(id, kind, scene, day, view, what, labels, tag, needs=(), cover="V5a", **k):
     return dict(id=id, kind=kind, scene=scene, day=day, view=view, what=what, labels=list(labels), tag=tag, needs=list(needs), cover=cover, **k)
@@ -96,13 +96,13 @@ SHOTS = [
 NEEDS = {
   "N1": "Host takes: Nani asks G01's question, the Short's cut-in, and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E11V.",
   "N2": "First Blender build of the trunk-section loft: read the outlines of sc-E07.01.01 by day, mirror them, sweep the 0.1 mm slab, and ease between day keys. Keep it a shared module, because S1E12, S1E13, S1E15 and S1E16 reuse it. Match the app's stills for days 18, 19, 20. Step: S1E11V.",
-  "N3": "V5c must exist first: sc-E06.01.02, the back view with somite pairs by day (day 20: 1–4 · 22: 7–10 · 24: 13–17). The pairs drawn must sit inside the stamp's range on every frame. Its camera angles here are guesses until it is built. Step: V5c, then S1E11V.",
+  "N3": "Built (V5c, 25 Dec 2026): sc-E06.01.02, the back view with somite pairs by day (day 20: 1–4 · 22: 7–10 · 24: 13–17). The pairs drawn must sit inside the stamp's range on every frame. Its camera angles here are guesses until it is built. Step: V5c, then S1E11V.",
   "N4": "Ask V5c for a cut across ONE fixed somite, at arm level (about pair 9 or 10): a closed block at day 24, split by day 30, with the change in between. Never show it splitting at day 22, when only somite 1 is starting to. The level and timing are G-Sci's inference from the arm-bud level and three pairs a day, not a card fact: G-Sci checks them again on the scene. If V5c only has day 30, S13 becomes two stills with a hard cut. Step: V5c.",
   "N5": "NOT COVERED by V5a or V5c: the adult arm. A flat, own-design diagram (one upper-arm bone, one muscle, skin outline), drawn once and used in S01, S10, S14, S15, SS1, SS6. No copied figure (G1). If it slips: S01 and SS1 open on Nani alone, and S10, S14, S15 and SS6 stay on the slice. Step: S1E11V (G-Art, G-Sci).",
   "N6": "NOT COVERED by V5a or V5c: cells moving from a somite into a limb. Neither scene has a limb. The voice says it, the picture holds on the ringed edge, with the adult arm beside it in S14. Do not improvise a route. Step: S1E11V (G-Sci on stills).",
   "N7": "The three strips share the one mesoderm colour (B3). Tell them apart by light, outline and label, never by a new hue. Check at 210 px high. Step: S1E11V animatic (G-Art).",
   "N8": "S05 shows full names (Paraxial mesoderm …) while the voice says 'thick paraxial, narrow intermediate, thin lateral plate'. Set each label's spoken word in the overlay data so MM3 and MM7 land on it. In the S04 hold the first two labels are carried from S02 and S03. Step: S1E11V.",
-  "N10": "Day 28 clash to settle before V5c: the dossier staging table puts 28–30 days at CS13 (≈ 4–6 mm); the built trunk scene stamps day 28 as CS12 (≈ 5 mm). S13 passes through day 28. Step: V5c (G-Sci).",
+  "N10": "Closed (s1-consistency C03, 24 Dec 2026): day 28 = CS12, ≈ 5 mm, as both scenes stamp it.",
   "N9": "NOT COVERED by V5a or V5c, Lesson only: the somite as a ball that becomes a hollow ring (E06.02.04 f1), and the loose somitomeres of the head (E06.02.02 f1–f2). Ask V5c whether they are cheap to add; if not, the Lesson says them over a held picture. Step: V5c or S1E11M.",
 }
 
