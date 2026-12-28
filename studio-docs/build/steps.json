@@ -5650,7 +5650,7 @@
    "title": "S1E08 render — Weeks 3 to 8",
    "type": "Build",
    "chat": "Bio · Build · S1E08 render",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["S1E08V"],
    "unblocks": ["S1E08L", "S1E19V"],
    "lock": false,
@@ -5672,6 +5672,7 @@
    "inputs": [],
    "uses": ["gpu"],
    "est": {"chats": 2, "days": 3},
+   "runs": [{"chat": "Bio · Build · S1E08 render", "by": "Aaditya", "start": "2026-12-29 00:39", "outcome": "partial", "note": "open run; route A (Claude Code desktop, fresh clean clone repo\\bio-s1e08r, pre-commit hook on; GPU lane, no lock, away mode); final voice, timings, test frames, gates, then finals"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {
