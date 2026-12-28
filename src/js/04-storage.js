@@ -16,6 +16,7 @@ function stNew(){return {schema:1,rev:0,app:APP.v,created:Date.now(),settings:{t
   lessons:{}, // L2: {<ch>:{done:{<step id>: first time}, skip:{<step id>: time}, last: step id the bar showed, t: last change}} (docs/lesson-spec.md §6)
   mix:{runs:[],t:0},   // L2: Mixed review runs [{t, n, ok, go}] (newest CONFIG.learn.mix.keep) — recall stats only (B4)
   player:{},  // L3 (D-127): {<ep>:{cut, idea (resume at its start), t, v (play-file version), at{cut: {idea, t, v, tt}} (SFB: each version keeps its own place), replays{idea id: n}, skippedPrimer (time), checks{line id: {n, ok, last, pick, t}}, reach{idea id: breaks reached}, opens, t0, tt: last change}} — on-device stats only
+  packs:pkNewSt(),   // CPA: class packs made here: on (Class packs in More) · list {id: {title, note, items [strings], q, due, o{g,a,r}, msg, made, t, del}} · t. A student's progress is never here (docs/pack-spec.md §4)
   review:{on:false,tour:0,seen:{},seenAt:0,updKey:'',drafts:{},cache:null,t:0,login:'',guide:gdNew()}};}   // H2 Reviewer mode: on (Review tab) · tour (time seen) · seen {card id: version at last visit} · seenAt (last 'Mark all as seen') · updKey (newest update seen) · drafts {card id: form answers not sent yet} · cache {at, items, etag, status} of her GitHub issues · t: last change
 /* H2b (D-126): the guided tour — ch (where she is, 0 = not started) · done [chapter numbers] · paused · doing (the chapter whose 'do this' screen is open) · t0 (first open) · ms (time in the tour) · tick · dismissed (the New line on Review home) · skipped · p (the practice card's answers, never sent) · hello (when Say hello opened GitHub) · t */
 /* L3: a fresh per-episode player record (used by stFill's back-fill and 23-player.js) */
@@ -36,6 +37,7 @@ function stFill(s){const d=stNew();s=s&&typeof s==='object'?s:{};
   for(const ch of Object.keys(s.lessons)){const r=s.lessons[ch];if(!r||typeof r!=='object'){delete s.lessons[ch];continue;}for(const k of ['done','skip'])if(typeof r[k]!=='object'||!r[k]||Array.isArray(r[k]))r[k]={};}
   if(typeof s.player!=='object'||!s.player||Array.isArray(s.player))s.player={};   // L3 back-fill (A1, A4)
   for(const ep of Object.keys(s.player)){const r=s.player[ep];if(!r||typeof r!=='object'||Array.isArray(r)){delete s.player[ep];continue;}const n=plNewEp();for(const k of Object.keys(n))if(r[k]===undefined||(typeof n[k]==='object'&&n[k]!==null&&(typeof r[k]!=='object'||!r[k]||Array.isArray(r[k]))))r[k]=n[k];}
+  s.packs=pkFill(s.packs);   // CPA back-fill (A1, A4) + outside data
   if(typeof s.settings.pace!=='string')s.settings.pace='';if(typeof s.settings.cc!=='boolean')s.settings.cc=true;
   if(typeof s.mix!=='object'||!s.mix||Array.isArray(s.mix))s.mix={};if(!Array.isArray(s.mix.runs))s.mix.runs=[];if(typeof s.mix.t!=='number')s.mix.t=0;
   return s;}
@@ -58,6 +60,7 @@ function stMerge(a,b){a=stFill(a);b=stFill(b);const newer=(b.savedAt||0)>(a.save
       big('checks',v=>v.n||0);big('replays',v=>+v||0);big('reach',v=>+v||0);o.at={...(o.at||{})};for(const src of [x.at||{},y.at||{}])for(const[k,v]of Object.entries(src))if(v&&(!o.at[k]||(v.tt||0)>(o.at[k].tt||0)))o.at[k]={...v};}   // SFB: each version's place: the copy that saved it last
     m.player[ep]=o;}
   {const seen=new Set();m.mix={runs:[...a.mix.runs,...b.mix.runs].filter(r=>r&&typeof r.t==='number'&&!seen.has(r.t)&&seen.add(r.t)).sort((p,q)=>p.t-q.t).slice(-CONFIG.learn.mix.keep),t:Math.max(a.mix.t||0,b.mix.t||0)};}
+  m.packs=pkMerge(a.packs,b.packs);   // CPA: per pack the copy changed last; a deleted pack stays deleted
   /* H2: reviewer — on/tour from the copy changed last; seen = the higher version per card; drafts = newer per card; cache = the newer check */
   {const x=a.review,y=b.review,n=(y.t||0)>(x.t||0)?y:x;m.review={...n,seen:{...x.seen},drafts:{...x.drafts}};
     for(const[k,v]of Object.entries(y.seen))m.review.seen[k]=Math.max(m.review.seen[k]||0,v);

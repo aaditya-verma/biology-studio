@@ -165,7 +165,7 @@ SCREENS.review=function(v){const E=STR.rv;ROUTE.crumbs=[{label:E.title}];
     state.review.updKey=RV.upd&&RV.upd[0]?RV.upd[0].key:'';state.review.seenAt=Date.now();rvSaveR();}
   const S=rvSort(),mine=rvMine(),news=rvNews(),nu=rvUpdNew(),tab=ROUTE.view||'todo';
   const tabBtn=(k,n)=>`<button type="button" data-rvtab="${k}" data-fk="rvtab-${k}" aria-current="${tab===k}" aria-controls="rv-${k}">${esc(E.tabs[k])}${n?` <span class="rv-n" aria-hidden="true">${n}</span><span class="sr">, ${n}</span>`:''}</button>`;
-  const todo=`<section class="card rv-pane" id="rv-todo" aria-labelledby="rvTodoT"><h2 id="rvTodoT">${esc(E.tabs.todo)}</h2>
+  const todo=`<section class="card rv-pane" id="rv-todo" aria-labelledby="rvTodoT"><h2 id="rvTodoT">${esc(E.tabs.todo)}</h2>${pkLive()?`<p><button type="button" class="btn" data-go="packs">${icon('packs',20)} ${esc(STR.pk.packsT)}</button></p>`:''}
       ${RV.idx?`<p class="sm mut">${esc(E.todoLead(S.todo.length))}</p>${S.todo.map(rvCardRow).join('')}`:`<p class="sm mut">${esc(RV.idxErr?STR.ln.loadFail:STR.ln.loading)}</p>`}
       ${S.wait.length?`<h3 class="sm rv-h3">${esc(E.waitingT)}</h3><p class="xs mut">${esc(E.waitingLead)}</p>${S.wait.map(rvCardRow).join('')}`:''}
       ${S.drafts.length?`<details class="rv-drafts"><summary><span class="sm"><b>${esc(E.draftsT)}</b> <span class="mut">(${S.drafts.length})</span></span></summary><p class="xs mut">${esc(E.draftsLead)}</p>${S.drafts.map(rvCardRow).join('')}</details>`:''}</section>`;

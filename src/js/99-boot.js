@@ -2,7 +2,7 @@
 'use strict';
 (async function boot(){
   applyTheme();deviceApply();onDevice(()=>{dbgPaint();});
-  await stLoad();applyTheme();
+  await stLoad();applyTheme();PKS.tidy();   // CPA: forget packs past their due date
   buildShell();shellEvents();dbgStart();
   deviceReady();mapLoad();scIndexLoad();routerStart();cmdSearchLate();   // RBL: from here a resize may redraw
   if(dbgOn('layout')){const b=document.createElement('button');b.className='btn';b.textContent='Check layout';b.style.cssText='position:fixed;z-index:71;left:8px;bottom:8px';

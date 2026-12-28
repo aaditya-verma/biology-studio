@@ -6,6 +6,7 @@
    · #board=E06[&stop=5][&mode=test] (CB1 chapter board, docs/board-spec.md; opens the chapter page until the board is live)
    · #res · #res=book|research|curriculum|tools|marks · #res=research&id=R05f · #map=E05&sec=E05.02 (SR1 Resources + book cites, D-098)
    · #review · #review=news · #review=mine · #rcard=E06.02.01 · #rtour · #rtour=2 · #updates · #updates=2 (H2 Reviewer mode) · #guide · #guide=4 · #rpractice (H2b guided tour + its practice card) · #ep=S1E01[&cut=lesson|general|short][&idea=S1E01.L.i03|i03][&t=95] (L3 player; testing only &at=panel|check opens the idea panel / a Check, layout-check). Back/Forward = the browser's history; Up = the parent address.
+   #packs · #packs=find|arrange|share&p=<id> (make a class pack) · #pack=<code>[&v=guide|&at=2] (open one) · #card|#scene|#ep…&pk=<key>.<n> = an item inside a pack (CPA, docs/pack-spec.md)
    Android Back stays in the app: the first history entry is a base #today; Back at home asks once, a second press within 2 s leaves.
    U2 (D-084): one in-app history — history.state.n counts the app's steps (1 = the first page above the base); Back shows whenever n > 1
    (canBack), on root tabs and in panels too; closeStack(name) leaves a run of panel steps (concept → linked concept …) in one go.
@@ -27,7 +28,7 @@ function posRestore(){if(posStop)posStop();const k=HIST.pos[HIST.n];if(!k||k.raw
     const h=root.scrollHeight,off=Math.abs(scrollY-k.y)>1;if(off&&tall===h){stop();return;}   // it was at the place and the page is as tall as then: the reader moved it another way (screen reader, find in page, a button) — never pull it back (G-Eng)
     if(off){scrollTo({top:k.y,behavior:'instant'});ok=0;}tall=Math.abs(scrollY-k.y)>1?0:h;if(off);else if(late())ok=0;else if(++ok>C.settleFrames){stop();return;}
     requestAnimationFrame(step);})();
-  dlog('nav','back to',k.raw,'y',k.y);return true;}
+  dlog('nav','back to',pkRedact(k.raw),'y',k.y);return true;}
 /* GAN (owner, 26 Dec 2026, for Lecture Studio): a whole 3D view in a scene address — docs/scene-spec.md "Saved view". Pure (91-tests). cam = {az, el, cut:{on,axis,at,slab_mm?}, hide:[layer], show:[layer], see:{layer:opacity}, zoom?, at?:[x,y,z]};
    a part that is missing or broken is left out, and the scene's own start is used for it. EDIT: limits here = the engine's (14-scene3d.mjs view, setOpacity) and card-check's slab_mm */
 const camN=(s,a,b)=>{const n=s==null||String(s).trim()===''?NaN:+s;return isFinite(n)&&n>=a&&n<=b?n:null;},camR=(n,d)=>String(+(+n).toFixed(d)),camId=s=>/^[a-z][a-z0-9-]{0,39}$/i.test(s);
@@ -75,9 +76,15 @@ function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,
   if(name==='ep'){r.id=p.get('ep');if(!r.id||!/^S\d+E\d\d$/.test(r.id))return {name:'lessons',raw:h};const c=p.get('cut');if(CONFIG.player.cuts.includes(c))r.cut=c;   // L3 player (D-127)
     const i=p.get('idea');if(i&&/^(S\d+E\d\d\.[A-Z]\.)?i\d\d$/.test(i))r.idea=i;const tq=p.get('t');if(tq!=null&&tq!==''&&isFinite(+tq)&&+tq>=0)r.t=+(+tq).toFixed(1);const at=p.get('at');if(FLAGS.test&&(at==='panel'||at==='check'||at==='end'))r.at=at;}
   if(name==='res'){const v=p.get('res');r.view=RES_TABS.includes(v)?v:'book';const i=p.get('id');if(i&&/^R\d\d[a-z]{0,2}$/.test(i)){r.id=i;if(!v)r.view='research';}}   // SR1 Resources (#res=research&id=R05f)
+  if(name==='pack'||name==='packs'){if(!pkLive())return {name:CONFIG.home,raw:h,unknown:true};   // CPA
+    if(name==='pack'){r.code=p.get('pack')||'';if(p.get('v')==='guide')r.v='guide';const at=+p.get('at');if(!r.v&&Number.isInteger(at)&&at>=1&&at<=CONFIG.packs.items)r.at=at;}
+    else{const w=p.get('packs'),id=p.get('p');r.view=['find','arrange','share'].includes(w)&&/^p[a-z0-9]{1,12}$/.test(id||'')?w:'home';if(r.view!=='home')r.p=id;}}
+  if(['card','scene','ep'].includes(name)&&r.id&&pkParsePk(p.get('pk')))r.pk=p.get('pk');   // CPA: an item inside a pack
   if(name==='x'){r.x=p.get('x')||CONFIG.xt.x;r.y=p.get('y')||CONFIG.xt.y;if(p.get('cell'))r.cell=p.get('cell');}
   return r;}
-function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&sec='+r.sec:''):r.v==='week'?'map&v=week'+(r.wk?'&wk='+r.wk:''):r.v==='layer'?'map&v=layer'+(r.node?'&node='+r.node:''):r.pick?'map&pick='+r.pick:'map';
+const hashOf=r=>hashOf0(r)+(r.pk?'&pk='+r.pk:'');
+function hashOf0(r){switch(r.name){case 'pack':return 'pack='+r.code+(r.v?'&v='+r.v:'')+(r.at?'&at='+r.at:'');case 'packs':return r.view&&r.view!=='home'?'packs='+r.view+'&p='+r.p:'packs';
+  case 'map':return r.ch?'map='+r.ch+(r.sec?'&sec='+r.sec:''):r.v==='week'?'map&v=week'+(r.wk?'&wk='+r.wk:''):r.v==='layer'?'map&v=layer'+(r.node?'&node='+r.node:''):r.pick?'map&pick='+r.pick:'map';
   case 'explore':return r.view==='metro'?'explore=metro'+(r.line?'&line='+r.line:''):'explore'+(r.node?'&node='+r.node:'');
   case 'res':return 'res='+(r.view||'book')+(r.id?'&id='+r.id:'');case 'concept':return 'concept='+r.id;
   case 'scene':return r.id?'scene='+r.id+(r.day!=null?'&day='+(Math.abs(r.day-Math.round(r.day))<0.05?Math.round(r.day):(+r.day).toFixed(1)):'')+camStr(r.cam):'scene';
@@ -92,14 +99,16 @@ function hashOf(r){switch(r.name){case 'map':return r.ch?'map='+r.ch+(r.sec?'&se
   case 'ep':return 'ep='+r.id+(r.cut?'&cut='+r.cut:'')+(r.idea?'&idea='+r.idea:'')+(r.t!=null?'&t='+r.t:'')+(r.at?'&at='+r.at:'');
   case 'progress':return r.view&&r.view!=='map'?'progress='+r.view+(r.fx?'&desk='+r.fx:''):'progress';case 'step':return r.id?'step='+r.id:'progress';
   case 'x':return 'x='+r.x+'&y='+r.y+(r.cell?'&cell='+encodeURIComponent(r.cell):'');default:return r.name;}}
-function upOf(r){switch(r.name){case 'res':return r.view!=='book'||r.id?{name:'res',view:'book'}:{name:'today'};   // SR1 (G-Eng r1)
+function upOf(r){if(PK.cur&&(r.pk||r.name==='pack'))return r.pk||r.v||r.at?{name:'pack',code:PK.cur.code}:pkLocked()?null:{name:CONFIG.home};   // CPA: Up inside a pack = the pack
+  switch(r.name){case 'packs':return r.view==='home'?{name:CONFIG.home}:{name:'packs'};case 'res':return r.view!=='book'||r.id?{name:'res',view:'book'}:{name:'today'};   // SR1 (G-Eng r1)
   case 'concept':return {name:'map',ch:r.ch};case 'map':return r.ch||r.v||r.pick?{name:'map'}:{name:'today'};case 'explore':return r.view==='metro'||r.node?{name:'explore'}:{name:'map'};
   case 'x':return {name:'map'};case 'scene':return r.id?{name:'scene'}:{name:'today'};case 'day':return {name:'scene'};case 'colours':return {name:'settings'};
   case 'studio':return r.id?{name:'studio'}:{name:'today'};case 'calib':return {name:'studio'};case 'step':return {name:'progress'};case 'card':return r.lesson?{name:'lesson',ch:r.lesson}:{name:'cards'};case 'deck':return {name:'today'};
   case 'board':return {name:'map',ch:r.ch};
   case 'lesson':return {name:'lessons'};case 'ep':return {name:'lessons'};case 'lessons':case 'mix':return {name:'today'};
   case 'rcard':case 'rtour':case 'updates':case 'guide':case 'rpractice':return {name:'review'};default:return r.name===CONFIG.home?null:{name:CONFIG.home};}}
-function go(r,opts={}){const h='#'+(typeof r==='string'?r:hashOf(r));HIST.push=!opts.replace;
+function go(r,opts={}){const h='#'+(typeof r==='string'?r:hashOf(r));if(!pkAllows(h)){pkBlock();return;}   // CPA: exploring off
+  HIST.push=!opts.replace;
   if(opts.replace){history.replaceState(history.state,'',h);routeChanged();}
   else if(location.hash===h)routeChanged();else location.hash=h;}   // a hash change = one history entry
 function goBack(){if(HIST.busy)return;if(canBack()){HIST.busy=true;setTimeout(()=>{HIST.busy=false;},700);history.back();}else{const u=upOf(ROUTE);if(u)go(u);}}   // U2/U3: Back never leaves the app — with no step behind, it goes Up (the only back-like control, D-087)
@@ -114,19 +123,19 @@ function routerStart(){
   addEventListener('popstate',e=>{
     if(e.state&&e.state.bs==='base'){          // Back pressed at the first page
       if(Date.now()-LEAVE.armed<CONFIG.leaveWindowMs){history.back();return;}
-      LEAVE.armed=Date.now();toast(STR.leaveHint);history.pushState({bs:'app',n:1},'','#'+CONFIG.home);routeChanged();return;}
+      LEAVE.armed=Date.now();toast(STR.leaveHint);history.pushState({bs:'app',n:1},'','#'+(PK.cur?pkHome(PK.cur):CONFIG.home));routeChanged();return;}   // CPA: a pack opened from a link stays the first page
     /* a step between two entries with the same address fires no hashchange: re-read the step here (G-Eng round 2) */
     setTimeout(()=>{const st=history.state;if(st&&st.n!=null&&st.n!==HIST.n)routeChanged();HIST.busy=false;},0);
   });
   addEventListener('hashchange',routeChanged);
   routeChanged();
 }
-function routeChanged(){posKeep();const prev=ROUTE,n0=HIST.n;ROUTE=parseHash(location.hash);HIST.seq=(HIST.seq|0)+1;   // V5LF: counts every route change (hashchange, replace-go, popstate step) — a render() alone does not
+function routeChanged(){posKeep();const prev=ROUTE,n0=HIST.n;ROUTE=parseHash(location.hash);pkEnter(ROUTE);HIST.seq=(HIST.seq|0)+1;   // V5LF: counts every route change (hashchange, replace-go, popstate step) — a render() alone does not
   const st0=history.state||{bs:'app'},fresh=HIST.push||!history.state;HIST.push=false;HIST.busy=false;HIST.fresh=fresh;   // an unmarked entry reached by Back (pre-v18 history) counts down, a new one up
   if(st0.n==null)history.replaceState(Object.assign({},st0,{n:st0.bs==='base'?0:fresh?HIST.n+1:Math.max(1,HIST.n-1)}),'',location.hash||'#'+CONFIG.home);   // every entry is marked: reloads never add a second base; a new step = n + 1
   HIST.n=Math.max(1,history.state.n|0);HIST.names[HIST.n]=ROUTE.name;
-  dlog('router',prev.raw,'→',ROUTE.raw);
-  if(state&&!['settings','colours','studio','calib','progress','step'].includes(ROUTE.name)){state.last.route=hashOf({...ROUTE,facts:null});stSave();}   // G-Eng SR2: a one-visit view is never kept
+  dlog('router',pkRedact(prev.raw),'→',pkRedact(ROUTE.raw));
+  if(state&&!['settings','colours','studio','calib','progress','step','pack','packs'].includes(ROUTE.name)){state.last.route=hashOf({...ROUTE,facts:null,pk:null});stSave();}   // G-Eng SR2: a one-visit view is never kept
   /* GAN: a step that only opens or closes a sheet over the same page never redraws the page under it */
   const back=HIST.n<n0,sh=typeof gnSync==='function';
   if(sh&&prev&&prev.raw===ROUTE.raw&&HIST.n!==n0&&gnSync(history.state))return;

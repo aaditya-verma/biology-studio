@@ -293,7 +293,7 @@ function plEnd(on){const b=$('#plEnd');PL.atEnd=!!on;if(!on){if(b&&!b.classList.
   return Promise.race([plEntryLoad().then(()=>{late=false;},()=>{}),wait]).then(()=>out).then(()=>plEndDraw(play,late||PL.watchBad));}
 function plEndDraw(play,bad){const x=$('#plEnd');if(!plAlive()||!x||PL.play!==play||!PL.atEnd)return;
     const keep=plKeepLine();
-    const r=plEndHtml(play,PL.watch,bad);x.innerHTML=r.html;x.classList.remove('hidden');
+    const r=pkLocked()?plEndHtml(play,null,true):plEndHtml(play,PL.watch,bad);x.innerHTML=r.html;x.classList.remove('hidden');
     if(!keep())plEndScroll(x);plLive(STR.player.end.live(play.title||STR.player.epT,r.h));   // focus stays where it was; nothing starts by itself
     dlog('player','end',play.episode,play.cut,'→',(plNextEp(play.episode,PL.watch)||{}).ep||'no next');}
 
@@ -345,8 +345,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');
   if(a==='cc'){PL.cc=!PL.cc;state.settings.cc=PL.cc;state.settings.t=Date.now();stSave();b.setAttribute('aria-pressed',PL.cc);plCcApply();plUi(true);return;}
   if(a==='fs'){plFull();return;}
   if(a==='z1'){plZSet({s:1,x:0,y:0});plFocusPlay();return;}
-  if(a==='cut'){go({name:'ep',id:PL.ep,cut:b.dataset.c},{replace:true});return;}
-  if(a==='pace'){state.settings.pace=b.dataset.p;state.settings.t=Date.now();stSave();const t=m?m.currentTime:0;go({name:'ep',id:PL.ep,cut:PL.cut,t:+t.toFixed(1)},{replace:true});return;}
+  if(a==='cut'){go({name:'ep',id:PL.ep,cut:b.dataset.c,pk:ROUTE.pk},{replace:true});return;}
+  if(a==='pace'){state.settings.pace=b.dataset.p;state.settings.t=Date.now();stSave();const t=m?m.currentTime:0;go({name:'ep',id:PL.ep,cut:PL.cut,t:+t.toFixed(1),pk:ROUTE.pk},{replace:true});return;}
   if(a==='fix'){const f=$('#plFix');if(!f)return;const on=f.classList.toggle('hidden');b.setAttribute('aria-expanded',!on);if(!on){if(m)m.pause();$('#plFixW').textContent=plWhere();$('#plFixN').focus();}return;}
   if(a==='fixx'){const f=$('#plFix');f&&f.classList.add('hidden');const fb=$('[data-pl=fix]');if(fb){fb.setAttribute('aria-expanded','false');fb.focus();}return;}
 });

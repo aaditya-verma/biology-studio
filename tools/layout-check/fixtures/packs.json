@@ -1,0 +1,24 @@
+{
+ "note": "Testing only (CPA, docs/pack-spec.md): sample class packs. drafts = a teacher's saved packs (?test=1&fixture=pack). links = the JSON inside a link; tools/layout-check packs it as #pack=1.<base64url>. bad = broken or hostile links and the page each must open.",
+ "drafts": {
+  "pfx1": {"title": "Week 3: from two layers to three strips", "note": "Watch the video first. Turn the 3D slice yourself before you try the questions.", "items": ["v:S1E01.general", "c:E05.02.01", "s:sc-E05.02.01@17", "m:Pause here: which layer does the notochord come from?", "c:E06.02.01", "s:sc-E07.01.01@20", "l:https://example.org/reading/week-3|Extra reading", "h"], "q": ["E05.02.01#q2", "E05.02.01#q3", "E06.02.01#q2", "E06.02.01#q4"], "due": "2099-01-08", "o": {"g": true, "a": false, "r": true}, "msg": null, "made": 1798200000000, "t": 1798200000000},
+  "pfx2": {"title": "", "note": "", "items": [], "q": [], "due": null, "o": {"g": true, "a": false, "r": true}, "msg": null, "made": 1798100000000, "t": 1798100000000},
+  "pfx3": {"title": "A pack with a card the app does not have", "note": "", "items": ["c:E05.02.01", "c:E99.01.01"], "q": [], "due": null, "o": {"g": false, "a": true, "r": false}, "msg": null, "made": 1798000000000, "t": 1798000000000}
+ },
+ "links": {
+  "full": {"t": "Week 3: from two layers to three strips", "n": "Watch the video first. Turn the 3D slice yourself before you try the questions.", "i": ["v:S1E01.general", "c:E05.02.01", "s:sc-E05.02.01@17", "m:Pause here: which layer does the notochord come from?", "c:E06.02.01", "c:E99.01.01", "l:https://example.org/reading/week-3|Extra reading", "h"], "h": {"q": ["E05.02.01#q2", "E05.02.01#q3", "E06.02.01#q2", "E06.02.01#q4"], "d": "2099-01-08"}, "o": {"g": 1, "a": 0, "r": 1}},
+  "locked": {"t": "Only this pack", "i": ["c:E05.02.01", "s:sc-E05.02.01@17", "v:S1E01.general"], "o": {"g": 1, "a": 0, "r": 0}},
+  "past": {"t": "Last month's pack", "i": ["c:E05.01.01", "h"], "h": {"q": ["E05.01.01#q1"], "d": "2020-01-08"}}
+ },
+ "bad": {
+  "html": {"json": {"t": "<img src=x onerror=window.PWNED=1>", "n": "<script>window.PWNED=1</script>", "i": ["m:<svg onload=window.PWNED=1>", "l:https://example.org/|<b onclick=window.PWNED=1>x</b>", "c:E05.02.01"]}, "opens": true, "gone": 0},
+  "schemes": {"json": {"t": "Links", "i": ["l:javascript:window.PWNED=1|a", "l:data:text/html,x|b", "l:http://example.org|c", "c:E05.02.01"]}, "opens": true, "gone": 3},
+  "unknown": {"json": {"t": "Unknown", "i": ["z:1", "c:E99.99.99", "s:sc-E99.99.99", "v:S9E99.lesson", "c:E05.02.01"]}, "opens": true, "gone": 4},
+  "nothing": {"json": {"t": "Nothing", "i": ["c:E99.99.99"]}, "opens": false, "title": "Nothing in this pack can be opened"},
+  "version": {"code": "2.eyJpIjpbXX0", "opens": false, "title": "This link needs a newer version of the app"},
+  "cut": {"code": "1.eyJ0IjoiV2Vlay", "opens": false, "title": "This link is broken"},
+  "utf8": {"code": "1._w", "opens": false, "title": "This link is broken"},
+  "junk": {"code": "%3Cscript%3E", "opens": false, "title": "This link is broken"},
+  "empty": {"code": "", "opens": false, "title": "This link is broken"}
+ }
+}

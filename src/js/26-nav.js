@@ -17,7 +17,8 @@ function gnDialog(){let d=$('#gnSh');if(d)return d;
 /* is the sheet about to open over a 3D model? Then the model gets room (gnRoom). A card counts when most of its model is in sight */
 const gnOver=()=>{const v=$v('#vwStage');return !!v&&(ROUTE.name==='scene'||ROUTE.name==='card'&&lookSeen(v)>=CONFIG.nav2.room.seen);};
 /* open = one step in the history */
-function gnOpen(k,id,opener){if(!GN.kinds[k])return false;const s={k,id,over:GN.open?GN.open.over:gnOver()};if(gnKey(GN.open)===gnKey(s))return true;
+function gnOpen(k,id,opener){if(!GN.kinds[k])return false;if(pkLocked()){pkBlock();return false;}   // CPA: exploring off - a sheet is a list of ways out
+  const s={k,id,over:GN.open?GN.open.over:gnOver()};if(gnKey(GN.open)===gnKey(s))return true;
   if(GN.open){const b=$('#gnB');GN.scr[gnKey(GN.open)]=b?b.scrollTop:0;}else GN.from=gnMark(opener||document.activeElement);
   scStop();const T=$('#gnTip');if(T)T.remove();   // Play stops first: the day under a sheet stays still
   posKeep();HIST.n++;HIST.names[HIST.n]=ROUTE.name;for(const n of Object.keys(HIST.pos))if(+n>=HIST.n)delete HIST.pos[n];
@@ -88,7 +89,7 @@ function gnHere(){const r=ROUTE,B=MAPD.byId,h={ch:null,idea:'',day:null,id:r.id|
   if(h.day!=null&&!isFinite(h.day))h.day=null;return h;}
 function gnPillHtml(){const h=gnHere(),d=h.day!=null?STR.gn.day(fmtDay(h.day)):'',full=[h.ch&&STR.ls.chShort(h.ch),h.idea,d,h.id].filter(Boolean);
   return `<button type="button" class="gn-pill" id="gnPill" data-gn="trail" aria-haspopup="dialog" aria-label="${esc(STR.gn.pill+': '+full.join(', '))}">${h.ch?`<b>${esc(STR.ls.chShort(h.ch))}</b>`:''}<span class="gn-pi">${esc(h.idea)}</span>${d?`<span class="gn-pd">${esc(d)}</span>`:''}<span class="gn-pid mono">${esc(h.id)}</span></button>`;}
-function gnPill(){const c=$('#crumbs');if(!c||!GN_PILL.includes(ROUTE.name)||!ROUTE.id&&!ROUTE.ch)return;const h=gnPillHtml(),b=$('#gnPill');document.documentElement.classList.add('has-pill');if(b&&b.outerHTML===h)return;
+function gnPill(){const c=$('#crumbs');if(!c||PK.cur&&PK.cur.n||!GN_PILL.includes(ROUTE.name)||!ROUTE.id&&!ROUTE.ch)return;const h=gnPillHtml(),b=$('#gnPill');document.documentElement.classList.add('has-pill');if(b&&b.outerHTML===h)return;
   const t=document.createElement('template');t.innerHTML=h;const n=t.content.firstChild;
   if(b&&b.children.length===n.children.length){b.setAttribute('aria-label',n.getAttribute('aria-label'));[...n.children].forEach((x,i)=>{const o=b.children[i];if(o.className===x.className&&o.textContent!==x.textContent)o.firstChild?o.firstChild.data=x.textContent:o.textContent=x.textContent;});if(b.outerHTML===h)return;}   // the same button while the day runs: a press is never lost
   const f=b&&document.activeElement===b;c.innerHTML=h;if(f)$('#gnPill').focus({preventScroll:true});}
@@ -170,7 +171,7 @@ function gnTipFit(){const t=$('#gnTip'),st=t&&$v('#vwStage');if(!st)return;
   for(let i=+(t.dataset.try||0);i<GN_TIP_TRY.length;i++){const [k,m]=GN_TIP_TRY[i];t.dataset.try=i;if(t.textContent!==STR.gn[k])t.textContent=STR.gn[k];t.style.marginLeft=m;if(gnTipPut(t,st)){t.dataset.on=t.dataset.on||Date.now();return;}}
   if(!t.dataset.on&&!GN.tipGone)vzSay(STR.gn.tip);   // no room on the picture, but a screen reader still says it, once
   t.remove();GN.tipGone=true;if(!(Date.now()-t.dataset.on>2000)){state.settings.tapTip=0;stSave();}dlog('nav','tip','no room, next scene');}
-function gnTip(){giLoad();if(state.settings.tapTip||ROUTE.name!=='scene'||ROUTE.cam)return;setTimeout(()=>{const st=ROUTE.name==='scene'&&!GN.open&&$v('#vwStage');if(!st||state.settings.tapTip||$('#gnTip'))return;state.settings.tapTip=1;stSave();
+function gnTip(){giLoad();if(state.settings.tapTip||pkLocked()||ROUTE.name!=='scene'||ROUTE.cam)return;setTimeout(()=>{const st=ROUTE.name==='scene'&&!GN.open&&$v('#vwStage');if(!st||state.settings.tapTip||pkLocked()||$('#gnTip'))return;state.settings.tapTip=1;stSave();
   const t=document.createElement('p');t.id='gnTip';t.className='gn-tip';t.setAttribute('role','status');st.appendChild(t);t.textContent=STR.gn.tip;
   gnTipFit();scOverlay();setTimeout(()=>{t.remove();if($v('#vwStage'))scOverlay();},CONFIG.nav2.tipShowMs);},CONFIG.nav2.tipMs);}
 /* what lies under a point of the stage: a drawn label first (it sits on top), else the part of the model */
@@ -182,7 +183,7 @@ function gnDbg(ids){if(!dbgOn('structures'))return;const n=ids.reduce((a,i)=>{co
 /* one short, still tap with one finger; a second tap, a second finger or a drag = zoom, pinch, turn — never a jump */
 const GN_TAP={p:null,t:0,n:0};   // n: a later press or another page cancels a tap that waits for the index
 function gnTapOff(){clearTimeout(GN_TAP.t);GN_TAP.t=0;GN_TAP.n++;}
-function gnTapGo(p){GN_TAP.t=0;if(GN.open||SC.drill||!gnMay()||!scCur())return;const L=gnAt(p.x,p.y);dlog('nav','tap',L.join()||'no structure');gnDbg(L);gnOpenIds(L,$('#vwStage'));}
+function gnTapGo(p){GN_TAP.t=0;if(GN.open||pkLocked()||SC.drill||!gnMay()||!scCur())return;const L=gnAt(p.x,p.y);dlog('nav','tap',L.join()||'no structure');gnDbg(L);gnOpenIds(L,$('#vwStage'));}
 document.addEventListener('pointerdown',e=>{gnTapOff();GN_TAP.p=e.target===SC.canvas&&e.button===0&&e.isPrimary?{x:e.clientX,y:e.clientY,t:e.timeStamp}:null;},true);
 document.addEventListener('pointercancel',()=>{GN_TAP.p=null;gnTapOff();},true);
 document.addEventListener('dblclick',gnTapOff,true);

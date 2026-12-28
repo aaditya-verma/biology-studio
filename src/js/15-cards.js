@@ -35,7 +35,7 @@ async function cardsCtx(){await Promise.all([cdSources(),mapLoad(),scIndexLoad()
 const REF_RX=()=>/\[(f\d+(?:\s*,\s*f\d+)*)\]/g;
 const stripRefs=t=>String(t||'').replace(REF_RX(),'').replace(/\s+([.,;:!?])/g,'$1').trim();
 const cWords=t=>stripRefs(t).split(/\s+/).filter(w=>/[\p{L}\p{N}_]/u.test(w)).length;
-const cSentences=t=>String(t||'').trim().split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const cSentences=t=>String(t||'').trim().replace(/([.!?])\s+/g,'$1\0').split('\0').map(s=>s.trim()).filter(Boolean);
 const cRefs=s=>[...String(s).matchAll(REF_RX())].flatMap(m=>m[1].split(',').map(x=>x.trim()));
 
 /* ---------- citations (card-spec §4; tools/card-check/citations.py) ---------- */

@@ -14,7 +14,9 @@ const ICONS={cards:'<rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8
   progress:'<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6h3.5l5.5 5M7.5 18h3.5l5.5-5"/>',
   review:'<path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M8.5 13.5l2.5 2.5 4.5-5"/>',
   res:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
-  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',more:'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>'};
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',more:'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  packs:'<path d="M4 8.5l8-4.5 8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5l8 4.5 8-4.5M8 6.2l8 4.6"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',note:'<path d="M5 19h3.5L18.5 9 15 5.5 5 15.5z"/>',
+  quiz:'<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',grab:'<path d="M6 8h12M6 12h12M6 16h12"/>',send:'<path d="M20.5 3.5L3.5 10l7 3.5L14 20.5z"/>'};   // CPA
 const icon=(k,sz=22)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
 
 /* theme: device / light / dark (saved in state.settings.theme; localStorage mirror so first paint is right) */
@@ -26,7 +28,7 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if
 
 /* H2: Reviewer mode adds Review after Cards (6 items, labels shrink like testing mode); testing mode keeps its own nav (Review by address) */
 const rvNavOn=()=>!FLAGS.test&&!!(state&&state.review&&state.review.on);
-const navItems=()=>{const n=CONFIG.nav.slice();if(rvNavOn())n.splice(Math.max(1,n.indexOf('cards')+1),0,CONFIG.navReview);return n.concat(FLAGS.test?CONFIG.navTest:[]);};
+const navItems=()=>{const n=CONFIG.nav.slice();if(rvNavOn())n.splice(Math.max(1,n.indexOf('cards')+1),0,CONFIG.navReview);if(!FLAGS.test&&pkLive()&&state&&state.packs&&state.packs.on)n.push(CONFIG.navPacks);return n.concat(FLAGS.test?CONFIG.navTest:[]);};
 function buildShell(){
   const bar=CONFIG.navBar;   // U2: items in the phone-portrait bar get data-bar; the rest show in rails and in the More sheet
   // D-087 (owner's Strava pattern): icon in a pill + label under it; a logo mark tops the tablet/desktop rail; More = tiles (icon, name, one line, new-dot)
@@ -45,11 +47,12 @@ function buildShell(){
   document.documentElement.classList.toggle('rvnav',rvNavOn());
   if(FLAGS.test){$('#testflag .tf-t').textContent=STR.testShort;$('#testflag').title=STR.testFlag;$('#testflag').classList.remove('hidden');document.documentElement.classList.add('test');}
 }
-const navOf=r=>({board:'map',concept:'map',x:'map',explore:'map',colours:'settings',day:'scene',calib:'studio',step:'progress',card:'cards',deck:'today',lessons:'cards',lesson:'cards',mix:'today',rcard:'review',rtour:'review',updates:'review',guide:'review',rpractice:'review'}[r.name]||r.name);
+const navOf=r=>({pack:'packs',board:'map',concept:'map',x:'map',explore:'map',colours:'settings',day:'scene',calib:'studio',step:'progress',card:'cards',deck:'today',lessons:'cards',lesson:'cards',mix:'today',rcard:'review',rtour:'review',updates:'review',guide:'review',rpractice:'review'}[r.name]||r.name);
 function syncShell(){
   $$('#nav [data-nav]').forEach(b=>{if(b.dataset.nav===navOf(ROUTE))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   const cr=ROUTE.crumbs||[{label:STR.nav[navOf(ROUTE)]||STR.app}];
   $('#crumbs').innerHTML=cr.map((c,i)=>i<cr.length-1?`<button type="button" data-go="${esc(c.hash)}">${esc(c.label)}</button><span aria-hidden="true">›</span>`:`<b class="cur">${esc(c.label)}</b>`).join('');
+  {const b=pkBar(),n=$('#crumbs');n.setAttribute('aria-label',b?STR.pk.bar:'Breadcrumb');if(b)n.innerHTML=b;}   // CPA: inside a pack the bar shows n of m · Next in the trail's place
   $('#brand').classList.toggle('hidden',ROUTE.name!==CONFIG.home);   // U3 (D-087): the app name only on the Today root — elsewhere the trail is the title (one title, not two)
   const cb=canBack()||!!upOf(ROUTE);$('#backb').classList.toggle('hidden',!cb);document.documentElement.classList.toggle('can-back',cb);$('#dock').classList.toggle('hidden',!cb);   // U3 (D-087): one control — Back pops in-page history, or goes Up with none left (goBack already falls back); never at the true root
   const off=!CONFIG.navBar.includes(navOf(ROUTE)),mb=$('#moreb');if(mb){if(off)mb.setAttribute('aria-current','page');else mb.removeAttribute('aria-current');}   // a page reached from More lights More on the bar
@@ -83,7 +86,7 @@ function render(prev){
     const t=$v('#view [data-focus-first]')||$v('#cpT')||$v('#view h1');if(t){   // data-focus-first: a page can ask for a different target (W2: Back to the map focuses the node you came from)
       if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:DEV.cls==='dev-d'});}}
   /* DL2 (G-A11y): a desktop page that first draws "Loading…" gets its title focused once the real page is in, unless the reader has moved on */
-  if(isDesk()){const now=document.activeElement;if(prev&&prev.raw!==undefined&&prev.raw!==ROUTE.raw)FOC=now&&now!==$('#cmdq')&&!$('dialog[open]')?{raw:ROUTE.raw,at:now}:null;
+  if(isDesk()||ROUTE.pk||['pack','packs'].includes(ROUTE.name)){const now=document.activeElement;if(prev&&prev.raw!==undefined&&prev.raw!==ROUTE.raw)FOC=now&&now!==$('#cmdq')&&!$('dialog[open]')?{raw:ROUTE.raw,at:now}:null;
     else if(FOC&&FOC.raw===ROUTE.raw&&(now===document.body||now===FOC.at)&&!$('dialog[open]')){const h=$v('#view [data-focus-first]')||$v('#cpT')||$v('#view h1');if(h&&h!==now){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus({preventScroll:true});FOC.at=h;}}
     else if(FOC&&FOC.raw!==ROUTE.raw)FOC=null;}
   dbgNote('render '+ROUTE.name+' '+(performance.now()-t0).toFixed(1)+' ms');
@@ -168,7 +171,8 @@ function sheetDrag(){let d=null,y0=0,dy=0;
     else dl.style.transform='';};   // a short drag or a cancelled one springs back
   document.addEventListener('pointerup',()=>end(false));document.addEventListener('pointercancel',()=>end(true));}
 /* U2 — Search one tap from every screen (D-084 (5)): the Book map's search box, focused */
-function searchGo(){if(isDesk()){cmdSearchGo();return;}   // DL2 (D-140): the command bar's one search
+function searchGo(){if(pkLocked()){pkBlock();return;}   // CPA
+  if(isDesk()){cmdSearchGo();return;}   // DL2 (D-140): the command bar's one search
   const f=()=>{const q=$('#bmq');if(q&&q.getClientRects().length){q.focus();if(q.select)q.select();return true;}return false;};   // only a visible box (phones show one pane at a time)
   if(ROUTE.name==='map'&&f())return;go('map');let n=0;(function w(){if(!f()&&n++<40)setTimeout(w,50);})();}
 /* U2 — the floating bar hides on scroll down, comes back on scroll up, and stays away while the keyboard is up (a text field has focus) — D-084 (6) */

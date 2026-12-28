@@ -384,8 +384,8 @@ function scDay(d,quiet){const S=scCur();if(!S)return;const K=S.days,tr=scTr();d=
   if(!quiet&&SC.eng)SC.eng.setDay(d);
   if(tr&&!quiet)dlog('viewer','trace',tr.trace,'day',d);   // V3 (I5)
   const now=parseHash(location.hash);if(now.name!=='scene'||now.id!==S.id)return;   // the user has moved on (Back, nav): never rewrite their entry (G-Eng)
-  ROUTE.day=d;const h='#scene='+S.id+'&day='+fmtDay(d)+camStr(ROUTE.cam);ROUTE.raw=h.slice(1);if(location.hash!==h)history.replaceState(history.state,'',h);
-  if(state){state.last.route=h.slice(1);clearTimeout(SC.saveT);SC.saveT=setTimeout(stSave,800);}
+  ROUTE.day=d;const h='#scene='+S.id+'&day='+fmtDay(d)+camStr(ROUTE.cam)+(ROUTE.pk?'&pk='+ROUTE.pk:'');ROUTE.raw=h.slice(1);if(location.hash!==h)history.replaceState(history.state,'',h);
+  if(state){state.last.route=h.slice(1).replace(/&pk=[^&]*/,'');clearTimeout(SC.saveT);SC.saveT=setTimeout(stSave,800);}
 }
 
 /* ---------- overlay: labels on structures (D8), stamp, scale bar, gizmo ---------- */

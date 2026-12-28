@@ -217,5 +217,5 @@ function layoutAuditDesk(root,vis,name){const out=[],box=root.matches('[data-des
     if(/(auto|scroll)/.test(getComputedStyle(e).overflowX))out.push({kind:'sideways',what:name(e)+' scrolls sideways by '+(e.scrollWidth-e.clientWidth)+' px'});});
   // 18. one-search: exactly one app search on screen (a page's own list filter — Resources — is labelled as a filter, not a search)
   const q=[...(box||document).querySelectorAll('input[type=search]')].filter(e=>vis(e)&&!e.matches('[data-rf]')).length;
-  if((box?box.hasAttribute('data-want-search'):document.querySelector('#cmd'))&&q!==1)out.push({kind:'one-search',what:q+' search boxes on screen (want 1)'});
+  if((box?box.hasAttribute('data-want-search'):document.querySelector('#cmd')&&!document.documentElement.classList.contains('pk-lock'))&&q!==1)out.push({kind:'one-search',what:q+' search boxes on screen (want 1)'});
   return out;}

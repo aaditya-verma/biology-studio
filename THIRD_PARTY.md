@@ -28,6 +28,8 @@ Licences marked ✔ were checked against the project's own licence file; the res
 | Wan 2.2 5B | `C_ai` (O4, filler only, H9) | Apache-2.0 | Laptop `models/` |
 | Z-Anatomy meshes | video only (D-021) | CC BY-SA 4.0 (BodyParts3D CC BY-SA 2.1 JP) | Laptop/Drive only — never repo/app |
 
+QR codes (class packs, CPA): `lib/qrcode-generator-1.4.4/qrcode.js`, npm `qrcode-generator` 1.4.4, © 2009 Kazuhiko Arase, MIT (text beside it). Runs on the device; loaded only on a pack's Share screen. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+
 Credit line for any video using Z-Anatomy (D-021): "Adult anatomy: Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D © DBCLS (CC BY-SA 2.1 JP), modified".
 
 ## Real images and footage in videos (D-046)

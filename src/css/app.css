@@ -1989,3 +1989,120 @@ html.pos-hold body{overflow-anchor:none}   /* Back is finding your place (posRes
 html.big-text.dev-p.gn-over .gn-sheet{max-height:46dvh}
 @container vwstage (max-height:260px){html.gn-low .vw-stage .vw-giz{display:none} html.gn-low .vw-stage .vw-stamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}   /* a stage made short by a sheet: the model and its day come first */
 .gn-parts{display:flex;flex-wrap:wrap;gap:8px} .gn-parts .btn{min-height:var(--tap);height:auto;white-space:normal;text-align:start} .gn-fold{margin:0 0 6px} .gn-s{margin:0 0 14px} .gn-s h3{font-size:var(--fs-sm);color:var(--muted);margin:0 0 4px} .gn-row{width:100%;flex-wrap:nowrap} .gn-row .nm{min-width:0;overflow-wrap:anywhere} .gn-row svg{flex:none} .gn-two{display:flex;gap:8px;align-items:center} .gn-two .gn-row{flex:1 1 auto;min-width:0} .gn-two .btn{flex:none;min-width:var(--tap);min-height:var(--tap)} .gn-here{margin:6px 0}
+/* ---------- Class packs (CPA; 27-packs.js, docs/pack-spec.md). EDIT: colours and sizes come from :root; the tray and pane widths are here ---------- */
+:root{--pk-pane:340px;--pk-filt:210px}
+.pk-rows,.pk-ml,.pk-mini,.pk-al,.pk-gl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pk-row{display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:64px;padding:10px;border:0;border-radius:var(--r-card);background:var(--L1);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.in-mouse button.pk-row:hover{background:var(--L2)}
+.pk-row[aria-checked="true"]{background:var(--pill-on);box-shadow:inset 0 0 0 2px var(--accent-text)}
+.pk-row.soon{cursor:default;color:var(--muted)}
+.pk-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--L2)}
+.pk-row[aria-checked="true"] .pk-ic{background:var(--L0)}
+.pk-tx{display:grid;gap:2px;flex:1 1 0;min-width:0;overflow-wrap:break-word}
+.pk-clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pk-min{flex:none;display:inline-flex;align-items:center;gap:6px}
+.pk-box{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line-strong)}
+.pk-row[aria-checked="true"] .pk-box{background:var(--accent);border-color:var(--accent-text);color:var(--accent-ink)}
+.pk-text{white-space:pre-line;overflow-wrap:anywhere}
+.pk-big{width:100%;min-height:52px;font-size:var(--fs)}
+.pk-ok{margin:0;font-weight:600} .pk-ok:empty{display:none} html.pk-full{scroll-padding-bottom:7.5rem}
+.pk-err{color:var(--bad);font-weight:600}
+#view :is(.pk-aset,.pk-form,.pk-s2)>label{display:block;font-weight:600;margin:10px 0 4px}
+#view :is(.pk-aset,.pk-form,.pk-s2) :is(input,textarea){width:100%}
+#view :is(.pk-aset,.pk-form,.pk-s2,.pk-dlg) textarea{display:block;min-height:88px;height:auto;border:1px solid var(--line-strong);border-radius:var(--r-input);background:var(--L1);color:var(--ink);font:inherit;padding:10px;resize:vertical}
+#pkDu{min-height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r-input);background:var(--L1);padding:0 10px}
+/* maker: shared parts */
+.pk-m{max-width:760px;margin:0 auto}
+.pk-mine .card h2{margin:0}
+.pk-steps{margin-bottom:10px}
+.pk-steps button[aria-current="step"]{background:var(--L0);color:var(--ink);box-shadow:var(--e1),inset 0 -3px 0 var(--accent-text);font-weight:700}
+.pk-q{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:var(--r-input);background:var(--L2);padding-left:12px;min-height:max(48px,var(--tap))}
+.pk-q:focus-within{outline:var(--focus);outline-offset:2px}
+#view :is(.pk-q,.pk-aset,.pk-form) input::placeholder{color:var(--muted);opacity:1}
+#view .pk-q input{flex:1;min-width:0;border:0;background:none;outline:none;min-height:46px}
+.pk-filt{display:grid;gap:8px;margin:10px 0}
+.pk-types{display:flex;flex-wrap:wrap;gap:8px}
+.pk-chip{min-height:var(--tap);padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--L2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.pk-chip[aria-pressed="true"]{border:2px solid var(--accent-text);background:var(--pill-on)}
+.pk-chl{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .pk-chl select{flex:1 1 8em;min-width:0}
+.pk-res{display:grid;gap:8px;align-content:start}
+.pk-mini li{display:flex;align-items:center;gap:8px;padding-left:10px;border-radius:var(--r-in);background:var(--L2);min-height:var(--tap)}
+.pk-mini .nm{flex:1;min-width:0;overflow-wrap:break-word}
+.pk-pane{display:none}
+.pk-tray{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:12;display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px 12px 16px;border-radius:var(--r-card);background:var(--L2);box-shadow:var(--e3)}
+.pk-tray p{flex:1;min-width:0;margin:0;display:grid}
+.pk-ai{border-radius:var(--r-card);background:var(--L1);position:relative}
+.pk-ar{display:flex;align-items:stretch}
+.pk-grab{display:grid;place-items:center;flex:none;width:max(48px,var(--tap));color:var(--muted);cursor:grab;touch-action:none}
+.pk-ai.dragging{z-index:5;box-shadow:var(--e3);background:var(--L2);opacity:.95} .pk-ai.dragging .pk-grab{cursor:grabbing}
+.pk-ai.drop-b::before,.pk-ai.drop-a::after{content:"";position:absolute;left:8px;right:8px;height:4px;border-radius:2px;background:var(--accent-text)}
+.pk-ai.drop-b::before{top:-6px} .pk-ai.drop-a::after{bottom:-6px}
+.pk-tools{padding:0 12px 12px;display:grid;gap:10px}
+.pk-adds{margin-top:12px} .pk-adds .btn{flex:1 1 9em}
+.pk-form{margin-top:10px} .pk-m .edit,.pk-find .edit,.pk-desk .edit,.pk-home .edit{margin-top:12px}
+.pk-fs{border:0;margin:0 0 6px;padding:0;min-width:0} .pk-fs legend{font-weight:600;padding:6px 0}
+.pk-ql{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:4px 0;cursor:pointer}
+#view .pk-ql input{flex:none;width:24px;height:24px;accent-color:var(--accent)}
+.pk-ql span{min-width:0;overflow-wrap:break-word}
+.pk-link{font-family:var(--mono);font-size:var(--fs-sm);overflow-wrap:anywhere;background:var(--L2);border-radius:var(--r-in);padding:10px 12px}
+.pk-share,.pk-s1,.pk-s2{display:grid;gap:var(--gap);align-content:start;min-width:0}
+.pk-s2>label{margin:0!important}
+.pk-send{display:grid;gap:8px} .pk-send p{margin:0;text-align:center} .pk-send .btn{flex:1 1 8em}
+.pk-qrc summary{min-height:var(--tap);display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer} .pk-qrc summary::after{content:"▾";margin-left:auto} .pk-qrc[open] summary::after{content:"▴"} .pk-ghd:focus{outline:none}
+.pk-qr{display:block;width:min(100%,300px);height:auto;border-radius:8px;margin:0 auto}
+.pk-sw{padding:8px 0} .pk-sw .nm{display:grid;gap:2px} .pk-sw .nm .sm{font-weight:400}
+/* maker per class */
+html.dev-pl .pk-find,html.dev-tl .pk-find{display:grid;gap:0 var(--gap);align-items:start}
+html.dev-pl .pk-find{grid-template-columns:minmax(200px,36%) minmax(0,1fr);grid-template-areas:"steps q" "tray res" "h res" "filt res" ". res";grid-template-rows:auto auto auto auto 1fr}
+html.dev-pl .pk-find>.pk-steps{grid-area:steps;justify-self:start} html.dev-pl .pk-find>h1{grid-area:h;margin-top:6px} html.dev-pl .pk-find>.pk-q{grid-area:q;margin-bottom:10px} html.dev-pl .pk-find>.pk-filt{grid-area:filt} html.dev-pl .pk-find>.pk-res{grid-area:res} html.dev-pl .pk-find>.pk-tray{grid-area:tray;position:static;margin:0;padding:6px 8px 8px 12px;box-shadow:none}
+html.dev-tl .pk-find{grid-template-columns:minmax(0,1fr) minmax(300px,38%);grid-template-areas:"steps steps" "h h" "q pane" "filt pane" "res pane" "res tray" "res .";grid-template-rows:auto auto auto auto auto auto 1fr}
+html.dev-tl .pk-find>.pk-steps{grid-area:steps;justify-self:start} html.dev-tl .pk-find>h1{grid-area:h} html.dev-tl .pk-find>.pk-q{grid-area:q} html.dev-tl .pk-find>.pk-filt{grid-area:filt} html.dev-tl .pk-find>.pk-res{grid-area:res} html.dev-tl .pk-find>.pk-pane{grid-area:pane;display:block} html.dev-tl .pk-find>.pk-tray{grid-area:tray}
+html:is(.dev-pl,.dev-tl) .pk-m:not(.pk-mine){max-width:none}
+html:is(.dev-pl,.dev-tl) .pk-m .pk-arr,html:is(.dev-pl,.dev-tl) .pk-m .pk-share{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--gap) calc(var(--gap)*1.5);align-items:start}
+html:is(.dev-tl,.dev-d) .pk-ml{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))} html:is(.dev-tl,.dev-d) .pk-mine{max-width:1120px}
+html.dev-d .pk-desk{display:grid;grid-template-columns:var(--pk-filt) minmax(0,1fr) minmax(var(--pk-pane),30%);gap:var(--gap);height:calc(100dvh - var(--top-h) - 2*var(--pad));min-height:420px}
+html.dev-d .pk-desk>*{min-height:0;min-width:0} .pk-dl,.pk-drs{overflow-y:auto} .pk-dr{display:flex;flex-direction:column;gap:10px} .pk-dr>h2{margin:0;overflow-wrap:anywhere} .pk-drs{flex:1 1 0;min-height:0;padding:6px} .pk-foot{flex:none;display:grid;gap:4px} .pk-foot p{margin:0} html.dev-d .pk-side{position:sticky;top:calc(var(--top-h) + var(--pad));max-height:calc(100dvh - var(--top-h) - 2*var(--pad));overflow-y:auto}
+.pk-dm{display:flex;flex-direction:column;gap:10px} .pk-dm .pk-res{flex:1 1 0;min-height:0;overflow-y:auto;padding:6px} .pk-dm h1{margin:0} .pk-prev{flex:none;max-height:32%;overflow-y:auto}
+html.dev-d .pk-dl .pk-types{display:grid;gap:4px} html.dev-d .pk-dl .pk-chip{display:flex;justify-content:space-between;align-items:center;width:100%;border-color:transparent;background:none;border-radius:var(--r-in)} html.dev-d .pk-dl .pk-chip[aria-pressed="true"]{background:var(--pill-on);border-color:var(--accent-text)}
+html.dev-d .pk-dl .pk-chl{display:grid;margin-top:8px}
+html.dev-d.d-stack .pk-desk{display:block;height:auto} html.dev-d.d-stack .pk-desk>*{margin-bottom:var(--gap);overflow:visible;max-height:none} html.dev-d.d-stack .pk-drs{flex:none;overflow:visible} html.dev-d.d-stack .pk-dm .pk-res{flex:none;max-height:60vh;overflow-y:auto}
+.pk-dlg{border:0;border-radius:var(--r-card);background:var(--L0);color:var(--ink);box-shadow:var(--e2);width:min(620px,94vw);max-height:92dvh;padding:0;overflow:hidden} .pk-dlg[open]{display:flex;flex-direction:column} .pk-dsc{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;padding:var(--pad) var(--pad) 8px} .pk-dft{flex:none;padding:8px var(--pad);border-top:1px solid var(--line);margin:0}
+.pk-dlg::backdrop{background:rgb(20 22 26 / .5)}
+.pk-dlg-w{width:min(1000px,94vw)} .pk-dlg-w .pk-share{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+/* student */
+.pk-home{max-width:760px;margin:0 auto;display:grid;gap:var(--gap)}
+.pk-meta p{margin:0} .pk-gone{border-left:4px solid var(--line-strong);padding-left:10px}
+.pk-expl{text-align:center;margin-top:14px}
+html:is(.dev-pl,.dev-tl,.dev-d) .pk-home{max-width:1120px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:calc(var(--gap)*1.5);align-items:start}
+html:is(.dev-tl,.dev-d):not(.big-text) .pk-lead{position:sticky;top:calc(var(--top-h) + var(--pad))}
+html.dev-d .pk-home.has-guide{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(280px,.9fr)}
+html:is(.dev-p,.dev-tp) .pk-start{position:fixed;z-index:12;left:calc(var(--pad) + env(safe-area-inset-left));right:calc(var(--pad) + env(safe-area-inset-right));bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg)}
+html.dev-tp .pk-start{left:calc(var(--rail-w) + var(--pad))} html.dev-tp.pk-lock .pk-start{left:var(--pad)}
+html:is(.dev-p,.dev-tp) .pk-home{padding-bottom:7.5rem}
+html.dev-pl .pk-start{position:sticky;z-index:12;bottom:0;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:var(--bg)}
+.pk-lead{display:grid;gap:10px;align-content:start;min-width:0} .pk-lead>*{margin:0} .pk-go{display:flex;gap:10px;align-items:stretch} .pk-go .pk-big{flex:1 1 0;min-width:0} .pk-go .btn:not(.pk-big){flex:none}
+.pk-guidep{max-width:1000px;margin:0 auto} .pk-gl{gap:16px;margin:12px 0} .pk-gl li{display:flex;gap:14px} .pk-gl li>div{min-width:0} .pk-gl :is(h2,h3){margin:0;font-size:var(--fs)} .pk-gl p{margin:2px 0 0}
+html.dev-pl .pk-gl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pk-step,.pk-msg{max-width:640px;margin:0 auto} .pk-step .row{margin-top:14px;gap:12px} .pk-step h1{margin-top:12px;overflow-wrap:anywhere} .pk-host{font-size:1.25em;overflow-wrap:anywhere} .pk-url{overflow-wrap:anywhere} .pk-step .btn{white-space:normal;overflow-wrap:anywhere}
+html.big-text:is(.dev-p,.dev-pl) :is(.pk-start,.pk-tray){position:static} html.big-text.dev-p .pk-home{padding-bottom:0}   /* big text on a short window: nothing stays pinned over the page */
+/* the pack bar sits in the top bar, in the trail's place: it covers nothing */
+html.pk-on :is(#backb,#dock,.dkfold,#brand,#srchb){display:none!important}
+html.pk-on .crumbs{flex:1 1 auto;overflow:visible}
+.pk-bar{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+.crumbs .pk-bar button.pk-bb{display:inline-flex;align-items:center;gap:4px;max-width:none;flex:none;min-height:var(--tap);padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--L2);color:var(--ink);font-weight:600}
+.crumbs .pk-bar button.pk-next{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+[data-theme="dark"] .crumbs .pk-bar button.pk-next{background:var(--accent-on-dark);border-color:var(--accent-on-dark);color:#14161A}
+html.pk-on:not(.dev-d) .top>.sp{display:none}
+.crumbs .pk-n{flex:1 0 auto;text-align:center;font-variant-numeric:tabular-nums}
+html.pk-on .crumbs>.pk-bar{display:flex!important}   /* the narrow-desktop trail rules must not hide it */
+html.dev-d .pk-bar{width:auto} html.dev-d .crumbs .pk-n{flex:none}
+/* phones: pack pages are full pages, so the tray and Start have the thumb's place */
+html.dev-p.pk-full :is(.nav,.dkfold,.dock){display:none!important} html.dev-p.pk-full #view{padding-bottom:calc(var(--pad) + env(safe-area-inset-bottom))} html.dev-p.pk-full #backb:not(.hidden){display:inline-flex}
+/* exploring off: a tidy view of the pack only */
+html.pk-lock :is(.nav,#srchb,.cmd-q,.cmd,#brand,.ln-rail,.ln-related,.ln-shows,#mvConstH,.ln-pn,#vwFull,.ls-bar,.vw-sc,#plEnd .pl-pacts a,[data-gn]){display:none!important}
+html.pk-lock body{padding-left:env(safe-area-inset-left)!important} html.dev-p.pk-lock #view{padding-bottom:calc(var(--pad) + env(safe-area-inset-bottom))}
+.pk-own{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center} .pk-own>p{flex:1 1 200px;margin:0} .pk-own[hidden]{display:none}
+html.pk-lock.d-l .vw-dk{grid-template-columns:minmax(0,1fr)}
+html.pk-on .crumbs .pk-bar button.pk-bb:focus-visible{outline-offset:2px}   /* the shell draws a trail link's ring inside: on the plum Next it could not be seen */
+#view .pk-dlg .pk-qr{max-width:min(300px,33dvh)}   /* whole at first sight on a short laptop */
+.pk-newr{gap:14px}

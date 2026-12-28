@@ -29,6 +29,26 @@ import argparse, asyncio, functools, http.server, json, os, re, socketserver, sy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+def pack_code(j):
+    import base64
+    return "1." + base64.urlsafe_b64encode(json.dumps(j, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).decode().rstrip("=")
+
+
+PACK_FX = json.loads((ROOT / "tools/layout-check/fixtures/packs.json").read_text(encoding="utf-8"))   # CPA: sample class packs
+
+
+def pack_key(code):
+    h = 0x811C9DC5
+    for c in code:
+        h = ((h ^ ord(c)) * 0x01000193) & 0xFFFFFFFF
+    out = ""
+    while h:
+        h, r = divmod(h, 36); out = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + out
+    return out
+
+
+PACK_CODE = {k: pack_code(v) for k, v in PACK_FX["links"].items()}
+
 # EDIT: §8a test matrix (CSS px, portrait for phones/tablets; landscape is added by swapping)
 MATRIX = {
     "phone":   [(360, 640), (390, 844), (412, 915), (430, 932)],
@@ -78,6 +98,11 @@ SCREENS = {
     "rtour": "rtour", "rtour-3": "rtour=3", "updates": "updates",
     # H2b guided first session (D-126): a chapter page, the username chapter, the Say hello chapter, the practice card (same demo reload)
     "guide": "guide=1", "guide-6": "guide=6", "guide-9": "guide=9", "rpractice": "rpractice",
+    # CPA class packs on the demo packs (?fixture=pack): the maker, a student's pack, items inside a pack, exploring off, a broken link
+    "packs": "packs", "packs-find": "packs=find&p=pfx1", "packs-arrange": "packs=arrange&p=pfx1", "packs-share": "packs=share&p=pfx1",
+    "pack": "pack=" + PACK_CODE["full"], "pack-guide": "pack=" + PACK_CODE["full"] + "&v=guide", "pack-note": "pack=" + PACK_CODE["full"] + "&at=4", "pack-link": "pack=" + PACK_CODE["full"] + "&at=7",
+    "pack-card": f"card=E05.02.01&pk={pack_key(PACK_CODE['full'])}.2", "pack-scene": f"scene=sc-E05.02.01&day=17&pk={pack_key(PACK_CODE['full'])}.3",
+    "pack-locked": "pack=" + PACK_CODE["locked"], "pack-locked-scene": f"scene=sc-E05.02.01&day=17&pk={pack_key(PACK_CODE['locked'])}.2", "pack-broken": "pack=1.eyJ0",
     # L3 episode player (D-127) on the testing-only fixtures (?fixture=player: script.json times, a fake media clock — never real video); last, one reload
     "player-lesson": "ep=S1E01&cut=lesson&t=60", "player-lesson-pause": "ep=S1E01&cut=lesson&idea=i03&at=panel",
     "player-check": "ep=S1E01&cut=lesson&at=check", "player-short": "ep=S1E01&cut=short&t=20", "player-general": "ep=S1E01&cut=general&t=14",
@@ -89,6 +114,8 @@ SCREENS = {
 PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general", "player-check-mcq", "player-end", "player-end-short")
 WATCH_SCREENS = ("today-watch", "cards-watch")   # in every full run since DL2 (CI limit 120 min)
 REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
+
+PACK_SCREENS = tuple(k for k in SCREENS if k.startswith("pack"))   # CPA
 
 
 def expected_class(kind, w, h, sw=None, sh=None):
@@ -165,7 +192,7 @@ def shell_diff():
 # V5LF) and one per flow. CI spreads the units over parallel jobs (tools/layout-check/shards.py); a local run does them all.
 # EDIT: a new flow in run() = a name here + `if U.start("<name>"):` around its call (shards.py --selftest fails if either is missing).
 FLOW_UNITS = ["files", "rotate-map", "rotate-viewer", "viewer-cut", "viewer-day", "studio", "tracker", "learn", "drill", "player", "review",
-              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "sfb", "nav", "tip", "resize-load", "real-mode"]
+              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "packs", "sfb", "nav", "tip", "resize-load", "real-mode"]
 
 
 def full_plan(preview=False):
@@ -265,11 +292,16 @@ async def run(a):
                     first = True
                     in_fx = False
                     in_pl = False
+                    in_pk = False
                     for sname, route in screens.items():
                         if sname in PLAYER_SCREENS + WATCH_SCREENS and not in_pl:   # L3: one reload into the player fixtures; the next player screens change the hash only
                             await page.goto(f"{base}?test=1&debug=0&fixture=player#{route}")
                             await page.wait_for_function("window.BOOTED", timeout=40000)
                             in_pl, in_fx, first = True, True, False
+                        elif sname in PACK_SCREENS and not in_pk:   # CPA: one reload into the demo packs
+                            await page.goto(f"{base}?test=1&debug=0&fixture=pack#{route}")
+                            await page.wait_for_function("window.BOOTED", timeout=40000)
+                            in_pk, first = True, False
                         elif sname in REVIEW_SCREENS and not in_fx:   # H2: one reload into the demo issues; the next screens change the hash only
                             await page.goto(f"{base}?test=1&debug=0&fixture=review#{route}")
                             try:
@@ -351,10 +383,17 @@ async def run(a):
                                 await page.goto(f"{base}?test=1&debug=0#{route}")
                                 await page.reload()
                                 await page.wait_for_function(f"window.BOOTED && {lsd}", timeout=40000)
+                        if route.startswith("pack"):   # CPA: items, cards and the QR library loaded + drawn
+                            await page.wait_for_function("h=>window.PK_READY===h", arg=route, timeout=40000)
+                            await page.wait_for_timeout(80)
                         if route.startswith("board="):   # CB1: the board, its cards and scenes loaded + drawn
                             await page.wait_for_function(f"window.BD_READY==={json.dumps(route)}", timeout=20000)
                         if route.startswith(("progress", "step")):   # progress map: wait for steps.json + draw (W1)
                             await page.wait_for_function(f"window.TR_READY==={json.dumps(route)}", timeout=20000)
+                        if sname in ("pack-card", "pack-scene", "pack-link", "pack-note", "pack-locked-scene"):   # CPA: the pack bar is really on screen (the audit cannot see a missing bar)
+                            pkb = await page.evaluate("['[data-pk=home]','.pk-n','.pk-next'].map(q=>{const e=document.querySelector('.pk-bar '+q),r=e&&e.getBoundingClientRect();return !!r&&r.width>8&&r.height>8&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0})")
+                            if not all(pkb):
+                                report["issues"].append({"kind": "pack-bar", "what": f"Pack, n of m, Next on screen: {pkb}", "at": f"{unit} {sname}"})
                         cls = await page.evaluate("[...document.documentElement.classList].find(c=>c.startsWith('dev-'))")
                         got_theme = await page.evaluate("document.documentElement.dataset.theme")
                         want = expected_class(kind, w, h, *(scr or (None, None)))
@@ -548,6 +587,8 @@ async def run(a):
             await dl2_flows(browser, base, report)
         if U.start("board", not a.only or a.only.startswith("board")):   # CB1
             await board_flows(browser, base, report)
+        if U.start("packs", not a.only or a.only.startswith("pack")):   # CPA
+            await pack_flows(browser, base, report)
         if U.start("sfb", not a.only or a.only.startswith(("card", "player", "viewer"))):   # SFB
             await sfb_flows(browser, base, report)
         if U.start("nav", not a.only or a.only.startswith(("card", "map", "viewer"))):   # GAN
@@ -2258,6 +2299,127 @@ async def tbf_flows(browser, base, report):
         bad = [t for t in c if t.startswith("[ ·") or t.startswith("[·")]
         ok(f"T20: no cite starts with ' · ' ({view} view)", c and not bad and any(t.startswith("[R05b") for t in c), bad or c[:4])
     await ctx.close()
+
+
+PACK_SIZES = [(390, 844, True), (844, 390, True), (820, 1180, True), (1180, 820, True), (1440, 900, False)]   # EDIT (CPA): one per class
+
+
+async def pack_flows(browser, base, report):
+    """CPA class packs (docs/pack-spec.md): hostile links, nothing leaves the device, Next / Back / reload, exploring off, make → share → open."""
+    ok = lambda name, good, detail=None: report["flows"].append({"flow": "CPA " + name, "ok": bool(good), "seen": "" if good else str(detail)[:400]})
+    fx, codes = PACK_FX, {k: pack_code(v) for k, v in PACK_FX["links"].items()}
+    ready = lambda page, h: page.wait_for_function("h=>window.PK_READY===h", arg=h, timeout=40000)
+    # 1. hostile and broken links: a plain page, no script runs, no error
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); page = await ctx.new_page(); errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+    for name, b in fx["bad"].items():
+        code = b["code"] if "code" in b else pack_code(b["json"])
+        await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#pack={code}"); await page.wait_for_function("window.BOOTED && !!window.PK_READY", timeout=40000)
+        s = await page.evaluate("({p:window.PWNED,h1:document.querySelector('#view h1').textContent,rows:document.querySelectorAll('.pk-rows .pk-row').length,gone:(document.querySelector('.pk-gone')||{}).textContent||'',bad:document.querySelectorAll('#view img,#view script,#view [onclick]').length})")
+        good = not s["p"] and not s["bad"] and ((s["rows"] > 0 and (s["gone"].startswith(f"{b['gone']} item") if b["gone"] else not s["gone"])) if b["opens"] else s["h1"] == b["title"] and not s["rows"])
+        ok(f"link '{name}' opens safely", good and not errs, [s, errs])
+    await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0&fixture=pack-bad#packs"); await page.wait_for_function("window.BOOTED && window.PK_READY==='packs'", timeout=40000)
+    n = await page.locator("#view [data-go^='pack=']").count(); await page.click("#view [data-go^='pack=']:has-text('cut')"); await page.wait_for_timeout(400); ok("demo: the broken links are listed and open", n == len(fx["bad"]) and await page.evaluate("document.querySelector('#view h1').textContent") == "This link is broken", n)
+    # the offline cache keeps pages without their #address (a pack link holds the sender's words)
+    await page.goto(f"{base}?test=1&debug=0#pack={codes['full']}"); await page.evaluate("navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>1)"); await page.wait_for_timeout(1500)
+    await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#pack={codes['full']}"); await page.wait_for_function("window.BOOTED && !!document.querySelector('[data-pk=start]')", timeout=40000); await page.wait_for_timeout(1000)
+    ck = await page.evaluate("caches.keys().then(async n=>(await Promise.all(n.map(async k=>(await (await caches.open(k)).keys()).map(r=>r.url)))).flat())"); ok("offline cache: pages are kept without the pack link", len(ck) > 20 and not any("pack=" in u for u in ck) and any("?test=1" in u for u in ck), [len(ck), [u[:120] for u in ck if "pack=" in u or "test=1" in u]])
+    await ctx.set_offline(True); await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#pack={codes['full']}")
+    try:
+        await page.wait_for_function("document.querySelectorAll('.pk-rows .pk-row').length===7", timeout=20000); off = True
+    except Exception:
+        off = False
+    ok("a pack opened once opens offline", off)
+    await ctx.close()
+    # 1b. outside testing mode (packs switched on by hand): what a student opened stays in this device's own storage; two packs in a row; past its date = this tab only
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); page = await ctx.new_page()
+    try:
+        logs = []; page.on("console", lambda m: logs.append(m.text)); await page.goto(f"{base}?debug=1"); await page.wait_for_function("window.BOOTED", timeout=40000); await page.evaluate("CONFIG.packs.live=true")
+        for k in ("full", "locked"):
+            await page.evaluate("c=>{location.hash='#pack='+c}", codes[k]); await page.wait_for_function("c=>PK.cur&&PK.cur.code===c&&!!document.querySelector('[data-pk=start]')", arg=codes[k], timeout=40000)
+        await page.evaluate("c=>{const x=pkRead(c).pack,i=x.items.findIndex(q=>q.k==='c');location.hash='#card='+x.items[i].id+'&pk='+pkKey(c)+'.'+(i+1)}", codes["full"]); await page.wait_for_function("ROUTE.name==='card'&&!!document.querySelector('.pk-next:not([disabled])')", timeout=40000)
+        await page.click("[data-pk=home]"); await page.wait_for_function("c=>ROUTE.name==='pack'&&PK.cur&&PK.cur.code===c", arg=codes["full"], timeout=20000); ok("two packs: Pack goes to the item's own pack, not the one opened before", True)
+        await page.evaluate("c=>{location.hash='#pack='+c}", codes["past"]); await page.wait_for_function("c=>PK.cur&&PK.cur.code===c", arg=codes["past"], timeout=20000); await page.wait_for_timeout(700)
+        z = await page.evaluate("""([a,b,p])=>{const R=s=>JSON.parse(window[s].getItem(CONFIG.keys.pack)||'{}'),L=R('localStorage'),T=R('sessionStorage'),ks=[a,b,p].map(pkKey),o={kept:ks.slice(0,2).every(k=>!!L[k]),seen:(L[ks[0]]||{s:[]}).s.length,late:!L[ks[2]]&&!!T[ks[2]],state:JSON.stringify(state).includes(a.slice(0,60)),dbg:document.body.innerText.includes(a.slice(0,40))};
+          L[ks[0]].t=Date.now()-(CONFIG.packs.keepDays+1)*864e5;L[ks[1]].d='2020-01-01';localStorage.setItem(CONFIG.keys.pack,JSON.stringify(L));PKS.mem={};PKS.tidy();o.tidy=!localStorage.getItem(CONFIG.keys.pack);return o}""", [codes["full"], codes["locked"], codes["past"]])
+        ok("outside testing mode: opened items are kept on this device, a pack past its date only in the tab, old ones are cleared", z == {"kept": True, "seen": 1, "late": True, "state": False, "dbg": False, "tidy": True}, z)
+        bad = [t[:90] for t in logs if any(codes[k][:40] in t for k in ("full", "locked", "past"))]; ok("the console and the debug box never show a pack link", not bad, bad[:3])
+        b = await page.evaluate("""()=>{state.packs.list={pa1:pkFill({list:{pa1:{id:'pa1',title:'T',note:'',items:['c:E05.02.01'],q:[],t:5,made:5}}}).list.pa1};const J=JSON.parse(JSON.stringify(state)),m=stMerge(JSON.parse(JSON.stringify(stNew())),J);return [m.packs.list.pa1.title,Object.keys(stFill({...stNew(),packs:undefined}).packs)]}"""); ok("a backup brings a made pack back; an older save gets an empty list", b[0] == "T" and "list" in b[1], b)
+    except Exception as e:
+        ok("outside testing mode: ran to the end", False, str(e).split("\n")[0])
+    await ctx.close()
+    # 2. every class: start, Next, Back, reload, exploring off; no request leaves this address; nothing in the saved state
+    async def one(w, h, touch):
+        at = f" at {w}x{h}"
+        ctx = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": w, "height": h}, has_touch=touch, is_mobile=touch); page = await ctx.new_page(); out, every, posts = [], [], []
+        page.on("request", lambda r: (every.append(r.url), posts.append(r.url) if r.method != "GET" else None))
+        page.on("request", lambda r: out.append(r.url) if not r.url.startswith((base, "data:", "blob:")) else None)
+        try:
+            home, key = "pack=" + codes["full"], pack_key(codes["full"])
+            await page.goto(f"{base}?test=1&debug=0#{home}"); await page.wait_for_function("window.BOOTED", timeout=40000); await ready(page, home)
+            s = await page.evaluate("({n:document.querySelectorAll('.pk-rows .pk-row').length,gone:document.querySelector('.pk-gone').textContent,start:(()=>{const r=document.querySelector('[data-pk=start]').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()})")
+            ok("pack home: every item but the missing one, Start on screen" + at, s["n"] == 7 and s["gone"].startswith("1 item") and s["start"], s)
+            await page.click("[data-pk=start]"); await page.wait_for_function("ROUTE.name==='ep' && !!document.querySelector('.pk-bar .pk-next:not([disabled])')", timeout=30000)
+            for q in ("[data-pl=pace][aria-pressed=false]", "[data-pl=cut][aria-pressed=false]"):   # another pace or version stays in the pack
+                if await page.locator(q).count():
+                    await page.locator(q).first.click(); await page.wait_for_timeout(600); v = await page.evaluate("({h:location.hash,n:(document.querySelector('.pk-n')||{}).textContent})"); ok(f"video: {q[9:13].strip(']')} change stays in the pack" + at, f"&pk={key}.1" in v["h"] and v["n"] == "1 of 7", v)
+            await page.click(".pk-next"); await page.wait_for_function("ROUTE.name==='card' && window.VW_READY===true", timeout=40000); await page.wait_for_timeout(200)
+            fo = await page.evaluate("document.activeElement.tagName+'|'+!!document.activeElement.closest('#view')"); ok("Next puts the focus on the new page" + at, fo.startswith("H1|true"), fo)
+            a = await page.evaluate("({r:location.hash,n:document.querySelector('.pk-n').textContent})"); ok("Next opens the second item, 2 of 7" + at, a["r"] == f"#card=E05.02.01&pk={key}.2" and a["n"] == "2 of 7", a)
+            await page.reload(); await page.wait_for_function("window.BOOTED && (document.querySelector('.pk-n')||{}).textContent==='2 of 7'", timeout=40000)
+            await page.click(".pk-next"); await page.wait_for_function("ROUTE.name==='scene' && window.VW_READY===true", timeout=40000); await page.wait_for_timeout(300)
+            # a part sheet inside a pack: the bar keeps the pill's place; a jump leaves the pack, Back returns to the item, its sheet and the bar
+            n0 = await page.evaluate("(document.querySelector('.pk-n')||{}).textContent"); await page.evaluate("Promise.resolve(giLoad()).then(()=>gnOpen('scene','',null))"); await page.wait_for_selector("#gnB [data-gn^='st|']", timeout=20000); await page.click("#gnB [data-gn^='st|']"); await page.wait_for_selector("#gnB [data-go^='card=']", timeout=20000)
+            await page.click("#gnB [data-go^='card=']"); await page.wait_for_function("ROUTE.name==='card' && !ROUTE.pk", timeout=20000); j = await page.evaluate("({pill:!!document.querySelector('#gnPill'),bar:!!document.querySelector('.pk-bar')})")
+            await page.go_back(); await page.wait_for_function("ROUTE.name==='scene' && !!GN.open && !!document.querySelector('.pk-bar')", timeout=20000); await page.keyboard.press("Escape"); await page.wait_for_timeout(500); await page.keyboard.press("Escape"); await page.wait_for_function("!GN.open", timeout=9000)
+            j2 = await page.evaluate("({n:(document.querySelector('.pk-n')||{}).textContent,pill:!!document.querySelector('#gnPill')})"); ok("a part sheet in a pack: jump out, Back to the item and its bar" + at, j == {"pill": True, "bar": False} and j2 == {"n": n0, "pill": False}, [j, j2, n0])
+            b = await page.evaluate("({h:location.hash,d:ROUTE.day,n:document.querySelector('.pk-n').textContent})"); ok("a scene keeps its place in the pack after a reload" + at, f"pk={key}.3" in b["h"] and b["d"] == 17 and b["n"] == "3 of 7", b)
+            await page.go_back(); await ready(page, home); c = await page.evaluate("({n:[...document.querySelectorAll('.pk-rows .pk-min svg')].length,saved:JSON.stringify(state).includes('pack=')||JSON.stringify(state).includes('Week 3'),last:state.last.route})")
+            ok("Back returns to the pack: three opened, no pack in the saved state" + at, c["n"] == 3 and not c["saved"] and "pk=" not in c["last"], c)
+            for n, t in ((4, "m"), (7, "l"), (8, "h")):
+                await page.evaluate("h=>{location.hash='#'+h}", f"{home}&at={n}"); await ready(page, f"{home}&at={n}"); bad = await page.evaluate("layoutAudit().map(i=>i.kind+': '+i.what)"); ok(f"step page {t} is clean" + at, not bad, bad)
+            u = await page.evaluate("(()=>{location.hash='#'+" + json.dumps(home + "&at=7") + ";return 1})()"); await ready(page, home + "&at=7")
+            u = await page.evaluate("(()=>{const a=document.querySelector('[data-pk=leave]');return {h:a.href,r:a.rel,t:a.target,s:document.querySelector('.pk-host').textContent}})()"); ok("a web link names its site and asks first" + at, u["s"] == "example.org" and "noopener" in u["r"] and u["t"] == "_blank" and u["h"].startswith("https://example.org/"), u)
+            # exploring off
+            lk = "pack=" + codes["locked"]; await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#{lk}"); await page.wait_for_function("window.BOOTED", timeout=40000); await ready(page, lk)
+            await page.click("[data-pk=start]"); await page.wait_for_function("ROUTE.name==='card' && window.VW_READY===true && !!document.querySelector('.pk-next:not([disabled])')", timeout=40000)
+            L = await page.evaluate("(()=>{const vis=s=>[...document.querySelectorAll(s)].filter(e=>e.getClientRects().length).length,h0=location.hash;go('map');searchGo();const l=[...document.querySelectorAll('#view a[href^=\"#\"]:not([role=button])')][0];if(l)l.click();return {nav:vis('.nav,#srchb,.cmd-q,.ln-related,.ln-rail,.ln-pn'),same:location.hash===h0,bad:layoutAudit().map(i=>i.kind+': '+i.what)}})()")
+            ok("exploring off: no menu, search or other links; links outside the pack do nothing" + at, not L["nav"] and L["same"] and not L["bad"], L)
+            h0 = await page.evaluate("location.hash")
+            for k in ("/", "Control+k"):
+                await page.keyboard.press(k); await page.wait_for_timeout(120)
+            z = await page.evaluate("[gnOpen('concept','E05.01.01',null),[...document.querySelectorAll('[data-gn]')].filter(e=>e.getClientRects().length).length]"); ok("exploring off: no part sheets" + at, z == [False, 0], z)
+            ok("exploring off: / and Ctrl K stay in the pack" + at, await page.evaluate("location.hash") == h0, await page.evaluate("location.hash"))
+            await page.evaluate("document.activeElement.blur()"); await page.keyboard.press("Escape"); await ready(page, lk); await page.go_back(); await page.wait_for_timeout(500); z = await page.evaluate("ROUTE.name"); ok("exploring off: Back from the first page stays in the pack" + at, z == "pack", z)
+            # maker: find → pick → arrange → share → the link opens the same pack
+            await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0&fixture=pack#packs=find&p=pfx2"); await page.wait_for_function("window.BOOTED", timeout=40000); await ready(page, "packs=find&p=pfx2")
+            await page.fill("#pkQ", "notochord"); await page.wait_for_timeout(150); await page.click("[data-s='c:E05.02.01']"); await page.click("[data-s='q:E05.02.01']"); await page.fill("#pkQ", ""); await page.click("[data-s='s:sc-E05.02.01']")
+            m = await page.evaluate("({i:pkGet('pfx2').items,q:pkGet('pfx2').q.length,f:document.querySelector(\"[data-s='s:sc-E05.02.01']\").getAttribute('aria-checked')})"); ok("Find: search, pick a card, its questions and a scene" + at, m["i"] == ["c:E05.02.01", "s:sc-E05.02.01", "h"] and m["q"] == 5 and m["f"] == "true", m)
+            await page.focus("[data-s='c:E05.01.01']"); await page.keyboard.press("Space"); await page.keyboard.press("Space"); fo = await page.evaluate("(document.activeElement.dataset||{}).s"); ok("Find: picking keeps the focus" + at, fo == "c:E05.01.01", fo)
+            await page.evaluate("location.hash='#packs=arrange&p=pfx2'"); await ready(page, "packs=arrange&p=pfx2"); await page.click("[data-pk=unfold][data-s='c:E05.02.01']"); await page.click("[data-pk=down]"); m = await page.evaluate("({i:pkGet('pfx2').items,f:document.activeElement.dataset.fk,s:document.querySelector('#pkSay').textContent})"); ok("Arrange: Move down moves it, keeps focus" + at, m["i"][:2] == ["s:sc-E05.02.01", "c:E05.02.01"] and m["f"] in ("pk-down", "pk-up"), m)
+            g = await page.evaluate("(()=>{const r=document.querySelector('[data-pkdrag=\"0\"]').getBoundingClientRect(),z=document.querySelectorAll('#pkAl>li')[1].getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,z.bottom-6]})()"); await page.mouse.move(g[0], g[1]); await page.mouse.down(); await page.mouse.move(g[0], g[2], steps=5); await page.mouse.up(); m = await page.evaluate("pkGet('pfx2').items"); ok("Arrange: dragging moves it back" + at, m[:2] == ["c:E05.02.01", "s:sc-E05.02.01"], m)
+            if touch:   # turning the device keeps the picks, the open item and half-typed words
+                await page.click("[data-pk=form][data-v=l]"); await page.fill("#pkLu", "https://exam"); i0 = await page.evaluate("JSON.stringify(pkGet('pfx2').items)+PK.open")
+                await page.set_viewport_size({"width": h, "height": w}); await page.wait_for_timeout(500); m = await page.evaluate("({u:(document.querySelector('#pkLu')||{}).value,i:JSON.stringify(pkGet('pfx2').items)+PK.open,t:!!document.querySelector('.pk-tools'),bad:layoutAudit().map(i=>i.kind+': '+i.what)})")
+                ok("turning keeps the picks, the open item and typed words" + at, m["u"] == "https://exam" and m["i"] == i0 and m["t"] and not m["bad"], m)
+                await page.set_viewport_size({"width": w, "height": h}); await page.wait_for_timeout(500); await page.click("[data-pk=form][data-v=l]")
+            await page.focus("#pkDu"); await page.keyboard.type("11112099"); m = await page.evaluate("({d:pkGet('pfx2').due,f:document.activeElement.id})"); ok("Arrange: the due date can be typed" + at, m["d"] == "2099-11-11" and m["f"] == "pkDu", m)
+            await page.fill("#pkDu", "2099-03-15")
+            await page.fill("#pkTi", "Test <b>pack</b>"); await page.evaluate("location.hash='#packs=share&p=pfx2'"); await ready(page, "packs=share&p=pfx2"); await page.wait_for_function("!!document.querySelector('#pkQr svg')", timeout=20000)
+            await page.click("[data-pk=wa]"); await page.click("[data-pk=opt][data-v=r]"); m = await page.evaluate("({u:window.PK_LAST_URL,o:pkGet('pfx2').o.r,c:document.querySelector('[data-pk=opt][data-v=r]').getAttribute('aria-checked'),x:pkRead(pkOut(pkGet('pfx2')).code)})")
+            ok("Share: QR drawn, WhatsApp text holds the message and link, a switch changes the link" + at, m["u"].startswith("https://wa.me/?text=Test%20%3Cb%3E") and "%23pack%3D1." in m["u"] and m["o"] is False and m["c"] == "false" and m["x"]["ok"] and m["x"]["pack"]["title"] == "Test <b>pack</b>" and m["x"]["pack"]["o"]["r"] is False, m)
+            m0 = await page.input_value("#pkMs"); await page.fill("#pkMs", "Read this first."); s1 = await page.evaluate("[document.querySelector('#pkOwn').hidden,layoutAudit().length,pkGet('pfx2').msg]"); n = await page.evaluate("(()=>{const b=document.createElement('button');b.dataset.pk='copy';b.dataset.id='pfx2';const k=new Set(Object.keys(state.packs.list));pkClick(b,new Event('click'));const id=Object.keys(state.packs.list).find(x=>!k.has(x));return state.packs.list[id].msg})()")
+            await ready(page, "packs=share&p=pfx2"); await page.click("[data-pk=automsg]"); s2 = await page.evaluate("[document.querySelector('#pkOwn').hidden,document.querySelector('#pkMs').value,pkGet('pfx2').msg]")
+            ok("Share: an edited message says so, can go back to the automatic one, and is not copied to a new pack; no homework is promised" + at, s1 == [False, 0, "Read this first."] and n is None and s2 == [True, m0, None] and "omework" not in m0 and "question" not in m0, [s1, n, s2, m0])
+            await page.evaluate("location.hash='#packs'"); await ready(page, "packs"); await page.click("[data-pk=longest]"); await page.wait_for_function("ROUTE.view==='share' && window.PK_READY===ROUTE.raw", timeout=20000)
+            m = await page.evaluate("(()=>{const p=pkGet(ROUTE.p),o=pkOut(p),r=pkRead(o.code);return {len:o.len,max:CONFIG.packs.maxLink,n:r.ok&&r.pack.items.length,drop:r.drop}})()"); ok("the test pack reaches the longest allowed link" + at, 0 <= m["max"] - m["len"] <= 2 and m["n"] == 20 and not m["drop"], m)
+            own = [x for x in every if any(k in x for k in (codes["full"], codes["locked"], key, "pack=", "pk="))]   # no address of any request, this site's own files included, names a pack
+            out = [x for x in out if not x.startswith(("https://github.com/aaditya-verma/biology-studio/releases/", "https://release-assets.githubusercontent.com/"))]   # the video itself (GitHub sends it on to its file host), as everywhere in the app
+            ok("nothing leaves the device" + at, not out and not own and not posts, [out[:3], own[:3], posts[:3]])
+        except Exception as e:
+            ok("ran to the end" + at, False, str(e).split("\n")[0])
+        await ctx.close()
+    await asyncio.gather(*(one(*c) for c in PACK_SIZES))
 
 
 async def sfb_flows(browser, base, report):

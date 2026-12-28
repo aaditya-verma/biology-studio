@@ -53,7 +53,8 @@ function cmdSearchWire(){const q=$('#cmdq');if(!q)return;deskSay('');
 /* SFB: right after the first draw: words typed before the app listened open their results, as typing does */
 function cmdSearchLate(){if(BM.early){BM.q=BM.early;BM.early='';}   // the first draw clears it when the box has lost focus
   if(isDesk()&&BM.q.trim()&&!(ROUTE.name==='map'&&!ROUTE.ch))go('map');}
-function cmdSearchGo(){const q=$('#cmdq');if(q){q.focus();q.select();}}
+function cmdSearchGo(){if(pkLocked()){pkBlock();return;}   // CPA
+  const q=$('#cmdq');if(q){q.focus();q.select();}}
 
 /* ---------- sidebar: collapsed or labelled, remembered on this device (localStorage, never in state — A1) ---------- */
 function sideFoldSet(on){try{localStorage.setItem(CONFIG.keys.sideFold,on?'1':'0');}catch(_){}

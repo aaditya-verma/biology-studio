@@ -6,11 +6,11 @@ const CONFIG={
   idb:{name:'biostudio',ver:1,stores:['state','answers','files']},   // D-019; add stores only (A1)
   saveDelayMs:400,                            // debounce between a change and the write
   saveLogMax:20,
-  keys:{theme:'biostudio.theme',slog:'biostudio.savelog',flags:'biostudio.flags',stash:'biostudio.stash',dockFold:'biostudio.dockfold',desk:'biostudio.desk',sideFold:'biostudio.sidefold',dbgOpen:'biostudio.dbgopen',vwDock:'biostudio.vwdock'},   // dockFold (D-087): Back dock folded on this device · sideFold (DL2, D-140): desktop sidebar collapsed on this device · dbgOpen (SFB): debug box unfolded on this device · vwDock (FVC): the 3D viewer's dock folded on this device
+  keys:{theme:'biostudio.theme',slog:'biostudio.savelog',flags:'biostudio.flags',stash:'biostudio.stash',dockFold:'biostudio.dockfold',desk:'biostudio.desk',sideFold:'biostudio.sidefold',dbgOpen:'biostudio.dbgopen',pack:'biostudio.pack',vwDock:'biostudio.vwdock'},   // dockFold (D-087): Back dock folded on this device · sideFold (DL2, D-140): desktop sidebar collapsed on this device · dbgOpen (SFB): debug box unfolded on this device · vwDock (FVC): the 3D viewer's dock folded on this device
   nav:['today','cards','map','scene','res','settings'],   // EDIT: order of the main nav (SR1, D-098: Resources before Settings — in the More sheet on phone portrait)
   navBar:['today','cards','map','scene'],     // EDIT (U2, D-077): the phone-portrait floating bar = these 4 + More; every other item goes in the More sheet
   navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
-  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore','ep','board'],   // first key of the hash; see src/js/05-router.js
+  routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore','ep','board','pack','packs'],   // first key of the hash; see src/js/05-router.js
   home:'today',
   nav2:{tipMs:1500,tipShowMs:6000,room:{gap:8,min:150,seen:.4},dayRows:5,tapPx:8,tapMs:600,dblMs:320,jumps:4,steps:5,restoreMs:2500,restoreMaxMs:15000,settleFrames:12,indexUrl:'content/structure-index.json'},   // EDIT (GAN): how long Back keeps looking for your place while the page draws · frames it must hold · the structure index (tools/index)
   mapv:{tile:{big:24,wide:13},lastWeek:8},   // EDIT (K5, D-114): Mosaic tile sizes by concept count (≥ big → 2×2, ≥ wide → 2×1); River weeks 1–lastWeek, then Fetal
@@ -24,7 +24,8 @@ const CONFIG={
     fill:['today','cards','map','concept','x','explore','scene','card','lessons','lesson','settings','board']},
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
-  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look','dock','nav'],
+  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look','packs','dock','nav'],
+  navPacks:'packs',                           // EDIT (CPA): nav item added once #packs has been opened on this device (not in testing mode — its nav is full)
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
   look:{   // EDIT (LAT, RULES C13 "Look and act together"): shares of the free height
@@ -113,6 +114,18 @@ const CONFIG={
     dir:'content/E/boards/',
     list:['E06'],                             // boards that exist (testing mode opens all of them)
     live:[]                                   // boards learners see = status shipped (tools/board-check compares the two); any other chapter opens as before (C1)
+  },
+  // EDIT (CPA; docs/pack-spec.md): class packs. A lower limit here never breaks a link already sent: the reader's own cap is readMax
+  packs:{
+    homework:false,                           // EDIT: Part 2 turns it on with the homework run (shows its switch on Share)
+    live:false,                               // EDIT: true = learners can open packs (testing mode always can). Part 2 (homework run) turns it on
+    base:'https://aaditya-verma.github.io/biology-studio/', format:1,
+    title:80, note:400, items:20, links:3, questions:10, url:300, label:60, mid:200, msg:600,   // characters / counts per pack
+    maxLink:1800, qrMax:900, readMax:4096, scan:200,   // longest link made · longest link drawn as a QR code · longest code read · entries looked at in one list
+    min:{card:2,scene:1,video:3,questionS:40},         // minutes a card / scene takes, a video whose length is unknown, seconds a question
+    keep:12, keepDays:60, dayOpts:30, soonMax:8, showLink:64,   // packs remembered on a student's device · for how long · most start days listed · most "Coming" rows · characters of the link shown
+    qrLib:'lib/qrcode-generator-1.4.4/qrcode.js',
+    fixture:'tools/layout-check/fixtures/packs.json'   // ?test=1&fixture=pack
   },
   // EDIT (L2): Today plans (IB01; design plan §4.1) — On the go ≤ 5 min · Study 15–30 min
   today:{goPrompts:8,promptS:15,checkS:120,goMax:5,studyMin:15,studyMax:30},   // checkS = the estimate for one Check
