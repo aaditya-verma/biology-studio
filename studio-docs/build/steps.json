@@ -5663,8 +5663,8 @@
     "T38 is passed (owner, 28 Dec 2026): scenes approved as they are. Finals can start once the final voice, G-Art and G-Sci are in (D-177: no longer after S1E07R)",
     "DONE (28 Dec 2026, S1E08 builder port, D-173): the body and clay builders are in tools/look-dev on main. Batch K1 waited for this one and can go",
     "DONE (28 Dec 2026, SSC): \"≈\" falls back to Inter in overlay.py; the font must be in Studio home apps\\fonts",
-    "render.json (G-Art, 28 Dec 2026): add S10 (build pot, views wide, soft, firm; example in Studio home handoff\\S1E08V\\port\\testcopy.py). S10 is three still pictures with cuts, but shots.json says the tool presses the pot: accept the cuts or add a short press move before the animatic is locked. SS6 day 21 place 0.404 → 0.394 as in the approved still. Keep S09 out of the short camera",
-    "Before the finals batch: one Cycles frame each of S01 (day 56), the SS6 line-up, S11 and S10 beside the approved stills; the port was tested in Eevee only (G-Eng, G-Art). Judge light, pale rim and gloss on Cycles frames: drafts are flatter and 3 to 8 % darker. Label points can hop while a body turns (S08: head, trunk): fix before a turning shot labels one",
+    "DONE (29 Dec 2026, cuts accepted, S1E08R): render.json (G-Art, 28 Dec 2026): add S10 (build pot, views wide, soft, firm; example in Studio home handoff\\S1E08V\\port\\testcopy.py). S10 is three still pictures with cuts, but shots.json says the tool presses the pot: accept the cuts or add a short press move before the animatic is locked. SS6 day 21 place 0.404 → 0.394 as in the approved still. Keep S09 out of the short camera",
+    "DONE (29 Dec 2026: 57 Cycles frames of 19 shots; G-Art, G-Sci, G-Eng pass, 0 MUST): Before the finals batch: one Cycles frame each of S01 (day 56), the SS6 line-up, S11 and S10 beside the approved stills; the port was tested in Eevee only (G-Eng, G-Art). Judge light, pale rim and gloss on Cycles frames: drafts are flatter and 3 to 8 % darker. Label points can hop while a body turns (S08: head, trunk): fix before a turning shot labels one",
     "Tentative: final voice (Mary) → timings → stills gate → queue Short, then General → mix, captions, overlay, renditions → sign → publish",
     "Lower est.days as nights finish: the tracker counts them from today",
     "GPU runner, 27 to 28 Dec 2026: Eevee drafts of all 18 shots are in Studio home renders\\queue\\S1E08 (General 12, Short 6; about 21 min). Drafts are not evidence for look or colour"
@@ -5672,7 +5672,7 @@
    "inputs": [],
    "uses": ["gpu"],
    "est": {"chats": 2, "days": 3},
-   "runs": [{"chat": "Bio · Build · S1E08 render", "by": "Aaditya", "start": "2026-12-29 00:39", "outcome": "partial", "note": "open run; route A (Claude Code desktop, fresh clean clone repo\\bio-s1e08r, pre-commit hook on; GPU lane, no lock, away mode); final voice, timings, test frames, gates, then finals"}],
+   "runs": [{"chat": "Bio · Build · S1E08 render", "by": "Aaditya", "start": "2026-12-29 00:39", "end": "2026-12-29 01:11", "outcome": "partial", "note": "closed so that the GPU runner renders the 19 finals (Short, then General); route A (Claude Code desktop, fresh clean clone repo\\bio-s1e08r, pre-commit hook on; GPU lane, no lock, away mode); final voice, timings, test frames, gates, then finals"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {

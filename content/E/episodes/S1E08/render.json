@@ -458,6 +458,46 @@
     }
    ]
   },
+  "S10": {
+   "build": "pot",
+   "note": "three still pictures with cuts (accepted, T38): before the press, soft clay dents, firmer clay barely marks",
+   "overlay": {
+    "tag": "Not to scale",
+    "why": "shots.json; no day, no size bar"
+   },
+   "segs": [
+    {
+     "f": [
+      0.0,
+      0.417
+     ],
+     "view": "wide",
+     "cam_lesson": {
+      "fill": 0.5
+     }
+    },
+    {
+     "f": [
+      0.417,
+      0.748
+     ],
+     "view": "soft",
+     "cam_lesson": {
+      "fill": 0.5
+     }
+    },
+    {
+     "f": [
+      0.748,
+      1
+     ],
+     "view": "firm",
+     "cam_lesson": {
+      "fill": 0.5
+     }
+    }
+   ]
+  },
   "S11": {
    "build": "body",
    "segs": [
@@ -535,7 +575,7 @@
     {
      "f": [
       0.0,
-      0.397
+      0.407
      ],
      "scene": "sc-E06.00.01",
      "day": 28,
@@ -562,7 +602,7 @@
     },
     {
      "f": [
-      0.397,
+      0.407,
       1
      ],
      "scene": "sc-E06.00.01",
@@ -697,7 +737,7 @@
     {
      "f": [
       0.0,
-      0.357
+      0.339
      ],
      "scene": "sc-E06.00.01",
      "day": 28,
@@ -716,7 +756,7 @@
     },
     {
      "f": [
-      0.357,
+      0.339,
       1
      ],
      "scene": "sc-E06.00.01",
@@ -742,7 +782,7 @@
     {
      "f": [
       0.0,
-      0.5
+      0.589
      ],
      "scene": "sc-E06.00.01",
      "day": 56,
@@ -761,7 +801,7 @@
     },
     {
      "f": [
-      0.5,
+      0.589,
       1
      ],
      "scene": "sc-E06.00.01",
@@ -787,7 +827,7 @@
     {
      "f": [
       0.0,
-      0.309
+      0.308
      ],
      "build": "ruler",
      "day": 56,
@@ -800,7 +840,7 @@
     },
     {
      "f": [
-      0.309,
+      0.308,
       0.473
      ],
      "scene": "sc-E06.00.01",
@@ -840,7 +880,7 @@
      "bodies": [
       [
        21,
-       0.404
+       0.394
       ],
       [
        28,
