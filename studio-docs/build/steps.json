@@ -5973,7 +5973,7 @@
    "todo": [
     "Owner check T42: both rough cuts on the phone (links in the owner test checklist)",
     "DONE (28 Dec 2026): 3D builder mesoderm in tools/look-dev (README §7, D-172); all 21 drafts by the GPU runner; animatic with scratch voice, ring, labels, arm; the G-Art notes of the builder port. Files, commands, open points: Studio home handoff\\s1e11v\\README.md",
-    "After this commit the runner makes the 21 drafts once more: the builder now has one outline rule and no white line in the split plate (S07, SS3). That code has not run in Blender yet: look at S07, SS3, S13 and S14 first",
+    "After this commit the runner makes the 21 drafts once more: the builder now has one outline rule and no white line in the split plate (S07, SS3). Seen on new frames of S07 and of the Short, 28 Dec 2026 (by the maker, no gate): no white line before the gaps open, SS5 has its outline; in SS3 and SS6 the outline still nearly fills the thin sheet at the old camera size",
     "The row stays at owner check until those drafts exist: the runner skips a step that is done. S1E11R does not wait for that",
     "Framing and timing are changed in the 2D edit only. The same changes for render.json are ready, not applied (owner: this chat does not touch it): Studio home handoff\\s1e11v\\proposed\\"
    ],
