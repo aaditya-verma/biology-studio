@@ -341,9 +341,10 @@ html.dev-d .today{grid-template-columns:repeat(3,minmax(0,1fr))}
 .td-hero .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5em),1fr))}   /* G-Art r1 (U3a): 3 across, wrapping at big text instead of running together */
 .snap{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin:-3px calc(-5px + max(0px,var(--r-card) - var(--pad))) 0 -5px;padding:5px 5px 6px;scroll-padding-inline:5px}   /* U3 fix: overflow clips at .snap's own border-box edge, which on phone (pad 14/12px) sits inside the card's 20px corner radius — a scrolled-to-the-end peek card's hard edge then visually crossed the rounded corner ("border overlap"). A right margin (not padding — padding doesn't move the clip edge) pulls .snap's own edge in by the radius/pad deficit so the clip lands clear of the curve; tp/tl/d already have pad >= r-card, so margin there is unchanged */
 .snap>.nu-card{scroll-snap-align:start}
-.nu-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:min(46vw,170px);flex:0 0 auto;min-height:var(--tap);padding:10px;border:0;border-radius:var(--r-in);background:var(--L2);text-align:left;cursor:pointer;color:var(--ink)}
+.nu-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:max(min(46vw,170px),min(80vw,86%,10rem));flex:0 0 auto;min-height:var(--tap);padding:10px;border:0;border-radius:var(--r-in);background:var(--L2);text-align:left;cursor:pointer;color:var(--ink)}
 .nu-card:hover{background:var(--L3)}
 .nu-card .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--fs-sm)}
+html:not(.dev-d) .nu-card .nm{overflow-wrap:anywhere}   /* the tile is capped to its row: a very long word breaks instead of running out */
 .nu-card .id{font:var(--fs-xs) var(--mono);color:var(--muted)}
 .stat{display:flex;flex-direction:column} .stat b{font-size:1.75rem;line-height:1.1}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:var(--gap)}
