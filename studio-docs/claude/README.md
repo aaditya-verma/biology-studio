@@ -97,7 +97,7 @@ An engine that takes a book or a biology topic, indexes it, maps its concepts, c
 - **Confidence marks:** ✔✔ book + Tier 1 agree · ✔ book only · ⚑ disagree (logged) · ✚ beyond the book · ≈ blocks final · ⓘ how the app works (guide cards only, `APP <screen>` cite, D-050).
 - **Review gates:** G-Sci · G-Learn · G-Story · G-Art · G-Eng · G-A11y · G-Owner (playbook §2).
 - **Decision:** `D-001`… · **Owner check:** `T1`, `T1b`… · **Build step:** `M0, R0, M1, M1b, H1, I1, K1, X1, A0, V1, S1, W1, C1, P1, R1, L1` (W = progress map, D-040).
-- **Progress-map step ids** (`build/steps.json`): the build steps above · `X1.<ch>` research per chapter (`X1.07`) · `GATE` use gate · `D1` `G1` after the gate · `IB<nn>` parked backlog idea = backlog item number (`IB01`) · Ideation rows `PB` playbook · `UR` usage rule · `QB` quality bar · `DR` device rule. **Owner input:** `<step>.q<n>` (`C1.q1`).
+- **Progress-map step ids** (`build/steps.json`): the build steps above · `X1.<ch>` research per chapter (`X1.07`) · `GATE` use gate · `CK1`–`CK6` card batches K1 to K6 · `D1` `G1` after the gate · `IB<nn>` parked backlog idea = backlog item number (`IB01`) · Ideation rows `PB` playbook · `UR` usage rule · `QB` quality bar · `DR` device rule. **Owner input:** `<step>.q<n>` (`C1.q1`).
 - **Chat name:** `Bio · <Type> · <Step or id>` — types: Ideation · Research · Build · Content · Episode · Review · Fix.
 - **Debug areas:** `map · viewer · sync · audio · player · deck · studio · tracker · layout` (`?debug=map,viewer`); add new areas here. The explorer artifact uses `#debug` (artifact links are plain `#name`: `#c-E05-01-02`, `#x-layer-day`). Tool log tags: `[map]` `[pdf] [tree] [terms] [xrefs] [timeline]`.
 
