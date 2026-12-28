@@ -1,6 +1,6 @@
 # S1E11 Mesoderm strips — storyboard + shot list
 
-*(Purpose: what each shot shows, with cameras, labels, tags, what is not covered, and where Lesson lines go. Created: 22 Dec 2026 · Bio · Episode · S1E11 script (S1E11P). Data: `content/E/episodes/S1E11/shots.json`; slots: `tools/episode/s1e11_data.py`.)*
+*(Purpose: what each shot shows, with cameras, labels, tags, what is not covered, and where Lesson lines go. Created: 22 Dec 2026 · Bio · Episode · S1E11 script (S1E11P). Data: `content/E/episodes/S1E11/shots.json`; slots: `tools/episode/s1e11_data.py`. Updated: 28 Dec 2026 · Bio · Build · S1E11 scenes (what the rough cut changed).)*
 
 ## What the scenes cover
 
@@ -232,8 +232,16 @@ Primer: 17.6 s, with a 2 s hold at the end.
 - **N10** — Closed (s1-consistency C03, 24 Dec 2026): day 28 = CS12, ≈ 5 mm, as both scenes stamp it.
 - **N9** — NOT COVERED by V5a or V5c, Lesson only: the somite as a ball that becomes a hollow ring (E06.02.04 f1), and the loose somitomeres of the head (E06.02.02 f1–f2). Ask V5c whether they are cheap to add; if not, the Lesson says them over a held picture. Step: V5c or S1E11M.
 
+## Changed in the rough cut (28 Dec 2026, gates passed)
+
+- **S02**: label "Trunk slice" until "Paraxial". **S13**: label "Somite" on the right-hand block until "let go".
+- **S11**: day 20 holds until "Then"; the first pair is ringed; days 20 to 24 run on "about three pairs a day, from head to tail". Back views: the day stamp follows the pairs drawn.
+- **S15**: opens on the filled arm; the slice comes at "came from"; the last arm carries "From thick strip" and "From thin strip" (also SS6). **SS5**: "From a somite".
+- **SS2**: the slice comes at "Each", all three strips lit first, then one by one. **SS4**: day 24 is reached early, then holds.
+
 ## Left out on purpose (for the description)
 
+- Neural crest cells at day 30. The day 24 to 30 slice is drawn flat: no side folds, no gut tube.
 - The total number of somite pairs. No scene reaches it (the last one stops at 34–35 pairs), and the number has two answers (⚑ D-039 a). It has a place in the Lesson, slot M8.
 - The names parietal, visceral, sclerotome, dermomyotome, dermatome and somitomere: Lesson words.
 - The neural tube is seen but called "the future spinal cord". The notochord is seen, not named.
