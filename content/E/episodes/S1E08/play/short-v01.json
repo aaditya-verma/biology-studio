@@ -1,0 +1,93 @@
+{
+ "spec": 1,
+ "episode": "S1E08",
+ "title": "Weeks 3 to 8",
+ "cut": "short",
+ "version": "01",
+ "fixture": false,
+ "question": "Why do most major birth defects begin in those six?",
+ "frame": "9:16",
+ "duration": 52.69,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 6.054,
+   "text": "Six early weeks. Why do most major birth defects begin in those six?",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 7.054,
+   "end": 14.374,
+   "text": "Here is the end of week three, counted from fertilization: a flat disc, two to three millimetres long.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 15.374,
+   "end": 23.367,
+   "text": "A week later it has curved. One more week, and it curls tighter, with buds for the limbs.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 24.367,
+   "end": 32.414,
+   "text": "By the end of week eight, it is about three centimetres long, and the main organ systems are there.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 33.914,
+   "end": 39.371,
+   "text": "But weeks three and four often pass before a woman knows she is pregnant.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 40.871,
+   "end": 47.647,
+   "text": "So why those six weeks? Organs are being built, and the embryo is most sensitive then.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 49.647,
+   "end": 51.69,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": {
+  "host": "github-release",
+  "tag": "media-S1E08-short-v01",
+  "rungs": [
+   {
+    "rung": "720x1280",
+    "file": "short-v01-720x1280.mp4",
+    "bytes": 1406806,
+    "sha256": "6b1bacd6cbecdf878761ca3897d7895e3ece3d158dd31f59d0c7b999007214ee",
+    "size": [
+     720,
+     1280
+    ]
+   }
+  ]
+ },
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": "5518d6bbbff767f5406599f9b42fb28737fa29633e8715f9702877d5061e23cd"
+}

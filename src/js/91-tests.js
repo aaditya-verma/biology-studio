@@ -379,8 +379,9 @@ function appTests(){
   // S1E03L (D-153): Up next in release order, the end card, the best Watch it link
   { const keepW=PL.watch,keepM=PL.cardMap,keepS=JSON.stringify(state.settings),box=document.createElement('div'),A={ep:'S1E01',title:'Gastrulation',cuts:['lesson','general','short']},B={ep:'S1E03',title:'Noto <b>',cuts:['general','short']},Z={ep:'S1E05',title:'Later',cuts:['short']};
     const end=(p,L,bad)=>{const r=plEndHtml({cards:{core:['E05.02.01']},...p},L,bad);box.innerHTML=r.html;return [...box.querySelectorAll('a')].map(a=>a.getAttribute('href')).join();};
-    try{const O=CONFIG.player.order;t('up next: release order (01 → 03 → 05 → 02 → 04 → 06), every episode in it once',O.join()==='S1E01,S1E03,S1E05,S1E02,S1E04,S1E06'&&CONFIG.player.eps.every(e=>O.filter(x=>x===e).length===1));
+    try{const O=CONFIG.player.order;t('up next: release order (01 → 03 → 05 → 02 → 04 → 06, then 07 to 19 by number), every episode in it once',O.join()===['01','03','05','02','04','06','07','08','09',...Array.from({length:10},(_,i)=>String(i+10))].map(n=>'S1E'+n).join()&&CONFIG.player.eps.every(e=>O.filter(x=>x===e).length===1));
       t('up next: the next published episode; an unpublished one is skipped; none after the newest',plNextEp('S1E01',[A,B]).ep==='S1E03'&&plNextEp('S1E01',[A,Z]).ep==='S1E05'&&plNextEp('S1E03',[A,B])===null&&plNextEp('S1E99',[A,B])===null);
+      {const W=CONFIG.player.eps.map(ep=>({ep,title:ep,cuts:['general']})),seen=[];for(let e=O[0];e&&seen.length<=W.length;e=(plNextEp(e,W)||{}).ep)seen.push(e);t('up next: from the first episode you reach every published one, once each',seen.slice().sort().join()===CONFIG.player.eps.slice().sort().join(),seen.join());}
       state.settings.level='mbbs';t('up next: same cut if it has one, else your Level’s, else the General',plCutFor(B.cuts,'short')==='short'&&plCutFor(A.cuts,'nope')==='lesson'&&plCutFor(B.cuts,'lesson')==='general'&&plCutFor(Z.cuts,'general')==='short');
       t('end card: a long cut → Up next + its core card; titles escaped',end({episode:'S1E01',cut:'general'},[A,B])==='#ep=S1E03&cut=general,#card=E05.02.01'&&/Up next: Noto <b>/.test(box.querySelector('h2').textContent)&&!box.querySelector('b'),box.innerHTML.slice(0,200));
       t('end card: a Short → the full episode first, then Up next',end({episode:'S1E01',cut:'short',cards:{}},[A,B])==='#ep=S1E01&cut=lesson,#ep=S1E03&cut=short');
@@ -394,6 +395,7 @@ function appTests(){
        }finally{d.remove();hid.forEach(e=>{e.id=e.dataset.tid;delete e.dataset.tid;});ROUTE.name=rt;Object.keys(PL).forEach(k=>{PL[k]=keep[k];});}}
       t('route: &at=end is testing only',FLAGS.test?hashOf(parseHash('#ep=S1E03&cut=short&at=end'))==='ep=S1E03&cut=short&at=end':true);
     }finally{PL.watch=keepW;PL.cardMap=keepM;state.settings=JSON.parse(keepS);} }
+  { const P=(...c)=>({primer:{start:10.3,parts:c.map(card=>({card}))}});t('watch it: a card that is every one of the parts opens at the parts; one part of several, or no parts, does not',plAllParts(P('a','a','a'),'a')&&!plAllParts(P('a','b'),'a')&&!plAllParts(P(),'a')&&!plAllParts({primer:null},'a')); }
   // SFB: each version keeps its own place; a "Meet the parts" link starts at the parts; names, never ids; the debug strip has its own room
   { const L={episode:'S1E01',cut:'lesson',version:'01',duration:60,ideas:[{id:'S1E01.L.i01',start:0},{id:'S1E01.L.i02',start:20}]},G={...L,cut:'general',ideas:[{id:'S1E01.G.i01',start:0}]};
     const sv={...plNewEp(),cut:'general',idea:'S1E01.G.i01',at:{lesson:{idea:'S1E01.L.i02',t:25,v:'01'},general:{idea:'S1E01.G.i01',t:3,v:'01'}}};

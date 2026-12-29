@@ -106,12 +106,12 @@ SCREENS = {
     # L3 episode player (D-127) on the testing-only fixtures (?fixture=player: script.json times, a fake media clock — never real video); last, one reload
     "player-lesson": "ep=S1E01&cut=lesson&t=60", "player-lesson-pause": "ep=S1E01&cut=lesson&idea=i03&at=panel",
     "player-check": "ep=S1E01&cut=lesson&at=check", "player-short": "ep=S1E01&cut=short&t=20", "player-general": "ep=S1E01&cut=general&t=14",
-    # S1E03L: S1E03's three-option Check; the end card (Up next · a Short's full episode)
-    "player-check-mcq": "ep=S1E03&cut=general&at=check", "player-end": "ep=S1E01&cut=general&at=end", "player-end-short": "ep=S1E03&cut=short&at=end",
+    # S1E03L: S1E03's three-option Check; the end card (Up next · a Short's full episode · S1E08L: the newest episode, no Up next)
+    "player-check-mcq": "ep=S1E03&cut=general&at=check", "player-end": "ep=S1E01&cut=general&at=end", "player-end-short": "ep=S1E03&cut=short&at=end", "player-end-newest": "ep=S1E08&cut=general&at=end",
     # WEN: the Watch entry with every cut published (the fixtures); today + cards above show what is published now
     "today-watch": "today", "cards-watch": "cards",
 }
-PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general", "player-check-mcq", "player-end", "player-end-short")
+PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general", "player-check-mcq", "player-end", "player-end-short", "player-end-newest")
 WATCH_SCREENS = ("today-watch", "cards-watch")   # in every full run since DL2 (CI limit 120 min)
 REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
 
@@ -1103,9 +1103,9 @@ async def player_flows(browser, base, report):
     await page.evaluate("plEnd(false);plEnd(true);window.PL_READY='';location.hash='#ep=S1E03&cut=general&t=0'"); await page.wait_for_function("window.PL_READY==='ep=S1E03&cut=general&t=0'", timeout=15000); await page.wait_for_timeout(1900)
     s = await page.evaluate(pos); ok("a reopened video never shows the old end card", not s["on"], s)
     await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#today"); await page.wait_for_function("window.PL_WATCH===true", timeout=30000)
-    got = await page.evaluate("""plCardMap().then(m=>{const k=state.settings.level,o={};for(const L of ['mbbs','general']){state.settings.level=L;for(const id of Object.keys(m).sort())o[L+' '+id]=plWatchFor(id).idea;}state.settings.level=k;return o;})""")
-    want = {"mbbs E05.01.01": "S1E01.L.i01", "mbbs E05.01.02": "S1E01.L.i02", "mbbs E05.01.03": "S1E01.L.i03", "mbbs E05.01.04": "S1E01.L.i04", "mbbs E05.02.01": "S1E03.G.i02",
-            "general E05.01.02": "S1E01.G.i01", "general E05.01.03": "S1E01.G.i02", "general E05.01.04": "S1E01.G.i03", "general E05.02.01": "S1E03.G.i02"}   # EDIT: when an episode or CONFIG.player.teaches changes
+    got = await page.evaluate("""plCardMap().then(m=>{const k=state.settings.level,o={};for(const L of ['mbbs','general']){state.settings.level=L;for(const id of Object.keys(m).sort()){const w=plWatchFor(id);o[L+' '+id]=w.idea+(w.t?' at '+w.t:'');}}state.settings.level=k;return o;})""")
+    want = {"mbbs E05.01.01": "S1E01.L.i01", "mbbs E05.01.02": "S1E01.L.i02", "mbbs E05.01.03": "S1E01.L.i03", "mbbs E05.01.04": "S1E01.L.i04", "mbbs E05.02.01": "S1E03.G.i02", "mbbs E06.00.01": "S1E08.G.i03", "mbbs E00.01.04": "S1E08.G.i01 at 10.4",
+            "general E05.01.01": "S1E01.G.i01 at 9.5", "general E05.01.02": "S1E01.G.i01", "general E05.01.03": "S1E01.G.i02", "general E05.01.04": "S1E01.G.i03", "general E05.02.01": "S1E03.G.i02", "general E06.00.01": "S1E08.G.i03", "general E00.01.04": "S1E08.G.i01 at 10.4"}   # EDIT: when an episode or CONFIG.player.teaches changes
     ok("Watch it opens the idea that teaches the card, per Level", all(got.get(k) == v for k, v in want.items()), got)
     await ctx.close()
 

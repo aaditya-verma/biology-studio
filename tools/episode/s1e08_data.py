@@ -128,6 +128,7 @@ IDEAS = {"general": [
     dict(id="S1E08.G.i05", frm="G16", to="G20", objective="Say when most major birth defects begin.", check_by="G18", title="Back to our question"),
 ]}
 RETIRED, SHOTS_RETIRED = [], []
+PANEL_Q = {"general": "Why do most major birth defects begin in the same six weeks?"}   # EDIT: the pause panel's question; the spoken one ("Why then?") has no noun of its own (app text only, play_pack.py; S1E08L)
 VCHECKS = {
   "G18": {"kind": "mcq", "card": "E06.00.01", "q": "q1", "options": ["Weeks 1–2", "Weeks 3–8", "Last month"], "answer": 1,
           "panel": "When do most major birth defects begin?", "why": "Weeks 3 to 8 are when the organs form, so that is when most major defects arise."},

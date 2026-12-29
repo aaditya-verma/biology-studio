@@ -1,0 +1,79 @@
+{
+ "spec": 1,
+ "episode": "S1E08",
+ "title": "Weeks 3 to 8",
+ "cut": "short",
+ "version": null,
+ "fixture": true,
+ "question": "Why do most major birth defects begin in those six?",
+ "frame": "9:16",
+ "duration": 52.2,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 5.5,
+   "text": "Six early weeks. Why do most major birth defects begin in those six?",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 6.5,
+   "end": 14.1,
+   "text": "Here is the end of week three, counted from fertilization: a flat disc, two to three millimetres long.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 15.0,
+   "end": 22.6,
+   "text": "A week later it has curved. One more week, and it curls tighter, with buds for the limbs.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 23.6,
+   "end": 31.6,
+   "text": "By the end of week eight, it is about three centimetres long, and the main organ systems are there.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 33.0,
+   "end": 38.9,
+   "text": "But weeks three and four often pass before a woman knows she is pregnant.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 40.4,
+   "end": 47.1,
+   "text": "So why those six weeks? Organs are being built, and the embryo is most sensitive then.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 49.1,
+   "end": 51.2,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

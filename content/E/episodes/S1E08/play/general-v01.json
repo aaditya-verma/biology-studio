@@ -1,0 +1,344 @@
+{
+ "spec": 1,
+ "episode": "S1E08",
+ "title": "Weeks 3 to 8",
+ "cut": "general",
+ "version": "01",
+ "fixture": false,
+ "question": "Why do most major birth defects begin in the same six weeks?",
+ "frame": "16:9",
+ "duration": 189.509,
+ "ideas": [
+  {
+   "id": "S1E08.G.i01",
+   "title": "Three thin layers",
+   "next_q": "What can they do?",
+   "objective": "Put the three layers in order, from top to bottom.",
+   "check_by": "E00.01.04",
+   "from": "G01",
+   "to": "G06",
+   "start": 0.0,
+   "pause_at": 41.37,
+   "end": 41.669
+  },
+  {
+   "id": "S1E08.G.i02",
+   "title": "Five weeks later",
+   "next_q": "Why is this the risky time?",
+   "objective": "Say what is being built in weeks 3 to 8.",
+   "check_by": "G19",
+   "from": "G07",
+   "to": "G10",
+   "start": 41.669,
+   "pause_at": 80.63,
+   "end": 80.792
+  },
+  {
+   "id": "S1E08.G.i03",
+   "title": "Wet clay",
+   "next_q": "And before week three?",
+   "objective": "Explain why the embryo is most sensitive while its organs form.",
+   "check_by": "G19",
+   "from": "G11",
+   "to": "G13",
+   "start": 80.792,
+   "pause_at": 115.43,
+   "end": 115.712
+  },
+  {
+   "id": "S1E08.G.i04",
+   "title": "The edges",
+   "next_q": "So why then?",
+   "objective": "Contrast serious harm before week 3 with the risk in weeks 3 and 4.",
+   "check_by": "E06.00.01",
+   "from": "G14",
+   "to": "G15",
+   "start": 115.712,
+   "pause_at": 135.55,
+   "end": 135.832
+  },
+  {
+   "id": "S1E08.G.i05",
+   "title": "Back to our question",
+   "next_q": "",
+   "objective": "Say when most major birth defects begin.",
+   "check_by": "G18",
+   "from": "G16",
+   "to": "G20",
+   "start": 135.832,
+   "pause_at": null,
+   "end": 189.509
+  }
+ ],
+ "primer": {
+  "start": 10.324,
+  "end": 27.148,
+  "parts": [
+   {
+    "term": "ectoderm",
+    "card": "E00.01.04",
+    "line": "G03",
+    "start": 14.627
+   },
+   {
+    "term": "mesoderm",
+    "card": "E00.01.04",
+    "line": "G04",
+    "start": 18.246
+   },
+   {
+    "term": "endoderm",
+    "card": "E00.01.04",
+    "line": "G05",
+    "start": 21.748
+   }
+  ]
+ },
+ "checks": [
+  {
+   "line": "G18",
+   "kind": "mcq",
+   "prompt": "Quick check. When do most major birth defects begin: weeks one and two, weeks three to eight, or the last month?",
+   "options": [
+    "Weeks 1–2",
+    "Weeks 3–8",
+    "Last month"
+   ],
+   "answer": 1,
+   "why": "Weeks 3 to 8 are when the organs form, so that is when most major defects arise.",
+   "cite": "E06.00, E06.06 CC · E09.01",
+   "card": "E06.00.01",
+   "panel": "When do most major birth defects begin?",
+   "at": 158.319,
+   "reveal_at": 162.5,
+   "region": null
+  },
+  {
+   "line": "G19",
+   "kind": "mcq",
+   "prompt": "And why then? Is the embryo at its smallest, are its organs forming, or does it have no layers yet?",
+   "options": [
+    "At its smallest",
+    "Organs are forming",
+    "No layers yet"
+   ],
+   "answer": 1,
+   "why": "The organs are being built in those weeks, and the embryo is most sensitive while they form. It is smaller before week 3, and all three layers are there by the end of week 3.",
+   "cite": "E06.00, E06.06 CC · E09.01",
+   "card": "E06.00.01",
+   "panel": "Why are weeks 3 to 8 the most sensitive?",
+   "at": 176.107,
+   "reveal_at": 180.248,
+   "region": null
+  }
+ ],
+ "lines": [
+  {
+   "id": "G01",
+   "start": 0.0,
+   "end": 9.324,
+   "text": "Most major birth defects begin in the same six weeks, while the embryo measures about three centimetres or less. Why then?",
+   "idea": "S1E08.G.i01"
+  },
+  {
+   "id": "G02",
+   "start": 10.324,
+   "end": 14.327,
+   "text": "To answer that, meet three layers of cells.",
+   "idea": "S1E08.G.i01"
+  },
+  {
+   "id": "G03",
+   "start": 14.627,
+   "end": 17.946,
+   "text": "The ectoderm: the top layer.",
+   "idea": "S1E08.G.i01"
+  },
+  {
+   "id": "G04",
+   "start": 18.246,
+   "end": 21.448,
+   "text": "The mesoderm: the middle layer.",
+   "idea": "S1E08.G.i01"
+  },
+  {
+   "id": "G05",
+   "start": 21.748,
+   "end": 25.148,
+   "text": "The endoderm: the bottom layer.",
+   "idea": "S1E08.G.i01"
+  },
+  {
+   "id": "G06",
+   "start": 27.148,
+   "end": 40.169,
+   "text": "This is the end of week three, counting from fertilization. The embryo is a flat disc, two to three millimetres long. What can three thin layers do in the next five weeks?",
+   "idea": "S1E08.G.i01"
+  },
+  {
+   "id": "G07",
+   "start": 41.669,
+   "end": 47.658,
+   "text": "One week later, the body has curved, and small arm buds show.",
+   "idea": "S1E08.G.i02"
+  },
+  {
+   "id": "G08",
+   "start": 49.158,
+   "end": 55.474,
+   "text": "Another week, and it curls into a tighter C. Its arm buds now look like paddles.",
+   "idea": "S1E08.G.i02"
+  },
+  {
+   "id": "G09",
+   "start": 56.974,
+   "end": 65.734,
+   "text": "By the end of week eight, the face looks more human and the tail has gone. Crown to rump, it is about three centimetres.",
+   "idea": "S1E08.G.i02"
+  },
+  {
+   "id": "G10",
+   "start": 67.234,
+   "end": 79.292,
+   "text": "Inside, each layer has been building its own tissues and organs. The main organ systems are there. Weeks three to eight: the embryonic period.",
+   "idea": "S1E08.G.i02"
+  },
+  {
+   "id": "G11",
+   "start": 80.792,
+   "end": 93.221,
+   "text": "So why is this the risky time? Think of wet clay on a wheel. Press it while it takes shape, and that shape can change. Later, the same press does less.",
+   "idea": "S1E08.G.i03"
+  },
+  {
+   "id": "G12",
+   "start": 94.221,
+   "end": 102.269,
+   "text": "Unlike clay, an embryo shapes itself. But timing matters in the same way: its organs are taking shape now.",
+   "idea": "S1E08.G.i03"
+  },
+  {
+   "id": "G13",
+   "start": 103.269,
+   "end": 114.212,
+   "text": "Anything from outside that can cause a birth defect is called a teratogen. The embryo is most sensitive to teratogens in weeks three to eight.",
+   "idea": "S1E08.G.i03"
+  },
+  {
+   "id": "G14",
+   "start": 115.712,
+   "end": 123.654,
+   "text": "And before week three? If serious harm happens then, it usually ends the pregnancy, rather than causing a defect.",
+   "idea": "S1E08.G.i04"
+  },
+  {
+   "id": "G15",
+   "start": 125.154,
+   "end": 133.932,
+   "text": "Weeks three and four, the first of our six, are especially vulnerable. And they often pass before a woman knows she is pregnant.",
+   "idea": "S1E08.G.i04"
+  },
+  {
+   "id": "G16",
+   "start": 135.832,
+   "end": 143.411,
+   "text": "So, why then? Because the organs are being built, and the embryo is most sensitive while they form.",
+   "idea": "S1E08.G.i05"
+  },
+  {
+   "id": "G17",
+   "start": 144.411,
+   "end": 147.186,
+   "text": "Six weeks, out of about thirty-eight.",
+   "idea": "S1E08.G.i05"
+  },
+  {
+   "id": "G18",
+   "start": 148.386,
+   "end": 158.5,
+   "text": "Quick check. When do most major birth defects begin: weeks one and two, weeks three to eight, or the last month?",
+   "idea": "S1E08.G.i05"
+  },
+  {
+   "id": "G18a",
+   "start": 162.5,
+   "end": 165.47,
+   "text": "Weeks three to eight, the embryonic period.",
+   "idea": "S1E08.G.i05"
+  },
+  {
+   "id": "G19",
+   "start": 166.97,
+   "end": 176.248,
+   "text": "And why then? Is the embryo at its smallest, are its organs forming, or does it have no layers yet?",
+   "idea": "S1E08.G.i05"
+  },
+  {
+   "id": "G19a",
+   "start": 180.248,
+   "end": 182.161,
+   "text": "Its organs are forming.",
+   "idea": "S1E08.G.i05"
+  },
+  {
+   "id": "G20",
+   "start": 183.661,
+   "end": 188.709,
+   "text": "Next: how does part of the top layer start to become the brain?",
+   "idea": "S1E08.G.i05"
+  }
+ ],
+ "labels": [
+  {
+   "term": "ectoderm",
+   "t": 15.033
+  },
+  {
+   "term": "mesoderm",
+   "t": 18.6
+  },
+  {
+   "term": "endoderm",
+   "t": 22.133
+  },
+  {
+   "term": "arm bud",
+   "t": 46.5
+  },
+  {
+   "term": "arm bud",
+   "t": 53.3
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [
+   "E06.00.01"
+  ],
+  "support": [
+   "E00.01.04"
+  ]
+ },
+ "media": {
+  "host": "github-release",
+  "tag": "media-S1E08-general-v01",
+  "rungs": [
+   {
+    "rung": "720p",
+    "file": "general-v01-720p.mp4",
+    "bytes": 5346760,
+    "sha256": "d4df4021f719818707f7e77f93af8c93231136c0976ffb494188132bcb67245e",
+    "size": [
+     1280,
+     720
+    ]
+   }
+  ]
+ },
+ "captions": {
+  "vtt": "general-v01.vtt",
+  "burned": false
+ },
+ "chapters": "general-v01.chapters.vtt",
+ "manifest_sha": "af3c428b4f65db4b7b15a98480e7528ce1248a33ace23ab26da864972204910b"
+}

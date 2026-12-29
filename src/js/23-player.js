@@ -35,12 +35,14 @@ function plFile(ep,cut){const k=ep+'|'+cut;if(!PL.files[k])PL.files[k]=plIndex(e
 /* Watch it (cards): card id → [{ep, cut, idea, tier, core}] — an idea teaches its check_by card (a Check's line id → that Check's card); a primer part
    opens the video at the primer itself (SFB: its idea starts with the cold open). Best link (S1E03L, D-153): CONFIG.player.teaches wins over the Check's card; then the episode whose core card it is (in any cut), your Level's cut, a teaching idea before a
    primer part before the closing recap (tier 0 · 1 · 2) */
+/* S1E08L (G-Learn, D-167 b): every part of the primer comes from this one card, so the parts are what teaches it: the link skips the cold open */
+const plAllParts=(p,id)=>!!(p.primer&&p.primer.parts.length)&&p.primer.parts.every(q=>q.card===id);
 function plCardMap(){if(PL.cardMapP)return PL.cardMapP;
   PL.cardMapP=Promise.all(CONFIG.player.eps.map(ep=>plIndex(ep).then(ix=>Promise.all(Object.keys(ix.cuts||{}).map(c=>plFile(ep,c).catch(()=>null)))).catch(()=>[]))).then(all=>{
     const m={},T=CONFIG.player.teaches||{};const add=(id,o)=>{if(plCardId(id))(m[id]||(m[id]=[])).push(o);};
     for(const list of all)for(const p of list||[]){if(!p||!p.ideas||!p.ideas.length)continue;
       const pi=p.primer?p.ideas.find(d=>d.start<=p.primer.start+1e-3&&p.primer.start<(d.end||1e9)):null;
-      const core=id=>list.some(q=>q&&((q.cards||{}).core||[]).includes(id)),lk=(id,d,tier)=>add(id,{ep:p.episode,name:p.title||'',cut:p.cut,idea:d.id,tier,core:core(id),t:tier===1?Math.ceil(p.primer.start*10)/10:null}),last=p.ideas.length>1?p.ideas[p.ideas.length-1]:null;
+      const core=id=>list.some(q=>q&&((q.cards||{}).core||[]).includes(id)),lk=(id,d,tier)=>add(id,{ep:p.episode,name:p.title||'',cut:p.cut,idea:d.id,tier,core:core(id),t:tier===1||(d===pi&&plAllParts(p,id))?Math.ceil(p.primer.start*10)/10:null}),last=p.ideas.length>1?p.ideas[p.ideas.length-1]:null;
       p.ideas.forEach(d=>{const c=(p.checks||[]).find(x=>x.line===d.check_by);lk(d.id in T?T[d.id]:c?c.card:d.check_by,d,d===last?2:0);});
       if(p.primer&&pi)p.primer.parts.forEach(q=>lk(q.card,pi,1));}
     if(!all.some(l=>l&&l.length))PL.cardMapP=null;   // nothing loaded (offline?) → try again next time
