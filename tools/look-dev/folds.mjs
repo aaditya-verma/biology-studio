@@ -4,7 +4,7 @@
 //   node tools/look-dev/folds.mjs --write [fold wall]                 accept the present shapes: the look ids of the shots that use them change
 //   --dry-run (with --write: only say what would change) · --debug
 // Kinds: fold = sc-E06.03.01, the midline cut, days 18-35, points [x, z] · wall = sc-E07.01.01, the trunk slice, days 18-28, points [y, z]. shapes.mjs "trunk" (S1E11) is a kind of its own: not touched here.
-// Units 0.1 mm; x + head, y + left, z + back. The app files are only read. What is added to the app's shapes: EVEN, GROW, WELD, TIP, TUCK and the yolk sac's neck and fade (below).
+// Units 0.1 mm; x + head, y + left, z + back. The app files are only read. What is added to the app's shapes: EVEN, GROW, WELD, TIP, APART, SOFT, TUCK and the yolk sac's neck and fade (below).
 import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HERE, '../..');
@@ -62,6 +62,42 @@ function turn(all, d) {
     : q.id === 'yolk-wall' || q.id === 'stalk' ? { ...q, pts: cut(q.pts) } : q);
 }
 
+/* APART: from day 28 on the yolk stalk's lining and the allantois hang side by side and touch: one line with a free end. The allantois and the connecting stalk around it move away from the yolk stalk, toward the tail
+   (.shift x the lining's width, below the turn, over .over widths), and the allantois ends higher (.keep of each arm, along its own line; its blind end follows). Their shared end, which
+   ran on past the branch as a loose tip, is cut back by .tip widths, so both make one round turn. All of it grows in over .days. */
+const APART = { days: [26, 31], shift: 1.6, over: 5, keep: 0.72, tip: 4 };      // EDIT
+function apart(all, d) {
+  const t = smooth((d - APART.days[0]) / (APART.days[1] - APART.days[0])), Y = all.find(q => q.id === 'yolk-lining'), A = all.find(q => q.id === 'allantois'); if (!Y || !A || t <= 0) return all;
+  const at = (L, k) => middle([L[k], L[L.length - 1 - k]]), cutBy = APART.tip * t * Math.hypot(Y.pts[0][0] - Y.pts[Y.pts.length - 1][0], Y.pts[0][1] - Y.pts[Y.pts.length - 1][1]);
+  const trim = (L, far, over) => { const H = L.length / 2, idx = i => far ? H - 1 - i : i; let u = 0, left = cutBy; for (; u < over; u++) { const p = at(L, idx(u)), q = at(L, idx(u + 1)), n = Math.hypot(q[0] - p[0], q[1] - p[1]); if (n >= left) { u += left / n; break; } left -= n; }
+    return L.map((p, k) => { const near = k < H, i = idx(near ? k : L.length - 1 - k); if (i >= over) return p; const x = u + (over - u) * i / over, j = Math.min(over - 1, Math.floor(x)), g = n => L[near ? idx(n) : L.length - 1 - idx(n)]; return [0, 1].map(c => g(j)[c] + (x - j) * (g(j + 1)[c] - g(j)[c])); }); };
+  const pull = (L, far, to, n) => { const H = L.length / 2, e = at(L, far ? H - 1 : 0); return L.map((p, k) => { const i = Math.min(k, L.length - 1 - k), w = smooth(1 - (far ? H - 1 - i : i) / n); return [p[0] + (to[0] - e[0]) * w, p[1] + (to[1] - e[1]) * w]; }); };
+  const y1 = trim(Y.pts, false, 24), a1 = trim(A.pts, true, 10), c = middle([at(y1, 0), at(a1, a1.length / 2 - 1)]);
+  return apart2(all.map(q => q === Y ? { ...q, pts: pull(y1, false, c, 6) } : q === A ? { ...q, pts: pull(a1, true, c, 6) } : q), t);
+}
+function apart2(all, t) {
+  const P = id => all.find(q => q.id === id).pts, y = P('yolk-lining'), a = P('allantois');
+  const H = a.length / 2, n = y.length, wide = Math.hypot(y[0][0] - y[n - 1][0], y[0][1] - y[n - 1][1]), top = middle([a[H - 1], a[H]])[1];
+  const keep = 1 - (1 - APART.keep) * t, b0 = 13, b1 = 19;      // of the 33 points along it: the two arms end at b0 and b1, between them the blind end
+  const along = (T, from, to, more = 1) => { const I = [], L = [0]; for (let k = from; ; k += Math.sign(to - from)) { I.push(T[k]); if (k === to) break; } for (let j = 1; j < I.length; j++) L.push(L[j - 1] + Math.hypot(I[j][0] - I[j - 1][0], I[j][1] - I[j - 1][1]));
+    return I.map((_, j) => { const x = L[j] * keep * (1 - (1 - more) * t); let m = 1; while (m < I.length - 1 && L[m] < x) m++; const f = (x - L[m - 1]) / (L[m] - L[m - 1]); return [0, 1].map(c => I[m - 1][c] + f * (I[m][c] - I[m - 1][c])); }); };
+  const short = T => { const A = along(T, 0, b0), B = along(T, H - 1, b1).reverse(), v = [0, 1].map(c => A[b0][c] - T[b0][c]), w = [0, 1].map(c => B[0][c] - T[b1][c]);
+    return T.map((p, k) => k <= b0 ? A[k] : k >= b1 ? B[k - b1] : p.map((x, c) => x + v[c] + (w[c] - v[c]) * (k - b0) / (b1 - b0))); };
+  const pocket = L => { const A = along(L, 54, 67, 0.94), B = along(L, L.length - 1, 69, 0.94).reverse(), low = [0, 1].map(c => (A[13][c] - L[67][c] + B[0][c] - L[69][c]) / 2);      // the hollow of the stalk (points 54 to 79) closes behind the blind end
+    return L.map((p, k) => k < 54 ? p : k <= 67 ? A[k - 54] : k === 68 ? [p[0] + low[0], p[1] + low[1]] : B[k - 69]); };
+  const back = a.slice(H).reverse(), move = L => L.map(([x, z]) => [x - APART.shift * t * wide * smooth((top - z) / (APART.over * wide)), z]);
+  return all.map(q => q.id === 'allantois' ? { ...q, pts: move([...short(a.slice(0, H)), ...short(back).reverse()]) } : q.id === 'stalk' ? { ...q, pts: move(pocket(q.pts)) } : q);
+}
+
+/* SOFT: the tail end of the gut's back wall turns twice by 45 to 60 degrees within three points and shows as an angle when it is lit. Its first .steps steps get .n points each on a smooth line through the same points,
+   so it bulges out over the mesoderm behind it and never leaves a slit. */
+const SOFT = { steps: 5, n: 4 };      // EDIT
+function soft(all) {
+  const round = T => T.flatMap((p, k) => { if (k >= SOFT.steps) return [p]; const a = T[k - 1] ?? [2 * p[0] - T[1][0], 2 * p[1] - T[1][1]], b = T[k + 1], c = T[k + 2], q = (u, v) => Math.sqrt(Math.hypot(v[0] - u[0], v[1] - u[1])) || 1e-6, t1 = q(a, p), t2 = t1 + q(p, b), t3 = t2 + q(b, c);
+    return Array.from({ length: SOFT.n }, (_, j) => { const t = t1 + (t2 - t1) * j / SOFT.n, mix = (u, v, x, y) => [0, 1].map(i => (u[i] * (y - t) + v[i] * (t - x)) / (y - x)), A = mix(a, p, 0, t1), B = mix(p, b, t1, t2), C = mix(b, c, t2, t3); return mix(mix(A, B, 0, t2), mix(B, C, t1, t3), t1, t2); }); });
+  return all.map(q => { if (q.id !== 'gut-back') return q; const H = q.pts.length / 2; return { ...q, was: q.pts, pts: [...round(q.pts.slice(0, H)), ...round(q.pts.slice(H).reverse()).reverse()] }; });
+}
+
 /* RIM: up to day 20 the app leaves the head-end rim open between skin and gut lining (R06 CS9: this space is closed to the outside). Plain mesoderm fills it: from the end of the gut's mesoderm along the gut lining to its end,
    across to the chest wall and back along it. Same 30 points in the same order as the septum, which takes its place from its first day and reaches the app's shape at RIM_DONE. */
 const RIM_DONE = 22;            // EDIT
@@ -76,7 +112,7 @@ function rim(all) {
 
 function fold(d) {
   const S = SC.fold, part = S.parts[0], e = even('fold', d), k = E.keyState(S, e), defs = new Map(part.outlines.map(o => [o.id, o])), out = [];
-  const all = turn(weld(E.loftShapes(S, part, e)), d), gut = all.filter(q => /^gut-/.test(q.id)).flatMap(q => q.pts), place = id => part.outlines.findIndex(o => o.id === id), plug = d < RIM_DONE ? rim(all) : null;
+  const raw = apart(turn(weld(E.loftShapes(S, part, e)), d), d), all = soft(raw), gut = raw.filter(q => /^gut-/.test(q.id)).flatMap(q => q.pts), place = id => part.outlines.findIndex(o => o.id === id), plug = d < RIM_DONE ? rim(raw) : null;
   const wallOfGut = all.find(q => q.id === 'gut-meso').pts;
   if (d < SEPTUM) out.push({ id: 'rim', layer: 'mesoderm', draw: true, band: false, order: place('septum'), pts: plug.map(p => p.map(r4)), anchor: middle(plug).map(r4) });
   all.forEach(q => {
@@ -89,7 +125,7 @@ function fold(d) {
       const c = middle(P), bud = /^(liver|lung|pancreas|heart)/.test(q.id), r = bud ? (q.id === 'heart' ? wallOfGut : gut).reduce((m, p) => Math.hypot(p[0] - c[0], p[1] - c[1]) < Math.hypot(m[0] - c[0], m[1] - c[1]) ? p : m) : c;
       P = P.map(p => [r[0] + g * (p[0] - r[0]), r[1] + g * (p[1] - r[1])]);
     }
-    out.push({ id: q.id, layer: q.layer, draw: q.draw, band: !!o.band, order, pts: P.map(p => p.map(r4)), anchor: E.loftAnchor(P, q.anchor).map(r4) });
+    out.push({ id: q.id, layer: q.layer, draw: q.draw, band: !!o.band, order, pts: P.map(p => p.map(r4)), anchor: E.loftAnchor(q.was ?? P, q.anchor).map(r4) });      // .was: SOFT adds points, an anchor counts them
   });
   return { size: r4(k.size_mm), stage: E.stampOf(S, d)?.stage ?? null, fit: r4(k.fit_mm), thick: r4(k.params.thick / S.units.mm_per_unit), shapes: out };
 }

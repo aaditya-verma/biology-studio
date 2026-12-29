@@ -2299,7 +2299,7 @@ FOLD_WIDE = {"amnion": 0.0058, "yolk-wall": 0.0058}      # EDIT: least width of 
 FOLD_ROUND = ("gut-front", "gut-back", "gut-tail", "allantois", "yolk-lining", "yolk-wall", "cloacal-gut", "mouth-gut")      # sheets that go on in each other
 FOLD_PATTERN = 1.6                 # EDIT: x the pattern strength of the wall and of S1E11: the cut is larger and has no cells
 WALL_LIT = {n: (n,) for n in ("neural", "surface", "notochord", "paraxial", "intermediate", "parietal", "visceral", "endoderm", "amnion", "yolk")}
-WALL_TOKEN = {"neural": "ecto", "surface": "ecto", "endoderm": "endo", "amnion": "ctx", "yolk": "ctx"}      # every other part = meso
+WALL_TOKEN = {"neural": "ecto", "surface": "ecto", "endoderm": "endo", "amnion": "ctx", "yolk": "endo"}      # every other part = meso. The yolk sac is drawn as its lining, as in the fold
 WALL_WIDE = {"parietal": 0.0095, "visceral": 0.0095, "endoderm": 0.0095, "amnion": 0.0058, "yolk": 0.0058}      # EDIT: as FOLD_WIDE
 WALL_DEEP = 0.07                   # EDIT: half depth of the slice, share of the day's frame
 
