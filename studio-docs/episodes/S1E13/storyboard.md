@@ -233,7 +233,7 @@ Primer: 15.5 s, with a 2 s hold at the end.
 - **N3** — The navel is spoken over an embryo, not an adult: no adult body scene exists. Ring the open gap with identical ring and framing in S01, S14, S20, SS1 and SS6; no 'Navel' label on the embryo. Test at the animatic: stop after G01 and ask a non-medical viewer what the ring marks. If they do not say navel, add a simple adult outline (new asset). Step: S1E13V (G-Story).
 - **N4** — GAP in V5d's plan: S-C lists the amnion on day 18 only. Every later or moving midline shot needs it through day 35 (S01, S06–S09, S13–S22, SS1, SS3, SS5, SS6): round the embryo except at the open gap, where it meets the body wall around the stalks (E06.03.01 f5, f6). Never seal it over the gap. Ask V5d to keep it, or build it in Blender. Step: V5d scope, then S1E13V.
 - **N5** — GAP: no scene shows the side folds on the whole embryo. sc-E06.03.01 is a midline half and sc-E07.01.01 is a thin slice. S10 and SS4 need a 1 s locator (whole embryo with the cut plane and belly side) in Blender, or a cut-plane icon. S19 cuts to the slice for the same reason. Step: S1E13V.
-- **N6** — Required: mark the cut level on S10–S11, S19 and SS4. The day-28 slice is closed only because it lies above the stalk; S14 then shows the open gap lower down. Check left/right against S1E03's from-the-head sections. Step: S1E13V (G-Sci on stills).
+- **N6** — Required: mark the cut level on S10–S11, S19 and SS4. The day-28 slice is closed because it lies just behind (tailward of) the stalk, through the hindgut (G-Sci, 29 Dec 2026; this line said "above the stalk"); S14 then shows the open gap in front of that level. Check left/right against S1E03's from-the-head sections. Step: S1E13V (G-Sci on stills).
 - **N7** — C-shape timing is the book's (f3: under way days 24–25, tight C days 31–35). The Moore and Larsen timings stay dossier notes, never on screen. S07 stops at day 28 with a loose curl, not a tight C. Step: S1E13V (G-Sci).
 - **N8** — S12 is a held 'open' slice, not a drawn defect. Open is normal on day 24, so the day stamp is off for this one shot (owner OK, 29 Dec 2026: S1E13P.q4), the tag says Simplified and the voice carries the condition. Humane (D6): no baby, no wound. Step: S1E13V (G-Sci + G-Story).
 - **N9** — S17: at day 28 the head-end membrane has already ruptured (S-C C3, day 24) and the tail-end membrane is intact (C4), while the voice starts with both sealed. Follow the ring order in the shot. Draw both membranes as two layers only. Week 7 is outside the scene: say it, do not show it. Step: S1E13V (G-Sci).
@@ -245,3 +245,10 @@ Primer: 15.5 s, with a 2 s hold at the end.
 - Heart, septum transversum, brain parts, somites, allantois, cloaca and the two end membranes: not named in this cut.
 - Layer thickness and sac size are not to scale; time is compressed.
 - The side folds and the head-to-tail curl happen together; the video shows them one after the other and says so (G11).
+
+## Rough cuts (S1E13V, 29 Dec 2026)
+- **Made:** General 3:02, Short 0:48, scratch voice. Cameras: `render.json`. Labels, rings, stamps, locator: drawn in 2D.
+- **N1 to N11:** checked by G-Sci on the cuts. N6 corrected above. N8: S12 without day or size stamp, tag Simplified (D-180).
+- **N3:** the voice ties the ring to the navel; the picture alone does not at the start. Real test: T45 step 4.
+- **Added to the board:** "Front (belly side)" on every slice; "Embryo", "Head", "Tail", "Flat sheet", "Gut", "Last gap"; the size stamp only on days 18, 22, 24, 28 and 35, where the drawn length equals the book's.
+- **S19:** the stamp reads "Day 18 to 35" while the days race.
