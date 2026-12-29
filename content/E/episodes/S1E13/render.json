@@ -1,0 +1,1823 @@
+{
+ "spec": 1,
+ "episode": "S1E13",
+ "about": "State + cameras per 3D shot (format: tools/look-dev/README.md section 9). DRAFT made by handoff/s1e13v/port/make_render.py from planned line lengths: run it again with the animatic voice. `build: fold` = the midline cut (sc-E06.03.01), `wall` = the trunk slice (sc-E07.01.01), `fold_wall` = both; `files` = the fingerprints of the app shapes. `fit` = frame height as a multiple of the day's own frame; `ortho_mm` = mm per frame height; `look` = a point of the cut [a, b] in 0.1 mm or an anchor; `lit` = [share of the shot, lit parts].",
+ "fps": 30,
+ "env_seed": 0,
+ "words": {
+  "Amnion": "amnion",
+  "Yolk sac": "yolk",
+  "Endoderm": "endoderm",
+  "Foregut": "foregut",
+  "Midgut": "midgut",
+  "Hindgut": "hindgut",
+  "Liver bud": "liver",
+  "Pancreatic buds": "pancreas-d"
+ },
+ "overlay": {
+  "part": "Body folding · Part 13",
+  "rings": {
+   "gap": 8.2,
+   "mouth": 4,
+   "cloaca-end": 4
+  }
+ },
+ "shots": {
+  "S01": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.6295
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 35,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": "gap",
+      "at": [
+       0.58,
+       0.58
+      ],
+      "ortho_mm": [
+       10,
+       8.6
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.74,
+       0.58
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "ortho_mm": [
+       17.5,
+       16
+      ]
+     },
+     "ring": "gap"
+    },
+    {
+     "f": [
+      0.6295,
+      1
+     ],
+     "build": "host"
+    }
+   ]
+  },
+  "S02": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.4559,
+       [
+        "amnion"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.74
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.147
+     }
+    }
+   ]
+  },
+  "S03": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       [
+        "amnion"
+       ]
+      ],
+      [
+       0.1007,
+       [
+        "yolk",
+        "lining"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.74
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.147
+     }
+    }
+   ]
+  },
+  "S04": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 18,
+     "lit": [
+      [
+       0,
+       [
+        "yolk",
+        "lining"
+       ]
+      ],
+      [
+       0.1836,
+       [
+        "endoderm"
+       ]
+      ],
+      [
+       0.6667,
+       [
+        "amnion",
+        "yolk",
+        "lining",
+        "endoderm"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": [
+       0,
+       12
+      ],
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.74
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.147
+     }
+    }
+   ]
+  },
+  "S05": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 18,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.92
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.426
+     }
+    }
+   ]
+  },
+  "S06": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0,
+       18
+      ],
+      [
+       0.18925,
+       18
+      ],
+      [
+       0.8765,
+       22
+      ],
+      [
+       1,
+       22
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": [
+       0.92,
+       0.84
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": [
+       1.426,
+       1.302
+      ]
+     }
+    }
+   ]
+  },
+  "S07": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.629
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      22,
+      28
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": [
+       0.84,
+       1.0
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": [
+       1.302,
+       1.55
+      ]
+     }
+    },
+    {
+     "f": [
+      0.629,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 28,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 1.0
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.55
+     }
+    }
+   ]
+  },
+  "S08": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0,
+       18
+      ],
+      [
+       0.2526,
+       18
+      ],
+      [
+       0.9178,
+       28
+      ],
+      [
+       1,
+       28
+      ]
+     ],
+     "lit": [
+      [
+       0,
+       [
+        "ectoderm",
+        "neural",
+        "mesoderm",
+        "heart",
+        "septum",
+        "endoderm",
+        "liver",
+        "lung",
+        "pancreas"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 1.0
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.55
+     }
+    }
+   ]
+  },
+  "S09": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0,
+       28
+      ],
+      [
+       0.4386,
+       35
+      ],
+      [
+       1,
+       35
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 1.0
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.55
+     }
+    }
+   ]
+  },
+  "S10": {
+   "build": "wall",
+   "files": [
+    "tools/look-dev/shapes/wall.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "wall",
+     "day": [
+      [
+       0,
+       22
+      ],
+      [
+       0.3077,
+       22
+      ],
+      [
+       0.9077,
+       24
+      ],
+      [
+       1,
+       24
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.45
+      ],
+      "fit": 1.0
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.55
+     }
+    }
+   ]
+  },
+  "S11": {
+   "build": "wall",
+   "files": [
+    "tools/look-dev/shapes/wall.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "wall",
+     "day": [
+      [
+       0,
+       24
+      ],
+      [
+       0.6552,
+       28
+      ],
+      [
+       1,
+       28
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.45
+      ],
+      "fit": 0.94
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.457
+     }
+    }
+   ]
+  },
+  "S12": {
+   "build": "wall",
+   "files": [
+    "tools/look-dev/shapes/wall.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "wall",
+     "day": 24,
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.45
+      ],
+      "fit": 0.94
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.457
+     }
+    }
+   ]
+  },
+  "S13": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0,
+       22
+      ],
+      [
+       0.863,
+       28
+      ],
+      [
+       1,
+       28
+      ]
+     ],
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.2076,
+       [
+        "amnion"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 1.0
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.55
+     }
+    }
+   ]
+  },
+  "S14": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 28,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": "gap",
+      "at": [
+       0.58,
+       0.58
+      ],
+      "ortho_mm": 8.6
+     },
+     "cam_short": {
+      "at": [
+       0.74,
+       0.58
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "ortho_mm": 16
+     },
+     "ring": "gap"
+    }
+   ]
+  },
+  "S15": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0,
+       22
+      ],
+      [
+       0.2038,
+       22
+      ],
+      [
+       0.863,
+       28
+      ],
+      [
+       1,
+       28
+      ]
+     ],
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.2038,
+       [
+        "lining",
+        "endoderm"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": [
+       1.0,
+       0.78
+      ]
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": [
+       1.55,
+       1.209
+      ]
+     }
+    }
+   ]
+  },
+  "S16": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.7568
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      28,
+      35
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": "duct",
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.62
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 0.961
+     }
+    },
+    {
+     "f": [
+      0.7568,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 35,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": "duct",
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.62
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 0.961
+     }
+    }
+   ]
+  },
+  "S17": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.7412
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 28,
+     "lit": [
+      [
+       0,
+       [
+        "endoderm"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       6
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.74
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.147
+     }
+    },
+    {
+     "f": [
+      0.7412,
+      0.8559
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 28,
+     "lit": [
+      [
+       0,
+       [
+        "endoderm"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       6
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.74
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.147
+     },
+     "ring": "mouth"
+    },
+    {
+     "f": [
+      0.8559,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 28,
+     "lit": [
+      [
+       0,
+       [
+        "endoderm"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       6
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.74
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.147
+     },
+     "ring": "cloaca-end"
+    }
+   ]
+  },
+  "S18": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.77
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 35,
+     "lit": [
+      [
+       0,
+       [
+        "endoderm"
+       ]
+      ],
+      [
+       0.3029,
+       [
+        "endoderm",
+        "lung"
+       ]
+      ],
+      [
+       0.6524,
+       [
+        "endoderm",
+        "lung",
+        "liver"
+       ]
+      ],
+      [
+       0.7301,
+       [
+        "endoderm",
+        "lung",
+        "liver",
+        "pancreas"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       [
+        0,
+        0
+       ],
+       "liver"
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": [
+       0.95,
+       0.62
+      ],
+      "why": "one push-in: the frame closes on the buds while it narrows"
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": [
+       1.472,
+       0.961
+      ]
+     }
+    },
+    {
+     "f": [
+      0.77,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 35,
+     "lit": [
+      [
+       0,
+       [
+        "endoderm",
+        "lung",
+        "liver",
+        "pancreas"
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": "liver",
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.62
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 0.961
+     }
+    }
+   ]
+  },
+  "S19": {
+   "build": "fold_wall",
+   "files": [
+    "tools/look-dev/shapes/fold.json",
+    "tools/look-dev/shapes/wall.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.6553
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0.0,
+       18
+      ],
+      [
+       0.1199,
+       18
+      ],
+      [
+       0.94,
+       35
+      ],
+      [
+       1.0,
+       35
+      ]
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 1.0
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.55
+     }
+    },
+    {
+     "f": [
+      0.6553,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "wall",
+     "day": 28,
+     "cam_lesson": {
+      "az": 180,
+      "el": 8,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.45
+      ],
+      "fit": 0.94
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.457
+     }
+    }
+   ]
+  },
+  "S20": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 35,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": "gap",
+      "at": [
+       0.58,
+       0.58
+      ],
+      "ortho_mm": 8.6
+     },
+     "cam_short": {
+      "at": [
+       0.74,
+       0.58
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "ortho_mm": 16
+     },
+     "ring": "gap"
+    }
+   ]
+  },
+  "S21": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      "G23a"
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 18,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.92
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.426
+     }
+    },
+    {
+     "f": [
+      "G23a",
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      18,
+      28
+     ],
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.92
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.426
+     }
+    }
+   ]
+  },
+  "S22": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      "G24a"
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 18,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 0.92
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.426
+     }
+    },
+    {
+     "f": [
+      "G24a",
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 28,
+     "cam_lesson": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "at": [
+       0.5,
+       0.46
+      ],
+      "fit": 1.0
+     },
+     "cam_short": {
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
+      "fit": 1.55
+     }
+    }
+   ]
+  },
+  "SS1": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.2985
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 35,
+     "cam_short": {
+      "az": 90,
+      "el": 0,
+      "look": "gap",
+      "ortho_mm": 16,
+      "at": [
+       0.74,
+       0.58
+      ],
+      "why": "tall frame: caption band kept free"
+     },
+     "ring": "gap"
+    },
+    {
+     "f": [
+      0.2985,
+      1
+     ],
+     "build": "host"
+    }
+   ]
+  },
+  "SS2": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.4821
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 18,
+     "cam_short": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "fit": 1.705,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    },
+    {
+     "f": [
+      0.4821,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": 18,
+     "cam_short": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "fit": 1.333,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    }
+   ]
+  },
+  "SS3": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.5823
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      18,
+      22
+     ],
+     "cam_short": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "fit": 1.55,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    },
+    {
+     "f": [
+      0.5823,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0,
+       22
+      ],
+      [
+       0.62,
+       28
+      ],
+      [
+       1,
+       28
+      ]
+     ],
+     "cam_short": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "fit": 1.426,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    }
+   ]
+  },
+  "SS4": {
+   "build": "wall",
+   "files": [
+    "tools/look-dev/shapes/wall.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.4784
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "wall",
+     "day": [
+      22,
+      24
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "look": [
+       0,
+       0
+      ],
+      "fit": 1.628,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    },
+    {
+     "f": [
+      0.4784,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "wall",
+     "day": [
+      [
+       0,
+       24
+      ],
+      [
+       0.55,
+       28
+      ],
+      [
+       1,
+       28
+      ]
+     ],
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "look": [
+       0,
+       0
+      ],
+      "fit": 1.472,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    }
+   ]
+  },
+  "SS5": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.4306
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      22,
+      26
+     ],
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.2429,
+       [
+        "lining",
+        "endoderm"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       0
+      ],
+      "fit": 1.519,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    },
+    {
+     "f": [
+      0.4306,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0,
+       26
+      ],
+      [
+       0.6,
+       28
+      ],
+      [
+       1,
+       28
+      ]
+     ],
+     "lit": [
+      [
+       0,
+       [
+        "yolk",
+        "lining",
+        "endoderm"
+       ]
+      ]
+     ],
+     "cam_short": {
+      "az": 90,
+      "el": 0,
+      "look": [
+       0,
+       -6
+      ],
+      "fit": 1.24,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    }
+   ]
+  },
+  "SS6": {
+   "build": "fold",
+   "files": [
+    "tools/look-dev/shapes/fold.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E06.03.01",
+     "state": "fold",
+     "day": [
+      [
+       0,
+       28
+      ],
+      [
+       0.5046,
+       35
+      ],
+      [
+       1,
+       35
+      ]
+     ],
+     "cam_short": {
+      "az": 90,
+      "el": 0,
+      "look": "gap",
+      "ortho_mm": 16,
+      "at": [
+       0.74,
+       0.58
+      ],
+      "why": "tall frame: caption band kept free"
+     },
+     "ring": "gap"
+    }
+   ]
+  },
+  "SS7": {
+   "build": "wall",
+   "files": [
+    "tools/look-dev/shapes/wall.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E07.01.01",
+     "state": "wall",
+     "day": 28,
+     "cam_short": {
+      "az": 180,
+      "el": 8,
+      "look": [
+       0,
+       0
+      ],
+      "fit": 1.472,
+      "at": [
+       0.47,
+       0.565
+      ],
+      "why": "tall frame: caption band kept free"
+     }
+    }
+   ]
+  }
+ }
+}
