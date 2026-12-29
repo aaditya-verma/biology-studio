@@ -36,7 +36,7 @@ GENERAL = [
   dict(id="G15", seg="2 The sides meet", shot="S14", text="But the front keeps one gap, at the future umbilical cord. Remember it.", facts=F("1.f5"), hold=2.0),
   # 3 — what the folds took in
   dict(id="G16", seg="3 Tucked inside", shot="S15", text="Now look inside. Part of the yolk sac got folded in, and became the gut.", facts=F("1.f7 2.f1"), hold=1.0),
-  dict(id="G17", seg="3 Tucked inside", shot="S16", text="The rest stays outside, on a stalk: wide at first, then long and thin.", facts=F("1.f7 2.f3 2.f4"), hold=1.5),
+  dict(id="G17", seg="3 Tucked inside", shot="S16", text="The rest stays outside, on its own stalk: wide at first, then long and thin.", facts=F("1.f7 2.f3 2.f4"), hold=1.5),
   dict(id="G18", seg="3 Tucked inside", shot="S17", text="The gut has three parts. Foregut by the head, midgut in the middle, hindgut by the tail.", facts=F("2.f2"), new=["foregut", "midgut", "hindgut"], hold=1.5),
   dict(id="G19", seg="3 Tucked inside", shot="S17", text="Its ends start sealed. The mouth end opens in week four, the anus in week seven.", facts=F("2.f5 2.f6"), hold=1.5),
   dict(id="G20", seg="3 Tucked inside", shot="S18", text="So the endoderm will line your gut and airways, and build the working cells of your liver and pancreas.", facts=F("3.f1 3.f2 3.f5"), hold=2.0),
@@ -98,7 +98,7 @@ SHOTS = [
   shot("SS4", "3D", SA, "22→28", SLICE + ", close (2 cuts), 1.5 s hold", "The side folds come down and meet (D9)", [], "Time compressed", ["N5", "N6"], "S-A day 22, A5–A6"),
   shot("SS5", "3D", SC, "22→28", "from the side, moving inside (2 cuts)", "Part of the lower sac is taken in as gut; the rest stays outside on its stalk", [], "Time compressed", ["N4"], "S-C C2–C4"),
   shot("SS6", "3D", SC, "28→35", "from the side, close on the belly, 2 s hold", "The last gap, framed as SS1, ringed, with the stalks in it", [], "Time compressed", ["N3", "N4"], "S-C C4–C5"),
-  shot("SS7", "endcard", "end card", None, "—", "'Full episode in the app' + chip 'Body folding · Part 13'; backdrop = the SS4 section", [], "Simplified"),
+  shot("SS7", "endcard", "end card", None, "—", "'Full episode in the app' + chip 'Body folding · Part 13'; backdrop = the SS4 section at its closed end, with that shot's own day, size and scale bar kept on screen", [], "Simplified"),
 ]
 
 NEEDS = {
@@ -109,9 +109,9 @@ NEEDS = {
   "N5": "GAP: no scene shows the side folds on the whole embryo. sc-E06.03.01 is a midline half and sc-E07.01.01 is a thin slice. S10 and SS4 need a 1 s locator (whole embryo with the cut plane and belly side) in Blender, or a cut-plane icon. S19 cuts to the slice for the same reason. Step: S1E13V.",
   "N6": "Required: mark the cut level on S10–S11, S19 and SS4. The day-28 slice is closed only because it lies above the stalk; S14 then shows the open gap lower down. Check left/right against S1E03's from-the-head sections. Step: S1E13V (G-Sci on stills).",
   "N7": "C-shape timing is the book's (f3: under way days 24–25, tight C days 31–35). The Moore and Larsen timings stay dossier notes, never on screen. S07 stops at day 28 with a loose curl, not a tight C. Step: S1E13V (G-Sci).",
-  "N8": "S12 is a held 'open' slice, not a drawn defect. Open is normal on day 24, so the day stamp is off for this one shot (owner to confirm this exception to B2), the tag says Simplified and the voice carries the condition. Humane (D6): no baby, no wound. Step: S1E13V (G-Sci + G-Story).",
+  "N8": "S12 is a held 'open' slice, not a drawn defect. Open is normal on day 24, so the day stamp is off for this one shot (owner OK, 29 Dec 2026: S1E13P.q4), the tag says Simplified and the voice carries the condition. Humane (D6): no baby, no wound. Step: S1E13V (G-Sci + G-Story).",
   "N9": "S17: at day 28 the head-end membrane has already ruptured (S-C C3, day 24) and the tail-end membrane is intact (C4), while the voice starts with both sealed. Follow the ring order in the shot. Draw both membranes as two layers only. Week 7 is outside the scene: say it, do not show it. Step: S1E13V (G-Sci).",
-  "N10": "Buds: day 35 shows lung, liver and pancreatic buds only (Q7); pancreatic buds stay ≈ until V5d checks ch15 §1. If that fails, drop the buds and their label; the spoken line stands on E06.03.03 f5. In the overlay, 'Liver bud' lands on 'liver' and 'Pancreatic buds' on 'pancreas' (set `spoken`). Liver bud: ⚑ D-074 (e), pick e2 = early week 4, days 24–26, so none on screen before day 24 (S06, S07, S08, S13, S15, S19, S21, S22, SS3, SS5). Step: V5d + S1E13V (G-Sci).",
+  "N10": "Buds: day 35 shows lung, liver and pancreatic buds only (Q7); both pancreatic buds are there by day 30 and still apart on day 35 [E15.06 Fig 15.19] ✔ (flag F14, 24 Dec 2026). In the overlay, 'Liver bud' lands on 'liver' and 'Pancreatic buds' on 'pancreas' (set `spoken`). Liver bud: ⚑ D-074 (e), pick e2 = early week 4, days 24–26, so none on screen before day 24 (S06, S07, S08, S13, S15, S19, S21, S22, SS3, SS5). Step: V5d + S1E13V (G-Sci).",
   "N11": "For the Lesson (M7): S17's day-28 view must also show the allantois running into the cloaca (S-C C4). Unlabelled in the General. Step: S1E13V.",
 }
 
@@ -167,7 +167,7 @@ They meet in front [pause 400] and close the body wall
 If they do not, [pause 400] part of the baby's front wall is left open
 But the front keeps one gap, [pause 400] at the future umbilical cord. [pause 400] Remember it
 Now look inside. [pause 600] Part of the yolk sac got folded in, [pause 600] and became the gut
-The rest stays outside, on a stalk: [pause 400] wide at first, [pause 300] then long and thin
+The rest stays outside, on its own stalk: [pause 400] wide at first, [pause 300] then long and thin
 The gut has three parts. [pause 500] Foregut by the head, [pause 300] midgut in the middle, [pause 300] hindgut by the tail
 Its ends start sealed. [pause 500] The mouth end opens in week four, [pause 400] the anus in week seven
 So the endoderm will line your gut and airways, [pause 400] and build the working cells of your liver and pancreas

@@ -2,16 +2,16 @@
  "errors": [],
  "warnings": [],
  "lengths": {
-  "general": 186.3,
+  "general": 186.7,
   "short": 49.6
  },
  "words": {
-  "general": 343,
+  "general": 344,
   "short": 96
  },
  "wpm_speech": 143,
  "wpm_overall": {
-  "general": 110.5,
+  "general": 110.6,
   "short": 116.1
  },
  "new_terms": {
@@ -26,15 +26,15 @@
    ],
    [
     "foregut",
-    107.8
+    108.3
    ],
    [
     "midgut",
-    107.8
+    108.3
    ],
    [
     "hindgut",
-    107.8
+    108.3
    ]
   ],
   "short": []
@@ -67,7 +67,7 @@
     "S1E13.G.i03",
     "G16",
     "G20",
-    41.5
+    41.9
    ],
    [
     "S1E13.G.i04",

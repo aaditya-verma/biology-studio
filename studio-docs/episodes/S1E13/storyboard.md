@@ -1,6 +1,6 @@
 # S1E13 Body folding — storyboard + shot list
 
-*(Purpose: what each shot shows, with cameras, labels and tags. Created: 22 Dec 2026 · Bio · Episode · S1E13 script (S1E13P). Data: `content/E/episodes/S1E13/shots.json`.)*
+*(Purpose: what each shot shows, with cameras, labels and tags. Updated: 29 Dec 2026 · Bio · Build · S1E13 scenes (S12 without a stamp: owner OK; end card keeps its stamps; pancreatic buds ✔). Created: 22 Dec 2026 · Bio · Episode · S1E13 script (S1E13P). Data: `content/E/episodes/S1E13/shots.json`.)*
 
 ## Shots the two scenes do not cover
 
@@ -11,7 +11,7 @@
 | Amnion during folding | every midline shot after day 18 | V5d's plan lists the amnion on day 18 only; needed through day 35, open at the gap | N4 |
 | Side folds on the whole embryo | S10, S19, SS4 | One scene is a midline half, the other a thin slice | N5 |
 | An adult navel | S01, S14, S20, SS1, SS6 | No adult body scene; we ring the gap on the embryo instead | N3 |
-| Pancreatic buds on day 35 | S18 (also any day-35 view) | Still ≈ until ch15 §1 is checked | N10 |
+| Pancreatic buds on day 35 | S18 (also any day-35 view) | Checked: ✔ both buds, still apart (F14) | N10 |
 | Tail-end opening in week 7 | S17 | Outside the scene's days: said, not drawn | N9 |
 
 ## Rules for every shot
@@ -187,7 +187,7 @@ Primer: 15.5 s, with a 2 s hold at the end.
 - Labels: none · tag: Time compressed
 
 **SS7** · R07 · day —
-- Picture: 'Full episode in the app' + chip 'Body folding · Part 13'; backdrop = the SS4 section.
+- Picture: 'Full episode in the app' + chip 'Body folding · Part 13'; backdrop = the SS4 section at its closed end, with that shot's own day, size and scale bar kept on screen.
 - Camera: —.
 - Labels: none · tag: Simplified
 
@@ -235,9 +235,9 @@ Primer: 15.5 s, with a 2 s hold at the end.
 - **N5** — GAP: no scene shows the side folds on the whole embryo. sc-E06.03.01 is a midline half and sc-E07.01.01 is a thin slice. S10 and SS4 need a 1 s locator (whole embryo with the cut plane and belly side) in Blender, or a cut-plane icon. S19 cuts to the slice for the same reason. Step: S1E13V.
 - **N6** — Required: mark the cut level on S10–S11, S19 and SS4. The day-28 slice is closed only because it lies above the stalk; S14 then shows the open gap lower down. Check left/right against S1E03's from-the-head sections. Step: S1E13V (G-Sci on stills).
 - **N7** — C-shape timing is the book's (f3: under way days 24–25, tight C days 31–35). The Moore and Larsen timings stay dossier notes, never on screen. S07 stops at day 28 with a loose curl, not a tight C. Step: S1E13V (G-Sci).
-- **N8** — S12 is a held 'open' slice, not a drawn defect. Open is normal on day 24, so the day stamp is off for this one shot (owner to confirm this exception to B2), the tag says Simplified and the voice carries the condition. Humane (D6): no baby, no wound. Step: S1E13V (G-Sci + G-Story).
+- **N8** — S12 is a held 'open' slice, not a drawn defect. Open is normal on day 24, so the day stamp is off for this one shot (owner OK, 29 Dec 2026: S1E13P.q4), the tag says Simplified and the voice carries the condition. Humane (D6): no baby, no wound. Step: S1E13V (G-Sci + G-Story).
 - **N9** — S17: at day 28 the head-end membrane has already ruptured (S-C C3, day 24) and the tail-end membrane is intact (C4), while the voice starts with both sealed. Follow the ring order in the shot. Draw both membranes as two layers only. Week 7 is outside the scene: say it, do not show it. Step: S1E13V (G-Sci).
-- **N10** — Buds: day 35 shows lung, liver and pancreatic buds only (Q7); pancreatic buds stay ≈ until V5d checks ch15 §1. If that fails, drop the buds and their label; the spoken line stands on E06.03.03 f5. In the overlay, 'Liver bud' lands on 'liver' and 'Pancreatic buds' on 'pancreas' (set `spoken`). Liver bud: ⚑ D-074 (e), pick e2 = early week 4, days 24–26, so none on screen before day 24 (S06, S07, S08, S13, S15, S19, S21, S22, SS3, SS5). Step: V5d + S1E13V (G-Sci).
+- **N10** — Buds: day 35 shows lung, liver and pancreatic buds only (Q7); both pancreatic buds are there by day 30 and still apart on day 35 `[E15.06 Fig 15.19]` ✔ (flag F14, 24 Dec 2026). In the overlay, 'Liver bud' lands on 'liver' and 'Pancreatic buds' on 'pancreas' (set `spoken`). Liver bud: ⚑ D-074 (e), pick e2 = early week 4, days 24–26, so none on screen before day 24 (S06, S07, S08, S13, S15, S19, S21, S22, SS3, SS5). Step: V5d + S1E13V (G-Sci).
 - **N11** — For the Lesson (M7): S17's day-28 view must also show the allantois running into the cloaca (S-C C4). Unlabelled in the General. Step: S1E13V.
 
 ## Left out on purpose (for the description)

@@ -1,10 +1,10 @@
 # S1E13 Body folding — cited scripts
 
-*(Purpose: the spoken script per audience profile, every fact line with its card fact id + book section + mark. Created: 22 Dec 2026 · Bio · Episode · S1E13 script (S1E13P). Source of truth: `tools/episode/s1e13_data.py`; data: `content/E/episodes/S1E13/script.json`.)*
+*(Purpose: the spoken script per audience profile, every fact line with its card fact id + book section + mark. Updated: 29 Dec 2026 · Bio · Build · S1E13 scenes (G17: on its own stalk). Created: 22 Dec 2026 · Bio · Episode · S1E13 script (S1E13P). Source of truth: `tools/episode/s1e13_data.py`; data: `content/E/episodes/S1E13/script.json`.)*
 
 Voice: Mary (D-138). Planning rate **143 wpm**; Mary estimates are in `table-read.md`. Times = speech at 143 wpm + the hold after each line. Marks: ✔✔ book + Tier 1 · ✔ book. No ⚑, no ≈, no ✚ in any spoken line.
 
-## General Lesson cut — 16:9 (1920×1080 master, 1280×720 ship) · 3:06 · 343 words
+## General Lesson cut — 16:9 (1920×1080 master, 1280×720 ship) · 3:07 · 344 words
 
 Primer (15.5 s): amnion (G03, `E06.03.01`, ctx, outlined) · yolk sac (G04, `E06.03.01`, ctx + pattern) · endoderm (G05, `E00.01.04`, endo)
 
@@ -52,14 +52,14 @@ Primer (15.5 s): amnion (G03, `E06.03.01`, ctx, outlined) · yolk sac (G04, `E06
 
 **3 Tucked inside**
 
-- ▸ **S1E13.G.i03** Tucked inside · 41.5 s · objective: Say how much of the yolk sac becomes gut. · check by `G24` · next: *So what is our answer?*
+- ▸ **S1E13.G.i03** Tucked inside · 41.9 s · objective: Say how much of the yolk sac becomes gut. · check by `G24` · next: *So what is our answer?*
 - **G16** `1:33` · S15 — Now look inside. Part of the yolk sac got folded in, and became the gut.  
   ↳ `E06.03.01#f7` [E06.03] ✔; `E06.03.02#f1` [E06.03] ✔
-- **G17** `1:40` · S16 — The rest stays outside, on a stalk: wide at first, then long and thin.  
+- **G17** `1:40` · S16 — The rest stays outside, on its own stalk: wide at first, then long and thin.  
   ↳ `E06.03.01#f7` [E06.03] ✔; `E06.03.02#f3` [E06.03] ✔; `E06.03.02#f4` [E06.03] ✔
 - **G18** `1:48` · S17 — The gut has three parts. Foregut by the head, midgut in the middle, hindgut by the tail.  
   ↳ `E06.03.02#f2` [E06.03] ✔ · **new:** foregut, midgut, hindgut
-- **G19** `1:56` · S17 — Its ends start sealed. The mouth end opens in week four, the anus in week seven.  
+- **G19** `1:57` · S17 — Its ends start sealed. The mouth end opens in week four, the anus in week seven.  
   ↳ `E06.03.02#f5` [E06.03] ✔✔; `E06.03.02#f6` [E06.03] ✔
 - **G20** `2:05` · S18 — So the endoderm will line your gut and airways, and build the working cells of your liver and pancreas.  
   ↳ `E06.03.03#f1` [E06.03, E06.06] ✔; `E06.03.03#f2` [E06.03, E06.06] ✔; `E06.03.03#f5` [E06.03, E06.06] ✔
@@ -69,7 +69,7 @@ Primer (15.5 s): amnion (G03, `E06.03.01`, ctx, outlined) · yolk sac (G04, `E06
 - ▸ **S1E13.G.i04** Back to our question · 51.6 s · objective: Say what the last gap in the front wall becomes. · check by `E06.03.01`
 - **G21** `2:15` · S19 — So, how did that flat sheet fold shut? Its ends curled under, and its sides met in front.  
   ↳ `E06.03.01#f2` [E06.03] ✔; `E06.03.01#f4` [E06.03] ✔
-- **G22** `2:23` · S20 — And the gap for the cord? Today, it is your navel.  
+- **G22** `2:24` · S20 — And the gap for the cord? Today, it is your navel.  
   ↳ `E06.03.01#f5` [E06.03] ✔
 - **G23** `2:30` · S21 — Quick check. What folds the sheet: its own growth, the placenta pulling, or shrinking fluid?  
   ↳ *(check, no fact)* · Check: card E06.03.01 q1, three of its options; chips 'Its own growth' / 'Placenta pulls' / 'Fluid shrinks'
@@ -79,7 +79,7 @@ Primer (15.5 s): amnion (G03, `E06.03.01`, ctx, outlined) · yolk sac (G04, `E06
   ↳ *(check, no fact)* · Check: card E06.03.01 q3 (refutes m1); chips 'All' / 'Part' / 'None'
 - **G24a** `2:56` · S22 — Only part. The rest stays outside.  
   ↳ `E06.03.01#f7` [E06.03] ✔
-- **G25** `3:00` · S23 — Next: how does each part of the body know where it belongs?  
+- **G25** `3:01` · S23 — Next: how does each part of the body know where it belongs?  
   ↳ *(teaser, no fact)*
 
 ## 9:16 Short — 9:16 (1080×1920 master, 720×1280 ship) · 0:50 · 96 words
