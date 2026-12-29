@@ -42,12 +42,12 @@
       "el": 0,
       "look": "gap",
       "at": [
-       0.58,
-       0.58
+       0.66,
+       0.52
       ],
       "ortho_mm": [
        10,
-       8.6
+       6.0
       ]
      },
      "cam_short": {
@@ -265,7 +265,7 @@
        0.5,
        0.46
       ],
-      "fit": 0.92
+      "fit": 0.8
      },
      "cam_short": {
       "at": [
@@ -273,7 +273,7 @@
        0.565
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
-      "fit": 1.426
+      "fit": 1.24
      }
     }
    ]
@@ -321,8 +321,8 @@
        0.46
       ],
       "fit": [
-       0.92,
-       0.84
+       0.8,
+       0.78
       ]
      },
      "cam_short": {
@@ -332,8 +332,8 @@
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
       "fit": [
-       1.426,
-       1.302
+       1.24,
+       1.209
       ]
      }
     }
@@ -368,8 +368,8 @@
        0.46
       ],
       "fit": [
-       0.84,
-       1.0
+       0.78,
+       0.92
       ]
      },
      "cam_short": {
@@ -379,8 +379,8 @@
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
       "fit": [
-       1.302,
-       1.55
+       1.209,
+       1.426
       ]
      }
     },
@@ -403,7 +403,7 @@
        0.5,
        0.46
       ],
-      "fit": 1.0
+      "fit": 0.92
      },
      "cam_short": {
       "at": [
@@ -411,7 +411,7 @@
        0.565
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
-      "fit": 1.55
+      "fit": 1.426
      }
     }
    ]
@@ -764,10 +764,10 @@
       "el": 0,
       "look": "gap",
       "at": [
-       0.58,
-       0.58
+       0.66,
+       0.52
       ],
-      "ortho_mm": 8.6
+      "ortho_mm": 6.0
      },
      "cam_short": {
       "at": [
@@ -1106,7 +1106,7 @@
       ],
       "fit": [
        0.95,
-       0.62
+       0.44
       ],
       "why": "one push-in: the frame closes on the buds while it narrows"
      },
@@ -1118,7 +1118,7 @@
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
       "fit": [
        1.472,
-       0.961
+       0.682
       ]
      }
     },
@@ -1149,7 +1149,7 @@
        0.5,
        0.46
       ],
-      "fit": 0.62
+      "fit": 0.44
      },
      "cam_short": {
       "at": [
@@ -1157,7 +1157,7 @@
        0.565
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
-      "fit": 0.961
+      "fit": 0.682
      }
     }
    ]
@@ -1267,10 +1267,10 @@
       "el": 0,
       "look": "gap",
       "at": [
-       0.58,
-       0.58
+       0.66,
+       0.52
       ],
-      "ortho_mm": 8.6
+      "ortho_mm": 6.0
      },
      "cam_short": {
       "at": [
@@ -1309,7 +1309,7 @@
        0.5,
        0.46
       ],
-      "fit": 0.92
+      "fit": 0.84
      },
      "cam_short": {
       "at": [
@@ -1317,7 +1317,7 @@
        0.565
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
-      "fit": 1.426
+      "fit": 1.302
      }
     },
     {
@@ -1342,7 +1342,7 @@
        0.5,
        0.46
       ],
-      "fit": 0.92
+      "fit": 0.84
      },
      "cam_short": {
       "at": [
@@ -1350,7 +1350,7 @@
        0.565
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
-      "fit": 1.426
+      "fit": 1.302
      }
     }
    ]
@@ -1380,7 +1380,7 @@
        0.5,
        0.46
       ],
-      "fit": 0.92
+      "fit": 0.84
      },
      "cam_short": {
       "at": [
@@ -1388,7 +1388,7 @@
        0.565
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
-      "fit": 1.426
+      "fit": 1.302
      }
     },
     {
@@ -1410,7 +1410,7 @@
        0.5,
        0.46
       ],
-      "fit": 1.0
+      "fit": 0.92
      },
      "cam_short": {
       "at": [
@@ -1418,7 +1418,7 @@
        0.565
       ],
       "why": "D-119 band 38-75 %; not framed yet: the Short has its own shots",
-      "fit": 1.55
+      "fit": 1.426
      }
     }
    ]
@@ -1607,7 +1607,7 @@
        0,
        0
       ],
-      "fit": 1.628,
+      "fit": 1.798,
       "at": [
        0.47,
        0.565
@@ -1643,7 +1643,7 @@
        0,
        0
       ],
-      "fit": 1.472,
+      "fit": 1.798,
       "at": [
        0.47,
        0.565
@@ -1809,7 +1809,7 @@
        0,
        0
       ],
-      "fit": 1.472,
+      "fit": 1.798,
       "at": [
        0.47,
        0.565
