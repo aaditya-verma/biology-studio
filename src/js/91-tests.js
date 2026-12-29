@@ -66,6 +66,7 @@ function appTests(){
   t('progress bad view → map',parseHash('#progress=nope').view==='map'&&hashOf(parseHash('#progress=map'))==='progress');
   t('up step → progress',JSON.stringify(upOf(parseHash('#step=C1')))===JSON.stringify({name:'progress'}));
   t('progress nav only in testing mode',navItems().includes('progress')===!!FLAGS.test);
+  { const n=navItems().filter(k=>k==='packs').length;t('class packs: one menu entry in testing mode, on the page too',!FLAGS.test||(n===1&&$$('#nav [data-nav=packs],#moreL [data-nav=packs]').length>=1)); }
   t('plan: route',parseHash('#progress=plan').view==='plan'&&hashOf(parseHash('#progress=plan'))==='progress=plan');
   t('desk: route + demo only in testing mode',parseHash('#progress=desk').view==='desk'&&hashOf(parseHash('#progress=desk'))==='progress=desk'&&parseHash('#progress=desk&desk=nope').fx===undefined&&(parseHash('#progress=desk&desk=stale').fx==='stale')===!!FLAGS.test);   // W6
   t('desk: IST time both ways',dkMs('2026-11-27 11:22 IST')===Date.UTC(2026,10,27,5,52)&&dkIst(Date.UTC(2026,10,27,5,52))==='2026-11-27 11:22 IST'&&dkMs('')===null&&dkWhen('2026-11-27 11:22 IST')==='27 Nov, 11:22');

@@ -9,7 +9,7 @@ const CONFIG={
   keys:{theme:'biostudio.theme',slog:'biostudio.savelog',flags:'biostudio.flags',stash:'biostudio.stash',dockFold:'biostudio.dockfold',desk:'biostudio.desk',sideFold:'biostudio.sidefold',dbgOpen:'biostudio.dbgopen',pack:'biostudio.pack',vwDock:'biostudio.vwdock'},   // dockFold (D-087): Back dock folded on this device · sideFold (DL2, D-140): desktop sidebar collapsed on this device · dbgOpen (SFB): debug box unfolded on this device · vwDock (FVC): the 3D viewer's dock folded on this device
   nav:['today','cards','map','scene','res','settings'],   // EDIT: order of the main nav (SR1, D-098: Resources before Settings — in the More sheet on phone portrait)
   navBar:['today','cards','map','scene'],     // EDIT (U2, D-077): the phone-portrait floating bar = these 4 + More; every other item goes in the More sheet
-  navTest:['studio','progress'],                      // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it)
+  navTest:['packs','studio','progress'],              // EDIT: nav items shown only in testing mode (S1 Studio, W1 progress map — #progress still opens without it; CPA class packs: always there, v72)
   routes:['today','lessons','lesson','mix','cards','card','deck','map','concept','x','scene','day','settings','colours','studio','calib','progress','step','review','rcard','rtour','updates','guide','rpractice','res','explore','ep','board','pack','packs'],   // first key of the hash; see src/js/05-router.js
   home:'today',
   nav2:{tipMs:1500,tipShowMs:6000,room:{gap:8,min:150,seen:.4},dayRows:5,tapPx:8,tapMs:600,dblMs:320,jumps:4,steps:5,restoreMs:2500,restoreMaxMs:15000,settleFrames:12,indexUrl:'content/structure-index.json'},   // EDIT (GAN): how long Back keeps looking for your place while the page draws · frames it must hold · the structure index (tools/index)
@@ -25,7 +25,7 @@ const CONFIG={
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
   debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look','packs','dock','nav'],
-  navPacks:'packs',                           // EDIT (CPA): nav item added once #packs has been opened on this device (not in testing mode — its nav is full)
+  navPacks:'packs',                           // EDIT (CPA): nav item added once #packs has been opened on this device (testing mode always shows it: navTest)
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
   look:{   // EDIT (LAT, RULES C13 "Look and act together"): shares of the free height

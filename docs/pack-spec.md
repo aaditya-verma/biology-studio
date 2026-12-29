@@ -46,7 +46,7 @@ Whole link: **1,800 characters** when made (`CONFIG.packs.maxLink`); the reader 
 ## 3. Addresses
 | Address | Screen |
 |---|---|
-| `#packs` · `#packs=find&p=<id>` · `=arrange` · `=share` | maker |
+| `#packs` · `#packs=find&p=<id>` · `=arrange` · `=share` | maker (testing mode: *Class packs* in the menu; on upright screens Share shows message and send, then the QR code) |
 | `#pack=<code>` · `&v=guide` · `&at=<n>` | pack home · guide · step n when it is a note, a web link or the homework |
 | `#card=…&pk=<key>.<n>` (also `#scene`, `#ep`) | item n inside the pack: pack bar in the top bar |
 
