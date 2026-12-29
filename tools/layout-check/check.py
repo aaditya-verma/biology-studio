@@ -1137,10 +1137,17 @@ async def review_flows(browser, base, report):
     await page.click("#rvSend"); await page.wait_for_timeout(150)
     url = await page.evaluate("window.RV_LAST_URL||''")
     q = {k: v[0] for k, v in parse_qs(urlparse(url).query).items()}
-    want = q.get("template") == "card-review.yml" and q.get("labels") == "review" and q.get("title", "").startswith("[review] E05.01.03 v1 ✎") \
+    want = q.get("template") == "card-review.yml" and "labels" not in q and bool(re.search(r" · text [0-9a-f]{8}$", q.get("title", ""))) and q.get("title", "").startswith("[review] E05.01.03 v1 ✎") \
         and q.get("card", "").startswith("E05.01.03 v1") and q.get("verdict", "").startswith("✎") and q.get("where") == "The card text" \
         and q.get("sure") == "Fairly sure" and "- [x] The facts are right" in q.get("checklist", "") and q.get("note") == "Day 15 should be day 16 (E05.01)."
     ok("form link carries every answer", want, q)
+    await page.click("[data-rv=copy][data-k=card]"); await page.wait_for_timeout(250)   # PRI: the fallback for GitHub's app
+    cp = await page.evaluate("(()=>{const d=document.querySelector('#editdlg');if(d&&d.open)d.close();return window.RV_LAST_COPY||'';})()")
+    ok("Copy my review holds every answer", all(x in cp for x in ("### Card", "E05.01.03 v1", "✎ Needs a fix", "The card text", "Fairly sure", "- [x] The facts are right", "Day 15 should be day 16")), cp)
+    await page.evaluate("location.hash='#rcard=E06.02.01'"); await page.wait_for_function("window.RV_READY==='rcard=E06.02.01' && !document.querySelector('#rvChg').hidden", timeout=20000)
+    ch = await page.evaluate("({li:document.querySelectorAll('#rvChg li').length, ok:document.querySelector('#rvAlready').hidden})")
+    ok("a card changed since her review says what is new", ch["li"] >= 1 and ch["ok"], ch)
+    await page.evaluate("location.hash='#rcard=E05.01.03'"); await page.wait_for_function("window.RV_READY==='rcard=E05.01.03'", timeout=20000)
     # 2. rotate keeps the draft and the place
     await page.evaluate("scrollTo(0,700)")
     for vw, vh in [(844, 390), (390, 844)]:
@@ -1155,13 +1162,13 @@ async def review_flows(browser, base, report):
     await page.wait_for_function("window.RV_READY==='review=mine' && RV.issues && !RV.busy", timeout=20000)
     await page.evaluate("render()")
     words = await page.evaluate("[...document.querySelectorAll('#rv-mine .rv-st')].map(e=>e.textContent.trim())")
-    ok("demo: 7 of hers (not another person's, not a PR), every state shown", len(words) == 7 and any("Fixed in app update 12" in w for w in words) and any("Being fixed" in w for w in words)
+    ok("demo: 11 of hers, 4 without a label (not another person's, not a PR), every state shown", len(words) == 11 and any("Fixed in app update 12" in w for w in words) and any("Being fixed" in w for w in words)
        and any("No change" in w for w in words) and any("Done" in w for w in words) and any("Sent" in w for w in words), words)
     await page.goto(f"{base}?test=1&debug=0&fixture=review&rvlimit=1#review=mine")
     await page.wait_for_function("window.RV_READY==='review=mine' && RV.issues && !RV.busy", timeout=20000)
     await page.evaluate("render()")
     lim = await page.evaluate("({warn:(document.querySelector('#rv-mine .rv-warn')||{}).textContent||'', n:document.querySelectorAll('#rv-mine .rv-mine').length})")
-    ok("rate limit: saved list + when to retry", "wait" in lim["warn"] and "Last checked" in lim["warn"] and lim["n"] == 7, lim)
+    ok("rate limit: saved list + when to retry", "wait" in lim["warn"] and "Last checked" in lim["warn"] and lim["n"] == 11, lim)
     await ctx.close()
     # 4. real mode (no ?test, no GitHub: the API is answered by a stub): first visit → tour → Review; tab appears; tour + draft survive a reload
     ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
@@ -1368,7 +1375,7 @@ async def guide_flows(browser, base, report, preview, out):
     await page.click("#gdHello"); await page.wait_for_timeout(150)
     url = await page.evaluate("window.RV_LAST_URL||''")
     q = {k: v[0] for k, v in parse_qs(urlparse(url).query).items()}
-    ok("Say hello: General feedback form, [hello] title, report + her note, same builder", q.get("template") == "other-feedback.yml" and q.get("labels") == "review"
+    ok("Say hello: General feedback form, [hello] title, report + her note, same builder", q.get("template") == "other-feedback.yml" and "labels" not in q
        and q.get("title") == "[hello] guided session" and q.get("note", "").startswith("Chapters done: ") and q.get("note", "").endswith("Easy on the phone.")
        and "App version: v" in q.get("note", "") and await page.evaluate(f"rvFormUrl('',0,gdHelloData('Easy on the phone.'))==={json.dumps(url)}"), q)
     await ctx.close()

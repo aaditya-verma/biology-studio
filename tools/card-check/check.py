@@ -9,7 +9,7 @@ Run from the repo root:
   python tools/card-check/check.py --only E05.01.01 --debug
   python tools/card-check/check.py --preview --only E05.01.01   # the card's level texts as plain text + word counts (fast)
   python tools/card-check/check.py --dry-run       # list what would be checked
-  python tools/card-check/check.py --write-sources # rebuild content/<book>/sources.json (registry, decisions, sections, terms)
+  python tools/card-check/check.py --write-sources # rebuild content/<book>/sources.json (registry, decisions, sections, terms) + fp in cards/index.json (card-spec §1b)
   python tools/card-check/check.py --calibrate     # mark suggester vs the dossier marks (cards/calibration.json) — must be 5/5
   python tools/card-check/check.py --parity        # Python ↔ app rules agree (needs Playwright + Chromium, or CHROME=/path)
   python tools/card-check/check.py --json          # machine-readable results
@@ -17,6 +17,8 @@ Run from the repo root:
 Owner doc: docs/card-spec.md. EDIT: limits in LIMITS, verbs in VERBS, gate checklists in GATES (keep 15-cards.js in step — --parity).
 """
 import argparse, json, re, sys
+import hashlib
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -731,6 +733,45 @@ def mark_rules(f, p, fid, card, src, final, E, W):
         (E if final else W)("E-approx" if final else "W-approx", fid, "≈ blocks reviewed/shipped (B1)")
 
 
+# ---- text fingerprint (card-spec §1b, PRI): has the teaching text or a question changed since a person reviewed the card?
+def fp_text(c):
+    """The teaching text + questions of a card, nothing else. EDIT: a change here changes every fp (card-spec §1b)."""
+    opt = lambda o: o.get("text", "") if isinstance(o, dict) else o
+    def check(q):
+        return {"id": q.get("id"), "type": q.get("type"), "prompt": q.get("prompt"), "options": [opt(o) for o in q.get("options") or []], "answer": q.get("answer"),
+                "why": q.get("why"), "alt": q.get("alt"), "pins": [[p.get("at"), p.get("answer")] for p in q.get("pins") or []],
+                "items": [[i.get("text"), i.get("answer")] for i in q.get("items") or []]}
+    return {"title": c.get("title"), "objective": (c.get("objective") or {}).get("text"), "body": c.get("body"),
+            "facts": [[f.get("id"), f.get("text"), f.get("where")] for f in c.get("facts") or []],
+            "mis": [[m.get("id"), m.get("wrong"), m.get("right")] for m in c.get("misconceptions") or []],
+            "adult": c.get("adult"), "clinical": c.get("clinical"), "remember": [[r.get("id"), r.get("q"), r.get("a")] for r in c.get("remember") or []],
+            "checks": [check(q) for q in c.get("checks") or []]}
+
+
+def fingerprint(c):
+    return hashlib.sha256(json.dumps(fp_text(c), ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:8]
+
+
+def write_index_fp(book, now=None):
+    """Bring fp + changed in cards/index.json up to date; every other field stays as the chat wrote it. Returns the ids that moved."""
+    cdir = ROOT / "content" / book / "cards"
+    ip = cdir / "index.json"
+    idx = json.loads(ip.read_text(encoding="utf-8"))
+    now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    moved = []
+    for row in idx["cards"]:
+        p = cdir / f"{row['id']}.json"
+        if not p.exists():
+            continue   # card-check reports it (E-index)
+        f = fingerprint(json.loads(p.read_text(encoding="utf-8")))
+        if row.get("fp") != f or not row.get("changed"):
+            row["fp"], row["changed"] = f, now
+            moved.append(row["id"])
+    if moved:
+        ip.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return moved
+
+
 def load_ctx(book):
     M = json.loads((ROOT / "content" / book / "map.json").read_text(encoding="utf-8"))
     sp = ROOT / "content" / book / "sources.json"
@@ -775,7 +816,11 @@ def check_all(a):
     if not a.only:
         idx = json.loads(ip.read_text(encoding="utf-8")) if ip.exists() else {"cards": []}
         want = [{"id": c["id"], "title": c["title"], "status": c["status"], "version": c["version"]} for c in cards.values()]
-        if sorted(idx.get("cards", []), key=lambda x: x["id"]) != sorted(want, key=lambda x: x["id"]):
+        have = [{k: v for k, v in r.items() if k not in ("fp", "changed")} for r in idx.get("cards", [])]
+        for r in idx.get("cards", []):   # card-spec §1b
+            if r["id"] in cards and (r.get("fp") != fingerprint(cards[r["id"]]) or not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\dZ", str(r.get("changed")))):
+                glob.append({"lvl": "E", "code": "E-index", "line": r["id"], "msg": "fp / changed out of date — run with --write-sources"})
+        if sorted(have, key=lambda x: x["id"]) != sorted(want, key=lambda x: x["id"]):
             glob.append({"lvl": "E", "code": "E-index", "line": "index.json", "msg": "out of step with the card files (id, title, status, version)"})
     if glob:
         res["_global"] = glob
@@ -862,7 +907,17 @@ def selftest(a):
         ok = case["expect"] in codes and case.get("not") not in codes   # "not": a code this case must not raise (XR11B1)
         bad += not ok
         print(f"{'✓' if ok else '✗'} {case['name']:<34} expect {case['expect']:<12}{' not ' + case['not'] if case.get('not') else ''} got {', '.join(codes) or '—'}")
-    n = len(st["cases"]) + len(st["registry"])
+    n = len(st["cases"]) + len(st["registry"]) + 2
+    f0 = fingerprint(base)   # card-spec §1b: what moves the text fingerprint, and what must not
+    def moved(fn):
+        c = json.loads(json.dumps(base)); fn(c)
+        return fingerprint(c) != f0
+    seen = [moved(lambda c: c["body"].update(general="x")), moved(lambda c: c["facts"][0].update(text="x")), moved(lambda c: c["checks"].pop()), moved(lambda c: c["checks"][0].update(why="x")),
+            moved(lambda c: c["remember"][0].update(a="x")), moved(lambda c: c["misconceptions"][0].update(right="x")), moved(lambda c: c.update(title="x"))]
+    left = [moved(lambda c: c["facts"][0].update(cite="x", mark="x", note="x")), moved(lambda c: c.update(status="draft", version=9, log=[], review={}, made={}, scene={}, terms={})), moved(lambda c: c["checks"][0].update(show={"day": 1}))]
+    for name, ok in (("fp: text and questions move it", all(seen)), ("fp: sources, camera, log do not", not any(left))):
+        bad += not ok
+        print(f"{'✓' if ok else '✗'} {name}")
     for rg in st["registry"]:   # XR11B2: a registry row keeps "_" in its link, takes its species token, and shows neither in the title
         row = parse_registry("## Tier 1\n" + rg["row"])[0]
         got = {k: row[k] for k in rg["expect"]}
@@ -893,7 +948,7 @@ def parity(a):
     async def go():
         from playwright.async_api import async_playwright
         async with async_playwright() as p:
-            kw = {"args": ["--no-sandbox"]}
+            kw = {"args": ["--no-sandbox"] + os.environ.get("CHROME_ARGS", "").split()}   # --disable-gpu while a render queue runs (I12)
             if os.environ.get("CHROME"):
                 kw["executable_path"] = os.environ["CHROME"]
             try:
@@ -904,11 +959,15 @@ def parity(a):
             await pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/?test=1&debug=0#studio")
             await pg.wait_for_function("window.BOOTED", timeout=20000)
             r = await pg.evaluate("cs=>cardsCheckAll(cs).then(R=>Object.fromEntries(Object.entries(R).map(([k,v])=>[k,v.map(i=>i.lvl+' '+i.code+' '+i.line).sort()])))", cases)
+            fps = await pg.evaluate("async ids=>Object.fromEntries(await Promise.all(ids.map(async id=>[id,await rvFpCalc(await cdCard(id))])))", list(rows))
             await b.close()
-            return r
-    js = asyncio.run(go())
+            return r, fps
+    rows = {r["id"]: r.get("fp") for r in json.loads((ROOT / "content" / a.book / "cards" / "index.json").read_text(encoding="utf-8"))["cards"]}
+    js, fps = asyncio.run(go())
     srv.shutdown()
-    bad = 0
+    off = [i for i in rows if rows[i] != fps.get(i)]   # card-spec §1b: Reviewer mode works the fingerprint out itself (rvFpCalc)
+    bad = len(off)
+    print(f"{'✗' if off else '✓'} text fingerprints: {len(rows) - len(off)}/{len(rows)} the same in the app" + (f" · differ: {', '.join(off[:8])}" if off else ""))
     for cs in cases["cases"]:   # the app must also raise each case's expected code
         k = "case: " + cs["name"]
         if not any(x.startswith("E " + cs["expect"] + " ") for x in js.get(k, [])):
@@ -953,6 +1012,8 @@ def main():
             ix = DOCS / "research" / "source-index.md"
             ix.write_text(source_index_md(fresh) + "\n", encoding="utf-8", newline="\n")
             print(f"wrote {ix.relative_to(ROOT)}")
+        moved = write_index_fp(a.book)
+        print(f"card index: {len(moved)} new text fingerprint(s){': ' + ', '.join(moved[:12]) if moved else ''}")
         return 0
     if a.preview:
         return preview(a)

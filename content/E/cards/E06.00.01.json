@@ -470,6 +470,17 @@
    "date": "26 Dec 2026",
    "ev": "G-A11y pass (3D drills + Try it)",
    "by": "QA & accessibility · G-A11y reviewer (fresh agent)"
+  },
+  {
+   "date": "29 Dec 2026",
+   "ev": "✓ from the Professor (issue #9, 18 Dec 2026; title only: an overall ✓, no ticks sent) was for an older text: not carried over, back under To review",
+   "by": "the Professor (GitHub), logged by Bio · Fix · Prof review intake",
+   "issue": 9,
+   "changed": [
+    "Two new facts: when the limb buds show (fact 8) and the fingers and toes (fact 9).",
+    "New picture questions: put four bodies in order (question 4), name the buds (question 5).",
+    "The card now has a 3D model to turn and check; it had none when you reviewed it."
+   ]
   }
  ],
  "scene": {

@@ -1061,6 +1061,7 @@ html.dev-d .rv-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:st
 .rv-lab{display:block;font-weight:700;margin:10px 0 4px}
 .rv-form select,.rv-form textarea{width:100%} .rv-form textarea{min-height:110px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);padding:8px 10px;resize:vertical}
 .rv-send{width:100%;margin-top:6px} .rv-send[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.rv-copy{width:100%;margin-top:8px} .gd-hello .rv-copy{margin-top:12px} .rv-chg{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-inline-start:4px solid var(--warn);border-radius:var(--r-sm,8px)} .rv-chg .rv-h{margin-top:0} .rv-chg ul{margin:0;padding-inline-start:1.2em}
 .rv-clear{min-height:var(--tap);padding:0 6px;text-decoration:underline;font-weight:600}
 html.dev-pl .rv-cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
 html.dev-tl .rv-cols{grid-template-columns:minmax(0,1fr) minmax(320px,380px);align-items:start}
@@ -1084,7 +1085,7 @@ html.dev-tp .rv-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(m
 .rv-read,.rv-lead,html.dev-tp .rv-pane,html.dev-tp .rv-form{max-width:34em}
 html.dev-p .rv-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 html.dev-pl .rv-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap} html.dev-pl .rv-hd h1{margin:0} html.dev-pl .rv-hd .row{margin:0}
-html.dev-tl .rv-form #rvSendBox,html.dev-d .rv-form #rvSendBox{position:sticky;bottom:calc(-1 * var(--pad));background:var(--surface);padding:8px 0 var(--pad);margin-bottom:calc(-1 * var(--pad));border-top:1px solid var(--line)}
+html.dev-tl .rv-form #rvSendBox,html.dev-d .rv-form #rvSendBox{position:sticky;bottom:calc(-1 * var(--pad));background:var(--surface);padding:8px 0;border-top:1px solid var(--line)}   /* PRI: Send alone is pinned; its help, Copy and Start again scroll */
 html.dev-p #view:has(.rv-tour){display:flex;flex-direction:column;min-height:calc(100dvh - var(--top-h) - env(safe-area-inset-top))} html.dev-p .rv-tour{flex:1 1 auto;width:100%;display:flex;flex-direction:column} html.dev-p .rv-tnav{margin-top:auto}   /* the card fills the room above the tab bar (#view's padding keeps it clear) — G-Art r2 */
 .toast.off{clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:0;white-space:nowrap}   /* H2: the toast's live region stays in the tree between messages */
 html.dev-d .rv-card{max-width:calc(34em + 400px + 4 * var(--gap));margin:0 auto} html.dev-d .rv-cols{justify-content:stretch;grid-template-columns:minmax(0,1fr) minmax(340px,400px)}   /* one left edge for head + columns (G-Art r3) */

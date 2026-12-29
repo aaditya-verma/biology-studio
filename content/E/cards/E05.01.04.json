@@ -326,6 +326,12 @@
    "date": "24 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · R11 incorporate (E00–E05)"
+  },
+  {
+   "date": "29 Dec 2026",
+   "ev": "G-Sci human ✓ · the Professor · issue #5 (15 Dec 2026; title only: an overall ✓, no ticks sent); text unchanged since; sources added and the 3D model updated (20 Dec 2026)",
+   "by": "the Professor (GitHub), logged by Bio · Fix · Prof review intake",
+   "issue": 5
   }
  ]
 }

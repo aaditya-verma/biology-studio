@@ -507,6 +507,19 @@
    "date": "26 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn + G-A11y pass)",
    "by": "Lead scientist · Bio · Build · Graph-aware navigation"
+  },
+  {
+   "date": "29 Dec 2026",
+   "ev": "✓ from the Professor (issue #14, 18 Dec 2026) was for an older text: not carried over, back under To review",
+   "by": "the Professor (GitHub), logged by Bio · Fix · Prof review intake",
+   "issue": 14,
+   "changed": [
+    "Question 2 is new: it asks what crest cells mostly build.",
+    "A new fact: Langman and Moore differ on crest cells in the spinal cord (fact 11).",
+    "New 3D question: follow a crest cell (question 4).",
+    "The card now has a 3D model to turn and check; it had none when you reviewed it.",
+    "Fact 2 now also cites Larsen; its words are the same."
+   ]
   }
  ],
  "scene": {

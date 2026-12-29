@@ -538,6 +538,17 @@
    "date": "25 Dec 2026",
    "ev": "V5c part 2: Try it = sc-E06.01.02 (day 30) + 3D drill q4 label; status reviewed → draft, passes cleared (card-spec §5)",
    "by": "Lead engineer · Bio · Build · V5c cards + drills"
+  },
+  {
+   "date": "29 Dec 2026",
+   "ev": "✓ from the Professor (issue #17, 18 Dec 2026; all ticked but the 3D box) was for an older text: not carried over, back under To review",
+   "by": "the Professor (GitHub), logged by Bio · Fix · Prof review intake",
+   "issue": 17,
+   "changed": [
+    "New picture question: label the split somite and what lies beside it (question 4).",
+    "The card now has a 3D model to turn and check; it had none when you reviewed it.",
+    "Facts 5 and 6 now also cite Larsen; their words are the same."
+   ]
   }
  ],
  "scene": {

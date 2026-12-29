@@ -124,7 +124,7 @@ function shellEvents(){
     if(e.target.closest('#srchb')){searchGo();return;}
   });
   $('#editClose').onclick=()=>$('#editdlg').close();
-  $('#editCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#editTxt').value);$('#editMsg').textContent=STR.copied;}catch(_){$('#editTxt').select();$('#editMsg').textContent=STR.copyFail;}};
+  $('#editCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#editTxt').value);$('#editMsg').textContent=$('#editCopy').dataset.ok||STR.copied;}catch(_){$('#editTxt').select();$('#editMsg').textContent=STR.copyFail;}};
   /* desktop keys (§8a rule 5): / search · Esc back (or close) */
   document.addEventListener('keydown',e=>{
     if(deskKey(e))return;   // DL2: Ctrl K, F6, arrows in a list

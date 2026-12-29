@@ -407,6 +407,18 @@
    "date": "20 Dec 2026",
    "ev": "V5a part 2 re-gate: G-Sci + G-Learn + G-A11y pass (fresh reviewers, every line ok); status draft → reviewed",
    "by": "Lead engineer · Bio · Build · V5a cards + drills"
+  },
+  {
+   "date": "29 Dec 2026",
+   "ev": "✓ from the Professor (issue #25, 18 Dec 2026; all ticked but the 3D box) was for an older text: not carried over, back under To review",
+   "by": "the Professor (GitHub), logged by Bio · Fix · Prof review intake",
+   "issue": 25,
+   "changed": [
+    "The question on the amnion (now the last one) asks about the layer that runs on over the amnion, so its right answer is a different one.",
+    "New 3D question, now the first one: follow a cell into the gut wall.",
+    "Memory prompt 3 is worded a little shorter.",
+    "The card now has a 3D model to turn and check; it had none when you reviewed it."
+   ]
   }
  ],
  "scene": {

@@ -594,6 +594,18 @@
    "date": "27 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Fix · Notochord adult claim"
+  },
+  {
+   "date": "29 Dec 2026",
+   "ev": "✓ from the Professor (issue #6, 15 Dec 2026; title only: an overall ✓, no ticks sent) was for an older text: not carried over, back under To review",
+   "by": "the Professor (GitHub), logged by Bio · Fix · Prof review intake",
+   "issue": 6,
+   "changed": [
+    "The card no longer states as fact that bits of the notochord stay in adult discs: it says the books and studies differ. It now says what the notochord becomes part of as the spine forms (objective, text, fact 7, “What it becomes”, a mix-up, a memory prompt).",
+    "Three new facts: what Langman, Moore and Larsen each say, one human study and one mouse study (facts 8 to 10).",
+    "Question 1 is new: it asks about the time the spine forms, not about adults.",
+    "Fact 7 now also cites Moore; facts 2 and 3 now also cite Larsen."
+   ]
   }
  ]
 }

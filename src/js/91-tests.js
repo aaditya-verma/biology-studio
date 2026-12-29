@@ -213,10 +213,35 @@ function appTests(){
     &&rvCardState({id:'E05.01.01',version:2},[rvParseIssue(I({title:'[review] E05.01.01 v1 ✓ x'}))]).why==='changed'
     &&rvCardState({id:'E05.01.01',version:1},[fx]).why==='fixed');
   {const u=new URL(rvFormUrl('E05.01.01',1,{list:{facts:true},verdict:'fix',where:'body',sure:'mid',note:'Day 16, not 15'})),q=u.searchParams,F=REVIEW_FIELDS;
-    t('form link: template, label, title, fields',q.get('template')===CONFIG.review.form&&q.get('labels')===CONFIG.review.label&&/^\[review\] E05\.01\.01 v1 ✎/.test(q.get('title'))
+    t('form link: template, title, fields; the label comes from the form file, not the link (PRI)',q.get('template')===CONFIG.review.form&&!q.has('labels')&&/^\[review\] E05\.01\.01 v1 ✎/.test(q.get('title'))
       &&q.get(F.card).startsWith('E05.01.01 v1')&&q.get(F.verdict)===STR.rv.verdicts.fix&&q.get(F.where)===STR.rv.where.body&&q.get(F.sure)===STR.rv.sure.mid
       &&q.get(F.checklist).startsWith('- [x] ')&&q.get(F.checklist).includes('- [ ] ')&&q.get(F.note)==='Day 16, not 15',u.search.slice(0,120));
     t('form link round-trips its own title',rvParseTitle(q.get('title')).verdict==='fix');}
+  // PRI: title-only issues, no label, text fingerprints (card-spec §1b), Copy my review
+  {const T='[review] E05.01.01 v1 ✓ Gastrulation · text 3f9a1c07',M={id:'E05.01.01',version:1,fp:'3f9a1c07',changed:'2026-12-10T00:00Z'},S=(o,m)=>rvCardState({...M,...m},[rvParseIssue(I(o))]);
+    const a=rvParseIssue(I({title:T,labels:[],body:null}));t('title-only issue, no label: read in full',a&&a.card==='E05.01.01'&&a.verdict==='ok'&&a.fp==='3f9a1c07'&&a.title==='Gastrulation',JSON.stringify(a));
+    const b=rvParseIssue(I({title:'A thought',labels:[],body:null}));t('no label, free title: still listed as hers',b&&b.kind==='other'&&b.title==='A thought',JSON.stringify(b));
+    t('same text → done, older date or not',S({title:T}).k==='done');
+    t('other text → To review, changed',S({title:T},{fp:'aaaaaaaa'}).why==='changed'&&S({title:T.replace('✓','✎')},{fp:'aaaaaaaa'}).why==='changed');
+    t('no fingerprint: the date decides',S({title:'[review] E05.01.01 v1 ✓ x'}).why==='changed'&&S({title:'[review] E05.01.01 v1 ✓ x',created_at:'2026-12-11T00:00:00Z'}).k==='done');
+    const d={list:{facts:true},verdict:'fix',where:'body',sure:'mid',note:'Day 16'},x=rvPlain('E05.01.01',1,d),y=rvParseIssue(I({title:'hi',labels:[],body:x}));
+    t('Copy my review: every answer, and a pasted one is read back',x.includes('- [x] '+STR.rv.list.facts)&&x.includes('- [ ] ')&&x.includes('Day 16')&&x.includes(STR.rv.sure.mid)&&y.card==='E05.01.01'&&y.verdict==='fix',x.slice(0,160));
+    const kD=JSON.stringify(state.review.drafts),kI=RV.idx;
+    try{RV.idx={cards:[M]};const old=Date.parse('2026-12-01'),D=o=>{state.review.drafts['E05.01.01']={list:{facts:true},verdict:'ok',where:'',sure:'',note:'n',t:old,...o};const r=rvDraftFresh('E05.01.01');return [r,state.review.drafts['E05.01.01']];};
+      const kF=RV.cfp,kM=RV.issues;RV.cfp={};
+      try{RV.issues=[];const s1=D({sentAt:old}),s2=D({}),s3=D({t:Date.parse('2026-12-20')}),off=r=>r[0]&&!r[1].verdict&&!r[1].list.facts;
+        t('ticks for an older text never carry over; a note stays, also after Send without Create',off(s1)&&s1[1].note==='n'&&off(s2)&&s2[1].note==='n'&&!s3[0]&&s3[1].verdict==='ok');
+        const s4=D({t:Date.parse('2026-12-20'),fp:'aaaaaaaa'}),s5=D({fp:'3f9a1c07'});
+        t('the draft knows its text: not the clock',off(s4)&&s4[1].note==='n'&&s4[1].fp==='3f9a1c07'&&!s5[0]&&s5[1].verdict==='ok');
+        RV.issues=[I({created_at:'2026-12-01T00:00:30Z'})];const s6=D({sentAt:old});
+        t('cleared ticks are said in the form, with the note named only if there is one',rvFormHtml('E05.01.01',1).includes(esc(STR.rv.cleared('n')))&&!STR.rv.cleared('').includes('note'));
+        t('a note stays also when only the title reached GitHub',off(s6)&&s6[1].note==='n');
+        RV.cfp={'E05.01.01':'bbbbbbbb'};t('the link carries the text she reads, not a newer index',rvFpTag('E05.01.01')===' · text bbbbbbbb');
+        RV.again={};t('an older copy of a card is fetched again, once',rvOld('E05.01.01')&&!rvOld('E05.01.01'));RV.again={};
+        RV.cfp={'E05.01.01':null};t('no fingerprint of the text on the screen: none in the link, never the index one',rvFpTag('E05.01.01')==='');
+      }finally{RV.cfp=kF;RV.issues=kM;}
+    }finally{RV.idx=kI;state.review.drafts=JSON.parse(kD);}
+    {const p=rvParseTitle('E05.01.01 v1 ✓ Gastrulation · text 3f9a1c07');t('title without [review]: verdict and fingerprint kept',p.verdict==='ok'&&p.ver===1&&p.fp==='3f9a1c07'&&rvParseTitle('Why E05.01.01?').verdict===null);}}
   t('form needs a verdict, a note for ✎ / ?',!rvFormOk({verdict:''})&&!rvFormOk({verdict:'fix',note:' '})&&rvFormOk({verdict:'ok',note:''})&&rvFormOk({verdict:'ask',note:'why?'}));
   {const L=rvParseLog('# Build log\n\n- 21 Nov 2026 · **L1 polish (app v10, D-056 proposed)** · Fix chat · by A. <!--plain: Card fixes.-->\n- 20 Nov 2026 · **X1 Research · Ch 8** · notes\nnot a line');
     t('updates parse: plain line, else title without ids',L.length===2&&L[0].plain==='Card fixes.'&&L[0].title==='L1 polish'&&L[1].plain===''&&L[1].title==='X1 Research · Ch 8',JSON.stringify(L));}
@@ -247,7 +272,7 @@ function appTests(){
     t('first visit: GitHub not answered yet → wait, failed → home (never push her out)',rvFirstOf({...F,known:false})==='wait'&&rvFirstOf({...F,busy:true})==='wait'&&rvFirstOf({...F,err:true,known:false})==='home'&&rvFirstOf({...F,fixture:true})==='home');
     const hd=gdHelloData('Easy.'),hu=gdHelloUrl('Easy.'),q=new URL(hu).searchParams;
     t('Say hello is built by rvFormUrl (one builder for every link)',hu===rvFormUrl('',0,hd));
-    t('Say hello: General feedback form, [hello] title, report + her note',q.get('template')===CONFIG.review.formOther&&q.get('labels')===CONFIG.review.label&&q.get('title')==='[hello] guided session'&&/^Chapters done: \d+ of 9\nTime in the tour \(long breaks not counted\): about \d+ min\nDevice: .+\nApp version: v\d+\n\nEasy\.$/.test(q.get(REVIEW_FIELDS.note))&&q.get(REVIEW_FIELDS.where)===STR.rv.gd.rWhere,q.get(REVIEW_FIELDS.note));
+    t('Say hello: General feedback form, [hello] title, report + her note',q.get('template')===CONFIG.review.formOther&&!q.has('labels')&&q.get('title')==='[hello] guided session'&&/^Chapters done: \d+ of 9\nTime in the tour \(long breaks not counted\): about \d+ min\nDevice: .+\nApp version: v\d+\n\nEasy\.$/.test(q.get(REVIEW_FIELDS.note))&&q.get(REVIEW_FIELDS.where)===STR.rv.gd.rWhere,q.get(REVIEW_FIELDS.note));
     const ph=rvParseIssue({number:30,title:'[hello] guided session',state:'open',labels:[],created_at:'2026-12-19T06:00:00Z',user:{login:CONFIG.review.login}});
     t('her hello shows under My feedback (no label needed)',ph&&ph.kind==='other'&&ph.hello&&ph.st==='sent'&&ph.title==='guided session',JSON.stringify(ph));
     t('general feedback link goes through rvFormUrl too',rvOtherUrl()===rvFormUrl('',0,{kind:'other',title:'[feedback] '})&&new URL(rvOtherUrl()).searchParams.get('template')===CONFIG.review.formOther);

@@ -578,6 +578,19 @@
    "date": "25 Dec 2026",
    "ev": "V5c part 2: Try it = sc-E06.01.02 (day 22) + 3D drill q4 frames, q5 folded; f6 follows the owner's pick D-079 (d) (⚑, second site in the body), f10 = the book's version in More (D-124); status reviewed → draft, passes cleared (card-spec §5)",
    "by": "Lead engineer · Bio · Build · V5c cards + drills"
+  },
+  {
+   "date": "29 Dec 2026",
+   "ev": "✓ from the Professor (issue #12 and #21, 18 Dec 2026) was for an older text: not carried over, back under To review",
+   "by": "the Professor (GitHub), logged by Bio · Fix · Prof review intake",
+   "issue": 21,
+   "changed": [
+    "The text now says a second seam starts at the front end and runs backward only (fact 6 is now a main fact, marked as differing from Langman). Fact 10 gives Langman’s version.",
+    "Small word changes in the plain text and in fact 8.",
+    "New picture questions: put the slices in order (question 4), closed or still open (question 5).",
+    "The card now has a 3D model to turn and check; it had none when you reviewed it.",
+    "Facts 1 and 4 now also cite Larsen; their words are the same."
+   ]
   }
  ],
  "scene": {

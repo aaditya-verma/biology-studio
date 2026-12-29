@@ -487,6 +487,17 @@
    "date": "26 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn + G-A11y pass)",
    "by": "Lead scientist · Bio · Build · Graph-aware navigation"
+  },
+  {
+   "date": "29 Dec 2026",
+   "ev": "✓ from the Professor (issue #13, 18 Dec 2026) was for an older text: not carried over, back under To review",
+   "by": "the Professor (GitHub), logged by Bio · Fix · Prof review intake",
+   "issue": 13,
+   "changed": [
+    "Question 3: one wrong answer has new words.",
+    "New picture questions: label the two openings (question 4), turn the embryo to a view (question 5).",
+    "The card now has a 3D model to turn and check; it had none when you reviewed it."
+   ]
   }
  ],
  "scene": {

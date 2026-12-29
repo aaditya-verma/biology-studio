@@ -1,6 +1,6 @@
 # Setup guide — run Biology Studio on a second laptop
 
-*(Purpose: §0 = the reviewer's zero-setup start; §0a–§8 = full setup for a collaborator's Windows + NVIDIA laptop, and how two people share the project. Updated: 29 Dec 2026 · Bio · Build · Class packs (§0: class packs, one line). Before: 21 Dec 2026 · Bio · Fix · pre-commit hook (§6a: the pre-commit hook, D-137). Before: 20 Dec 2026 · Bio · Fix · owner answers 19 Dec (§0 + §0a: Drive is view-only for now — renders/ Commenter, research/ Viewer, the rest by link; H1.q4). Before: 15 Dec 2026 · Bio · Fix · R1a end duties (§5 step 6: Playwright's browser not installed on the new laptop; Edge used). Before: 14 Dec 2026 · Bio · Fix · laptop move (§5: new laptop E: Studio home, Python 3.12, Blender 4.5 LTS, PyTorch cu128, conda terms, FFmpeg from a normal window, PowerShell vs Anaconda Prompt). Before: 22 Nov 2026 · Bio · Build · U2 part 2 — §6a: sync.bat lock guard (`--lock-ok`, staged-only commit, D-087) + trouble row. Before: 22 Nov 2026 · Bio · Fix · CI guard — §6a: sync.bat pre-push guard, ci.bat CI status (D-083). Before: 22 Nov 2026 · Bio · Research · X1 Ch 13 — §3 + §5 step 2: private `references\` folder in Studio home that chats stage from (D-069). Before: 21 Nov 2026 · Bio · Build · H2 reviewer mode — §0 Reviewer: start here (D-060, D-061). Before: 17 Nov 2026 · Bio · Build · H1 shared repo — repo live, §6a commit route (D-027).)*
+*(Purpose: §0 = the reviewer's zero-setup start; §0a–§8 = full setup for a collaborator's Windows + NVIDIA laptop, and how two people share the project. Updated: 29 Dec 2026 · Bio · Fix · Prof review intake (§0: a changed card comes back, Copy my review). Before: 29 Dec 2026 · Bio · Build · Class packs (§0: class packs, one line). Before: 21 Dec 2026 · Bio · Fix · pre-commit hook (§6a: the pre-commit hook, D-137). Before: 20 Dec 2026 · Bio · Fix · owner answers 19 Dec (§0 + §0a: Drive is view-only for now — renders/ Commenter, research/ Viewer, the rest by link; H1.q4). Before: 15 Dec 2026 · Bio · Fix · R1a end duties (§5 step 6: Playwright's browser not installed on the new laptop; Edge used). Before: 14 Dec 2026 · Bio · Fix · laptop move (§5: new laptop E: Studio home, Python 3.12, Blender 4.5 LTS, PyTorch cu128, conda terms, FFmpeg from a normal window, PowerShell vs Anaconda Prompt). Before: 22 Nov 2026 · Bio · Build · U2 part 2 — §6a: sync.bat lock guard (`--lock-ok`, staged-only commit, D-087) + trouble row. Before: 22 Nov 2026 · Bio · Fix · CI guard — §6a: sync.bat pre-push guard, ci.bat CI status (D-083). Before: 22 Nov 2026 · Bio · Research · X1 Ch 13 — §3 + §5 step 2: private `references\` folder in Studio home that chats stage from (D-069). Before: 21 Nov 2026 · Bio · Build · H2 reviewer mode — §0 Reviewer: start here (D-060, D-061). Before: 17 Nov 2026 · Bio · Build · H1 shared repo — repo live, §6a commit route (D-027).)*
 
 **Reviewing only?** Read **§0** and stop there — nothing to install.
 
@@ -21,7 +21,7 @@
 5. **Follow it:** **My feedback** shows each thing you sent: *Sent — waiting for Aaditya* → *Being fixed* → *Fixed in app update N* (or *Done*, *Answered*, *No change needed*; tap one to read the reply on GitHub). A fixed card comes back under To review for a last look. On a phone, stay in the browser if GitHub offers its app. **What's new** lists new or changed cards and the team's updates; **All updates** shows the full list in plain words.
 
 **Good to know**
-- Your ✓ is the **human science check** for that version of the card. Aaditya decides on each ✎ before anything changes (D-060).
+- Your ✓ is the **human science check** for the text you read. When the text or a question changes, the card comes back under To review with a list of what is new. Aaditya decides on each ✎ before anything changes (D-060).
 - Feedback on GitHub is **public**. Write as you would on a public page: no patient details, and **don't paste book text or figures** — a chapter and page number is enough (RULES §G).
 - Your email address is not in the app or the repo.
 - **Class packs (coming soon):** you will be able to pick cards, 3D scenes, videos and questions and send them to a class as one link. It is being tested now; Aaditya will tell you when it is open.
@@ -35,6 +35,7 @@
 | A blank or old page | Pull down to refresh (phone) or press Ctrl + Shift + R (laptop). |
 | "GitHub asks us to wait a little" | Normal — GitHub limits how often the app may ask. Your list is still shown; it checks again later by itself. |
 | You sent something but it's not in My feedback | Did you press **Create** on GitHub? Then tap **Check for news**. |
+| GitHub opens almost empty (often in GitHub's own phone app) | Go back to the app, tap **Copy my review**, then paste into the big box on GitHub. |
 | GitHub says "Sign in" | Sign in, then press **Send on GitHub** in the app again — your answers are still there. |
 
 *Later (Level 3), if you want to build too: the rest of this guide, from §0a.*

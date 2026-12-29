@@ -1,6 +1,74 @@
 {
- "_about": "H2 demo for ?test=1&fixture=review — GitHub API shape (issues list). Covers: done (✓ closed), being fixed (label fixing), sent (open), fixed in v12 (milestone), closed no change (not_planned), general feedback, a title she edited (parsed from the form body), another person's issue and a pull request (both left out). Add &rvlimit=1 to see the rate-limit message.",
+ "_about": "H2 demo for ?test=1&fixture=review — GitHub API shape (issues list). Covers: done (✓ closed), being fixed (label fixing), sent (open), fixed in v12 (milestone), closed no change (not_planned), general feedback, a title she edited (parsed from the form body), PRI: no label + a free title (112), an old text fingerprint (111), no label and the card changed since, with its list (15), title only (4); another person's issue and a pull request (both left out). Add &rvlimit=1 to see the rate-limit message.",
  "items": [
+  {
+   "number": 112,
+   "title": "A thought about the app",
+   "state": "open",
+   "state_reason": null,
+   "labels": [],
+   "milestone": null,
+   "created_at": "2026-12-29T06:00:00Z",
+   "closed_at": null,
+   "updated_at": "2026-12-29T06:00:00Z",
+   "comments": 0,
+   "html_url": "https://github.com/aaditya-verma/biology-studio/issues/112",
+   "user": {
+    "login": "komalverma00500-byte"
+   },
+   "body": null
+  },
+  {
+   "number": 111,
+   "title": "[review] E05.01.04 v1 ✓ Epiblast is not ectoderm · text 00000000",
+   "state": "open",
+   "state_reason": null,
+   "labels": [],
+   "milestone": null,
+   "created_at": "2026-12-28T06:00:00Z",
+   "closed_at": null,
+   "updated_at": "2026-12-28T06:00:00Z",
+   "comments": 0,
+   "html_url": "https://github.com/aaditya-verma/biology-studio/issues/111",
+   "user": {
+    "login": "komalverma00500-byte"
+   },
+   "body": null
+  },
+  {
+   "number": 15,
+   "title": "[review] E06.02.01 v1 ✓ Three strips of mesoderm",
+   "state": "open",
+   "state_reason": null,
+   "labels": [],
+   "milestone": null,
+   "created_at": "2026-12-18T08:52:17Z",
+   "closed_at": null,
+   "updated_at": "2026-12-18T08:52:17Z",
+   "comments": 0,
+   "html_url": "https://github.com/aaditya-verma/biology-studio/issues/15",
+   "user": {
+    "login": "komalverma00500-byte"
+   },
+   "body": "### Card\n\nE06.02.01 v1 · Three strips of mesoderm\n\n### Overall\n\n✓ Looks right"
+  },
+  {
+   "number": 4,
+   "title": "[review] E05.01.03 v1 ✓ Cells move in",
+   "state": "open",
+   "state_reason": null,
+   "labels": [],
+   "milestone": null,
+   "created_at": "2026-12-15T17:00:54Z",
+   "closed_at": null,
+   "updated_at": "2026-12-15T17:00:54Z",
+   "comments": 0,
+   "html_url": "https://github.com/aaditya-verma/biology-studio/issues/4",
+   "user": {
+    "login": "komalverma00500-byte"
+   },
+   "body": null
+  },
   {
    "number": 108,
    "title": "[review] E05.01.02 v1 ✎ Primitive streak",

@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DECISIONS = "studio-docs/claude/DECISIONS.md"
 STEPS = "studio-docs/build/steps.json"
 SOURCES = "content/E/sources.json"
-GENERATED = [SOURCES, "studio-docs/research/source-index.md"]   # both are written by --write-sources and compared by card-check
+CARD_INDEX = "content/E/cards/index.json"
+GENERATED = [SOURCES, "studio-docs/research/source-index.md", CARD_INDEX]   # all are written by --write-sources and compared by card-check
 TRIGGERS = re.compile("^(?:" + "|".join([*map(re.escape, [DECISIONS, STEPS, *GENERATED]), r"content/[^/]+/cards/[^/]+\.json"]) + ")$")   # GENERATED: an old copy staged on its own is stale too
 CHECKS = [("card-check --write-sources", ["tools/card-check/check.py", "--write-sources"]),
           ("card-check", ["tools/card-check/check.py"]),
@@ -68,6 +69,24 @@ def run_checks(snap):
     return True
 
 
+def to_folder(f, blob, was):
+    """Put a rebuilt file in the folder. The card index is also edited by hand: with unstaged edits there, only fp + changed are brought in (PRI)."""
+    p, data = ROOT / f, git("cat-file", "blob", blob)
+    if f == CARD_INDEX and p.exists():
+        mine = p.read_bytes().replace(b"\r\n", b"\n")
+        if git("hash-object", "--stdin", data=mine).decode().strip() != was:
+            try:
+                fresh, idx = {r["id"]: r for r in json.loads(data)["cards"]}, json.loads(mine)
+                for r in idx["cards"]:
+                    r.update({k: fresh[r["id"]][k] for k in ("fp", "changed") if r["id"] in fresh and k in fresh[r["id"]]})
+            except (ValueError, KeyError, TypeError) as ex:
+                say(f"your unstaged edits in {f} are left as they are ({type(ex).__name__}: not readable as the card index)")
+                return
+            data = (json.dumps(idx, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+            say(f"kept your unstaged edits in {f}; only the text fingerprints were brought up to date")
+    p.write_bytes(data)
+
+
 def hook(dry=False):
     hit = [f for f in staged_files() if TRIGGERS.match(f)]
     dbg("staged files that need the checks:", hit or "none")
@@ -80,13 +99,13 @@ def hook(dry=False):
         git("checkout-index", "-a", "--ignore-skip-worktree-bits", f"--prefix={snap.as_posix()}/")
         if not run_checks(snap):
             return 1
-        new = {}
+        new, was = {}, {}
         for f in GENERATED:   # compare and stage with LF, as git stores them
             data = (snap / f).read_bytes().replace(b"\r\n", b"\n")
             blob = git("hash-object", "-w", "--stdin", data=data).decode().strip()
             old = git("ls-files", "-s", "--", f).decode().split()
             if old[1:2] != [blob]:
-                new[f] = blob
+                new[f], was[f] = blob, (old[1:2] or [None])[0]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if not new:
@@ -99,13 +118,15 @@ def hook(dry=False):
     # then hold the old sources.json as a staged change. So stop, leave the rebuilt files in the folder, and say what to add.
     if Path(os.environ.get("GIT_INDEX_FILE", "")).name.startswith("next-index-"):
         for f, blob in new.items():
-            (ROOT / f).write_bytes(git("cat-file", "blob", blob))
+            to_folder(f, blob, was[f])
         say("STOPPED: this commit makes", ", ".join(new), "out of date. Rebuilt in your folder, nothing committed.")
         say("Add to the same commit line:", " ".join(new))
         return 1
     for f, blob in new.items():
         git("update-index", "--add", "--cacheinfo", f"100644,{blob},{f}")
-    git("checkout-index", "-f", "-u", "--", *new)   # the folder copy too: a generated file, never edited by hand
+    for f, blob in new.items():   # the folder copy too
+        to_folder(f, blob, was[f])
+    subprocess.run(["git", "update-index", "-q", "--refresh"], cwd=ROOT, capture_output=True)
     say("passed; rebuilt and added to the commit:", ", ".join(new))
     return 0
 
@@ -234,6 +255,21 @@ def selftest(only=None):
         c, o = commit("-a")
         return not has(998) and has("001") and clean(), o
 
+    def t_card_fp():   # PRI: a reworded card gets its new text fingerprint in the same commit; a new cite does not move it
+        fp = lambda: next(r for r in json.loads(committed(CARD_INDEX))["cards"] if r["id"] == "E05.01.01")
+        a = fp(); edit(card, lambda t: t.replace('"why": "', '"why": "So: ', 1)); g("add", card)
+        c, o = commit(); b = fp()
+        edit(card, lambda t: t.replace('"ev": "', '"ev": "x ', 1)); g("add", card)
+        c2, o2 = commit()
+        return c == 0 and c2 == 0 and a["fp"] != b["fp"] and b["changed"] > a["changed"] and fp() == b and clean(), o + o2
+
+    def t_index_edit():   # PRI G-Eng: an unstaged hand edit in the card index survives a commit that rebuilds it
+        edit(card, lambda t: t.replace('"why": "', '"why": "So: ', 1)); g("add", card)
+        edit(CARD_INDEX, lambda t: t.replace('"title": "', '"title": "MINE ', 1))
+        c, o = commit(); a = json.loads((w / CARD_INDEX).read_text(encoding="utf-8")); b = json.loads(committed(CARD_INDEX))
+        row = lambda d: next(r for r in d["cards"] if r["id"] == "E05.01.01")
+        return c == 0 and "MINE " in json.dumps(a) and "MINE " not in json.dumps(b) and row(a)["fp"] == row(b)["fp"], o
+
     def t_exec():   # Linux ignores a hook that is not executable; the copy above sets the bit itself, so look at the repo (G-Eng S2)
         m = git("ls-files", "-s", "--", "tools/hooks/pre-commit").decode()
         return m.startswith("100755"), f"file mode in git: {m or 'not added yet'} - run: git update-index --chmod=+x tools/hooks/pre-commit"
@@ -248,7 +284,7 @@ def selftest(only=None):
              ("good steps.json: passes", t_good_steps), ("deleted card, index not updated: blocked", t_deleted_card),
              ("git commit -a: rebuilt into the commit", t_commit_a), ("git commit -- path: stops, says what to add", t_commit_paths),
              ("file pinned with skip-worktree: left alone", t_pinned), ("checker missing: blocked", t_no_checker), ("--dry-run changes nothing", t_dry),
-             ("stale sources.json committed alone: put right", t_stale_alone), ("hook is executable in git", t_exec), ("hook keeps LF line endings", t_lf), ("sync.bat turns the hook on", t_sync)]
+             ("stale sources.json committed alone: put right", t_stale_alone), ("reworded card: new text fingerprint in the commit, a log line leaves it", t_card_fp), ("unstaged edit in the card index: kept", t_index_edit), ("hook is executable in git", t_exec), ("hook keeps LF line endings", t_lf), ("sync.bat turns the hook on", t_sync)]
     try:
         for f in git("ls-files", "-z", "-c", "-o", "--exclude-standard").decode("utf-8").split("\0"):
             if f and (ROOT / f).is_file():
