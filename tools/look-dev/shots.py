@@ -182,6 +182,8 @@ def check(timings=None):
                     continue
                 if build_of(s["id"], spec) == "body":
                     errs += body_errors(f"{cut} {s['id']} seg {i}", g, cams_of(cut))
+                if build_of(s["id"], spec) == "entry":
+                    errs += entry_errors(f"{cut} {s['id']} seg {i}", g, cams_of(cut))
                 for cam in cams_of(cut):
                     c = cam_of(g, cam)
                     moves = [k for k in ("fill", "az", "el", "pan") if isinstance(c.get(k), list) and c[k][0] != c[k][1]]
@@ -559,6 +561,8 @@ def blender_main(a):
             return wall_shot(a, info, spec, cam_id)      # the whole shot (S1E13, S1E15, S1E16): the trunk slice, days 18-28
         elif build == "fold_wall":
             return fold_wall_shot(a, info, spec, cam_id)      # both, a hard cut between them (S1E13 S19): a builder of its own, so a change of one kind leaves the other's look ids alone
+        elif build == "entry":
+            built = entry_seg(scene, subj, seg, R, D, info, (sa, sb), a.seed)      # the S1E01 disc + where cells go in, their paths, the outside (S1E05)
         elif build != "embryo":
             raise SystemExit(f"[r1a] FAILED: {a.shot}: no builder {build!r}")
         else:
@@ -2843,6 +2847,396 @@ def slice_shot(a, info, spec, cam_id, kinds):
     if probes:
         meta["delta_e00"] = probes
     shot_files(a, info, cam_id, size, samples, frames, times, meta, tris, 0.1)
+
+
+# ---- entry (S1E05): the S1E01 disc (sc-E00.01.04, days 16-17, embryo_seg unchanged) + where cells go in along the node and streak, their paths under the see-through top layer,
+# the places where they settle, and a plain soft margin outside the disc. The book gives the order of the zones, no lengths: borders are ours, so they end softly. README §10.
+ENTRY_SCENE, ENTRY_DAYS = "sc-E00.01.04", (16, 17)
+ENTRY_NAMES = {0: "midline", 1: "paraxial", 2: "intermediate", 3: "lateral", 4: "outside"}      # anchors of the settled places (+ _b = the embryo's left)
+ENTRY_SPAN = {1: (0.0, 0.24), 2: (0.40, 0.57), 3: (0.65, 0.81), 4: (0.90, 1.0)}      # EDIT: zone along the streak: 0 = node, 1 = tail end. Order from E05.04.02 f3-f7, lengths ours
+ENTRY_AT = {"front": -0.055, "head": 0.10, "half": 0.485, "back": 0.73, "tail": 0.95}      # EDIT: where a ring can sit (share of the streak, as above)
+# EDIT: cells per side: (share of the streak where it goes in, x and y where it settles, on the 4 x 2.88 disc). Farthest first, so no cell passes through a settled one.
+# The places lie side by side, midline to edge, at one level: the pattern runs outward, not head to tail (E05.04.02 m2). Packing tells them apart (one mesoderm colour, B3): 1 a close cluster, 2 single file, 3 loose, 4 scattered. Never a finished strip (S1E05 N5)
+ENTRY_CELLS = {0: ((-0.045, 0.0, 0.98), (-0.045, 0.0, 0.70), (-0.045, 0.0, 0.42)),
+               1: ((0.0, 0.28, 0.72), (0.13, 0.45, 0.61), (0.08, 0.28, 0.49), (0.15, 0.45, 0.37), (0.19, 0.29, 0.26)),
+               2: ((0.42, 0.75, 0.50), (0.50, 0.75, 0.24), (0.56, 0.74, -0.02)),
+               3: ((0.66, 1.10, 0.40), (0.72, 1.05, 0.10), (0.77, 1.10, -0.18), (0.80, 1.02, -0.45)),
+               4: ((0.92, 0.66, -2.12), (0.95, 0.36, -2.30), (0.98, 0.14, -2.50))}
+ENTRY_HERE = ((0.16, 0.24), (0.62, 0.34), (1.12, 0.22), (1.75, 0.33), (2.45, 0.24), (3.05, 0.33), (3.70, 0.22), (3.98, 0.36), (5.46, 0.38), (5.75, 0.24), (4.96, 0.62), (4.43, 0.59))      # EDIT: cells already outside (angle, distance from the disc edge): a second source (E05.04.02 f9)
+ENTRY_R = 0.095             # EDIT: cell radius; 0.83 x S1E01's marked cell, so three places fit side by side inside the disc
+ENTRY_PHASE = (0.24, 0.38)  # a cell's way: on the surface to the groove, down through it, then under the top layer
+ENTRY_INSIDE = (0.48, 0.42)  # zone 4 is still wholly under the disc's edge up to here (first cell alone, more cells); past it the margin must be drawn
+ENTRY_START = 0.34          # EDIT: how far beside the midline a cell sets off on the surface
+ENTRY_PATHS = 2             # EDIT: paths drawn per zone and side (its first cells)
+ENTRY_LINE = 0.024          # EDIT: radius of a path
+ENTRY_LIFT = 0.055          # EDIT: a path lies this much above the middle of its cell, so the layer does not cut it into flecks
+ENTRY_PAIR = 0.08           # EDIT: the embryo's left cell of a pair sets off this share of the zone's time later: two grey cells in step look like eyes
+ENTRY_MARK = {"x": 0.36, "r": 0.027, "rgb": (1.0, 0.90, 0.80), "on": 0.95, "off": 0.16}      # EDIT: zone markers beside the streak: distance, half width, neutral colour, light
+ENTRY_STYLE = {1: ((0.5, 0.52),), 2: ((0.22, 0.20), (0.78, 0.20)), 3: ((0.10, 0.05), (0.50, 0.05), (0.90, 0.05)), 4: ((0.24, 0.24), (0.88, 0.05))}      # EDIT: line, dashes, dots, dash-dot: (middle, half length) as shares of the zone
+ENTRY_DIM = 0.86            # EDIT: how grey a zone that is not lit gets
+ENTRY_FADE = 0.3            # EDIT: seconds a zone takes to light up or grey out
+EXTRA_LAYERS = {**EXTRA_LAYERS, "entry": {"meso": [*LAYERS["meso"], "EntryHere", *(f"Entry{k}{z}" for k in ("Cells", "Path") for z in range(5))]}}      # set as a whole: `EXTRA_LAYERS["entry"] = …` would run for every shot and change every look id
+ENTRY_RIM = (1.05, 0.48)    # EDIT: the margin outside the disc: how far it reaches, how solid it is at the disc edge
+ENTRY_HAZE = 0.55           # EDIT: how bright the margin is
+
+
+ENTRY_KEYS = {"f", "day", "scene", "pitch", "alpha", "dim", "glow", "hl", "go", "settled", "marks", "count", "side", "stop", "wait", "paths", "outside", "mark_ring", "lit", "cam_lesson", "cam_short", "why"}
+
+
+def entry_errors(name, seg, cams):
+    """Data rules of an entry segment (README §10). First the form of every key, so a wrong value is a line here and never a crash"""
+    errs, bad = [], lambda k, want: errs.append(f"{name}: {k} {seg.get(k)!r}: {want}")
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)      # noqa: E731
+    zone = lambda v, low=0: isinstance(v, int) and not isinstance(v, bool) and low <= v <= 4      # noqa: E731
+    go, stop, ring, lit, names = seg.get("go", {}), seg.get("stop", 1.0), seg.get("mark_ring"), seg.get("lit"), {*ENTRY_AT, "node", "cell"}
+    if set(seg) - ENTRY_KEYS:
+        errs.append(f"{name}: unknown keys {sorted(set(seg) - ENTRY_KEYS)}; this builder reads {sorted(ENTRY_KEYS)}")
+    if seg.get("scene") != ENTRY_SCENE:
+        bad("scene", f"must be {ENTRY_SCENE} (it is part of the look id)")
+    if not isinstance(go, dict) or any(z not in {str(x) for x in ENTRY_CELLS} or not (isinstance(w, list) and len(w) == 2 and all(map(num, w)) and 0 <= w[0] < w[1] <= 1) for z, w in go.items()):
+        bad("go", '{"zone 0-4": [from, to]} in shares of the segment')
+    for k, low in (("settled", 0), ("marks", 1)):
+        if not isinstance(seg.get(k, []), list) or any(not zone(z, low) for z in seg.get(k, [])):
+            bad(k, f"a list of zones {low}-4, as numbers" + (" (zone 0 has only the ring, front)" if low else ""))
+    if not zone(min(seg["count"], 4) if num(seg.get("count")) else seg.get("count", 1), 1):
+        bad("count", "a whole number from 1")
+    if seg.get("side") not in (None, 1, -1):
+        bad("side", "1 = the embryo's right, -1 = its left")
+    if not (num(stop) and 0 < stop <= 1 or isinstance(stop, dict) and isinstance(go, dict) and all(z in go and num(v) and 0 < v <= 1 for z, v in stop.items())):
+        bad("stop", "a share above 0 up to 1, or {zone in go: share}")
+    if lit is not None and not (isinstance(lit, list) and all(isinstance(x, list) and len(x) == 2 and num(x[0]) and (x[1] is None or isinstance(x[1], list) and all(map(zone, x[1]))) for x in lit)):
+        bad("lit", "[[share of the shot, [zones as numbers] or null], …]")
+    if not (ring is None or isinstance(ring, str) or isinstance(ring, list) and all(isinstance(x, list) and len(x) == 2 and num(x[0]) and (x[1] is None or isinstance(x[1], str)) for x in ring)):
+        bad("mark_ring", "a name or [[share of the segment, name or null], …]")
+    day = seg.get("day", 17)
+    if not (num(day) or isinstance(day, list) and day and (all(map(num, day)) or all(isinstance(x, list) and len(x) == 2 and all(map(num, x)) for x in day))):
+        bad("day", "a day, [from, to] or [[share, day], …]")
+    if errs:
+        return errs
+    if not all(ENTRY_DAYS[0] <= d <= ENTRY_DAYS[1] for d in days_in(seg.get("day", 17))):
+        bad("day", f"outside {ENTRY_DAYS}")
+    if seg.get("outside", False) not in (True, False, "margin"):
+        bad("outside", 'true, or "margin" = the margin without the cells that are already there')
+    if set(go) & {str(z) for z in seg.get("settled", [])}:
+        errs.append(f"{name}: a zone is both moving (go) and settled")
+    if ("4" in go and entry_stop(seg, 4) > ENTRY_INSIDE[seg.get("count", 9) > 1] or 4 in seg.get("settled", [])) and not seg.get("outside"):
+        errs.append(f"{name}: zone 4 goes past the edge of the disc: needs outside: true, or stop at most {ENTRY_INSIDE}")
+    for r in [ring] if isinstance(ring, str) else [x[1] for x in ring or []]:
+        if r is not None and r not in names:
+            bad("mark_ring", f"one of {sorted(names)}")
+        if r == "cell" and not go:
+            bad("mark_ring", "cell needs a moving cell (go)")
+    for cam in cams:
+        if cam_of(seg, cam).get("fit", "disc") not in ("disc", "node", "streak", "front", "middle", "half", "tail", "all"):
+            errs.append(f"{name} {cam}: fit {cam_of(seg, cam).get('fit')!r} is not one of this builder's")
+    return errs
+
+
+def entry_list(seg):
+    """[(zone, side, number, (share, x, y))] of the segment's cells, in a fixed order; `count` = only the first cells of each zone, `side` = one side only"""
+    zones = sorted({*(int(z) for z in seg.get("go", {})), *seg.get("settled", [])})
+    sides = [seg["side"]] if seg.get("side") else [1, -1]
+    return [(z, s, i, c) for z in zones for i, c in enumerate(ENTRY_CELLS[z][:seg.get("count", 9)]) for s in (sides if z else [1 if i % 2 else -1])]
+
+
+def entry_y(d, share):
+    """y of a share of the streak: 0 = the node, 1 = the tail end"""
+    return d.tip - share * (d.tip - d.y0)
+
+
+def entry_under(d, x, y):
+    """Height of a cell under the top layer: on the dorsal face of its layer, so it shows; outside the disc it goes on at the height of the edge"""
+    import numpy as np
+    return d.epi_bot(np.asarray(x, float), np.asarray(y, float)) - 0.02
+
+
+def entry_way(d, zone, side, cell, u):
+    """A cell's place at u (0..1, array) of its way: along the surface to the groove, down, then sideways and forward (zone 4: out over the tail edge). It keeps to its side of the streak."""
+    import numpy as np
+    import disc as D
+    share, tx, ty = cell
+    u = np.atleast_1d(np.asarray(u, float))
+    y0, kx, ky = entry_y(d, share), d.W / 1.44, d.L / 2.0
+    a, b = ENTRY_PHASE
+    x_in, x_out = (0.10, 0.10) if zone else (0.02, 0.0)      # its own side of the groove, so a pair never overlaps
+    # on the surface
+    s1 = np.clip(u / a, 0, 1)
+    x = ENTRY_START + (x_in - ENTRY_START) * s1
+    y = np.full_like(x, y0) - 0.04 * (1 - s1)
+    # through the groove
+    s2 = D.smooth((u - a) / (b - a))
+    x = x + (x_out - x_in) * s2
+    # under the top layer: a curve that leaves the streak sideways and then turns to its place
+    s3 = np.clip((u - b) / (1 - b), 0, 1)
+    s3 = s3 * (2 - s3)
+    mx, my = ((0.62 if zone < 3 else 0.72) * tx, y0 + 0.22 * (ty * ky - y0)) if 0 < zone < 4 else (max(0.115, 0.40 * tx) if zone else 0.0, (y0 + ty * ky) / 2)
+    qx = (1 - s3) ** 2 * x_out + 2 * s3 * (1 - s3) * mx * kx + s3 ** 2 * tx * kx
+    qy = (1 - s3) ** 2 * y0 + 2 * s3 * (1 - s3) * my + s3 ** 2 * ty * ky
+    x, y = np.where(u > b, qx, x), np.where(u > b, qy, y)
+    top = d.epi_top(x * side, y) + 0.05
+    return np.stack([x * side, y, top + (entry_under(d, x * side, y) - top) * s2], -1)
+
+
+def entry_stop(seg, zone):
+    """How far the cells of a zone come (1 = to their place)"""
+    v = seg.get("stop", 1.0)
+    return float(v.get(str(zone), 1.0) if isinstance(v, dict) else v)
+
+
+def entry_u(seg, zone, number, f, side=1):
+    """How far a cell of a zone has come at segment share f: they leave one after the other, the left side a little after the right"""
+    if zone in seg.get("settled", []):
+        return 1.0
+    a, b = seg["go"][str(zone)]
+    n = len(ENTRY_CELLS[zone][:seg.get("count", 9)])
+    late = ENTRY_PAIR if zone else 0.0
+    lag = (b - a) * (0.42 * number / max(1, n - 1) + (late if side < 0 else 0.0))
+    t = min(1.0, max(0.0, (f - a - lag) / ((b - a) * ((0.58 if n > 1 else 1.0) - late))))
+    return entry_stop(seg, zone) * (t * t * (3 - 2 * t) if t < 1 else 1.0)
+
+
+def entry_lit(seg, zone, share, dur):
+    """0..1: is this zone lit at this share of the shot"""
+    keys, v = seg.get("lit"), 1.0
+    for k, (t, on) in enumerate(keys or []):
+        want = 1.0 if on is None or zone in on else 0.0
+        v = want if k == 0 else v + (want - v) * min(1.0, max(0.0, (share - t) * dur / ENTRY_FADE))
+    return v
+
+
+def entry_edge(d, ang, out):
+    """A point outside the disc, `out` from its edge"""
+    import numpy as np
+    y = d.L * np.sin(ang)
+    x = d.hw(y) * np.sign(np.cos(ang)) + 0.0
+    nx, ny = x / d.W ** 2, y / d.L ** 2
+    n = np.sqrt(nx ** 2 + ny ** 2) + 1e-9
+    return x + nx / n * out, y + ny / n * out
+
+
+def entry_margin(d, n=180, m=14):
+    """The plain margin outside the disc: a soft sheet that starts under the disc's edge and fades outward. Returns vertices, faces, how solid each vertex is"""
+    import numpy as np
+    import disc as D
+    A, K = np.meshgrid(np.linspace(0, 2 * np.pi, n, endpoint=False), np.linspace(0, 1, m), indexing="ij")
+    out = -0.16 + (ENTRY_RIM[0] + 0.16) * K
+    wave = 1 + 0.16 * np.sin(3 * A + 0.7) * np.sin(5 * A) * K      # never a drawn outline
+    x, y = entry_edge(d, A, out * wave)
+    V = np.stack([x, y, entry_under(d, x, y) - 0.10], -1).reshape(-1, 3)
+    i, j = np.meshgrid(np.arange(n), np.arange(m - 1), indexing="ij")
+    F = np.stack([i * m + j, i * m + j + 1, (i + 1) % n * m + j + 1, (i + 1) % n * m + j], -1).reshape(-1, 4)
+    return V, F, (ENTRY_RIM[1] * (1 - D.smooth((K - 0.40) / 0.60))).reshape(-1)
+
+
+def entry_tube(P, r):
+    """A path as a thin tube through the points P (n, 3)"""
+    import numpy as np
+    n, k = len(P), 8
+    t = np.gradient(P, axis=0)
+    t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-9
+    side = np.cross(t, [0, 0, 1.0])
+    side /= np.linalg.norm(side, axis=1, keepdims=True) + 1e-9
+    up = np.cross(side, t)
+    a = np.linspace(0, 2 * np.pi, k, endpoint=False)
+    V = P[:, None] + r * (np.cos(a)[None, :, None] * side[:, None] + np.sin(a)[None, :, None] * up[:, None])
+    i, j = np.meshgrid(np.arange(n - 1), np.arange(k), indexing="ij")
+    return V.reshape(-1, 3), np.stack([i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j], -1).reshape(-1, 4)
+
+
+def entry_marks(d, zone):
+    """Middles and radii of a zone's marker, both sides of the streak: long soft drops, so no border is a hard line"""
+    import numpy as np
+    a, b = ENTRY_SPAN[zone]
+    C, R = [], []
+    for mid, half in ENTRY_STYLE[zone]:
+        y, h = entry_y(d, a + (b - a) * mid), max(ENTRY_MARK["r"], half * (b - a) * (d.tip - d.y0))
+        for s in (1, -1):
+            x = s * ENTRY_MARK["x"]
+            C.append((x, y, float(d.epi_top(np.array(x), np.array(y))) + 0.05))
+            R.append((ENTRY_MARK["r"], h, ENTRY_MARK["r"] * 0.6))
+    return np.array(C), np.array(R)
+
+
+def entry_margin_material():
+    """Plain tissue outside the disc: the context grey, see-through, no cells, no wall"""
+    m = bpy.data.materials.new("entry_margin")
+    m.use_nodes = True
+    t = S.N(m.node_tree)
+    c = S.col4(S.hex_lin(S.TOKENS_ALL["ctx"]))
+    b = t.add("ShaderNodeEmission", {"Color": c, "Strength": ENTRY_HAZE})      # light of its own only: no shadow of a cell falls on it
+    mix = t.add("ShaderNodeMixShader", {0: t.add("ShaderNodeAttribute", attribute_name="solid").outputs["Fac"], 1: t.add("ShaderNodeBsdfTransparent").outputs[0], 2: b.outputs[0]})
+    t.link(mix.outputs[0], m.node_tree.nodes["Material Output"].inputs["Surface"])
+    m.node_tree.nodes.remove(m.node_tree.nodes["Principled BSDF"])
+    m.surface_render_method = "BLENDED"      # smooth: a dithered sheet is grainy, and the background blur then shows its 16-pixel tiles as straight steps (G-Art)
+    return m
+
+
+def entry_cell_material(name):
+    """S1E01's marked cell (grey, then mesoderm once it is in), with the tint per cell"""
+    m = S.glass_cells(name, "ctx", "meso", None, sss=0.6)
+    nt = m.node_tree
+    tint = S.N(nt).add("ShaderNodeAttribute", attribute_name="tint").outputs["Fac"]
+    for lk in list(nt.nodes["mix"].outputs[0].links):
+        nt.links.new(tint, lk.to_socket)
+    return m
+
+
+def entry_ring(scene, coll, name, rgb, minor):
+    import numpy as np
+    n, k = 96, 12
+    U, V = np.meshgrid(np.linspace(0, 2 * np.pi, n, endpoint=False), np.linspace(0, 2 * np.pi, k, endpoint=False), indexing="ij")
+    P = np.stack([np.cos(U) * (1 + minor * np.cos(V)), np.sin(U) * (1 + minor * np.cos(V)), minor * np.sin(V) * 0.4], -1).reshape(-1, 3)
+    i, j = np.meshgrid(np.arange(n), np.arange(k), indexing="ij")
+    F = np.stack([i * k + j, (i + 1) % n * k + j, (i + 1) % n * k + (j + 1) % k, i * k + (j + 1) % k], -1).reshape(-1, 4)
+    ob = S.mesh_obj(scene, coll, name, P, F, S.flat_emission(name, rgb, 1.0))
+    ob.visible_shadow = ob.visible_diffuse = ob.visible_glossy = ob.visible_transmission = False
+    return ob
+
+
+def entry_seg(scene, coll, seg, R, D, info, span, seed):
+    """embryo_seg's disc + the entry zones. Returns what embryo_seg returns."""
+    import numpy as np
+    from mathutils import Matrix, Vector
+    base_upd, base_fit, base_anchors, focus, unit = embryo_seg(scene, coll, seg, R, D, info, span, seed)
+    P = D.Params(jload(SCENES / f"{ENTRY_SCENE}.json"))
+    pitch, day_v, dur = seg.get("pitch", 0.105), seg.get("day", 17), info["dur"]
+    cells, zones, marks = entry_list(seg), sorted({c[0] for c in entry_list(seg)}), seg.get("marks", [])
+    d0 = D.Disc(P, track(day_v, 0), pitch)
+    N = 40                                   # points of a path
+    obs, mats = {}, {}
+
+    def balls(name, C, rad, tint, mat):
+        """Make or move a group of balls (one mesh); radius 0 = not there"""
+        V, F, nuc = D.ball_cells(C, np.maximum(rad, 1e-4), sub=3, cam_dir=(0, 0, 1))
+        if name not in obs:
+            obs[name] = S.mesh_obj(scene, coll, name, V, F, mat)
+        else:
+            obs[name].data.vertices.foreach_set("co", np.asarray(V, np.float32).ravel())
+            obs[name].data.update()
+        S.set_attr(obs[name], "nuc", nuc, "FLOAT_VECTOR")
+        S.set_attr(obs[name], "tint", np.repeat(np.asarray(tint, float), len(V) // len(C)))
+    for z in zones:
+        mats[f"Cells{z}"] = entry_cell_material(f"entry_cells{z}")
+        mats[f"Path{z}"] = S.flat_emission(f"entry_path{z}", S.hex_lin(S.ALBEDO_ALL["meso"]), 1.0)
+    for z in marks:
+        mats[f"Mark{z}"] = S.flat_emission(f"entry_mark{z}", ENTRY_MARK["rgb"], ENTRY_MARK["on"])
+        C, r = entry_marks(d0, z)
+        balls(f"EntryMark{z}", C, r, np.zeros(len(C)), mats[f"Mark{z}"])
+        obs[f"EntryMark{z}"].visible_shadow = False
+    if seg.get("outside"):
+        V, F, solid = entry_margin(d0)
+        ob = S.mesh_obj(scene, coll, "EntryMargin", V, F, entry_margin_material())
+        S.set_attr(ob, "solid", solid)
+        ob.visible_shadow = False
+    if seg.get("outside") and seg["outside"] != "margin":
+        x, y = entry_edge(d0, *np.array(ENTRY_HERE).T)
+        mats["Here"] = entry_cell_material("entry_here")
+        balls("EntryHere", np.stack([x, y, entry_under(d0, x, y)], -1), np.full((len(x), 3), ENTRY_R), np.ones(len(x)), mats["Here"])
+    ring_keys = seg.get("mark_ring")
+    rings = {}
+    if ring_keys:
+        rings["halo"] = entry_ring(scene, coll, "RingHalo", (1.0, 0.93, 0.95), 0.15)
+        rings["ring"] = entry_ring(scene, coll, "Ring", S.hex_lin(S.TOKENS_ALL["accent"]), 0.095)
+
+    def ring_at(d, f, now):
+        """(place, radius) of the one accent ring at segment share f, or None"""
+        k = ring_keys if isinstance(ring_keys, str) else next((x[1] for x in reversed(ring_keys) if f >= x[0]), None)
+        if k is None:
+            return None
+        if k == "cell":
+            return next(p for (z, *_), p in zip(cells, now) if str(z) in seg["go"]), ENTRY_R * 2.0
+        x, y = 0.0, d.tip if k == "node" else entry_y(d, ENTRY_AT[k])
+        return np.array([x, y, float(d.epi_top(np.array(0.15), np.array(y))) + 0.06]), 0.31 if k == "node" else 0.26
+
+    def draw(d, f, share):
+        """Cells, paths and marker light at segment share f; returns where the cells are"""
+        now = []
+        for z in zones:
+            mine = [c for c in cells if c[0] == z]
+            C, r, tint = [], [], []
+            for _z, side, i, c in mine:
+                u = entry_u(seg, z, i, f, side)
+                C.append(entry_way(d, z, side, c, u)[0])
+                grow = 1.0 if seg.get("wait") else float(D.smooth(u / 0.05))      # a cell comes up out of the layer, unless it waits there
+                r.append([ENTRY_R * grow] * 3)
+                tint.append(float(D.smooth((u - ENTRY_PHASE[0]) / 0.22)))
+            now += C
+            balls(f"EntryCells{z}", np.array(C), np.array(r), tint, mats[f"Cells{z}"])
+            lit = entry_lit(seg, z, share, dur)
+            S.set_values(mats[f"Cells{z}"], dim=ENTRY_DIM * (1 - lit))
+            if seg.get("paths", True):
+                Vs, Fs, off = [], [], 0
+                for _z, side, i, c in mine:
+                    if i >= ENTRY_PATHS and z:
+                        continue
+                    end = max(ENTRY_PHASE[1] + 1e-3, entry_u(seg, z, i, f, side))
+                    V, F = entry_tube(entry_way(d, z, side, c, np.linspace(ENTRY_PHASE[1], end, N)) + [0, 0, ENTRY_LIFT], ENTRY_LINE * max(lit, 0.01) if end > ENTRY_PHASE[1] + 0.02 else 1e-4)      # a zone that is not lit shows no path
+                    Vs.append(V)
+                    Fs.append(F + off)
+                    off += len(V)
+                nm = f"EntryPath{z}"
+                if nm not in obs:
+                    obs[nm] = S.mesh_obj(scene, coll, nm, np.vstack(Vs), np.vstack(Fs), mats[f"Path{z}"])
+                    obs[nm].visible_shadow = False
+                else:
+                    obs[nm].data.vertices.foreach_set("co", np.asarray(np.vstack(Vs), np.float32).ravel())
+                    obs[nm].data.update()
+                S.set_values(mats[f"Path{z}"], glow=0.4 + 0.6 * lit)
+        if "Here" in mats:
+            S.set_values(mats["Here"], dim=0.45 + (ENTRY_DIM - 0.45) * (1 - entry_lit(seg, 4, share, dur)))      # part of the outside: lit with zone 4, never before it
+        for z in marks:
+            S.set_values(mats[f"Mark{z}"], glow=ENTRY_MARK["off"] + (ENTRY_MARK["on"] - ENTRY_MARK["off"]) * entry_lit(seg, z, share, dur))
+        return now
+
+    def update(f, t, place, q):
+        st = base_upd(f, t, place, q)
+        d = st["d"]
+        now = draw(d, f, t / dur)
+        if ring_keys:
+            at = ring_at(d, f, now)
+
+            def orient(cam):
+                for nm, ob in rings.items():
+                    ob.hide_render = at is None
+                    if at is None:
+                        continue
+                    c0 = Vector([float(x) for x in at[0]])
+                    far = (cam.matrix_world.translation - c0).length
+                    up = 0.3 + (0.012 if nm == "ring" else 0.0)      # a marker, not tissue: drawn in front of every layer
+                    ob.matrix_world = Matrix.Translation(c0 + (cam.matrix_world.translation - c0).normalized() * up) @ cam.matrix_world.to_quaternion().to_matrix().to_4x4() @ Matrix.Scale(at[1] * (far - up) / far, 4)
+            st["ring"] = orient
+        st["entry"] = now
+        return st
+
+    def fit_pts(kind, day, pan=0.0):
+        d = D.Disc(P, day, pitch)
+        box = {"front": ((-0.62, 0.62), (-0.62, 1.12)), "middle": ((-1.15, 1.15), (-1.55, 0.30)), "half": ((-0.95, 0.95), (-1.25, 0.90)), "tail": ((-0.85, 0.85), (-2.62, -1.20))}      # EDIT: what a closer camera frames: node + zones 0, 1 · zones 2, 3 · zones 1, 2 · zone 4 + the edge
+        if kind == "all":
+            a = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+            x, y = entry_edge(d, a, 0.49 * ENTRY_RIM[0])
+        elif kind in box:
+            x, y = (v.ravel() for v in np.meshgrid(box[kind][0], np.linspace(*box[kind][1], 6)))
+            y = y + pan * d.L
+        else:
+            return base_fit(kind, day, pan)
+        return np.stack([x, y, d.surf(x, y)], -1)
+
+    def anchors_at(st):
+        A, d = base_anchors(st), st["d"]
+        for nm, s in {"front": "front", "head-end": "head", "halfway": "half", "farther-back": "back", "tail-end": "tail"}.items():
+            y = entry_y(d, ENTRY_AT[s])
+            A[nm] = (0.0, y, float(d.epi_top(np.array(0.0), np.array(y))))
+        for z, L in ENTRY_CELLS.items():
+            xy = np.array([c[1:] for c in L])
+            m = xy[np.hypot(*(xy - xy.mean(0)).T).argmin()] * [d.W / 1.44, d.L / 2.0]      # on the cell nearest the middle, never in a gap
+            for tag, s in (("", 1), ("_b", -1)) if z else (("", 1),):
+                A[ENTRY_NAMES[z] + tag] = (s * m[0], m[1], float(entry_under(d, s * m[0], m[1])) + ENTRY_R)
+        for (z, side, i, _c), p in zip(cells, st["entry"]):
+            if i == 0 and side == cells[0][1]:
+                A[f"cell{z}"] = tuple(p)
+        return A
+    draw(d0, 0.0, span[0])      # blender_main lists the graded objects before the first frame: they must be there by then
+    return update, fit_pts, anchors_at, focus, unit
 
 
 if __name__ == "__main__":
