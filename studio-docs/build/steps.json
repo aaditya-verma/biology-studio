@@ -6048,7 +6048,7 @@
    "title": "S1E11 render — Mesoderm strips",
    "type": "Build",
    "chat": "Bio · Build · S1E11 render",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["S1E11V"],
    "unblocks": ["S1E11L", "S1E11M"],
    "lock": false,
@@ -6071,6 +6071,9 @@
    "inputs": [],
    "uses": ["gpu"],
    "est": {"chats": 2, "days": 3},
+   "runs": [
+    {"chat": "Bio · Build · S1E11 render", "by": "Aaditya", "start": "2026-12-29 13:34", "outcome": "partial", "note": "open run; route A (Claude Code desktop, fresh clean clone repo\\bio-s1e11r, pre-commit hook on; GPU lane, no lock, away mode); final voice and gate stills on the GPU"}
+   ],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {
