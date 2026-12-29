@@ -5190,7 +5190,7 @@
    "inputs": [],
    "uses": ["gpu"],
    "est": {"chats": 2},
-   "runs": [{"chat": "Bio · Build · S1E05 builder port", "by": "Aaditya", "start": "2026-12-29 14:35", "outcome": "partial", "note": "route A (Claude Code desktop, clone repo\\bio-s1e05b, lock lane, away mode); builder entry for the render tools; GPU: four test frames"}],
+   "runs": [{"chat": "Bio · Build · S1E05 builder port", "by": "Aaditya", "start": "2026-12-29 14:35", "end": "2026-12-29 16:03", "outcome": "done", "note": "route A (Claude Code desktop, clone repo\\bio-s1e05b, lock lane, away mode); builder entry for the render tools; GPU: four test frames"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {
