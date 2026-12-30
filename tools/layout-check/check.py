@@ -1823,6 +1823,8 @@ async def nav_flows(browser, base, report, views=None):
             place = "(()=>{const e=[...document.querySelectorAll('.ln-text')].find(x=>x.scrollHeight>x.clientHeight+50&&/auto|scroll/.test(getComputedStyle(x).overflowY));return e?e.scrollTop:scrollY})()"
             sheet = "$('#gnSh')&&$('#gnSh').open?$('#gnSh').dataset.k:''"
             await p.goto(f"{base}?test=1&debug=0#card=E05.02.01"); await p.wait_for_function("window.LN_READY==='card=E05.02.01'&&!!$v('#gnPill')"); await p.wait_for_timeout(900)
+            # S1E11L: the places below are scroll numbers, so the page must be complete first: a 3D picture that arrives after y0 moves every number (red on CI, 31 Dec 2026)
+            await p.wait_for_function("(()=>{const m=$('#lnVw'),h=document.documentElement.scrollHeight,t=performance.now();if(m&&!m.firstChild||window._sh!==h){window._sh=h;window._st=t;return false;}return t-window._st>1000;})()", timeout=30000)
             # MBL 2: a concept link opens over the card
             b = p.locator('#view [data-go^="concept="]:visible').first
             await b.scroll_into_view_if_needed(); await p.wait_for_timeout(200); y0 = await ev(place); await b.click(); await p.wait_for_timeout(400)
@@ -1839,7 +1841,7 @@ async def nav_flows(browser, base, report, views=None):
             try: await p.wait_for_function(f"!({sheet})", timeout=8000)   # a slow machine needs more than a fixed wait
             except Exception: pass
             await p.wait_for_timeout(500); y2 = await ev(place)
-            ok("Esc closes the sheet only, focus returns to its link", await ev(sheet) == "" and await ev("ROUTE.name") == "card" and abs(y2 - y0) < 3 and (await ev("document.activeElement.dataset.go||''")).startswith("concept="), [y0, ys, y1, y2, await ev(sheet)])
+            ok("Esc closes the sheet only, focus returns to its link", await ev(sheet) == "" and await ev("ROUTE.name") == "card" and abs(y2 - y0) < 3 and (await ev("document.activeElement.dataset.go||''")).startswith("concept="), [y0, ys, y1, y2, await ev(sheet), "kept", await ev("(HIST.pos[HIST.n]||{}).y"), "tall", await ev("[window._sh,document.documentElement.scrollHeight]"), "focus", await ev("document.activeElement.dataset.go||document.activeElement.id||document.activeElement.tagName")])
             # the card's 3D picture arrives late (slow phone): the page holds the place, from the first frame to the last, also when a key that does not scroll is pressed
             await ev("go('concept=E05.02.01')"); await p.wait_for_function("ROUTE.name==='concept'"); await p.wait_for_timeout(300)
             await ev("(()=>{const f=window.scFile;window.scFile=(...a)=>new Promise(r=>setTimeout(r,3200)).then(()=>f(...a));window.LP=[];goBack();const t0=performance.now(),g=()=>{if(ROUTE.name==='card'&&$v('#gnPill'))LP.push([$v('#vwStage')?1:0,"+place+"]);if(performance.now()-t0<5200)requestAnimationFrame(g);else window.scFile=f;};requestAnimationFrame(g);})()"); await p.wait_for_timeout(700); await p.keyboard.press("Shift"); await p.wait_for_timeout(5200)

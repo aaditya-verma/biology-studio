@@ -6207,6 +6207,7 @@
     "Player, later small Fix (G-A11y): on a desktop the box Meet the parts touches the caption line when its words wrap to two rows",
     "Player, later small Fix (G-Eng, older): 23-player.js card map loads again only when every episode failed, not when one did",
     "play_pack.py, later (G-Eng): labels with the same start time come out in a random order; sort by time, then name",
+    "✅ Layout check: the first CI run was red on one flow (Esc closes a sheet, 360 x 640 at 200 % text). The test read the scroll place before the page was complete; the same fault shows on v75 when the 3D files come late. It now waits until the page stands still, and logs more",
     "Not tested: a real phone or tablet, iOS Safari, a screen reader; nobody but the owner has listened"
    ],
    "inputs": [],
