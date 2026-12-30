@@ -21,7 +21,7 @@ Both videos are in the chat `Bio · Build · S1E13 render` and in Studio home `o
 3. Listen in the General: 0:00 and 0:08 (a little fast), 0:19 and 2:04 ("endoderm"), 0:49 ("a tight C"), 0:55 ("Rewind"), 1:25 ("umbilical cord"), 2:29 to 2:37 ("Quick check", "the placenta pulling"). In the Short: 0:04 ("How?"), 0:05 (a little fast), 0:39 ("umbilical cord"). Is any word wrong or rushed?
 4. General, 0:55 to 1:29: the slice and the small picture beside it. Is it clear where the cut is made?
 5. Optional: show the first 5 seconds of the Short, without sound, to a person without medical knowledge. Do they read the ring as the navel?
-- **Result T47:** ☑ pass, no notes (Aaditya, 30 Dec 2026) · ring question to a person without medical knowledge: not reported, stays an open note (N3, row S1E13R)
+- **Result T47:** ☑ pass, no notes (Aaditya, 30 Dec 2026); after it the gates changed labels and one Nani hold, the owner approved the changed cuts the same day; published · ring question to a person without medical knowledge: not reported, stays an open note (N3, row S1E13R)
 
 ## T48. S1E11 Mesoderm strips: finished cuts (T-S1E11R) *(~6 min: phone)* — **PASS 30 Dec 2026** (S1E11R)
 Both videos are in the chat `Bio · Build · S1E11 render` and in Studio home `out\render\S1E11\short\publish\short-v01-720x1280.mp4` and `out\render\S1E11\general\publish\general-v01-720p.mp4`. Final voice, final look; not published.
