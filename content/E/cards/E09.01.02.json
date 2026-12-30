@@ -1,0 +1,373 @@
+{
+ "spec": 1,
+ "id": "E09.01.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "What makes an exposure harmful",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what decides how much harm a teratogen does."
+ },
+ "body": {
+  "general": "Why can a drug harm one baby and spare another? An agent that can cause birth defects is a teratogen; the study of birth defects is teratology [f1]. Four things decide the harm: genes, timing, dose, and how the agent acts on cells [f2,f4,f7,f8]. Most structural defects, such as a missing part, begin in weeks 3 to 8 after fertilization, when organs form [f4]. The brain keeps developing after that, so learning and movement can still be harmed [f6]. No stage is completely safe [f10].",
+  "mbbs": "Teratology is the study of birth defects, and a teratogen is an agent that causes them [f1]. Susceptibility depends on the genotype of the embryo and on the mother’s genes, which affect drug metabolism and resistance to infection [f2,f3]. It also depends on the stage at exposure: weeks 3 to 8 after fertilization, organogenesis, carry most structural defects [f4]. Each organ may have more than one sensitive stage; cleft palate has at least four [f5]. After week 8, gross structural defects are less common, but the brain can still be affected [f6]. Effects depend on dose and duration [f7]. Teratogens act by specific mechanisms, which may lead to cell death or reduced proliferation [f8]. The outcomes are death, malformation, growth restriction and functional disorder [f9]. No stage is completely safe [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A teratogen is an agent that can cause birth defects. Teratology is the study of birth defects.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The embryo’s own genes help to decide how easily a teratogen harms it.",
+   "cite": "E09.01 · R10 ch20 p475, R11 ch6 p177",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The mother’s genes matter too. They affect how her body handles a drug and how well it resists an infection.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Most structural defects begin in weeks 3 to 8 after fertilization, when the organs are forming.",
+   "cite": "E09.01 Fig 9.2",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "One organ can have several sensitive times. Cleft palate can be caused on day 6, on day 14, in week 5 or in week 7.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "After week 8, large structural defects are less common. The brain keeps developing, so learning and movement can still be affected.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The harm also depends on the dose and on how long the exposure lasts.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Each teratogen acts on cells in its own way, for example by blocking one chemical step. Cells may then die or divide too little.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The result can be death, a malformation, slow growth, or a part that does not work normally.",
+   "cite": "E09.01 · R10 ch20 p472",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Teratogens can do harm at every stage of development, so none is completely safe.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Weeks 1 and 2 were once called “all or none”: the embryo died or recovered fully. Langman says that this holds for many kinds of harm. But the body’s axes start to be set late in week 1, so almost any defect can begin then.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on weeks 1 and 2. In Moore, harm then is not known to cause birth defects: the embryo dies or makes up for the damage. Larsen treats the whole of the first 8 weeks as the most vulnerable time.",
+   "cite": "E09.01 · R10 ch20 p472, R11 ch6 p177",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on the main weeks. Moore’s text puts organ formation at weeks 4 to 8, though one of its drawings starts at week 3. It puts the critical time for the brain at weeks 3 to 16.",
+   "cite": "E09.01 · R10 ch20 p472, R10 ch20 p475",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the number of principles. Langman lists five. Moore and Larsen each give three: timing, dose and genes.",
+   "cite": "E09.01 · R10 ch20 p472, R11 ch6 p177",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "The sedative thalidomide had a short sensitive time in humans: about days 20 to 36 after conception.",
+   "cite": "· R05cd",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Dose has been measured for some epilepsy medicines. In a registry of 7,355 pregnancies, major defects rose with the dose of valproate, carbamazepine, lamotrigine and phenobarbital.",
+   "cite": "· R05bu",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.teratology"
+  ],
+  "known": [
+   "E.t.teratogen",
+   "E.t.organogenesis"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Weeks 1 and 2 after fertilization are the most sensitive time for structural defects.",
+   "right": "Most structural defects begin in weeks 3 to 8, when the organs are forming.",
+   "cite": "E09.01 Fig 9.2",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "After week 8 the organs have formed, so nothing can harm the baby.",
+   "right": "The brain keeps developing, so learning and movement can still be affected.",
+   "cite": "E09.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A teratogen can harm any part that is forming. In which weeks after fertilization would it cause the most structural defects?",
+   "options": [
+    "In weeks 1 and 2",
+    "In weeks 3 to 8",
+    "In weeks 20 to 27",
+    "In weeks 30 to 38"
+   ],
+   "answer": 1,
+   "why": "That is when the organs take shape.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A baby meets a teratogen in month 6 of pregnancy. Could it do harm?",
+   "options": [
+    "No, the organs have already formed",
+    "Yes, but only to the arms and legs",
+    "Yes, to the way the brain works",
+    "Yes, but only to the shape of the heart"
+   ],
+   "answer": 2,
+   "why": "The brain goes on developing until birth and beyond.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Two unborn babies meet the same teratogen in the same week, at the same dose. Only one is harmed. What best explains this?",
+   "options": [
+    "Their genes differ",
+    "They lie in different positions",
+    "They were conceived in different months",
+    "One mother felt ill afterwards"
+   ],
+   "answer": 0,
+   "why": "Some babies are more easily harmed than others.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "When do most structural birth defects begin?",
+   "a": "In weeks 3 to 8 after fertilization, when the organs form [f4]."
+  },
+  {
+   "id": "r2",
+   "q": "Why can a teratogen still do harm after week 8?",
+   "a": "The brain keeps developing, so learning and movement can be affected [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "What else, besides timing, decides how much harm a teratogen does?",
+   "a": "Genes, dose, and how the agent acts on cells [f2,f7,f8]."
+  }
+ ],
+ "shows_up": [
+  "E06.00.01",
+  "E12.02.04",
+  "E17.09.02",
+  "E18.02.08"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB7 Ch 9 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB7 Ch 9 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB7 Ch 9 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light, all three questions asked and answered in light and dark. Not opened: MBBS page in dark, General page. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch09-birth-defects-prenatal-dx.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass, with suggested fixes",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

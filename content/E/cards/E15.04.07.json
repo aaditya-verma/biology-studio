@@ -1,0 +1,330 @@
+{
+ "spec": 1,
+ "id": "E15.04.07",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Where the spleen comes from",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the spleen forms and comes to lie on the left."
+ },
+ "body": {
+  "general": "The spleen sits right beside the stomach, so is it part of the gut? No: it does not grow from endoderm, the gut's lining [f2]. It starts in week 5 after fertilization, in the dorsal mesentery, the double sheet that holds the stomach [f1]. Loose cells of mesoderm, the middle germ layer, multiply there; such cells are called mesenchyme [f1]. As the stomach turns, the sheet lengthens and swings the spleen left [f3]. Two folds then hold it: one to the back wall near the left kidney, one to the stomach [f4,f5].",
+  "mbbs": "The spleen appears in week 5 after fertilization as a cluster of multiplying mesoderm cells (mesenchyme) [f1]. It lies between the two layers of the dorsal mesogastrium, the dorsal mesentery of the stomach [f1]. So it is a mesoderm organ, not an outgrowth of gut endoderm like the liver or pancreas [f2]. As the stomach turns, the dorsal mesogastrium lengthens [f3]. The part between the spleen and the midline swings left and attaches to the back wall [f3]. The lienorenal fold then joins the spleen to the back wall near the left kidney [f4]. The gastrolienal fold joins it to the stomach [f5]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The spleen starts in week 5 after fertilization, as mesoderm cells that multiply between the two layers of the dorsal mesogastrium.",
+   "cite": "E15.04 · R05gi, R10 ch11 p221",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gi: a bulge in the dorsal mesogastrium at CS14–17, not yet at CS13"
+  },
+  {
+   "id": "f2",
+   "text": "The spleen is a mesoderm organ. It does not grow from the endoderm of the gut.",
+   "cite": "E15.04, E06.06 · R11 ch14 p454",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "As the stomach turns, the dorsal mesogastrium lengthens. The part between the spleen and the midline swings left and attaches to the back wall.",
+   "cite": "E15.04 · R11 ch14 p454",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: the turn and the growing mesentery move the spleen to the left"
+  },
+  {
+   "id": "f4",
+   "text": "The lienorenal fold joins the spleen to the back wall near the left kidney.",
+   "cite": "E15.04 · R11 ch14 p454",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The gastrolienal fold joins the spleen to the stomach.",
+   "cite": "E15.04 · R11 ch14 p454",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "When left and right are not set properly in the early embryo, the spleen can differ. A body with two “left” sides has several small spleens. One with two “right” sides has a small spleen or none.",
+   "cite": "E05.05 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Small extra spleens are common: a CT study found them in about 11 in 100 people, most often near the hilum, where the vessels enter.",
+   "cite": "· R05he",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f8",
+   "text": "In human embryos, blood-forming cells were seen in the spleen after CS18, in about week 7 after fertilization.",
+   "cite": "· R05gi",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on the start. Larsen sees the first cluster at the end of week 4, with the spleen formed from it in week 5. Langman and Moore start in week 5.",
+   "cite": "E15.04 · R10 ch11 p221, R11 ch14 p454",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Langman names no artery here. Moore and Larsen give the spleen a branch of the coeliac artery, which also feeds the foregut.",
+   "cite": "E15.04 · R10 ch11 p221, R11 ch13 p408",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Two names for one fold: lienorenal or splenorenal, and gastrolienal or gastrosplenic. Moore and Larsen call them ligaments; Langman calls them reflections.",
+   "cite": "E15.04 · R10 ch11 p221, R11 ch14 p454",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.mesenchyme"
+  ],
+  "known": [
+   "E.t.dorsal-mesentery",
+   "E.t.peritoneal-ligaments"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The spleen is a gut organ that grows from the gut's endoderm.",
+   "right": "It forms from mesoderm in the dorsal mesentery of the stomach.",
+   "cite": "E15.04 · R05gi, R11 ch14 p454",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which tissue forms the spleen?",
+   "options": [
+    "Mesoderm",
+    "Endoderm of the gut",
+    "Surface ectoderm",
+    "Neural tube"
+   ],
+   "answer": 0,
+   "why": "The spleen lies beside the stomach, but it does not grow from the gut's lining. Its cells are mesoderm.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where does the spleen start to form?",
+   "options": [
+    "In the wall of the stomach",
+    "In the ventral mesentery of the liver",
+    "In the dorsal mesentery of the stomach",
+    "In the wall of the left kidney"
+   ],
+   "answer": 2,
+   "why": "It grows between the two layers of the dorsal mesentery of the stomach.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What helps to bring the spleen to the left side?",
+   "options": [
+    "The pull of the left kidney",
+    "The turn of the stomach",
+    "The closing of the body wall",
+    "The growth of the left lung"
+   ],
+   "answer": 1,
+   "why": "As the stomach turns, its dorsal mesentery lengthens and swings left with the spleen.",
+   "tests": "objective"
+  }
+ ],
+ "clinical": "Left and right are set early in the embryo [f6]. If they are not set in the usual way, a child may have several small spleens, one small spleen or none [f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which germ layer forms the spleen?",
+   "a": "Mesoderm [f1,f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Where does the spleen start to form?",
+   "a": "Between the two layers of the dorsal mesentery of the stomach [f1]."
+  },
+  {
+   "id": "r3",
+   "q": "How does the spleen get to the left side?",
+   "a": "The stomach turns, and its lengthening dorsal mesentery swings left [f3]."
+  },
+  {
+   "id": "r4",
+   "q": "What do the two folds of the spleen join it to?",
+   "a": "The back wall near the left kidney, and the stomach [f4,f5]."
+  }
+ ],
+ "shows_up": [
+  "E13.03.02",
+  "E15.06.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 % (b3): the whole MBBS page with every fold open in light, q1 and q2 asked and answered in light, q3 in dark. Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 3 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. The two-line q2 options, the CT line in More and the two-names line wrap and stay whole. report.txt: no layout issue, no sideways overflow, no script error in light or dark, both levels; Tab walks the 4 options with a visible outline. Did not look at: the General page, the dark MBBS page. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

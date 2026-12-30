@@ -97,16 +97,16 @@
   },
   {
    "id": "f12",
-   "text": "One CRL scan at 6 to 14 weeks, counted from the last period, dates a pregnancy to within about 5 days. This comes from newer studies; the book's figure is in More.",
+   "text": "One CRL scan at 6 to 14 weeks, counted from the last period, dates a pregnancy to within about 5 days. This comes from two ultrasound studies, of 1975 and 1984; the book's figure is in More.",
    "cite": "E08.01 · R05ar, R05as",
    "mark": "⚑",
    "where": "main",
    "decision": "D-044",
-   "note": "D-044 (b), option 2 (owner, 14 Dec 2026): newer figure in main, book figure in More. R05ar: ±4.7 d for one scan (95 %), 6–14 wk menstrual age; R05as: −7 to +4 d vs known insemination"
+   "note": "D-044 (b), option 2 (owner, 14 Dec 2026): study figure in main, book figure in More. R05ar: ±4.7 d for one scan (95 %), 6–14 wk menstrual age; R05as: −7 to +4 d vs known insemination"
   },
   {
    "id": "f13",
-   "text": "⚑ The book's figure (D-044): ultrasound CRL in weeks 7 to 14 is accurate to 1 to 2 days. That may be how precisely the length is measured, not how exactly it dates a pregnancy. In a newer study, one scan is good to about 5 days and three scans to about 3 days.",
+   "text": "⚑ The book's figure (D-044): ultrasound CRL in weeks 7 to 14 is accurate to 1 to 2 days. That may be how precisely the length is measured, not how exactly it dates a pregnancy. In a study of 1975, one scan is good to about 5 days and three scans to about 3 days.",
    "cite": "E08.01 · R05ar",
    "mark": "⚑",
    "where": "more",
@@ -277,8 +277,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "V5e part 2 G-Learn reviewer agent (round 2)",
-   "date": "26 Dec 2026",
+   "agent": "K2 G-Learn reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -293,22 +293,22 @@
     "q1": "ok",
     "q2": "ok",
     "q3": "ok",
+    "q4": "ok",
+    "q5": "ok",
     "m1": "ok",
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
-    "shows_up": "ok",
-    "q4": "ok",
-    "q5": "ok"
+    "shows_up": "ok"
    },
-   "notes": "Round 2: the new questions test the objective with one fair answer each; round 1 MUSTs fixed. Older lines identical to HEAD."
+   "notes": "f12, f13: the years replace 'newer', so the reader can judge the age of the studies; the main figure and the book's figure stay apart. q3 why (about 5 days) still agrees with f12. No other line calls these studies newer. Remember prompts do not touch the changed lines. Diffed against the earlier passed text by script: only the logged lines differ. Read the whole card (body, facts, mix-ups, Checks, Remember, Clinical). Counted words per level and per sentence: within budget, no sentence over 25 words. Lines not changed also rest on the earlier G-Learn review. Not checked: marks and cites (G-Sci), glossary wording, titles of the shows_up cards. Papers not opened."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "V5e part 2 G-Sci reviewer agent (round 2)",
-   "date": "26 Dec 2026",
+   "agent": "K2 G-Sci reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -352,21 +352,21 @@
     "f12": "ok",
     "f13": "ok",
     "f14": "ok",
+    "f15": "ok",
     "m1": "ok",
     "clinical": "ok",
     "r1": "ok",
     "r2": "ok",
-    "r3": "ok",
-    "f15": "ok"
+    "r3": "ok"
    },
-   "notes": "Round 2: new questions and facts f15 checked against the book text and the pictures. Older lines unchanged since the last pass (24 Dec / 16 Dec 2026), signatures carried over."
+   "notes": "f12, f13 and the f12 note checked against registry rows R05ar (Robinson 1975) and R05as (Selbing 1984) and D-044 (b): years, 4.7 and 2.7 days agree. No line still calls them newer. Opened Langman p109: it gives 1 to 2 days for the CRL measurement in weeks 7 to 14, as f13 says. I did not open the two papers. All other lines are identical to the last passed text (my own diff); for them I rest on the earlier G-Sci review and did not reopen their pages. I read the whole card for contradictions and found none."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "G-A11y reviewer (fresh agent)",
-   "date": "26 Dec 2026",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -374,7 +374,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "round 2 pass, from pictures and code; not tested live: keyboard order, focus ring, touch, screen reader, dark theme"
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light and dark, the first two columns of the General page in light and dark, every question in both themes. q5 was only seen before answering: the shot tool does not answer that type. Its answered state was read in the app code (src/js/18-learn.js): tick or cross, the right answer in words and hidden words. Read all the card's text and the words of scene sc-E06.00.01: summary and named parts are there. q4 has an alt that does not give the answer away; each q5 picture has its own text with the bar length, so it can be answered without seeing. No colour-only cue. The 3D pictures themselves are for another reviewer. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; q2 to q4 use the same option buttons and q5 has two buttons per picture (read in the code, not walked by keyboard). Not checked: a live screen reader, contrast by measurement, other screen sizes."
   }
  },
  "log": [
@@ -532,6 +532,31 @@
    "date": "26 Dec 2026",
    "ev": "G-A11y pass (3D drills + Try it)",
    "by": "QA & accessibility · G-A11y reviewer (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f12, f13: papers of 1975 and 1984 are no longer called newer (owner, CB23OLD = A). Earlier results cleared (G-Learn pass, G-Sci pass, G-A11y pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
   }
  ],
  "scene": {

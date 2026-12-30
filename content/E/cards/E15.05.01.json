@@ -1,0 +1,380 @@
+{
+ "spec": 1,
+ "id": "E15.05.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "What starts the liver",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what starts the liver bud."
+ },
+ "body": {
+  "general": "Why does a liver grow from one spot of the gut tube? All the endoderm (inner layer) of the foregut, the first part of the gut, could form liver [f1]. Nearby tissues hold it back [f2]. Beside the foregut, heart-forming mesoderm (middle layer) releases fibroblast growth factors (FGFs), which start the liver [f3]. The septum transversum, a plate of mesoderm, adds signals called BMPs, which help the endoderm to respond [f4]. When one tissue changes another in this way, it is called induction [f5]. The new cells form liver cells and bile-duct cells [f6].",
+  "mbbs": "Any part of the foregut endoderm could form liver [f1]. Factors from the ectoderm, from mesoderm outside the heart region and, in Langman, above all from the notochord hold it back [f2]. Cardiac mesoderm releases fibroblast growth factors (FGFs), which start liver development in the endoderm beside it [f3]. Endothelial cells next to the gut tube release FGF2 too [f7]. The septum transversum secretes bone morphogenetic proteins (BMPs), which help the endoderm respond to FGF [f4]. This is induction: signals from one tissue change the fate of another [f5]. In Langman's account, FGF2 works by blocking the inhibitors, so it lifts a brake [f8]. The cells of the liver field then form hepatocytes and bile-duct cells, partly under the control of HNF3 and HNF4 [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "All the endoderm of the foregut could form liver.",
+   "cite": "E15.05",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman only"
+  },
+  {
+   "id": "f2",
+   "text": "Signals from nearby tissues hold the liver back: from the ectoderm, from mesoderm outside the heart region and, in Langman, above all from the notochord.",
+   "cite": "E15.05 · R11 ch14 p442",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: ectoderm and mesoderm over the back of the foregut, not the notochord"
+  },
+  {
+   "id": "f3",
+   "text": "The heart-forming mesoderm lies beside the foregut and releases growth factors called FGFs. They start the liver.",
+   "cite": "E15.05 · R10 ch11 p217, R11 ch14 p442",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: shown in the chick. How FGF does it differs (f9)"
+  },
+  {
+   "id": "f4",
+   "text": "The septum transversum releases BMPs. They help the foregut endoderm respond to FGF.",
+   "cite": "E15.05 · R11 ch14 p449",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: BMPs may help FGF, shown in cultured tissue"
+  },
+  {
+   "id": "f5",
+   "text": "In induction, signals from one tissue change what another tissue becomes.",
+   "cite": "E01.03, E15.05",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman's definition"
+  },
+  {
+   "id": "f6",
+   "text": "The cells of the early liver form liver cells and bile-duct cells. The factors HNF3 and HNF4 partly control this.",
+   "cite": "E15.05 · R10 ch11 p217, R11 ch14 p446",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore and Larsen: the two kinds of cells. Books stress different controls (f10)"
+  },
+  {
+   "id": "f7",
+   "text": "Endothelial cells, which form blood vessels, lie next to the gut tube and also release FGF2.",
+   "cite": "E15.05 · R11 ch14 p448",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: endothelium, heart mesoderm and septum release growth factors that the liver needs"
+  },
+  {
+   "id": "f8",
+   "text": "In Langman's account, FGF2 blocks the signals that hold the liver back. It lifts a brake.",
+   "cite": "E15.05",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman only (f9)"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on how FGF works. Langman: it blocks the inhibitors. Moore: enough FGF makes cells that could form liver or pancreas start the liver bud. Larsen: it binds to the endoderm, switches liver genes on and a pancreas gene off.",
+   "cite": "E15.05 · R10 ch11 p217, R11 ch14 p442",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Books stress different controls of early liver cells. Langman: HNF3 and HNF4. Moore: WNT signals. Larsen names all of these, and adds Notch signals for the choice between liver cells and bile-duct cells.",
+   "cite": "E15.05 · R10 ch11 p217, R11 ch14 p449",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "The evidence comes mostly from animals. Larsen cites chick embryos for the signal from the heart region, and mice for BMP4. Langman and Moore name no species.",
+   "cite": "E15.05 · R10 ch11 p217, R11 ch14 p442, R11 ch14 p449",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Larsen says that in mice without BMP4 the liver bud does not grow.",
+   "cite": "· R11 ch14 p449",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.fibroblast-growth-factors-fgfs"
+  ],
+  "known": [
+   "E.t.induction",
+   "E.t.bone-morphogenetic-proteins-bmps",
+   "E.t.endoderm",
+   "E.t.foregut",
+   "E.t.septum-transversum"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The foregut starts the liver on its own.",
+   "right": "It needs signals from its neighbours. The heart-forming mesoderm beside it releases FGFs.",
+   "cite": "E15.05 · R10 ch11 p217, R11 ch14 p442",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What starts the liver bud?",
+   "options": [
+    "The foregut, on its own",
+    "Signals from the heart region",
+    "Signals from the neural tube",
+    "Signals from the notochord"
+   ],
+   "answer": 1,
+   "why": "The heart forms right beside the foregut, so its growth factors reach the endoderm.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which tissue adds BMPs that help the liver to start?",
+   "options": [
+    "The stomach wall",
+    "The spleen",
+    "The neural tube",
+    "The septum transversum"
+   ],
+   "answer": 3,
+   "why": "The liver bud also grows into this plate of mesoderm.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "All the endoderm of the foregut could form liver. Why does only one spot do so?",
+   "options": [
+    "Signals from nearby tissues hold the rest back",
+    "The rest gets too little blood",
+    "The rest has turned into mesoderm",
+    "The rest forms only after birth"
+   ],
+   "answer": 0,
+   "why": "Only the endoderm beside the heart region gets the signals that start a liver.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Signals from the heart region make foregut endoderm form liver. What is this kind of change called?",
+   "options": [
+    "Migration",
+    "Recanalization",
+    "Induction",
+    "Rotation"
+   ],
+   "answer": 2,
+   "why": "The start of the neural plate is another example.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "These cells become the liver cells and bile-duct lining of the adult liver [f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which nearby region sends the fibroblast growth factors (FGFs) that start the liver?",
+   "a": "The heart-forming mesoderm, beside the foregut [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Which signals does the septum transversum add when the liver starts?",
+   "a": "Bone morphogenetic proteins (BMPs), which help the endoderm respond to FGF [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "What is induction, in an embryo?",
+   "a": "Signals from one tissue change what another tissue becomes [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "Which two kinds of cells does the early liver bud form?",
+   "a": "Liver cells and bile-duct cells [f6]."
+  }
+ ],
+ "shows_up": [
+  "E06.01.01",
+  "E07.04.01",
+  "E15.04.05"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 3",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f12 is clear, names the animal, and supports q2 and r2 (BMPs help the liver to start). Opened: Larsen p449 (pdf 532) (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb9: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "f12: opened Larsen p449 (pdf 532): in mice lacking Bmp4 the liver bud fails to grow. Langman p243 gives the BMP role but no mouse result. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered in light. Not looked at by eye: General, MBBS dark and the questions in the other theme; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). Two-line options and long More lines wrap. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f12: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

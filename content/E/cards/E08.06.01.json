@@ -1,0 +1,395 @@
+{
+ "spec": 1,
+ "id": "E08.06.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The placenta at the end of pregnancy",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe the placenta at the end of pregnancy."
+ },
+ "body": {
+  "general": "What is the afterbirth? It is the placenta, which leaves the uterus after the baby [f6]. It is a flat, round disc with two different sides [f1,f2,f4]. The amnion, the thin inner sac around the baby, covers the baby's side [f2]. The umbilical cord is attached there, and large blood vessels run toward it [f3]. The mother's side shows slightly bulging lobes, the cotyledons [f4]. Near the end of pregnancy the placenta also changes inside [f8]. Its villi are tiny branches that hold the baby's blood vessels; fibrous (tough, thread-rich) tissue increases in their core [f8].",
+  "mbbs": "At term the placenta is a disc [f1]. Its fetal side is the chorionic plate, covered by amnion [f2]. The umbilical cord is attached there, and chorionic vessels run together toward it [f3]. Its maternal side shows the cotyledons under a thin layer of decidua basalis, with grooves left by the decidual septa [f4,f5]. After the birth the placenta comes off the uterine wall and is expelled as the afterbirth, and its maternal side is inspected [f6,f7]. The amniochorionic membrane, the fused amnion and chorion, leaves with it [f12]. Late in pregnancy the villus core becomes more fibrous [f8]. Basement membranes of fetal capillaries thicken, and some small capillaries close [f8]. Fibrinoid is laid down in the chorionic plate and on the villi of the junctional zone [f9]. These changes may mean less exchange [f10]. Too much fibrinoid often causes infarction, which can turn a cotyledon whitish [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "At the end of pregnancy the placenta is shaped like a disc.",
+   "cite": "E08.04 · R10 ch7 p121",
+   "mark": "✔",
+   "where": "main",
+   "note": "Size, weight and number of lobes: f13, and E08.04.01 f12"
+  },
+  {
+   "id": "f2",
+   "text": "The baby's side of the placenta is the chorionic plate. The amnion, the inner sac around the baby, covers it.",
+   "cite": "E08.04 · R10 ch7 p121",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The umbilical cord is attached on the baby's side. Large blood vessels run together toward it there.",
+   "cite": "E08.04 · R10 ch7 p121, R10 ch7 p124",
+   "mark": "✔",
+   "where": "main",
+   "note": "Rarely, the cord joins the membranes beside the placenta instead (Langman p114, Moore p124). Where on the placenta it attaches: f14"
+  },
+  {
+   "id": "f4",
+   "text": "The mother's side shows slightly bulging lobes, the cotyledons. A thin layer of decidua basalis, the lining of the uterus there, covers them.",
+   "cite": "E08.04 · R10 ch7 p121",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The grooves between the cotyledons mark the place of the decidual septa, the low walls from the mother's side.",
+   "cite": "E08.04 · R10 ch7 p121",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "At birth the placenta comes away from the wall of the uterus. It leaves the uterus after the baby, as the afterbirth.",
+   "cite": "E08.04, E08.09 · R10 ch7 p109",
+   "mark": "✔",
+   "where": "main",
+   "note": "How long after: f15"
+  },
+  {
+   "id": "f7",
+   "text": "The mother's side of the placenta is always checked with care after the birth.",
+   "cite": "E08.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "Fig 8.14, caption. The reason is Moore's: f16"
+  },
+  {
+   "id": "f8",
+   "text": "Near the end of pregnancy, the core of the villi gets more fibrous. The basement membranes, thin sheets around the baby's capillaries, get thicker, and some small capillaries close.",
+   "cite": "E08.06",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "A deposit called fibrinoid builds up on the villi, in the zone next to the mother's tissue, and in the chorionic plate.",
+   "cite": "E08.06 · R10 ch7 p114",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore has the villi only"
+  },
+  {
+   "id": "f10",
+   "text": "These changes may be a sign that less passes between the two bloods.",
+   "cite": "E08.06 · R10 ch7 p114",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman and Moore both hedge; Moore speaks of fibrinoid only. The placental membrane as a whole gets thinner from month 4 (E08.04.02 f4). See f17. Never tested"
+  },
+  {
+   "id": "f11",
+   "text": "Too much fibrinoid often cuts off a part of the placenta from its blood supply. A cotyledon can then look whitish. One or more such whitish lobes are often seen at birth.",
+   "cite": "E08.06, E08.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "Infarction. Fig 8.14, caption"
+  },
+  {
+   "id": "f12",
+   "text": "The amnion and the chorion, the outer sac, have grown together into one membrane. It leaves the uterus together with the placenta.",
+   "cite": "E08.03, E08.05, E08.09 · R10 ch7 p121",
+   "mark": "✔",
+   "where": "main",
+   "note": "The amniochorionic membrane"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on size. Langman has 15 to 25 cm across, about 3 cm thick, 500 to 600 g, and 15 to 20 cotyledons. Moore has 15 to 20 cm, 2 to 3 cm and the same weight, about a sixth of the baby's. Larsen has 15 to 25 cotyledons, and also a sixth of the baby's weight.",
+   "cite": "E08.04 · R10 ch7 p109, R10 ch7 p121, R11 ch6 p167, R11 ch6 p171",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on where the cord attaches. In Langman it is usually off-centre. In Moore it is usually near the centre. Larsen does not say.",
+   "cite": "E08.04 · R10 ch7 p124",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on when the placenta comes. Langman has about 30 minutes after the baby. Moore has 15 minutes in about 90 % of births, and calls a placenta retained after 60 minutes. Larsen gives no time.",
+   "cite": "E08.04 · R10 ch7 p119",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Moore says that the check shows whether the placenta is complete. A lobe left behind in the uterus can cause severe bleeding.",
+   "cite": "· R10 ch7 p121",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Human study of placentas from week 10 to week 41 of pregnancy. Every measured part of the trophoblast, the outer cover of the villi, went on growing. Compared with the space for the mother's blood, fibrinoid seemed to increase near the end.",
+   "cite": "· R05vg",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. It measured size, not how much passes across"
+  },
+  {
+   "id": "f18",
+   "text": "The US health agency CDC gives this advice for the time after a birth. Get medical care at once for heavy bleeding that soaks through one or more pads in an hour, or for clots bigger than an egg.",
+   "cite": "· R05vc",
+   "mark": "✚",
+   "where": "more",
+   "note": "CDC page, read through a page reader, stored copy of 27 Dec 2026"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.amnion",
+   "E.t.chorion",
+   "E.t.amniochorionic-membrane",
+   "E.t.cotyledons"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The placenta stays in the uterus after the baby is born.",
+   "right": "It comes away from the wall and leaves the uterus after the baby. That is why it is called the afterbirth.",
+   "cite": "E08.04",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Both sides of the placenta look the same.",
+   "right": "The baby's side has the cord, and the amnion covers it. The mother's side shows lobes.",
+   "cite": "E08.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What normally happens to the placenta once the baby is born?",
+   "options": [
+    "It stays for the next pregnancy",
+    "It leaves the uterus",
+    "It shrinks to a scar in the uterus",
+    "It turns into muscle of the uterus"
+   ],
+   "answer": 1,
+   "why": "It comes away from the wall and is then called the afterbirth.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A midwife looks at both sides of a placenta after a birth. What does she see?",
+   "options": [
+    "Lobes on both sides",
+    "The cord on both sides",
+    "The cord on one side, lobes on the other",
+    "The cord and the lobes on the same side"
+   ],
+   "answer": 2,
+   "why": "The cord is on the baby's side, the lobes are on the mother's side.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What covers the baby's side of the placenta?",
+   "options": [
+    "The amnion",
+    "The muscle of the uterus",
+    "The baby's skin",
+    "The lining of the uterus"
+   ],
+   "answer": 0,
+   "why": "This thin sac also surrounds the baby.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Toward what do the large blood vessels on the baby's side of the placenta run?",
+   "a": "Toward the umbilical cord [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "What is the afterbirth?",
+   "a": "The placenta, which leaves the uterus after the baby [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "Which kind of tissue increases in the core of the villi near the end of pregnancy?",
+   "a": "Fibrous tissue [f8]."
+  }
+ ],
+ "clinical": "After every birth, the mother's side of the placenta is checked with care [f7]. One or more whitish lobes are often seen [f11].",
+ "scene": {
+  "id": "sc-E08.04.01",
+  "day": 266
+ },
+ "shows_up": [
+  "E08.04.01",
+  "E08.03.01",
+  "E08.05.01",
+  "E08.09.01",
+  "E08.02.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB25 Ch 8 placenta",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB25 Ch 8 G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 2, new to the card: every body sentence, fact, note, misconception, clinical line, why and Remember answer against the cited pages of Langman, Moore and Larsen (OCR text layer). Changed lines re-read after the fixes; card compared with the frozen copy before stamping. Wrong options searched by topic in the three whole books, plain ones judged by reading. Abstract read: R05vg, not the full text. CDC page (f18) read through a page reader's summary of a stored copy, not word for word. The f3 note, reworded after my first stamp on this card, re-read and checked against Langman p114 and Moore p124. Not checked by me: book figures, licences (round 1 did them)."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB25 Ch 8 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; every changed line and the Checks in order re-read after the fixes (not blind again), and the content compared with the frozen copy before stamping. My wording, proposed in round 2 and taken over: f3, two sentences of General, q2 why. The later note on f3 (rare attachment of the cord to the membranes) was read; it changes nothing that is taught or tested. On that wording I am not fresh eyes for the teaching. Remember prompts compared with every prompt of the neighbour cards in the brief; the other repo cards and handoff drafts by topic-word search only. No adult line, none needed. Not checked: the science, marks, page cites, licences and the lines under More (G-Sci); whole-book word search of the wrong options; the card or the deck on screen."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light and dark, first two columns (body, Clinical link, Don't confuse, Remember) of General in light and dark, every Check question asked and answered in light and dark; whole JSON read. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. 3D sc-E08.04.01 day 266: scene summary and facts give the words, parts have names and patterns. \"Whitish\" lobes is a real finding told in words, not a colour key. App, not card: at 360 px the note plate on the picture is shortened to \"maternal tissue and blo...\"; the full note is in the scene data. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB25 Ch 8 placenta"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB25 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB25 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

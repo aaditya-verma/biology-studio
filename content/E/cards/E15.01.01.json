@@ -1,0 +1,364 @@
+{
+ "spec": 1,
+ "id": "E15.01.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Three gut parts, three arteries",
+ "tier": "A",
+ "objective": {
+  "verb": "relate",
+  "text": "Relate each main part of the gut to its artery and its adult organs."
+ },
+ "body": {
+  "general": "Why do three arteries feed the gut in your belly? The early gut tube has three main parts: foregut, midgut and hindgut [f1,f2,f3]. Each has its own artery [f1,f2,f3]. The coeliac artery feeds the foregut, which forms the stomach [f1,f4]. The superior mesenteric artery feeds the midgut, which forms most of the small bowel [f2,f5]. The midgut ends two-thirds of the way along the transverse colon, the stretch of large bowel that crosses the belly [f6]. The inferior mesenteric artery feeds the hindgut, which forms the rest, such as the descending colon [f3,f7].",
+  "mbbs": "After folding, the gut tube has a foregut, a midgut and a hindgut, and each has its own artery [f1,f2,f3]. The coeliac artery feeds the foregut: oesophagus, stomach and the duodenum down to where the bile duct opens [f1,f4]. The liver, gallbladder and pancreas bud from the foregut too [f4]. The superior mesenteric artery feeds the midgut, from the rest of the duodenum to the transverse colon [f2,f5]. The midgut ends two-thirds of the way along the transverse colon [f6]. The inferior mesenteric artery feeds the hindgut, which runs on to the upper anal canal [f3,f7]. The duodenum crosses the first border, so it has branches from two arteries [f8]. In every part, endoderm forms the lining and the working cells of the glands [f9]. Visceral mesoderm forms the muscle, connective tissue and peritoneum [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The coeliac artery feeds the foregut.",
+   "cite": "E15.04, E15.07 · R10 ch8 p144, R11 ch14 p442",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore and Larsen: only the part in the abdomen (f12)"
+  },
+  {
+   "id": "f2",
+   "text": "The superior mesenteric artery feeds the midgut.",
+   "cite": "E15.04, E15.07 · R10 ch8 p144, R11 ch14 p442",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The inferior mesenteric artery feeds the hindgut.",
+   "cite": "E15.07, E15.09 · R10 ch8 p144, R11 ch14 p442",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The foregut forms the oesophagus, the stomach and the duodenum down to where the bile duct opens. The lungs, liver, gallbladder and pancreas bud from it.",
+   "cite": "E15.01, E15.09 · R11 ch14 p439",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The midgut forms the rest of the duodenum, the jejunum, ileum, caecum and appendix, the ascending colon and the first part of the transverse colon.",
+   "cite": "E15.07 · R10 ch11 p221, R11 ch14 p439",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The midgut ends two-thirds of the way along the transverse colon.",
+   "cite": "E15.01, E15.07, E15.09 · R11 ch14 p439",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f7",
+   "text": "The hindgut forms the end of the transverse colon (its last third), then the descending colon, sigmoid colon and rectum, plus the upper anal canal.",
+   "cite": "E15.08 · R11 ch14 p441",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The duodenum forms from both foregut and midgut, so branches of the coeliac and superior mesenteric arteries feed it.",
+   "cite": "E15.04 · R10 ch11 p214",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Endoderm forms the lining of the gut and the working cells of its glands.",
+   "cite": "E15.01, E15.09 · R10 ch11 p209",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Visceral mesoderm forms the muscle, connective tissue and peritoneum of the gut wall.",
+   "cite": "E15.01 · R10 ch11 p209, R11 ch14 p439",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ A 2026 study of 36 human embryos and fetuses puts this border at the rectosigmoid junction, where the sigmoid colon meets the rectum.",
+   "cite": "E15.07 · R05gj",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f12",
+   "text": "Langman gives the coeliac artery to the foregut as a whole. Moore and Larsen give it only to the part in the abdomen: the pharynx and most of the oesophagus have other arteries.",
+   "cite": "E15.04 · R10 ch11 p210, R11 ch14 p442",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on how much of the transverse colon is midgut: Langman and Larsen say two-thirds, Moore says half to two-thirds.",
+   "cite": "E15.07 · R10 ch11 p221, R11 ch14 p439",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.foregut",
+   "E.t.midgut",
+   "E.t.hindgut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The hindgut starts where the colon starts.",
+   "right": "The first part of the colon is midgut. The hindgut starts two-thirds of the way along the transverse colon.",
+   "cite": "E15.07, E15.08 · R11 ch14 p439",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which artery feeds the midgut?",
+   "options": [
+    "The coeliac artery",
+    "The inferior mesenteric artery",
+    "The superior mesenteric artery",
+    "The renal artery"
+   ],
+   "answer": 2,
+   "why": "The superior mesenteric artery feeds the midgut. The coeliac artery feeds the foregut, the part before it.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where does the hindgut start?",
+   "options": [
+    "Where the small bowel joins the colon",
+    "Where the stomach joins the duodenum",
+    "One-third of the way along the small bowel",
+    "Two-thirds of the way along the transverse colon"
+   ],
+   "answer": 3,
+   "why": "The midgut forms the first part of the colon, so the hindgut starts only after it.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which organ forms from the foregut?",
+   "options": [
+    "The stomach",
+    "The appendix",
+    "The sigmoid colon",
+    "The ileum"
+   ],
+   "answer": 0,
+   "why": "The foregut forms the stomach. The other three form from the midgut or the hindgut.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Which organ does the inferior mesenteric artery feed?",
+   "options": [
+    "The liver",
+    "The descending colon",
+    "The jejunum",
+    "The stomach"
+   ],
+   "answer": 1,
+   "why": "The inferior mesenteric artery feeds the hindgut, which forms the last stretch of the bowel.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which artery feeds each part of the gut: foregut, midgut and hindgut?",
+   "a": "Coeliac, superior mesenteric and inferior mesenteric, in that order [f1,f2,f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Where does the midgut end?",
+   "a": "Two-thirds of the way along the transverse colon [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "Which part of the gut tube forms the stomach?",
+   "a": "The foregut [f4]."
+  },
+  {
+   "id": "r4",
+   "q": "Which part of the gut tube forms most of the small bowel?",
+   "a": "The midgut [f5]."
+  }
+ ],
+ "shows_up": [
+  "E15.04.04",
+  "E15.07.01",
+  "E15.08.01",
+  "E16.01.06"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 % (b3): the whole MBBS page with every fold open in light, q1 and q2 asked and answered in light, q3 and q4 in dark. Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. Four two-line options in q2 and the long organ lists wrap and stay whole. report.txt: no layout issue, no sideways overflow, no script error in light or dark, both levels; Tab walks the 4 options with a visible outline. Did not look at: the General page, the dark MBBS page. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass, small fixes proposed",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

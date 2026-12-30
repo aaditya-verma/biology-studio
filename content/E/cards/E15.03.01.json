@@ -1,0 +1,440 @@
+{
+ "spec": 1,
+ "id": "E15.03.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The sheets that hold the gut",
+ "tier": "A",
+ "objective": {
+  "verb": "compare",
+  "text": "Compare how far the dorsal and ventral mesenteries reach and what each one joins."
+ },
+ "body": {
+  "general": "What keeps metres of bowel from tangling? Sheets of tissue called mesenteries hold it [f1]. The dorsal mesentery hangs the gut from the back wall, in one sheet from the lower oesophagus to the rectum [f1]. The ventral mesentery, in front, stays only at the lower oesophagus, stomach and upper duodenum [f5]. The growing liver splits it in two [f7]. One part, the lesser omentum, joins the stomach to the liver [f8]. The other, the falciform ligament, joins the liver to the front wall [f9]. Such “ligaments” are folds of peritoneum, the belly's thin lining [f11].",
+  "mbbs": "The dorsal mesentery is one continuous sheet that holds the gut to the back wall, from the lower oesophagus to the rectum [f1]. It carries nerves, lymphatics and blood vessels to the gut [f2]. Each stretch is named after the part of the gut it holds, such as the mesocolon [f3]. The ascending and descending colon settle on the back wall, and their mesentery is short [f4]. Toldt fascia forms between the peritoneum of the bowel and that of the wall [f4]. The ventral mesentery exists only at the stomach, lower oesophagus and upper duodenum [f5]. It comes from the septum transversum, the mesoderm plate that the liver grows into [f6]. The growing liver splits it in two [f7]. The lesser omentum joins the stomach and upper duodenum to the liver [f8]. The falciform ligament joins the liver to the front wall and carries the umbilical vein in its free edge [f9,f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The dorsal mesentery is one continuous sheet that holds the gut to the back wall, from the lower oesophagus to the rectum.",
+   "cite": "E15.03, E15.07, E15.09 · R05ao",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05ao: continuous between pharynx and anus"
+  },
+  {
+   "id": "f2",
+   "text": "The dorsal mesentery carries nerves, lymphatics and blood vessels to the gut.",
+   "cite": "E15.03, E15.09 · R10 ch8 p143",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Stretches of the dorsal mesentery are named after the part of the gut they hold: for example the dorsal mesogastrium (stomach) and the mesocolon (colon).",
+   "cite": "E15.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Where the ascending and descending colon attach to the back wall, the mesentery is short. A layer called Toldt fascia forms between the peritoneum of the bowel and that of the wall.",
+   "cite": "E15.03, E15.07",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The ventral mesentery exists only at the stomach, the lower end of the oesophagus and the upper duodenum.",
+   "cite": "E15.03, E07.03, E07.06 · R10 ch8 p143, R11 ch14 p441",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p144: a front sheet further down soon disappears (f13)"
+  },
+  {
+   "id": "f6",
+   "text": "The ventral mesentery comes from the septum transversum.",
+   "cite": "E15.03, E15.09 · R11 ch14 p441",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The liver grows into the septum transversum and splits the ventral mesentery into two parts: the lesser omentum and the falciform ligament.",
+   "cite": "E15.03, E15.04 · R10 ch11 p217, R11 ch14 p455",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The lesser omentum joins the liver to the stomach and the first part of the duodenum.",
+   "cite": "E15.03, E15.04, E15.09 · R10 ch11 p217, R11 ch14 p455",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The falciform ligament joins the liver to the front body wall.",
+   "cite": "E15.03, E15.04, E15.09 · R10 ch11 p217, R11 ch14 p455",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "The umbilical vein runs in the free edge of the falciform ligament. After birth it closes and turns into a cord, the round ligament of the liver.",
+   "cite": "E15.04 · R10 ch11 p217, R11 ch14 p455",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore and Larsen: the vein in the free edge"
+  },
+  {
+   "id": "f11",
+   "text": "Peritoneal “ligaments” are folds of peritoneum that bridge the gap between an organ and the wall or another organ. Langman now calls most of them reflections.",
+   "cite": "E15.03, E15.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Surgeons use the plane at Toldt fascia, between an attached organ and the back wall. The same plane helps to explain how an infection can spread.",
+   "cite": "E15.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "Moore says that, at an early stage, the back and front mesenteries together split the belly cavity into right and left halves. The front one soon disappears, except near the stomach and upper duodenum.",
+   "cite": "· R10 ch8 p144",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Names differ. Langman says the labels “retroperitoneal” and “secondarily retroperitoneal” rest on ideas that are not correct. Moore and Larsen still use them for the duodenum, pancreas and ascending colon.",
+   "cite": "E15.03 · R10 ch11 p224, R11 ch14 p441",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on the colon: Langman keeps a short mesentery behind the ascending colon. Moore says that this mesentery fuses with the back wall and disappears.",
+   "cite": "E15.03, E15.07 · R10 ch11 p224",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "The adult mesentery is one continuous, spiral organ, not a set of separate ones.",
+   "cite": "· R05hf",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.lesser-omentum",
+   "E.t.falciform-ligament",
+   "E.t.peritoneal-ligaments"
+  ],
+  "known": [
+   "E.t.mesentery",
+   "E.t.dorsal-mesentery",
+   "E.t.ventral-mesentery"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Each organ of the early gut hangs from its own separate sheet.",
+   "right": "One continuous dorsal mesentery holds the gut from the lower oesophagus to the rectum. Its stretches have different names.",
+   "cite": "E15.03, E15.09 · R05ao",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What holds the early gut tube to the back wall of the belly?",
+   "options": [
+    "A separate sheet for each organ",
+    "One continuous sheet",
+    "A single cord near the navel",
+    "Three sheets, one for each artery"
+   ],
+   "answer": 1,
+   "why": "The dorsal mesentery is one sheet, from the lower oesophagus to the rectum. Each stretch has its own name.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "The dorsal mesentery runs down to the rectum. Where does the ventral mesentery stay?",
+   "options": [
+    "Near the appendix",
+    "Near the descending colon",
+    "Near the stomach",
+    "Near the ileum"
+   ],
+   "answer": 2,
+   "why": "The ventral mesentery stays only at the lower oesophagus, stomach and upper duodenum.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The liver splits the ventral mesentery. What does the part in front of the liver become?",
+   "options": [
+    "The falciform ligament",
+    "The greater omentum",
+    "The lesser omentum",
+    "The mesocolon"
+   ],
+   "answer": 0,
+   "why": "The part in front joins the liver to the front body wall.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Which sheet joins the stomach to the liver?",
+   "options": [
+    "The falciform ligament",
+    "The mesocolon",
+    "The mesentery of the ileum",
+    "The lesser omentum"
+   ],
+   "answer": 3,
+   "why": "The lesser omentum is the part of the ventral mesentery between the stomach and the liver.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "These become the adult mesenteries, the lesser omentum and the falciform ligament [f3,f8,f9].",
+ "clinical": "When surgeons operate on the gut, they use the thin layer between an attached organ and the back wall [f12]. The same layer helps to explain how an infection can spread in the belly [f12].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "How far does the dorsal mesentery reach?",
+   "a": "From the lower oesophagus to the rectum, as one continuous sheet [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Near which organs does the ventral mesentery stay?",
+   "a": "The lower oesophagus, stomach and upper duodenum [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "What splits the ventral mesentery in two?",
+   "a": "The growing liver [f7]."
+  },
+  {
+   "id": "r4",
+   "q": "What does the lesser omentum join?",
+   "a": "The stomach to the liver [f8]."
+  },
+  {
+   "id": "r5",
+   "q": "What does the falciform ligament join?",
+   "a": "The liver to the front body wall [f9]."
+  }
+ ],
+ "shows_up": [
+  "E15.04.03",
+  "E15.04.05",
+  "E15.04.07",
+  "E15.07.03"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Second read, after the G-Sci fix to f13. The line is clear, two sentences of 20 and 14 words, and now matches Moore p144, opened earlier today. \"Except near the stomach and upper duodenum\" supports q2 and r2; the early stage passes, so f5 and the body still hold. Diff against handoff/cb9: only this fact changed, so the other lines rest on my first read of the whole card today and the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer C (fresh agent, independent of the wording)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "Independent read; I did not propose the wording. Opened: Moore p144 whole; Langman searched for every mention of the ventral mesentery and of the two halves (pdf 116, 124, 251, 252 and others, extracts). f13 is right: Moore has both mesenteries dividing the cavity for a time, and the front one lost early except at the stomach and first part of the duodenum. Langman's figure on pdf 251 puts only the back sheet between the two halves, so the line rests on Moore alone and no mark is right. No conflict with f5, its note, q2 or r2. Diff by script against handoff/cb9: only f13 (text, cite, mark) changed. I read the rest of the card for contradictions; its accuracy rests on the earlier G-Sci review. Not opened: the other cited pages and the papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 %: the whole MBBS page with every fold open in light and dark, the General page in dark, and all 4 questions asked and answered in light and dark (b3fix, shot after the f13 text change). Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. Long lines wrap: the Toldt fascia and retroperitoneal lines. report.txt: no layout issue, no sideways overflow, no script error; Tab walks the 4 options with a visible outline. Did not look at: the General page in light. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass (after a fail in round 2, last fixes confirmed)",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f13: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci fail, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f13: both mesenteries together split the cavity (Moore p144), as G-Sci asked. Earlier results cleared; fresh reads needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer C (fresh agent, independent of the wording)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

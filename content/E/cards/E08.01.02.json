@@ -1,0 +1,375 @@
+{
+ "spec": 1,
+ "id": "E08.01.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Why some babies weigh little at birth",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain why a baby can have a low birth weight."
+ },
+ "body": {
+  "general": "Why do some babies weigh so little at birth? Low birth weight means less than 2,500 g [f1]. Some of these babies were born early, before 37 weeks of pregnancy, counted from the last period [f2,f3]. How long the pregnancy has lasted is called the gestational age [f5]. Other babies grew too little in the womb, even if born on time [f4]. This is growth restriction [f4]. It has many causes, such as infections, the genes, the mother's health, smoking, or the placenta, which feeds the baby [f7,f10]. Some small babies are simply healthy [f6].",
+  "mbbs": "Low birth weight (LBW) is a weight under 2,500 g, whatever the gestational age [f1]. Many of these babies are preterm, born before 37 completed weeks, counted from the last period [f2,f3]. Small for gestational age (SGA) means a weight below the 10th percentile for that age [f5]. SGA babies may be healthy and small, or have intrauterine growth restriction (IUGR) [f4,f6]. Causes of IUGR include chromosome changes, teratogens, infections, illness of the mother, poor nutrition, smoking, alcohol, other drugs, placental insufficiency and twins [f7]. These babies face a higher risk of low blood sugar, low calcium and breathing trouble [f8]. As adults they have a higher chance, not a certainty, of high blood pressure, heart disease and type 2 diabetes [f9]. Insulin-like growth factor 1 (IGF-1) is the main growth factor before birth; mutations in its gene cause IUGR [f10]. Preterm birth follows early rupture of the membranes, early labour, or a pregnancy problem that calls for delivery [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Low birth weight means less than 2,500 g at birth, however long the pregnancy lasted.",
+   "cite": "E08.01 CC, E08.10",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p97 counts 2,500 g itself as well"
+  },
+  {
+   "id": "f2",
+   "text": "Many babies with a low birth weight weigh little because they were born early.",
+   "cite": "E08.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "A birth is early, or preterm, before 37 completed weeks of pregnancy, counted from the last period.",
+   "cite": "E08.01 CC, E08.09 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "The same line is on E08.01.03 f11"
+  },
+  {
+   "id": "f4",
+   "text": "Other babies grew too little in the womb. This is called growth restriction, in full intrauterine growth restriction or IUGR. A baby born on time can have it too.",
+   "cite": "E08.01 CC, E08.10 · R10 ch6 p98",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Gestational age tells how long the pregnancy has lasted, counted from the last period. A baby in the lightest tenth for its gestational age is called small for gestational age, or SGA.",
+   "cite": "E08.01 CC, E08.10 · R10 ch6 p93",
+   "mark": "✔",
+   "where": "main",
+   "note": "Below the 10th percentile. The clock is Moore's (p93); Langman does not define gestational age. Other cut-offs: f14"
+  },
+  {
+   "id": "f6",
+   "text": "Some babies who are small for gestational age are healthy and simply small. Doctors try to tell them apart from babies with growth restriction.",
+   "cite": "E08.01 CC, E08.10",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Growth restriction has many causes. Langman lists changes in chromosomes, harmful substances and infections. The list goes on with illness or poor nutrition of the mother, poor living conditions, smoking, alcohol and other drugs. It ends with a placenta that works poorly, and with twins or more.",
+   "cite": "E08.01 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Genes: chromosome changes here, the IGF-1 gene in f10"
+  },
+  {
+   "id": "f8",
+   "text": "Around birth, babies with growth restriction have a higher risk of low blood sugar, low calcium and breathing trouble, among other problems.",
+   "cite": "E08.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "As adults, people who had growth restriction before birth have a higher chance of high blood pressure, heart disease and type 2 diabetes. A higher chance is not a certainty.",
+   "cite": "E08.01 CC · R10 ch6 p99",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore says this of low birth weight as a whole. Langman calls it the Barker hypothesis"
+  },
+  {
+   "id": "f10",
+   "text": "Insulin-like growth factor 1, or IGF-1, is the main growth factor before birth and after it. Mutations in its gene cause growth restriction.",
+   "cite": "E08.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Preterm birth has three main routes. The waters break too early, labour starts too early, or a problem in the pregnancy calls for an early birth.",
+   "cite": "E08.09 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "A baby born very early has a hard start, mainly because its lungs and its nervous system are not ready.",
+   "cite": "E08.01, E08.10 · R10 ch6 p92",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "In Langman, growth after birth depends on growth hormone, which makes the body produce IGF-1. Before birth, IGF-1 does not need it. So babies who cannot respond to growth hormone are close to normal size at birth.",
+   "cite": "E08.01 CC",
+   "mark": "✔",
+   "where": "more",
+   "note": "Laron dwarfism: changes in the growth hormone receptor. Moore p99 lists human growth hormone among the factors believed to help fetal growth"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the words. Langman keeps growth restriction and small for gestational age apart, and Moore says that they do not mean the same. Moore puts the cut-off for healthy small babies below the third percentile. Larsen uses both terms for one condition.",
+   "cite": "E08.01 CC, E08.10 · R10 ch6 p99, R11 ch6 p178",
+   "mark": "✔",
+   "where": "more",
+   "note": "Larsen: under 2,500 g at term, or below the 10th percentile"
+  },
+  {
+   "id": "f15",
+   "text": "Books give numbers for different things. In Langman, about 1 baby in 10 has growth restriction, and about 12 % of US births are preterm. Moore has about 500,000 preterm babies a year in the US. In Moore, about a third of babies with a low birth weight are small for gestational age. Larsen gives no rate for either.",
+   "cite": "E08.01 CC, E08.09 CC · R10 ch6 p93, R10 ch6 p98, R11 ch6 p178",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Worldwide estimate for human births: about 9.9 % were preterm in 2020, against about 9.8 % in 2010.",
+   "cite": "· R05ax",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read; CC BY 3.0 IGO. A correction was published (Lancet 2024;403:618), not read"
+  },
+  {
+   "id": "f17",
+   "text": "In 2016 a panel of experts on growth restriction of the human fetus agreed on this. A size below the third percentile is enough by itself. A size between the third and the 10th percentile is not: another sign is needed, such as poor blood flow in the cord.",
+   "cite": "· R05at",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. Size means belly size or estimated weight. Before 32 weeks of pregnancy, absent flow in the umbilical artery at the end of each beat is enough by itself"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "A baby with a low birth weight was born too early.",
+   "right": "Low birth weight is about weight alone. A baby born on time can have it too.",
+   "cite": "E08.01 CC, E08.10",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "If a baby grew too little in the womb, the cause lies in what the mother did.",
+   "right": "What the mother did is only one of many possible causes. Others are infections, chromosome changes, illness and a placenta that works poorly.",
+   "cite": "E08.01 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Two newborns weigh 2,300 g each. One was born in week 34 of pregnancy, the other in week 40, counted from the last period. Which of them has a low birth weight?",
+   "options": [
+    "Only the one born in week 34",
+    "Only the one born in week 40",
+    "Both of them",
+    "Neither of them"
+   ],
+   "answer": 2,
+   "why": "The limit is 2,500 g for every newborn.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A baby is born in week 40 of pregnancy, counted from the last period, and weighs 2,300 g. What can explain the low weight?",
+   "options": [
+    "It was born too early",
+    "It was born too late",
+    "It grew too little in the womb",
+    "It lost weight during labour"
+   ],
+   "answer": 2,
+   "why": "Week 40 is not early. This baby may have growth restriction, or it may simply be small and healthy.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What lies behind growth restriction in babies?",
+   "options": [
+    "One cause: what the mother did",
+    "One cause: a change in the genes",
+    "One cause: a weak placenta",
+    "Many causes, such as infections"
+   ],
+   "answer": 3,
+   "why": "The list of causes is long: infections, illness of the mother, chromosome changes, a placenta that works poorly, smoking and more.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Below which weight does a newborn have a low birth weight?",
+   "a": "Below 2,500 g [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What does the gestational age of a newborn tell you?",
+   "a": "How long the pregnancy lasted [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "What is it called when a baby grows too little in the womb?",
+   "a": "Growth restriction [f4]."
+  }
+ ],
+ "clinical": "Growth restriction has many causes, so a low birth weight is a finding, not a fault [f7]. Some small babies are healthy [f6]. A baby born very early has a hard start, mainly because its lungs and nervous system are not ready [f12].",
+ "shows_up": [
+  "E08.01.01",
+  "E08.01.03",
+  "E08.02.02",
+  "E08.08.02",
+  "E09.01.03"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB24 Ch 8 growth and membranes",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB24 Ch 8 G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole: every line of the card, both body levels, the Checks and the notes, against the cited pages of Langman, Moore and Larsen (OCR text layer; figures by caption only). Changed lines re-read after each round of fixes and after the freeze. Main terms of wrong options and 'books differ' lines word-searched in the three whole books; some options judged by reading alone. PubMed abstracts re-read: R05ax, R05at. Not checked: their full texts, and the content of the published correction to R05ax. Not confirmed by me: licences (the PubMed copyright tool was rate-limited; round 1 and the registry rows give them)."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB24 Ch 8 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; changed lines re-read after each round of fixes and compared with the frozen text before stamping. Remember prompts compared with 11 neighbour cards. q3's key is the one option that starts with 'Many' instead of 'One cause'; accepted, since that contrast is what it tests. No adult line, none needed. Not checked: facts, marks, page cites, licences and the lines under More (G-Sci); whole-book word search of the wrong options; 7-word overlap with the books; scenes and device layout."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot in light, folds open; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). The long prompts of q1 and q2 wrap whole. report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: General level shots and the MBBS page in dark (audit lines only), Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §1, §3 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB24 Ch 8 growth and membranes"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB24 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB24 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

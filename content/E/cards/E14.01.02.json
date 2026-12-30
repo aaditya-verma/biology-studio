@@ -1,0 +1,399 @@
+{
+ "spec": 1,
+ "id": "E14.01.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "When windpipe and food pipe do not part",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how faulty separation of the trachea and oesophagus causes problems before and after birth."
+ },
+ "body": {
+  "general": "What if the food pipe (oesophagus) has a closed end? This is oesophageal atresia, which comes from faulty separation from the windpipe (trachea) [f1,f2]. Most babies with it also have a tracheo-oesophageal fistula, an abnormal channel between the two tubes [f2,f3]. Usually the upper oesophagus ends blindly and the lower part joins the trachea [f3]. Swallowed amniotic fluid, the fluid around the baby, cannot reach the gut, so too much can build up [f5]. At birth the mouth may hold too much fluid [f6]. Fluid can also cross the channel and inflame the lungs [f7].",
+  "mbbs": "Faulty partitioning of the foregut causes oesophageal atresia, with or without a tracheo-oesophageal fistula [f1]. Atresia is a blind-ending oesophagus; the fistula is an abnormal channel between oesophagus and trachea [f2]. In about 90 % of cases the upper oesophagus ends blindly and the lower part joins the trachea [f3]. These defects occur in about 1 in 3,000 births [f4]. Swallowed amniotic fluid cannot reach the stomach and gut, so polyhydramnios (too much amniotic fluid) can develop [f5]. The newborn may have too much fluid in the mouth [f6]. Through a fistula, amniotic fluid or stomach contents can get into the trachea and cause pneumonitis and pneumonia [f7]. About a third of cases also have heart defects [f8]. These defects can be part of the VACTERL association: vertebral, anal, cardiac, tracheo-oesophageal, renal and limb defects [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Faulty separation of the trachea and oesophagus causes oesophageal atresia, with or without a tracheo-oesophageal fistula.",
+   "cite": "E14.01 CC, E14.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Oesophageal atresia is a blind-ending oesophagus. A tracheo-oesophageal fistula is an abnormal channel between the trachea and the oesophagus.",
+   "cite": "E14.01 CC · R05fq, R11 ch11 p324",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "In about 90 % of cases the upper oesophagus ends blindly and the lower part joins the trachea.",
+   "cite": "E14.01 CC · R05fq",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05fq: 86 %"
+  },
+  {
+   "id": "f4",
+   "text": "These defects occur in about 1 in 3,000 births.",
+   "cite": "E14.01 CC · R05fq",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05fq: 1 in 2,500–3,000 live births. EUROCAT (R05fp): 2.43 per 10,000, about 1 in 4,100"
+  },
+  {
+   "id": "f5",
+   "text": "In oesophageal atresia, swallowed amniotic fluid cannot reach the stomach and gut. Too much can then collect around the fetus (polyhydramnios).",
+   "cite": "E14.01 CC · R10 ch10 p198",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "At birth the baby may have too much fluid in the mouth.",
+   "cite": "E14.06 · R05fq",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05fq: excess saliva that needs repeated suction"
+  },
+  {
+   "id": "f7",
+   "text": "Through a fistula, amniotic fluid or stomach contents can get into the trachea and cause pneumonitis (inflamed lungs) and pneumonia.",
+   "cite": "E14.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "About a third of cases also have a heart defect.",
+   "cite": "E14.01 CC · R05fq",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "book 33 %; R05fq 29 %"
+  },
+  {
+   "id": "f9",
+   "text": "They can be part of the VACTERL association: vertebral, anal, cardiac, tracheo-oesophageal, renal and limb defects that tend to occur together.",
+   "cite": "E14.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Rarer forms: atresia without a fistula, and a fistula without atresia (H-type), each make up about 4 % of cases in Langman.",
+   "cite": "E14.01 CC",
+   "mark": "✔",
+   "where": "more",
+   "note": "R05fq: 7 % and 4 %"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ How the two tubes normally part is debated (D-072), so the step that fails is not settled. Langman describes a septum that bends backwards, or a push on the back wall of the foregut.",
+   "cite": "E15.04 CC · R05fd",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the cause. Moore has folds that do not fuse fully, or, with no fistula, an oesophagus that fails to reopen by week 8. Larsen has an oesophagus lining that grows too slowly in week 5. Both weeks are after fertilization.",
+   "cite": "E14.01 CC, E15.04 CC · R10 ch10 p198, R10 ch11 p210, R11 ch11 p325",
+   "mark": "✔",
+   "where": "more",
+   "note": "Larsen calls the cause of the fistula unknown (p325)"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on how common it is: Langman 1 in 3,000, Moore 1 in 3,000 to 4,500, Larsen 1 in 3,000 to 5,000.",
+   "cite": "E14.01 CC · R10 ch10 p198, R11 ch11 p324",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "In oesophageal atresia, a tube passed towards the stomach at birth stops about 10 cm from the mouth.",
+   "cite": "· R05fq",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "A European register found a lower rate: about 2.4 per 10,000 births, or 1 in 4,100.",
+   "cite": "· R05fp",
+   "mark": "✚",
+   "where": "more",
+   "note": "R05fp: 2.43 per 10,000; range 1.27–4.55 by region"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.atresia",
+   "E.t.fistula"
+  ],
+  "known": [
+   "E.t.tracheoesophageal-septum",
+   "E.t.foregut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "A tracheo-oesophageal fistula is a hole in the oesophagus.",
+   "right": "It is a channel between the oesophagus and the trachea. The blind end is the atresia.",
+   "cite": "E14.01 CC · R05fq",
+   "mark": "✔✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Too much amniotic fluid here means that the baby makes too much.",
+   "right": "Swallowed fluid cannot reach the stomach and gut, so it builds up.",
+   "cite": "E14.01 CC · R10 ch10 p198",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A fetus has oesophageal atresia. Why can too much amniotic fluid build up?",
+   "options": [
+    "The baby makes too much fluid",
+    "Swallowed fluid cannot reach the gut",
+    "The fetus loses blood into the fluid",
+    "The placenta lets in too much water"
+   ],
+   "answer": 1,
+   "why": "A fetus normally swallows amniotic fluid. A blind-ending oesophagus blocks its way to the gut.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A baby has oesophageal atresia with a fistula. What is the fistula?",
+   "options": [
+    "A blind end of the oesophagus",
+    "A hole from the oesophagus into the chest",
+    "A channel between trachea and oesophagus",
+    "A narrow part of the trachea"
+   ],
+   "answer": 2,
+   "why": "The fistula is the channel between the two tubes. The blind end is the atresia.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "When the trachea and oesophagus do not separate properly, which form is most common?",
+   "options": [
+    "Upper oesophagus blind, lower part joined to the trachea",
+    "Upper oesophagus blind, with no fistula",
+    "An open oesophagus, with a fistula",
+    "Upper oesophagus joined to the trachea, lower part blind"
+   ],
+   "answer": 0,
+   "why": "About 9 in 10 cases have this form.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "How can a fistula harm the lungs?",
+   "options": [
+    "It stops the lungs from branching",
+    "It presses on the bronchi",
+    "It cuts off their blood supply",
+    "It lets fluid into the airway"
+   ],
+   "answer": 3,
+   "why": "Amniotic fluid or stomach contents can cross the channel and inflame the lungs.",
+   "tests": "objective"
+  }
+ ],
+ "clinical": "Too much fluid in a newborn's mouth can be a sign of oesophageal atresia [f6]. Linked defects are common: about a third of these babies have a heart defect [f8]. Others can affect the spine, anus, kidneys and limbs [f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is oesophageal atresia?",
+   "a": "A blind-ending oesophagus (food pipe) [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What is a tracheo-oesophageal fistula?",
+   "a": "An abnormal channel between the trachea and the oesophagus [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "In oesophageal atresia, why can amniotic fluid build up?",
+   "a": "Swallowed fluid cannot reach the stomach and gut [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "What is the usual form of oesophageal atresia with a fistula?",
+   "a": "The upper oesophagus ends blindly; the lower part joins the trachea [f3]."
+  }
+ ],
+ "shows_up": [
+  "E15.04.01",
+  "E15.05.02",
+  "E16.01.07",
+  "E17.03.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB8 Ch 14 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB8 Ch 14 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts, two (R05ff, R05fq) also searched in full text. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB8 Ch 14 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot light and dark, all columns, folds open; General shot light and dark, first column only; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). The long options of q3 wrap whole in both themes; in the asked shot the floating bar lies over the last option, the answered shot shows it in full. report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: lower columns of the General shots, Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch14-respiratory.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

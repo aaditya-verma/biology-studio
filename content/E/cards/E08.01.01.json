@@ -1,0 +1,379 @@
+{
+ "spec": 1,
+ "id": "E08.01.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the fetus grows until birth",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how the size and the shape of a fetus change until birth."
+ },
+ "body": {
+  "general": "How does a tiny fetus become a baby? From week 9 after fertilization to birth, the unborn baby is called a fetus [f1]. At first, the head makes up about half of the sitting height (top of the head to rump) [f4]. The body then grows faster than the head, so the head's share goes down [f5]. Length grows fastest in months 3 to 5 after fertilization [f2]. The gain in weight stands out in the last two months before birth [f3]. Fat also builds up under the skin then and rounds out the body [f6].",
+  "mbbs": "The fetal period, from the start of week 9 to birth, is a time of growth and of maturing organs [f1]. All ages here count from fertilization [f1]. Size is given as crown–rump length (CRL), the sitting height, or crown–heel length (CHL), the standing height [f7]. Length grows fastest in months 3 to 5; the gain in weight stands out in the last two months [f2,f3]. The head is about half of the CRL at the start of month 3 [f4]. It then grows more slowly than the body [f5]. By week 12 the first bone centres have formed in the long bones and the skull [f8]. In month 5 fine hair, the lanugo, covers the skin, and the mother can feel movements [f9,f10]. In month 6 the skin is reddish and wrinkled [f11]. Fat fills out the body in the last two months [f6]. By birth a white, fatty layer, the vernix caseosa, covers the skin [f12]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The fetal period runs from the start of week 9 after fertilization to birth. In it, the unborn baby is called a fetus: its organs mature and its body grows fast. The ages on this card count from fertilization.",
+   "cite": "E08.01, E08.10 · R10 ch6 p91, R11 ch6 p169",
+   "mark": "✔",
+   "where": "main",
+   "note": "The three books count the same way. Weeks of pregnancy, counted from the last period, are about 2 more (E08.01.03)"
+  },
+  {
+   "id": "f2",
+   "text": "Length grows fastest in months 3, 4 and 5 after fertilization.",
+   "cite": "E08.01, E08.10",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen has the middle three months: f14"
+  },
+  {
+   "id": "f3",
+   "text": "The gain in weight stands out most in the last two months before birth.",
+   "cite": "E08.01, E08.10",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p91 and Larsen p169 agree that most weight comes late; neither says 'two months'"
+  },
+  {
+   "id": "f4",
+   "text": "At the start of month 3 after fertilization, the head makes up about half of the crown–rump length, which is the sitting height.",
+   "cite": "E08.01 · R10 ch6 p94, R11 ch6 p169",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "From then on, the body grows faster than the head. So the head takes up a smaller and smaller share of the body.",
+   "cite": "E08.01, E08.10 · R10 ch6 p91",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In the last two months before birth, fat builds up under the skin and rounds out the body.",
+   "cite": "E08.01",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p97 has much fat under the skin from weeks 26 to 29 on"
+  },
+  {
+   "id": "f7",
+   "text": "Crown–rump length, or CRL, is the sitting height. Crown–heel length, or CHL, is the standing height.",
+   "cite": "E08.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "By week 12 after fertilization, the first bone centres have formed in the long bones and in the skull.",
+   "cite": "E08.01 · R10 ch6 p94",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "In month 5 after fertilization, fine hair called lanugo covers the fetus.",
+   "cite": "E08.01, E08.10 · R10 ch6 p96",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "In month 5 after fertilization, the mother can feel the fetus move.",
+   "cite": "E08.01, E08.10 · R10 ch6 p96",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "In month 6 after fertilization, the skin is reddish and wrinkled, because there is still little tissue under it.",
+   "cite": "E08.01 · R10 ch6 p96",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore gives the blood in the capillaries as the reason for the colour"
+  },
+  {
+   "id": "f12",
+   "text": "By birth, a white, fatty layer called vernix caseosa covers the skin. It comes from the skin's oil glands.",
+   "cite": "E08.01",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p96 has it from weeks 17 to 20. It also holds dead skin cells (Langman ch 21, Moore p96)"
+  },
+  {
+   "id": "f13",
+   "text": "In Langman, a normal fetus weighs about 3,000 to 3,400 g at birth and is about 50 cm long. Many healthy babies weigh less or more: the same chapter also gives 2,500 to 4,000 g.",
+   "cite": "E08.01",
+   "mark": "✔",
+   "where": "main",
+   "note": "p109; 2,500 to 4,000 g and 51 cm on p110; most babies 2,700 to 4,000 g on p126"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on when length grows fastest, counted from fertilization. Langman has months 3 to 5. Larsen has mainly months 4 to 6. Moore has fast growth in weeks 9 to 16 and slower growth in weeks 17 to 20.",
+   "cite": "E08.01, E08.10 · R10 ch6 p94, R10 ch6 p95, R11 ch6 p169",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on the head at birth. Langman has it as a quarter of the standing height. Larsen has it as a quarter of the sitting height. Moore gives no fraction.",
+   "cite": "E08.01, E08.10 · R10 ch6 p98, R11 ch6 p169",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman also has a third of the standing height at the start of month 5"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on when movement starts, counted from fertilization. Langman has it at about week 12. Moore has twitches in week 6 and limb movements in week 8. Larsen gives no week. At first the mother usually cannot feel them.",
+   "cite": "E08.01 Fig 8.4 · R10 ch5 p78, R10 ch5 p84, R10 ch6 p95",
+   "mark": "✔",
+   "where": "more",
+   "note": "Larsen: no week found in the whole book"
+  },
+  {
+   "id": "f17",
+   "text": "Moore says that growth slows as birth comes near, after about week 36 after fertilization.",
+   "cite": "· R10 ch6 p98",
+   "mark": null,
+   "where": "more",
+   "note": "Its figure 6-11 shows weight: the gain is still large, only slower"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The head grows faster than the rest of the fetus, so its share is largest at birth.",
+   "right": "The head's share is largest early on. The body then grows faster, so the share goes down until birth.",
+   "cite": "E08.01, E08.10",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "A fetus gains length and weight evenly until birth.",
+   "right": "The two come at different times. Length grows fastest early on; the gain in weight stands out in the last two months.",
+   "cite": "E08.01, E08.10",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Compare the head with the whole body of a fetus, from week 9 after fertilization to birth. What happens to the head's share?",
+   "options": [
+    "It goes up",
+    "It goes down",
+    "It stays the same",
+    "It goes up, then down"
+   ],
+   "answer": 1,
+   "why": "At the start of month 3 after fertilization, the head makes up about half of the sitting height. After that its share gets smaller.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which change in a fetus stands out most in its last two months in the womb?",
+   "options": [
+    "Its length",
+    "Its weight",
+    "Its length and weight alike",
+    "The size of its head"
+   ],
+   "answer": 1,
+   "why": "The gain in weight marks these two months. The fastest growth in length came earlier.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What makes the head's share of the body change before birth?",
+   "options": [
+    "The head shrinks",
+    "The head stops growing",
+    "The body grows faster than the head",
+    "The body grows in weight only"
+   ],
+   "answer": 2,
+   "why": "Both go on growing, but the body is faster.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "By birth, this fetus is a baby of about 3 kg or a little more, and about 50 cm long [f13]. Many healthy babies weigh less or more [f13].",
+ "scene": {
+  "id": "sc-E06.00.01",
+  "day": 140
+ },
+ "remember": [
+  {
+   "id": "r1",
+   "q": "How much of the sitting height of a fetus is the head at the start of month 3 after fertilization?",
+   "a": "About half [f4]."
+  },
+  {
+   "id": "r2",
+   "q": "What rounds out the body of a fetus in the last two months before birth?",
+   "a": "Fat, which builds up under the skin [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "From which week after fertilization is the unborn baby called a fetus?",
+   "a": "From week 9 [f1]."
+  }
+ ],
+ "shows_up": [
+  "E08.01.02",
+  "E08.01.03",
+  "E06.05.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB24 Ch 8 growth and membranes",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB24 Ch 8 G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole: every line of the card, both body levels, the Checks and the notes, against the cited pages of Langman, Moore and Larsen (OCR text layer; figures by caption only). Changed lines re-read after each round of fixes and after the freeze. Main terms of wrong options and 'books differ' lines word-searched in the three whole books; some options judged by reading alone. Books only on this card, no papers."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB24 Ch 8 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; changed lines re-read after each round of fixes and compared with the frozen text before stamping. Remember prompts compared with 11 neighbour cards. q3 and r1 were replaced in review. Not checked: facts, marks, page cites, licences and the lines under More (G-Sci); whole-book word search of the wrong options; 7-word overlap with the books; scenes and device layout."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot in light, folds open; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. 3D scene sc-E06.00.01: words only checked in the scene file: title, summary, text labels and dated facts say what the view shows (the code puts summary and facts in the About tab); no colour cue. 'Reddish' skin and 'white' vernix on the card are facts, not pointers to a picture. The 3D view itself (its layout, contrast, controls) is judged by another reviewer, not here. Opened fact boxes behind the small numbers were not in the shots. Not looked at: General level shots and the MBBS page in dark (audit lines only), Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §1, §3 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB24 Ch 8 growth and membranes"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB24 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB24 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

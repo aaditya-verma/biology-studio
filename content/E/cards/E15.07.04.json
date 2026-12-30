@@ -1,0 +1,475 @@
+{
+ "spec": 1,
+ "id": "E15.07.04",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "When a midgut step goes wrong",
+ "tier": "C",
+ "objective": {
+  "verb": "relate",
+  "text": "Relate each midgut defect to the step that went wrong."
+ },
+ "body": {
+  "general": "What if one step goes wrong as the midgut, the middle part of the gut, forms? The midgut's early link to the yolk sac, the vitelline duct, can leave a pouch: a Meckel diverticulum [f2]. A loop that turns or attaches badly can twist and lose its blood supply [f6]. Loops that do not return from the umbilical cord make an omphalocele [f8]. Bowel that loses its blood supply before birth can become blocked (atresia) or narrow (stenosis) [f12]. Gastroschisis is different: bare bowel comes out through a body-wall gap beside the navel [f9].",
+  "mbbs": "About 1–2 in 100 people have a Meckel diverticulum [f1]. This pouch of the ileum is a remnant of the vitelline duct [f2]. It is usually silent, but stomach or pancreas tissue in it can cause ulcers and bleeding [f3]. If the whole duct stays open, bowel contents can leak at the navel [f4]. If the loop turns too little, the colon can settle on the left [f5]. Badly placed bowel can twist (volvulus) and lose its blood supply [f6]. In an omphalocele, the herniated loops do not return, and amnion covers them [f8]. In gastroschisis, bare bowel comes out beside the navel [f9]. About 3.5 in 10,000 babies are born with gastroschisis, and about 1 in 7–10 of them has another major defect [f10]. Small-bowel atresia affects about 1 in 3,000–6,000 births; the duodenum is the commonest site [f11]. Bowel that loses its blood supply before birth can end up blocked or narrow [f12]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "About 1–2 in 100 people have a Meckel diverticulum.",
+   "cite": "E15.07 CC · R05gz",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f2",
+   "text": "A Meckel diverticulum is a small pouch of the ileum. It is a remnant of the vitelline duct, the early link between midgut and yolk sac.",
+   "cite": "E15.07 CC · R05gz, R10 ch11 p231, R11 ch14 p461",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "A Meckel diverticulum usually causes no symptoms. Stomach or pancreas tissue inside it can cause ulcers and bleeding.",
+   "cite": "E15.07 CC · R10 ch11 p231, R10 ch11 p232, R11 ch14 p461",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "If the whole vitelline duct stays open (vitelline fistula), bowel contents can leak at the navel.",
+   "cite": "E15.07 CC · R10 ch11 p231, R11 ch14 p461",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore and Larsen: the open duct; the leak is Langman's"
+  },
+  {
+   "id": "f5",
+   "text": "If the loop turns too little, the colon can settle on the left and the small bowel on the right: a left-sided colon.",
+   "cite": "E15.07 CC · R10 ch11 p228, R11 ch14 p456",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Bowel that is badly turned or loosely attached can twist on itself (volvulus). The twist can cut off its blood supply.",
+   "cite": "E15.07 CC · R10 ch11 p228, R11 ch14 p458",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "If the loop turns the wrong way (reversed rotation), the duodenum ends up in front of the transverse colon.",
+   "cite": "E15.07 CC · R11 ch14 p456",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p229: the colon lies behind the artery, the duodenum in front of it"
+  },
+  {
+   "id": "f8",
+   "text": "In an omphalocele, gut loops do not return from the umbilical cord. Amnion covers them.",
+   "cite": "E15.07 CC, E07.03 CC · R10 ch11 p226",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore's case answer (p508) and one of Larsen's three explanations (p461)"
+  },
+  {
+   "id": "f9",
+   "text": "In gastroschisis, bowel comes out through a gap in the body wall beside the navel, usually on the right, with no covering.",
+   "cite": "E15.07 CC, E07.03 CC · R10 ch11 p228, R11 ch14 p461",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "About 3.5 in 10,000 babies are born with gastroschisis, and about 1 in 7–10 of them has another major defect.",
+   "cite": "E07.03 CC · R05ae, R05af",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074",
+   "note": "Same line as E07.03.02 (D-043 d)"
+  },
+  {
+   "id": "f11",
+   "text": "Small-bowel atresia affects about 1 in 3,000–6,000 births; the duodenum is the commonest site.",
+   "cite": "E15.07 CC · R05gw, R05gv",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f12",
+   "text": "A piece of fetal bowel that loses its blood supply can die and leave a blocked (atresia) or narrow (stenosis) stretch.",
+   "cite": "E15.07 CC · R10 ch11 p231, R11 ch14 p458",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: below the upper duodenum. Larsen: dead or narrow bowel after a volvulus, no atresia"
+  },
+  {
+   "id": "f13",
+   "text": "In the upper duodenum, the likely cause of an atresia is a lumen that did not reopen.",
+   "cite": "E15.07 CC, E15.04 · R10 ch11 p214",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f14",
+   "text": "⚑ Langman and Moore give 2–4 % for a Meckel diverticulum, Larsen about 2 %.",
+   "cite": "E15.07 CC · R10 ch11 p231, R11 ch14 p461",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f15",
+   "text": "⚑ Pooled from 172 studies, 1.56 % of people had a Meckel diverticulum.",
+   "cite": "E15.07 CC · R05gz",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074",
+   "note": "95 % CI 0.98–2.28 %"
+  },
+  {
+   "id": "f16",
+   "text": "⚑ Langman prints 1 in 1,500 births for bowel atresia. The sentence can mean the jejunum and ileum, or all sites.",
+   "cite": "E15.07 CC",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f17",
+   "text": "⚑ In 20 European registers, small-bowel atresia without a chromosome disorder was found in 1.6 per 10,000 births. In Finland, duodenal atresia alone was found in 3.08 per 10,000.",
+   "cite": "E15.07 CC · R05gw, R05gv",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f18",
+   "text": "Books differ on the commonest site of atresia. Langman: the duodenum. Moore: the ileum, then the duodenum.",
+   "cite": "E15.07 CC · R10 ch11 p231",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f19",
+   "text": "⚑ Langman's Ch 7 has gastroschisis in 3.5 per 10,000 births. We use it instead of the 1 in 10,000 in its Ch 15. Larsen has 1 in 10,000 too. Moore has 1 in 2,000 and, elsewhere, 1 in 3,000.",
+   "cite": "E07.03 CC, E15.07 CC · R10 ch11 p228, R10 ch8 p149, R11 ch14 p461",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f20",
+   "text": "⚑ Across 27 birth-defect programmes, gastroschisis was found in 3.06 per 10,000 births, and it is rising in many of them.",
+   "cite": "E07.03 CC · R05ae",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f21",
+   "text": "⚑ Langman's Ch 7 has other defects in 15 % of gastroschisis cases. An international study found 14.1 %; its best estimate for unrelated major defects was about 10 %.",
+   "cite": "E07.03 CC · R05af",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-043"
+  },
+  {
+   "id": "f22",
+   "text": "Books differ on the reversed turn. Langman: 90° clockwise. Larsen: a normal first 90°, then 180° clockwise.",
+   "cite": "E15.07 CC · R11 ch14 p456",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f23",
+   "text": "Books differ on omphalocele. Langman: the loops do not return. Moore also names weak growth of the body wall. Larsen lists both, and body folds that did not close.",
+   "cite": "E15.07 CC · R10 ch11 p226, R11 ch14 p461",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f24",
+   "text": "Langman adds newer work: some atresias may come from genes that guide the gut's growth (HOX and FGF genes).",
+   "cite": "E15.07 CC",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.atresia",
+   "E.t.stenosis",
+   "E.t.midgut",
+   "E.t.vitelline-duct",
+   "E.t.omphalocele",
+   "E.t.gastroschisis"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "A Meckel diverticulum is a remnant of the allantois.",
+   "right": "It is a remnant of the vitelline duct, the early link from midgut to yolk sac.",
+   "cite": "E15.07 CC · R05gz, R10 ch11 p231, R11 ch14 p461",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What is a Meckel diverticulum a remnant of?",
+   "options": [
+    "The allantois",
+    "The cloaca",
+    "The vitelline duct",
+    "The dorsal mesentery"
+   ],
+   "answer": 2,
+   "why": "The vitelline duct links the early midgut to the yolk sac. The allantois is a different tube, near the bladder.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "The midgut has turned badly and hangs loosely. What is the main danger?",
+   "options": [
+    "It can twist on itself",
+    "It can leak at the navel",
+    "It can open into the bladder",
+    "It can narrow the stomach's outlet"
+   ],
+   "answer": 0,
+   "why": "Loose bowel can turn around its narrow stalk, where its blood vessels run.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The midgut loops do not return from the umbilical cord. Which defect is this?",
+   "options": [
+    "A Meckel diverticulum",
+    "An annular pancreas",
+    "A pyloric stenosis",
+    "An omphalocele"
+   ],
+   "answer": 3,
+   "why": "The loops entered the cord normally in week 6 after fertilization. The step that failed is the return.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Before birth, a piece of bowel loses its blood supply. What can it become?",
+   "options": [
+    "A Meckel diverticulum",
+    "A blocked or narrow stretch",
+    "An open duct to the navel",
+    "A loop in the umbilical cord"
+   ],
+   "answer": 1,
+   "why": "The bowel there can die. What is left is an atresia (blocked) or a stenosis (narrow).",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which early duct leaves a Meckel diverticulum behind?",
+   "a": "The vitelline duct, the link to the yolk sac [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What is the main danger when the midgut has turned badly?",
+   "a": "It can twist on itself and lose its blood supply [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "Which step of the midgut fails in an omphalocele?",
+   "a": "The return of the loops from the umbilical cord [f8]."
+  },
+  {
+   "id": "r4",
+   "q": "What can happen to a piece of bowel that loses its blood supply before birth?",
+   "a": "It can end up blocked (atresia) or narrow (stenosis) [f12]."
+  },
+  {
+   "id": "r5",
+   "q": "Where does the bowel come out in gastroschisis?",
+   "a": "Through a gap beside the navel, with no covering [f9]."
+  }
+ ],
+ "shows_up": [
+  "E07.03.02",
+  "E15.04.04",
+  "E16.02.08"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 2",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "f20": "ok",
+    "f21": "ok",
+    "f22": "ok",
+    "f23": "ok",
+    "f24": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2 and confirmed the last fixes. Checked against the pages of the three books; papers as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at General and MBBS (all folds open) and every question asked and answered, light and dark. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). Longest card of the batch (24 facts, 11 in More): all long lines wrap. Small, not a fail: \"D-074\" breaks after the hyphen once in the source list. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

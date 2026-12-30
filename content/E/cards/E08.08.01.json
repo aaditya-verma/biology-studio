@@ -1,0 +1,378 @@
+{
+ "spec": 1,
+ "id": "E08.08.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Twins and their membranes",
+ "tier": "B",
+ "objective": {
+  "verb": "compare",
+  "text": "Compare how the two kinds of twins arise and which sacs (membranes) surround them."
+ },
+ "body": {
+  "general": "How do twins come about? In non-identical (dizygotic) twins, two eggs are fertilized, each by its own sperm [f1]. In their genes, they are as alike as other brothers and sisters [f2]. Most twins are of this kind [f3]. Usually each has a placenta and two sacs of its own: the amnion inside, the chorion outside [f4]. Identical (monozygotic) twins come from one fertilized egg that splits in two [f5]. Often they share a placenta and the outer sac [f7]. But if the split comes very early, each can have its own placenta and sacs [f6].",
+  "mbbs": "Dizygotic (fraternal) twins grow from two oocytes and two sperm; most twins are dizygotic [f1,f3]. They are no more alike than other siblings [f2]. Each usually has its own placenta, amnion and chorion; neighbouring placentas or chorions can fuse [f4,f9]. Monozygotic (identical) twins grow from one zygote that splits [f5]. In the classic model, a split at the two-cell stage gives two placentas, two chorions and two amnions [f6]. Usually the inner cell mass of the early blastocyst divides: one placenta, one chorion, two amnions [f7]. Rarely the bilaminar disc splits: one of each [f8]. The rate of dizygotic twins rises with the mother's age and with fertility treatment [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Non-identical twins are also called dizygotic or fraternal twins. They come from two eggs, each fertilized by a different sperm.",
+   "cite": "E08.08 · R10 ch7 p130, R10 ch7 p131, R11 ch6 p180",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Non-identical twins are as alike in their genes as any brothers and sisters. They can be of the same sex or not.",
+   "cite": "E08.08 · R10 ch7 p131",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Most twins are non-identical: about 2 in 3, and more where fertility treatment is common.",
+   "cite": "E08.08, E08.10 · R05bj",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-044",
+   "note": "Owner's pick, D-044 (c). The books' figures: f12. The share is never tested"
+  },
+  {
+   "id": "f4",
+   "text": "Each non-identical twin usually has its own placenta, its own inner sac (amnion) and its own outer sac (chorion).",
+   "cite": "E08.08, E08.10 · R10 ch7 p131, R11 ch6 p180",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Identical twins are also called monozygotic twins. They come from one fertilized egg that splits in two.",
+   "cite": "E08.08 · R05bk, R10 ch7 p130, R11 ch6 p179",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05bk: review, the passages used were read: twins from one fertilized embryo that divides"
+  },
+  {
+   "id": "f6",
+   "text": "If the split comes very early, at the two-cell stage, each identical twin has its own placenta and its own two sacs.",
+   "cite": "E08.08 · R10 ch7 p133, R10 ch7 p134, R11 ch6 p180",
+   "mark": "✔",
+   "where": "main",
+   "note": "The classic model. Moore: any time up to the morula, and the two placentas often fuse. Later splits may do the same: f14"
+  },
+  {
+   "id": "f7",
+   "text": "Usually the split comes in the early blastocyst, a hollow ball of cells. Its inner cell mass, the clump that becomes the embryo, divides. These twins share a placenta and the outer sac, and each has an inner sac of its own.",
+   "cite": "E08.08, E08.10 · R10 ch7 p132, R11 ch6 p181",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen's text (p180) gives such twins a placenta each; its figure (p181) gives them one"
+  },
+  {
+   "id": "f8",
+   "text": "Rarely, the split comes later still, in the flat embryo with two layers, just before the primitive streak appears. These twins share the placenta and both sacs.",
+   "cite": "E08.08 · R10 ch7 p135, R11 ch6 p180",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "If the two placentas of non-identical twins lie close together, they can fuse. The outer sacs can fuse too.",
+   "cite": "E08.08 · R10 ch7 p131, R10 ch7 p132",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Non-identical twins become more frequent as mothers get older, and with fertility treatment.",
+   "cite": "E08.08 · R05bj, R10 ch7 p130, R11 ch6 p180",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05bj, abstract read, has the mother's age; it does not give the treatment. Moore (p506): the rise ends at about age 35"
+  },
+  {
+   "id": "f11",
+   "text": "Identical twins look much alike and have the same sex and blood group. So a boy and a girl are non-identical twins, as a rule.",
+   "cite": "E08.08 · R10 ch7 p131, R10 ch7 p132",
+   "mark": "✔",
+   "where": "main",
+   "note": "Very rare exceptions exist"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on how many twins are non-identical. Langman gives about 90 % in its text, but two-thirds in its Summary and its glossary. Moore gives about two-thirds. Larsen's rates, without fertility treatment, come to about three-quarters.",
+   "cite": "E08.08, E08.10 · R10 ch7 p130, R10 ch7 p137, R11 ch6 p180",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-044",
+   "note": "Langman p121, p126, p400. Larsen: 1.2 % against 0.4 % of births. With a constant rate of identical twins, the average in R05bj also gives about three-quarters"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on how common twins are. Langman gives 32.6 twins in 1,000 births in the United States in 2008, and a rate of 3 to 4 in 1,000 for identical twins. Moore gives one twin pregnancy in 85 in North America. Larsen gives 3 % of births without fertility treatment, although its two kinds add up to about 1.6 %.",
+   "cite": "E08.08 · R10 ch7 p130, R11 ch6 p179, R11 ch6 p180",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Human pregnancies after fertility treatment show that the time rule has exceptions. A single blastocyst was placed in the uterus, and identical twins grew, each with its own outer sac. So a split at the blastocyst stage may also give two outer sacs.",
+   "cite": "· R05bk",
+   "mark": "✚",
+   "where": "more",
+   "note": "Review of 2024, passages read; genetic tests confirmed some of the pairs as identical"
+  },
+  {
+   "id": "f15",
+   "text": "Human study of 7,861 twin pregnancies in California. By estimate, 38 % of the identical pairs had two outer sacs when the mother was under 20. The share was 53 % when she was 40 or older.",
+   "cite": "· R05vk",
+   "mark": "✚",
+   "where": "more",
+   "note": "Paper read. Whether pairs were identical was worked out from the sex of the babies, not tested. The authors say that fertility treatment may explain a part of the rise"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.dizygotic-twins",
+   "E.t.monozygotic-twins"
+  ],
+  "known": [
+   "E.t.amnion",
+   "E.t.chorion",
+   "E.t.blastocyst",
+   "E.t.inner-cell-mass"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "All identical twins share one placenta.",
+   "right": "Many do. But if the split comes very early, each twin can have a placenta and two sacs of its own.",
+   "cite": "E08.08 · R10 ch7 p133, R11 ch6 p180",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Non-identical twins are more alike than other brothers and sisters.",
+   "right": "They come from two eggs and two sperm. In their genes, they are as alike as any brothers and sisters.",
+   "cite": "E08.08 · R10 ch7 p131",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A scan shows twins, and each has its own placenta. Which twins can they be?",
+   "options": [
+    "Only identical twins",
+    "Only non-identical twins",
+    "Identical or non-identical twins"
+   ],
+   "answer": 2,
+   "why": "Non-identical twins usually have one each. Some identical twins do, too.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which is usual for the two sacs around a non-identical twin?",
+   "options": [
+    "Both sacs are its own",
+    "Only the inner sac is its own",
+    "Both sacs are shared"
+   ],
+   "answer": 0,
+   "why": "Each of these twins usually has its own placenta, too.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "From what do identical twins grow?",
+   "options": [
+    "Two eggs and two sperm",
+    "Two eggs and one sperm",
+    "One fertilized egg that splits",
+    "Two fertilized eggs that join"
+   ],
+   "answer": 2,
+   "why": "Both twins come from the same egg and the same sperm.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "How alike are non-identical twins in their genes?",
+   "options": [
+    "More alike than other brothers and sisters",
+    "As alike as other brothers and sisters",
+    "Less alike than other brothers and sisters"
+   ],
+   "answer": 1,
+   "why": "Each twin came from its own egg and its own sperm.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is the scientific name for non-identical twins?",
+   "a": "Dizygotic twins [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Identical twins who share a placenta usually share one of their two sacs as well. Which one?",
+   "a": "The outer sac, the chorion [f7]."
+  },
+  {
+   "id": "r3",
+   "q": "How many sperm does it take to make a pair of non-identical twins?",
+   "a": "Two, one for each egg [f1]."
+  }
+ ],
+ "shows_up": [
+  "E08.08.02",
+  "E03.04.01",
+  "E08.02.01",
+  "E05.01.02",
+  "E08.04.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB26 Ch 8 fluid, twins, labour",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB26 Ch 8 G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole twice in round 2, new to the card: body, facts, notes, misconceptions, clinical line, Checks and Remember answers against the cited pages of Langman, Moore and Larsen (OCR text layer). My findings were sent before stamping; reworded lines re-read; card compared with the frozen copy. Wrong options searched by topic in the three whole books, plain ones judged by reading. Abstract read on PubMed: R05bj, not the full text. R05bk and R05vk: only the passages behind f5, f14 and f15 read. Not checked by me: book figures as pictures, licences beyond the registry rows."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB26 Ch 8 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind in order on the draft before the frozen text. Then the whole frozen card was read, More lines included, and its prompts were compared with the neighbour prompts in the review pack. No adult section on this card; none is needed. Not read: the three books and the papers; facts and cites are the G-Sci reviewer's."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light, every Check question asked and answered in light and dark; whole JSON read. Not looked at: General shots, MBBS dark. No picture or 3D on the card (Try it says Coming soon), so nothing needs an alternative. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. Four questions, all fit. App, not card: in one dark shot (q2) the floating back button lies over the edge of Next question; it moves with scrolling. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB26 Ch 8 fluid, twins, labour"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB26 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB26 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

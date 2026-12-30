@@ -1,0 +1,374 @@
+{
+ "spec": 1,
+ "id": "E06.05.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The outside of the embryo in month 2",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe the outside of the embryo in month 2."
+ },
+ "body": {
+  "general": "When does an embryo start to look like a baby? In month 2 after fertilization, limbs and a face form, and the head gets large [f2]. Limbs start as paddle-shaped buds; the arm buds lie level with the lower neck [f4,f5]. The tip becomes a flat plate [f7]. Two narrowings give the limb three parts, such as upper arm, forearm and hand [f7,f8]. Five thicker strips in the plate mark the future fingers [f9]. By the end of week 8 the fingers are free and the tail is gone [f11].",
+  "mbbs": "At the end of week 4 after fertilization, the somites and the pharyngeal arches are the main outer features [f1]. In month 2 the head enlarges, and limbs, face, ears, nose and eyes form [f2]. Limb buds are paddle-shaped at the start of week 5 [f4]. The arm buds lie at the level of somites C4 to T1, so the brachial plexus supplies the arm [f5]. The leg buds follow, at lumbar and upper sacral level [f6]. A ring-like narrowing sets off the hand plate or foot plate [f7]. A second one divides the rest of the bud, so the limb shows its three parts [f8]. Grooves leave five thicker strips in each plate, one per digit [f9]. Finger rays, toe rays and eye pigment appear in weeks 6 to 7 [f10]. By the end of week 8 the fingers and toes are free, the elbows and knees are bent and the tail has gone [f11]. The head is then about half of the crown–rump length [f3]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "At the end of week 4 after fertilization, two features stand out. They are the somites, paired blocks along the back, and the pharyngeal arches, bulges beside the future throat.",
+   "cite": "E06.05 · R10 ch5 p74",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p74 to p75 also lists the bulge of the heart, the limb buds and a tail"
+  },
+  {
+   "id": "f2",
+   "text": "In month 2 after fertilization the head gets large, and the limbs, the face, the ears, the nose and the eyes form. This changes how the embryo looks.",
+   "cite": "E06.05 · R10 ch5 p75, R10 ch5 p88",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "As month 3 after fertilization begins, the head makes up about half of the length from the top of the head to the buttocks.",
+   "cite": "E08.01 · R10 ch6 p94",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Each limb starts as a bud. At the start of week 5 after fertilization, the buds are paddle-shaped.",
+   "cite": "E06.05 · R10 ch16 p364",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore calls the arm buds paddle-shaped and the leg buds flipper-like at 32 days"
+  },
+  {
+   "id": "f5",
+   "text": "The arm buds lie level with the lower neck and the top of the chest, beside the fourth neck somite to the first chest somite. That is why nerves from there, the brachial plexus, supply the arm.",
+   "cite": "E06.05 · R10 ch16 p363",
+   "mark": "✔",
+   "where": "main",
+   "note": "C4 to T1 is from Langman's chapter 6; its chapter 12 (p178) has C5 to T2. Moore: opposite the lower neck segments. Larsen p617: about C5 to T1. All fit the lower neck"
+  },
+  {
+   "id": "f6",
+   "text": "The leg buds appear a little later. They lie just below the place where the stalk of the umbilical cord joins the body, beside the lumbar and upper sacral somites.",
+   "cite": "E06.05 · R10 ch16 p363",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman's chapter 12 (p178) has L2 to S2, Larsen p617 L1 to L5"
+  },
+  {
+   "id": "f7",
+   "text": "The end of each bud becomes a flat plate. A ring-like narrowing sets it off from the rest of the bud.",
+   "cite": "E06.05, E12.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "A second narrowing divides the rest of the bud in two. The limb then shows its three main parts: upper arm, forearm and hand, or thigh, lower leg and foot.",
+   "cite": "E06.05, E12.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Grooves appear in each plate. They leave five thicker strips, one for each future finger or toe. The hand is a little ahead of the foot.",
+   "cite": "E06.05 · R11 ch18 p626",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Finger rays, toe rays and eye pigment appear in weeks 6 to 7 after fertilization.",
+   "cite": "E06.06 Tbl 6.4 · R08 CS16, R08 CS17, R08 CS18",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-039",
+   "note": "D-039 (b), option 3: the card gives the weeks, the days are in f12"
+  },
+  {
+   "id": "f11",
+   "text": "By the end of week 8 after fertilization, the fingers and toes are free, and the elbows and knees are bent. The face looks more human, and the tail has gone.",
+   "cite": "E06.06 Tbl 6.4 · R10 ch5 p84",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "⚑ Sources differ on the days, counted from fertilization (D-039). Langman has rays in the hand and the foot on days 36 to 42, and eye pigment on days 43 to 49. A stage table of human embryos has finger rays on days 42 to 44 and toe rays on days 44 to 48. It has eye pigment on days 37 to 42.",
+   "cite": "E06.06 Tbl 6.4 · R08 CS16, R08 CS17, R08 CS18",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-039"
+  },
+  {
+   "id": "f13",
+   "text": "The other books give other days, from fertilization. Moore has rays in the hand on days 33 to 36, and clear ones on days 41 to 43. It has rays in the foot on days 44 to 46, and eye pigment on days 37 to 40. Larsen has finger rays visible on day 38 and distinct on day 41, toe rays on day 44 and eye pigment on day 37.",
+   "cite": "· R10 ch5 p76, R10 ch5 p78, R10 ch16 p366, R11 Intro p10, R11 Intro p11, R11 ch18 p626",
+   "mark": null,
+   "where": "more",
+   "note": "Moore p78 has the rays of the hand start in week 6; p366 has them by the end of week 6, and its Fig 16-3 at day 44"
+  },
+  {
+   "id": "f14",
+   "text": "Books use the word ray in two ways. In Langman's chapter 6 the rays are the grooves of the plate. In its chapter 12, and in Larsen, they are the thicker strips that become the digits. Moore has both.",
+   "cite": "E06.05, E12.01 · R10 ch5 p78, R10 ch16 p366, R11 ch18 p626",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "The outer ear starts as small swellings in week 6 after fertilization. Eyelids and nipples show in week 7.",
+   "cite": "E06.06 Tbl 6.4 · R10 ch5 p76",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "In month 2 after fertilization, loops of the gut bulge into the umbilical cord. This is normal, and they go back later.",
+   "cite": "E06.06 Tbl 6.4, E08.01 · R10 ch5 p78",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman p106: the loops are back in the belly by week 12. More on the cards of Ch 15"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.somites",
+   "E.t.pharyngeal-arches"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "In month 2 the embryo only gets bigger.",
+   "right": "Its outside changes: limbs and a face form, and the head gets large.",
+   "cite": "E06.05",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "A limb bud is a tiny finished arm or leg that only has to grow.",
+   "right": "It starts as a plain paddle. Two narrowings then give it its three parts.",
+   "cite": "E06.05, E12.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What happens to the embryo in month 2 after fertilization, seen from outside?",
+   "options": [
+    "It gets bigger, but its shape stays the same",
+    "Limbs and a face form, and the head gets large",
+    "The bulges beside its throat grow into arms",
+    "Its tail splits in two and forms the legs"
+   ],
+   "answer": 1,
+   "why": "The ears, the nose and the eyes form in month 2 after fertilization too.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where do the upper arm, the forearm and the hand come from?",
+   "options": [
+    "An arm bud that starts as a tiny finished arm",
+    "An arm bud in which two narrowings form",
+    "Three buds that grow side by side and join up",
+    "An arm bud whose skin folds in at three places"
+   ],
+   "answer": 1,
+   "why": "Each narrowing marks off one part from the next.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "prompt": "Put these steps in the making of a hand in order, earliest first.",
+   "options": [
+    "A bud",
+    "A flat plate at its tip",
+    "Five thicker strips",
+    "Free fingers"
+   ],
+   "why": "Each strip marks one future finger. The fingers are free by the end of week 8 after fertilization.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The three parts of each bud become the upper arm, the forearm and the hand, or the thigh, the lower leg and the foot [f8].",
+ "scene": {
+  "id": "sc-E06.00.01",
+  "day": 35
+ },
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which part of the embryo gets so large in month 2 after fertilization that it makes up about half of the length?",
+   "a": "The head [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Why do nerves from the lower neck supply the arm?",
+   "a": "The arm bud forms level with the lower neck [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "Which outside part at the lower end of the embryo has gone by the end of week 8 after fertilization?",
+   "a": "The tail [f11]."
+  }
+ ],
+ "shows_up": [
+  "E06.05.02",
+  "E08.01.01",
+  "E12.01.01",
+  "E12.01.02",
+  "E17.07.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB23 Ch 6 rest",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB23 Ch 6 rest G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole: every line of the card, both body levels, the Checks and the notes, against the cited pages of Langman, Moore and Larsen (text layer). Main terms of the wrong options word-searched in the three whole books. Not checked: the R08 stage table itself (day ranges compared with D-039 and the abstracts summary only); Moore Fig 1-1; Remember prompts against E08.01.01, not in the copy I had."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB23 Ch 6 rest G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; re-read after the fixes and again after the freeze. Neighbour cards judged from their prompts only. Not checked: papers, page cites and the numbers under More (G-Sci). Neighbour prompts for E08.01.01 and E17.07.01 not in the copy I had."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light and dark, the first two columns of the General page in light and dark, every question in both themes. Read all the card's text and the words of scene sc-E06.00.01 (title, summary, facts, labels, disclaimers): the 3D view has a plain text summary and named parts, the card's text stands without it, no colour-only cue. The 3D picture itself is for another reviewer. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; q2 is the same button type; q3 (order) has up and down buttons, no drag needed, and shows tick or cross plus the right order in words. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §1 to §5 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB23 Ch 6 rest"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB23 Ch 6 rest G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB23 Ch 6 rest G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

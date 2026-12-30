@@ -3,7 +3,7 @@
  "id": "E13.02.01",
  "version": 1,
  "book": "E",
- "status": "draft",
+ "status": "reviewed",
  "title": "From horseshoe to heart tube",
  "tier": "A",
  "objective": {
@@ -185,7 +185,7 @@
     "It shrinks away"
    ],
    "answer": 1,
-   "why": "It is already one piece, so its arms do not have to join.",
+   "why": "The middle is already one piece, so nothing has to join there.",
    "tests": "objective"
   }
  ],
@@ -222,14 +222,14 @@
  },
  "review": {
   "G-Learn": {
-   "result": "fail",
+   "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "K1 G-Learn reviewer agent",
-   "date": "28 Dec 2026",
+   "agent": "K2 G-Learn reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "objective": true,
-    "checks": false,
+    "checks": true,
     "refutes": true,
     "terms": true,
     "budget": true,
@@ -240,21 +240,21 @@
     "terms": "ok",
     "q1": "ok",
     "q2": "ok",
-    "q3": "fix: why says 'its arms do not have to join', but q2, r2 and General teach that the arms do join (lower part); the middle has no arms of its own. Owner wording: back to the owner",
+    "q3": "ok",
     "m1": "ok",
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Read: the whole card (Checks first, from prompts and options alone), card-spec §2, §3, §5, §7, RULES B, D, H, and D-174. Counted words per body, words per sentence and Remember refs by script; all within budget, Remember answers cite main facts only. Fail: q3 why (owner wording) says the arms do not have to join; q2, r2 and General teach that they do. No wrong option is Moore's or Larsen's version. Not checked: citations and marks (G-Sci), glossary wording (terms.json) and the names of the shows_up cards (map.json), which are not in the folder: shows_up was judged from the chapter and section only."
+   "notes": "q3 why: the earlier fail is solved. It speaks of the middle only, so it no longer goes against q2, r2 and General, which teach that the arms join in their lower part. It gives the reason (one piece, so it grows and does not join) and does not give away q2. One right answer in each Check. Diffed against the earlier passed text by script: only the logged lines differ. Read the whole card (body, facts, mix-ups, Checks, Remember, Clinical). Counted words per level and per sentence: within budget, no sentence over 25 words. Lines not changed also rest on the earlier G-Learn review. Not checked: marks and cites (G-Sci), glossary wording, titles of the shows_up cards. Book pages not opened."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "K1 G-Sci reviewer agent B",
-   "date": "28 Dec 2026",
+   "agent": "K2 G-Sci reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -303,21 +303,22 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Read Langman 14e PDF p198-204 and 239 for every line; Moore p62, 284, 289, 290; Larsen p338, 342, 350, 377. Not checked: the drawings (figures read only as OCR text and captions), the section numbers against the index (not in the folder), and Tier 1 sources beyond their registry rows (R05en)."
+   "notes": "Opened Langman p181 and Fig 13.5 on p182, Larsen p342. q3 why: in Langman the arms fuse only caudally and the middle (crescent) part grows, so nothing joins there. That is the Langman account the card follows; Moore and Larsen differ, as f12 and m1 say. All other lines are identical to the last passed text (my own diff); for them I rest on the earlier G-Sci review and did not reopen their pages. I read the whole card for contradictions and found none."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "K1 G-A11y reviewer agent 1",
-   "date": "28 Dec 2026",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
     "colour": true,
     "text125": true
    },
-   "notes": "Looked at the light and dark renders (360 px, 125 %) and read the card's title, body, facts, checks, misconceptions and remember lines. No cut, overlap or mid-word break in what is visible; the card has no image or 3D; right and wrong carry a mark, a border style and a word. Card stays a draft for another reason (q3 why); that sentence shows without a layout fault. Judged from still pictures and the JSON, not by use: no keyboard, touch or screen reader was run, so spoken names of marks, arrows and layer discs are not confirmed. Not seen: the lines behind the floating bars (start of General, some MBBS and question lines), open Remember answers, the folded main-fact list, the result screen."
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 % (b3): the whole MBBS page with every fold open in light and dark, q1 and q2 asked and answered in light, q3 in dark. Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 3 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. The long right line in Don't confuse, the books-differ-on-the-day line and q3 with its new why wrap and stay whole; the horseshoe shape is told in words (arms, middle, tips). report.txt: no layout issue, no sideways overflow, no script error in light or dark, both levels; Tab walks the 4 options with a visible outline. Did not look at: the General page. Not tested by hand: screen reader, other sizes."
   }
  },
  "log": [
@@ -385,6 +386,31 @@
    "date": "28 Dec 2026",
    "ev": "G-A11y pass",
    "by": "QA & accessibility · K1 G-A11y reviewer agent 1"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "q3: new why (owner, CK1.q2 = A). Earlier results cleared (G-Learn fail, G-Sci pass, G-A11y pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
   }
  ]
 }

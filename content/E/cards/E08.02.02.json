@@ -1,0 +1,412 @@
+{
+ "spec": 1,
+ "id": "E08.02.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Preeclampsia",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what goes wrong in preeclampsia."
+ },
+ "body": {
+  "general": "Why do doctors measure blood pressure in pregnancy? In preeclampsia, the mother's blood pressure is high and there is protein in her urine [f1]. It can start any time from about week 20 of pregnancy, counted from the last period [f2]. Normally, cells from the placenta (the organ that feeds the baby) widen the mother's arteries there [f3]. In preeclampsia this often fails, and then the placenta gets too little blood [f4,f5]. The baby may grow too little [f7]. If the mother has fits (seizures), it is called eclampsia [f8]. Mother or baby can die [f7,f9].",
+  "mbbs": "Preeclampsia is high blood pressure with protein in the urine during pregnancy [f1]. It begins suddenly, from about week 20 of pregnancy (counted from the last period) to term [f2]. Normally endovascular cytotrophoblast invades the spiral arteries, replaces their endothelium and turns them into wide, low-resistance vessels [f3]. In preeclampsia these cells often do not make this epithelial-to-endothelial change properly [f4]. Invasion stays shallow, the arteries do not widen as they should, and the placenta is poorly supplied [f5]. The cause is unknown, and so is the way from these cells to the high blood pressure [f6]. The fetus may be growth-restricted or die [f7]. Seizures mark the step to eclampsia [f8]. In the US it is a leading cause of death among mothers [f9]. In Langman it resolves with delivery, but a very early delivery has its own risks [f10]. Risk factors are earlier preeclampsia, a first pregnancy, obesity, family history, twins, hypertension and diabetes [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "In preeclampsia, a pregnant woman has high blood pressure and protein in her urine.",
+   "cite": "E08.02 CC · R10 ch7 p118, R11 ch6 p178",
+   "mark": "✔",
+   "where": "main",
+   "note": "Protein is not always needed for the diagnosis today: f15"
+  },
+  {
+   "id": "f2",
+   "text": "It starts suddenly, at any time from about week 20 of pregnancy to term. These weeks count from the last period.",
+   "cite": "E08.02 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman writes 'gestation'; E08.04.01 f18 has the same line"
+  },
+  {
+   "id": "f3",
+   "text": "Normally, cells from the placenta move into the ends of the mother's spiral arteries. They replace the lining there and turn narrow arteries into wide ones, which bring more blood.",
+   "cite": "E08.02",
+   "mark": "✔",
+   "where": "main",
+   "note": "On E08.04.01 f11 with a paper"
+  },
+  {
+   "id": "f4",
+   "text": "In preeclampsia, the placenta cells that should enter the arteries often do not change properly into the type that lines vessels.",
+   "cite": "E08.02 CC · R05az",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05az: tissue from the placental bed, abstract read"
+  },
+  {
+   "id": "f5",
+   "text": "In preeclampsia, these placenta cells hardly move into the arteries. The arteries then do not widen as they should, and too little blood reaches the placenta.",
+   "cite": "E08.02, E08.02 CC · R10 ch7 p118",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: poorly developed invasion and reduced supply of organs; Moore: poor supply of the placenta. 'Do not widen' follows from Langman's account of the normal change (p111). Not in every case: f19"
+  },
+  {
+   "id": "f6",
+   "text": "Nobody knows the full cause. It is also not clear how the faulty cells lead to high blood pressure.",
+   "cite": "E08.02 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p118 also calls the cause uncertain"
+  },
+  {
+   "id": "f7",
+   "text": "The baby can grow too little, and it can die.",
+   "cite": "E08.02 CC · R10 ch7 p118",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Preeclampsia can turn into eclampsia. Then the mother has fits, also called seizures.",
+   "cite": "E08.02 CC · R10 ch7 p118",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The mother can die as well. In the US, preeclampsia is one of the leading causes of death of mothers.",
+   "cite": "E08.02 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "In Langman, it goes away once the baby is born. But a birth that comes too early brings risks of its own for the baby.",
+   "cite": "E08.02 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "The limits of this: f13, f14"
+  },
+  {
+   "id": "f11",
+   "text": "The risk is higher after an earlier preeclampsia, in a first pregnancy, with obesity, with preeclampsia in the family, and with twins or more. It is also higher in women with diabetes or long-term high blood pressure.",
+   "cite": "E08.02 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Preeclampsia is also common in women with a hydatidiform mole, a growth of placenta tissue. Then it comes early in pregnancy.",
+   "cite": "E08.02 CC",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "The US health agency CDC gives this advice for pregnancy and the year after birth. Get medical care at once for warning signs, such as a headache that will not go away, or trouble seeing. Eclampsia is an emergency. Preeclampsia can also start after the birth, though rarely. Some women with preeclampsia feel nothing, so check-ups matter.",
+   "cite": "· R05vb, R05vc",
+   "mark": "✚",
+   "where": "more",
+   "note": "Two CDC pages, read through a page reader, 28 Dec 2026. After birth: usually within 48 hours, up to 6 weeks. The warning signs also stand in the Clinical link: one-time exception to B7 (owner, CB24WARN = A, 28 Dec 2026); cited to the CDC only, never tested"
+  },
+  {
+   "id": "f14",
+   "text": "Human study of all 383 confirmed cases of eclampsia in the United Kingdom in 1992: 44 % came after the birth. The fits could come without earlier warning signs.",
+   "cite": "· R05vd",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read"
+  },
+  {
+   "id": "f15",
+   "text": "A US report of 2022 on pregnant women: preeclampsia can be diagnosed without protein in the urine. High blood pressure with another sign is enough, such as a bad headache, trouble seeing, or kidney or liver trouble.",
+   "cite": "· R05va",
+   "mark": "✚",
+   "where": "more",
+   "note": "Paper read, its footnote on definitions. Closes a to-do in dossier ch08 §10"
+  },
+  {
+   "id": "f16",
+   "text": "In the US, Black women have higher odds of severe preeclampsia than white women. The same report points to more risk factors, to less access to good care, and to racial bias in health care.",
+   "cite": "· R05va",
+   "mark": "✚",
+   "where": "more",
+   "note": "A difference between groups in one country; never tested"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on the signs. Langman and Larsen name two: protein in the urine, and raised blood pressure. Moore adds swelling from extra fluid.",
+   "cite": "E08.02 CC · R10 ch7 p118, R11 ch6 p178",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "Books differ on the cause. Langman suspects the cells of the trophoblast. Moore does too, but also names a hormone system that controls blood pressure. Larsen gives no cause. Langman and Larsen put preeclampsia at about 5 % of pregnancies; Moore gives no number.",
+   "cite": "E08.02 CC · R10 ch7 p118, R11 ch6 p178",
+   "mark": "✔",
+   "where": "more",
+   "note": "Moore: the renin–angiotensin system"
+  },
+  {
+   "id": "f19",
+   "text": "Human study of 1,345 women in their first pregnancy: preeclampsia may have two forms with different origins. Of the women who later had it, 75 did so before week 34 of pregnancy, counted from the last period. In 45 of these, an earlier scan showed a sign of poor flow in the arteries of the uterus. In the late form it was 5 of 32.",
+   "cite": "· R05ve",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. The scans were done at 24 weeks of pregnancy"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.trophoblast"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Preeclampsia is dangerous for the mother alone.",
+   "right": "It can harm both. The baby may grow too little or die.",
+   "cite": "E08.02 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "In a healthy pregnancy, the arteries that supply the placenta stay as they were.",
+   "right": "Cells from the placenta widen them, so that more blood comes through. In preeclampsia this often fails.",
+   "cite": "E08.02, E08.02 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Whose life can preeclampsia put at risk?",
+   "options": [
+    "Only the mother's",
+    "Only the baby's",
+    "The mother's and the baby's"
+   ],
+   "answer": 2,
+   "why": "It can be fatal for the mother and for the baby.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What happens to the arteries that supply the placenta in a healthy pregnancy?",
+   "options": [
+    "They stay as they were",
+    "They get wider",
+    "They get narrower",
+    "They turn into veins"
+   ],
+   "answer": 1,
+   "why": "Cells from the placenta move into them and replace their lining. In preeclampsia this often fails.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What is the mother's blood pressure like in preeclampsia?",
+   "options": [
+    "Too high",
+    "Too low",
+    "Normal"
+   ],
+   "answer": 0,
+   "why": "High blood pressure is a main sign of preeclampsia. Measuring it can bring the condition to light.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is preeclampsia called once the mother has fits?",
+   "a": "Eclampsia [f8]."
+  },
+  {
+   "id": "r2",
+   "q": "Where do the cells come from that widen the mother's arteries in a healthy pregnancy?",
+   "a": "From the placenta [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What can preeclampsia do to the growth of the baby in the womb?",
+   "a": "The baby may grow too little [f7]."
+  }
+ ],
+ "clinical": "Preeclampsia can start suddenly [f2]. In pregnancy or in the year after birth, get medical care at once for warning signs [f13]. Two of them are a headache that will not go away and trouble seeing [f13]. Preeclampsia can lead to fits, and mother or baby can die [f7,f8,f9]. High blood pressure is one of its signs, so measuring it can bring preeclampsia to light [f1]. Nobody knows its full cause [f6]. Having a risk factor, such as a first pregnancy or twins, is not a fault [f11].",
+ "shows_up": [
+  "E08.04.01",
+  "E04.03.01",
+  "E08.01.02",
+  "E04.04.05",
+  "E08.08.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB24 Ch 8 growth and membranes",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB24 Ch 8 G-Sci reviewer agent (round 3)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole: every line of the card, both body levels, the Checks and the notes, against the cited pages of Langman, Moore and Larsen (OCR text layer). The changed lines (Clinical link, f13) re-read after the fixes and after the freeze. Item 'plus': the ✚ line f13 also stands in the Clinical link, by the owner's one-time exception to B7 (CB24WARN = A). Both conditions hold: f13 is cited to the CDC only (R05vb, R05vc), and no Check, why, misconception or Remember line uses the warning signs. PubMed abstracts read: R05az, R05vd, R05ve; full text of R05va read. The two CDC pages were read through a page reader's summary of a stored copy, not word for word. Not checked: full texts of R05az, R05vd, R05ve; licences of those three (the PubMed copyright tool has no data; R05va shows CC0); wrong options word-searched in the whole books (judged by reading); book figures; neighbour cards."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB24 Ch 8 G-Learn reviewer agent (round 3)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; the changed lines (clinical, f13) re-read after the fixes, and the content compared with the frozen copy before stamping. Warning signs in the Clinical link (owner, CB24WARN = A): plain, calm, one clear action, cited to f13 only; no Check, why, option, misconception or Remember prompt tests them. Remember prompts compared with the prompts of the 14 other cards in my copy; no copies. No adult line, none needed. Not checked: the CDC pages, facts, marks, page cites, licences and the lines under More (G-Sci); whole-book word search of the wrong options; 7-word overlap with the books; screen layout."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot light and dark, all columns, folds open; General shot light and dark, first column only; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). All 8 More lines wrap whole in both themes, f13 (CDC) and f19 (longest) included. report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. f13 from the Clinical link: number 13 stands there twice, at both levels; read in the code (18-learn.js lnRich) it is a link-button with a spoken label that opens the f13 text in place, by tap, Enter or Space; not pressed by me. f13 also stands in full under More. All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Small, app or source list, no fail: the two CDC sources R05vb and R05vc read the same (same name, same Open website). Not looked at: lower columns of the General shots, Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §1, §3 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB24 Ch 8 growth and membranes"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB24 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB24 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "owner, CB24WARN = A: warning signs (f13, CDC) added to the Clinical link; note on f13. Both earlier passes cleared; fresh G-Sci and G-Learn needed",
+   "by": "Lead scientist · Bio · Content · CB24 Ch 8 growth and membranes"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 3 reviewer",
+   "by": "Research librarian · CB24 Ch 8 G-Sci reviewer agent (round 3)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 3 reviewer",
+   "by": "Learning designer · CB24 Ch 8 G-Learn reviewer agent (round 3)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

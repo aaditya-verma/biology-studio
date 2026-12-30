@@ -1,0 +1,395 @@
+{
+ "spec": 1,
+ "id": "E15.08.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the cloaca divides",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the cloaca becomes two passages."
+ },
+ "body": {
+  "general": "Why do the bladder and the rectum lie so close? Both start in one chamber, the cloaca, at the end of the early gut tube [f1]. The hindgut, the last part of the gut, opens into its back part [f2]. The allantois, a thin tube, opens into its front part [f2]. A wedge of mesoderm (the middle germ layer), the urorectal septum, separates the two parts [f3]. The back part forms the rectum and upper anal canal, the front part the bladder [f5,f6]. The cloacal membrane closes the chamber; when it breaks, both passages open [f4,f8].",
+  "mbbs": "The cloaca is the shared end chamber of the gut tube, lined by endoderm [f1]. The hindgut enters its back part and the allantois its front part [f2]. The urorectal septum, a wedge of mesoderm, separates the two [f3]. The cloacal membrane, made of endoderm and ectoderm, closes the chamber [f4]. As the embryo grows and its tail end folds, the tip of the septum comes close to the membrane [f7]. The back part becomes the anorectal canal: the rectum and upper anal canal [f5]. The front part, the urogenital sinus, forms the bladder and most of the urethra [f6]. The membrane breaks down at the end of week 7 after fertilization [f8]. This opens the hindgut and the urogenital sinus to the outside [f8]. Between the two openings, the septum's tip becomes the perineal body [f9]. With a small cloaca or a short septum, the hindgut can open too far forward [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The cloaca is one chamber at the end of the early gut tube, lined by endoderm. The bladder and the rectum both start in it.",
+   "cite": "E15.08, E16.01 · R10 ch11 p233, R11 ch14 p472",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The hindgut opens into the back part of the cloaca. The allantois opens into the front part.",
+   "cite": "E15.08, E15.09 · R10 ch11 p233",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p472: the allantois is a side tube of the cloaca"
+  },
+  {
+   "id": "f3",
+   "text": "The urorectal septum, a wedge of mesoderm, lies between the hindgut and the allantois and separates the two parts.",
+   "cite": "E15.08, E15.09 · R05gk, R10 ch11 p233, R11 ch14 p473",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gk: the septum extends between the two passages in human embryos"
+  },
+  {
+   "id": "f4",
+   "text": "The cloacal membrane closes the cloaca. It is made of endoderm and ectoderm.",
+   "cite": "E15.08 · R10 ch11 p233, R11 ch14 p473",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The back part of the cloaca becomes the anorectal canal: the rectum and the upper anal canal.",
+   "cite": "E15.08 · R05gk, R10 ch11 p233, R11 ch14 p472",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The front part becomes the urogenital sinus. It forms the bladder and most of the urethra.",
+   "cite": "E15.08, E16.01 · R10 ch11 p238, R11 ch14 p472",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "As the embryo grows and its tail end folds, the tip of the septum comes close to the cloacal membrane.",
+   "cite": "E15.08 · R11 ch14 p473",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "At the end of week 7 after fertilization the cloacal membrane breaks down. This opens the hindgut and the urogenital sinus to the outside.",
+   "cite": "E15.08 · R05gk, R10 ch11 p233, R11 ch14 p473",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gk: 6.5 weeks after fertilization. Larsen: about week 8 (f11). Moore: no date"
+  },
+  {
+   "id": "f9",
+   "text": "Between the two openings, the tip of the urorectal septum becomes the perineal body.",
+   "cite": "E15.08",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p473: the tip forms the perineum"
+  },
+  {
+   "id": "f10",
+   "text": "If the septum does not reach far enough, or the cloaca is too small, the hindgut can open into the urethra or the vagina.",
+   "cite": "E15.08 CC · R10 ch11 p237",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: from incomplete division by the septum"
+  },
+  {
+   "id": "f11",
+   "text": "Dates differ, all counted from fertilization. Langman: end of week 7. Larsen: about week 8 in its gut chapter, week 7 in its Ch 4. A 3D study of human embryos: 6.5 weeks.",
+   "cite": "E15.08 · R05gk, R11 ch14 p473, R11 ch4 p106",
+   "mark": "✔✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Moore says that septum and cloacal membrane do not fuse. Larsen has the membrane break before the two can fuse. Langman brings the septum only close to it.",
+   "cite": "E15.08 · R10 ch11 p233, R11 ch14 p473",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Human embryos also showed no fusion of septum and membrane.",
+   "cite": "· R05gl",
+   "mark": "✚",
+   "where": "more",
+   "note": "17 embryos, CS11–23"
+  },
+  {
+   "id": "f14",
+   "text": "In human embryos, the front of the cloaca grew fast and the back hardly at all. This uneven growth lengthens the septum.",
+   "cite": "· R05gk",
+   "mark": "✚",
+   "where": "more",
+   "note": "R05gl describes the back part as enlarged"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on how the septum divides the cloaca. Moore: side folds grow in and fuse. Larsen: tissue around the allantois and hindgut merges and wedges in.",
+   "cite": "E15.08 · R10 ch11 p233, R11 ch14 p473",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.cloaca",
+   "E.t.urorectal-septum",
+   "E.t.cloacal-membrane-plate"
+  ],
+  "known": [
+   "E.t.hindgut",
+   "E.t.allantois",
+   "E.t.mesoderm",
+   "E.t.endoderm",
+   "E.t.ectoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The back part of the cloaca forms the bladder.",
+   "right": "The back part forms the rectum and upper anal canal. The bladder comes from the front part.",
+   "cite": "E15.08, E16.01 · R10 ch11 p233, R11 ch14 p472",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which two tubes open into the early cloaca?",
+   "options": [
+    "The foregut and the midgut",
+    "The hindgut and the allantois",
+    "The midgut and the lung bud",
+    "The foregut and the allantois"
+   ],
+   "answer": 1,
+   "why": "The cloaca is the end of the gut tube, so the last part of the gut opens into it. The allantois opens in front.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What is the urorectal septum made of?",
+   "options": [
+    "Endoderm",
+    "Ectoderm",
+    "Neural crest",
+    "Mesoderm"
+   ],
+   "answer": 3,
+   "why": "It is a wedge of the middle germ layer.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What does the back part of the cloaca form?",
+   "options": [
+    "The rectum and upper anal canal",
+    "The bladder",
+    "The uterus",
+    "The small bowel"
+   ],
+   "answer": 0,
+   "why": "The hindgut enters at the back, so that part goes on as gut.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "How do the two passages of the cloaca first open to the outside?",
+   "options": [
+    "The septum dissolves",
+    "The allantois splits in two",
+    "The cloacal membrane breaks down",
+    "The hindgut pushes through the back wall"
+   ],
+   "answer": 2,
+   "why": "The cloacal membrane is the thin layer that closes the cloaca.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "These become the adult rectum and upper anal canal at the back, and the bladder in front [f5,f6].",
+ "clinical": "If the septum does not reach far enough, or the cloaca is too small, the hindgut can open into the urethra or the vagina [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which two tubes open into the early cloaca?",
+   "a": "The hindgut at the back and the allantois in front [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Which wedge of mesoderm separates the two parts of the cloaca?",
+   "a": "The urorectal septum [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What do the back and front parts of the cloaca form?",
+   "a": "Back: rectum and upper anal canal. Front: bladder [f5,f6]."
+  },
+  {
+   "id": "r4",
+   "q": "What must break down to open the cloaca to the outside?",
+   "a": "The cloacal membrane [f4,f8]."
+  }
+ ],
+ "shows_up": [
+  "E15.08.02",
+  "E15.08.03",
+  "E16.01.06"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 2",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2. Checked against the pages of the three books; papers as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered in light. Not looked at by eye: General, MBBS dark and the questions in the other theme; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). Two-line options (q3, q4) wrap. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

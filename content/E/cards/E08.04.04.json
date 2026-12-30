@@ -1,0 +1,383 @@
+{
+ "spec": 1,
+ "id": "E08.04.04",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Rh disease and hydrops",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what happens in Rh disease."
+ },
+ "body": {
+  "general": "Why is a pregnant woman's blood group tested? Red blood cells can carry a mark called D, or Rh [f2]. Cells with it are Rh-positive, cells without it Rh-negative [f2]. Some of the baby's red cells can enter the mother's blood [f1]. If they are Rh-positive and she is Rh-negative, her body may make antibodies, which attack the mark [f3,f4]. They cross the placenta and destroy the baby's red cells [f4]. Rarely, the baby swells with fluid (hydrops) and can die [f6]. Later Rh-positive babies are usually more ill [f8]. A treatment, anti-D, can prevent the antibodies [f10].",
+  "mbbs": "Small bleeds from the villi, or birth itself, bring fetal red cells into the mother's blood [f1]. More than 400 red-cell antigens are known; D (Rh) is the most dangerous one here [f2]. A D-negative mother of a D-positive fetus may form anti-D antibodies [f3]. They cross the placenta and haemolyse fetal red cells: haemolytic disease of the fetus and newborn [f4]. Its older name is erythroblastosis fetalis [f13]. Anaemia follows [f5]. In rare, severe cases it leads to hydrops, oedema with effusions in the body cavities, and to death [f6]. One exposure can immunize, and the response comes earlier and stronger with each further D-positive fetus [f7,f8]. Screening at the first visit finds the Rh type and any antibodies [f9]. Anti-D immunoglobulin prevents immunization in D-negative women without antibodies [f10,f11]. ABO incompatibility is usually much milder [f12]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A few of the baby's red blood cells can get into the mother's blood, through small bleeds at the villi or at birth.",
+   "cite": "E08.04 CC · R10 ch7 p116",
+   "mark": "✔",
+   "where": "main",
+   "note": "When most cross: f14"
+  },
+  {
+   "id": "f2",
+   "text": "Red blood cells carry marks called antigens; more than 400 are known. For the baby, the most dangerous one is D, also called Rh. Cells with D are Rh-positive, cells without it Rh-negative.",
+   "cite": "E08.04 CC · R11 ch6 p173, R11 ch6 p175",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen has the Rh-positive and Rh-negative part only"
+  },
+  {
+   "id": "f3",
+   "text": "An Rh-negative mother with an Rh-positive baby may make antibodies against D.",
+   "cite": "E08.04 CC · R05bd, R10 ch7 p116, R11 ch6 p175",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05bd: review, abstract read: RhD-negative women with an RhD-positive fetus are at risk of making anti-D during or after pregnancy"
+  },
+  {
+   "id": "f4",
+   "text": "The antibodies attack this mark. They cross the placenta and destroy the baby's red blood cells. This is haemolytic disease of the fetus and newborn; when D is the cause, it is Rh disease.",
+   "cite": "E08.04, E08.04 CC · R10 ch7 p116, R11 ch6 p175",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The baby then has too few red blood cells. This is called anaemia.",
+   "cite": "E08.04 CC · R10 ch7 p116, R11 ch6 p175",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In rare cases the anaemia is so severe that fluid collects in the baby's tissues and body cavities. This is fetal hydrops, and the baby can die.",
+   "cite": "E08.04 CC · R11 ch6 p175",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "A single contact with D can be enough to start the mother's response.",
+   "cite": "E08.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "With each further Rh-positive baby, the response comes earlier and the disease is usually more severe.",
+   "cite": "E08.04 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "As a rule, not in every family. The body and the Check say 'usually'"
+  },
+  {
+   "id": "f9",
+   "text": "A blood test at the first visit in pregnancy shows whether the mother is Rh-negative, and whether she already has antibodies against D.",
+   "cite": "E08.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Anti-D (Rh immunoglobulin), given to an Rh-negative mother, can stop her body from making antibodies against D. Since it came into use, the disease has become much rarer.",
+   "cite": "E08.04 CC · R05bd, R10 ch7 p116",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05bd: abstract read"
+  },
+  {
+   "id": "f11",
+   "text": "Anti-D is for Rh-negative women who have no antibodies against D yet. It is given during pregnancy, after events in which blood may mix, such as a pregnancy loss, and after the birth of an Rh-positive baby.",
+   "cite": "E08.04 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Times: f15. No dose on the card"
+  },
+  {
+   "id": "f12",
+   "text": "The ABO blood groups of mother and baby can clash too. This is usually much milder, and it can be treated after birth.",
+   "cite": "E08.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "An older name is erythroblastosis fetalis. In some severe cases the baby makes many young red cells, called erythroblasts, to replace those it loses.",
+   "cite": "E08.04 CC · R11 ch6 p175",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on when the baby's cells cross. Langman has small bleeds at the villi, or birth; in its part on tests, some cells cross from 4 to 6 weeks after conception. Moore has tiny breaks in the placental membrane, above all during birth. Larsen says that larger leaks normally happen only at birth, so the baby who sets off the antibodies is not harmed.",
+   "cite": "E08.04, E08.04 CC, E09.02 · R10 ch7 p112, R10 ch7 p116, R11 ch6 p175",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on when anti-D is given. Langman has week 28 of pregnancy, events in which blood may mix, and after birth. Larsen has only right after each birth. Moore gives no time.",
+   "cite": "E08.04 CC · R10 ch6 p103, R10 ch7 p116, R11 ch6 p176",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman writes 28 weeks' gestation"
+  },
+  {
+   "id": "f16",
+   "text": "Larsen says how anti-D works: it destroys the baby's red cells in the mother's blood before her own defences respond to them.",
+   "cite": "· R11 ch6 p176",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "A baby with anaemia from the mother's antibodies can be given blood while still in the womb.",
+   "cite": "E09.03 · R10 ch6 p103, R10 ch7 p116, R11 ch6 p176",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman p143"
+  },
+  {
+   "id": "f18",
+   "text": "Human study in Stockholm: a test of the mother's blood in early pregnancy showed whether the baby was Rh-positive. Only then did she get a routine dose of anti-D during pregnancy, as well as anti-D after birth. New antibodies appeared in 26 of 10,000 Rh-negative women, against 46 of 10,000 in earlier years without this routine dose in pregnancy.",
+   "cite": "· R05vh",
+   "mark": "✚",
+   "where": "more",
+   "note": "Paper read. 24 of 9,380 against 86 of 18,546 women; the comparison group is from 2004 to 2008"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Rh disease is worst in the first Rh-positive baby.",
+   "right": "Usually the later ones are more ill. The mother's response comes earlier and grows stronger with each Rh-positive baby.",
+   "cite": "E08.04 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "In Rh disease, the mother's antibodies destroy her own red blood cells.",
+   "right": "They destroy the baby's. Her own cells do not carry D, the mark that the antibodies attack.",
+   "cite": "E08.04 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which cells do the antibodies destroy in Rh disease?",
+   "options": [
+    "The mother's own red blood cells",
+    "The cells of the placenta",
+    "The baby's red blood cells",
+    "The baby's skin cells"
+   ],
+   "answer": 2,
+   "why": "With too few of these cells, the baby can become very ill.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In which pair can the mother's body make antibodies against D, the Rh mark?",
+   "options": [
+    "Mother Rh-positive, baby Rh-negative",
+    "Mother Rh-negative, baby Rh-positive",
+    "Mother Rh-negative, baby Rh-negative"
+   ],
+   "answer": 1,
+   "why": "The mark is then foreign to her body.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A mother with Rh-negative blood has several Rh-positive babies. Anti-D was not available to her. Which babies does Rh disease usually make more ill?",
+   "options": [
+    "The first one",
+    "The later ones",
+    "All of them the same"
+   ],
+   "answer": 1,
+   "why": "Her body responds earlier and more strongly each time.",
+   "tests": "objective",
+   "refutes": "m1"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is hydrops in a baby with severe Rh disease?",
+   "a": "Swelling of the baby with fluid [f6]."
+  },
+  {
+   "id": "r2",
+   "q": "What are red blood cells called when they carry the mark D?",
+   "a": "Rh-positive [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "Which treatment can keep an Rh-negative mother from making antibodies that harm later babies?",
+   "a": "Anti-D [f10]."
+  }
+ ],
+ "clinical": "A blood test early in pregnancy shows whether a woman is Rh-negative [f9]. If she has no antibodies yet, anti-D can stop her body from making them [f10,f11]. It is given during pregnancy and after the birth of an Rh-positive baby [f11]. Nobody chooses a blood group, so nobody is at fault [f3].",
+ "shows_up": [
+  "E08.04.02",
+  "E08.04.01",
+  "E09.03.01",
+  "E08.09.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB25 Ch 8 placenta",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB25 Ch 8 G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.general.9": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 2, new to the card: every body sentence, fact, note, misconception, clinical line, why and Remember answer against the cited pages of Langman, Moore and Larsen (OCR text layer). Changed lines re-read after the fixes; card compared with the frozen copy before stamping. Wrong options searched by topic in the three whole books, plain ones judged by reading. PubMed searched for the options on Rh disease; two of the searches found nothing. Abstract read: R05bd, not the full text. R05vh: only the passages behind f18 read. Not checked by me: book figures, licences (round 1 did them)."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB25 Ch 8 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; every changed line and the Checks in order re-read after the fixes (not blind again), and the content compared with the frozen copy before stamping. My wording, proposed in round 2 and taken over: r1, r2 and the end of one MBBS sentence. On that wording I am not fresh eyes for the teaching. Remember prompts compared with every prompt of the neighbour cards in the brief; the other repo cards and handoff drafts by topic-word search only. No adult line, none needed. Not checked: the science, marks, page cites, licences and the lines under More (G-Sci); whole-book word search of the wrong options; the card or the deck on screen."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light and dark, first two columns (body, Clinical link, Don't confuse, Remember) of General in light and dark, every Check question asked and answered in light and dark; whole JSON read. No picture or 3D on the card (Try it says Coming soon), so nothing needs an alternative. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. Longest More lines (f14, f18) and the Rh-negative / Rh-positive options wrap clean; the options differ by words, not by colour. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB25 Ch 8 placenta"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB25 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB25 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

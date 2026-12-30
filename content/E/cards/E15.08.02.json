@@ -1,0 +1,369 @@
+{
+ "spec": 1,
+ "id": "E15.08.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the anal canal forms",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain where the anal canal comes from."
+ },
+ "body": {
+  "general": "Why does one short canal have two blood supplies? Its two parts have different origins [f1,f2]. The upper two-thirds of the anal canal comes from the hindgut, the last part of the gut tube [f1]. Its lining is endoderm, the inner germ layer [f1]. The lower third comes from ectoderm, the outer germ layer, which folds in to make the anal pit, or proctodeum [f2,f3]. The pectinate line marks roughly where the two parts meet [f4]. The superior rectal artery, a hindgut artery, feeds the upper part [f5]. The inferior rectal arteries feed the lower part [f6].",
+  "mbbs": "The upper two-thirds of the anal canal comes from the endoderm of the hindgut [f1]. The lower third comes from ectoderm around the proctodeum [f2]. This ectoderm multiplies and folds in to make the anal pit [f3]. At first a thin anal membrane separates the two parts; when it breaks down, the canal is open [f7]. The pectinate line lies just below the anal columns and marks roughly where endoderm and ectoderm meet [f4]. The double origin explains the double blood supply [f1,f2,f5,f6]. The superior rectal artery feeds the upper part [f5]. It continues the hindgut's own artery, the inferior mesenteric [f5]. The inferior rectal arteries feed the lower part; they branch from the internal pudendal arteries [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The upper two-thirds of the anal canal comes from hindgut endoderm.",
+   "cite": "E15.08, E15.09 · R10 ch11 p233, R11 ch14 p475",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "In the anal canal, the lower third comes from ectoderm.",
+   "cite": "E15.08, E15.09 · R10 ch11 p233, R11 ch14 p475",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "This ectoderm folds in around the proctodeum to make the anal pit.",
+   "cite": "E15.08, E15.09 · R11 ch14 p474",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p233: a plug of cells dies away and leaves the pit (f8)"
+  },
+  {
+   "id": "f4",
+   "text": "The pectinate line lies just below the anal columns and marks roughly where endoderm and ectoderm meet.",
+   "cite": "E15.08 · R10 ch11 p233, R11 ch14 p475",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: the line as the border, without the anal columns"
+  },
+  {
+   "id": "f5",
+   "text": "The superior rectal artery feeds the upper part. It continues the hindgut's own artery, the inferior mesenteric.",
+   "cite": "E15.08, E15.09 · R10 ch11 p233",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p475: branches of the inferior mesenteric artery"
+  },
+  {
+   "id": "f6",
+   "text": "The inferior rectal arteries feed the lower part. They branch from the internal pudendal arteries.",
+   "cite": "E15.08, E15.09 · R10 ch11 p234",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p475: branches of the internal iliac arteries"
+  },
+  {
+   "id": "f7",
+   "text": "At first a thin anal membrane separates the upper and lower parts. When it breaks down, the canal is open.",
+   "cite": "E15.08 · R11 ch14 p474",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: no such membrane (f8)"
+  },
+  {
+   "id": "f8",
+   "text": "Books differ on the anal membrane. Langman: the last part of the cloacal membrane. Larsen: a plug of ectoderm that forms later. Moore: no membrane, only a plug of cells that closes the canal for a time.",
+   "cite": "E15.08 · R10 ch11 p233, R11 ch14 p474",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "The lining changes: columnar cells above, stratified squamous cells below. Langman puts this at the pectinate line, Moore lower down, at about the white line.",
+   "cite": "E15.08 · R10 ch11 p233",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Moore says that veins, lymph vessels and nerves split in the same way. The lower part feels pain, touch and temperature through the inferior rectal nerve.",
+   "cite": "· R10 ch11 p234",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "In human embryos, the inner ring muscle of the anus formed from mesoderm that grew down toward the pectinate line.",
+   "cite": "· R05gl",
+   "mark": "✚",
+   "where": "more",
+   "note": "Internal sphincter, from splanchnic mesenchyme"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.proctodeum"
+  ],
+  "known": [
+   "E.t.endoderm",
+   "E.t.ectoderm",
+   "E.t.hindgut",
+   "E.t.cloaca",
+   "E.t.cloacal-membrane-plate"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The whole anal canal comes from the gut tube.",
+   "right": "Only the upper two-thirds does. The lower third comes from ectoderm that folds in from the surface.",
+   "cite": "E15.08, E15.09 · R10 ch11 p233, R11 ch14 p475",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does the anal canal come from?",
+   "options": [
+    "Gut tube, all the way down",
+    "Ectoderm, all the way up",
+    "Gut tube above, ectoderm below",
+    "Ectoderm above, gut tube below"
+   ],
+   "answer": 2,
+   "why": "Ectoderm folds in from the surface and meets the end of the gut tube.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What marks roughly where the two parts of the anal canal meet?",
+   "options": [
+    "The pectinate line",
+    "The perineal body",
+    "The urorectal septum",
+    "The skin around the anus"
+   ],
+   "answer": 0,
+   "why": "The pectinate line lies inside the canal, where its upper and lower parts meet.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which artery feeds the part of the anal canal that comes from the hindgut?",
+   "options": [
+    "The coeliac artery",
+    "The superior mesenteric artery",
+    "The inferior rectal artery",
+    "The superior rectal artery"
+   ],
+   "answer": 3,
+   "why": "The hindgut forms the upper part. The superior rectal artery is a hindgut artery, so it feeds that part.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "This becomes the adult anal canal, with the pectinate line inside it [f1,f2,f4].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In the anal canal, what does the upper two-thirds come from?",
+   "a": "Hindgut endoderm [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "In the anal canal, what does the lower third come from?",
+   "a": "Ectoderm, which folds in from the surface [f2,f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which line in the anal canal marks roughly where endoderm and ectoderm meet?",
+   "a": "The pectinate line [f4]."
+  },
+  {
+   "id": "r4",
+   "q": "In the anal canal, which artery feeds the upper part?",
+   "a": "The superior rectal artery, an artery of the hindgut [f5]."
+  },
+  {
+   "id": "r5",
+   "q": "In the anal canal, which arteries feed the lower part?",
+   "a": "The inferior rectal arteries [f6]."
+  }
+ ],
+ "shows_up": [
+  "E15.08.01",
+  "E15.08.03",
+  "E15.01.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 2",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f10 is clear: upper and lower part differ in these too. q3, r4 and r5 (arteries) still hold. Optional polish, not a fix: f10 follows the line on the lining, so \"split in the same way as the arteries\" would leave no doubt. Opened: Moore p234 (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb9: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "f10: opened Moore p233 and p234: separate veins, lymph drainage and nerves; inferior rectal nerve, sensitive to pain, temperature and touch. Langman p253 and p255 split only the arteries and the lining. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered in dark. Not looked at by eye: General, MBBS dark and the questions in the other theme; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). \"White line\" in f9 is an anatomical name, not a colour cue; position is given as lower down. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: one fix line",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f10: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

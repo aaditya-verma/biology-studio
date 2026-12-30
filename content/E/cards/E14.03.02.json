@@ -1,0 +1,290 @@
+{
+ "spec": 1,
+ "id": "E14.03.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the lungs get their pleura",
+ "tier": "B",
+ "objective": {
+  "verb": "distinguish",
+  "text": "Distinguish the visceral pleura from the parietal pleura by the tissue each comes from."
+ },
+ "body": {
+  "general": "What are the two thin layers, or pleura, around each lung? As the lungs grow, they fill two narrow spaces beside the early gut tube, the pericardioperitoneal canals [f1]. Folds then close these spaces off from the heart and the belly [f2]. Both layers come from mesoderm, the embryo’s middle layer [f3,f4]. The part on the lung, splanchnic mesoderm, becomes the visceral pleura [f3]. The part on the inside of the body wall, somatic mesoderm, becomes the parietal pleura [f4]. The gap between them is the pleural cavity [f5].",
+  "mbbs": "The lungs grow caudally and laterally into the body cavity [f1]. They gradually fill the pericardioperitoneal canals, narrow spaces on each side of the foregut [f1]. Pleuropericardial folds separate the canals from the pericardial cavity, and pleuroperitoneal folds separate them from the peritoneal cavity [f2]. The spaces that remain are the primitive pleural cavities [f2]. Splanchnic mesoderm covering the lung becomes the visceral pleura [f3]. Somatic mesoderm lining the body wall becomes the parietal pleura [f4]. The space between them is the pleural cavity [f5]. Visceral pleura also covers the surfaces between the lobes [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The lungs grow caudally and laterally and gradually fill the pericardioperitoneal canals, two narrow spaces beside the foregut.",
+   "cite": "E14.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Pleuropericardial folds separate the canals from the pericardial cavity, and pleuroperitoneal folds separate them from the peritoneal cavity. The spaces that remain are the primitive pleural cavities.",
+   "cite": "E14.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Splanchnic mesoderm covering the lung becomes the visceral pleura.",
+   "cite": "E14.03 · R05ff, R10 ch10 p201",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Somatic mesoderm lining the body wall becomes the parietal pleura.",
+   "cite": "E14.03 · R05ff, R10 ch10 p201",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The pleural cavity is the space between the visceral and the parietal pleura.",
+   "cite": "E14.03 · R10 ch10 p201",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Visceral pleura also covers the lung surfaces between the lobes.",
+   "cite": "E14.03 Fig 14.7 · R05ff",
+   "mark": "✔✔",
+   "where": "main"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.visceral",
+   "E.t.parietal",
+   "E.t.somatic-parietal-mesoderm"
+  ],
+  "known": [
+   "E.t.pericardioperitoneal-canal",
+   "E.t.pleuropericardial-folds",
+   "E.t.pleuroperitoneal-folds",
+   "E.t.visceral-splanchnic-layer",
+   "E.t.mesoderm",
+   "E.t.foregut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The pleura is one sheet that wraps the finished lung.",
+   "right": "It has two layers from two sources: mesoderm on the lung and mesoderm on the body wall.",
+   "cite": "E14.03 · R05ff",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where does the visceral pleura come from?",
+   "options": [
+    "A sheet that wraps the finished lung",
+    "Mesoderm on the outside of the lung",
+    "Mesoderm on the inside of the body wall",
+    "Endoderm that lines the airways"
+   ],
+   "answer": 1,
+   "why": "It forms from the mesoderm that already covers the growing lung.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where does the parietal pleura come from?",
+   "options": [
+    "Mesoderm on the inside of the body wall",
+    "Mesoderm on the outside of the lung",
+    "Endoderm of the foregut",
+    "Ectoderm of the skin"
+   ],
+   "answer": 0,
+   "why": "Parietal means “of the wall”. This layer stays on the body wall.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What is the pleural cavity?",
+   "options": [
+    "The space inside the lung",
+    "The space around the heart",
+    "The space between the two thin layers",
+    "The space between the ribs and the skin"
+   ],
+   "answer": 2,
+   "why": "One layer is on the lung, the other on the body wall, and the pleural cavity lies between them.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The visceral pleura covers the adult lung [f3], the parietal pleura lines the chest wall [f4], and the pleural cavity lies between them [f5].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which tissue becomes the visceral pleura?",
+   "a": "Splanchnic mesoderm covering the lung [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Which tissue becomes the parietal pleura?",
+   "a": "Somatic mesoderm lining the body wall [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "Which two narrow spaces beside the foregut do the growing lungs fill?",
+   "a": "The pericardioperitoneal canals [f1]."
+  }
+ ],
+ "shows_up": [
+  "E07.02.02",
+  "E07.04.02",
+  "E07.05.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB8 Ch 14 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB8 Ch 14 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts, two (R05ff, R05fq) also searched in full text. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB8 Ch 14 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot in light, folds open; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. This card has no More block. All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: General level shots and the MBBS page in dark (audit lines only), Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch14-respiratory.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "spec": 1,
+ "id": "E09.01.04",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Preventing birth defects",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how some birth defects can be prevented."
+ },
+ "body": {
+  "general": "Can birth defects be prevented? Some can, and the steps should start before conception [f2]. By the first pregnancy visit, many organs have already formed [f1]. Folic acid, a B vitamin, lowers the risk of neural tube defects, in which the brain or spine stays open [f3]. Iodine in salt prevents cretinism, which harms the brain and bones [f5]. Diabetes before pregnancy raises the risk [f6]. Good control of blood sugar from before conception brings the risk near normal [f6]. Avoiding alcohol also helps [f9].",
+  "mbbs": "Most women make their first prenatal visit around week 8 after fertilization, later than the critical time for most structural defects [f1]. So prevention has to start before conception [f2]. Folic acid makes neural tube defects, including anencephaly and spina bifida, less common [f3]. It also reduces defects caused by hyperthermia [f4]. Iodised salt prevents cretinism [f5]. Diabetes before pregnancy roughly doubles the rate of birth defects, and more with poor control; good control from before conception brings it near normal [f6]. Altered glucose levels seem to play a part [f7]. In phenylketonuria (PKU), a low-phenylalanine diet from before conception lowers the risk to that of the general population [f8]. Avoiding alcohol at every stage helps [f9]. Before prescribing a possible teratogen, such as isotretinoin, doctors consider that a woman may be pregnant [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Most women make their first pregnancy visit at about week 8 after fertilization. By then, the critical time for most structural defects has passed.",
+   "cite": "E09.01 Fig 9.2",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Every way of preventing birth defects should start before conception.",
+   "cite": "E09.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Folic acid lowers the risk of neural tube defects. In these, such as in spina bifida, the brain or spine stays open.",
+   "cite": "E09.01 CC · R05t",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Folic acid also lowers the risk of defects caused by a high body temperature.",
+   "cite": "E09.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Iodine added to salt prevents cretinism, which harms the brain and the bones.",
+   "cite": "E09.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Diabetes before pregnancy roughly doubles the rate of birth defects, and more with poor control; good control from before conception brings it near normal.",
+   "cite": "E09.01 · R05ca",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-057",
+   "note": "D-057 (c), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f7",
+   "text": "In a mother with diabetes, altered blood glucose (sugar) seems to play a part in the harm. Langman says that insulin does not cause birth defects.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Phenylketonuria (PKU) in the mother can harm the baby’s brain and heart. A diet low in phenylalanine, from before conception, brings the risk down to normal.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Avoiding alcohol at every stage of pregnancy lowers the number of birth defects.",
+   "cite": "E09.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Doctors should think of a possible pregnancy before they prescribe a teratogen. Acne medicines such as isotretinoin have harmed hundreds of children.",
+   "cite": "E09.01 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "In a trial of women who had had an affected pregnancy, folic acid cut neural tube defects by 72%. Seven other vitamins did not help.",
+   "cite": "· R05t",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "After the US added folic acid to grain products, pregnancies with a neural tube defect fell from about 4,000 to about 3,000 a year.",
+   "cite": "· R05bt",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Langman gives a rate of birth defects three to four times higher with diabetes before pregnancy. A study in Italy with 2,269 births to women with diabetes found it 1.79 times higher.",
+   "cite": "E09.01 · R05ca",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-057"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the size of the diabetes risk. Larsen says three to four times, like Langman. Moore says two to three times.",
+   "cite": "E09.01 · R10 ch20 p479, R11 ch6 p178",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "For diabetes that begins during pregnancy, the risk is less clear. It is thought to start after the organs have formed.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Fathers matter too. Older fathers pass on more new mutations. Chemicals and smoking in fathers have also been linked to birth defects.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on insulin. Langman says that it does not cause birth defects. Moore agrees, except perhaps in insulin coma therapy. Larsen says that animal studies have linked it to neural tube defects.",
+   "cite": "E09.01 · R10 ch20 p479, R11 ch4 p116",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.folic-acid"
+  ],
+  "known": [
+   "E.t.teratogen"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Prevention can wait until the first pregnancy visit.",
+   "right": "By then the critical time for most structural defects has passed, so prevention starts before conception.",
+   "cite": "E09.01 Fig 9.2, E09.01 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "If a woman has diabetes, nothing can lower her baby’s risk of birth defects.",
+   "right": "Good control of her blood sugar from before conception brings the risk near normal.",
+   "cite": "E09.01 · R05ca",
+   "mark": "⚑"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "When is the best time to start preventing birth defects?",
+   "options": [
+    "At the first pregnancy visit",
+    "Before conception",
+    "After week 8",
+    "In the last three months"
+   ],
+   "answer": 1,
+   "why": "Many organs form before a woman sees a doctor about her pregnancy.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A woman with diabetes plans to have a baby. Can the baby’s risk of birth defects be lowered?",
+   "options": [
+    "No, diabetes alone sets the risk",
+    "Yes, by resting more",
+    "Yes, by good blood sugar control",
+    "Yes, by drinking more water"
+   ],
+   "answer": 2,
+   "why": "Doctors can help her to plan this in good time.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Folic acid is best known for preventing defects of which part?",
+   "options": [
+    "The brain and spine",
+    "The fingers and toes",
+    "The eyes and ears",
+    "The liver and kidneys"
+   ],
+   "answer": 0,
+   "why": "It helps the neural tube to close.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Why should steps to prevent birth defects start before conception?",
+   "a": "By the first pregnancy visit, many organs have already formed [f1,f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Which defects does folic acid help to prevent?",
+   "a": "Neural tube defects, such as spina bifida [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What does iodine in salt prevent?",
+   "a": "Cretinism, which harms the brain and bones [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "In a mother with diabetes, what brings the risk of birth defects near normal?",
+   "a": "Good control of blood sugar, from before conception [f6]."
+  }
+ ],
+ "shows_up": [
+  "E06.01.07",
+  "E18.01.06",
+  "E18.02.08"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB7 Ch 9 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB7 Ch 9 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB7 Ch 9 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light, all three questions asked and answered in light and dark. Not opened: MBBS page in dark, General page. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch09-birth-defects-prenatal-dx.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

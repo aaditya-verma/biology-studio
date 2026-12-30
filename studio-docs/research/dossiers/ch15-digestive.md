@@ -1,6 +1,6 @@
 # Research dossier — Ch 15 · Digestive system (for C-step cards + episodes)
 
-*(Purpose: cited, marked facts, staging, misconceptions and clinical correlates for Ch 15, the sixth chapter of Part 2 and one of its longest — 11 sections, 5 clinical boxes, read region by region (tube and mesentery → foregut → liver, pancreas → midgut → hindgut). Cards draft from this file. Updated: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 2a (step X2b — §10 gaps: duodenal recanalization + its mechanism ⚑ D-091 c, annular pancreas rate, Kupffer lead, R05gb + R05gj full texts) · by Aaditya. Before: 22 Nov 2026 · Bio · Research · X1 Ch 15 · by Aaditya. Own words only; no book sentences, figures or tables (RULES §G) — every list below is regrouped in our own order (by mechanism, by time or by adult destination), never the book's. Pattern: `ch14-respiratory.md`.)*
+*(Purpose: cited, marked facts, staging, misconceptions and clinical correlates for Ch 15, the sixth chapter of Part 2 and one of its longest — 11 sections, 5 clinical boxes, read region by region (tube and mesentery → foregut → liver, pancreas → midgut → hindgut). Cards draft from this file. Updated: 30 Dec 2026 · Bio · Content · K2 cards commit (notes from the CB9 cards). Before: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 2a (step X2b — §10 gaps: duodenal recanalization + its mechanism ⚑ D-091 c, annular pancreas rate, Kupffer lead, R05gb + R05gj full texts) · by Aaditya. Before: 22 Nov 2026 · Bio · Research · X1 Ch 15 · by Aaditya. Own words only; no book sentences, figures or tables (RULES §G) — every list below is regrouped in our own order (by mechanism, by time or by adult destination), never the book's. Pattern: `ch14-respiratory.md`.)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (Tier 1 only; More / Tier D only, "beyond Langman") · **≈** blocks final. **Species tag:** a Tier 1 line from mouse, chick or rat says so (*mouse*). Those lines can confirm a mechanism; they never give a human day or number. **Rates** are per 10,000 births unless stated; "total" = live births + stillbirths + terminations, "live" = live births only.
 
@@ -316,3 +316,27 @@ Codes sit on the Ch 15 rows of `tools/map/research.txt` → map.json `an`.
 - **Links file:** K2 `links.txt` has no Ch 15 rows yet (becomes/defect links can now cite this dossier — a K-step task, not X1).
 - **Carried, not reopened:** D-043 (a, c, d), D-072 a, D-068, D-030 — see §5 (k).
 - **G-Sci (22 Nov 2026, fresh-eyes Research-librarian + embryologist agent):** **pass with fixes — 10 MUST and 12 SHOULD, all applied in this chat.** MUSTs: artery rule ✔✔ rested on a paper that moves the border (now ✔); lesser-sac mechanism ✔✔ against R05ai's recess model (now ✔ + ✚; research.txt E15.04.03 → ✔); duodenal-atresia heart share misread (36 % of associated anomalies); an uncited < 21-day figure (deleted); Meckel interval misstated; atresia over-estimate (2–4×, karyotype caveat, card 1 in 3,000–6,000); liver bud "late week 4" → early week 4, CS11 (R05ak); Hirschsprung timing ✔✔ without the book (now ✚); two book-order/close passages on atresias (reworded, regrouped by continuity); CRL 30 → 35 mm. SHOULDs: PMIDs for R05gz/R05hd, stomach marks split, R05gb vs R05gc attribution, R05ge numbers, R05go is tissue not secretion, pyloric age cited to R05gt (page image confirms "days"), R05gd sample range, R05gp clock, oesophageal stenosis added, three more book-order passages reordered, cloaca marks split, "always" softened.
+
+## Notes from the cards · CB9, 30 Dec 2026
+- **Marks lowered to ✔ on the cards:** stomach starts in week 4 as a spindle (R05gf's abstract has only a widening after CS13) · the two curvatures.
+- **§2, C-shape of the duodenum:** Moore p214 gives it to the duodenum's own growth.
+- **§3, duodenal cap:** Langman p240 prints "distal region". It is the first part.
+- **§3, spleen:** Langman's Ch 15 has no accessory spleens. The card has them as ✚ (R05he). R05he counted patients, not "adults".
+- **§6 no. 11, 12 and 15:** not usable as wrong options (a book says each of them).
+- **§6 no. 13:** used on E15.04.04, not on E15.01.01.
+- **Larsen page offset:** ch 14 PDF = printed + 2; ch 13 = printed + 3.
+- **Map:** E15.03.01 (lesser omentum, falciform ligament) is a prerequisite of E15.04.05 since K2 (30 Dec 2026), because that card's map terms need it. `E.t.omentum` has no card that teaches it.
+
+- **Chat 2 · §2, umbilical herniation:** the large bowel's "no coils" is the book's alone (✔); R05gc backs only the small-bowel coils.
+- **Chat 2 · §2, pancreas:** R05gm gives the ventral bud all of the head but its upper front. This fits Langman, not Larsen.
+- **Chat 2 · §4, pancreas divisum:** none of the three books uses the name. R05hd's abstract backs the rate, not the anatomy.
+- **Chat 2 · §4, annular pancreas:** 0.0045 % is about 1 in 20,000.
+- **Chat 2 · §6 no. 2, 4 and 11:** not used as wrong options (your traps). No. 14: Moore p231 blames failed reopening first, so not used. No. 19: More only.
+- **Chat 2 · map:** the card on fixation (E15.07.03) teaches `E.t.retroperitoneal`, with Langman's objection in More. No glossary term exists for volvulus, Meckel diverticulum, annular pancreas or pectinate line; the cards explain them in place.
+
+- **Chat 3 · §4 group 7 and the staging table:** R05gp's abstract gives weeks 4 and 7 without a clock; "after conception" needs the full text.
+- **Chat 3 · §3, liver induction:** Larsen p442 also has the ectoderm and mesoderm hold the liver back. The "brake" that FGF lifts is Langman's alone.
+- **Chat 3 · §3, gut regions:** retinoic acid as the first signal is Langman's alone.
+- **Chat 3 · §4, double gallbladder:** "common" is Langman's alone, so the card says only that it is usually silent.
+- **Chat 3 · §6 no. 17:** used as "the bowel wall has no muscle". Larsen p470 has thicker muscle above the segment.
+- **Chat 3 · terms:** `E.t.fistula` is new on E15.08.03 as well as on E14.01.02 (not a prerequisite), like `E.t.atresia` on E15.04.04. `E.t.transcription-factors`, `E.t.sonic-hedgehog`, `E.t.homeobox-genes` are new on E15.02.01, `E.t.fibroblast-growth-factors-fgfs` on E15.05.01.

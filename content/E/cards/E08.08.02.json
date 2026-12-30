@@ -1,0 +1,378 @@
+{
+ "spec": 1,
+ "id": "E08.08.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Risks for twins before birth",
+ "tier": "C",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what can go wrong for twins before birth."
+ },
+ "body": {
+  "general": "What can be harder for twins than for a single baby? Twins are more often born too early, and they often weigh little at birth [f1]. Some twins share one placenta, and blood vessels link its two sides [f2]. Usually this is in balance [f2]. Sometimes one twin gets much more blood than the other: twin–twin transfusion syndrome [f3]. Doctors can treat it before birth, but it is dangerous for both [f3,f4]. Sometimes one twin dies early in the pregnancy [f5]. If identical twins do not split completely, they are joined at birth: conjoined twins [f6].",
+  "mbbs": "Twin pregnancies carry a higher risk of preterm birth, low birth weight and death around birth [f1]. In most monochorionic placentas the vascular anastomoses are balanced [f2]. In twin–twin transfusion syndrome they are not: most of the flow goes to one twin, which grows larger, and the other gets too little [f3]. The abnormal vessels can be treated by fetoscopy, usually with a laser [f4]. A vanishing twin is one that dies in the first or early second trimester; it is resorbed or remains as a flattened fetus papyraceus [f5]. Langman explains conjoined twins by a partial split of the primitive node and streak [f6]. They are named by the joined region, for example thoracopagus for the chest [f7]. They can be separated only if they share no vital parts [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Twins are more often born too early than single babies, and they often have a low birth weight. This makes death around the time of birth more frequent too.",
+   "cite": "E08.08 CC · R10 ch7 p130",
+   "mark": "✔",
+   "where": "main",
+   "note": "Rates: f9"
+  },
+  {
+   "id": "f2",
+   "text": "Some twins share one placenta. Blood vessels then link the two sides, and usually each twin gets its share of the blood.",
+   "cite": "E08.08, E08.08 CC · R11 ch6 p180",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Sometimes the linking vessels are out of balance, and one twin gets much more blood than the other. This is twin–twin transfusion syndrome. The first grows larger, and both are in danger.",
+   "cite": "E08.08 CC · R05bi, R10 ch7 p135, R11 ch6 p180",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05bi (review, abstract read) has the unbalanced flow and the danger, not the size"
+  },
+  {
+   "id": "f4",
+   "text": "Doctors can treat the abnormal vessels before birth, through a fetoscope, a thin tube with a camera. Langman says that the vessels are removed, Moore that a laser seals them.",
+   "cite": "E09.03 · R05bi, R10 ch6 p103, R10 ch7 p135",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman p143. R05bi: laser as one of the treatments. Larsen (p180, p187): methods still being developed, with variable success. No promise of a result: f11"
+  },
+  {
+   "id": "f5",
+   "text": "Sometimes one twin dies in the first months of pregnancy. The body can take it up, or it stays as a small, flattened fetus. Doctors call it a vanishing twin.",
+   "cite": "E08.08 CC · R10 ch7 p135",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore has the uptake only"
+  },
+  {
+   "id": "f6",
+   "text": "Conjoined twins are joined to each other at birth. They are identical twins from one embryo that did not split completely.",
+   "cite": "E08.08 CC, E08.10 · R10 ch7 p135, R11 ch6 p180",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman p124: a partial split of the primitive node and streak. Moore also has a second way: f12"
+  },
+  {
+   "id": "f7",
+   "text": "Conjoined twins are named after the part where they are joined: thoracopagus at the chest, pygopagus at the rump, craniopagus at the head.",
+   "cite": "E08.08 CC · R10 ch7 p135",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman's Fig 8.22. Moore names the chest only"
+  },
+  {
+   "id": "f8",
+   "text": "Some conjoined twins can be separated, but not if they share a vital part of the body. Langman says that many conjoined twins have survived, but it gives no share.",
+   "cite": "E08.08 CC · R10 ch7 p135",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Langman gives these figures: about 60 % of twins are born before their time, and three times as many die in infancy as among single babies. In some studies, about 29 % of women who are pregnant with twins give birth to two babies. Moore and Larsen do not give these figures.",
+   "cite": "E08.08 CC",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on how often twin–twin transfusion syndrome occurs in twins who share a placenta. Langman gives 15 %, Moore up to 10 to 15 %, Larsen 10 to 20 %. A review gives 10 to 15 %.",
+   "cite": "E08.08 CC · R05bi, R10 ch7 p135, R11 ch6 p180",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Langman says that both twins die in 50 to 70 % of cases of twin–twin transfusion syndrome. A review of 2002 says that survival has risen with treatment, from under 20 % to at most 60 to 70 %. Children who survive can have damage to the brain. This card has no newer figure.",
+   "cite": "E08.08 CC · R05bi",
+   "mark": "✔",
+   "where": "more",
+   "note": "R05bi: abstract read. No figure of today was looked for"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on how conjoined twins arise. In Langman and Larsen the embryo does not split completely. Moore has this too, or two neighbouring embryos that fuse.",
+   "cite": "E08.08 CC · R10 ch7 p135, R11 ch6 p180",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Human study of 26 million births in many countries: about 1.5 pairs of conjoined twins in 100,000 births. It found no linked factor in the genes or the surroundings. Moore gives one pair in every 50,000 to 100,000 births.",
+   "cite": "· R05vl, R10 ch7 p135",
+   "mark": "✚",
+   "where": "more",
+   "note": "R05vl: abstract read, 383 pairs"
+  },
+  {
+   "id": "f14",
+   "text": "Larsen says that if one of two twins with linked vessels dies late in pregnancy, the other one is in danger as well.",
+   "cite": "· R11 ch6 p180",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "The US health agency CDC gives this advice for every pregnancy. Get medical care at once for bleeding that is more than spotting, or for leaking fluid. Do the same if the baby moves less than before.",
+   "cite": "· R05vc",
+   "mark": "✚",
+   "where": "more",
+   "note": "CDC page, read through a page reader, stored copy of 27 Dec 2026"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.monozygotic-twins"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Twins who share a placenta always get the same amount of blood.",
+   "right": "Usually they do. But the vessels that link them can be out of balance, and then one twin gets much more.",
+   "cite": "E08.08 CC · R11 ch6 p180",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Twins are often born late, because two babies need more time to grow.",
+   "right": "Twins are more often born too early than single babies, and many weigh little at birth.",
+   "cite": "E08.08 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Two twins share one placenta. How often does one of them get much more blood than the other?",
+   "options": [
+    "Never",
+    "In some pregnancies",
+    "In every pregnancy"
+   ],
+   "answer": 1,
+   "why": "Blood vessels link the two sides. Usually they are in balance, but not always.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which of these is more common in twins than in single babies?",
+   "options": [
+    "Being born too early",
+    "Being born too late",
+    "Weighing too much at birth"
+   ],
+   "answer": 0,
+   "why": "Many twins also weigh little at birth.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which twins can be joined to each other at birth?",
+   "options": [
+    "Only identical twins",
+    "Only non-identical twins",
+    "Identical or non-identical twins"
+   ],
+   "answer": 0,
+   "why": "They come from one fertilized egg, as all identical twins do.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is it called when one of two twins gets much more blood through the shared placenta?",
+   "a": "Twin–twin transfusion syndrome [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "What do we call twins who are joined to each other at birth?",
+   "a": "Conjoined twins [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "What links the two sides of a placenta that twins share?",
+   "a": "Blood vessels [f2]."
+  }
+ ],
+ "clinical": "Twin–twin transfusion syndrome can be treated in the womb: doctors close off the vessels that are out of balance [f4]. It stays dangerous for both twins [f3]. Some conjoined twins can be separated after birth, but not if they share a part of the body that both need to live [f8]. In any pregnancy, get medical care at once for leaking fluid, bleeding that is more than spotting, or a baby that moves less than before [f15].",
+ "shows_up": [
+  "E08.08.01",
+  "E08.01.02",
+  "E08.04.01",
+  "E09.03.01",
+  "E05.01.02",
+  "E08.09.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB26 Ch 8 fluid, twins, labour",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "CDC line in Clinical: 25 words, at the limit, three plain signs; no new term; no Check or Remember prompt asks it (D-185). Diffed against the earlier passed text by script: only the logged lines differ. Read the whole card (body, facts, mix-ups, Checks, Remember, Clinical). Counted words per level and per sentence: within budget, no sentence over 25 words. Lines not changed also rest on the earlier G-Learn review. Not checked: marks and cites (G-Sci), glossary wording, titles of the shows_up cards. CDC page not opened."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Opened registry row R05vc, D-185 and the CDC page (15 May 2024; read through a page reader on 30 Dec 2026). The new clinical sentence says what f15 says and no more; the page asks for care immediately for bleeding beyond spotting, leaking fluid, and a baby that moves less. It is cited to the CDC fact only, the fact stays under More, and no Check or Remember prompt asks it. All other lines are identical to the last passed text (my own diff); for them I rest on the earlier G-Sci review and did not reopen their pages. I read the whole card for contradictions and found none."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light, every Check question asked and answered in light and dark; whole JSON read. Not looked at: General shots, MBBS dark. No picture or 3D on the card (Try it says Coming soon), so nothing needs an alternative. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. CDC line stands in the Clinical link with its number 15 and again under More. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB26 Ch 8 fluid, twins, labour"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "page number in the cite of f4 corrected (Moore p103, not p104) after both round 2 stamps; the stamps were cleared, and the same reviewers read the card and stamped it again. No words changed",
+   "by": "Lead scientist · Bio · Content · CB26 Ch 8 fluid, twins, labour"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB26 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written again by the round 2 reviewer after a page cite was corrected (f4)",
+   "by": "Learning designer · CB26 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "CDC line added to the Clinical link (owner, CB26WARN = A; standing rule, D-185). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

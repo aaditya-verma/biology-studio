@@ -11,7 +11,7 @@
   "text": "Predict which defect follows from where the neural tube fails to close."
  },
  "body": {
-  "general": "What happens if the neural tube does not close? The baby has a neural tube defect [f1]. If the head end stays open, most of the brain does not form [f2]. This is anencephaly, and babies cannot survive it [f2,f3]. Spina bifida is a gap lower down, at any level from the neck to the lower back [f4]. The lower back is the usual place [f5]. How much movement and feeling is lost depends on the level and how severe it is [f6]. Folic acid, a vitamin, started before pregnancy prevents many of these defects [f7].",
+  "general": "What happens if the neural tube does not close? The baby has a neural tube defect [f1]. If the head end stays open, most of the brain does not form [f2]. This is anencephaly, and babies cannot survive it [f2,f3]. If the tube stays open anywhere from the neck to the lower back, the result is spina bifida [f4]. The lower back is the usual place [f5]. How much movement and feeling is lost depends on the level and how severe it is [f6]. Folic acid, a vitamin, started before pregnancy prevents many of these defects [f7].",
   "mbbs": "Neural tube defects arise when the neural tube fails to close [f1]. Failure at the cranial end gives anencephaly: most of the brain does not form [f2]. It is lethal, and most cases are found before birth [f3]. Closure failure at any level from the neck to the lower back gives spina bifida [f4], most often lumbosacral [f5]. The neurological loss depends on the level and severity of the lesion [f6]. Folic acid started before conception prevents a large share [f7]. Langman advises 400 µg a day from 3 months before conception and estimates that this prevents 50–70% [f8]. VANGL genes of the planar cell polarity pathway are mutated in some affected families [f9]."
  },
  "facts": [
@@ -38,7 +38,7 @@
   },
   {
    "id": "f4",
-   "text": "Spina bifida is a closure failure at any level of the tube below the head, from the neck to the lower back.",
+   "text": "When closure fails anywhere below the head, from the neck to the lower back, the result is spina bifida.",
    "cite": "E06.01 CC",
    "mark": "✔",
    "where": "main"
@@ -116,6 +116,14 @@
    "mark": "✔",
    "where": "more",
    "note": "safety line asked for by the owner, 22 Dec 2026; the cite covers whose doses these are"
+  },
+  {
+   "id": "f15",
+   "text": "All three books also describe a skin-covered form, spina bifida occulta. The arch of bone behind the spinal cord stays open, but the cord is usually normal.",
+   "cite": "E10.02 CC, E18.01 CC · R10 ch17 p390, R11 ch4 p113, R11 ch4 p116",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman p158 and p322–323 (the cite names the book's sections, not its pages)"
   }
  ],
  "terms": {
@@ -146,10 +154,10 @@
    "options": [
     "Spina bifida",
     "Anencephaly",
-    "No defect, because skin grows over the gap"
+    "No defect, because the gap closes later by itself"
    ],
    "answer": 0,
-   "why": "The gap is low in the tube, so the spine is affected, not the brain.",
+   "why": "The gap is low in the tube, in the part that forms the spinal cord. An open tube there gives spina bifida.",
    "tests": "objective"
   },
   {
@@ -188,8 +196,8 @@
   },
   {
    "id": "r2",
-   "q": "What is spina bifida?",
-   "a": "A gap in the neural tube anywhere from the neck down [f4]."
+   "q": "What happens if the neural tube stays open below the head?",
+   "a": "Spina bifida, at any level from the neck to the lower back [f4]."
   },
   {
    "id": "r3",
@@ -216,41 +224,12 @@
   "date": "22 Dec 2026"
  },
  "review": {
-  "G-Learn": {
-   "result": "pass",
-   "by": "Fresh-eyes reviewer",
-   "role": "Learning designer",
-   "agent": "C3BC G-Learn reviewer agents (round 2 full + delta on the final text) + f14 delta reviewer",
-   "date": "22 Dec 2026",
-   "checklist": {
-    "objective": true,
-    "checks": true,
-    "refutes": true,
-    "terms": true,
-    "budget": true,
-    "adult": true
-   },
-   "lines": {
-    "obj": "ok",
-    "terms": "ok",
-    "q1": "ok",
-    "q2": "ok",
-    "q3": "ok",
-    "m1": "ok",
-    "r1": "ok",
-    "r2": "ok",
-    "r3": "ok",
-    "r4": "ok",
-    "shows_up": "ok"
-   },
-   "notes": "f14 (delta): clear for both readers; objective, terms, Checks and Remember unaffected."
-  },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "C3BC G-Sci reviewer agents (round 2 full + delta on the final text) + f14 delta reviewer",
-   "date": "22 Dec 2026",
+   "agent": "K2 G-Sci reviewer C (fresh agent, independent of the wording)",
+   "date": "30 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -289,22 +268,52 @@
     "f11": "ok",
     "f12": "ok",
     "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
     "m1": "ok",
     "clinical": "ok",
     "r1": "ok",
     "r2": "ok",
     "r3": "ok",
-    "r4": "ok",
-    "f14": "ok"
+    "r4": "ok"
    },
-   "notes": "f14 (delta): the doses are Langman’s; the doctor line is advice, so the note says what the cite covers. SHOULD: Langman’s higher dose also covers a family history of neural tube defects; f10 leaves this out."
+   "notes": "Independent read; I did not propose the wording. Opened: Langman p78, p79, p158, p322-323; Moore p390-391; Larsen p113, p115, p116 (pdf 135, 137, 138). f4 (owner's wording) is right: Langman p78 says the same, from the neck region downwards. General 5, r2 and the q1 why agree with it; the q1 why adds only that the low part of the tube forms the spinal cord. q1 has one right answer; none of these pages has an open tube closing later by itself. f15 holds: all three describe the skin-covered form with an open arch; the cord is usually spared in Langman and Moore, and Larsen p116 says the tube may be normal. 'Usually' leaves room for the few affected cases in Moore and the tethered cords in Larsen. Cited sections E10.02 and E18.01 are the right ones. Diff by script against HEAD: only General 5, f4, f15, r2, q1 option 3 and q1 why changed. I read the rest of the card for contradictions; its accuracy rests on the earlier G-Sci review. Not opened: the trial papers and the India reviews. Books read as OCR text."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Second read, after the fixes. General 5 now says 'the tube', so the sentence that explains spina bifida is clear; General is 90 words, at the budget. q1 why teaches the reason (low part of the tube, which forms the spinal cord, stays open), names neither the brain nor anencephaly, and so gives away neither q2 nor q3. One right answer in each Check. Whole card read again: f4, f15, r2 agree with General 5 and q1. card-check: 0 errors. Not checked: marks and cites (G-Sci), glossary wording, titles of the shows_up cards. In the first read I looked at Moore p390, Larsen p113 and p116, Langman p158 and p322-323 for f15; no book page opened for the new q1 why."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "C3BC G-A11y reviewer agent (final text) + f14 delta reviewer",
-   "date": "22 Dec 2026",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -312,7 +321,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "f14 (delta): More opens by keyboard; 3 sizes at 100 and 125 % text, light theme, no faults.  Earlier: No page overflow, no clipped or overlapping card text or citation chips, no console errors at 360x640, 820x1180, 1440x900 at 100% and 125% light, plus 360x640 dark. Check passed 3/3 by keyboard (1440x900, focus ring seen) and by tap (360x640). No scene: Try it says Coming soon in text. No colour-only cue."
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light, every Check question asked and answered in light and dark; whole JSON read. Not looked at: General shots, MBBS dark. No picture or 3D on the card (Try it says Coming soon), so nothing needs an alternative. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. App, not card: in one light shot (q3) the floating back button lies over the edge of See result; it moves with scrolling. No live device or screen reader was used."
   }
  },
  "log": [
@@ -390,6 +399,51 @@
    "date": "28 Dec 2026",
    "ev": "status draft → reviewed (G-Sci + G-Learn pass)",
    "by": "Lead scientist · Bio · Content · K1 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f4 reworded, f15 added, General 5, r2 and an option of q1 follow (owner, LEC1.q6 = yes). Earlier results cleared (G-Learn pass, G-Sci pass, G-A11y pass); fresh reviewers needed. General 5 shortened to stay in the 90-word budget",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn fail, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci fail, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "General 5 (which part stays open) and q1's why corrected as G-Sci and G-Learn asked. Earlier results cleared; fresh reads needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer C (fresh agent, independent of the wording)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
   }
  ]
 }

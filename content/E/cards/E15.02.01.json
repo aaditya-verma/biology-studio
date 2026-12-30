@@ -1,0 +1,387 @@
+{
+ "spec": 1,
+ "id": "E15.02.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How gut regions get their identity",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how each region of the gut tube gets its identity."
+ },
+ "body": {
+  "general": "How does one plain tube know where to make a stomach and where a colon? In Langman's account, a chemical signal starts it: retinoic acid, little at the throat (pharynx), most at the colon [f1]. It switches on different transcription factors, proteins that turn genes on or off, in each region [f2]. The lining (endoderm) releases the signal sonic hedgehog (SHH) [f5]. Around the hindgut, the tube's last part, SHH switches on HOX genes in the mesoderm (middle layer) [f6]. They mark position [f6]. This mesoderm tells the lining what to form [f7].",
+  "mbbs": "In Langman's account, retinoic acid forms a gradient: little or none at the pharynx, most at the colon [f1]. It makes each region express its own transcription factors [f2]. In Langman's scheme, SOX2 marks oesophagus and stomach, PDX1 duodenum, CDXC small bowel, and CDXA large bowel [f3]. Signals between endoderm and visceral mesoderm then stabilize the pattern [f4]. Gut endoderm secretes sonic hedgehog (SHH) [f5]. Around the end of the midgut and the hindgut, SHH switches on HOX genes in the mesoderm in a nested order [f6]. This mesoderm in turn tells the endoderm which part of the gut to form [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "In Langman's account, a gradient of retinoic acid starts the pattern while the body folds close the gut tube. There is little or none at the pharynx and most at the colon.",
+   "cite": "E15.02, E15.09",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman only. Moore and Larsen do not name retinoic acid here (f9)"
+  },
+  {
+   "id": "f2",
+   "text": "The gradient makes each region of the gut tube switch on its own transcription factors. These are proteins that turn genes on or off.",
+   "cite": "E15.02, E15.09, E01.01",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman only for retinoic acid as the switch. Larsen also has transcription factors that differ by region"
+  },
+  {
+   "id": "f3",
+   "text": "In Langman's scheme, SOX2 marks oesophagus and stomach, PDX1 duodenum, CDXC small bowel, and CDXA large bowel with the rectum.",
+   "cite": "E15.02",
+   "mark": "✔",
+   "where": "main",
+   "note": "CDXC and CDXA are the chick names of CDX genes"
+  },
+  {
+   "id": "f4",
+   "text": "Signals between the endoderm and the mesoderm around it then make the pattern stable.",
+   "cite": "E15.02, E15.09 · R11 ch14 p442",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: signals between all the germ layers refine the pattern"
+  },
+  {
+   "id": "f5",
+   "text": "The gut endoderm releases the signal sonic hedgehog (SHH).",
+   "cite": "E15.02 · R10 ch11 p209, R11 ch14 p444",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p444: not where the pancreas buds form"
+  },
+  {
+   "id": "f6",
+   "text": "Around the end of the midgut and the hindgut, SHH switches on HOX genes in the mesoderm. They come on in a nested order and mark position.",
+   "cite": "E15.02, E15.09 · R11 ch14 p443",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: SHH turns on Hoxd13 in the mesoderm of the hindgut"
+  },
+  {
+   "id": "f7",
+   "text": "This mesoderm then tells the endoderm which part of the gut to form.",
+   "cite": "E15.02 · R11 ch14 p445",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: a chick experiment (f11)"
+  },
+  {
+   "id": "f8",
+   "text": "Larsen says that in mouse embryos, regional genes are active in the endoderm well before the gut arteries can be seen.",
+   "cite": "· R11 ch14 p442",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on the first signal. Langman: a retinoic acid gradient while the tube closes. Larsen: probably signals from the primitive streak and node, earlier, during gastrulation. Moore names FGFs for the early head-to-tail pattern.",
+   "cite": "E15.02 · R10 ch11 p209, R11 ch14 p442",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Most of the evidence comes from animals. Larsen cites work on chick, mouse and frog embryos. Langman names no species.",
+   "cite": "E15.02 · R11 ch14 p442, R11 ch14 p445",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Larsen says that in chick embryos, Hoxd13 was switched on in mesoderm nearer the head. The endoderm of the stomach then turned into bowel lining.",
+   "cite": "· R11 ch14 p445",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books name the genes of the lower gut differently. Langman: CDXC and CDXA. Larsen: Cdx1, Cdx2 and Cdx3.",
+   "cite": "E15.02 · R11 ch14 p442",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books place PDX1 a little differently. Langman: the duodenum, and later the pancreas buds. Larsen: the same places, and also the early stomach.",
+   "cite": "E15.02, E15.06 · R11 ch14 p444",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.transcription-factors",
+   "E.t.sonic-hedgehog",
+   "E.t.homeobox-genes"
+  ],
+  "known": [
+   "E.t.endoderm",
+   "E.t.midgut",
+   "E.t.hindgut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The arteries of the gut decide what each region becomes.",
+   "right": "Genes switched on along the tube mark the regions. The arteries supply them with blood.",
+   "cite": "E15.02, E15.04, E15.07",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What decides what each region of the early gut tube becomes?",
+   "options": [
+    "The arteries that feed them",
+    "The sheets that hold them",
+    "Genes switched on along the tube",
+    "The nerves that reach them"
+   ],
+   "answer": 2,
+   "why": "Different genes are active along the tube, and they mark each region.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In Langman's account, how is retinoic acid spread along the early gut tube?",
+   "options": [
+    "Little at the pharynx, most at the colon",
+    "Most at the pharynx, little at the colon",
+    "The same amount all along",
+    "Only in the middle"
+   ],
+   "answer": 0,
+   "why": "Such a slope is a gradient. The amount tells a region where it lies.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The hindgut endoderm releases sonic hedgehog. In which tissue does it switch on HOX genes?",
+   "options": [
+    "The notochord",
+    "The mesoderm around the gut",
+    "The neural tube",
+    "The ectoderm of the body wall"
+   ],
+   "answer": 1,
+   "why": "The two layers lie side by side, so the signal has a short way to go.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What does the hindgut mesoderm do once its HOX genes are on?",
+   "options": [
+    "It turns into the gut lining",
+    "It forms the nerve cells of the gut",
+    "It stops the gut from growing",
+    "It tells the endoderm what to form"
+   ],
+   "answer": 3,
+   "why": "The signals go both ways: first out from the lining, then back to it.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "These regions become the adult oesophagus, stomach, small intestine and large intestine [f3].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In Langman's account, how is retinoic acid spread along the early gut tube?",
+   "a": "Little at the pharynx, most at the colon [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What does retinoic acid switch on in each region of the gut tube?",
+   "a": "Its own transcription factors, proteins that turn genes on or off [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "What does sonic hedgehog from the gut endoderm do in the mesoderm of the hindgut?",
+   "a": "It switches on HOX genes [f5,f6]."
+  },
+  {
+   "id": "r4",
+   "q": "What does the hindgut mesoderm do once its HOX genes are on?",
+   "a": "It tells the endoderm which part of the gut to form [f7]."
+  }
+ ],
+ "shows_up": [
+  "E06.04.01",
+  "E15.01.01",
+  "E15.05.01",
+  "E15.06.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 3",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB10BK changed lines G-Sci reviewer agent",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2. Checked against the pages of the three books; papers as PubMed abstracts only. Pass. Changed lines after the owner’s CB10BK answer read by a further new reviewer. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB10BK changed lines G-Learn reviewer agent",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2. Pass. Changed lines after the owner’s CB10BK answer read by a further new reviewer. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 % (b3): the whole MBBS page with every fold open in light, q1 and q2 asked and answered in light, q3 and q4 in dark. Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; 'marks' in the text means which gene is active, not a colour; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. Gene names (SOX2, PDX1, CDXC, CDXA) and the two-line options wrap and stay whole. report.txt: no layout issue, no sideways overflow, no script error in light or dark, both levels; Tab walks the 4 options with a visible outline. Did not look at: the General page, the dark MBBS page. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "owner answers CB10BK (A) and CB9ONE: a line that rests on Moore or Larsen alone moved to More, book named, no mark",
+   "by": "Lead scientist · Bio · Content · CB10 Ch 16 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass (changed lines)",
+   "by": "Research librarian · CB10BK changed lines G-Sci reviewer agent"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass (changed lines)",
+   "by": "Learning designer · CB10BK changed lines G-Learn reviewer agent"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

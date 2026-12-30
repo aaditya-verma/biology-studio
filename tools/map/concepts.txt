@@ -25,11 +25,11 @@ epimes|Epithelial–mesenchymal interactions|B|M|s|none|mol||induction| Organs f
 paracrine|Paracrine and juxtacrine signalling|B|M|x|none|mol||induction| Signals that diffuse to nearby cells (paracrine) vs signals passed by direct cell contact (juxtacrine).|Paracrine signals reach their target through the blood.
 morphogen|Morphogen gradients|B|M|s|none|mol||paracrine| A signal whose concentration tells cells where they are, so one source can pattern a whole field.|Any signal between cells is a morphogen.
 @ E01.05
-shh|Sonic hedgehog (SHH) pathway|D|M|x|none|mol||paracrine| A key signal for midline, neural tube, limb and gut patterning; its loss causes midline defects.|SHH switches Smoothened on directly.
+shh|Sonic hedgehog (SHH) pathway|C|M|x|none|mol||paracrine| A key signal for midline, neural tube, limb and gut patterning; its loss causes midline defects.|SHH switches Smoothened on directly.
 wnt|WNT pathway|D|M|s|none|mol||paracrine| Signals that shape tissues; one route makes a sheet narrower and longer.|A tissue can only get longer by making more cells.
 tgfb|TGF-β superfamily (BMPs, Nodal)|D|M|s|none|mol||paracrine| A large family of growth factors including BMPs and Nodal, used in axis setting and organ shaping.|BMPs only make bone.
 fgf|FGFs and receptor tyrosine kinases|D|M|s|none|mol||paracrine| Growth factors that act through receptor kinases; drive limb outgrowth and many inductions.|The signal alone decides what a cell will do.
-notch|Notch signalling|D|M|d|none|mol||paracrine| A contact signal between neighbouring cells, used to make cells choose different fates.|Like many receptors, Notch needs a chain of molecules to carry its message to the nucleus.
+notch|Notch signalling|C|M|d|none|mol||paracrine| A contact signal between neighbouring cells, used to make cells choose different fates.|Like many receptors, Notch needs a chain of molecules to carry its message to the nucleus.
 ~ra|Retinoic acid|D|M|s|none|mol||paracrine| A vitamin A derivative that patterns the head–tail axis; too much is teratogenic.|
 @ E02.01
 pgc|Primordial germ cells|A|T G|x|multi|gam|14-35|epihypo| Germ cells set aside in the epiblast that migrate through the yolk-sac wall and hindgut to the gonads.|Germ cells start in the gonad.
@@ -128,13 +128,13 @@ ntd|Neural tube defects|C|C|x|ecto|defects|25-28|neuropores| Failure to close gi
 @ E06.02
 mesosub|Paraxial, intermediate and lateral plate mesoderm|A|G|c|meso|early|17-21|streakfate| Mesoderm beside the midline separates into three strips.|
 somites|Somites|A|T G|c|meso|msk|20-35|mesosub| Paraxial mesoderm buds off blocks about three pairs a day; their count dates the embryo.|Somites are segments of the neural tube.
-segclock|Segmentation clock|D|M|s|meso|msk|20-35|somites,notch| Oscillating gene activity plus FGF/WNT and retinoic acid gradients set when each somite forms.|
+segclock|Segmentation clock|D|M|s|meso|msk|20-35|somites,notch| Oscillating gene activity plus FGF/WNT and retinoic acid gradients set when each somite forms.|The segmentation clock follows day and night.” · “Once Notch has built up in a piece of the strip, it stays high there.
 somdiff|Somite differentiation|A|G|c|meso|msk|22-35|somites| Sclerotome → skeleton; dermomyotome → muscle (myotome) and dermis (dermatome).|The dermatome forms the epidermis.
 intermeso|Intermediate mesoderm|A|G|x|meso|uro|20-28|mesosub| The strip that gives the kidneys and gonads.|
 lateralplate|Lateral plate mesoderm|A|G F|c|meso|cav|17-21|mesosub| Splits into a body-wall (parietal) layer and a gut-wall (visceral) layer around a cavity.|
 vessels|Vasculogenesis and angiogenesis|B|S|x|meso|cv|17-28|mesosub| New vessels from blood islands (vasculogenesis) vs sprouting from existing ones (angiogenesis).|The two words mean the same thing.
 haem|Sites of blood formation|B|S T|x|meso|cv||vessels| Yolk sac first, then the aorta region, liver, and finally bone marrow.|
-haemang|Capillary haemangiomas|C|C|d|meso|defects||vessels| Common benign vessel overgrowths in infants.|
+haemang|Capillary haemangiomas|C|C|d|meso|defects||vessels| Common benign vessel overgrowths in infants.|A capillary haemangioma is a bruise: blood that has leaked under the skin.” · “All capillary haemangiomas cause the same trouble.
 @ E06.03
 folding|Body folding|A|F|c|multi|early|21-28|discgrowth,lateralplate| Head, tail and side folds turn the flat disc into a tube-shaped body.|The whole yolk sac becomes the gut.
 gutparts|Foregut, midgut, hindgut|A|F G|c|endo|gi|22-28|folding| Folding pinches endoderm into a gut tube; the midgut stays linked to the yolk sac by the vitelline duct.|
@@ -142,8 +142,8 @@ endoder|Endoderm derivatives|A|G A|x|endo|gi||gutparts| Lining of gut, lungs, bl
 @ E06.04
 hox|Hox genes pattern the head–tail axis|D|M|x|multi|mol||tf| Hox genes switch on in the same order as their chromosome position, giving each segment its identity.|
 @ E06.05
-month2|External appearance in month 2|B|T|s|multi|early|29-56|folding| Big head, face forming, limbs with digits, crown–rump length grows fast.|
-ageest|Estimating embryo age|B|T|s|multi|early|20-56|month2,somites| Somite count in week 4, then crown–rump length and ultrasound.|
+month2|External appearance in month 2|B|T|s|multi|early|29-56|folding| Big head, face forming, limbs with digits, crown–rump length grows fast.|In month 2 the embryo only gets bigger.” · “A limb bud is a tiny finished arm or leg that only has to grow.
+ageest|Estimating embryo age|B|T|s|multi|early|20-56|month2,somites| Somite count in week 4, then crown–rump length and ultrasound.|The length of an embryo gives its exact age, to the day.” · “Crown–rump length runs from the top of the head to the heels.
 @ E07.01
 tubetube|Body plan after folding|A|F|c|multi|cav|22-28|folding,neurul| After folding: neural tube above, gut tube below, inside a body-wall tube.|
 @ E07.02
@@ -159,42 +159,42 @@ pleurop|Separating pleural from pericardial cavities|B|F|x|meso|cav|28-49|septtr
 diaphragm|Diaphragm and its parts|A|F A|c|meso|cav|28-56|septtr,pleurop| Pleuroperitoneal membranes (central tendon + scaffold) grow over the septum transversum; muscle from C3–C5 somites; oesophageal mesentery gives the crura; nerve C3–C5.|The diaphragm forms where it ends up (it starts high in the neck).
 cdh|Congenital diaphragmatic hernia|C|C|x|meso|defects||diaphragm| A posterolateral (usually left) hole lets gut into the chest and stunts the lung.|
 @ E08.01
-fetalgrowth|Fetal period growth|B|T|s|multi|plac|57-266|month2| Months 3–9: length grows most in months 3–5, weight in the last two months.|
-iugr|Growth restriction and prematurity|C|C|s|multi|defects||fetalgrowth| Low birth weight and growth restriction, their causes and risks.|
+fetalgrowth|Fetal period growth|B|T|s|multi|plac|57-266|month2| Months 3–9: length grows most in months 3–5, weight in the last two months.|The head grows faster than the rest of the fetus, so its share is largest at birth.” · “A fetus gains length and weight evenly until birth.
+iugr|Growth restriction and prematurity|C|C|s|multi|defects||fetalgrowth| Low birth weight and growth restriction, their causes and risks.|A baby with a low birth weight was born too early.” · “If a baby grew too little in the womb, the cause lies in what the mother did.
 birthtime|Time of birth|A|T|x|none|plac|266-266|dating0| About 266 days after fertilization, or 280 days (40 weeks) after the last period.|Forty weeks is counted from fertilization.
 @ E08.02
-fetmemb|Chorion and fetal membranes|B|G|c|extra|plac||villi23| The chorion with its villi and the amnion around the fetus.|
-preeclampsia|Preeclampsia|C|C|x|extra|defects||uteroplac,placstruct| Maternal high blood pressure and protein loss linked to shallow trophoblast remodelling of spiral arteries.|
+fetmemb|Chorion and fetal membranes|B|G|c|extra|plac||villi23| The chorion with its villi and the amnion around the fetus.|Amnion and chorion are two names for one sac.” · “The mother's uterus makes the sacs around the fetus.
+preeclampsia|Preeclampsia|C|C|x|extra|defects||uteroplac,placstruct| Maternal high blood pressure and protein loss linked to shallow trophoblast remodelling of spiral arteries.|Preeclampsia is dangerous for the mother alone.” · “In a healthy pregnancy, the arteries that supply the placenta stay as they were.
 @ E08.03
 frondosum|Chorion frondosum and laeve; deciduae|A|A|x|extra|plac|57-120|fetmemb| Villi stay on the side facing the decidua basalis (frondosum) and vanish elsewhere (laeve).|
 @ E08.04
 placstruct|Structure of the placenta|A|A|c|extra|plac|120-266|frondosum| Fetal villi bathe in maternal blood in the intervillous space, divided into cotyledons.|Maternal and fetal blood mix in the placenta.
 barrier|The placental membrane|A|A|x|extra|plac||placstruct| A thin barrier that passes gases, nutrients, IgG, many drugs and some viruses.|The placenta blocks drugs and microbes.
-placendo|Placenta as an endocrine organ|B||x|extra|plac||placstruct| Makes hCG, progesterone, oestrogens and placental lactogen.|
-rh|Rh disease and fetal hydrops|C|C|x|extra|defects||barrier| Maternal antibodies cross and destroy fetal red cells.|
-placabn|Placenta previa (and accreta, beyond the book)|C|C|x|extra|defects||placstruct| The placenta implants low and covers the cervix (previa). Beyond the book: villi invade too deep (accreta, increta, percreta).|
+placendo|Placenta as an endocrine organ|B||x|extra|plac||placstruct| Makes hCG, progesterone, oestrogens and placental lactogen.|The hormone hCG is only a sign of pregnancy. It does nothing.” · “The hormones of the placenta act on the baby alone.
+rh|Rh disease and fetal hydrops|C|C|x|extra|defects||barrier| Maternal antibodies cross and destroy fetal red cells.|Rh disease is worst in the first Rh-positive baby.” · “In Rh disease, the mother's antibodies destroy her own red blood cells.
+placabn|Placenta previa (and accreta, beyond the book)|C|C|x|extra|defects||placstruct| The placenta implants low and covers the cervix (previa). Beyond the book: villi invade too deep (accreta, increta, percreta).|In placenta previa, the placenta starts high in the uterus and slides down over the opening.” · “Placenta previa is a danger only once the birth has begun.
 @ E08.05
 cord|Umbilical cord|A|A|x|extra|plac|28-266|chcav| Two arteries and one vein in jelly, covered by amnion; a single artery can flag other defects.|Umbilical arteries carry oxygen-rich blood.
 @ E08.06
-termplac|Placenta at term|B||s|extra|plac|250-266|placstruct| Size and changes near birth; amnion and chorion fuse into the amniochorionic membrane.|
+termplac|Placenta at term|B||s|extra|plac|250-266|placstruct| Size and changes near birth; amnion and chorion fuse into the amniochorionic membrane.|The placenta stays in the uterus after the baby is born.” · “Both sides of the placenta look the same.
 @ E08.07
-amfluid|Amniotic fluid|B||x|extra|plac||amnion| Sources, volume, and fetal swallowing and urine in its turnover.|
-polyoligo|Polyhydramnios and oligohydramnios|C|C|x|extra|defects||amfluid| Too much fluid (e.g. can't swallow) or too little (e.g. kidneys absent).|
+amfluid|Amniotic fluid|B||x|extra|plac||amnion| Sources, volume, and fetal swallowing and urine in its turnover.|The baby floats in the same amniotic fluid from the start until birth.” · “A healthy baby does not swallow the fluid around it.
+polyoligo|Polyhydramnios and oligohydramnios|C|C|x|extra|defects||amfluid| Too much fluid (e.g. can't swallow) or too little (e.g. kidneys absent).|If there is too much fluid, the baby simply does not want to drink.” · “With too little fluid the lungs grow as usual, because a baby does not use them before birth.
 @ E08.08
-twins|Twins and their membranes|B||x|extra|plac||blastocyst,fetmemb| Dizygotic twins come from two oocytes; monozygotic membranes depend on when one embryo splits.|All identical twins share one placenta.
-twindef|Twin complications|C|C|s|extra|defects||twins| Conjoined twins and twin–twin transfusion.|
+twins|Twins and their membranes|B||x|extra|plac||blastocyst,fetmemb| Dizygotic twins come from two oocytes; monozygotic membranes depend on when one embryo splits.|All identical twins share one placenta.” · “Non-identical twins are more alike than other brothers and sisters.
+twindef|Twin complications|C|C|s|extra|defects||twins| Conjoined twins and twin–twin transfusion.|Twins who share a placenta always get the same amount of blood.” · “Twins are often born late, because two babies need more time to grow.
 @ E08.09
-labour|Parturition (labour)|B||s|none|plac|266-266|birthtime| Three stages: cervix opens, baby delivered, placenta delivered.|
+labour|Parturition (labour)|B||s|none|plac|266-266|birthtime| Three stages: cervix opens, baby delivered, placenta delivered.|In labour, the uterus squeezes without a break until the baby is born.” · “The uterus pushes the baby out all by itself.
 @ E09.01
-defecttypes|Types of birth defects|B|C|x|none|defects||embper| Malformation, disruption, deformation, sequence, syndrome, association.|
-teratology|Principles of teratology|A|C T|c|none|defects|15-56|embper| Effect depends on genotype, timing, dose and mechanism; weeks 3–8 are most sensitive.|Weeks 1–2 are the most sensitive (exposure then usually is all-or-none).
-teratogens|Key teratogens|B|C|x|none|defects||teratology| Infections (rubella, CMV, Zika), drugs (thalidomide, isotretinoin, valproate, warfarin), alcohol, radiation, maternal diabetes.|
-prevent|Preventing birth defects|B|C|x|none|defects||teratogens| Folic acid, iodine, good glucose control, avoiding known teratogens.|
+defecttypes|Types of birth defects|B|C|x|none|defects||embper| Malformation, disruption, deformation, sequence, syndrome, association.|Every birth defect is a part that formed wrongly from the start.
+teratology|Principles of teratology|A|C T|c|none|defects|15-56|embper| Effect depends on genotype, timing, dose and mechanism; weeks 3–8 are most sensitive.|Weeks 1 and 2 after fertilization are the most sensitive time for structural defects.” · “After week 8 the organs have formed, so nothing can harm the baby.
+teratogens|Key teratogens|B|C|x|none|defects||teratology| Infections (rubella, CMV, Zika), drugs (thalidomide, isotretinoin, valproate, warfarin), alcohol, radiation, maternal diabetes.|If the mother feels well, an infection cannot harm her baby.
+prevent|Preventing birth defects|B|C|x|none|defects||teratogens| Folic acid, iodine, good glucose control, avoiding known teratogens.|Prevention can wait until the first pregnancy visit.” · “If a woman has diabetes, nothing can lower her baby’s risk of birth defects.
 @ E09.02
-prenatdx|Prenatal screening|B|C|x|none|defects||defecttypes| Ultrasound, maternal serum markers (AFP, hCG) and cell-free fetal DNA.|
-invasive|Amniocentesis and chorionic villus sampling|B|C|x|extra|defects||prenatdx| Sampling fluid or villi for chromosomes and genes; timing and risks.|
+prenatdx|Prenatal screening|B|C|x|none|defects||defecttypes| Ultrasound, maternal serum markers (AFP, hCG) and cell-free fetal DNA.|A positive screening test means that the baby has the condition.” · “The DNA that tells about the baby comes straight from the baby’s own body.
+invasive|Amniocentesis and chorionic villus sampling|B|C|x|extra|defects||prenatdx| Sampling fluid or villi for chromosomes and genes; timing and risks.|The smaller sample, from the placenta, takes longer to give a result.
 @ E09.03
-fetalther|Fetal therapy|C|C|d|none|defects||prenatdx| Treating the fetus: transfusion, medicines, surgery.|
+fetalther|Fetal therapy|C|C|d|none|defects||prenatdx| Treating the fetus: transfusion, medicines, surgery.|Surgery before birth is a cure with no risk.
 @ E10.01
 ossif|Two ways to make bone|A|S|c|meso|msk||somdiff| Intramembranous (straight from mesenchyme) vs endochondral (cartilage model first).|
 neurocran|Neurocranium|B|S A|x|multi|msk||ossif| Flat bones of the vault (membranous) and the cartilaginous skull base.|
@@ -278,46 +278,46 @@ fetcirc|Fetal circulation|A|S|c|multi|cv|57-266|veins,atrsept,aorticarch,cord| T
 birthcirc|Changes at birth and adult remnants|A|S A|c|multi|cv|266-266|fetcirc| Shunts close and leave ligaments (ligamentum arteriosum, round ligament of the liver) and the fossa ovalis.|The fetal shortcuts are sealed for good at the moment of birth.
 lymph|Lymphatic system|C|S|d|meso|cv||veins| Lymph sacs and ducts form beside the veins.|
 @ E14.01
-lungbud|Respiratory diverticulum|A|S G|c|endo|resp|22-28|gutparts| A ventral outpouching of the foregut; tracheoesophageal ridges fuse into the tracheoesophageal septum, separating it from the oesophagus.|
-tef|Tracheoesophageal fistula and oesophageal atresia|C|C|x|endo|defects||lungbud| Faulty separation joins trachea and oesophagus; fluid can't be swallowed (polyhydramnios).|
+lungbud|Respiratory diverticulum|A|S G|c|endo|resp|22-28|gutparts| A ventral outpouching of the foregut; tracheoesophageal ridges fuse into the tracheoesophageal septum, separating it from the oesophagus.|The lungs grow from the chest wall.” · “The lung bud grows from the back of the gut.
+tef|Tracheoesophageal fistula and oesophageal atresia|C|C|x|endo|defects||lungbud| Faulty separation joins trachea and oesophagus; fluid can't be swallowed (polyhydramnios).|A tracheo-oesophageal fistula is a hole in the oesophagus.” · “Too much amniotic fluid here means that the baby makes too much.
 @ E14.02
-larynx|Larynx|B|S|x|multi|resp|28-70|lungbud,arches| Endodermal lining; cartilages and muscles from arches 4 and 6 (vagus).|
+larynx|Larynx|B|S|x|multi|resp|28-70|lungbud,arches| Endodermal lining; cartilages and muscles from arches 4 and 6 (vagus).|The whole larynx comes from the endoderm of the lung bud.
 @ E14.03
-bronchi|Bronchi and lung branching|B|S|x|endo|resp|28-112|lungbud| Buds branch into main, lobar and segmental bronchi; splanchnic mesoderm gives cartilage and muscle.|
-pleura|Lungs and pleura|B|S|s|meso|resp||bronchi,pleurop| Lungs grow into the pericardioperitoneal canals, picking up visceral and parietal pleura.|
+bronchi|Bronchi and lung branching|B|S|x|endo|resp|28-112|lungbud| Buds branch into main, lobar and segmental bronchi; splanchnic mesoderm gives cartilage and muscle.|The left and right lungs are built the same.
+pleura|Lungs and pleura|B|S|s|meso|resp||bronchi,pleurop| Lungs grow into the pericardioperitoneal canals, picking up visceral and parietal pleura.|The pleura is one sheet that wraps the finished lung.
 @ E14.04
-lungstage|Lung maturation phases|A|T|c|endo|resp|35-266|bronchi| Pseudoglandular, canalicular, terminal sac, then alveolar (continuing after birth).|All alveoli form before birth.
-surfact|Surfactant and preterm breathing|B|C|x|endo|resp|168-266|lungstage| Type II alveolar cells make surfactant late in pregnancy; too little causes respiratory distress.|
-lungdef|Lung anomalies|C|C|s|endo|defects||bronchi| Lung hypoplasia, ectopic lobes.|
+lungstage|Lung maturation phases|A|T|c|endo|resp|35-266|bronchi| Pseudoglandular, canalicular, terminal sac, then alveolar (continuing after birth).|All alveoli form before birth.” · “The first breath is the baby's first breathing movement.
+surfact|Surfactant and preterm breathing|B|C|x|endo|resp|168-266|lungstage| Type II alveolar cells make surfactant late in pregnancy; too little causes respiratory distress.|Surfactant carries oxygen into the blood.
+lungdef|Lung anomalies|C|C|s|endo|defects||bronchi| Lung hypoplasia, ectopic lobes.|Any extra piece of lung is dangerous.
 @ E15.01
-gutdiv|Gut divisions and their arteries|A|S A|c|endo|gi|22-28|gutparts| Foregut–coeliac, midgut–superior mesenteric, hindgut–inferior mesenteric.|
+gutdiv|Gut divisions and their arteries|A|S A|c|endo|gi|22-28|gutparts| Foregut–coeliac, midgut–superior mesenteric, hindgut–inferior mesenteric.|The hindgut starts where the colon starts.
 @ E15.02
-gutreg|Molecular regionalisation of the gut|D|M|d|endo|gi||gutparts| Gradients and transcription factors give each gut region its identity.|
+gutreg|Molecular regionalisation of the gut|D|M|d|endo|gi||gutparts| Gradients and transcription factors give each gut region its identity.|The arteries of the gut decide what each region becomes.
 @ E15.03
-mesent|Dorsal and ventral mesenteries|A|S|c|meso|gi|28-35|serous| The gut hangs from a dorsal mesentery; a ventral one exists only near the stomach and liver.|
+mesent|Dorsal and ventral mesenteries|A|S|c|meso|gi|28-35|serous| The gut hangs from a dorsal mesentery; a ventral one exists only near the stomach and liver.|Each organ of the early gut hangs from its own separate sheet.
 @ E15.04
-oesoph|Oesophagus|B|S|s|endo|gi|28-56|lungbud| Lengthens as the heart and lungs descend.|
-stomach|Stomach rotation|A|F|c|endo|gi|28-49|gutdiv| Rotates 90° clockwise on its long axis and tilts, so the left vagus ends up in front.|
-omenta|Omenta and lesser sac|B|A|x|meso|gi|35-70|stomach,mesent| Greater omentum from dorsal mesogastrium; lesser sac behind the stomach, entered by the epiploic foramen; peritoneal ligaments link organs.|
-duoden|Duodenum|B|S|x|endo|gi|28-56|stomach| From the end of the foregut and start of the midgut; forms a C-loop; its lumen fills then reopens (atresia or stenosis if not: 'double bubble').|
-liver|Liver and gallbladder|A|S G|c|endo|gi|22-42|gutdiv,septtr| A liver bud grows into the septum transversum and forms the parenchyma; ventral mesentery forms the lesser omentum and falciform ligament.|
-pyloric|Pyloric stenosis|C|C|x|endo|defects||stomach| Thickened pyloric muscle causes forceful vomiting in young infants.|
+oesoph|Oesophagus|B|S|s|endo|gi|28-56|lungbud| Lengthens as the heart and lungs descend.|The stomach starts in its final place in the belly.
+stomach|Stomach rotation|A|F|c|endo|gi|28-49|gutdiv| Rotates 90° clockwise on its long axis and tilts, so the left vagus ends up in front.|The left vagus nerve stays on the stomach's left side.
+omenta|Omenta and lesser sac|B|A|x|meso|gi|35-70|stomach,mesent| Greater omentum from dorsal mesogastrium; lesser sac behind the stomach, entered by the epiploic foramen; peritoneal ligaments link organs.|The lesser sac is sealed off from the rest of the belly cavity.
+duoden|Duodenum|B|S|x|endo|gi|28-56|stomach| From the end of the foregut and start of the midgut; forms a C-loop; its lumen fills then reopens (atresia or stenosis if not: 'double bubble').|The whole duodenum comes from the foregut.
+liver|Liver and gallbladder|A|S G|c|endo|gi|22-42|gutdiv,septtr,mesent| A liver bud grows into the septum transversum and forms the parenchyma; ventral mesentery forms the lesser omentum and falciform ligament.|Liver cells come from the mesoderm of the septum transversum.
+pyloric|Pyloric stenosis|C|C|x|endo|defects||stomach| Thickened pyloric muscle causes forceful vomiting in young infants.|The baby vomits because the muscle at the stomach's outlet is too weak.
 spleen|Spleen|B|S|x|meso|gi|35-56|omenta| Forms from mesenchyme in the dorsal mesogastrium; accessory spleens are common.|The spleen is a gut (endoderm) organ.
 @ E15.05
-liverind|Molecular regulation of liver induction|D|M|d|endo|gi||liver,fgf| Signals from heart and septum transversum turn foregut endoderm into liver.|
-biliary|Biliary atresia and duct anomalies|C|C|s|endo|defects||liver| Bile ducts fail to open or are doubled.|
+liverind|Molecular regulation of liver induction|D|M|d|endo|gi||liver,fgf| Signals from heart and septum transversum turn foregut endoderm into liver.|The foregut starts the liver on its own.
+biliary|Biliary atresia and duct anomalies|C|C|s|endo|defects||liver| Bile ducts fail to open or are doubled.|In biliary atresia, the liver makes no bile.
 @ E15.06
-pancreas|Pancreas|A|S|c|endo|gi|28-49|duoden| Dorsal and ventral buds; the ventral bud swings behind and fuses; ducts join.|
-annular|Annular pancreas and pancreas divisum|C|C|x|endo|defects||pancreas| A ring of pancreas around the duodenum, or ducts that fail to join.|
+pancreas|Pancreas|A|S|c|endo|gi|28-49|duoden| Dorsal and ventral buds; the ventral bud swings behind and fuses; ducts join.|The pancreas grows from a single bud.
+annular|Annular pancreas and pancreas divisum|C|C|x|endo|defects||pancreas| A ring of pancreas around the duodenum, or ducts that fail to join.|In pancreas divisum, the two halves of the gland fail to join.
 @ E15.07
-herniation|Physiological umbilical herniation|A|F|c|endo|gi|42-70|gutdiv| The fast-growing midgut loop bulges into the cord in weeks 6–10, then returns.|Physiological herniation is an omphalocele.
-rotation|Midgut rotation|A|F|c|endo|gi|42-77|herniation| The loop turns 270° counterclockwise around the superior mesenteric artery.|
-fixation|Fixation and retroperitoneal parts|B|A|x|endo|gi|70-84|rotation| Some mesenteries fuse to the back wall, making parts secondarily retroperitoneal.|
-midgutdef|Midgut defects|C|C|x|endo|defects||rotation| Malrotation and volvulus, Meckel diverticulum, vitelline remnants, atresia.|
+herniation|Physiological umbilical herniation|A|F|c|endo|gi|42-70|gutdiv| The fast-growing midgut loop bulges into the cord in weeks 6–10, then returns.|Physiological herniation is an omphalocele.” · “Gut in the umbilical cord at week 8 after fertilization is a birth defect.
+rotation|Midgut rotation|A|F|c|endo|gi|42-77|herniation| The loop turns 270° counterclockwise around the superior mesenteric artery.|The transverse colon normally lies behind the duodenum.
+fixation|Fixation and retroperitoneal parts|B|A|x|endo|gi|70-84|rotation| Some mesenteries fuse to the back wall, making parts secondarily retroperitoneal.|The whole colon attaches to the back wall of the belly.
+midgutdef|Midgut defects|C|C|x|endo|defects||rotation| Malrotation and volvulus, Meckel diverticulum, vitelline remnants, atresia.|A Meckel diverticulum is a remnant of the allantois.
 @ E15.08
-cloaca|Cloaca division|A|S|c|endo|gi|28-49|gutdiv| The urorectal septum splits the cloaca into rectum and urogenital sinus.|
-analcanal|Anal canal: two origins|A|S A|c|multi|gi|49-63|cloaca| Upper part from endoderm, lower from ectoderm; vessels, nerves and lymph differ at the pectinate line.|
-hindgutdef|Hindgut defects|C|C|x|multi|defects||cloaca,crest| Anorectal malformations and fistulas; Hirschsprung disease (missing crest ganglia).|
+cloaca|Cloaca division|A|S|c|endo|gi|28-49|gutdiv| The urorectal septum splits the cloaca into rectum and urogenital sinus.|The back part of the cloaca forms the bladder.
+analcanal|Anal canal: two origins|A|S A|c|multi|gi|49-63|cloaca| Upper part from endoderm, lower from ectoderm; vessels, nerves and lymph differ at the pectinate line.|The whole anal canal comes from the gut tube.
+hindgutdef|Hindgut defects|C|C|x|multi|defects||cloaca,crest| Anorectal malformations and fistulas; Hirschsprung disease (missing crest ganglia).|In Hirschsprung disease, the bowel wall has no muscle.
 @ E16.00
 kidney3|Three kidney systems|A|S T|c|meso|uro|22-35|intermeso| Pronephros, mesonephros and metanephros appear in sequence; only the metanephros stays.|All three systems form the adult kidney together.
 @ E16.01

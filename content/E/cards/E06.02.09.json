@@ -1,0 +1,335 @@
+{
+ "spec": 1,
+ "id": "E06.02.09",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Capillary haemangiomas",
+ "tier": "C",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what a capillary haemangioma is and what trouble it can cause."
+ },
+ "body": {
+  "general": "What is the most common tumour of a baby's first year? It is the capillary haemangioma; tumour here just means a growth [f2]. It is not a bruise, but many tiny blood vessels, called capillaries, packed closely together [f1]. Langman's book gives about 1 in 10 births, often on the head or face [f3]. A focal one is kept to one spot [f4]. A diffuse one is spread over a wider area and causes more trouble: sores, scars or, around the lower jaw, a blocked airway [f4,f5]. IGF2, a growth signal, is high in haemangiomas [f6].",
+  "mbbs": "In a capillary haemangioma, capillaries are packed abnormally densely [f1]. It is the most common tumour of infancy [f2]. Langman gives about 10 % of births, often with the head and face involved [f3]. On the face it may be focal or diffuse [f4]. Diffuse ones cause more secondary problems: ulcers, scars and, around the lower jaw, a blocked airway [f5]. Insulin-like growth factor 2 (IGF2) is highly expressed in the growth and may drive its vessels [f6]. The role of VEGF, the signal behind normal new vessels, has not been settled [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A capillary haemangioma is a group of capillaries, the smallest blood vessels, packed more closely than normal.",
+   "cite": "E06.02 CC · R11 ch13 p399",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "It is the most common tumour of infancy. The word tumour here just means a growth.",
+   "cite": "E06.02 CC · R11 ch13 p399",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p442: among the most common in infants and children. In newborns the books name another tumour, the sacrococcygeal teratoma: E05.05.03"
+  },
+  {
+   "id": "f3",
+   "text": "Langman puts it at about 10 % of births, often on the head and face. It can occur anywhere.",
+   "cite": "E06.02 CC",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-039",
+   "note": "D-039 (e), option 1: the book's answer on the card, the newer counts in f9"
+  },
+  {
+   "id": "f4",
+   "text": "On the face, a haemangioma may be focal, kept to one spot, or diffuse, spread over a wider area.",
+   "cite": "E06.02 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Diffuse ones cause more trouble: open sores, scars and, around the lower jaw, a blocked airway.",
+   "cite": "E06.02 CC · R11 ch13 p401",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen shows one at the lower jaw that reached the airway"
+  },
+  {
+   "id": "f6",
+   "text": "IGF2, a growth signal, is high in these growths. It may be one thing that drives the extra vessels.",
+   "cite": "E06.02 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "VEGF is the signal that makes normal vessels form. Whether it plays a part here is not settled.",
+   "cite": "E06.02 CC, E06.02 MR",
+   "mark": "✔",
+   "where": "main",
+   "note": "VEGF in normal vessels: E06.02.07"
+  },
+  {
+   "id": "f8",
+   "text": "Most haemangiomas are benign, which means not a cancer. Most are small and shrink without treatment, though many leave a mark on the skin. A doctor should see some of them early, best by 1 month of age. Examples are those near the eyes, in the airway, with open sores, or large and on the face.",
+   "cite": "· R05uw",
+   "mark": "✚",
+   "where": "more",
+   "note": "Human, guideline of the American Academy of Pediatrics, abstract read. It calls them benign and names the liver too. Larsen p399 also says that most pose no danger. No treatment on this card"
+  },
+  {
+   "id": "f9",
+   "text": "⚑ Newer counts are lower (D-039). In one US study that followed 594 babies from birth, 4.5 % had one, mostly on the trunk. A guideline of 2019 says up to 5 % of babies. A review found that the older counts were weak.",
+   "cite": "E06.02 CC · R05s, R05r, R05uw",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-039",
+   "note": "R05s: 27 babies, so the places are a weak point"
+  },
+  {
+   "id": "f10",
+   "text": "Books count differently. Langman: about 10 % of births. Larsen: about 2.5 % of newborns, and up to 10 to 12 % of babies at 1 year. Moore gives no number.",
+   "cite": "E06.02 CC · R10 ch19 p442, R11 ch13 p399",
+   "mark": "✔",
+   "where": "more",
+   "note": "Moore p512 (App.) calls capillary angiomas quite common, also without a number"
+  },
+  {
+   "id": "f11",
+   "text": "Human study of 433 children: many haemangiomas do not show at birth. They grow fast in the first months, mostly before 5 months of age, and then slowly shrink.",
+   "cite": "· R05uv",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read"
+  },
+  {
+   "id": "f12",
+   "text": "Books use the name differently. Moore also calls a port-wine stain, a dark flat mark, a haemangioma. Larsen sets apart marks that are there at birth and grow in step with the child.",
+   "cite": "· R10 ch19 p442, R11 ch13 p399",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Larsen says that some haemangiomas are linked to changes in VEGFR2, a receptor for VEGF.",
+   "cite": "· R11 ch13 p399",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.angiogenesis"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "A capillary haemangioma is a bruise: blood that has leaked under the skin.",
+   "right": "It is a growth made of tiny blood vessels packed closely together.",
+   "cite": "E06.02 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "All capillary haemangiomas cause the same trouble.",
+   "right": "Diffuse ones, spread over a wider area, cause more trouble than focal ones, kept to one spot.",
+   "cite": "E06.02 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A baby has a capillary haemangioma on the arm. What is it made of?",
+   "options": [
+    "Blood that has leaked under the skin",
+    "Many tiny blood vessels, packed together",
+    "Skin cells with too much colour in them",
+    "Clear fluid that has collected in a pocket"
+   ],
+   "answer": 1,
+   "why": "It is a growth, and its vessels lie closer together than normal.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Two babies each have a haemangioma on the cheek. One is focal, the other is diffuse. What do you expect?",
+   "options": [
+    "More trouble from the focal one",
+    "More trouble from the diffuse one",
+    "The same trouble from both"
+   ],
+   "answer": 1,
+   "why": "A diffuse one is spread over a wider area.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A diffuse haemangioma lies around a baby's lower jaw. What trouble can it cause?",
+   "options": [
+    "It can block the airway",
+    "It can pass to other babies by touch",
+    "It can make the baby allergic to milk"
+   ],
+   "answer": 0,
+   "why": "Open sores and scars are other troubles of the diffuse kind.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which growth signal does Langman name as high in a capillary haemangioma?",
+   "a": "IGF2 [f6]."
+  },
+  {
+   "id": "r2",
+   "q": "What does it mean when a haemangioma is called diffuse?",
+   "a": "It is spread over a wider area [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "Which growth does Langman name as the most common tumour of a baby's first year?",
+   "a": "The capillary haemangioma [f2]."
+  }
+ ],
+ "shows_up": [
+  "E06.02.07"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB23 Ch 6 rest",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB23 Ch 6 rest G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole: every line of the card, both body levels, the Checks and the notes, against the cited pages of Langman, Moore and Larsen (text layer). Main terms of the wrong options word-searched in the three whole books. PubMed abstracts re-read: R05uw, R05uv, R05s, R05r. Not checked: full texts; the places in R05s beyond 'most on the trunk'; Remember prompts against E05.05.03, not in the copy I had."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB23 Ch 6 rest G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; re-read after the fixes and again after the freeze. Neighbour cards judged from their prompts only. Not checked: papers, page cites and the numbers under More (G-Sci). Wrong options of q1 and 'allergic to milk' in q3 judged by sense, not word-searched."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light, all three questions asked and answered in light and dark. Not opened: MBBS page in dark, General page. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. 'Too much colour' (q1 option) and 'dark flat mark' (More) describe the thing and are not cues. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §1 to §5 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB23 Ch 6 rest"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB23 Ch 6 rest G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB23 Ch 6 rest G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

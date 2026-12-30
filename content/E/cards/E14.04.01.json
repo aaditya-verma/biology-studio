@@ -1,0 +1,379 @@
+{
+ "spec": 1,
+ "id": "E14.04.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Four phases that ready the lung for air",
+ "tier": "A",
+ "objective": {
+  "verb": "order",
+  "text": "Order the four phases of lung maturation from gland-like tubes to alveoli."
+ },
+ "body": {
+  "general": "How does a growing lung get ready for air? First it looks like a gland: branching tubes, with no place for oxygen to enter the blood [f1]. Next the tubes branch into more, smaller canals, and more blood vessels grow [f2]. Then thin-walled sacs form, close to tiny blood vessels [f3]. Last come alveoli, the air sacs of the adult lung [f4]. Until birth the lungs are full of liquid, and the baby already makes breathing movements [f7,f8]. After birth the lungs grow mostly by adding alveoli: more, not bigger [f10].",
+  "mbbs": "Lung maturation has four phases, timed here from fertilization [f1,f2,f3,f4]. Pseudoglandular, weeks 5–16: tubes branch as far as terminal bronchioles, with no alveoli yet [f1]. Canalicular, weeks 16–26: respiratory bronchioles and alveolar ducts form, and the blood supply grows [f2]. Terminal sac, week 26 to birth: terminal sacs form in close contact with capillaries [f3]. Alveolar, month 8 to childhood: alveoli form, and their walls mature after birth [f4]. Type I alveolar cells line the sacs and thin out, forming the blood–air barrier with the capillaries [f5]. Type II alveolar cells appear at the end of month 6 and make surfactant, a film that lowers surface tension [f6]. Until birth the lungs are full of liquid [f7]. Fetal breathing movements stimulate lung growth [f8]. At birth most liquid is absorbed into blood and lymph capillaries [f9]. After birth the lungs grow mostly by adding alveoli: more, not bigger [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Pseudoglandular phase, weeks 5 to 16 after fertilization: the lung looks like a gland. Its tubes branch as far as the terminal bronchioles; it has no respiratory bronchioles or alveoli, so no gas exchange.",
+   "cite": "E14.04 Tbl 14.1 · R05ff",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05ff: weeks 5–17 after conception. Langman does not name its clock; read as after fertilization (D-030)"
+  },
+  {
+   "id": "f2",
+   "text": "Canalicular phase, weeks 16 to 26: the tubes divide into more, smaller canals. Respiratory bronchioles and alveolar ducts form, and the blood supply grows.",
+   "cite": "E14.04 Tbl 14.1",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05ff gives the same weeks after conception"
+  },
+  {
+   "id": "f3",
+   "text": "Terminal sac phase, week 26 to birth: thin-walled sacs form, in close contact with capillaries.",
+   "cite": "E14.04 Tbl 14.1",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05ff: saccular, weeks 24–38 after conception"
+  },
+  {
+   "id": "f4",
+   "text": "Alveolar phase, month 8 to childhood: alveoli form, and their walls mature after birth.",
+   "cite": "E14.04 Tbl 14.1",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05fk (human): alveoli in some at 32 and in all by 36 weeks of gestation; see the dossier §5"
+  },
+  {
+   "id": "f5",
+   "text": "Type I alveolar cells line the sacs and become thin. With the capillaries beside them they form the blood–air barrier.",
+   "cite": "E14.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Type II alveolar cells appear at the end of month 6 after fertilization and make surfactant, a film that lowers surface tension.",
+   "cite": "E14.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Until birth the lungs are full of liquid.",
+   "cite": "E14.04 · R05fv",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05fv, sheep-led review: the lung secretes much of it by pumping chloride"
+  },
+  {
+   "id": "f8",
+   "text": "Fetal breathing movements begin before birth. They draw in amniotic fluid, stimulate lung growth and train the breathing muscles.",
+   "cite": "E14.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "When breathing starts at birth, most of the lung liquid is quickly absorbed into blood and lymph capillaries.",
+   "cite": "E14.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05fv confirms rapid absorption in labour, not the route"
+  },
+  {
+   "id": "f10",
+   "text": "After birth the lungs grow mostly by adding alveoli: more, not bigger.",
+   "cite": "E14.04, E14.05 · R05fn",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-072",
+   "note": "D-072 (b), option 3 (owner, 14 Dec 2026): numbers in More only"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ The book's numbers (D-072): at birth, about one-sixth of the alveoli an adult has, and new ones for the first 10 years.",
+   "cite": "E14.04",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f12",
+   "text": "⚑ Newer evidence (D-072): about 150 million alveoli at birth, a third to a half of the adult number. New ones still form in the teens.",
+   "cite": "E14.04 · R05fl, R05fm, R05fn",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072",
+   "note": "R05fl: half of adult by its own estimate; a third against R05fm's mean of 480 million"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on alveoli too. Moore has half of the adult number at birth and new ones until about 8 years. Larsen has 5 to 20 % of the sacs formed before birth, and most of the rest by 2 years.",
+   "cite": "E14.04 · R10 ch10 p204, R11 ch11 p323, R11 ch11 p324",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the weeks. Moore’s text has 5–17, 16–25, 24 to late fetal life, then to 8 years. Larsen has 6–16, 16–28, 28–36, then 36 to term.",
+   "cite": "E14.04 Tbl 14.1 · R10 ch10 p201, R10 ch10 p204, R11 ch11 p322",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on lung liquid. Langman has the lungs full of liquid before birth. Moore has them about half filled at birth.",
+   "cite": "E14.04 · R10 ch10 p205",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "All alveoli form before birth.",
+   "right": "Many more form after birth, during childhood.",
+   "cite": "E14.04, E14.05 · R05fn",
+   "mark": "✔✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The first breath is the baby's first breathing movement.",
+   "right": "Breathing movements begin before birth.",
+   "cite": "E14.04 · R05ml",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "order",
+   "prompt": "Put the four phases of lung maturation in order.",
+   "options": [
+    "Gland-like branching tubes",
+    "Smaller canals and more blood vessels",
+    "Thin-walled sacs close to tiny blood vessels",
+    "Alveoli, the air sacs of the adult lung"
+   ],
+   "why": "Pseudoglandular, canalicular, terminal sac, alveolar: gland, canals, sacs, alveoli.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "How do the lungs mostly grow during childhood?",
+   "options": [
+    "The alveoli formed before birth only stretch",
+    "New alveoli form",
+    "New lobes form",
+    "New main bronchi form"
+   ],
+   "answer": 1,
+   "why": "More, not bigger: alveoli keep being added after birth.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "When does a baby first make breathing movements?",
+   "options": [
+    "With its first breath",
+    "As the cord is cut",
+    "Before birth",
+    "A day after birth"
+   ],
+   "answer": 2,
+   "why": "These early movements help the lungs to grow and train the breathing muscles.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "adult": "Type I cells become the thin lining of the adult alveoli [f5]; type II cells make their surfactant [f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What are the four phases of lung maturation, in order?",
+   "a": "Gland-like tubes (pseudoglandular), smaller canals (canalicular), thin sacs (terminal sac), alveoli (alveolar) [f1,f2,f3,f4]."
+  },
+  {
+   "id": "r2",
+   "q": "What fills the lungs before birth?",
+   "a": "Liquid [f7]."
+  },
+  {
+   "id": "r3",
+   "q": "How do the lungs mostly grow after birth?",
+   "a": "By adding alveoli: more, not bigger [f10]."
+  },
+  {
+   "id": "r4",
+   "q": "When do breathing movements begin?",
+   "a": "Before birth [f8]."
+  }
+ ],
+ "shows_up": [
+  "E14.04.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB8 Ch 14 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB8 Ch 14 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts, two (R05ff, R05fq) also searched in full text. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB8 Ch 14 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot light and dark, all columns, folds open; General shot light and dark, first column only; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches the six active up/down buttons and Check the order, so the order question needs no dragging. Wrong places show a cross and the right order is written out. All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: lower columns of the General shots, Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch14-respiratory.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

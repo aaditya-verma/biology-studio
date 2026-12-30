@@ -1,6 +1,6 @@
 # Research dossier — Ch 9 · Birth defects and prenatal diagnosis (for C-step cards + episodes)
 
-*(Purpose: cited, marked facts, the sensitive-period staging, misconceptions and clinical correlates for Ch 9 — the source cards draft from. Updated: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 · by Aaditya (headline rates, CVS limb defects, amniocentesis 15 weeks, radiation, alcohol–Shh, R05bw full text; ⚑ → D-090 a–c). Before: 21 Nov 2026 · Bio · Research · X1 Ch 09 · by Aaditya. Own words only; no book sentences, figures or tables (RULES §G). Pattern: `ch08-fetus-placenta.md`.)*
+*(Purpose: cited, marked facts, the sensitive-period staging, misconceptions and clinical correlates for Ch 9 — the source cards draft from. Updated: 30 Dec 2026 · Bio · Content · K2 cards commit (notes from the CB7 cards; the folic acid trial is R05t). Before: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 · by Aaditya (headline rates, CVS limb defects, amniocentesis 15 weeks, radiation, alcohol–Shh, R05bw full text; ⚑ → D-090 a–c). Before: 21 Nov 2026 · Bio · Research · X1 Ch 09 · by Aaditya. Own words only; no book sentences, figures or tables (RULES §G). Pattern: `ch08-fetus-placenta.md`.)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (More / Tier D only, "beyond Langman") · **≈** blocks final.
 
@@ -38,7 +38,7 @@ Ch 9 gives no new embryo days or sizes; what it gives is a **risk-against-time**
 - The **critical period for most structural defects therefore runs from fertilization through week 8**, not from week 3. `[E09.01]` **✔**
 
 ### E09.01.04 Preventing birth defects · AN79.5
-- **Folic acid before conception** lowers the rate of neural tube defects, and also reduces hyperthermia-related abnormalities. `[E09.01 CC · R05bs, R05bt]` **✔✔** (R05bs, randomised, 1,195 completed pregnancies in women with a previous affected pregnancy: 72 % fewer NTDs with folic acid, RR 0.28; the other seven vitamins did nothing. R05bt: after mandatory US fortification, reported spina bifida fell 31 % and anencephaly 16 %, and NTD-affected pregnancies fell from ~4,000 to ~3,000 a year)
+- **Folic acid before conception** lowers the rate of neural tube defects, and also reduces hyperthermia-related abnormalities. `[E09.01 CC · R05t, R05bt]` **✔✔** (R05t, randomised, 1,195 completed pregnancies in women with a previous affected pregnancy: 72 % fewer NTDs with folic acid, RR 0.28; the other seven vitamins did nothing. R05bt: after mandatory US fortification, reported spina bifida fell 31 % and anencephaly 16 %, and NTD-affected pregnancies fell from ~4,000 to ~3,000 a year)
 - **Iodised salt** removes the intellectual disability and bone deformity of cretinism. `[E09.01 CC]` **✔**
 - **Tight metabolic control before conception** in diabetes and in PKU lowers the defect rate towards the general-population rate. `[E09.01, E09.01 CC]` **✔**
 - **Avoiding alcohol at every stage** of pregnancy lowers the defect rate. `[E09.01 CC]` **✔**
@@ -70,7 +70,7 @@ Ch 9 gives no new embryo days or sizes; what it gives is a **risk-against-time**
 | **Alcohol** | FAS 2–9 / 1,000, FASD 24–48 / 1,000, FAS + ARND ~1 % `[E09.01]` | R05by 1.1–5.0 % conservative | ⚑ D-057 a |
 | **Maternal obesity** | NTD risk doubled; heart, omphalocele `[E09.01]` | R05bz OR 1.87 NTD, 2.24 spina bifida | ✔✔ · ✚ gastroschisis OR 0.17 |
 | **Pregestational diabetes** | 3–4×, up to 80 % `[E09.01]` | R05ca PR 1.79, type 2 driven | ⚑ D-057 c |
-| **Folic acid** | lowers NTDs `[E09.01 CC]` | R05bs RR 0.28 (randomised); R05bt fortification −31 % spina bifida, −16 % anencephaly | ✔✔ |
+| **Folic acid** | lowers NTDs `[E09.01 CC]` | R05t RR 0.28 (randomised); R05bt fortification −31 % spina bifida, −16 % anencephaly | ✔✔ |
 | **First-trimester + serum screening** | NT 11–14 wk + markers + age `[E09.02]` | R05bq FASTER detection rates | ✔✔ |
 | **cfDNA screening** | 5–50 % of plasma cfDNA; better than standard screening; still a screen `[E09.02]` | R05bo, R05bp accuracy; R05cc fetal fraction median 13.7 %, lower in T18/T13 | ✔✔ (performance) · ✚ (fraction) |
 | **Amniocentesis / CVS loss risk** | 1 in 300–500, maybe less; CVS approaches it `[E09.02]` | R05bl, R05bm: 0.30 % / 0.20 %, near zero in same-risk comparisons; R05bn twins | ✔✔ |
@@ -155,3 +155,13 @@ Two clocks run at once and the chapter switches between them without saying so; 
 - [x] **X2a — R05bw full text** read from PMC: the registry counts structural defects in completed pregnancies and excludes pregnancy loss on its own and non-structural findings (detail in §5 b and in the R05bw registry row). **D-057 b is decided** (option 2, §5).
 - [ ] **New (X2a):** a **guideline** source (FOGSI / ACOG / RCOG) for "amniocentesis is offered from 15 weeks" — the trials establish that early amniocentesis is worse, not where the line is drawn · **read the R05lr full text** if the 10-week boundary is to be taught as more than ✚.
 - [ ] Left for later: **Chernobyl** — no Tier 1 abstract retrieved that states a rise in birth defects in one line; the studies that come up disagree with each other, so the book's "a rise is also reported" is left as the book's own hedge at ✔ and **no ⚑ is raised** (B7 needs a clear Tier 1 disagreement, and "studies disagree" is not one). Worth one more pass by a chat that can read full texts · the **15 %** minor-anomaly prevalence (needs a population study that reports it; R05lp reports the predictive step, not the prevalence) · CC0/CC BY/PD screening images for the § Media ledger (a media step, not research)
+
+## Notes from the cards · CB7, 30 Dec 2026
+- **R05bs does not exist.** The dossier cites it for the folic acid trial; the registry burnt that id. The right one is **R05t** (the card uses it).
+- **§6 no. 14 (insulin):** Larsen p116 and p92 implicate insulin in animals, so no Check may mark it wrong.
+- **§6 no. 8 (ethnic groups):** R05ln says that prevalence varied by race and ethnicity. The dossier's own §4 has this. See D-184.
+- **§3, Hiroshima figures:** the R05lu abstract holds nothing on miscarriage or infant death. The card cites Langman only and keeps your ⚑ D-090 (b); G-Sci would have marked it ✔.
+- **§2, thalidomide window (days 20–36):** not in Langman, so the card has it as ✚, not ✔✔.
+- **§5 (b), Zika:** the registry also counted other effects on the nervous system, not only structural defects.
+- **Shipped card E06.00.01** (q2, f6) says that harm before week 3 usually ends the pregnancy. That is close to Moore. Langman's Ch 9 is more careful (p129, p131). No clash today, but worth a look when Ch 6 is next opened.
+- **SSRIs (D-030 c)** are not on E09.01.03; the card was full.

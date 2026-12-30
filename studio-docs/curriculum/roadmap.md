@@ -118,13 +118,13 @@ Cards E00.01.01–06 (C1, first batch). No episode; every episode links back to 
 | S6E04 | Lung maturation phases | ★E14.04.01, ★E14.04.02 | — |
 | S6E05 | Gut divisions and their arteries | ★E15.01.01 | E06.03.02 |
 | S6E06 | Stomach rotation | ★E15.04.02, E15.04.04, ★E15.04.05, E15.04.03 | E07.04.01 |
-| S6E07 | Spleen | ★E15.04.07, E15.04.06 | — |
+| S6E07 | Spleen | E15.04.07, E15.04.06, ★E15.03.01 | E07.03.01 |
 | S6E08 | Pancreas | ★E15.06.01, E15.06.02 | — |
-| S6E09 | Physiological umbilical herniation | ★E15.07.01, ★E15.07.02, E15.07.03, E15.07.04, ★E15.03.01 | E07.03.01 |
+| S6E09 | Physiological umbilical herniation | ★E15.07.01, ★E15.07.02, E15.07.03, E15.07.04 | — |
 | S6E10 | Cloaca division | ★E15.08.01, ★E15.08.02, E15.08.03 | E06.01.04 |
 | S6E11 | Recap — connect the dots (E14, E15) | review of the season's ★ cards | — |
 
-*Order note:* these cards meet a prerequisite taught later in the season — the episode gives a 1-line preview: E15.04.03←E15.03.01
+*Order note:* these cards meet a prerequisite taught later in the season — the episode gives a 1-line preview: E15.04.05←E15.03.01, E15.04.03←E15.03.01
 
 
 ## Wave 4 · Systems II — urogenital, head & neck, senses

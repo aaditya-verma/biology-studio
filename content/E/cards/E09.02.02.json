@@ -1,0 +1,411 @@
+{
+ "spec": 1,
+ "id": "E09.02.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Amniocentesis and chorionic villus sampling",
+ "tier": "B",
+ "objective": {
+  "verb": "compare",
+  "text": "Compare amniocentesis with chorionic villus sampling."
+ },
+ "body": {
+  "general": "How can doctors check a baby’s chromosomes, which carry its genes? In amniocentesis, a needle draws off fluid from around the baby [f1]. The baby’s cells in it divide slowly, so results take 1 to 2 weeks [f3]. In chorionic villus sampling (CVS), a small piece of the placenta, which feeds the baby, is taken [f5]. It gives many cells, so growing them takes 2 to 3 days [f6]. Both tests carry a small risk of losing the pregnancy [f8,f9]. So they are kept for pregnancies where a problem in the baby is more likely [f12].",
+  "mbbs": "In amniocentesis, 20–30 mL of amniotic fluid is drawn through the abdominal wall under ultrasound [f1]. The fluid is tested for alpha-fetoprotein (AFP), and fetal cells are cultured for karyotyping [f2]. These cells divide slowly, so results take 1 to 2 weeks [f3]. Amniocentesis is not usually done before about 14 weeks, counted from the last period, because earlier sampling loses more pregnancies and causes more club foot [f4]. Chorionic villus sampling (CVS) takes 5–30 mg of villus tissue through the abdomen or vagina [f5]. Culture takes only 2 to 3 days, because there are many cells [f6]. Direct analysis is less reliable, as normal placenta often has chromosome errors [f7]. The added risk of loss is small, and similar for both [f8,f9]. CVS has been linked to limb reduction defects [f10]. Cordocentesis samples fetal blood from the umbilical cord [f11]. All three are reserved for high-risk pregnancies [f12]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "In amniocentesis, a needle goes through the mother’s belly into the sac around the baby. Ultrasound guides it. It draws off 20 to 30 mL of the fluid.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The fluid is tested for substances such as AFP, a protein from the baby’s liver. The baby’s cells in it are grown, and their chromosomes are checked.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "These cells divide slowly, so results take 1 to 2 weeks.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Amniocentesis is not usually done before about 14 weeks, counted from the last period, because earlier sampling loses more pregnancies and causes more club foot.",
+   "cite": "E09.02 · R05lt",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-090",
+   "note": "D-090 (c), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f5",
+   "text": "In chorionic villus sampling (CVS), a needle takes 5 to 30 mg of tissue from the placenta. It goes in through the belly or the vagina.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The placenta sample gives many cells, so growing them takes only 2 to 3 days. The result comes sooner than with amniocentesis.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The cells can be read at once, but a normal placenta often has chromosome errors. So cells from the core of the sample are grown first.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The added risk of losing the pregnancy after amniocentesis is small. Langman gives 1 in 300 to 1 in 500, or even less.",
+   "cite": "E09.02 · R05bl",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "With skilled staff, the risk after CVS is close to that of amniocentesis.",
+   "cite": "E09.02 · R05bl",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "CVS has been linked to limbs that lack a part, above all fingers and toes.",
+   "cite": "E09.02 · R05lq",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "In cordocentesis, a needle takes the baby’s blood from the umbilical cord. It gives fast chromosome results and shows blood diseases. The risk of loss is slightly higher than with amniocentesis.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "These tests are kept for pregnancies at higher risk. The mother may be 35 or older, or have an illness such as diabetes. There may be a genetic problem in the family, or an abnormal scan or blood test.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "Langman gives another reason to wait until 14 weeks of pregnancy: before then there is too little fluid to take safely. In a trial, sampling at 11 to 12 weeks was compared with 15 to 16 weeks. Loss was 7.6 against 5.9 in 100, and club foot 1.3 against 0.1 in 100.",
+   "cite": "E09.02 · R05lt",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-090"
+  },
+  {
+   "id": "f14",
+   "text": "The earlier the CVS, the more severe the limb defect, in a study of 75 affected babies. In an Italian study, limb defects followed 2.9 in 1,000 samplings at week 9 of pregnancy and 1.0 in 1,000 at week 10. Its authors warn that their data were poor.",
+   "cite": "· R05lq, R05lr",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on timing, counted in weeks of pregnancy. For amniocentesis, Moore gives weeks 15 to 18 and Larsen weeks 14 to 16. Both give weeks 10 to 12 for CVS; Langman gives none.",
+   "cite": "E09.02 · R10 ch6 p100, R10 ch6 p101, R11 ch6 p184, R11 ch6 p185",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on loss after CVS. Langman’s chapter puts it close to amniocentesis; its answer section says about 1 in 100, twice as high. Moore gives 0.5 to 1 in 100, slightly more than after amniocentesis. Pooled studies put the added risk at 0.3 in 100 for amniocentesis and 0.2 for CVS.",
+   "cite": "E09.02 · R05bl, R10 ch6 p101",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on limb defects after CVS. Langman says that there are signs of a higher risk. Moore calls the reports conflicting.",
+   "cite": "E09.02 · R10 ch6 p101",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "Larsen says that 1 to 2 in 100 CVS results are unclear, because cells differ within the sample. Amniocentesis then has to confirm them.",
+   "cite": "· R11 ch6 p185",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f19",
+   "text": "Books differ on two more points. As a reason for testing, Langman lists a mother’s age of 35 or more, and Moore 38 or more. Langman says that cord blood can be sampled in week 14 of pregnancy; Moore says after week 18.",
+   "cite": "E09.02 · R10 ch6 p100, R10 ch6 p103",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.amniocentesis"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The smaller sample, from the placenta, takes longer to give a result.",
+   "right": "It holds many cells, so it gives a result sooner than the fluid does.",
+   "cite": "E09.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What is taken from the womb in chorionic villus sampling?",
+   "options": [
+    "Fluid from around the baby",
+    "A small piece of the placenta",
+    "Blood from the umbilical cord",
+    "A small piece of the baby’s skin"
+   ],
+   "answer": 1,
+   "why": "The villi are part of it.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Fluid from around the baby and a piece of the placenta are taken today. Cells from each are grown. Which gives a chromosome result first?",
+   "options": [
+    "The fluid",
+    "The placenta",
+    "Both on the same day"
+   ],
+   "answer": 1,
+   "why": "A small sample can still hold plenty of cells.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Why do results take 1 to 2 weeks after amniocentesis?",
+   "options": [
+    "The baby’s cells divide slowly",
+    "The fluid has to be frozen first",
+    "The mother’s blood is tested first",
+    "The test has to be done twice"
+   ],
+   "answer": 0,
+   "why": "They have to be grown until there are enough to study.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What does amniocentesis take from the womb?",
+   "a": "Fluid from around the baby, with some of the baby’s cells in it [f1,f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What does chorionic villus sampling (CVS) take?",
+   "a": "A small piece of the placenta [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "Why does chorionic villus sampling (CVS) give a result sooner than amniocentesis?",
+   "a": "Its sample holds many cells, so they need only 2 to 3 days to grow [f6]."
+  },
+  {
+   "id": "r4",
+   "q": "Which pregnancies are amniocentesis and chorionic villus sampling (CVS) kept for?",
+   "a": "Those where a problem in the baby is more likely [f12]."
+  }
+ ],
+ "shows_up": [
+  "E02.02.04",
+  "E08.04.01",
+  "E08.07.01",
+  "E12.02.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB7 Ch 9 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f18 is clear and gives the reason. It does not touch speed, so q2, m1, r3 (placenta sample gives a result first) still hold. Opened: Larsen p185 (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb7: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "f18: opened Larsen p185: 1 to 2 % unclear through mosaicism, amniocentesis to confirm. Langman p142 only says that normal placenta often has chromosome errors (f7); no figure and no such confirmation step. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light and dark, the first two columns of the General page in light and dark, every question in both themes. Long title, More lines and the two-line map label wrap cleanly. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch09-birth-defects-prenatal-dx.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f18: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

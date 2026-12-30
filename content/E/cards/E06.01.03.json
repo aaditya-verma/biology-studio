@@ -65,6 +65,13 @@
    "cite": "E06.01 CC, E06.06 · R05t, R05u",
    "mark": "✔✔",
    "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Books differ by a day or two on when the two ends close. Langman has days 25 and 28. Moore has about days 25 and 27, Larsen days 24 and 26. The order is the same.",
+   "cite": "E06.01 · R10 ch17 p381, R11 ch4 p107",
+   "mark": "✔",
+   "where": "more"
   }
  ],
  "terms": {
@@ -223,8 +230,8 @@
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Learning designer",
-   "agent": "GAN G-Learn reviewer agent",
-   "date": "26 Dec 2026",
+   "agent": "K2 G-Learn reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "objective": true,
     "checks": true,
@@ -248,14 +255,14 @@
     "r3": "ok",
     "shows_up": "ok"
    },
-   "notes": "Round 2: the right answer no longer stands out by length; the mix-up (m1) is still tested. E06.01.03 q3 option 1 is the owner's wording."
+   "notes": "f8 (new, under More): clear, short sentences, ends on the point that matters (the order is the same); no Check or Remember answer needs it, and no q2 option is one of the other books' days. Diffed against the earlier passed text by script: only the logged lines differ. Read the whole card (body, facts, mix-ups, Checks, Remember, Clinical). Counted words per level and per sentence: within budget, no sentence over 25 words. Lines not changed also rest on the earlier G-Learn review. Not checked: marks and cites (G-Sci), glossary wording, titles of the shows_up cards. Also opened Moore p381 and Larsen p107: their days are as f8 says; Langman's page not opened."
   },
   "G-Sci": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "Research librarian",
-   "agent": "GAN G-Sci reviewer agent",
-   "date": "26 Dec 2026",
+   "agent": "K2 G-Sci reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "cited": true,
     "sections": true,
@@ -286,6 +293,7 @@
     "f5": "ok",
     "f6": "ok",
     "f7": "ok",
+    "f8": "ok",
     "m1": "ok",
     "m2": "ok",
     "adult": "ok",
@@ -294,14 +302,14 @@
     "r2": "ok",
     "r3": "ok"
    },
-   "notes": "Every option of the reworded question opened in Langman 14e, Moore 10e and Larsen 4e: no wrong option is any book's account; the answer holds in all three. f11 (E06.01.04) checked on the page; its word \"some\" removed."
+   "notes": "Opened Langman p75–76, Moore p381 and Table 5-1 on p76, Larsen p107. f8: every day matches its book. Moore's table agrees with its text: caudal neuropore closing at 26–27 days, closed at 28–30. All other lines are identical to the last passed text (my own diff); for them I rest on the earlier G-Sci review and did not reopen their pages. I read the whole card for contradictions and found none."
   },
   "G-A11y": {
    "result": "pass",
    "by": "Fresh-eyes reviewer",
    "role": "QA & accessibility",
-   "agent": "GAN G-A11y reviewer agent",
-   "date": "26 Dec 2026",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
    "checklist": {
     "alt": true,
     "input": true,
@@ -309,7 +317,7 @@
     "text125": true
    },
    "lines": {},
-   "notes": "Round 2: each option is one line at 125 % on a phone."
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light, every Check question asked and answered in light and dark; whole JSON read. Not looked at: General shots, MBBS dark. q1 (order) has up and down buttons, worked by keyboard in report.txt. q4 (label) was seen only before an answer, in both themes; judged from src/js/18-learn.js: one native select per pin with the text \"Pin 1 is\", then a Check the labels button, tick or cross plus hidden Right / Wrong words, and the right names listed in the feedback. Its alt text names what each pin points at by shape and place, no colour. q5 (rotate) has no shot: from the JSON and the code it has an alt text, a words-only way (four text options) and buttons. f8 (days on which the two ends close) reads as a \"Books differ\" line under More and wraps clean. No live device or screen reader was used."
   }
  },
  "log": [
@@ -498,6 +506,31 @@
     "New picture questions: label the two openings (question 4), turn the embryo to a view (question 5).",
     "The card now has a 3D model to turn and check; it had none when you reviewed it."
    ]
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f8 added under More: books differ on the closing days (owner, LEC1.q4 = yes). Earlier results cleared (G-Learn pass, G-Sci pass, G-A11y pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
   }
  ],
  "scene": {

@@ -1,0 +1,349 @@
+{
+ "spec": 1,
+ "id": "E08.04.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Hormones from the placenta",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what the hormones of the placenta do in pregnancy."
+ },
+ "body": {
+  "general": "Passing food and oxygen to the baby is one big job of the placenta [f1]. What else does it do? It makes hormones, messengers that travel in the blood [f1]. Early on, the hormone hCG keeps the corpus luteum, a gland in the ovary, working [f3]. Pregnancy tests look for hCG [f4]. Later the placenta itself makes enough progesterone, the hormone that keeps the pregnancy going [f5]. Other hormones, the estrogens, make the uterus and the milk glands grow [f7]. Somatomammotropin lets the baby use the sugar in the mother's blood first [f8].",
+  "mbbs": "Besides exchange, the placenta makes hormones, in all probability all of them in the syncytiotrophoblast [f1,f2]. Early in pregnancy, human chorionic gonadotropin (hCG) maintains the corpus luteum [f3]. It passes into the urine, where pregnancy tests find it [f4]. Later the placenta makes enough progesterone to maintain the pregnancy without the corpus luteum [f5]. Its estrogens, mainly estriol, keep rising almost to the end of pregnancy [f6]. They make the uterus and the mammary glands grow [f7]. Somatomammotropin (placental lactogen, hPL) resembles growth hormone [f8]. It lets the fetus have maternal glucose first and shifts the mother slightly toward diabetes [f8,f9]. It also helps the breasts get ready to make milk [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The placenta has two main jobs. It passes substances between mother and baby, and it makes hormones. Hormones are messengers that travel in the blood.",
+   "cite": "E08.04 · R11 ch6 p167",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman p117. Its own Summary (p126, E08.10) lists five functions, and Moore p109 and p114 list more. The number of jobs is never tested. The last sentence is a definition"
+  },
+  {
+   "id": "f2",
+   "text": "Very probably, all hormones of the placenta come from its syncytium, the merged outer layer of the villi.",
+   "cite": "E08.04 · R10 ch7 p117",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman says it as a probability; Moore as a fact"
+  },
+  {
+   "id": "f3",
+   "text": "Early in pregnancy, hCG from the placenta keeps the corpus luteum going. The corpus luteum is a gland in the ovary.",
+   "cite": "E03.01, E08.04 · R10 ch3 p40, R10 ch7 p117, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "hCG = human chorionic gonadotropin. How long: f13"
+  },
+  {
+   "id": "f4",
+   "text": "hCG passes into the mother's urine. In early pregnancy, finding it there is a sign that she is pregnant.",
+   "cite": "E08.04 · R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "A mole makes hCG too: E04.04.05"
+  },
+  {
+   "id": "f5",
+   "text": "Later the placenta makes enough progesterone to keep the pregnancy going without the corpus luteum.",
+   "cite": "E08.04 · R05ba, R05vf",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-044",
+   "note": "D-044 (a), option 1 (owner, 14 Dec 2026): book answer. No date, as on E03.01.03 (DSK.q-C4BLUT; asked again as DSK.q-CB25LUT). Never tested"
+  },
+  {
+   "id": "f6",
+   "text": "The placenta makes more and more estrogens, almost to the end of pregnancy. The main one is estriol.",
+   "cite": "E08.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The high level of estrogens makes the uterus and the milk glands grow.",
+   "cite": "E08.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The placenta also makes somatomammotropin, a hormone much like growth hormone. It lets the baby use the sugar (glucose) in the mother's blood first.",
+   "cite": "E08.04 · R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "Old name: placental lactogen (hPL). Larsen: the mother burns more fat, which spares sugar for the baby; it does not have the likeness to growth hormone"
+  },
+  {
+   "id": "f9",
+   "text": "Somatomammotropin also pushes the mother's body a little toward diabetes.",
+   "cite": "E08.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: somewhat diabetogenic. This does not mean that she gets diabetes"
+  },
+  {
+   "id": "f10",
+   "text": "Somatomammotropin helps the breasts get ready to make milk.",
+   "cite": "E08.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on when the placenta can do without the corpus luteum. Langman has the end of month 4 in two chapters, but about the start of month 4 in its answers to the problems. Moore says that the ovaries can be removed after the first three months, but has the corpus luteum active for 20 weeks. Larsen has week 11, or 11 to 12 weeks.",
+   "cite": "E08.04, E03.01, E03.08 · R10 ch7 p117, R10 ch2 p23, R11 ch6 p179, R11 ch1 p44",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman p117–118, p37, p380 (Appendix, answer 1 to Ch 3). Larsen p44 counts weeks of the embryo's development; the clock is not stated on the other pages"
+  },
+  {
+   "id": "f12",
+   "text": "⚑ Newer evidence (D-044): a human study of 2020 followed 88 pregnancies that began without a corpus luteum. Progesterone from the placenta rose clearly from about week 7 of pregnancy. The study shows when the rise begins, not when it is enough.",
+   "cite": "E08.04 · R05vf",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-044",
+   "note": "Abstract read. Pregnancies after transfer of frozen embryos; the women took another progestogen as support. 'Gestational week', so taken as counted from the last period"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on hCG. Langman and Larsen have the placenta make it in the first 2 months, but both also use it in later blood tests. Larsen has it highest at about week 14, and still acting on the baby's testes in weeks 14 to 18. Moore has it from week 2, highest by week 8, then falling; another chapter has the highest amounts in weeks 8 to 12.",
+   "cite": "E04.04 CC, E08.04, E09.02 · R10 ch7 p117, R10 ch12 p262, R11 ch6 p179, R11 ch6 p182, R11 ch15 p510",
+   "mark": "✔",
+   "where": "more",
+   "note": "Moore does not state the clock; Larsen p182 and p510 say weeks of gestation. Langman p142: marker in the second trimester"
+  },
+  {
+   "id": "f14",
+   "text": "Moore and Larsen name other hormones of the placenta as well, such as chorionic thyrotropin and chorionic corticotropin.",
+   "cite": "· R10 ch7 p117, R11 ch6 p179",
+   "mark": null,
+   "where": "more",
+   "note": "The names point to the thyroid and the adrenal gland; the books do not say what they do"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.syncytiotrophoblast"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The hormone hCG is only a sign of pregnancy. It does nothing.",
+   "right": "It has work to do. Early in pregnancy it keeps the corpus luteum, a gland in the ovary, working.",
+   "cite": "E03.01, E08.04",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The hormones of the placenta act on the baby alone.",
+   "right": "They change the mother's body too. Estrogens, for example, make her uterus and her milk glands grow.",
+   "cite": "E08.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What do the estrogens of the placenta do?",
+   "options": [
+    "They act on the baby alone",
+    "They keep the uterus small",
+    "They make the uterus grow",
+    "They stop the milk glands from growing"
+   ],
+   "answer": 2,
+   "why": "They act on the mother's body: her milk glands grow as well.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which of these is true of the hormone hCG early in pregnancy?",
+   "options": [
+    "It is only a sign of pregnancy",
+    "It keeps a gland in the ovary working",
+    "It starts a new period",
+    "It carries oxygen to the baby"
+   ],
+   "answer": 1,
+   "why": "Pregnancy tests look for hCG, but it also has work to do.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The hormone somatomammotropin changes how the sugar in the mother's blood is shared. Who comes first?",
+   "options": [
+    "The mother",
+    "The baby",
+    "Neither: both get the same"
+   ],
+   "answer": 1,
+   "why": "The mother's body leaves more of the sugar for the baby to use.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which hormone from the placenta lets the baby use the sugar in the mother's blood first?",
+   "a": "Somatomammotropin [f8]."
+  },
+  {
+   "id": "r2",
+   "q": "Which hormones from the placenta make the uterus and the milk glands grow?",
+   "a": "Its estrogens [f7]."
+  }
+ ],
+ "clinical": "Pregnancy tests can find hCG in the mother's urine [f4].",
+ "shows_up": [
+  "E03.01.03",
+  "E04.04.05",
+  "E08.04.02",
+  "E21.05.01",
+  "E08.09.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB25 Ch 8 placenta",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB25 Ch 8 G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok"
+   },
+   "notes": "Read whole in round 2, new to the card: every body sentence, fact, note, misconception, clinical line, why and Remember answer against the cited pages of Langman, Moore and Larsen (OCR text layer). Changed lines re-read after the fixes; card compared with the frozen copy before stamping. Wrong options searched by topic in the three whole books, plain ones judged by reading. PubMed abstracts read: R05ba, R05vf, not their full texts. f5 is the book answer without a date (D-044 a). Not checked by me: book figures, licences (round 1 did them)."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB25 Ch 8 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; every changed line and the Checks in order re-read after the fixes (not blind again), and the content compared with the frozen copy before stamping. My wording, proposed in round 2 and taken over: q1 why, q2 prompt. On that wording I am not fresh eyes for the teaching. Remember prompts compared with every prompt of the neighbour cards in the brief; the other repo cards and handoff drafts by topic-word search only. No adult line, none needed. Not checked: the science, marks, page cites, licences and the lines under More (G-Sci); whole-book word search of the wrong options; the card or the deck on screen."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light and dark, first two columns (body, Clinical link, Don't confuse, Remember) of General in light and dark, every Check question asked and answered in light and dark; whole JSON read. No picture or 3D on the card (Try it says Coming soon), so nothing needs an alternative. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. Long lines f11 and f13 under More wrap clean, contrast reads well. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB25 Ch 8 placenta"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB25 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB25 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

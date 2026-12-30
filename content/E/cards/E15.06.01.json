@@ -1,0 +1,406 @@
+{
+ "spec": 1,
+ "id": "E15.06.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the pancreas forms",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the pancreas forms."
+ },
+ "body": {
+  "general": "What makes your insulin? The pancreas, which grows from two buds of the duodenum, the first part of the small bowel [f1,f11]. The dorsal bud is at the back [f2]. The ventral bud is near the bile duct, at the front [f2]. As the duodenum turns, the ventral bud swings round behind it [f3]. The buds then fuse, and their ducts (drainage tubes) usually join [f5,f8]. The ventral bud forms the uncinate process, a small hook of the gland [f6]. The pancreas has islets (groups of hormone cells) and insulin from about month 3 after fertilization [f11].",
+  "mbbs": "The pancreas forms from a dorsal and a ventral bud of the duodenum's endoderm [f1]. The dorsal bud grows into the dorsal mesentery; the ventral bud lies close to the bile duct [f2]. As the duodenum turns right into a C, the ventral bud moves round behind it [f3]. It settles below and behind the dorsal bud, and the two fuse [f4,f5]. The ventral bud gives rise to the uncinate process and the lower head; the dorsal bud makes the rest [f6,f7]. The buds' ducts usually join into one main duct [f8]. At the major papilla, it opens into the duodenum together with the bile duct [f9]. A leftover piece of the dorsal duct closes or stays as an accessory duct [f10]. The pancreas has islets and insulin from about month 3 after fertilization [f11]. Visceral mesoderm around the buds forms the connective tissue [f12]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The pancreas grows from two buds of the duodenum's endoderm: a dorsal bud and a ventral bud.",
+   "cite": "E15.06, E15.09 · R05gm, R10 ch11 p219, R11 ch14 p450",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gm: both buds seen in human embryos at CS15"
+  },
+  {
+   "id": "f2",
+   "text": "The dorsal bud grows into the dorsal mesentery, at the back. The ventral bud lies close to the bile duct, at the front.",
+   "cite": "E15.06 · R10 ch11 p219, R11 ch14 p450",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "As the duodenum turns right and bends into a C, the ventral bud moves round behind it, along with the opening of the bile duct.",
+   "cite": "E15.06 · R10 ch11 p219, R11 ch14 p451",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: the move only, not the turn of the duodenum"
+  },
+  {
+   "id": "f4",
+   "text": "The ventral bud comes to lie just below and behind the dorsal bud.",
+   "cite": "E15.06 · R10 ch11 p219",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: behind it"
+  },
+  {
+   "id": "f5",
+   "text": "The two buds then fuse into one gland.",
+   "cite": "E15.06, E15.09 · R05gm, R10 ch11 p219, R11 ch14 p451",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gm: the buds begin to merge at CS17"
+  },
+  {
+   "id": "f6",
+   "text": "The ventral bud forms the uncinate process, a small hook of the gland at the lower end of the head.",
+   "cite": "E15.06 · R05gm, R10 ch11 p219, R11 ch14 p451",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The ventral bud also forms the lower part of the head. The dorsal bud forms the rest of the pancreas.",
+   "cite": "E15.06 · R05gm",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gm: upper front of the head from the dorsal bud, the rest of the head from the ventral bud. Moore and Larsen differ (f15)"
+  },
+  {
+   "id": "f8",
+   "text": "When the buds fuse, their ducts usually join. The main duct is made of the whole ventral duct and the far part of the dorsal duct.",
+   "cite": "E15.06 · R10 ch11 p219",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: the ducts join, but the main duct is the ventral one (f16)"
+  },
+  {
+   "id": "f9",
+   "text": "At the major papilla, the main duct opens into the duodenum together with the bile duct.",
+   "cite": "E15.06 · R10 ch11 p220, R11 ch14 p451",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p220 draws the shared opening; p214 names the major papilla"
+  },
+  {
+   "id": "f10",
+   "text": "The near part of the dorsal duct closes, or stays as a small accessory duct with its own opening, the minor papilla.",
+   "cite": "E15.06 · R10 ch11 p219, R11 ch14 p451",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "The pancreas has islets and insulin from about month 3 after fertilization.",
+   "cite": "E15.06 · R05go",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f12",
+   "text": "Visceral mesoderm around the buds forms the connective tissue of the pancreas.",
+   "cite": "E15.06 · R10 ch11 p219",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "⚑ Counted from fertilization, Langman has islets in month 3 but insulin secretion only from about month 5. Moore has insulin secretion from week 10.",
+   "cite": "E15.06 · R10 ch11 p219",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f14",
+   "text": "⚑ In human tissue, islets held insulin and three other hormones at 12–13 weeks after conception. The study found the hormones in the cells; it did not measure secretion.",
+   "cite": "E15.06 · R05go",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on the ventral bud's share. Langman: the uncinate process and lower head. Moore: part of the head, with the uncinate process; its summary says most of the head. Larsen: the uncinate process only.",
+   "cite": "E15.06 · R10 ch11 p219, R10 ch11 p237, R11 ch14 p451",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on the main duct. Langman and Moore build it from both buds' ducts. Larsen says that the ventral duct alone becomes the main duct.",
+   "cite": "E15.06 · R10 ch11 p219, R11 ch14 p451",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on when the buds fuse. Langman draws them in close contact in week 6 after fertilization and fused later. Larsen has them fuse late in week 6.",
+   "cite": "E15.06 · R11 ch14 p451",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.dorsal-mesentery",
+   "E.t.endoderm",
+   "E.t.foregut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The pancreas grows from a single bud.",
+   "right": "Two buds form it: a dorsal and a ventral one. They fuse after the ventral bud has swung round the duodenum.",
+   "cite": "E15.06, E15.09 · R05gm, R10 ch11 p219, R11 ch14 p451",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does the pancreas grow from?",
+   "options": [
+    "A single bud of the gut tube",
+    "A branch of the lung bud",
+    "Two buds of the gut tube",
+    "A pouch of the yolk sac"
+   ],
+   "answer": 2,
+   "why": "One bud starts at the back of the duodenum, the other at the front.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "The ventral bud of the pancreas starts at the front of the duodenum. What does it do next?",
+   "options": [
+    "It swings round to the back",
+    "It moves up into the chest",
+    "It shrinks and disappears",
+    "It grows into the stomach"
+   ],
+   "answer": 0,
+   "why": "The turning duodenum carries the ventral bud round behind it.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What does the ventral bud of the pancreas form?",
+   "options": [
+    "The tail of the pancreas",
+    "The spleen",
+    "The stomach's outlet",
+    "The uncinate process"
+   ],
+   "answer": 3,
+   "why": "The uncinate process is a small hook of the gland.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "When the two buds of the pancreas fuse, what usually happens to their ducts?",
+   "options": [
+    "They both close",
+    "They join",
+    "They open into the stomach",
+    "They move into the spleen"
+   ],
+   "answer": 1,
+   "why": "The joined duct opens into the duodenum, together with the bile duct.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "This becomes the adult pancreas, whose main duct opens into the duodenum together with the bile duct [f5,f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "How many buds form the pancreas, and what are they called?",
+   "a": "Two: a dorsal bud and a ventral bud [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What does the ventral bud of the pancreas do as the duodenum turns?",
+   "a": "It swings round behind the duodenum, then fuses with the dorsal bud [f3,f5]."
+  },
+  {
+   "id": "r3",
+   "q": "Which bud of the pancreas forms the uncinate process?",
+   "a": "The ventral bud [f6]."
+  },
+  {
+   "id": "r4",
+   "q": "What usually happens to the ducts of the two pancreatic buds?",
+   "a": "They join when the buds fuse [f8]."
+  }
+ ],
+ "shows_up": [
+  "E15.06.02",
+  "E15.04.04",
+  "E15.04.05"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 2",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2. Checked against the pages of the three books; papers as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered in light. Not looked at by eye: General, MBBS dark and the questions in the other theme; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). The long f15 line in More wraps. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass, small fixes proposed",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "spec": 1,
+ "id": "E14.01.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The lungs bud from the gut",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the windpipe and lungs begin as a bud of the foregut."
+ },
+ "body": {
+  "general": "Where do your lungs come from? About 4 weeks after fertilization, a pouch grows from the front of the foregut, the upper part of the early gut tube [f1]. This pouch is the respiratory diverticulum, or lung bud [f1]. Its lining is endoderm, the embryo’s inner layer, which also lines the gut [f2]. Mesoderm, the middle layer, adds cartilage, muscle and connective tissue around it [f3]. A wall, the tracheo-oesophageal septum, ends up between the windpipe (trachea) and the food pipe (oesophagus) [f5]. The airway stays open to the throat [f7].",
+  "mbbs": "At about 4 weeks after fertilization, the respiratory diverticulum (lung bud) grows from the foregut’s ventral wall [f1]. Foregut endoderm lines the larynx, the trachea, the bronchi and the lungs [f2]. Splanchnic mesoderm around the foregut gives the trachea and lungs their cartilage, muscle and connective tissue [f3]. Retinoic acid from nearby mesoderm switches on TBX4 in the endoderm at this site [f4]. TBX4 starts the bud and keeps the lungs growing and differentiating [f4]. A tracheo-oesophageal septum ends up between the trachea and the oesophagus [f5]. The trachea lies in front, the oesophagus behind [f6]. The airway still opens into the pharynx through the laryngeal opening [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "At about 4 weeks after fertilization, the respiratory diverticulum (lung bud) grows from the ventral (front) wall of the foregut.",
+   "cite": "E14.01, E14.05 · R05fb, R05fq",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05fb: human sections, lung bud at Carnegie stage 12. R05fq: a ventral outgrowth of the foregut"
+  },
+  {
+   "id": "f2",
+   "text": "Foregut endoderm forms the inner lining of the larynx, the trachea, the bronchi and the lungs.",
+   "cite": "E14.01, E14.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Splanchnic mesoderm around the foregut forms the cartilage, muscle and connective tissue of the trachea and lungs.",
+   "cite": "E14.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Mesoderm next to the bud site makes more retinoic acid. This switches on TBX4 in the gut endoderm, which starts the bud and keeps the lungs growing and differentiating.",
+   "cite": "E14.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "A tracheo-oesophageal septum ends up between the trachea and the oesophagus.",
+   "cite": "E14.01, E14.05 · R05fc",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-072",
+   "note": "D-072 (a), option 3 (owner, 14 Dec 2026): the card names the septum, not how it forms; both models in More"
+  },
+  {
+   "id": "f6",
+   "text": "The trachea lies in front and the oesophagus behind.",
+   "cite": "E14.01, E14.05 · R10 ch10 p195",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The airway stays connected to the pharynx (throat) through the laryngeal opening.",
+   "cite": "E14.01 · R10 ch10 p195",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "⚑ The book's model (D-072): two ridges grow along the sides of the foregut and fuse into the septum in week 4.",
+   "cite": "E14.01 Fig 14.2, E14.05",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f9",
+   "text": "⚑ Newer evidence (D-072): in staged human embryos the top of the split stays at one level while both tubes lengthen. Studies disagree: one review has the separation run up from the lung buds.",
+   "cite": "E14.01 · R05fb, R05fc, R05ff",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072",
+   "note": "R05fc adds that the two tubes never share a common chamber"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on dates, all after fertilization. Larsen has the bud on day 22; Moore has it by the end of week 4. Moore has the septum formed at the end of week 5; Langman says week 4.",
+   "cite": "E14.01, E14.05 · R11 ch11 p321, R10 ch10 p195",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Human embryos: the trachea and oesophagus moved further apart between Carnegie stages 13 and 16.",
+   "cite": "· R05fd",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Mouse and frog study: the foregut is pinched in from the sides, and a short-lived wall of lining cells forms and is then remodelled.",
+   "cite": "· R05fe",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Human study: changes in TBX4 or FGF10 were found in 16 of 26 babies who died of rare disorders of lung development.",
+   "cite": "· R05fo",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.tracheoesophageal-septum"
+  ],
+  "known": [
+   "E.t.foregut",
+   "E.t.endoderm",
+   "E.t.mesoderm",
+   "E.t.visceral-splanchnic-layer"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The lungs grow from the chest wall.",
+   "right": "Their lining buds from the foregut endoderm; mesoderm around the gut adds the rest.",
+   "cite": "E14.01",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The lung bud grows from the back of the gut.",
+   "right": "It grows from the front (ventral) wall, so the trachea lies in front of the oesophagus.",
+   "cite": "E14.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What tissue forms the inner lining of the windpipe?",
+   "options": [
+    "Mesoderm of the chest wall",
+    "Endoderm of the foregut",
+    "Ectoderm of the body surface",
+    "Mesoderm around the foregut"
+   ],
+   "answer": 1,
+   "why": "The lungs bud off the gut tube, so gut endoderm lines the airways. Mesoderm forms the wall around that lining.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "From which side of the foregut does the lung bud grow?",
+   "options": [
+    "The front",
+    "The back",
+    "The left side only",
+    "The right side only"
+   ],
+   "answer": 0,
+   "why": "It buds from the front wall. That is why the trachea lies in front of the oesophagus.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What ends up between the windpipe and the food pipe?",
+   "options": [
+    "The septum transversum",
+    "The pleural cavity",
+    "The tracheo-oesophageal septum",
+    "The pericardial cavity"
+   ],
+   "answer": 2,
+   "why": "Tracheo- means windpipe and oesophageal means food pipe: the septum lies between them. The septum transversum belongs to the diaphragm.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The bud's endoderm becomes the lining of the larynx, trachea, bronchi and lungs [f2]. Splanchnic mesoderm becomes the cartilage, muscle and connective tissue of the trachea and lungs [f3].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Where on the early gut tube does the lung bud grow?",
+   "a": "On the front (ventral) wall of the foregut, at about 4 weeks after fertilization [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Which germ layer lines the airways?",
+   "a": "Endoderm, the layer that also lines the gut [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "What does mesoderm around the foregut add to the trachea and lungs?",
+   "a": "Cartilage, muscle and connective tissue [f3]."
+  },
+  {
+   "id": "r4",
+   "q": "What wall ends up between the windpipe and the food pipe?",
+   "a": "The tracheo-oesophageal septum [f5]."
+  }
+ ],
+ "shows_up": [
+  "E14.01.02",
+  "E14.02.01",
+  "E14.03.01",
+  "E15.04.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB8 Ch 14 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB8 Ch 14 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts, two (R05ff, R05fq) also searched in full text. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB8 Ch 14 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot in light, folds open; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: General level shots and the MBBS page in dark (audit lines only), Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch14-respiratory.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

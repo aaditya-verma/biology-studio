@@ -1,0 +1,379 @@
+{
+ "spec": 1,
+ "id": "E15.06.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "When the pancreas forms differently",
+ "tier": "C",
+ "objective": {
+  "verb": "distinguish",
+  "text": "Distinguish annular pancreas from pancreas divisum."
+ },
+ "body": {
+  "general": "How can a gland block the bowel? Two buds form the pancreas, and one of them, the ventral bud, can have two parts [f1]. In annular pancreas, these parts go opposite ways round the duodenum, the first part of the small bowel [f2]. They leave a ring of pancreas around it [f3]. The ring can narrow or block the duodenum [f4]. In pancreas divisum, the ducts (drainage tubes) of the two buds fail to join, so the gland keeps two separate ducts [f5]. About 1 in 10 people has it [f6].",
+  "mbbs": "The ventral pancreatic bud can have two parts, which normally move round the duodenum together [f1]. In annular pancreas, the right part takes the normal route, but the left part goes the opposite way [f2]. A ring of pancreatic tissue then surrounds the duodenum [f3]. It can narrow the duodenum (stenosis) or block it completely [f4]. In pancreas divisum, the ducts of the dorsal and ventral buds do not join, so the gland keeps two separate ducts [f5]. About 1 in 10 people has it [f6]. Pancreatic tissue can also grow elsewhere, most often in the stomach lining or in a Meckel diverticulum, a pouch of the ileum [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The ventral bud can have two parts. Normally they fuse and move round the duodenum together.",
+   "cite": "E15.06 CC · R10 ch11 p221, R11 ch14 p452",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: always two parts, which normally fuse. Moore and Larsen: only that the bud can be in two parts (f12)"
+  },
+  {
+   "id": "f2",
+   "text": "In annular pancreas, one part of the ventral bud takes the normal route and the other goes the opposite way round the duodenum.",
+   "cite": "E15.06 CC · R11 ch14 p452",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: the left part goes the wrong way"
+  },
+  {
+   "id": "f3",
+   "text": "An annular pancreas is a ring of pancreatic tissue around the duodenum.",
+   "cite": "E15.06 CC, E15.09 · R10 ch11 p221, R11 ch14 p452",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The ring can narrow the duodenum or block it completely.",
+   "cite": "E15.06 CC, E15.09 · R05mm, R10 ch11 p221, R11 ch14 p452",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05mm: duodenal obstruction is the commonest problem found with it"
+  },
+  {
+   "id": "f5",
+   "text": "In pancreas divisum, the ducts of the dorsal and ventral buds do not join. The gland keeps two separate ducts.",
+   "cite": "E15.06 · R05hd, R10 ch11 p219",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman and Moore describe it without the name. R05hd names it as an anomaly of the duct system (abstract only)"
+  },
+  {
+   "id": "f6",
+   "text": "About 1 in 10 people has pancreas divisum.",
+   "cite": "E15.06 · R05hd, R10 ch11 p219",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Pancreatic tissue can also grow elsewhere, most often in the stomach lining or in a Meckel diverticulum, a small pouch of the ileum.",
+   "cite": "E15.06 CC, E15.07 CC · R10 ch11 p220",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore lists the same places among others"
+  },
+  {
+   "id": "f8",
+   "text": "Annular pancreas is rare. A pooled study of 12.7 million patients found it in about 1 in 20,000.",
+   "cite": "· R05mm",
+   "mark": "✚",
+   "where": "more",
+   "note": "0.0045 % (95 % CI 0.0021–0.0077 %)"
+  },
+  {
+   "id": "f9",
+   "text": "In that study, the duodenum was blocked in about half of the affected children and a quarter of the affected adults.",
+   "cite": "· R05mm",
+   "mark": "✚",
+   "where": "more",
+   "note": "52.6 % and 24.0 %, wide intervals"
+  },
+  {
+   "id": "f10",
+   "text": "Moore says that the ring lies around the second part of the duodenum. It can occur with Down syndrome, malrotation of the gut and heart defects.",
+   "cite": "· R10 ch11 p221",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Figures for pancreas divisum are close: Langman about 10 %, Moore about 9 %, and 11.1 % pooled from 117 studies. In healthy people it was 5.6 %.",
+   "cite": "E15.06 · R05hd, R10 ch11 p219",
+   "mark": "✔✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the two parts of the ventral bud. Langman: it normally has them. Larsen: a normal variation. Moore: a split bud, as the likely cause of the ring.",
+   "cite": "E15.06 CC · R10 ch11 p221, R11 ch14 p452",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.stenosis"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "In pancreas divisum, the two halves of the gland fail to join.",
+   "right": "The gland is one. Only the ducts of its two buds stay separate.",
+   "cite": "E15.06 · R05hd, R10 ch11 p219",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which organ does an annular pancreas surround?",
+   "options": [
+    "The stomach",
+    "The duodenum",
+    "The spleen",
+    "The oesophagus"
+   ],
+   "answer": 1,
+   "why": "The ring of pancreas lies around the duodenum, the first part of the small bowel.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What can an annular pancreas do to the duodenum?",
+   "options": [
+    "Make it longer",
+    "Cut off its nerves",
+    "Narrow or block it",
+    "Join it to the stomach"
+   ],
+   "answer": 2,
+   "why": "The ring can press on the duodenum, so less can pass, or nothing at all.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In pancreas divisum, what fails to join?",
+   "options": [
+    "The ducts of the two buds",
+    "The two halves of the gland",
+    "The bile duct and the liver",
+    "The pancreas and the spleen"
+   ],
+   "answer": 0,
+   "why": "The gland itself is whole, but it keeps two separate ducts.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "How does an annular pancreas form?",
+   "options": [
+    "The dorsal bud never grows",
+    "The ducts of the two buds do not join",
+    "The spleen grows round the pancreas",
+    "Parts of the ventral bud go opposite ways"
+   ],
+   "answer": 3,
+   "why": "One part goes round the duodenum the normal way, the other the opposite way. Together they close a ring.",
+   "tests": "objective"
+  }
+ ],
+ "clinical": "An annular pancreas can narrow or block the duodenum [f4]. Pancreas divisum is common: about 1 in 10 people has it [f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is an annular pancreas?",
+   "a": "A ring of pancreas around the duodenum [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "What can an annular pancreas do to the duodenum?",
+   "a": "Narrow it or block it [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "How does an annular pancreas form?",
+   "a": "Two parts of the ventral bud go opposite ways round the duodenum [f2]."
+  },
+  {
+   "id": "r4",
+   "q": "What fails to join in pancreas divisum?",
+   "a": "The ducts of the two pancreatic buds [f5]."
+  },
+  {
+   "id": "r5",
+   "q": "How common is pancreas divisum?",
+   "a": "About 1 in 10 people has it [f6]."
+  }
+ ],
+ "shows_up": [
+  "E15.06.01",
+  "E15.04.04",
+  "E15.07.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 2",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f10 is clear. \"Second part of the duodenum\" fits q1, whose why calls the duodenum the first part of the small bowel. Opened: Moore p221 (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb9: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "f10: opened Moore p221: second part of the duodenum; Down syndrome, malrotation and cardiac defects. Langman p245 gives neither the part nor the links. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered in dark. Not looked at by eye: General, MBBS dark and the questions in the other theme; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). Two-line options (q4) wrap. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f10: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

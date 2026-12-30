@@ -1,0 +1,360 @@
+{
+ "spec": 1,
+ "id": "E15.04.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The lesser sac and the apron",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how the lesser sac and the greater omentum form."
+ },
+ "body": {
+  "general": "Why is there a hidden pocket behind your stomach? A sheet, the dorsal mesentery, hangs the stomach from the back wall [f1]. When the stomach turns, it pulls this sheet to the left [f1]. A space opens behind the stomach: the lesser sac [f1,f2]. It is not sealed: a gap called the epiploic foramen joins it to the rest of the belly cavity [f3]. The same sheet then bulges down like an apron, the greater omentum [f5]. It hangs from the stomach in front of the bowel [f5]. Its layers later fuse into one [f6].",
+  "mbbs": "The stomach's turn pulls the dorsal mesogastrium, its dorsal mesentery, to the left and opens a space behind the stomach [f1]. This is the lesser sac, or omental bursa [f1,f2]. The epiploic foramen joins it to the greater sac, which is all the rest of the peritoneal cavity [f3]. The free edge of the lesser omentum roofs this opening and holds the portal vein, hepatic artery and bile duct [f4]. The dorsal mesogastrium also bulges down from the greater curvature [f5]. It forms a double-layered apron over the transverse colon and small bowel, the greater omentum [f5]. Its layers later fuse into one sheet [f6]. Its back layer also joins the transverse mesocolon, which holds the transverse colon [f7]. Folds of the same mesentery tie the spleen to the left kidney and to the stomach [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "When the stomach turns, it pulls the dorsal mesogastrium (the dorsal mesentery that holds it to the back wall) to the left. This opens a space behind the stomach: the lesser sac, or omental bursa.",
+   "cite": "E15.04 · R11 ch14 p445",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: the turn enlarges a space that clefts have already made (f11)"
+  },
+  {
+   "id": "f2",
+   "text": "The lesser sac lies behind the stomach.",
+   "cite": "E15.04 · R05ai, R10 ch11 p211, R11 ch14 p445",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The epiploic foramen joins the lesser sac to the greater sac, which is all the rest of the peritoneal cavity.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p447",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The free edge of the lesser omentum roofs the epiploic foramen. It holds the portal vein, hepatic artery and bile duct.",
+   "cite": "E15.04 · R11 ch14 p455",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The dorsal mesogastrium bulges down from the greater curvature. It forms a double-layered apron over the transverse colon and small bowel: the greater omentum.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p445",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The layers of the greater omentum later fuse into one sheet.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p445",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The back layer of the greater omentum also joins the transverse mesocolon, the sheet that holds the transverse colon.",
+   "cite": "E15.04 · R10 ch11 p225",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Folds of peritoneum tie the spleen to the back wall near the left kidney (lienorenal) and to the stomach (gastrolienal).",
+   "cite": "E15.04 · R11 ch14 p454",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The turn does not explain it all: in human embryos (CS13–21), the lesser sac was built from four recesses, or pockets, of the body cavity.",
+   "cite": "· R05ai",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "In human embryos, the growing diaphragm cuts off the top of the lesser sac at CS17–18 as a small separate pocket, the infracardiac bursa.",
+   "cite": "· R05ai",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the first step. In Langman and Moore, small clefts in the dorsal mesogastrium join to form the space. In Larsen, the turn of the stomach and the fixing of the duodenum enclose it.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p445",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "One opening, three names: epiploic foramen, omental foramen, foramen of Winslow.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p455",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.lesser-sac",
+   "E.t.greater-omentum",
+   "E.t.epiploic-foramen-of-winslow"
+  ],
+  "known": [
+   "E.t.lesser-omentum",
+   "E.t.peritoneal-ligaments",
+   "E.t.dorsal-mesentery"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The lesser sac is sealed off from the rest of the belly cavity.",
+   "right": "The epiploic foramen links it to the greater sac.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p447",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How does the lesser sac relate to the rest of the belly cavity?",
+   "options": [
+    "It is completely sealed off",
+    "It opens through the stomach wall",
+    "It drains through the bile duct",
+    "It opens through the epiploic foramen"
+   ],
+   "answer": 3,
+   "why": "The epiploic foramen joins the lesser sac to the rest of the belly cavity, the greater sac.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Where is the lesser sac?",
+   "options": [
+    "Behind the stomach",
+    "Inside the stomach",
+    "Between the kidneys",
+    "In front of the stomach"
+   ],
+   "answer": 0,
+   "why": "The space opens behind the stomach as the stomach turns.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What does the greater omentum form from?",
+   "options": [
+    "The ventral mesentery of the liver",
+    "The wall of the transverse colon",
+    "The dorsal mesentery of the stomach",
+    "The lining of the stomach"
+   ],
+   "answer": 2,
+   "why": "The dorsal mesentery bulges down from the long outer curve of the stomach.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What happens to the layers of the greater omentum?",
+   "options": [
+    "They turn into muscle",
+    "They fuse into one sheet",
+    "They join the diaphragm",
+    "They grow around the kidneys"
+   ],
+   "answer": 1,
+   "why": "The apron starts double-layered. Its layers later fuse.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The greater omentum becomes the apron in front of your bowel [f5]. The lesser sac stays as a narrow space behind your stomach [f2].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What opens the lesser sac behind the stomach?",
+   "a": "The stomach’s turn, which pulls its dorsal mesentery to the left [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Which opening joins the lesser sac to the rest of the belly cavity?",
+   "a": "The epiploic foramen [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What does the greater omentum form from?",
+   "a": "The dorsal mesentery of the stomach, which bulges down [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "What happens to the layers of the greater omentum?",
+   "a": "They fuse into one sheet [f6]."
+  }
+ ],
+ "shows_up": [
+  "E15.04.07",
+  "E15.07.03",
+  "E15.06.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 % (b3): the whole MBBS page with every fold open in light, q1 and q2 asked and answered in light, q3 and q4 in dark. Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. The two-line options in q1 and q3 and the long omentum lines wrap and stay whole. report.txt: no layout issue, no sideways overflow, no script error in light or dark, both levels; Tab walks the 4 options with a visible outline. Did not look at: the General page, the dark MBBS page. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass, small fixes proposed",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

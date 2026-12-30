@@ -1,0 +1,350 @@
+{
+ "spec": 1,
+ "id": "E08.04.05",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Placenta previa",
+ "tier": "C",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what placenta previa is and what it can lead to."
+ },
+ "body": {
+  "general": "Where does the placenta grow? Wherever the embryo implanted, that is, settled in the uterus [f2,f3]. Usually this is the front or back wall of the uterus [f1]. Sometimes the embryo settles low down, near the opening into the cervix, the neck of the uterus [f2]. Later the placenta can cover this opening, the baby's way out [f3]. This is placenta previa [f3]. It can cause heavy bleeding in the later part of pregnancy, before the birth begins, and also during the birth [f4]. Such bleeding can threaten life [f4].",
+  "mbbs": "The blastocyst normally implants in the uterine body, on its anterior or posterior wall [f1]. Occasionally it implants close to the internal os, the inner opening of the cervix [f2]. The placenta then develops there and later bridges the os: placenta previa [f3]. This abnormal site is still inside the uterus; in Langman, an ectopic pregnancy is one outside it [f12]. In the later part of pregnancy, and again at delivery, the mother can bleed so severely that her life is in danger [f4]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "An embryo usually implants in the body of the uterus, on its front or back wall.",
+   "cite": "E04.04 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Same line as E04.04.04 f1, where the books' differences are listed"
+  },
+  {
+   "id": "f2",
+   "text": "Sometimes the embryo implants low in the uterus, close to the internal os. This is the inner opening of the cervix, the neck of the uterus.",
+   "cite": "E04.04 CC · R10 ch3 p48, R11 ch6 p178",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "As the placenta grows at this low place, it can come to cover the opening. This is placenta previa. The opening is the baby's way out at birth.",
+   "cite": "E04.04 CC · R10 ch3 p48, R11 ch6 p178",
+   "mark": "✔",
+   "where": "main",
+   "note": "The last sentence is a definition"
+  },
+  {
+   "id": "f4",
+   "text": "With placenta previa, the mother can bleed severely in the later part of pregnancy and at birth. The bleeding can threaten life.",
+   "cite": "E04.04 CC · R10 ch3 p48, R10 ch7 p124",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman writes 'second part of pregnancy'. Moore has the bleeding, not the danger to life"
+  },
+  {
+   "id": "f5",
+   "text": "The US health agency CDC gives this advice for pregnancy. Get medical care at once for bleeding from the vagina that is more than spotting, or for fluid leaking from it.",
+   "cite": "· R05vc",
+   "mark": "✚",
+   "where": "more",
+   "note": "CDC page, read through a page reader, stored copy of 27 Dec 2026. The bleeding line also stands in the Clinical link: one-time exception to B7 (owner, CB25WARN = A, 28 Dec 2026); cited to the CDC only, never tested"
+  },
+  {
+   "id": "f6",
+   "text": "Books differ on how much is covered. In Langman the placenta bridges the opening. In Moore it covers the opening partly or fully. In Larsen it covers part of it.",
+   "cite": "E04.04 CC · R10 ch3 p48, R10 ch7 p124, R11 ch6 p178",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f7",
+   "text": "Langman says that implantation near the internal os often leads to placenta previa.",
+   "cite": "E04.04 CC",
+   "mark": "✔",
+   "where": "more",
+   "note": "Fig 4.8, caption, p55. Its figure is left out: the caption does not say what it is a share of"
+  },
+  {
+   "id": "f8",
+   "text": "Moore says that the bleeding can come from a placenta that separates too early. If the placenta covers the opening fully, the baby has to be born by caesarean section.",
+   "cite": "· R10 ch3 p48, R10 ch7 p124",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "Human study of 366 pregnancies in which a scan, mostly in mid-pregnancy, showed placenta previa. Later the opening was free in most of them. Where the placenta lay over the opening, it was 203 of 243. Where its edge lay close by, but not over it, it was 121 of 123. Women with no later data were left out, so the true share is not certain.",
+   "cite": "· R05vi",
+   "mark": "✚",
+   "where": "more",
+   "note": "Paper read. First scan on average at 18.6 weeks of pregnancy; 246 of 670 pregnancies had no follow-up data. Close by = within 20 mm. Free = edge at least 20 mm from the opening, or a vaginal birth. Never tested"
+  },
+  {
+   "id": "f10",
+   "text": "A different problem is placenta accreta: the villi grow onto the surface of the muscle of the uterus. In placenta increta they go deeper, and in placenta percreta they go right through the wall. The placenta then cannot come away normally after the birth.",
+   "cite": "· R05vj",
+   "mark": "✚",
+   "where": "more",
+   "note": "Paper read, introduction and case definition (abnormally adherent placenta). Not in Langman 14e (D-044 d)"
+  },
+  {
+   "id": "f11",
+   "text": "Human study of all births in the United Kingdom over one year: placenta accreta, increta and percreta together were rare, about 1.7 in 10,000 births. They were found much more often, in about 1 in 17 women, when there was both an earlier caesarean section and placenta previa. Other studies give higher overall rates.",
+   "cite": "· R05vj",
+   "mark": "✚",
+   "where": "more",
+   "note": "Paper read: 134 women; 577 per 10,000 with both. Its discussion cites 4 to 90 per 10,000 elsewhere"
+  },
+  {
+   "id": "f12",
+   "text": "The place that leads to placenta previa is unusual, but it is inside the uterus. In Langman, an ectopic pregnancy is one outside the uterus.",
+   "cite": "E04.04 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p44 also calls unusual places inside the uterus ectopic (E04.04.04 f15). Never tested"
+  },
+  {
+   "id": "f13",
+   "text": "Moore describes placenta accreta and percreta too. Most women with accreta have a normal pregnancy, but the placenta does not come away after the birth, and removing it can cause heavy bleeding.",
+   "cite": "· R10 ch7 p124",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "In placenta previa, the placenta starts high in the uterus and slides down over the opening.",
+   "right": "It begins low. The embryo implanted near the opening, and the placenta grew there.",
+   "cite": "E04.04 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Placenta previa is a danger only once the birth has begun.",
+   "right": "Heavy bleeding can come before that, in the later part of pregnancy.",
+   "cite": "E04.04 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does the placenta cover in placenta previa?",
+   "options": [
+    "The opening of a uterine tube",
+    "The opening into the cervix",
+    "The baby's face",
+    "The baby's cord"
+   ],
+   "answer": 1,
+   "why": "This opening is the baby's way out of the uterus.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "How does placenta previa come about?",
+   "options": [
+    "The placenta slides down from higher up",
+    "The baby pushes the placenta down",
+    "The embryo settles low in the uterus"
+   ],
+   "answer": 2,
+   "why": "The placenta grows at the place where the embryo implanted.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A woman has placenta previa. From when on can heavy bleeding be a danger?",
+   "options": [
+    "From the later part of pregnancy",
+    "From the start of the birth",
+    "From the end of the birth"
+   ],
+   "answer": 0,
+   "why": "It can come before the birth begins, and also during the birth.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In placenta previa, the placenta covers an opening. What is this opening for the baby?",
+   "a": "Its way out of the uterus at birth [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Where did the embryo implant in a pregnancy with placenta previa?",
+   "a": "Low in the uterus, near the opening into the cervix [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "What is the main danger of placenta previa for the mother?",
+   "a": "Heavy bleeding, in the later part of pregnancy or during the birth [f4]."
+  }
+ ],
+ "clinical": "Placenta previa can cause severe bleeding in the later part of pregnancy and at birth, and this can threaten life [f4]. In any pregnancy, get medical care at once for bleeding from the vagina that is more than spotting [f5]. Placenta previa comes from the place where the embryo settled, which nobody can choose [f2,f3].",
+ "shows_up": [
+  "E04.04.04",
+  "E08.04.01",
+  "E08.09.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB25 Ch 8 placenta",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB25 Ch 8 G-Sci reviewer agent (round 3)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole once in round 3, new to the card: every body sentence, fact, note, misconception, clinical line, why and Remember answer against the cited pages of Langman, Moore and Larsen (OCR text layer), above all the changed Clinical link and the f5 note. Card compared with the frozen copy before stamping. Item 'plus': the ✚ line f5 also stands in the Clinical link, by the owner's one-time exception to B7 (CB25WARN = A). Both conditions hold: f5 is cited to the CDC only (R05vc), and no Check, option, why, misconception or Remember prompt uses it. The CDC names the Alliance for Innovation on Maternal Health as the developer of its list of signs; the card states the fact in its own words. Not checked by me: the CDC page word for word (a page reader's summary of a stored copy of 27 Dec 2026), book figures, licences beyond the registry rows, R05vi and R05vj beyond the passages behind f9, f10 and f11, a new search of the wrong options in the whole books (only previa and internal os searched) and in PubMed."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB25 Ch 8 G-Learn reviewer agent (round 3)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "New to the card in round 3. Checks tried blind first (keys and whys hidden), 3 of 3 right; then the card read whole, above all the changed Clinical link: plain, calm, one clear action, no blame. A word search found none of its advice in title, objective, body, misconceptions, Checks, whys or Remember. CDC page read through a page reader's summary of a stored copy, not word for word. Remember prompts compared with the neighbour cards in the brief, the CB24 cards and the other three CB25 cards. Card compared with the frozen copy before stamping. No adult line, none needed. Not checked: the science, marks, page cites and licences (G-Sci); a whole-book search of the wrong options; Remember prompts of other cards; the card or the deck on screen."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light, every Check question asked and answered in light and dark; whole JSON read. Not looked at: General shots, MBBS dark. No picture or 3D on the card (Try it says Coming soon), so nothing needs an alternative. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. CDC line stands in the Clinical link with its number 5 and again under More. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB25 Ch 8 placenta"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB25 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB25 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "owner, CB25WARN = A: the CDC line on bleeding (f5) added to the Clinical link; note on f5. Both earlier passes cleared; fresh G-Sci and G-Learn needed",
+   "by": "Lead scientist · Bio · Content · CB25 Ch 8 placenta"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 3 reviewer",
+   "by": "Research librarian · CB25 Ch 8 G-Sci reviewer agent (round 3)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 3 reviewer",
+   "by": "Learning designer · CB25 Ch 8 G-Learn reviewer agent (round 3)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

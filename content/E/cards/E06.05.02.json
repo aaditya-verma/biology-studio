@@ -1,0 +1,331 @@
+{
+ "spec": 1,
+ "id": "E06.05.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How old is this embryo?",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the body of an embryo shows its age."
+ },
+ "body": {
+  "general": "How can you tell the age of an embryo only millimetres long? In week 4 after fertilization, scientists count its somites, the paired blocks along its back [f1]. In month 2 the somites are hard to count, so scientists use length [f2,f3]. Crown–rump length covers the head and the trunk, from the top of the head, the crown, to the buttocks, without the legs [f4]. It is about 3 cm at the end of week 8 [f5]. Length gives an approximate age, not one that is exact to the day [f6].",
+  "mbbs": "Until about the end of week 4 after fertilization, the number of somites shows the age [f1]. There are about 13 to 17 pairs at day 24, and 26 to 29 at day 28 [f1]. In month 2 the somites are hard to count, so age is given by crown–rump length (CRL), in millimetres [f2,f3]. CRL is taken from the top of the skull to a point midway between the buttocks [f4]. It is about 5 to 8 mm in week 5 and 10 to 14 mm in week 6 [f5]. It reaches 17 to 22 mm in week 7 and 28 to 30 mm in week 8 [f5]. These ages are approximate, as each week spans a range of lengths [f6]. Ultrasound can measure CRL in the womb [f7]. The date of the last period, the length and the form of the body together give a reasonable estimate [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Up to about the end of week 4 after fertilization, the number of somites shows the age of an embryo. There are about 13 to 17 pairs at day 24, and about 26 to 29 at day 28.",
+   "cite": "E06.02 Tbl 6.2, E06.05 · R10 ch5 p76",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore's table has 13 to 20 pairs on days 24 to 25 and 30 to 35 on days 28 to 30, and so has Langman's Table 6.4 (p94). Larsen p10: 13 to 20 on day 24, 30 or more on day 28. How somites form: E06.02.02"
+  },
+  {
+   "id": "f2",
+   "text": "In month 2 after fertilization the somites become hard to count.",
+   "cite": "E06.05 · R10 ch5 p76",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore's note to its table says so from stage 14 on, day 31 to 32. Moore p62 still lists somites as one of several signs of age in week 5"
+  },
+  {
+   "id": "f3",
+   "text": "From then on, the age of the embryo is given by its crown–rump length, in millimetres.",
+   "cite": "E06.05",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Crown–rump length, or CRL, is the length of the head and the trunk. It is taken from the top of the skull to a point midway between the buttocks, so the legs are left out.",
+   "cite": "E06.05 · R10 ch5 p87",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore shows the line in a figure only (Fig 5-20)"
+  },
+  {
+   "id": "f5",
+   "text": "Langman's table gives lengths by week after fertilization. They are about 5 to 8 mm in week 5, and 10 to 14 mm in week 6. They reach 17 to 22 mm in week 7, and 28 to 30 mm, about 3 cm, in week 8.",
+   "cite": "E06.05 Tbl 6.3",
+   "mark": "✔",
+   "where": "main",
+   "note": "Other books: f9"
+  },
+  {
+   "id": "f6",
+   "text": "The ages in such tables are approximate, and each week spans a range of lengths.",
+   "cite": "E06.05 Tbl 6.3, E06.02 Tbl 6.2",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Ultrasound can measure the crown–rump length of an embryo in the womb.",
+   "cite": "E08.01, E09.02 · R10 ch5 p88",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Age is judged from several things together: the date of the last period, the length and the form of the body. This gives a reasonable estimate.",
+   "cite": "E08.01 · R10 ch5 p88",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Books give different lengths, by week after fertilization. Moore and Larsen have about 5 to 9 mm in week 5 and 8 to 14 mm in week 6. They have 13 to 18 mm in week 7 and 18 to 31 mm in week 8. Langman's own table of key events also has other lengths than its table of crown–rump lengths. Larsen gives the greatest length of the embryo.",
+   "cite": "E06.05 Tbl 6.3, E06.06 Tbl 6.4 · R10 ch5 p76, R10 ch5 p88, R11 Intro p10, R11 Intro p11",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman p94: 7 to 10 mm on days 31 to 35, 9 to 14 on days 36 to 42, 13 to 22 on days 43 to 49, 21 to 31 on days 50 to 56. Moore p88: 4 to 7 mm early in week 5"
+  },
+  {
+   "id": "f10",
+   "text": "⚑ Sources differ on how closely one scan can date a pregnancy (D-044). Langman says 1 to 2 days, and Moore 1 to 4 days. In a human study of 1975, one scan at 6 to 14 weeks, counted from the last period, was good to about 5 days.",
+   "cite": "E08.01 · R10 ch5 p88, R05ar",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-044",
+   "note": "The weeks differ too; the full line is on E08.01.03"
+  },
+  {
+   "id": "f11",
+   "text": "Human study: a stage must not be read from length alone. An embryo of 20 mm could belong to any of three stages.",
+   "cite": "· R05f",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. Stages go by form, not by age: E00.01.02"
+  },
+  {
+   "id": "f12",
+   "text": "Moore says that length alone can mislead, because some embryos grow more and more slowly before they die.",
+   "cite": "· R10 ch5 p85",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.somites"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The length of an embryo gives its exact age, to the day.",
+   "right": "It gives an approximate age. Each week spans a range of lengths.",
+   "cite": "E06.05 Tbl 6.3",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Crown–rump length runs from the top of the head to the heels.",
+   "right": "It ends at the buttocks. The legs are left out.",
+   "cite": "E06.05",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "An embryo in month 2 after fertilization has a crown–rump length of 12 mm. What can you work out from this?",
+   "options": [
+    "Its exact age, to the day",
+    "Its approximate age",
+    "The exact day of its birth",
+    "Nothing about its age"
+   ],
+   "answer": 1,
+   "why": "Each week of growth spans a range of lengths.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What does crown–rump length measure?",
+   "options": [
+    "The whole body, from the top of the head to the heels",
+    "The head and the trunk, without the legs",
+    "The back alone, from the neck to the tail",
+    "The head alone, from the chin to the top"
+   ],
+   "answer": 1,
+   "why": "It runs from the top of the head to the buttocks.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Somites show the age of an embryo in week 4 after fertilization. Why do scientists turn to length in month 2?",
+   "options": [
+    "The somites are then hard to count",
+    "The somites have then all moved to the head end",
+    "The somites have then been left behind outside the body"
+   ],
+   "answer": 0,
+   "why": "Up to about the end of week 4 their number still shows the age.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What do you count to tell the age of an embryo in week 4 after fertilization?",
+   "a": "Its somites [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Which length is used to tell the age of an embryo in month 2 after fertilization?",
+   "a": "Crown–rump length [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "In crown–rump length, which part of the body is the crown?",
+   "a": "The top of the head [f4]."
+  }
+ ],
+ "shows_up": [
+  "E06.02.02",
+  "E06.05.01",
+  "E08.01.01",
+  "E08.01.03",
+  "E09.02.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB23 Ch 6 rest",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB23 Ch 6 rest G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole: every line of the card, both body levels, the Checks and the notes, against the cited pages of Langman, Moore and Larsen (text layer). Main terms of the wrong options word-searched in the three whole books. PubMed abstracts re-read: R05f, R05ar. Not checked: full texts; Remember prompts against E08.01.01, not in the copy I had."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB23 Ch 6 rest G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; re-read after the fixes and again after the freeze. Neighbour cards judged from their prompts only. Not checked: papers, page cites and the numbers under More (G-Sci). Neighbour prompts for E08.01.01 and E09.02.01 not in the copy I had."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light, all three questions asked and answered in light and dark. Not opened: MBBS page in dark, General page. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §1 to §5 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB23 Ch 6 rest"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB23 Ch 6 rest G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB23 Ch 6 rest G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

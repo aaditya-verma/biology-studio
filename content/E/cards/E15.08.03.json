@@ -1,0 +1,424 @@
+{
+ "spec": 1,
+ "id": "E15.08.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Defects of the hindgut",
+ "tier": "C",
+ "objective": {
+  "verb": "distinguish",
+  "text": "Distinguish the main birth defects of the hindgut."
+ },
+ "body": {
+  "general": "What can go wrong at the gut's end? The hindgut, its last part, can open into the vagina or the urethra (bladder outlet) [f1]. This happens if a wedge of tissue, the urorectal septum, does not reach far enough [f1]. This abnormal channel is a fistula [f2]. In an imperforate anus, the bowel is closed at its lower end [f3]. In Hirschsprung disease, the last part of the bowel has no nerve cells [f5]. Neural crest cells, which migrate there, normally form them [f6]. Without nerve cells, that stretch cannot relax and the bowel above widens [f8].",
+  "mbbs": "If the urorectal septum does not reach far enough, or the cloaca is too small, the hindgut can open into the urethra or the vagina [f1]. Such a channel is a fistula: rectourethral or rectovaginal [f2]. In an imperforate anus, the bowel is closed at its lower end [f3]. It can come with a fistula [f4]. In Hirschsprung disease (congenital aganglionic megacolon), the wall of the last part of the bowel has no ganglion cells (nerve cells) [f5]. Normally, neural crest cells reach this wall and form them [f6]. Where crest cells do not settle, no ganglia form [f7]. That stretch stays narrow and cannot relax, so the bowel above it widens [f8]. The rectum is involved in most cases [f9]. Mutations of the RET gene, which helps crest cells migrate, are one cause [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "If the urorectal septum does not reach far enough, or the cloaca is too small, the hindgut can open into the urethra or the vagina.",
+   "cite": "E15.08 CC · R10 ch11 p237",
+   "mark": "✔",
+   "where": "main",
+   "note": "Same line as E15.08.01 f10. Moore: from incomplete division by the septum. Larsen (ch 15, p538) has such fistulas when the folds of the septum do not line up"
+  },
+  {
+   "id": "f2",
+   "text": "A fistula is an abnormal channel. In hindgut defects it can join the rectum to the urethra or the vagina.",
+   "cite": "E15.08 CC · R10 ch11 p237, R11 ch15 p538",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore and Larsen also name the bladder"
+  },
+  {
+   "id": "f3",
+   "text": "In an imperforate anus, the bowel is closed at its lower end.",
+   "cite": "E15.08 CC · R10 ch11 p237, R11 ch15 p538",
+   "mark": "✔",
+   "where": "main",
+   "note": "What closes it differs between the books (f12)"
+  },
+  {
+   "id": "f4",
+   "text": "An imperforate anus can come with a fistula.",
+   "cite": "E15.10 · R10 ch11 p236",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: the case of problem 3 (question p255, answer p386). Larsen p538 has the fistula with anal agenesis"
+  },
+  {
+   "id": "f5",
+   "text": "In Hirschsprung disease, the wall of the last part of the bowel has no nerve cells (ganglion cells).",
+   "cite": "E15.08 CC, E18.05 CC · R05ha, R10 ch11 p236, R11 ch14 p470",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05ha defines it as the absence of enteric ganglion cells along the distal gut. Langman and Moore: parasympathetic ganglion cells"
+  },
+  {
+   "id": "f6",
+   "text": "Neural crest cells migrate into the bowel wall and form its nerve cells.",
+   "cite": "E15.08 CC, E18.05 CC · R05gp, R10 ch11 p236, R11 ch14 p468",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gp: human embryos and fetuses"
+  },
+  {
+   "id": "f7",
+   "text": "Where neural crest cells do not settle in the bowel wall, no ganglia form.",
+   "cite": "E15.08 CC, E18.05 CC · R10 ch11 p236, R11 ch14 p471",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: the crest cells can also fail to multiply or mature there"
+  },
+  {
+   "id": "f8",
+   "text": "The stretch without nerve cells stays narrow and cannot relax. Bowel contents collect above it, and the bowel there widens (megacolon).",
+   "cite": "E18.05 CC · R10 ch11 p236, R11 ch14 p470",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman (p348): the narrow stretch and the wide bowel above it, not the contents"
+  },
+  {
+   "id": "f9",
+   "text": "In Hirschsprung disease, the rectum is involved in most cases.",
+   "cite": "E15.08 CC, E18.05 CC · R10 ch11 p236, R11 ch14 p470",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore and Larsen: usually rectum and sigmoid colon"
+  },
+  {
+   "id": "f10",
+   "text": "Mutations of the RET gene are one cause of Hirschsprung disease. RET helps neural crest cells to migrate.",
+   "cite": "E15.08 CC, E18.05 CC · R10 ch11 p236, R11 ch14 p471",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: the gene only, not what it does"
+  },
+  {
+   "id": "f11",
+   "text": "The muscle is not missing in Hirschsprung disease. Larsen describes thicker muscle in the bowel above the stretch without nerve cells.",
+   "cite": "E18.05 CC · R11 ch14 p470",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman (p348): the muscle without nerve cells stays contracted"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on what closes an imperforate anus. Langman and Larsen: an anal membrane that did not break. Moore: no such membrane exists; a plug of cells did not open.",
+   "cite": "E15.08 CC · R10 ch11 p233, R10 ch11 p237, R11 ch15 p538",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on what 1 in 5,000 counts. Langman: births with a fistula to the urethra or vagina. Moore: births with an imperforate anus.",
+   "cite": "E15.08 CC · R10 ch11 p236",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "In 24 birth-defect programmes, defects of the anus and rectum were found in 3.26 per 10,000 births. About 60 % of these babies also had other defects or a syndrome.",
+   "cite": "· R05hb",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "In 31 European registers, Hirschsprung disease was found in 1.09 per 10,000 births.",
+   "cite": "· R05ha",
+   "mark": "✚",
+   "where": "more",
+   "note": "Moore p236 and Larsen p470: 1 in 5,000. Langman gives no rate"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on when crest cells reach the bowel. Moore: weeks 5 to 7. Larsen: from about week 7 at the head end and week 12 at the rectum. Langman gives no date. Weeks count from fertilization.",
+   "cite": "E15.08 CC · R10 ch11 p236, R11 ch14 p468",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "In human embryos, neural crest cells entered the foregut in week 4 and reached the end of the hindgut by week 7. The abstract does not say how these weeks are counted.",
+   "cite": "· R05gp",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "In a 3D study of human embryos, the authors link defects of the anus and rectum to the back part of the cloaca. It may shrink too little or too much.",
+   "cite": "· R05gk",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.fistula"
+  ],
+  "known": [
+   "E.t.hindgut",
+   "E.t.cloaca",
+   "E.t.urorectal-septum",
+   "E.t.neural-crest-cells"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "In Hirschsprung disease, the bowel wall has no muscle.",
+   "right": "The muscle is there. What is missing is the nerve cells.",
+   "cite": "E15.08 CC, E18.05 CC · R10 ch11 p236, R11 ch14 p470",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "The urorectal septum does not reach far enough. Where can the hindgut open?",
+   "options": [
+    "Into the bile duct or duodenum",
+    "Into the ureter or kidney",
+    "Into the urethra or vagina",
+    "Into the trachea or lung"
+   ],
+   "answer": 2,
+   "why": "The septum normally keeps the hindgut apart from the front part of the cloaca.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In a newborn, the bowel has no normal opening at its lower end. Which defect is this?",
+   "options": [
+    "Hirschsprung disease",
+    "An imperforate anus",
+    "An omphalocele",
+    "A Meckel diverticulum"
+   ],
+   "answer": 1,
+   "why": "The other three defects do not close the lower end of the bowel.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In Hirschsprung disease, what is missing from the wall of the last part of the bowel?",
+   "options": [
+    "The muscle",
+    "The inner lining",
+    "The blood vessels",
+    "The nerve cells"
+   ],
+   "answer": 3,
+   "why": "Without them, that stretch cannot relax. The muscle itself is there.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Neural crest cells do not settle at the end of the hindgut. Which defect results?",
+   "options": [
+    "Hirschsprung disease",
+    "An imperforate anus",
+    "A rectovaginal fistula",
+    "An omphalocele"
+   ],
+   "answer": 0,
+   "why": "Neural crest cells normally form the nerve cells of the bowel wall.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is a fistula, in defects of the hindgut?",
+   "a": "An abnormal channel, for example from the rectum to the urethra or vagina [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What does an imperforate anus mean for the bowel?",
+   "a": "It is closed at its lower end [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What is missing from the bowel wall in Hirschsprung disease?",
+   "a": "The nerve cells (ganglion cells) [f5]."
+  },
+  {
+   "id": "r4",
+   "q": "Which migrating cells form the nerve cells of the bowel wall?",
+   "a": "Neural crest cells [f6]."
+  },
+  {
+   "id": "r5",
+   "q": "In Hirschsprung disease, why does the bowel widen?",
+   "a": "The stretch without nerve cells cannot relax, so contents collect above it [f8]."
+  }
+ ],
+ "shows_up": [
+  "E06.01.04",
+  "E14.01.02",
+  "E15.08.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 3",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 3 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2 and confirmed the last fixes. Checked against the pages of the three books; papers as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 3 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at General and MBBS (all folds open) and every question asked and answered, light and dark. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). Long More lines and sources wrap. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+ "spec": 1,
+ "id": "E09.01.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Key teratogens",
+ "tier": "B",
+ "objective": {
+  "verb": "relate",
+  "text": "Relate well-known teratogens to the harm they can cause."
+ },
+ "body": {
+  "general": "What can reach a baby in the womb and harm it? Such an agent is a teratogen [f1]. Rubella (German measles), a virus, can damage the eyes, ears and heart [f2]. Cytomegalovirus, another virus, can harm the baby while the mother feels well [f4]. Some medicines can: thalidomide, a sleeping pill, left babies with missing or short limbs [f7]. Alcohol can harm the brain, face and heart, and probably no amount is safe [f12,f13]. Radiation and high body heat can also cause defects [f16,f17]. Diabetes or obesity before pregnancy raises the risk [f18].",
+  "mbbs": "Rubella causes cataracts, heart defects and deafness [f2]. Cytomegalovirus is often silent in the mother [f4]. Birth defects linked to Zika occur in about 1 in 10 pregnancies with confirmed infection [f6]. It is about 1 in 7 when the infection is in the first trimester [f6]. Thalidomide causes limb defects; isotretinoin affects ears, jaw, palate and heart [f7,f9]. Valproate’s highest risk is spina bifida [f10]. Warfarin affects the skeleton [f11]. Ondansetron in early pregnancy is linked to a small rise in facial clefts [f15]. Alcohol has probably no safe level [f13]. Fetal alcohol spectrum disorders affect at least 1 in 100 children, and up to 1 in 20 where they have been looked for properly [f14]. Ionising radiation can cause almost any defect [f16]. Hyperthermia causes neural tube defects [f17]. Pregestational diabetes and obesity raise neural tube and heart defects [f18]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Teratogens are agents that can cause birth defects. They include infections, medicines, other chemicals, radiation, heat and some illnesses of the mother.",
+   "cite": "E09.01, E09.01 Tbl 9.1",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Rubella (German measles) in the mother can give the baby cataracts (cloudy lenses in the eyes), heart defects and hearing loss.",
+   "cite": "E09.01 Tbl 9.1 · R10 ch20 p481",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "A rubella vaccine, now widely used, has almost ended these defects.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Cytomegalovirus often gives the mother no symptoms, yet it can harm the baby badly.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Some babies with cytomegalovirus look well at birth. Hearing loss, poor sight or learning problems can appear later.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Birth defects linked to Zika occur in about 1 in 10 pregnancies with confirmed infection. It is about 1 in 7 when the infection is in the first trimester.",
+   "cite": "E09.01 · R05bw",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-057",
+   "note": "D-057 (b), option 2 (owner, 14 Dec 2026); split into two sentences for the 25-word limit"
+  },
+  {
+   "id": "f7",
+   "text": "In 1961, doctors traced a sudden rise in missing or short limbs to thalidomide, a sleeping pill. This showed that medicines can cross the placenta and cause defects.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Thalidomide is still used for some diseases, such as leprosy. Babies exposed to it still have limb defects.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Isotretinoin, a medicine for severe acne, can cause small ears, a small lower jaw, cleft palate and heart defects.",
+   "cite": "E09.01, E09.01 Tbl 9.1 · R10 ch20 p479",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Valproate, a medicine for epilepsy, raises the risk of several defects, most of all spina bifida. Seizures need treatment too, so doctors weigh the choice of medicine and its dose.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Warfarin, which stops blood clots, can harm the nose and the long bones. Heparin, which also stops clots, does not seem to cause defects.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Alcohol can harm the baby’s brain, face and heart.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "There is probably no safe amount of alcohol in pregnancy.",
+   "cite": "E09.01 · R10 ch20 p476",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f14",
+   "text": "Fetal alcohol spectrum disorders affect at least 1 in 100 children, and up to 1 in 20 where they have been looked for properly.",
+   "cite": "E09.01 · R05by",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-057",
+   "note": "D-057 (a), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f15",
+   "text": "Ondansetron in early pregnancy is linked to a small rise in facial clefts.",
+   "cite": "E09.01 · R05bv",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-057",
+   "note": "D-057 (d), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f16",
+   "text": "Ionising radiation kills fast-dividing cells. It can cause almost any defect, depending on the dose and the stage.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f17",
+   "text": "A high body temperature, from fever or perhaps a hot tub or sauna, can cause defects of the neural tube, such as spina bifida.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f18",
+   "text": "Diabetes or obesity before pregnancy raises the risk of neural tube and heart defects.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f19",
+   "text": "Langman says that about 30 in 100 pregnancies with a positive Zika test are “adversely affected”, which is probably a wider count. A US registry counted only a set list of brain, eye and nerve defects. It found them in 24 of 250 pregnancies with confirmed infection, and in 15 in 100 when it was in the first trimester.",
+   "cite": "E09.01 · R05bw",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-057"
+  },
+  {
+   "id": "f20",
+   "text": "Langman gives 24 to 48 cases of fetal alcohol spectrum disorder per 1,000 births. A study that examined first-graders in four US communities found 11 to 50 per 1,000 on its cautious count.",
+   "cite": "E09.01 · R05by",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-057"
+  },
+  {
+   "id": "f21",
+   "text": "Langman also links ondansetron to heart defects. A study of 1.8 million pregnancies found no rise in heart defects, and 2.7 more clefts per 10,000 births.",
+   "cite": "E09.01 · R05bv",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-057"
+  },
+  {
+   "id": "f22",
+   "text": "Radiation harms the developing brain most between about 8 and 15 weeks after fertilization. This comes from studies of atomic-bomb survivors; Langman gives no weeks.",
+   "cite": "· R05lu",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f23",
+   "text": "Langman gives figures for women who were pregnant at Hiroshima and Nagasaki and survived. In 100 of them, 28 miscarried and 25 had a child who died within a year. Also, 25 had a child with severe brain or nerve defects. We think these describe women close to the blasts. That is our reading, not a published finding.",
+   "cite": "E09.01",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-090"
+  },
+  {
+   "id": "f24",
+   "text": "Books differ on chickenpox. Langman gives a risk of 0.4 in 100 before week 13 of pregnancy and 2 in 100 in weeks 13 to 20. Moore gives 20 in 100 in the critical period. A study that followed 1,373 women matches Langman.",
+   "cite": "E09.01 · R05bx, R10 ch20 p481",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f25",
+   "text": "Books differ on fetal alcohol syndrome, the severe end of the spectrum. Per 1,000 births, Langman gives 2 to 9, Moore 1 to 2 and Larsen 2.",
+   "cite": "E09.01 · R10 ch20 p476, R11 ch5 p135",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.teratogen"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "If the mother feels well, an infection cannot harm her baby.",
+   "right": "Cytomegalovirus often gives the mother no symptoms, yet it can harm the baby badly.",
+   "cite": "E09.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A baby is born with cloudy lenses in the eyes, a heart defect and hearing loss. Which infection in early pregnancy best fits?",
+   "options": [
+    "Mumps",
+    "Influenza",
+    "Rubella",
+    "Polio"
+   ],
+   "answer": 2,
+   "why": "This group of defects is typical of it.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A pregnant woman catches cytomegalovirus but feels well. What is true for her baby?",
+   "options": [
+    "The baby is safe, as she is not ill",
+    "The baby can still be harmed",
+    "The baby is safe, as viruses cannot reach it",
+    "The baby can be harmed only during birth"
+   ],
+   "answer": 1,
+   "why": "This virus is often silent in the mother.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In 1961, many babies were born with missing or short limbs. What had many of their mothers taken?",
+   "options": [
+    "A pill for sleep",
+    "A pill for acne",
+    "A pill for epilepsy",
+    "A pill for blood clots"
+   ],
+   "answer": 0,
+   "why": "The defect was so rare that doctors noticed the link.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which three parts of the baby does rubella often damage?",
+   "a": "The eyes, the ears and the heart [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Which medicine left many babies with missing or short limbs?",
+   "a": "Thalidomide, a sleeping pill [f7]."
+  },
+  {
+   "id": "r3",
+   "q": "Can cytomegalovirus harm a baby if the mother feels well?",
+   "a": "Yes; she often has no symptoms [f4]."
+  },
+  {
+   "id": "r4",
+   "q": "How much alcohol is safe in pregnancy?",
+   "a": "Probably none [f13]."
+  }
+ ],
+ "shows_up": [
+  "E06.01.07",
+  "E09.01.04",
+  "E12.02.04",
+  "E19.04.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB7 Ch 9 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB7 Ch 9 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "body.mbbs.12": "ok",
+    "body.mbbs.13": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "f20": "ok",
+    "f21": "ok",
+    "f22": "ok",
+    "f23": "ok",
+    "f24": "ok",
+    "f25": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB7 Ch 9 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light and dark, the first two columns of the General page in light and dark, every question in both themes. All 25 facts, More and source lists wrap cleanly. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. Cloudy lenses are described in words. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch09-birth-defects-prenatal-dx.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}
