@@ -1,0 +1,2095 @@
+{
+ "spec": 1,
+ "episode": "S1E05",
+ "about": "State + cameras per 3D shot (format: tools/look-dev/README.md sections 6 and 10). Made by handoff/s1e05v/work/make_render.py from the animatic (scratch) voice: run it again with the final voice. `build: entry` = the S1E01 disc + entry zones; S02-S04 = the embryo builder.",
+ "fps": 30,
+ "env_seed": 0,
+ "words": {
+  "Head end": "head",
+  "Halfway": "halfway",
+  "Tail end": "tail",
+  "Paraxial mesoderm": "paraxial",
+  "Intermediate mesoderm": "intermediate",
+  "Lateral plate mesoderm": "lateral",
+  "Paraxial": "paraxial",
+  "Intermediate": "intermediate",
+  "Lateral plate": "lateral",
+  "Outside the embryo": "outside"
+ },
+ "overlay": {
+  "part": "Mesoderm · Part 5"
+ },
+ "shots": {
+  "S02": {
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "day": 16,
+     "scene": "sc-E00.01.04",
+     "hl": "streak",
+     "glow": 0.4,
+     "dim": {
+      "epi": 0.8,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "cam_lesson": {
+      "az": 180,
+      "el": 85,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S03": {
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "day": 16,
+     "scene": "sc-E00.01.04",
+     "hl": "node",
+     "glow": 0.4,
+     "dim": {
+      "epi": 0.8,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "ring": "node",
+     "cam_lesson": {
+      "az": 180,
+      "el": 85,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S04": {
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "day": 16,
+     "scene": "sc-E00.01.04",
+     "hl": "both",
+     "glow": 0.3,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "cam_lesson": {
+      "az": 180,
+      "el": [
+       85,
+       72
+      ],
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S05": {
+   "build": "entry",
+   "overlay": {
+    "anchor": {
+     "Mesoderm": [
+      "cell1"
+     ]
+    },
+    "why": "the cells that go in are the mesoderm being formed"
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "1": [
+       0.3,
+       0.85
+      ],
+      "2": [
+       0.38,
+       0.93
+      ],
+      "3": [
+       0.46,
+       1
+      ]
+     },
+     "count": 2,
+     "stop": 0.62,
+     "paths": false,
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "disc",
+      "fill": [
+       0.5,
+       0.6
+      ],
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S06": {
+   "build": "entry",
+   "overlay": {
+    "anchor": {
+     "Head end": [
+      "head-end"
+     ],
+     "Halfway": [
+      "halfway"
+     ],
+     "Tail end": [
+      "tail-end"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "mark_ring": [
+      [
+       0,
+       null
+      ],
+      [
+       0.3706,
+       "head"
+      ],
+      [
+       0.4856,
+       "half"
+      ],
+      [
+       0.591,
+       "tail"
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S07": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "1": [
+       0.02,
+       0.17
+      ],
+      "2": [
+       0.11,
+       0.26
+      ],
+      "4": [
+       0.2,
+       0.35
+      ]
+     },
+     "count": 1,
+     "side": 1,
+     "stop": {
+      "1": 0.85,
+      "2": 0.62,
+      "4": 0.72
+     },
+     "mark_ring": [
+      [
+       0,
+       "head"
+      ],
+      [
+       0.1,
+       "half"
+      ],
+      [
+       0.19,
+       "tail"
+      ],
+      [
+       0.36,
+       null
+      ],
+      [
+       0.773,
+       "head"
+      ],
+      [
+       0.8192,
+       "half"
+      ],
+      [
+       0.8654,
+       "tail"
+      ],
+      [
+       0.9232,
+       null
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S08": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "0": [
+       0.44,
+       0.97
+      ]
+     },
+     "mark_ring": [
+      [
+       0,
+       "front"
+      ],
+      [
+       0.44,
+       null
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "front",
+      "fill": 0.55
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S09": {
+   "build": "entry",
+   "overlay": {
+    "anchor": {
+     "Paraxial mesoderm": [
+      "paraxial"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      [
+       0,
+       16
+      ],
+      [
+       0.8,
+       17
+      ],
+      [
+       1,
+       17
+      ]
+     ],
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "1": [
+       0.09,
+       0.4
+      ]
+     },
+     "marks": [
+      1
+     ],
+     "mark_ring": [
+      [
+       0,
+       "head"
+      ],
+      [
+       0.09,
+       null
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "front",
+      "fill": [
+       0.6,
+       0.5
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S10": {
+   "build": "entry",
+   "overlay": {
+    "anchor": {
+     "Intermediate mesoderm": [
+      "intermediate"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      [
+       0,
+       16
+      ],
+      [
+       0.8,
+       17
+      ],
+      [
+       1,
+       17
+      ]
+     ],
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "2": [
+       0.13,
+       0.5
+      ]
+     },
+     "settled": [
+      1
+     ],
+     "marks": [
+      1,
+      2
+     ],
+     "lit": [
+      [
+       0,
+       [
+        2
+       ]
+      ]
+     ],
+     "mark_ring": [
+      [
+       0,
+       "half"
+      ],
+      [
+       0.13,
+       null
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "middle",
+      "fill": 0.48,
+      "at": [
+       0.5,
+       0.52
+      ],
+      "pan": [
+       0.3,
+       0.0
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S11": {
+   "build": "entry",
+   "overlay": {
+    "anchor": {
+     "Lateral plate mesoderm": [
+      "lateral"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      [
+       0,
+       16
+      ],
+      [
+       0.8,
+       17
+      ],
+      [
+       1,
+       17
+      ]
+     ],
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "3": [
+       0.16,
+       0.62
+      ]
+     },
+     "settled": [
+      1,
+      2
+     ],
+     "marks": [
+      1,
+      2,
+      3
+     ],
+     "lit": [
+      [
+       0,
+       [
+        3
+       ]
+      ]
+     ],
+     "mark_ring": [
+      [
+       0,
+       "back"
+      ],
+      [
+       0.16,
+       null
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "middle",
+      "fill": 0.48,
+      "at": [
+       0.5,
+       0.52
+      ],
+      "pan": [
+       0.0,
+       -0.12
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S12": {
+   "build": "entry",
+   "overlay": {
+    "anchor": {
+     "Outside the embryo": [
+      "outside"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      [
+       0,
+       16
+      ],
+      [
+       0.8,
+       17
+      ],
+      [
+       1,
+       17
+      ]
+     ],
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "4": [
+       0.2155,
+       0.78
+      ]
+     },
+     "settled": [
+      1,
+      2,
+      3
+     ],
+     "marks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": [
+      [
+       0,
+       [
+        4
+       ]
+      ]
+     ],
+     "mark_ring": [
+      [
+       0,
+       "tail"
+      ],
+      [
+       0.2155,
+       null
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "tail",
+      "fill": [
+       0.6,
+       0.48
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S13": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "settled": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "marks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": [
+      [
+       0,
+       null
+      ],
+      [
+       0.5203,
+       []
+      ],
+      [
+       0.6238,
+       [
+        1
+       ]
+      ],
+      [
+       0.7337,
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       0.8378,
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      [
+       0.892,
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "mark_ring": [
+      [
+       0,
+       null
+      ],
+      [
+       0.5203,
+       "head"
+      ],
+      [
+       0.6937,
+       "half"
+      ],
+      [
+       0.7978,
+       "back"
+      ],
+      [
+       0.852,
+       "tail"
+      ],
+      [
+       0.942,
+       null
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "all",
+      "fill": 0.72,
+      "at": [
+       0.5,
+       0.42
+      ],
+      "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S14": {
+   "build": "entry",
+   "overlay": {
+    "anchor": {
+     "Paraxial": [
+      "paraxial"
+     ],
+     "Intermediate": [
+      "intermediate"
+     ],
+     "Lateral plate": [
+      "lateral"
+     ],
+     "Outside the embryo": [
+      "outside"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "settled": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "marks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": [
+      [
+       0,
+       []
+      ],
+      [
+       0.1205,
+       [
+        1
+       ]
+      ],
+      [
+       0.2527,
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       0.3803,
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      [
+       0.5461,
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "all",
+      "fill": 0.72,
+      "at": [
+       0.5,
+       0.42
+      ],
+      "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S15": {
+   "build": "entry",
+   "overlay": {
+    "anchor": {
+     "Head end": [
+      "head-end"
+     ],
+     "Halfway": [
+      "halfway"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "settled": [
+      1,
+      2
+     ],
+     "marks": [
+      1,
+      2
+     ],
+     "lit": [
+      [
+       0,
+       []
+      ],
+      [
+       0.2822,
+       [
+        1
+       ]
+      ],
+      [
+       0.5944,
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "mark_ring": [
+      [
+       0,
+       null
+      ],
+      [
+       0.2822,
+       "head"
+      ],
+      [
+       0.5944,
+       "half"
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "half",
+      "fill": [
+       0.5,
+       0.6
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "S16": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      [
+       0,
+       16
+      ],
+      [
+       0.7343,
+       16
+      ],
+      [
+       0.8843,
+       17
+      ],
+      [
+       1,
+       17
+      ]
+     ],
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "3": [
+       0.7343,
+       0.8943
+      ]
+     },
+     "count": 1,
+     "side": 1,
+     "wait": true,
+     "mark_ring": "cell",
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.44,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ],
+   "overlay": {
+    "anchor": {
+     "Lateral plate mesoderm": [
+      "cell3"
+     ]
+    }
+   }
+  },
+  "S17": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      [
+       0,
+       16
+      ],
+      [
+       0.603,
+       16
+      ],
+      [
+       0.753,
+       17
+      ],
+      [
+       1,
+       17
+      ]
+     ],
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "4": [
+       0.603,
+       0.763
+      ]
+     },
+     "count": 1,
+     "side": 1,
+     "wait": true,
+     "mark_ring": "cell",
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "all",
+      "fill": 0.72,
+      "at": [
+       0.44,
+       0.42
+      ],
+      "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ],
+   "overlay": {
+    "anchor": {
+     "Outside the embryo": [
+      "cell4"
+     ]
+    }
+   }
+  },
+  "SS1": {
+   "build": "entry",
+   "note": "Frame 1 = the disc; the host cut-in from about 1.5 s is composited",
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "mark_ring": [
+      [
+       0,
+       "head"
+      ],
+      [
+       0.11,
+       "half"
+      ],
+      [
+       0.22,
+       null
+      ],
+      [
+       0.6337,
+       "head"
+      ],
+      [
+       0.8169,
+       "half"
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "SS2": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      0.37
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "hl": "streak",
+     "glow": 0.35,
+     "cam_lesson": {
+      "az": 180,
+      "el": 70,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.37,
+      0.62
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "hl": "streak",
+     "glow": 0.35,
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "streak",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.62,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "1": [
+       0.0,
+       0.8
+      ],
+      "2": [
+       0.1,
+       0.9
+      ],
+      "3": [
+       0.2,
+       1
+      ]
+     },
+     "count": 2,
+     "stop": 0.7,
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "half",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "SS3": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      0.3333
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "marks": [
+      1
+     ],
+     "mark_ring": "head",
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "front",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.3333,
+      0.6667
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      16,
+      17
+     ],
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "1": [
+       0,
+       1
+      ]
+     },
+     "marks": [
+      1
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "front",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.6667,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "settled": [
+      1
+     ],
+     "marks": [
+      1
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "SS4": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      0.3333
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 16,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "marks": [
+      2
+     ],
+     "mark_ring": "half",
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "middle",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.3333,
+      0.6667
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      16,
+      17
+     ],
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "2": [
+       0,
+       1
+      ]
+     },
+     "marks": [
+      2
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "middle",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.6667,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "settled": [
+      2
+     ],
+     "marks": [
+      2
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "disc",
+      "fill": 0.6,
+      "at": [
+       0.5,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "SS5": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      0.3275
+     ],
+     "scene": "sc-E00.01.04",
+     "day": [
+      16,
+      17
+     ],
+     "outside": "margin",
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "3": [
+       0,
+       0.9
+      ]
+     },
+     "marks": [
+      3
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "middle",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.3,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.3275,
+      0.5455
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "marks": [
+      4
+     ],
+     "mark_ring": "tail",
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "tail",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.5455,
+      0.8
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "4": [
+       0,
+       1
+      ]
+     },
+     "marks": [
+      4
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "tail",
+      "fill": 0.55,
+      "why": "tail frame: the margin runs out of view"
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.8,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "settled": [
+      3,
+      4
+     ],
+     "marks": [
+      3,
+      4
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "all",
+      "fill": 0.72,
+      "at": [
+       0.5,
+       0.42
+      ],
+      "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  },
+  "SS6": {
+   "build": "entry",
+   "segs": [
+    {
+     "f": [
+      0,
+      0.1367
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "marks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "streak",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.1367,
+      0.44
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "go": {
+      "1": [
+       0,
+       1
+      ],
+      "2": [
+       0,
+       1
+      ],
+      "3": [
+       0,
+       1
+      ],
+      "4": [
+       0,
+       1
+      ]
+     },
+     "marks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "all",
+      "fill": 0.72,
+      "at": [
+       0.5,
+       0.42
+      ],
+      "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.44,
+      0.72
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "settled": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "marks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 70,
+      "fit": "all",
+      "fill": 0.72,
+      "at": [
+       0.5,
+       0.42
+      ],
+      "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    },
+    {
+     "f": [
+      0.72,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "outside": true,
+     "alpha": {
+      "epi": 0.1
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "settled": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "marks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 60,
+      "fit": "all",
+      "fill": 0.72,
+      "at": [
+       0.5,
+       0.42
+      ],
+      "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
+     }
+    }
+   ]
+  }
+ }
+}
