@@ -1492,7 +1492,7 @@ html.dev-p .rv-hsheet{max-height:92dvh}
 html.dev-pl .pl-gh{top:var(--top-h)}   /* here the transcript scrolls with the page: its headings park under the header, not behind it (2.4.11) */
 .pl-gh .lrow{font-size:var(--fs-sm);font-weight:700}
 .pl-grp.on .pl-gh .nm{color:var(--accent-text)}
-.pl-lines{margin:0 0 8px;padding-left:1.4em;font-size:var(--fs-sm);line-height:1.5}
+.pl-lines{margin:0 0 8px;padding-left:2em;font-size:var(--fs-sm);line-height:1.5}
 .pl-lines li{padding:1px 4px;border-radius:6px}
 .pl-lines li.on{background:var(--L2);box-shadow:inset 3px 0 0 var(--accent-text)}
 .pl-stage:fullscreen{max-height:none;border-radius:0;aspect-ratio:auto}

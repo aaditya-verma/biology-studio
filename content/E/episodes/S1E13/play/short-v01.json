@@ -1,0 +1,106 @@
+{
+ "spec": 1,
+ "episode": "S1E13",
+ "title": "Body folding",
+ "cut": "short",
+ "version": "01",
+ "fixture": false,
+ "question": "How did your body fold itself shut?",
+ "frame": "9:16",
+ "duration": 48.487,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 4.604,
+   "text": "Your navel marks the last gap in a body that folded itself shut. How?",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 5.404,
+   "end": 11.185,
+   "text": "Before folding, the embryo is a flat sheet, with a sac above it and a sac below.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 12.185,
+   "end": 19.489,
+   "text": "The future brain and spinal cord grow fast. The sheet bulges, and both ends curl under.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 20.989,
+   "end": 27.104,
+   "text": "At the same time, the two sides fold down and meet, closing the front.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 28.604,
+   "end": 35.703,
+   "text": "Part of the lower sac tucks in as gut. The rest stays outside, on a stalk.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 37.203,
+   "end": 43.9,
+   "text": "One last gap stays, at the future umbilical cord. Today, it is your navel.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 45.9,
+   "end": 47.487,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [
+  {
+   "term": "embryo",
+   "t": 2.367
+  },
+  {
+   "term": "gut",
+   "t": 31.0
+  },
+  {
+   "term": "lower sac",
+   "t": 32.7
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": {
+  "host": "github-release",
+  "tag": "media-S1E13-short-v01",
+  "rungs": [
+   {
+    "rung": "720x1280",
+    "file": "short-v01-720x1280.mp4",
+    "bytes": 1930985,
+    "sha256": "522be03949d0412cd59d47d6f37bfdbeff5ec0b52e62ea86c22b835c1b781a26",
+    "size": [
+     720,
+     1280
+    ]
+   }
+  ]
+ },
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": "0bb6380335675d0ddb54bd76b4f8df63d96aa66d939e69a1cce4c16ea6173bca"
+}

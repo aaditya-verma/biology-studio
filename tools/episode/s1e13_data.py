@@ -137,9 +137,10 @@ IDEAS = {"general": [
     dict(id="S1E13.G.i04", frm="G21", to="G25", objective="Say what the last gap in the front wall becomes.", check_by="E06.03.01", title="Back to our question"),
 ]}
 RETIRED, SHOTS_RETIRED = [], []
+PANEL_Q = {"general": "How did a flat sheet fold shut into a body?", "short": "How did your body fold itself shut?"}   # EDIT: the pause panel's question; the spoken ones ("How did that sheet fold shut?", "How?") lean on the line before (app text only, play_pack.py; S1E13L)
 VCHECKS = {
   "G23": {"kind": "mcq", "card": "E06.03.01", "q": "q1", "options": ["Its own growth", "Placenta pulls", "Fluid shrinks"], "answer": 0,
-          "panel": "What makes the flat sheet fold?", "why": "The growing brain and lengthening neural tube (future spinal cord) make the disc bulge and its ends swing underneath."},
+          "panel": "What makes the flat sheet fold?", "why": "The growing brain and lengthening neural tube (future spinal cord) make the sheet bulge and its ends swing underneath."},
   "G24": {"kind": "mcq", "card": "E06.03.01", "q": "q3", "options": ["All", "Part", "None"], "answer": 1,
           "panel": "How much of the yolk sac becomes gut?", "why": "Folding takes in only part of the yolk sac as gut. The rest stays outside, linked by a stalk called the vitelline duct."},
 }

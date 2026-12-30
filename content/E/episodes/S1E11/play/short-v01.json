@@ -1,0 +1,98 @@
+{
+ "spec": 1,
+ "episode": "S1E11",
+ "title": "Mesoderm strips",
+ "cut": "short",
+ "version": "01",
+ "fixture": false,
+ "question": "Where did your arm bones and most of your arm muscle begin?",
+ "frame": "9:16",
+ "duration": 51.441,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 6.357,
+   "text": "Your arm bones began in one part of the embryo. Most of the muscle began in another. Where?",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 7.157,
+   "end": 16.035,
+   "text": "Week three. Each side of the trunk has three strips of tissue: thick, narrow, thin.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 17.035,
+   "end": 23.126,
+   "text": "The thin strip splits into two sheets. The outer one goes on to build your limb bones.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 24.626,
+   "end": 31.129,
+   "text": "The thick strip breaks into paired blocks, about three pairs a day. These are somites.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 32.629,
+   "end": 38.401,
+   "text": "Later, some of their cells travel into the limbs, and make most of the muscle there.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 39.901,
+   "end": 47.354,
+   "text": "Bones from the thin strip, most of the muscle from the thick one. Two strips, one arm.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 48.854,
+   "end": 50.441,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [
+  {
+   "term": "somites",
+   "t": 30.567
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": {
+  "host": "github-release",
+  "tag": "media-S1E11-short-v01",
+  "rungs": [
+   {
+    "rung": "720x1280",
+    "file": "short-v01-720x1280.mp4",
+    "bytes": 1633159,
+    "sha256": "acff400c0f24e01325a3698bd9e0c0098c218621091265059394635edd8a5ecd",
+    "size": [
+     720,
+     1280
+    ]
+   }
+  ]
+ },
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": "98bcb49b46142edb6b68b84bdeb5774a577cdfdacabbc9a42501f0b6447c3f4a"
+}

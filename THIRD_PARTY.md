@@ -1,6 +1,6 @@
 # Third-party licences (RULES H10)
 
-*(Purpose: every library, model and asset the project uses, with its licence and where it may live. Updated: 22 Nov 2026 · Bio · Build · U2 look tokens — Figtree + Atkinson Hyperlegible Next self-hosted (OFL, D-077). Before: 20 Nov 2026 · Bio · Fix · Visual style 2 port — real-media section mirroring the registry § Media (D-046). Before: 18 Nov 2026 · Bio · Build · V1 viewer — three.js r170 vendored into the app; its licence checked against the file.)*
+*(Purpose: every library, model and asset the project uses, with its licence and where it may live. Updated: 30 Dec 2026 · Bio · Fix · S1E11 + S1E13 play files — Parler row: all episodes, speaker Mary; Inter and Arial rows. Before: 22 Nov 2026 · Bio · Build · U2 look tokens — Figtree + Atkinson Hyperlegible Next self-hosted (OFL, D-077). Before: 20 Nov 2026 · Bio · Fix · Visual style 2 port — real-media section mirroring the registry § Media (D-046). Before: 18 Nov 2026 · Bio · Build · V1 viewer — three.js r170 vendored into the app; its licence checked against the file.)*
 
 Licences marked ✔ were checked against the project's own licence file; the rest stay ≈ until checked. "Repo" = may be committed; "Laptop" = installed per person, never committed.
 
@@ -18,7 +18,9 @@ Licences marked ✔ were checked against the project's own licence file; the res
 | NumPy | kit; `tools/stills` (image compare) | BSD-3-Clause | pip |
 | Pillow | `common/overlay.py`; layout-check contact sheets | MIT-CMU (HPND) | pip |
 | PyTorch | `D_tts`; `tools/episode/voice_parler.py`, `timing.py --method ctc` (R1T) | BSD-3-Clause | pip |
-| Indic Parler-TTS (`ai4bharat/indic-parler-tts`, speaker Thoma; fp16 copy) | S1E01 narration — `tools/episode/voice_parler.py` (D-045 V-d) | Apache-2.0 ≈ (gated on Hugging Face; accepted on the owner's account) | Laptop (`models/`, never committed) |
+| Indic Parler-TTS (`ai4bharat/indic-parler-tts`, speaker **Mary**; fp16 copy) | narration of every published episode (S1E01, S1E03, S1E08, S1E11, S1E13) and of the coming ones — `tools/episode/voice_parler.py` (D-045 V-d, D-138; only S1E01's Shorts v01 and v02 have the earlier speaker, Thoma); credited as an AI voice on every release (H9) | Apache-2.0 ≈ (gated on Hugging Face; accepted on the owner's account) | Laptop (`models/`, never committed) |
+| Inter Bold (registry T36) | the character "≈" in video labels — `tools/episode/overlay.py` | SIL OFL 1.1 ✔ (`apps/fonts/OFL-Inter.txt`) | Laptop (`apps/fonts/`); drawn into the video's picture, the font file is never committed |
+| Arial Bold (Windows system font, © Monotype) | the burned captions of the Shorts S1E03, S1E08, S1E11 and S1E13: ffmpeg falls back to it because Atkinson Hyperlegible Next is not installed on the laptop | Proprietary, comes with Windows ≈ (Microsoft's font terms not read) | Laptop (Windows); only its drawn letters are in the videos, the font file is never committed or shared |
 | parler_tts 0.2.2 · transformers 4.46.1 · sentencepiece | `apps/venv-parler` for `voice_parler.py` | Apache-2.0 ≈ · Apache-2.0 ≈ · Apache-2.0 ≈ | Laptop (venv) |
 | torchaudio + wav2vec2 ASR base 960h (`WAV2VEC2_ASR_BASE_960H`, fairseq weights) | forced aligner — `tools/episode/timing.py --method ctc` (R1T) | BSD-2-Clause ≈ · MIT ≈ (fairseq) | Laptop (venv; weights downloaded on first use) |
 | soundfile | `D_tts` | BSD-3-Clause | pip |

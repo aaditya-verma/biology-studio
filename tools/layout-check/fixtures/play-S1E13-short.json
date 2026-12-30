@@ -1,0 +1,79 @@
+{
+ "spec": 1,
+ "episode": "S1E13",
+ "title": "Body folding",
+ "cut": "short",
+ "version": null,
+ "fixture": true,
+ "question": "How did your body fold itself shut?",
+ "frame": "9:16",
+ "duration": 49.6,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 5.9,
+   "text": "Your navel marks the last gap in a body that folded itself shut. How?",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 6.7,
+   "end": 13.8,
+   "text": "Before folding, the embryo is a flat sheet, with a sac above it and a sac below.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 14.8,
+   "end": 21.5,
+   "text": "The future brain and spinal cord grow fast. The sheet bulges, and both ends curl under.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 23.0,
+   "end": 28.9,
+   "text": "At the same time, the two sides fold down and meet, closing the front.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 30.4,
+   "end": 37.1,
+   "text": "Part of the lower sac tucks in as gut. The rest stays outside, on a stalk.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 38.6,
+   "end": 44.5,
+   "text": "One last gap stays, at the future umbilical cord. Today, it is your navel.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 46.5,
+   "end": 48.6,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

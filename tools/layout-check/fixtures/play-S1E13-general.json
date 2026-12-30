@@ -1,0 +1,353 @@
+{
+ "spec": 1,
+ "episode": "S1E13",
+ "title": "Body folding",
+ "cut": "general",
+ "version": null,
+ "fixture": true,
+ "question": "How did a flat sheet fold shut into a body?",
+ "frame": "16:9",
+ "duration": 186.7,
+ "ideas": [
+  {
+   "id": "S1E13.G.i01",
+   "title": "The ends curl",
+   "next_q": "What closes the front?",
+   "objective": "Say what makes the flat disc fold.",
+   "check_by": "G23",
+   "from": "G01",
+   "to": "G10",
+   "start": 0.0,
+   "pause_at": 58.9,
+   "end": 59.2
+  },
+  {
+   "id": "S1E13.G.i02",
+   "title": "The sides meet",
+   "next_q": "What did the folds tuck in?",
+   "objective": "Say where the front body wall stays open after the sides meet.",
+   "check_by": "E06.03.01",
+   "from": "G11",
+   "to": "G15",
+   "start": 59.2,
+   "pause_at": 92.9,
+   "end": 93.2
+  },
+  {
+   "id": "S1E13.G.i03",
+   "title": "Tucked inside",
+   "next_q": "So what is our answer?",
+   "objective": "Say how much of the yolk sac becomes gut.",
+   "check_by": "G24",
+   "from": "G16",
+   "to": "G20",
+   "start": 93.2,
+   "pause_at": 134.8,
+   "end": 135.1
+  },
+  {
+   "id": "S1E13.G.i04",
+   "title": "Back to our question",
+   "next_q": "",
+   "objective": "Say what the last gap in the front wall becomes.",
+   "check_by": "E06.03.01",
+   "from": "G21",
+   "to": "G25",
+   "start": 135.1,
+   "pause_at": null,
+   "end": 186.7
+  }
+ ],
+ "primer": {
+  "start": 9.8,
+  "end": 25.3,
+  "parts": [
+   {
+    "term": "amnion",
+    "card": "E06.03.01",
+    "line": "G03",
+    "start": 12.6
+   },
+   {
+    "term": "yolk sac",
+    "card": "E06.03.01",
+    "line": "G04",
+    "start": 16.7
+   },
+   {
+    "term": "endoderm",
+    "card": "E00.01.04",
+    "line": "G05",
+    "start": 19.9
+   }
+  ]
+ },
+ "checks": [
+  {
+   "line": "G23",
+   "kind": "mcq",
+   "prompt": "Quick check. What folds the sheet: its own growth, the placenta pulling, or shrinking fluid?",
+   "options": [
+    "Its own growth",
+    "Placenta pulls",
+    "Fluid shrinks"
+   ],
+   "answer": 0,
+   "why": "The growing brain and lengthening neural tube (future spinal cord) make the sheet bulge and its ends swing underneath.",
+   "cite": "E06.03",
+   "card": "E06.03.01",
+   "panel": "What makes the flat sheet fold?",
+   "at": 156.8,
+   "reveal_at": 160.5,
+   "region": null
+  },
+  {
+   "line": "G24",
+   "kind": "mcq",
+   "prompt": "How much of the yolk sac becomes gut: all, part, or none?",
+   "options": [
+    "All",
+    "Part",
+    "None"
+   ],
+   "answer": 1,
+   "why": "Folding takes in only part of the yolk sac as gut. The rest stays outside, linked by a stalk called the vitelline duct.",
+   "cite": "E06.03",
+   "card": "E06.03.01",
+   "panel": "How much of the yolk sac becomes gut?",
+   "at": 172.4,
+   "reveal_at": 176.2,
+   "region": null
+  }
+ ],
+ "lines": [
+  {
+   "id": "G01",
+   "start": 0.0,
+   "end": 8.8,
+   "text": "Your navel marks the last gap in a body that began as a flat sheet. How did that sheet fold shut?",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G02",
+   "start": 9.8,
+   "end": 12.3,
+   "text": "To answer that, meet three parts.",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G03",
+   "start": 12.6,
+   "end": 16.4,
+   "text": "The amnion: the wall of the fluid sac above.",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G04",
+   "start": 16.7,
+   "end": 19.6,
+   "text": "The yolk sac: the sac hanging below.",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G05",
+   "start": 19.9,
+   "end": 23.3,
+   "text": "The endoderm: this layer, the future gut lining.",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G06",
+   "start": 25.3,
+   "end": 28.2,
+   "text": "Here is the sheet from the side.",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G07",
+   "start": 29.7,
+   "end": 36.8,
+   "text": "Then the future brain and spinal cord grow fast, and the sheet bulges up into the fluid.",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G08",
+   "start": 37.9,
+   "end": 42.1,
+   "text": "So head and tail swing under, and the body curls.",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G09",
+   "start": 44.1,
+   "end": 50.4,
+   "text": "Think of folding paper, except no hand does it. The embryo folds because it grows.",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G10",
+   "start": 51.4,
+   "end": 57.3,
+   "text": "By day thirty-five, it is a tight C. But what closes the front?",
+   "idea": "S1E13.G.i01"
+  },
+  {
+   "id": "G11",
+   "start": 59.2,
+   "end": 64.7,
+   "text": "Rewind, and cut across. As the ends curl, the two sides fold down.",
+   "idea": "S1E13.G.i02"
+  },
+  {
+   "id": "G12",
+   "start": 65.7,
+   "end": 69.5,
+   "text": "They meet in front and close the body wall.",
+   "idea": "S1E13.G.i02"
+  },
+  {
+   "id": "G13",
+   "start": 71.5,
+   "end": 77.0,
+   "text": "If they do not, part of the baby's front wall is left open.",
+   "idea": "S1E13.G.i02"
+  },
+  {
+   "id": "G14",
+   "start": 78.4,
+   "end": 84.7,
+   "text": "The folds pull the amnion round too, so the whole embryo lies inside the fluid.",
+   "idea": "S1E13.G.i02"
+  },
+  {
+   "id": "G15",
+   "start": 85.7,
+   "end": 91.2,
+   "text": "But the front keeps one gap, at the future umbilical cord. Remember it.",
+   "idea": "S1E13.G.i02"
+  },
+  {
+   "id": "G16",
+   "start": 93.2,
+   "end": 99.5,
+   "text": "Now look inside. Part of the yolk sac got folded in, and became the gut.",
+   "idea": "S1E13.G.i03"
+  },
+  {
+   "id": "G17",
+   "start": 100.5,
+   "end": 106.8,
+   "text": "The rest stays outside, on its own stalk: wide at first, then long and thin.",
+   "idea": "S1E13.G.i03"
+  },
+  {
+   "id": "G18",
+   "start": 108.3,
+   "end": 115.4,
+   "text": "The gut has three parts. Foregut by the head, midgut in the middle, hindgut by the tail.",
+   "idea": "S1E13.G.i03"
+  },
+  {
+   "id": "G19",
+   "start": 116.9,
+   "end": 123.6,
+   "text": "Its ends start sealed. The mouth end opens in week four, the anus in week seven.",
+   "idea": "S1E13.G.i03"
+  },
+  {
+   "id": "G20",
+   "start": 125.1,
+   "end": 133.1,
+   "text": "So the endoderm will line your gut and airways, and build the working cells of your liver and pancreas.",
+   "idea": "S1E13.G.i03"
+  },
+  {
+   "id": "G21",
+   "start": 135.1,
+   "end": 142.7,
+   "text": "So, how did that flat sheet fold shut? Its ends curled under, and its sides met in front.",
+   "idea": "S1E13.G.i04"
+  },
+  {
+   "id": "G22",
+   "start": 143.6,
+   "end": 148.2,
+   "text": "And the gap for the cord? Today, it is your navel.",
+   "idea": "S1E13.G.i04"
+  },
+  {
+   "id": "G23",
+   "start": 150.2,
+   "end": 156.5,
+   "text": "Quick check. What folds the sheet: its own growth, the placenta pulling, or shrinking fluid?",
+   "idea": "S1E13.G.i04"
+  },
+  {
+   "id": "G23a",
+   "start": 160.5,
+   "end": 165.1,
+   "text": "Its own growth, led by the future brain and spinal cord.",
+   "idea": "S1E13.G.i04"
+  },
+  {
+   "id": "G24",
+   "start": 167.1,
+   "end": 172.1,
+   "text": "How much of the yolk sac becomes gut: all, part, or none?",
+   "idea": "S1E13.G.i04"
+  },
+  {
+   "id": "G24a",
+   "start": 176.2,
+   "end": 178.7,
+   "text": "Only part. The rest stays outside.",
+   "idea": "S1E13.G.i04"
+  },
+  {
+   "id": "G25",
+   "start": 180.7,
+   "end": 185.7,
+   "text": "Next: how does each part of the body know where it belongs?",
+   "idea": "S1E13.G.i04"
+  }
+ ],
+ "labels": [
+  {
+   "term": "amnion",
+   "t": 12.6
+  },
+  {
+   "term": "yolk sac",
+   "t": 16.7
+  },
+  {
+   "term": "foregut",
+   "t": 108.3
+  },
+  {
+   "term": "hindgut",
+   "t": 108.3
+  },
+  {
+   "term": "midgut",
+   "t": 108.3
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [
+   "E06.03.01"
+  ],
+  "support": [
+   "E00.01.04"
+  ]
+ },
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": false
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

@@ -1,0 +1,314 @@
+{
+ "spec": 1,
+ "episode": "S1E11",
+ "title": "Mesoderm strips",
+ "cut": "general",
+ "version": null,
+ "fixture": true,
+ "question": "Where did your arm bones and most of your arm muscle begin?",
+ "frame": "16:9",
+ "duration": 189.6,
+ "ideas": [
+  {
+   "id": "S1E11.G.i01",
+   "title": "Three strips",
+   "next_q": "Which strip made the bone?",
+   "objective": "Put the three mesoderm strips in order, from the midline out.",
+   "check_by": "E06.02.01",
+   "from": "G01",
+   "to": "G07",
+   "start": 0.0,
+   "pause_at": 46.9,
+   "end": 47.2
+  },
+  {
+   "id": "S1E11.G.i02",
+   "title": "Clue one: bone",
+   "next_q": "So where is the muscle?",
+   "objective": "Name what the outer sheet of the thin strip builds.",
+   "check_by": "G18",
+   "from": "G08",
+   "to": "G11",
+   "start": 47.2,
+   "pause_at": 80.6,
+   "end": 80.9
+  },
+  {
+   "id": "S1E11.G.i03",
+   "title": "Clue two: muscle",
+   "next_q": "So what is our answer?",
+   "objective": "Say what somite cells build in the limbs.",
+   "check_by": "E06.02.04",
+   "from": "G12",
+   "to": "G16",
+   "start": 80.9,
+   "pause_at": 137.8,
+   "end": 138.1
+  },
+  {
+   "id": "S1E11.G.i04",
+   "title": "Two strips, one arm",
+   "next_q": "",
+   "objective": "Match arm bone and arm muscle to the strip each came from.",
+   "check_by": "G19",
+   "from": "G17",
+   "to": "G20",
+   "start": 138.1,
+   "pause_at": null,
+   "end": 189.6
+  }
+ ],
+ "primer": {
+  "start": 9.8,
+  "end": 27.4,
+  "parts": [
+   {
+    "term": "paraxial mesoderm",
+    "card": "E06.02.01",
+    "line": "G03",
+    "start": 15.1
+   },
+   {
+    "term": "intermediate mesoderm",
+    "card": "E06.02.01",
+    "line": "G04",
+    "start": 18.8
+   },
+   {
+    "term": "lateral plate mesoderm",
+    "card": "E06.02.01",
+    "line": "G05",
+    "start": 22.0
+   }
+  ]
+ },
+ "checks": [
+  {
+   "line": "G18",
+   "kind": "mcq",
+   "prompt": "Quick check. Which came from the thin strip: the ribs, the breastbone, or the back muscles?",
+   "options": [
+    "Ribs",
+    "Breastbone",
+    "Back muscles"
+   ],
+   "answer": 1,
+   "why": "The outer sheet of the thin strip builds the breastbone. Ribs and back muscles come from somites.",
+   "cite": "E06.02",
+   "card": "E06.02.06",
+   "panel": "Which one came from the thin strip?",
+   "at": 158.5,
+   "reveal_at": 162.2,
+   "region": null
+  },
+  {
+   "line": "G19",
+   "kind": "mcq",
+   "prompt": "Take the somite cells out of your arm. What do you lose: bones, most of the muscle, or both?",
+   "options": [
+    "The bones",
+    "Most muscle",
+    "Both"
+   ],
+   "answer": 1,
+   "why": "Somite cells travel into the limb and form most of its muscle. The limb bones come from the outer sheet of the thin strip, the lateral plate.",
+   "cite": "E06.02",
+   "card": "E06.02.04",
+   "panel": "Take out the somite cells: what does your arm lose?",
+   "at": 175.8,
+   "reveal_at": 179.5,
+   "region": null
+  }
+ ],
+ "lines": [
+  {
+   "id": "G01",
+   "start": 0.0,
+   "end": 8.8,
+   "text": "Your arm bones began in one part of the embryo. Most of the muscle began in another. Where did each start?",
+   "idea": "S1E11.G.i01"
+  },
+  {
+   "id": "G02",
+   "start": 9.8,
+   "end": 14.8,
+   "text": "To answer that, meet three strips of mesoderm, the embryo's middle layer.",
+   "idea": "S1E11.G.i01"
+  },
+  {
+   "id": "G03",
+   "start": 15.1,
+   "end": 18.5,
+   "text": "Paraxial mesoderm: the thick strip, beside the midline.",
+   "idea": "S1E11.G.i01"
+  },
+  {
+   "id": "G04",
+   "start": 18.8,
+   "end": 21.7,
+   "text": "Intermediate mesoderm: the narrow strip, next out.",
+   "idea": "S1E11.G.i01"
+  },
+  {
+   "id": "G05",
+   "start": 22.0,
+   "end": 25.4,
+   "text": "Lateral plate mesoderm: the thin strip, further out.",
+   "idea": "S1E11.G.i01"
+  },
+  {
+   "id": "G06",
+   "start": 27.4,
+   "end": 36.2,
+   "text": "This is a slice across the trunk, at day eighteen. From the midline out: thick paraxial, narrow intermediate, thin lateral plate.",
+   "idea": "S1E11.G.i01"
+  },
+  {
+   "id": "G07",
+   "start": 37.2,
+   "end": 45.2,
+   "text": "The narrow strip builds the kidneys and the sex glands. So for our arm, look at the other two.",
+   "idea": "S1E11.G.i01"
+  },
+  {
+   "id": "G08",
+   "start": 47.2,
+   "end": 54.8,
+   "text": "Start with the thin strip. Small gaps open inside it and join up, until one sheet becomes two.",
+   "idea": "S1E11.G.i02"
+  },
+  {
+   "id": "G09",
+   "start": 56.2,
+   "end": 63.8,
+   "text": "The inner sheet helps build the gut wall. The space between the two is the future body cavity.",
+   "idea": "S1E11.G.i02"
+  },
+  {
+   "id": "G10",
+   "start": 65.3,
+   "end": 70.3,
+   "text": "And the outer sheet? It builds your breastbone, and your limb bones.",
+   "idea": "S1E11.G.i02"
+  },
+  {
+   "id": "G11",
+   "start": 71.3,
+   "end": 78.9,
+   "text": "That is clue one: arm bones, from the thin strip. Most of the muscle came from somewhere else.",
+   "idea": "S1E11.G.i02"
+  },
+  {
+   "id": "G12",
+   "start": 80.9,
+   "end": 89.7,
+   "text": "For the muscle, go to the thick strip. From the back of the head down, it breaks into paired blocks: somites.",
+   "idea": "S1E11.G.i03"
+  },
+  {
+   "id": "G13",
+   "start": 90.7,
+   "end": 98.3,
+   "text": "The first pair appears at about day twenty. Then about three pairs a day, from head to tail.",
+   "idea": "S1E11.G.i03"
+  },
+  {
+   "id": "G14",
+   "start": 99.2,
+   "end": 106.8,
+   "text": "Count them like tally marks, and you can date an embryo. But only in weeks three and four.",
+   "idea": "S1E11.G.i03"
+  },
+  {
+   "id": "G15",
+   "start": 108.3,
+   "end": 121.7,
+   "text": "From early in week four, cells in each block's lower inner wall let go. They gather around the future spinal cord, and build the backbone and ribs. Bone, but not arm bone.",
+   "idea": "S1E11.G.i03"
+  },
+  {
+   "id": "G16",
+   "start": 122.7,
+   "end": 136.1,
+   "text": "The rest of the block makes back muscle and the deep skin over it. And some cells travel into the limbs, and make most of the muscle there. That is clue two.",
+   "idea": "S1E11.G.i03"
+  },
+  {
+   "id": "G17",
+   "start": 138.1,
+   "end": 149.4,
+   "text": "Back to your arm. Its bones came from the thin strip. Most of its muscle came from the thick one, through the somites. Two strips, one arm.",
+   "idea": "S1E11.G.i04"
+  },
+  {
+   "id": "G18",
+   "start": 151.5,
+   "end": 158.2,
+   "text": "Quick check. Which came from the thin strip: the ribs, the breastbone, or the back muscles?",
+   "idea": "S1E11.G.i04"
+  },
+  {
+   "id": "G18a",
+   "start": 162.2,
+   "end": 165.6,
+   "text": "The breastbone. The other two come from somites.",
+   "idea": "S1E11.G.i04"
+  },
+  {
+   "id": "G19",
+   "start": 167.5,
+   "end": 175.5,
+   "text": "Take the somite cells out of your arm. What do you lose: bones, most of the muscle, or both?",
+   "idea": "S1E11.G.i04"
+  },
+  {
+   "id": "G19a",
+   "start": 179.5,
+   "end": 182.4,
+   "text": "Most of the muscle. Not the bones.",
+   "idea": "S1E11.G.i04"
+  },
+  {
+   "id": "G20",
+   "start": 184.4,
+   "end": 188.6,
+   "text": "Next: back to the narrow strip, where the kidneys begin.",
+   "idea": "S1E11.G.i04"
+  }
+ ],
+ "labels": [
+  {
+   "term": "paraxial mesoderm",
+   "t": 15.1
+  },
+  {
+   "term": "intermediate mesoderm",
+   "t": 18.8
+  },
+  {
+   "term": "lateral plate mesoderm",
+   "t": 22.0
+  },
+  {
+   "term": "somites",
+   "t": 80.9
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [
+   "E06.02.01",
+   "E06.02.04",
+   "E06.02.06"
+  ],
+  "support": []
+ },
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": false
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

@@ -1,0 +1,84 @@
+{
+ "spec": 1,
+ "episode": "S1E11",
+ "title": "Mesoderm strips",
+ "cut": "short",
+ "version": null,
+ "fixture": true,
+ "question": "Where did your arm bones and most of your arm muscle begin?",
+ "frame": "9:16",
+ "duration": 52.0,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 7.6,
+   "text": "Your arm bones began in one part of the embryo. Most of the muscle began in another. Where?",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 8.4,
+   "end": 14.7,
+   "text": "Week three. Each side of the trunk has three strips of tissue: thick, narrow, thin.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 15.6,
+   "end": 22.7,
+   "text": "The thin strip splits into two sheets. The outer one goes on to build your limb bones.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 24.3,
+   "end": 30.6,
+   "text": "The thick strip breaks into paired blocks, about three pairs a day. These are somites.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 32.1,
+   "end": 38.8,
+   "text": "Later, some of their cells travel into the limbs, and make most of the muscle there.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 40.3,
+   "end": 47.4,
+   "text": "Bones from the thin strip, most of the muscle from the thick one. Two strips, one arm.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 48.9,
+   "end": 51.0,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [
+  {
+   "term": "somites",
+   "t": 24.3
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

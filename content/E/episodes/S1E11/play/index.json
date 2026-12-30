@@ -1,0 +1,15 @@
+{
+ "spec": 1,
+ "episode": "S1E11",
+ "title": "Mesoderm strips",
+ "cuts": {
+  "general": {
+   "v": "01",
+   "file": "general-v01.json"
+  },
+  "short": {
+   "v": "01",
+   "file": "short-v01.json"
+  }
+ }
+}

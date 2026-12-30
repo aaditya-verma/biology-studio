@@ -43,7 +43,7 @@ function plCardMap(){if(PL.cardMapP)return PL.cardMapP;
     for(const list of all)for(const p of list||[]){if(!p||!p.ideas||!p.ideas.length)continue;
       const pi=p.primer?p.ideas.find(d=>d.start<=p.primer.start+1e-3&&p.primer.start<(d.end||1e9)):null;
       const core=id=>list.some(q=>q&&((q.cards||{}).core||[]).includes(id)),lk=(id,d,tier)=>add(id,{ep:p.episode,name:p.title||'',cut:p.cut,idea:d.id,tier,core:core(id),t:tier===1||(d===pi&&plAllParts(p,id))?Math.ceil(p.primer.start*10)/10:null}),last=p.ideas.length>1?p.ideas[p.ideas.length-1]:null;
-      p.ideas.forEach(d=>{const c=(p.checks||[]).find(x=>x.line===d.check_by);lk(d.id in T?T[d.id]:c?c.card:d.check_by,d,d===last?2:0);});
+      p.ideas.forEach(d=>{const c=(p.checks||[]).find(x=>x.line===d.check_by);[].concat(d.id in T?T[d.id]:c?c.card:d.check_by).forEach(id=>lk(id,d,d===last?2:0));});   // teaches: one card or a list (S1E11L)
       if(p.primer&&pi)p.primer.parts.forEach(q=>lk(q.card,pi,1));}
     if(!all.some(l=>l&&l.length))PL.cardMapP=null;   // nothing loaded (offline?) → try again next time
     return (PL.cardMap=m);}).catch(()=>{PL.cardMapP=null;return (PL.cardMap={});});

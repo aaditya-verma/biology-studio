@@ -145,9 +145,10 @@ IDEAS = {"general": [
     dict(id="S1E11.G.i04", frm="G17", to="G20", objective="Match arm bone and arm muscle to the strip each came from.", check_by="G19", title="Two strips, one arm"),
 ]}
 RETIRED, SHOTS_RETIRED = [], []
+PANEL_Q = {"general": "Where did your arm bones and most of your arm muscle begin?", "short": "Where did your arm bones and most of your arm muscle begin?"}   # EDIT: the pause panel's question; the spoken one ("Where did each start?") names nothing (app text only, play_pack.py; S1E11L)
 VCHECKS = {
   "G18": {"kind": "mcq", "card": "E06.02.06", "q": "q3", "options": ["Ribs", "Breastbone", "Back muscles"], "answer": 1,
-          "panel": "Which one came from the thin strip?", "why": "The outer sheet of the thin strip builds the breastbone and the limb bones. Ribs and back muscles come from somites."},
+          "panel": "Which one came from the thin strip?", "why": "The outer sheet of the thin strip builds the breastbone. Ribs and back muscles come from somites."},
   "G19": {"kind": "mcq", "card": "E06.02.04", "q": "q2", "options": ["The bones", "Most muscle", "Both"], "answer": 1,
           "panel": "Take out the somite cells: what does your arm lose?", "why": "Somite cells travel into the limb and form most of its muscle. The limb bones come from the outer sheet of the thin strip, the lateral plate."},
 }
