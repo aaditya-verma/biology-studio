@@ -1,0 +1,389 @@
+{
+ "spec": 1,
+ "id": "E15.04.04",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the duodenum takes shape",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe the steps that shape the duodenum."
+ },
+ "body": {
+  "general": "Why do two arteries feed the first part of your small bowel? This part, the duodenum, forms where the first two parts of the gut tube, the foregut and midgut, meet [f1]. So it gets blood from the arteries of both [f3]. When the stomach turns, the duodenum bends into a C and swings to the right [f4]. In month 2 after fertilization the duodenum's lumen closes, then reopens [f8]. The lumen is the space inside [f8]. If it does not reopen well, it can stay blocked (atresia) or narrow (stenosis) [f9].",
+  "mbbs": "The duodenum forms where the foregut ends and the midgut starts [f1]. The two parts meet just beyond the liver bud [f2]. Branches of the coeliac and superior mesenteric arteries both supply it [f3]. As the stomach turns, the duodenum bends into a C-shaped loop and swings to the right [f4]. The fast-growing head of the pancreas helps to push it there [f5]. Most of it then attaches to the back wall [f6]. Only the first short piece, the duodenal cap, keeps a mesentery and stays free [f7]. In month 2 after fertilization the duodenum's lumen closes, then reopens [f8]. If the duodenum does not reopen well, the result can be atresia (a blocked lumen) or stenosis (a narrow one) [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The duodenum forms from the end of the foregut and the start of the midgut.",
+   "cite": "E15.04 · R10 ch11 p214, R11 ch14 p439",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The two parts of the duodenum meet just beyond the origin of the liver bud.",
+   "cite": "E15.04 · R10 ch11 p214",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: just beyond the origin of the bile duct"
+  },
+  {
+   "id": "f3",
+   "text": "Branches of the coeliac artery (foregut) and the superior mesenteric artery (midgut) supply the duodenum.",
+   "cite": "E15.04 · R10 ch11 p214",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "As the stomach turns, the duodenum takes a C-shape and swings to the right.",
+   "cite": "E15.04 · R10 ch11 p214, R11 ch14 p445",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: the turn only swings it to the right (f14)"
+  },
+  {
+   "id": "f5",
+   "text": "The pancreas helps too: its head grows fast and swings the duodenum to the right.",
+   "cite": "E15.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Most of the duodenum attaches to the back wall of the belly.",
+   "cite": "E15.04 · R10 ch11 p214, R11 ch14 p445",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "A short first piece, the duodenal cap, keeps its mesentery and stays free of the back wall.",
+   "cite": "E15.04 · R10 ch11 p224",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman p240 prints “distal region”; the cap is the first part (Moore p224)"
+  },
+  {
+   "id": "f8",
+   "text": "In month 2 after fertilization the duodenum's lumen closes, then reopens.",
+   "cite": "E15.04 · R05mo, R10 ch11 p214",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-091",
+   "note": "The timing agrees; the cause is the ⚑ (f10, f11)"
+  },
+  {
+   "id": "f9",
+   "text": "If the duodenum does not reopen well, it can stay blocked (atresia) or narrow (stenosis).",
+   "cite": "E15.07 CC · R10 ch11 p214",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman (p251): probably, and only for the upper duodenum; lower down, a loss of blood supply"
+  },
+  {
+   "id": "f10",
+   "text": "⚑ Langman and Moore give a cause for the closing: the cells of the wall multiply and fill the lumen.",
+   "cite": "E15.04 · R10 ch11 p214",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-091"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ In a study of 133 human embryos, the number of lining cells fell while the lumen closed. The cells seem to move together as the duodenum gets longer. The upper part was not fully closed in any embryo.",
+   "cite": "E15.04 · R05mo",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-091"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the weeks. Moore has the closing in weeks 5 and 6 and the reopening by the end of week 8. Larsen has the whole gut tube fill between weeks 6 and 8, then reopen. Weeks are after fertilization.",
+   "cite": "E15.04 · R10 ch11 p214, R11 ch14 p435",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "In six human fetuses at 8–10 weeks of pregnancy, the duodenum reopened later than the rest of the small bowel.",
+   "cite": "· R05mp",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the C-shape. Langman and Larsen link it to the turn of the stomach. Moore links it to the duodenum's own fast growth.",
+   "cite": "E15.04 · R10 ch11 p214, R11 ch14 p445",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.atresia",
+   "E.t.stenosis"
+  ],
+  "known": [
+   "E.t.foregut",
+   "E.t.midgut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The whole duodenum comes from the foregut.",
+   "right": "Only its first part does. The rest is midgut, which is why two arteries feed it.",
+   "cite": "E15.04 · R10 ch11 p214",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does the duodenum form from?",
+   "options": [
+    "The foregut alone",
+    "The hindgut alone",
+    "The midgut and hindgut",
+    "The foregut and midgut"
+   ],
+   "answer": 3,
+   "why": "The end of the foregut and the start of the midgut meet in the duodenum. That is why two arteries feed it.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What helps to swing the duodenum to the right?",
+   "options": [
+    "The turn of the stomach",
+    "The growth of the spleen",
+    "The pull of the yolk stalk",
+    "The growth of the left kidney"
+   ],
+   "answer": 0,
+   "why": "As the stomach turns, the duodenum swings to the right with it.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What happens to the duodenum's lumen, the space inside it, in month 2 after fertilization?",
+   "options": [
+    "It splits into two tubes",
+    "It closes, then reopens",
+    "It stays wide open from end to end",
+    "It closes and stays closed until birth"
+   ],
+   "answer": 1,
+   "why": "The lumen closes for a time and then opens again.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "How can a baby be born with a blocked duodenum?",
+   "options": [
+    "The stomach turned too far",
+    "The foregut and midgut did not meet",
+    "Its lumen did not reopen well",
+    "Its lumen never closed"
+   ],
+   "answer": 2,
+   "why": "The lumen closes in month 2 after fertilization. If it does not reopen well, it stays blocked (atresia) or narrow (stenosis).",
+   "tests": "objective"
+  }
+ ],
+ "adult": "This becomes the adult duodenum: a C-shaped loop, mostly attached to the back wall [f4,f6].",
+ "clinical": "If the duodenum does not reopen well, a baby can be born with an atresia (blocked lumen) or a stenosis (narrow lumen) [f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which two parts of the gut tube form the duodenum?",
+   "a": "The end of the foregut and the start of the midgut [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Why do two arteries feed the duodenum?",
+   "a": "It comes from both foregut and midgut, and each has its own artery [f1,f3]."
+  },
+  {
+   "id": "r3",
+   "q": "What helps to swing the duodenum to the right?",
+   "a": "The turn of the stomach [f4]."
+  },
+  {
+   "id": "r4",
+   "q": "What happens to the duodenum's lumen in month 2 after fertilization?",
+   "a": "It closes, then reopens [f8]."
+  },
+  {
+   "id": "r5",
+   "q": "What is the difference between duodenal atresia and duodenal stenosis?",
+   "a": "Atresia is a blocked lumen; stenosis is a narrow one [f9]."
+  }
+ ],
+ "shows_up": [
+  "E15.06.01",
+  "E15.06.02",
+  "E15.07.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 % (b3): the whole MBBS page with every fold open in light, q1 and q2 asked and answered in light, q3 and q4 in dark. Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. The four-line q3 prompt, two-line options and the 133-embryo line in More wrap and stay whole; the C-shape is also told in words (bends, swings right). report.txt: no layout issue, no sideways overflow, no script error in light or dark, both levels; Tab walks the 4 options with a visible outline. Did not look at: the General page, the dark MBBS page. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

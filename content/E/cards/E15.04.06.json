@@ -1,0 +1,412 @@
+{
+ "spec": 1,
+ "id": "E15.04.06",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Pyloric stenosis",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how pyloric stenosis causes forceful vomiting in a young baby."
+ },
+ "body": {
+  "general": "Why might a baby who fed well start to vomit with force? In pyloric stenosis, the muscle at the stomach's outlet, the pylorus, becomes too thick [f1]. The way out becomes very narrow; stenosis means narrowing [f2]. Food cannot pass, so it comes back up with force [f3]. Pyloric stenosis is usually diagnosed 3–12 weeks after birth [f4]. It is among the commonest stomach abnormalities in babies [f5].",
+  "mbbs": "In pyloric stenosis, the muscle of the pylorus (the stomach's outlet) hypertrophies: mostly the circular layer, less so the longitudinal one [f1]. The lumen becomes extremely narrow [f2]. Food cannot pass, which causes severe projectile vomiting [f3]. Pyloric stenosis is usually diagnosed 3–12 weeks after birth [f4]. It is among the commonest stomach abnormalities in infants [f5]. It was once thought to develop only before birth [f6]. Exposure to the antibiotic erythromycin in the newborn period raises the risk, so some cases may start after birth [f7,f8]. Rarely, the pylorus is atretic, with no opening at all [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "In pyloric stenosis, the muscle around the stomach's outlet (the pylorus) is too thick. The circular layer thickens most, the longitudinal layer less.",
+   "cite": "E15.04 CC · R10 ch11 p211",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The thick muscle makes the outlet of the stomach very narrow.",
+   "cite": "E15.04 CC · R10 ch11 p211",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Food cannot pass, and the baby vomits with great force (projectile vomiting).",
+   "cite": "E15.04 CC · R10 ch11 p211, R11 ch14 p470",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Pyloric stenosis is usually diagnosed 3–12 weeks after birth.",
+   "cite": "E15.04 CC · R05gt",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f5",
+   "text": "Pyloric stenosis is among the commonest stomach abnormalities in infants.",
+   "cite": "E15.04 CC · R10 ch11 p211",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Pyloric stenosis was once thought to develop only before birth.",
+   "cite": "E15.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Exposure to the antibiotic erythromycin in the newborn period raises the risk of pyloric stenosis.",
+   "cite": "E15.04 CC · R05gu",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gu, 9 studies: odds ratio 2.45; 12.9 if in the first 14 days"
+  },
+  {
+   "id": "f8",
+   "text": "This suggests that some cases of pyloric stenosis start after birth.",
+   "cite": "E15.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Rarely, the pylorus is atretic: it has no opening.",
+   "cite": "E15.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "⚑ Langman says that most cases show 3 to 5 days after birth. This is probably a slip for weeks.",
+   "cite": "E15.04 CC",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ In California, 95 % of 1,963 cases were diagnosed between weeks 3 and 12 after birth.",
+   "cite": "E15.04 CC · R05gt",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the age. Langman says that most cases show 3 to 5 days after birth. Larsen has the vomiting in the first two months after birth. Moore gives no usual age, but shows an X-ray of a baby one month old.",
+   "cite": "E15.04 CC · R10 ch11 p214, R11 ch14 p470",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on how common it is. Moore: 1 in 150 boys and 1 in 750 girls. Larsen: 1 to 3 in 1,000 live births. Langman gives no number.",
+   "cite": "E15.04 CC · R10 ch11 p211, R11 ch14 p470",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "A register study of 11 US programmes found about 20 cases per 10,000 live births, and more in boys.",
+   "cite": "· R05gs",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on the cause. Moore calls it unknown, with genes perhaps involved. Larsen gives an abnormal nerve supply of the pylorus. Langman gives no cause, only a risk factor: erythromycin.",
+   "cite": "E15.04 CC · R10 ch11 p211, R11 ch14 p470",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.stenosis"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The baby vomits because the muscle at the stomach's outlet is too weak.",
+   "right": "The muscle is too thick. It narrows the way out, so food comes back up.",
+   "cite": "E15.04 CC · R10 ch11 p211",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In pyloric stenosis, what is wrong with the muscle at the stomach's outlet?",
+   "options": [
+    "It is too weak",
+    "It is torn",
+    "It is too thick",
+    "It is missing"
+   ],
+   "answer": 2,
+   "why": "The muscle is overgrown, not weak. Its circular layer thickens most.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In pyloric stenosis, what does the change in the muscle do to the stomach's outlet?",
+   "options": [
+    "It makes it too wide",
+    "It makes it very narrow",
+    "It moves it to the left",
+    "It splits it in two"
+   ],
+   "answer": 1,
+   "why": "The bulky muscle squeezes the way out. Stenosis means narrowing.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A baby has pyloric stenosis. Why does the baby vomit with force?",
+   "options": [
+    "Food cannot leave the stomach",
+    "The stomach lies in the chest",
+    "The food pipe opens into the windpipe",
+    "The bowel has twisted"
+   ],
+   "answer": 0,
+   "why": "The narrow outlet blocks the way on, so food comes back up.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "When is pyloric stenosis usually diagnosed?",
+   "options": [
+    "Before birth, on a scan",
+    "1–2 hours after birth",
+    "6–9 months after birth",
+    "3–12 weeks after birth"
+   ],
+   "answer": 3,
+   "why": "Most cases are found when the baby is between 3 and 12 weeks old.",
+   "tests": "objective"
+  }
+ ],
+ "clinical": "Pyloric stenosis causes forceful vomiting in young babies, because milk cannot leave the stomach [f3]. It is usually diagnosed 3–12 weeks after birth [f4].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In pyloric stenosis, what is too thick?",
+   "a": "The muscle at the stomach's outlet, the pylorus [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Why does a baby with pyloric stenosis vomit with force?",
+   "a": "The outlet is so narrow that food cannot pass [f2,f3]."
+  },
+  {
+   "id": "r3",
+   "q": "When is pyloric stenosis usually diagnosed?",
+   "a": "3–12 weeks after birth [f4]."
+  },
+  {
+   "id": "r4",
+   "q": "What does the word stenosis mean, as in pyloric stenosis?",
+   "a": "Narrowing. Here, the stomach's outlet is narrow [f2]."
+  }
+ ],
+ "shows_up": [
+  "E15.04.04",
+  "E15.07.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Second read, after the G-Sci fix to f12. The line is clear: three books, one point each. It asks nothing of q4 or r3 (usual diagnosis at 3-12 weeks); 3 to 5 days is not a q4 option. It repeats Langman's 3 to 5 days from f10, which already says that this is probably a slip for weeks; a small overlap, not a fix. Pages opened earlier today: Langman pdf 260, Larsen p470, Moore p214. Diff against handoff/cb9: only this fact changed, so the other lines rest on my first read of the whole card today and the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer C (fresh agent, independent of the wording)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Independent read; I did not propose the wording. Opened: Langman p241, Moore p214 and the pyloric box of p211, Larsen p470 (pdf 576; the ch 14 offset in the brief is wrong). f12 is right on all three. Moore gives no usual age: checked p211, p214 and a search of the whole book; the 1-month-old is in the p214 figure. Langman takes a side here, so a cite with E15.04 CC and a tick fits, as in f13 and f15. f12 only reports the book age; f10 beside it holds the flag and the likely slip, and f4 follows D-074 (j) option 2 (decision text read). Optional, not a fix: 'no usual age' rests on p211 as well as p214. Diff by script against handoff/cb9: only the f12 text changed. I read the rest of the card for contradictions; its accuracy rests on the earlier G-Sci review. Not opened: the papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 %: the whole MBBS page with every fold open in light and dark, the General page in light, and all 4 questions asked and answered in light and dark (b3fix, shot after the f12 text change). Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. Long lines wrap: the books-differ lines on age, rate and cause, and the wrapped E15.04 CC cites. report.txt: no layout issue, no sideways overflow, no script error; Tab walks the 4 options with a visible outline. Did not look at: the General page in dark. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass, small fixes proposed",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f12: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci fail, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f12: Langman does give an age (p241), so this is a books-differ line with a mark, not a D-174 line, as G-Sci asked. Earlier results cleared; fresh reads needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer C (fresh agent, independent of the wording)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

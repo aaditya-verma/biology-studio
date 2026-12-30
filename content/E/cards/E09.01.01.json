@@ -1,0 +1,414 @@
+{
+ "spec": 1,
+ "id": "E09.01.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Types of birth defects",
+ "tier": "B",
+ "objective": {
+  "verb": "distinguish",
+  "text": "Distinguish the main kinds of birth defect by how they arise."
+ },
+ "body": {
+  "general": "Do all birth defects arise in the same way? A malformation is a part that forms wrongly [f4]. A disruption destroys a part that had already formed [f5]. One cause is an amniotic band, a loose strand from the sac around the baby [f5]. A deformation is a part pressed out of shape over time, as in some club feet [f6]. A syndrome is a group of defects with one known cause [f8]. An association is a group seen together more often than chance, with no cause found [f10].",
+  "mbbs": "Birth defects are problems of structure, function, behaviour or metabolism present at birth [f1]. About 3 in 100 newborns have a major one [f2]. Birth defects cause about 1 in 5 infant deaths in the US [f3]. Malformations form abnormally, mostly while the organs are forming [f4]. Disruptions destroy structures that had formed, as amniotic bands can [f5]. Deformations come from lasting mechanical pressure, often affect bones, joints and muscles, and can reverse after birth [f6,f7]. A syndrome has one known cause, so it is a diagnosis and its recurrence risk is known [f8,f9]. An association has no known cause; finding one defect prompts a search for the others [f10,f11]. Langman puts causes at 15% environmental, 30% genetic and 55% multifactorial or unknown [f12]. Minor anomalies are harmless but are clues: with three or more, about 20% of babies have a major defect [f13,f15]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A birth defect is a problem of structure, function, behaviour or body chemistry that is present at birth.",
+   "cite": "E09.01 · R10 ch20 p457",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "About 3 in 100 newborn babies have a major birth defect.",
+   "cite": "E09.01 · R05ln, R10 ch20 p458",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Birth defects cause about 1 in 5 infant deaths in the US.",
+   "cite": "E09.01 · R05lo",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-090",
+   "note": "D-090 (a), option 2 (owner, 14 Dec 2026)"
+  },
+  {
+   "id": "f4",
+   "text": "A malformation is a part that forms wrongly, so it can be missing, incomplete or changed in shape. Most begin while the organs are forming.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "A disruption is damage to a part that had already formed. Amniotic bands, loose strands from the sac around the baby, can do this.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "A deformation comes from pressure that moulds a part of the baby over a long time. Some club feet arise this way.",
+   "cite": "E09.01 · R10 ch20 p484",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Deformations often affect bones, joints and muscles. They may improve after birth.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "A syndrome is a group of defects that occur together and have one known cause. So it counts as a diagnosis.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Because its cause is known, doctors also know the chance that a syndrome will happen again.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "An association is a group of defects that occur together more often than chance, but no cause has been found.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "One association is VACTERL: defects of the spine, anus, heart, windpipe and food pipe, kidneys and limbs. Finding one of them prompts a search for the rest.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "In Langman’s split, 15 in 100 birth defects have a purely environmental cause and 30 a purely genetic one. The other 55 involve both, or have no known origin.",
+   "cite": "E09.01 Fig 9.1",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "About 15 in 100 newborns have a minor anomaly, such as small ears. It does no harm itself, but it can be a clue to a major defect.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f14",
+   "text": "Langman gives the chance of a major defect as 3 in 100 with one minor anomaly and 10 in 100 with two.",
+   "cite": "E09.01",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f15",
+   "text": "With three or more minor anomalies, about 20 in 100 babies have a major defect.",
+   "cite": "E09.01 · R05lp",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f16",
+   "text": "Langman gives a larger share of infant deaths, about 25 in 100. US records for 2017 give 20.6 in 100. The rate of these deaths, a different figure, fell by 10% from 2003 to 2017.",
+   "cite": "E09.01 · R05lo",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-090"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on minor anomalies. Moore says 90 in 100 babies with three or more also have a major defect. A study of 4,305 newborns found 19.6 in 100, close to Langman, and said that the older 90 probably came from a different study design.",
+   "cite": "E09.01 · R05lp, R10 ch20 p458",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "Books differ on causes. In Moore, 50 to 60 in 100 have no known cause. Another 20 to 25 mix genes and environment, and 7 to 10 come from the environment.",
+   "cite": "E09.01 · R10 ch20 p458",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f19",
+   "text": "Books differ on the kinds. Moore adds a fourth, dysplasia, in which cells are wrongly organised within a tissue. Larsen names two: malformation and deformation.",
+   "cite": "E09.01 · R10 ch20 p460, R11 ch5 p134",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f20",
+   "text": "Books differ on damage by drugs and viruses. Moore counts it as disruption. Langman says that the environment can also cause malformations.",
+   "cite": "E09.01 · R10 ch20 p460",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f21",
+   "text": "Some defects are found later. Moore gives about 6 in 100 children by age 2 and 8 in 100 by age 5.",
+   "cite": "E09.01 · R10 ch20 p458",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f22",
+   "text": "Books differ on amniotic bands. Langman and Moore count the damage as disruption. Larsen counts it as deformation.",
+   "cite": "E09.01 · R10 ch7 p129, R11 ch18 p632",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.deformations",
+   "E.t.disruptions",
+   "E.t.syndrome"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Every birth defect is a part that formed wrongly from the start.",
+   "right": "Some parts form normally and are damaged or pressed out of shape later.",
+   "cite": "E09.01",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A loose strand in the womb wraps around a baby’s finger, and the finger is lost. What kind of defect is this?",
+   "options": [
+    "A malformation",
+    "A disruption",
+    "An association"
+   ],
+   "answer": 1,
+   "why": "The strand destroyed a part that was already there.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A baby has a club foot because there was too little room in the womb. What kind of defect is this?",
+   "options": [
+    "A syndrome",
+    "A malformation",
+    "An association",
+    "A deformation"
+   ],
+   "answer": 3,
+   "why": "Lasting pressure moulded the foot.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Several defects turn up together more often than chance. Nobody has found the cause. What is this group called?",
+   "options": [
+    "A syndrome",
+    "An association",
+    "A disruption",
+    "A deformation"
+   ],
+   "answer": 1,
+   "why": "The name changes if a shared cause is found.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In birth defects, how does a disruption differ from a malformation?",
+   "a": "In a disruption the part had formed and was then damaged; a malformation forms wrongly [f4,f5]."
+  },
+  {
+   "id": "r2",
+   "q": "What causes a deformation, one kind of birth defect?",
+   "a": "Long-lasting pressure that moulds a part of the baby [f6]."
+  },
+  {
+   "id": "r3",
+   "q": "Birth defects can come in groups. What does a syndrome have that an association lacks?",
+   "a": "A known cause [f8,f10]."
+  }
+ ],
+ "shows_up": [
+  "E09.02.01",
+  "E11.09.02",
+  "E12.02.05",
+  "E17.03.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB7 Ch 9 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB7 Ch 9 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "f20": "ok",
+    "f21": "ok",
+    "f22": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB7 Ch 9 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light and dark, the first two columns of the General page in light and dark, every question in both themes. The long More list (7 facts) wraps cleanly. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch09-birth-defects-prenatal-dx.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

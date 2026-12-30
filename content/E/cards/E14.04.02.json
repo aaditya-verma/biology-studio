@@ -1,0 +1,375 @@
+{
+ "spec": 1,
+ "id": "E14.04.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Surfactant and the preterm baby",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain why too little surfactant makes breathing hard for a preterm baby."
+ },
+ "body": {
+  "general": "Why can a preterm baby, one born early, find it hard to breathe? Alveoli, the lung’s air sacs, need surfactant [f4]. This fatty film lowers surface tension, the pull of a wet surface that draws a sac closed [f2]. Type II alveolar cells make it from the end of month 6 after fertilization [f1]. Its amount rises most in the last 2 weeks before birth [f3]. With too little, alveoli collapse on breathing out: respiratory distress syndrome [f4]. Doctors can give babies surfactant, and mothers glucocorticoids (steroids) before birth to boost the baby’s own [f5,f6,f15].",
+  "mbbs": "Type II alveolar cells appear at the end of month 6 after fertilization and make surfactant [f1]. This phospholipid-rich film lowers surface tension where air meets the alveolar wall [f2]. Its amount rises before birth, most of all in the last 2 weeks [f3]. With too little surfactant, alveoli can collapse on breathing out, and respiratory distress syndrome (RDS) develops [f4]. RDS was previously called hyaline membrane disease [f7]. Two treatments lower deaths: artificial surfactant for the baby, and glucocorticoids for the mother before a preterm birth [f5,f6]. Glucocorticoids stimulate surfactant production [f15]. A preterm baby can survive from about 22–24 weeks of pregnancy (about 20–22 weeks after fertilization), with odds that rise steeply each week [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Type II alveolar cells appear at the end of month 6 after fertilization and make surfactant.",
+   "cite": "E14.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman names no clock; read as after fertilization (D-030)"
+  },
+  {
+   "id": "f2",
+   "text": "Surfactant is a phospholipid-rich film. It lowers surface tension where air meets the alveolar wall.",
+   "cite": "E14.04 · R10 ch10 p202",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The amount of surfactant rises before birth, most of all in the last 2 weeks.",
+   "cite": "E14.04 · R10 ch10 p202",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "With too little surfactant, alveoli can collapse on breathing out, and respiratory distress syndrome (RDS) develops.",
+   "cite": "E14.04 CC · R11 ch11 p326",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Artificial surfactant for preterm babies lowers deaths.",
+   "cite": "E14.04 CC · R05fz",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05fz: neonatal mortality RR 0.70"
+  },
+  {
+   "id": "f6",
+   "text": "Glucocorticoids given to mothers before a preterm birth lower deaths among the babies.",
+   "cite": "E14.04 CC · R05fr",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05fr (27 trials): neonatal death RR 0.78, RDS RR 0.71. No dosing on cards (D6)"
+  },
+  {
+   "id": "f7",
+   "text": "RDS was previously called hyaline membrane disease.",
+   "cite": "E14.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "A preterm baby can survive from about 22–24 weeks of pregnancy (about 20–22 weeks after fertilization), with odds that rise steeply each week.",
+   "cite": "E14.04 · R05fs, R05ft",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-072",
+   "note": "D-072 (c), option 2 (owner, 14 Dec 2026): newer answer on the card, book answer in More"
+  },
+  {
+   "id": "f9",
+   "text": "⚑ The book's answer (D-072): by the end of month 7 there are enough sacs and capillaries for a preterm baby to survive.",
+   "cite": "E14.04",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f10",
+   "text": "⚑ Newer evidence (D-072): in a US study of births in 2003–2007, 6 % of babies born at 22 weeks of pregnancy survived. At 28 weeks it was 92 %. In California in 2011–2019, 33 % survived at 22 weeks when doctors gave active care.",
+   "cite": "E14.04 · R05fs, R05ft",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on when surfactant starts: Langman at the end of month 6, Moore at 20 to 22 weeks after fertilization.",
+   "cite": "E14.04 · R10 ch10 p202",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the old name. Langman and Moore use hyaline membrane disease for RDS itself. Larsen keeps it for later damage to the lining of the alveoli.",
+   "cite": "E14.04 CC · R10 ch10 p205, R11 ch11 p326",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Surfactant may also help to start labour. In week 34 of pregnancy some reaches the amniotic fluid and activates immune cells there. Evidence suggests that these move into the uterus.",
+   "cite": "E14.04",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Mouse study: a surfactant protein (SP-A) in the amniotic fluid activated immune cells that moved to the uterus. Extra SP-A brought birth on early.",
+   "cite": "· R05fu",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Glucocorticoids given to the mother stimulate the baby’s lungs to make surfactant.",
+   "cite": "E14.04 CC · R10 ch10 p205",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on survival. Moore has 24 to 26 weeks after fertilization, with intensive care. Larsen has a very good chance from 26 weeks, and intensive help needed before that.",
+   "cite": "E14.04 · R10 ch10 p202, R11 ch11 p326",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.surfactant",
+   "E.t.alveolar-cells"
+  ],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Surfactant carries oxygen into the blood.",
+   "right": "It lowers surface tension, so alveoli do not collapse on breathing out.",
+   "cite": "E14.04",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does surfactant do in the lungs?",
+   "options": [
+    "It carries oxygen into the blood",
+    "It makes the airways branch",
+    "It lowers surface tension",
+    "It warms the air"
+   ],
+   "answer": 2,
+   "why": "Surfactant is a fatty film on the wet wall of the alveoli. It eases the pull of that surface; it does not carry gas.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What happens to alveoli when there is too little surfactant?",
+   "options": [
+    "They collapse on breathing out",
+    "They turn into bronchi",
+    "They harden into cartilage",
+    "They fill with new airways"
+   ],
+   "answer": 0,
+   "why": "Surface tension stays high and draws the sacs closed. This is respiratory distress syndrome.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What can be given to a mother before a preterm birth to help the baby’s lungs make surfactant?",
+   "options": [
+    "Artificial surfactant",
+    "Folic acid",
+    "Iron tablets",
+    "Glucocorticoids"
+   ],
+   "answer": 3,
+   "why": "Glucocorticoids given to the mother act on the baby’s lungs. Artificial surfactant is given to the baby itself.",
+   "tests": "objective"
+  }
+ ],
+ "clinical": "Respiratory distress syndrome comes from too little surfactant in a preterm baby [f4]. Two treatments lower deaths: artificial surfactant for the baby, and glucocorticoids for the mother before a preterm birth [f5,f6].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which lung cells make surfactant?",
+   "a": "Type II alveolar cells, from the end of month 6 after fertilization [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "What does surfactant do in the lungs?",
+   "a": "It lowers surface tension, so alveoli do not collapse on breathing out [f2,f4]."
+  },
+  {
+   "id": "r3",
+   "q": "What causes respiratory distress syndrome in a preterm baby?",
+   "a": "Too little surfactant: alveoli collapse on breathing out [f4]."
+  },
+  {
+   "id": "r4",
+   "q": "What can doctors give for a preterm baby’s lungs: one treatment for the baby, one for the mother?",
+   "a": "Artificial surfactant for the baby; glucocorticoids for the mother before the birth [f5,f6]."
+  }
+ ],
+ "shows_up": [
+  "E14.04.01",
+  "E08.09.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB8 Ch 14 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB8 Ch 14 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "m1": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts, two (R05ff, R05fq) also searched in full text. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB8 Ch 14 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot light and dark, all columns, folds open; General shot light and dark, first column only; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. Small, no fail: SP-A in f14 breaks after the hyphen at this width. All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: lower columns of the General shots, Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch14-respiratory.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

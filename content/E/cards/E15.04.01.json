@@ -1,0 +1,417 @@
+{
+ "spec": 1,
+ "id": "E15.04.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the oesophagus forms",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the oesophagus forms."
+ },
+ "body": {
+  "general": "Why does your food pipe run through your chest? This tube, the oesophagus, forms from the foregut, the first part of the gut tube [f1]. Its lining is endoderm, the embryo's inner layer [f2]. At first it is short [f3]. The early stomach lies in the future chest, close to the lung bud, the future lungs [f4]. As the heart and lungs move down, the oesophagus lengthens fast [f5]. So the stomach reaches the belly, below the diaphragm (breathing muscle) [f6]. If the oesophagus stays too short, the stomach can be pulled into the chest [f7].",
+  "mbbs": "The oesophagus forms from the foregut, behind the trachea; the tracheo-oesophageal septum separates the two [f1]. Endoderm forms its lining [f2]. At first the oesophagus is short [f3]. The early stomach lies in the future chest, close to the lung bud [f4]. As the heart and lungs descend, the oesophagus lengthens rapidly [f5]. This growth places the stomach in the abdomen, below the diaphragm [f6]. In Langman's account, a too short oesophagus can pull the stomach up through the oesophageal hiatus: a congenital hiatal hernia [f7]. The muscle coat forms from mesenchyme around the tube [f8]. It is striated in the upper part and smooth in the lower part [f9]. The oesophagus can also be narrow (stenosis), usually in its lower third [f10]. In oesophageal atresia it ends blindly, often with a fistula to the trachea [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The oesophagus forms from the foregut. The tracheo-oesophageal septum separates it from the trachea, which lies in front.",
+   "cite": "E15.04, E15.09 · R10 ch11 p210",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: the same septum; it does not say here which tube lies in front"
+  },
+  {
+   "id": "f2",
+   "text": "Endoderm of the foregut forms the lining of the oesophagus.",
+   "cite": "E15.01, E15.09 · R10 ch11 p210",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman says it of the whole digestive tract, Moore of the oesophagus"
+  },
+  {
+   "id": "f3",
+   "text": "At first the oesophagus is short.",
+   "cite": "E15.04 · R10 ch11 p210",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The early stomach lies high up, in the future chest, close to the lung bud.",
+   "cite": "E15.04 · R11 ch14 p445",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: after the oesophagus lengthens, the stomach is much farther from the lung buds"
+  },
+  {
+   "id": "f5",
+   "text": "As the heart and lungs move down, the oesophagus lengthens fast.",
+   "cite": "E15.04 · R10 ch11 p210",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: mainly through the growth and the new place of heart and lungs"
+  },
+  {
+   "id": "f6",
+   "text": "Because the oesophagus lengthens, the stomach comes to lie in the belly, below the diaphragm.",
+   "cite": "E15.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman only. Larsen: lengthening moves the stomach away from the lung buds"
+  },
+  {
+   "id": "f7",
+   "text": "If the oesophagus does not lengthen enough, the stomach can be pulled up through its opening in the diaphragm. This is a congenital hiatal hernia.",
+   "cite": "E15.04 CC, E07.05 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman only for this cause (p235, p103). Moore names another (f13)"
+  },
+  {
+   "id": "f8",
+   "text": "The muscle coat of the oesophagus forms from the mesenchyme around it.",
+   "cite": "E15.04 · R10 ch11 p210",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: mesenchyme of the pharyngeal arches for the upper, striated muscle; splanchnic mesenchyme for the smooth muscle"
+  },
+  {
+   "id": "f9",
+   "text": "The muscle of the oesophagus is striated in the upper part and smooth in the lower part.",
+   "cite": "E15.04 · R10 ch11 p210",
+   "mark": "✔",
+   "where": "main",
+   "note": "The shares differ (f12)"
+  },
+  {
+   "id": "f10",
+   "text": "The oesophagus can be too narrow (stenosis), usually in its lower third.",
+   "cite": "E15.04 CC · R10 ch11 p211",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "In oesophageal atresia, the oesophagus ends blindly. Often an abnormal channel, a tracheo-oesophageal fistula, joins it to the trachea.",
+   "cite": "E15.04 CC, E14.01 CC · R10 ch11 p210, R11 ch11 p324",
+   "mark": "✔",
+   "where": "main",
+   "note": "See E14.01.02"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the muscle. Langman: striated in the upper two-thirds, fed by the vagus nerve, and smooth in the lower third, fed by the splanchnic plexus. Moore: striated in the upper third only, and the vagus for both.",
+   "cite": "E15.04 · R10 ch11 p210",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on hiatal hernia. Langman blames an oesophagus that stays too short. Moore says that an opening too wide from birth may explain some cases.",
+   "cite": "E15.04 CC · R10 ch8 p151",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Langman and Moore give more than one cause for stenosis: a lumen that did not reopen well, or a problem with the blood vessels.",
+   "cite": "E15.04 CC · R10 ch11 p211",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Moore says that cells fill the lumen partly or fully for a time. It is open again by the end of week 8 after fertilization.",
+   "cite": "· R10 ch11 p210",
+   "mark": null,
+   "where": "more",
+   "note": "Langman only hints at it: incomplete reopening as a cause of stenosis"
+  },
+  {
+   "id": "f16",
+   "text": "Books date different steps, all counted from fertilization. Langman's figures: short in week 4, longer in week 5. Larsen: fast lengthening starts at about day 26. Moore: by week 7 it is as long, for the body's size, as it will be.",
+   "cite": "E15.04 · R10 ch11 p210, R11 ch14 p445",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.foregut",
+   "E.t.endoderm",
+   "E.t.tracheoesophageal-septum",
+   "E.t.mesenchyme"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The stomach starts in its final place in the belly.",
+   "right": "It starts high up, close to the lung bud. It reaches the belly as the oesophagus lengthens.",
+   "cite": "E15.04 · R11 ch14 p445",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where does the early stomach lie?",
+   "options": [
+    "In its final place in the belly",
+    "High up, close to the lung bud",
+    "Inside the umbilical cord",
+    "Next to the cloaca"
+   ],
+   "answer": 1,
+   "why": "It first shows as a widening of the foregut. It reaches its final place later.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What happens to the oesophagus as the heart and lungs move down?",
+   "options": [
+    "It turns a quarter circle",
+    "It coils into loops",
+    "It shrinks",
+    "It lengthens fast"
+   ],
+   "answer": 3,
+   "why": "It starts out short. As it grows longer, the stomach moves to its final place.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The oesophagus stays too short. Where can the stomach end up?",
+   "options": [
+    "In the chest, above the diaphragm",
+    "Low in the belly, near the bladder",
+    "On the right, under the liver",
+    "On the back wall, beside a kidney"
+   ],
+   "answer": 0,
+   "why": "A short oesophagus holds the stomach up.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What forms the lining of the oesophagus?",
+   "options": [
+    "Mesoderm around the foregut",
+    "Septum transversum",
+    "Endoderm of the foregut",
+    "Neural crest"
+   ],
+   "answer": 2,
+   "why": "Endoderm, the inner germ layer, lines almost all of the gut tube.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "This becomes the adult food pipe, which joins the throat to the stomach below the diaphragm [f6].",
+ "clinical": "In Langman's account, if the oesophagus does not lengthen enough, the stomach can be pulled up through the diaphragm: a congenital hiatal hernia [f7]. The oesophagus can also be too narrow, usually in its lower third [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What happens to the length of the oesophagus as the heart and lungs move down?",
+   "a": "It starts short and lengthens fast [f3,f5]."
+  },
+  {
+   "id": "r2",
+   "q": "Where does the early stomach lie, before the oesophagus lengthens?",
+   "a": "High up, in the future chest, close to the lung bud [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "What can happen if the oesophagus stays too short?",
+   "a": "The stomach can be pulled up through the diaphragm: a congenital hiatal hernia [f7]."
+  },
+  {
+   "id": "r4",
+   "q": "Which germ layer forms the lining of the oesophagus?",
+   "a": "Endoderm [f2]."
+  }
+ ],
+ "shows_up": [
+  "E14.01.01",
+  "E14.01.02",
+  "E15.04.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 3",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f15 is clear; \"It\" can only be the lumen. No Check, misconception or Remember prompt touches the lumen being filled. Opened: Moore p210 (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb9: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "f15: opened Moore p210: lumen partly or completely filled, open again by the end of week 8. Langman p235 names incomplete recanalization as a cause of stenosis (f14), which implies a closed stage, but it never states the filling or a date for the oesophagus. Accepted as silent. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 % (b3): the whole MBBS page with every fold open in light, q1 and q2 asked and answered in light, q3 and q4 in dark. Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. The long muscle and week lines in More and the two-line q3 options wrap and stay whole. report.txt: no layout issue, no sideways overflow, no script error in light or dark, both levels; Tab walks the 4 options with a visible outline. Did not look at: the General page, the dark MBBS page. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f15: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

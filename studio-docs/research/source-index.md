@@ -41,7 +41,7 @@ O'Rahilly & Müller 1987, Developmental Stages in Human Embryos. — *The standa
 NMHM Human Developmental Anatomy Center stage table. — *The museum that holds the Carnegie embryo collection; its stage table gives the length and age range for each stage.*
 - [Web ↗](https://medicalmuseum.health.mil/index.cfm/collections/hdac/anatomy/index) · Tier 1 · human · US federal work — likely public domain ≈ (check before any reuse beyond numbers)
 - Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch04-second-week](dossiers/ch04-second-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md), [ch11-muscular-system](dossiers/ch11-muscular-system.md), [ch12-limbs](dossiers/ch12-limbs.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md), [ch14-respiratory](dossiers/ch14-respiratory.md), [ch15-digestive](dossiers/ch15-digestive.md), [ch16-urogenital](dossiers/ch16-urogenital.md), [ch17-head-neck](dossiers/ch17-head-neck.md), [ch18-cns](dossiers/ch18-cns.md), [ch19-ear](dossiers/ch19-ear.md), [ch20-eye](dossiers/ch20-eye.md), [ch21-integumentary](dossiers/ch21-integumentary.md)
-- Cards: E00.01.02, E00.01.03, E05.05.01, E06.00.01, E06.01.02, E06.01.03, E06.01.06, E06.02.02
+- Cards: E00.01.02, E00.01.03, E05.05.01, E06.00.01, E06.01.02, E06.01.03, E06.01.06, E06.02.02, E06.05.01
 
 ### R07
 EHDAA2 human developmental anatomy ontology. — *An anatomy ontology: which structure develops from which, and at what stage. We use it to link concepts in the Book map.*
@@ -79,7 +79,7 @@ Kwon GS, Viotti M, Hadjantonakis AK. The endoderm of the mouse embryo arises by 
 O'Rahilly R, Müller F. Developmental stages in human embryos: revised and new measurements. Cells Tissues Organs 2010;192:73–84. — *Stage ≠ age; ages are estimates*
 - [DOI ↗](https://doi.org/10.1159/000289817) · Tier 1 · human · © Karger → abstract facts only
 - Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
-- Cards: E00.01.02
+- Cards: E00.01.02, E06.05.02
 
 ### R05g
 Swamy R, Embleton N, Hale J. Sacrococcygeal teratoma over two decades. Prenat Diagn 2008;28:1048–51. — *SCT birth prevalence ~1 in 27,000*
@@ -145,23 +145,25 @@ Charbord P, Tavian M, Humeau L, Péault B. Early ontogeny of the human marrow fr
 Matsuda M et al. Recapitulating the human segmentation clock with pluripotent stem cells. Nature 2020;580:124–9. — *Human clock period ~5 h (in vitro); HES7, DKK1*
 - [DOI ↗](https://doi.org/10.1038/s41586-020-2144-9) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/32238941/) · Tier 1 · human, cells · © Springer Nature → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
-- Cards: E06.02.02
+- Cards: E06.02.02, E06.02.03
 
 ### R05r
 Kilcline C, Frieden IJ. Infantile hemangiomas: how common are they? Pediatr Dermatol 2008;25:168–73. — *Old incidence figures unreliable*
 - [DOI ↗](https://doi.org/10.1111/j.1525-1470.2008.00626.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/18429772/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+- Cards: E06.02.09
 
 ### R05s
 Munden A et al. Prospective study of infantile haemangiomas. Br J Dermatol 2014;170:907–13. — *IH incidence 4.5 % in a prospective birth cohort*
 - [DOI ↗](https://doi.org/10.1111/bjd.12804) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/24641194/) · Tier 1 · PMC author manuscript → facts only
 - Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+- Cards: E06.02.09
 
 ### R05t
 MRC Vitamin Study Research Group. Prevention of neural tube defects. Lancet 1991;338:131–7. PMID 1677062. — *Folic acid: 72 % fewer recurrent NTDs (RCT)*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/1677062/) · Tier 1 · human · © Elsevier → facts only
-- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md), [ch18-cns](dossiers/ch18-cns.md)
-- Cards: E06.01.03, E06.01.07
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E06.01.03, E06.01.07, E09.01.04
 
 ### R05u
 Czeizel AE, Dudás I. Prevention of the first occurrence of neural-tube defects by periconceptional vitamin supplementation. N Engl J Med 1992;327:1832–5. — *First-occurrence NTDs prevented (RCT)*
@@ -227,13 +229,13 @@ Burgos CM, Frenckner B, Luco M et al. (CDH Study Group). Right versus left conge
 Feldkamp ML, Canfield MA, Krikov S et al. Gastroschisis prevalence patterns in 27 surveillance programs from 24 countries, ICBDSR, 1980–2017. Birth Defects Res 2024. — *Gastroschisis 3.06 / 10,000; rising; highest in mothers < 20*
 - [DOI ↗](https://doi.org/10.1002/bdr2.2306) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38411327/) · Tier 1 · human · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
-- Cards: E07.03.02
+- Cards: E07.03.02, E15.07.04
 
 ### R05af
 Mastroiacovo P et al. Gastroschisis and associated defects: an international study. Am J Med Genet A 2007. — *14.1 % non-isolated; chromosomal rare*
 - [DOI ↗](https://doi.org/10.1002/ajmg.a.31607) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/17357116/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
-- Cards: E07.03.02
+- Cards: E07.03.02, E15.07.04
 
 ### R05ag
 Nembhard WN, Bergman JEH, Politis MD et al. A multi-country study of prevalence and early childhood mortality among children with omphalocele. Birth Defects Res 2020. — *Omphalocele 2.6 / 10,000; ~1/3 die by early childhood*
@@ -251,6 +253,7 @@ Williams AP, Marayati R, Beierle EA. Pentalogy of Cantrell. Semin Pediatr Surg 2
 Nakamura T, Yamada S et al. Three-dimensional morphogenesis of the omental bursa from four recesses in staged human embryos. J Anat 2020;237:166–75. — *Human CS13–21: diaphragm cuts off the infracardiac bursa at CS17–18 (diaphragm staging)*
 - [DOI ↗](https://doi.org/10.1111/joa.13174) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/32064626/) · Tier 1 · human · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.03
 
 ### R05aj
 Hayashi S et al. Pleuroperitoneal canal closure and the fetal adrenal gland. Anat Rec 2011. — *Final canal closure behind the adrenal by lateral spreading (human, CRL 11–40 mm)*
@@ -262,7 +265,7 @@ Hayashi S et al. Pleuroperitoneal canal closure and the fetal adrenal gland. Ana
 Godlewski G et al. Liver development in the rat and in man during the embryonic period (Carnegie stages 11–23). Microsc Res Tech 1997;39:314–27. PMID 9407542. — *Septum transversum gives liver stroma from CS12*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9407542/) · Tier 1 · rat · © Wiley → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
-- Cards: E07.04.01
+- Cards: E07.04.01, E15.04.05
 
 ### R05al
 Neo DT, Martin CL, Carmichael SL. Are individual-level risk factors for gastroschisis modified by neighborhood-level socioeconomic factors? Birth Defects Res 2023. — *Young maternal age and low/normal BMI = strong gastroschisis risk factors*
@@ -284,7 +287,7 @@ Syngelaki A et al. Diagnosis of fetal non-chromosomal abnormalities on routine u
 Hikspoors JPJM et al. The development of the dorsal mesentery in human embryos and fetuses. Semin Cell Dev Biol 2019;92:18–26. — *Continuous dorsal mesentery; widest at stomach + duodenum*
 - [DOI ↗](https://doi.org/10.1016/j.semcdb.2018.08.009) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30142441/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch15-digestive](dossiers/ch15-digestive.md)
-- Cards: E07.03.01
+- Cards: E07.03.01, E15.03.01
 
 ### R05ap
 Jukic AM, Baird DD, Weinberg CR, McConnaughey DR, Wilcox AJ. Length of human pregnancy and contributors to its natural variation. Hum Reprod 2013;28:2848–55. — *Median ovulation → birth 268 d; natural range ~37 d*
@@ -301,19 +304,20 @@ Wilcox AJ, Weinberg CR, Baird DD. Timing of sexual intercourse in relation to ov
 ### R05ar
 Robinson HP, Fleming JE. A critical evaluation of sonar "crown-rump length" measurements. Br J Obstet Gynaecol 1975;82:702–10. — *CRL dating ±4.7 d (one scan), ±2.7 d (three)*
 - [DOI ↗](https://doi.org/10.1111/j.1471-0528.1975.tb00710.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/1182090/) · Tier 1 · human · © Wiley → facts only
-- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
-- Cards: E08.01.03
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E06.05.02, E08.01.03
 
 ### R05as
 Selbing A, Fjällbrant B. Accuracy of conceptual age estimation from fetal crown-rump length. J Clin Ultrasound 1984;12:343–6. — *CRL vs known insemination date: −7 to +4 d (5th–95th)*
 - [DOI ↗](https://doi.org/10.1002/jcu.1870120606) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/6438162/) · Tier 1 · human · © Wiley → facts only
-- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
 - Cards: E08.01.03
 
 ### R05at
 Gordijn SJ et al. Consensus definition of fetal growth restriction: a Delphi procedure. Ultrasound Obstet Gynecol 2016;48:333–9. — *FGR vs SGA definitions (size + Doppler/growth signs)*
 - [DOI ↗](https://doi.org/10.1002/uog.15884) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/26909664/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.01.02
 
 ### R05au
 Woods KA, Camacho-Hübner C, Savage MO, Clark AJ. IUGR and postnatal growth failure associated with deletion of the IGF-I gene. N Engl J Med 1996;335:1363–7. — *IGF1 deletion → IUGR (human case)*
@@ -333,8 +337,9 @@ Goldenberg RL, Culhane JF, Iams JD, Romero R. Epidemiology and causes of preterm
 
 ### R05ax
 Ohuma EO et al. National, regional, and global estimates of preterm birth in 2020. Lancet 2023;402:1261–71. — *9.9 % of births preterm worldwide (2020)*
-- [DOI ↗](https://doi.org/10.1016/S0140-6736(23)00878-4) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/37805217/) · Tier 1 · human · © Elsevier (check OA) → facts only
+- [DOI ↗](https://doi.org/10.1016/S0140-6736(23)00878-4) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/37805217/) · Tier 1 · human · © WHO, CC BY 3.0 IGO; correction Lancet 2024;403:618, PMID 38368014 → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.01.02
 
 ### R05ay
 Abalos E et al. Global and regional estimates of preeclampsia and eclampsia: a systematic review. Eur J Obstet Gynecol Reprod Biol 2013;170:1–7. — *Preeclampsia 4.6 % of deliveries (2.7–8.2 %)*
@@ -344,14 +349,15 @@ Abalos E et al. Global and regional estimates of preeclampsia and eclampsia: a s
 
 ### R05az
 Zhou Y, Damsky CH, Fisher SJ. Preeclampsia is associated with failure of human cytotrophoblasts to mimic a vascular adhesion phenotype. J Clin Invest 1997;99:2152–64. — *Endovascular cytotrophoblast switch; fails in preeclampsia*
-- [DOI ↗](https://doi.org/10.1172/JCI119388) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9151787/) · Tier 1 · human · PMC open access (licence ≈) → facts only
+- [DOI ↗](https://doi.org/10.1172/JCI119388) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9151787/) · Tier 1 · human · © 1997 American Society for Clinical Investigation → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md), [ch19-ear](dossiers/ch19-ear.md)
-- Cards: E08.04.01
+- Cards: E08.02.02, E08.04.01
 
 ### R05ba
 Costea DM, Gunn LK, Hargreaves C, Howell RJ, Chard T. Delayed luteo-placental shift of progesterone production in IVF pregnancy. Int J Gynaecol Obstet 2000;68:123–9. — *Placental progesterone share rises 4–9 wk after conception (normal pregnancies)*
 - [DOI ↗](https://doi.org/10.1016/s0020-7292(99)00177-0) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/10717816/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md), [ch19-ear](dossiers/ch19-ear.md)
+- Cards: E08.04.03
 
 ### R05bb
 Simister NE. Placental transport of immunoglobulin G. Vaccine 2003;21:3365–9. — *Fetal IgG rises from early 2nd trimester, most in 3rd; FcRn*
@@ -369,12 +375,13 @@ Palmeira P et al. IgG placental transfer in healthy and pathological pregnancies
 Legler TJ. RhIg for the prevention of Rh immunization and IVIg for the treatment of affected neonates. Transfus Apher Sci 2020;59:102950. — *Ante- + postnatal anti-D cut HDFN; targeted prophylaxis by fetal RhD*
 - [DOI ↗](https://doi.org/10.1016/j.transci.2020.102950) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/33004277/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
-- Cards: E08.04.02
+- Cards: E08.04.02, E08.04.04
 
 ### R05be
 Brace RA, Wolf EJ. Normal amniotic fluid volume changes throughout pregnancy. Am J Obstet Gynecol 1989;161:382–8. — *Volume nomogram 8–43 wk; plateau ~780 mL (22–39 wk)*
 - [DOI ↗](https://doi.org/10.1016/0002-9378(89)90527-9) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/2764058/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.07.01
 
 ### R05bf
 Thummala MR, Raju TN, Langenberg P. Isolated single umbilical artery anomaly and the risk for congenital malformations: a meta-analysis. J Pediatr Surg 1998;33:580–5. — *SUA 0.55 % of live-born; 27 % with a malformation*
@@ -397,21 +404,25 @@ Jauniaux E, Bunce C, Grønbeck L, Langhoff-Roos J. Prevalence and main outcomes 
 Wee LY, Fisk NM. The twin-twin transfusion syndrome. Semin Neonatol 2002;7:187–202. — *TTTS 10–15 % of monochorionic twins; AV anastomoses*
 - [DOI ↗](https://doi.org/10.1053/siny.2002.0106) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/12234743/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.08.02
 
 ### R05bj
 Hoekstra C et al. Dizygotic twinning. Hum Reprod Update 2008;14:37–47. — *Twins ~13 / 1,000 maternities; MZ rate ~constant, DZ varies*
 - [DOI ↗](https://doi.org/10.1093/humupd/dmm036) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/18024802/) · Tier 1 · © OUP → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.08.01
 
 ### R05bk
 Jin H, Han Y, Zenker J. Cellular mechanisms of monozygotic twinning: clues from assisted reproduction. Hum Reprod Update 2024;30:692–705. — *MZ chorionicity vs split timing; dichorionic MZ after blastocyst transfer*
-- [DOI ↗](https://doi.org/10.1093/humupd/dmae022) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38996087/) · Tier 1 · PMC open access (licence ≈) → facts only
+- [DOI ↗](https://doi.org/10.1093/humupd/dmae022) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38996087/) · Tier 1 · CC BY 4.0 (Crossref, Europe PMC, 28 Dec 2026) → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.08.01
 
 ### R05bl
 Salomon LJ, Sotiriadis A, Wulff CB, Odibo A, Akolekar R. Risk of miscarriage following amniocentesis or chorionic villus sampling: systematic review and updated meta-analysis. — *Procedure-related loss: amniocentesis 0.30 % (0.11–0.49), CVS 0.20 % (CI crosses 0); 0.12 % and −0.11 % in same-risk comparisons*
 - [DOI ↗](https://doi.org/10.1002/uog.20353) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/31124209/) · Tier 1 · © Wiley/ISUOG → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.02.02
 
 ### R05bm
 Akolekar R, Beta J, Picciarelli G, Ogilvie C, D'Antonio F. Procedure-related risk of miscarriage following amniocentesis and chorionic villus sampling: systematic review and meta-analysis. — *Earlier pooled estimate: 0.11 % amniocentesis, 0.22 % CVS*
@@ -427,6 +438,7 @@ Di Mascio D, Khalil A, Rizzo G, et al. Risk of fetal loss following amniocentesi
 Iwarsson E, Jacobsson B, Dagerhamn J, Davidson T, Bernabé E, Heibert Arnlind M. — *CfDNA for T21 in a general population: pooled sensitivity 99.3 %, specificity 99.9 %; confirm positives invasively*
 - [DOI ↗](https://doi.org/10.1111/aogs.13047) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/27779757/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.02.01
 
 ### R05bp
 Geppert J, Stinton C, Johnson S, Clarke A, Grammatopoulos D, Taylor-Phillips S. — *Microarray cfDNA sensitivity 99.5 % (T21), 97.7 % (T18), 100 % (T13); test-failure rate 1.1 %; evidence base small, high risk of bias*
@@ -437,41 +449,49 @@ Geppert J, Stinton C, Johnson S, Clarke A, Grammatopoulos D, Taylor-Phillips S. 
 Malone FD, Canick JA, Ball RH, et al. (FASTER Research Consortium). First-trimester or second-trimester screening, or both, for Down's syndrome. N Engl J Med 2005;353:2001–11. — *Detection at 5 % false-positive: combined 87 % (11 wk), 85 % (12), 82 % (13); quadruple 81 %; fully integrated 96 %*
 - [DOI ↗](https://doi.org/10.1056/NEJMoa043693) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/16282175/) · Tier 1 · © MMS → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.02.01
 
 ### R05br
 Adzick NS, Thom EA, Spong CY, et al. (MOMS Investigators). A randomized trial of prenatal versus postnatal repair of myelomeningocele. N Engl J Med 2011;364:993–1004. — *Prenatal repair: shunt 40 % vs 82 %, better 30-month motor/mental score, less hindbrain herniation; more preterm delivery and uterine dehiscence*
 - [DOI ↗](https://doi.org/10.1056/NEJMoa1014379) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/21306277/) · Tier 1 · human · © MMS (PMC) → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E09.03.01
 
 ### R05bt
 Centers for Disease Control and Prevention. Spina bifida and anencephaly before and after folic acid mandate — United States, 1995–1996 and 1999–2000. MMWR 2004;53:362–5. — *After mandatory fortification: spina bifida −31 %, anencephaly −16 %; NTD-affected pregnancies 4,000 → 3,000 a year. The randomised folic-acid evidence is R05t*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/15129193/) · Tier 1 · US Gov, public domain → may quote figures with credit
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E09.01.04
 
 ### R05bu
 Tomson T, Battino D, Bonizzoni E, et al. (EURAP Study Group). — *7,355 pregnancies: MCM 10.3 % valproate*
 - [DOI ↗](https://doi.org/10.1016/S1474-4422(18)30107-8) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/29680205/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch17-head-neck](dossiers/ch17-head-neck.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E09.01.02
 
 ### R05bv
 Huybrechts KF, Hernández-Díaz S, Straub L, et al. Association of maternal first-trimester ondansetron use with cardiac malformations and oral clefts in offspring. JAMA 2018;320:2429–37. — *1,816,414 pregnancies: no cardiac signal (adjusted RR 0.99) or overall (1.01); oral clefts RR 1.24, +2.7 per 10,000*
 - [DOI ↗](https://doi.org/10.1001/jama.2018.18307) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30561479/) · Tier 1 · © AMA (PMC) → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch17-head-neck](dossiers/ch17-head-neck.md)
+- Cards: E09.01.03
 
 ### R05bw
 Reynolds MR, Jones AM, Petersen EE, et al. (U.S. Zika Pregnancy Registry Collaboration). Vital signs: update on Zika virus-associated birth defects and evaluation of all U.S. — *Zika-associated birth defects in 5 % of 972 completed pregnancies with possible recent infection, 10 % confirmed, 15 % confirmed first-trimester*
 - [DOI ↗](https://doi.org/10.15585/mmwr.mm6613e1) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/28384133/) · Tier 1 · human · US Gov, public domain → may quote figures with credit
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch20-eye](dossiers/ch20-eye.md)
+- Cards: E09.01.03
 
 ### R05bx
 Enders G, Miller E, Cradock-Watson J, Bolley I, Ridehalgh M. Consequences of varicella and herpes zoster in pregnancy: prospective study of 1739 cases. Lancet 1994;343:1548–51. — *Congenital varicella syndrome 0.4 % before 13 wk, 2.0 % at 13–20 wk, none after 20 wk; no cases after maternal zoster*
 - [DOI ↗](https://doi.org/10.1016/s0140-6736(94)92943-2) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/7802767/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.01.03
 
 ### R05by
 May PA, Chambers CD, Kalberg WO, et al. Prevalence of fetal alcohol spectrum disorders in 4 US communities. JAMA 2018;319:474–82. — *Active case-finding in 6,639 first-graders: FASD 11.3–50.0 per 1,000 conservative (1.1–5.0 %), weighted to 98.5 per 1,000*
 - [DOI ↗](https://doi.org/10.1001/jama.2017.21896) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/29411031/) · Tier 1 · human · © AMA (PMC) → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.01.03
 
 ### R05bz
 Stothard KJ, Tennant PWG, Bell R, Rankin J. Maternal overweight and obesity and the risk of congenital anomalies: systematic review and meta-analysis. JAMA 2009;301:636–50. — *Obesity: NTD OR 1.87, spina bifida 2.24, cardiovascular 1.30, cleft palate 1.23, anorectal atresia 1.48, hydrocephaly 1.68, limb reduction 1.34*
@@ -482,6 +502,7 @@ Stothard KJ, Tennant PWG, Bell R, Rankin J. Maternal overweight and obesity and 
 Vinceti M, Malagoli C, Rothman KJ, et al. Risk of birth defects associated with maternal pregestational diabetes. Eur J Epidemiol 2014;29:411–8. — *2,269 diabetic vs 10,648 matched births: age-standardised prevalence ratio 1.79 (1.34–2.39), driven by type 2; type 1 recently unremarkable*
 - [DOI ↗](https://doi.org/10.1007/s10654-014-9913-4) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/24861339/) · Tier 1 · human · © Springer → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.01.04
 
 ### R05cb
 Lanzieri TM, Dollard SC, Bialek SR, Grosse SD. Systematic review of the birth prevalence of congenital cytomegalovirus infection in developing countries. Int J Infect Dis 2014;22:44–8. — *Congenital CMV birth prevalence 0.6–6.1 % in 11 studies from Africa, Asia, Latin America — higher than Europe/North America*
@@ -492,11 +513,13 @@ Lanzieri TM, Dollard SC, Bialek SR, Grosse SD. Systematic review of the birth pr
 Suzumori N, Ebara T, Yamada T, et al. (Japan NIPT Consortium). Fetal cell-free DNA fraction in maternal plasma is affected by fetal trisomy. J Hum Genet 2016;61:647–52. — *6,993 pregnancies: median fetal fraction 13.7 % (euploid), 13.6 % (T21), 11.0 % (T18), 8.0 % (T13); falls as maternal weight rises*
 - [DOI ↗](https://doi.org/10.1038/jhg.2016.25) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/26984559/) · Tier 1 · human · © Springer Nature → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.02.01
 
 ### R05cd
 Strömland K, Miller MT. Refractive evaluation in thalidomide embryopathy. Graefes Arch Clin Exp Ophthalmol 1992;230:140–9. — *Human thalidomide sensitive phase 20–36 days after conception; earliest-window cases carry the eye findings*
 - [DOI ↗](https://doi.org/10.1007/BF00164652) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/1577294/) · Tier 1 · human · © Springer → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md), [ch12-limbs](dossiers/ch12-limbs.md), [ch20-eye](dossiers/ch20-eye.md)
+- Cards: E09.01.02
 
 ### R05ce
 Fujii S, Yamada S, Takakuwa T. Helical body axis orientations in human embryonic development. Birth Defects Res 2025;117:e2527. — *Kyoto Collection MRI, CS13–17 (R04): vertebral column chondrification begins CS17–18*
@@ -883,36 +906,43 @@ Goldmuntz E. 22q11.2 deletion syndrome and congenital heart disease. Am J Med Ge
 Sutliff KS, Hutchins GM. Septation of the respiratory and digestive tracts in human embryos: crucial role of the tracheoesophageal sulcus. Anat Rec 1994;238:237–47. — *Human (Carnegie collection + fetuses, serial reconstructions): lung bud at CS12*
 - [DOI ↗](https://doi.org/10.1002/ar.1092380210) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/8154609/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.01.01
 
 ### R05fc
 O'Rahilly R, Müller F. Respiratory and alimentary relations in staged human embryos. Ann Otol Rhinol Laryngol 1984;93:421–9. — *Human staged embryos: the two tubes never share a common chamber, take separate courses as soon as the lung bud appears*
 - [DOI ↗](https://doi.org/10.1177/000348948409300501) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/6497234/) · Tier 1 · human · © SAGE → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.01.01
 
 ### R05fd
 Nebot-Cegarra J, Fàbregas PJ, Campillo M, Ricart S. Separation between the digestive and the respiratory lumina during the human embryonic period. J Anat 2001;198:117–24. — *Human CS12–23 morphometry along the tracheo-oesophageal septum: tubes separate CS13–16, widest CS17–23; closest near the carina*
 - [DOI ↗](https://doi.org/10.1046/j.1469-7580.2001.19810117.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11215762/) · Tier 1 · human · © Wiley/AoA → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.01.01, E14.01.02
 
 ### R05fe
 Nasr T, Mancini P, Rankin SA, et al. Endosome-mediated epithelial remodeling downstream of Hedgehog-Gli is required for tracheoesophageal separation. Dev Cell 2019;51:665–74. — *Mouse + Xenopus: Foxf1 mesenchyme (downstream of Gli) constricts the foregut at the SOX2/NKX2-1 border*
 - [DOI ↗](https://doi.org/10.1016/j.devcel.2019.11.003) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/31813796/) · Tier 1 · mouse, frog · © Elsevier → facts only; labelled by model
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.01.01
 
 ### R05ff
 Schittny JC. Development of the lung. Cell Tissue Res 2017;367:427–44. — *Review, human-centred, weeks after conception: embryonic 4–7, pseudoglandular 5–17, canalicular 16–26, saccular 24–38*
 - [DOI ↗](https://doi.org/10.1007/s00441-016-2545-0) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/28144783/) · Tier 1 · CC BY 4.0 → facts; figures reusable with credit after a check
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.01.01, E14.03.01, E14.03.02, E14.04.01
 
 ### R05fg
 Kitaoka H, Burri PH, Weibel ER. Development of the human fetal airway tree: analysis of the numerical density of airway endtips. Anat Rec 1996;244:207–13. — *Human, 3 fetal right lungs (CRL 103–145 mm), 3D endtip counts: ~2^20–2^22 endtips → ~20 generations by the late pseudoglandular stage*
 - [DOI ↗](https://doi.org/10.1002/(SICI)1097-0185(199602)244:2%3C207::AID-AR8%3E3.0.CO;2-Y) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/8808395/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.03.01
 
 ### R05fh
 Fujii S, Muranaka T, Matsubayashi J, Yamada S, et al. The bronchial tree of the human embryo: an analysis of variations in the bronchial segments. J Anat 2020;237:311–22. — *Human Kyoto collection, 48 embryos CS15–23, phase-contrast CT: trachea and lobar bronchi uniform from CS15*
 - [DOI ↗](https://doi.org/10.1111/joa.13199) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/32285469/) · Tier 1 · human · CC BY (J Anat OA) → facts; check before reuse
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.03.01
 
 ### R05fi
 Fujii S, Muranaka T, Matsubayashi J, Yamada S, et al. Bronchial tree of the human embryo: examination based on a mammalian model. J Anat 2024;244:159–69. — *Human Kyoto, 41 embryos CS16–23 (6–8 wk after fertilization): left and right trees symmetric (ratio ~1.0) with alternating dorsal/lateral systems up to B9*
@@ -923,6 +953,7 @@ Fujii S, Muranaka T, Matsubayashi J, Yamada S, et al. Bronchial tree of the huma
 Zaw-Tun HA, Burdi AR. Reexamination of the origin and early development of the human larynx. Acta Anat 1985;122:163–84. — *Human: mesodermal compression forms an epithelial lamina sealing the laryngeal lumen; separation from CS21 forms the vestibule*
 - [DOI ↗](https://doi.org/10.1159/000145998) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/4013651/) · Tier 1 · human · © Karger → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.02.01
 
 ### R05fk
 Langston C, Kida K, Reed M, Thurlbeck WM. Human lung growth in late gestation and in the neonate. Am Rev Respir Dis 1984;129:607–13. PMID 6538770. — *Human, 42 infants 19 wk gestation → 3 wk postnatal: saccules subdivided after 28 wk; alveoli from 32 wk in some, all by 36 wk gestation*
@@ -933,61 +964,73 @@ Langston C, Kida K, Reed M, Thurlbeck WM. Human lung growth in late gestation an
 Hislop AA, Wigglesworth JS, Desai R. Alveolar development in the human fetus and infant. Early Hum Dev 1986;13:1–11. — *Human, 29 lungs 29 wk gestation → 18 wk postnatal: alveoli countable from 29 wk; ~150 million at birth, about half the expected adult number (wide range)*
 - [DOI ↗](https://doi.org/10.1016/0378-3782(86)90092-7) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/3956418/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.01
 
 ### R05fm
 Ochs M, Nyengaard JR, Jung A, et al. The number of alveoli in the human lung. Am J Respir Crit Care Med 2004;169:120–4. — *Human stereology, 6 adult lungs: mean 480 million alveoli (274–790 M); alveolar size ~constant, number tracks lung volume*
 - [DOI ↗](https://doi.org/10.1164/rccm.200308-1107OC) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/14512270/) · Tier 1 · human · © ATS → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.01
 
 ### R05fn
 Narayanan M, Owers-Bradley J, Beardsmore CS, et al. Alveolarization continues during childhood and adolescence: new evidence from helium-3 magnetic resonance. — *Human, 109 healthy subjects 7–21 y: alveolar number estimated to rise ~1.94-fold over the span — new alveoli through adolescence*
 - [DOI ↗](https://doi.org/10.1164/rccm.201107-1348OC) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22071328/) · Tier 1 · human · © ATS → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.01
 
 ### R05fo
 Karolak JA, Vincent M, Deutsch G, et al. Complex compound inheritance of lethal lung developmental disorders due to disruption of the TBX-FGF pathway. Am J Hum Genet 2019;104:213–28. — *Human, 26 lethal lung hypoplasias (acinar/alveolar dysplasia): TBX4 or FGF10 deletions/variants in 16 (61 %)*
 - [DOI ↗](https://doi.org/10.1016/j.ajhg.2018.12.010) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30639323/) · Tier 1 · human · © Elsevier/ASHG → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.01.01
 
 ### R05fp
 Pedersen RN, Calzolari E, Husby S, Garne E; EUROCAT Working group. Oesophageal atresia: prevalence, prenatal diagnosis and associated anomalies in 23 European regions. Arch Dis Child 2012;97:227–32. — *EUROCAT 1987–2006, 5.0 M births (live, fetal deaths ≥20 wk, terminations): 2.43 per 10,000 (regional 1.27–4.55); 45 % isolated, ~half with associated anomalies*
 - [DOI ↗](https://doi.org/10.1136/archdischild-2011-300597) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22247246/) · Tier 1 · human · © BMJ → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.01.02
 
 ### R05fq
 Spitz L. Oesophageal atresia. Orphanet J Rare Dis 2007;2:24. — *Review: 1 in 2,500–3,000 live births; distal TEF 86 %, isolated EA 7 %, H-type 4 %; associated anomalies >50 % — cardiovascular 29 %; tube stops ~10 cm*
 - [DOI ↗](https://doi.org/10.1186/1750-1172-2-24) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/17498283/) · Tier 1 · CC BY 2.0 → facts; reuse with credit after a check
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.01.01, E14.01.02
 
 ### R05fr
 McGoldrick E, Stewart F, Parker R, Dalziel SR. Antenatal corticosteroids for accelerating fetal lung maturation for women at risk of preterm birth. Cochrane Database Syst Rev 2020;12:CD004454. — *27 RCTs, 11,925 neonates: RDS RR 0.71, neonatal death RR 0.78, perinatal death RR 0.85 (high certainty); robust in all resource settings*
 - [DOI ↗](https://doi.org/10.1002/14651858.CD004454.pub4) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/33368142/) · Tier 1 · human · © Cochrane → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.02
 
 ### R05fs
 Stoll BJ, Hansen NI, Bell EF, et al. Neonatal outcomes of extremely preterm infants from the NICHD Neonatal Research Network. Pediatrics 2010;126:443–56. — *9,575 infants 22–28 wk gestation (2003–07): survival 6 % at 22 wk → 92 % at 28 wk; RDS in 93 %*
 - [DOI ↗](https://doi.org/10.1542/peds.2009-2959) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/20732945/) · Tier 1 · human · © AAP → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.02
 
 ### R05ft
 Higgins BV, Baer RJ, Steurer MA, et al. Resuscitation, survival and morbidity of extremely preterm infants in California 2011–2019. J Perinatol 2024;44:209–16. — *Population cohort ≤28 wk: among resuscitated infants survival 33 % at 22 wk → 96 % at 28 wk*
 - [DOI ↗](https://doi.org/10.1038/s41372-023-01774-6) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/37689808/) · Tier 1 · human · © Springer Nature → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.02
 
 ### R05fu
 Condon JC, Jeyasuria P, Faust JM, Mendelson CR. Surfactant protein secreted by the maturing mouse fetal lung acts as a hormone that signals the initiation of parturition. — *Mouse: SP-A in amniotic fluid rises to term, activates amniotic macrophages (IL-1β) that migrate to the uterus*
 - [DOI ↗](https://doi.org/10.1073/pnas.0401124101) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/15044702/) · Tier 1 · human, mouse · © PNAS → facts only; labelled mouse
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.02
 
 ### R05fv
 Wilson SM, Olver RE, Walters DV. Developmental regulation of lumenal lung fluid and electrolyte transport. Respir Physiol Neurobiol 2007;159:247–55. — *Review (sheep-led): fetal lung secretes liquid by active Cl⁻ transport, volume vital for growth*
 - [DOI ↗](https://doi.org/10.1016/j.resp.2007.10.004) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/18006389/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.01
 
 ### R05fw
 Stocker LJ, Wellesley DG, Stanton MP, Parasuraman R, Howe DT. The increasing incidence of foetal echogenic congenital lung malformations: an observational study. Prenat Diagn 2015;35:148–53. — *Wessex register 1994–2012, 524,372 births: congenital lung malformations 1.27 → 4.15 per 10,000*
 - [DOI ↗](https://doi.org/10.1002/pd.4507) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25256093/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.03
 
 ### R05fx
 Pérez Ruiz E, Caro Aguilera P, Valdivielso AI, et al. Tracheal bronchus diagnosed in children undergoing flexible bronchoscopy. Paediatr Respir Rev 2018;28:26–30. — *1,337 children bronchoscoped: tracheal bronchus 1.9 %, mostly ectopic right upper lobe (73 %); 92 % had other anomalies (heart 69 %) — referred population*
@@ -998,26 +1041,31 @@ Pérez Ruiz E, Caro Aguilera P, Valdivielso AI, et al. Tracheal bronchus diagnos
 Keijzer R, Liu J, Deimling J, Tibboel D, et al. Dual-hit hypothesis explains pulmonary hypoplasia in the nitrofen model of congenital diaphragmatic hernia. Am J Pathol 2000;156:1299–306. — *Rat nitrofen lung explants: branching and epithelial differentiation reduced without any diaphragm defect — hypoplasia starts before compression*
 - [DOI ↗](https://doi.org/10.1016/S0002-9440(10)65000-6) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/10751355/) · Tier 1 · human, rat · © Elsevier/ASIP → facts only; labelled rat
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.03
 
 ### R05fz
 Soll R, Özek E. Prophylactic protein free synthetic surfactant for preventing morbidity and mortality in preterm infants. Cochrane Database Syst Rev 2010;(1):CD001079. — *Meta-analysis of RCTs in preterm infants at risk of RDS: prophylactic synthetic surfactant lowers RDS, pneumothorax (RR 0.67) and neonatal mortality (RR 0.70)*
 - [DOI ↗](https://doi.org/10.1002/14651858.CD001079.pub2) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/20091513/) · Tier 1 · human · © Cochrane → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.02
 
 ### R05ga
 Ueda Y, Yamada S, Uwabe C, et al. Intestinal rotation and physiological umbilical herniation during the embryonic period. Anat Rec (Hoboken) 2016;299:197–206. — *Human Kyoto MRI, 54 embryos CS14–23: herniation obvious after CS17; hairpin loop CS18; loop start shifts ~180° by CS20 while its end stays*
 - [DOI ↗](https://doi.org/10.1002/ar.23296) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/26599074/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.01, E15.07.02
 
 ### R05gb
 Soffers JHM, Hikspoors JPJM, Mekonen HK, et al. The growth pattern of the human intestine and its mesentery. BMC Dev Biol 2015;15:31. — *Human 3D: primary, secondary, tertiary midgut loops; secondary-loop positions constant (pre-patterned); return = backward sliding*
 - [DOI ↗](https://doi.org/10.1186/s12861-015-0081-x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/26297675/) · Tier 1 · human · CC BY 4.0 → facts; reuse with credit after a check
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.02
 
 ### R05gc
 Ishida N, Ueda Y, Kanahashi T, et al. Hierarchical loop formation in human midgut during physiological umbilical herniation. J Anat 2025;247:68–82. — *Human Kyoto, 47 embryos CS16–23 + 2 fetuses: primary loop CS16–18*
 - [DOI ↗](https://doi.org/10.1111/joa.14228) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/39887988/) · Tier 1 · human · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.01, E15.07.02
 
 ### R05gd
 Kakeya M, Matsubayashi J, Kanahashi T, et al. The return process of physiological umbilical herniation in human fetuses: the possible role of the vascular tree and umbilical ring. — *Human fetuses CRL 30–50 mm (Blechschmidt collection): SMA branches reposition in order before and during return*
@@ -1028,11 +1076,13 @@ Kakeya M, Matsubayashi J, Kanahashi T, et al. The return process of physiologica
 Kanahashi T, Yamada S, Yoneyama A, et al. Relationship between physiological umbilical herniation and liver morphogenesis during the human embryonic period. Anat Rec (Hoboken) 2019;302:1968–76. — *Human CS21, embryos with liver agenesis/hypogenesis vs controls (phase-contrast CT): gut still herniates; herniation occurs independently of liver volume*
 - [DOI ↗](https://doi.org/10.1002/ar.24149) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/31090177/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.01
 
 ### R05gf
 Kaigai N, Nako A, Yamada S, et al. Morphogenesis and three-dimensional movement of the stomach during the human embryonic period. Anat Rec (Hoboken) 2014;297:791–7. — *Human Kyoto MRI, 377 embryos: stomach widens after CS13; cardia + incisura CS18; fundus, pylorus ~CS20; cardia and pylorus stay near the midline*
 - [DOI ↗](https://doi.org/10.1002/ar.22833) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/24227688/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.02
 
 ### R05gg
 Hirose A, Nakashima T, Yamada S, et al. Embryonic liver morphology and morphometry by magnetic resonance microscopic imaging. Anat Rec (Hoboken) 2012;295:51–9. — *Human Kyoto MRI: liver volume rises exponentially CS14–23; heart, stomach, umbilicus and adrenal leave imprints; growth axes change at CS17 and CS19*
@@ -1043,31 +1093,37 @@ Hirose A, Nakashima T, Yamada S, et al. Embryonic liver morphology and morphomet
 Hikspoors JPJM, Peeters MMJP, Mekonen HK, et al. The fate of the vitelline and umbilical veins during the development of the human liver. J Anat 2017;231:718–35. — *Human 3–10 wk (+ pig, mouse): liver bud expands into the septum transversum at CS12 as two dorsolateral + one ventromedial lobe*
 - [DOI ↗](https://doi.org/10.1111/joa.12671) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/28786203/) · Tier 1 · human, pig · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.05
 
 ### R05gi
 Endo A, Ueno S, Yamada S, et al. Morphogenesis of the spleen during the human embryonic period. Anat Rec (Hoboken) 2015;298:820–6. — *Human 228 embryos (serial sections): spleen = bulge in the dorsal mesogastrium CS14–17, absent CS13; distinct after CS20; haematopoietic cells from CS18*
 - [DOI ↗](https://doi.org/10.1002/ar.23099) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25403423/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.07
 
 ### R05gj
 Gao H, Kruepunga N, Mommen G, et al. The junction between the midgut and hindgut co-localizes with the rectosigmoid junction. J Anat 2026;249:33–53. — *Human 36 embryos/fetuses 4–13 wk (3D): thin midgut mesentery and the IMA trunk place the midgut–hindgut junction at the rectosigmoid junction*
 - [DOI ↗](https://doi.org/10.1111/joa.70070) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/41239571/) · Tier 1 · human · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.01.01, E15.07.01, E15.07.03
 
 ### R05gk
 Kruepunga N, Hikspoors JPJM, Mekonen HK, et al. The development of the cloaca in the human embryo. J Anat 2018;233:724–39. — *Human 4–10 wk (3D): fast ventral/central vs slow dorsal cloacal growth extends the urorectal septum; cloacal membrane proper ruptures at 6.5 wk*
 - [DOI ↗](https://doi.org/10.1111/joa.12882) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30294789/) · Tier 1 · human · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md), [ch16-urogenital](dossiers/ch16-urogenital.md)
+- Cards: E15.08.01, E15.08.03
 
 ### R05gl
 Hashimoto R. Development of the human tail bud and splanchnic mesenchyme. Congenit Anom (Kyoto) 2013;53:27–33. — *Human Kyoto CS11–23 (17 embryos): no fusion of urorectal septum and cloacal membrane*
 - [DOI ↗](https://doi.org/10.1111/j.1741-4520.2012.00387.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/23480355/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.08.01, E15.08.02
 
 ### R05gm
 Radi M, Gaubert J, Cristol-Gaubert R, et al. A 3D reconstruction of pancreas development in the human embryos during embryonic period (Carnegie stages 15–23). Surg Radiol Anat 2010;32:11–5. — *Human 10 embryos CS15–23: both buds present at CS15; final position CS16; merging from CS17*
 - [DOI ↗](https://doi.org/10.1007/s00276-009-0533-8) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/19921091/) · Tier 1 · human · © Springer → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.06.01
 
 ### R05gn
 Jennings RE, Berry AA, Kirkwood-Wilson R, et al. Development of the human pancreas from foregut to endocrine commitment. Diabetes 2013;62:3514–22. — *Human: notochord touches dorsal foregut endoderm in week 4 before PDX1; a single wave of NEUROG3 and endocrine differentiation from ~8 wk (unlike mouse)*
@@ -1078,71 +1134,85 @@ Jennings RE, Berry AA, Kirkwood-Wilson R, et al. Development of the human pancre
 Piper K, Brickwood S, Turnpenny LW, et al. Beta cell differentiation during early human pancreas development. J Endocrinol 2004;181:11–23. — *Human: insulin the commonest hormone in the first trimester*
 - [DOI ↗](https://doi.org/10.1677/joe.0.1810011) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/15072563/) · Tier 1 · human · © Bioscientifica → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.06.01
 
 ### R05gp
 Wallace AS, Burns AJ. Development of the enteric nervous system, smooth muscle and interstitial cells of Cajal in the human gastrointestinal tract. Cell Tissue Res 2005;319:367–82. — *Human 4–14 wk: neural crest cells enter the foregut in week 4 and reach the terminal hindgut by week 7; myenteric plexus matures cranial → caudal*
 - [DOI ↗](https://doi.org/10.1007/s00441-004-1023-2) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/15672264/) · Tier 1 · human · © Springer → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E15.08.03
 
 ### R05gq
 Blaas HG, Eik-Nes SH, Kiserud T, et al. Early development of the abdominal wall, stomach and heart from 7 to 12 weeks of gestation: a longitudinal ultrasound study. — *29 pregnancies scanned 5× (LMP clock): midgut hernia seen from weeks 7–8, always present 8.5–10.5 wk, gone in all fetuses at 12 completed weeks*
 - [DOI ↗](https://doi.org/10.1046/j.1469-0705.1995.06040240.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/8590186/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.01
 
 ### R05gr
 Bogers H, Baken L, Cohen-Overbeek TE, et al. Evaluation of first-trimester physiological midgut herniation using three-dimensional ultrasound. Fetal Diagn Ther 2019;45:332–8. — *112 pregnancies, weekly 3D scans 6–13 wk GA: herniation absent in ~1 in 10 volumes at 9–10 wk; still visible in 5 % at 12 wk GA; reference charts*
 - [DOI ↗](https://doi.org/10.1159/000489260) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30110700/) · Tier 1 · human · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md), [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.01
 
 ### R05gs
 Kapoor R, Kancherla V, Cao Y, et al. Prevalence and descriptive epidemiology of infantile hypertrophic pyloric stenosis in the United States, 1999–2010. Birth Defects Res 2019;111:159–69. — *11 US programmes, 14.7 M live births: IHPS 20.09 per 10,000 live births; higher in males, preterm, multiples; falling after 2007*
 - [DOI ↗](https://doi.org/10.1002/bdr2.1439) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30549250/) · Tier 1 · human · © Wiley (PMC) → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.06
 
 ### R05gt
 Schechter R, Torfs CP, Bateson TF. The epidemiology of infantile hypertrophic pyloric stenosis. Paediatr Perinat Epidemiol 1997;11:407–27. — *California 1983–88, 1,963 cases: 1.9 per 1,000 live births; 95 % diagnosed at 3–12 weeks after birth; later in preterm infants*
 - [DOI ↗](https://doi.org/10.1046/j.1365-3016.1997.d01-32.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9373863/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.06
 
 ### R05gu
 Murchison L, De Coppi P, Eaton S. Post-natal erythromycin exposure and risk of infantile hypertrophic pyloric stenosis: a systematic review and meta-analysis. Pediatr Surg Int 2016;32:1147–52. — *9 studies: erythromycin OR 2.45; OR 12.89 if given in the first 14 days*
 - [DOI ↗](https://doi.org/10.1007/s00383-016-3971-5) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/27655365/) · Tier 1 · Open access in PMC (licence ≈) → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.06
 
 ### R05gv
 Alikärri S, Helenius I, Heiskanen S, et al. Duodenal atresia in Finland from 2004 to 2017: prevalence, mortality, and associated anomalies — a population-based study. Eur J Pediatr Surg 2024;34:544–9. — *Nationwide: 3.08 per 10,000 total (2.75 live); 40 % isolated; trisomy 21 in 25 %; cardiac anomalies 36 % of associated anomalies; 95 % alive at 1 year*
 - [DOI ↗](https://doi.org/10.1055/a-2338-5873) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38838718/) · Tier 1 · human · © Thieme → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.04
 
 ### R05gw
 Best KE, Tennant PWG, Addor MC, et al. Epidemiology of small intestinal atresia in Europe: a register-based study. Arch Dis Child Fetal Neonatal Ed 2012;97:F353–8. — *20 EUROCAT registers 1990–2006, 5.1 M births: normal-karyotype prevalence — all small-intestinal atresia 1.6, duodenal 0.9, jejuno-ileal 0.7 per 10,000*
 - [DOI ↗](https://doi.org/10.1136/fetalneonatal-2011-300631) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22933095/) · Tier 1 · human · © BMJ → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.04
 
 ### R05gx
 Cavallo L, Kovar EM, Aqul A, et al. The epidemiology of biliary atresia: exploring the role of developmental factors on birth prevalence. J Pediatr 2022;246:89–94.e2. — *Texas registry 1999–2014, 4.7 M live births: 0.65 per 10,000; more in girls, preterm births and pregestational maternal diabetes*
 - [DOI ↗](https://doi.org/10.1016/j.jpeds.2022.03.038) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/35364097/) · Tier 1 · human · © Elsevier (PMC) → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.05.02
 
 ### R05gy
 Tiao MM, Tsai SS, Kuo HW, et al. Epidemiological features of biliary atresia in Taiwan, a national study 1996–2003. J Gastroenterol Hepatol 2008;23:62–6. — *National insurance data: 1.46 per 10,000 live births — among the highest reported*
 - [DOI ↗](https://doi.org/10.1111/j.1440-1746.2007.05114.x) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/17725591/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.05.02
 
 ### R05gz
 Plutecki D, Bonczar M, Kozioł T, et al. Clinical and anatomical spectrum of Meckel's diverticulum: a systematic review and meta-analysis. J Clin Med 2026;15:3599. — *172 studies: pooled prevalence 1.56 % (95 % CI 0.98–2.28); ectopic gastric mucosa in > 40 % of paediatric cases*
 - [DOI ↗](https://doi.org/10.3390/jcm15103599) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/42194561/) · Tier 1 · CC BY 4.0 → facts; reuse with credit after a check
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.07.04
 
 ### R05ha
 Best KE, Addor MC, Arriola L, et al. Hirschsprung's disease prevalence in Europe: a register based study. Birth Defects Res A Clin Mol Teratol 2014;100:695–702. — *31 EUROCAT registers 1980–2009, 12.1 M births: 1.09 per 10,000; 11 % with chromosomal/genetic syndromes; no maternal-age effect*
 - [DOI ↗](https://doi.org/10.1002/bdra.23269) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25066220/) · Tier 1 · human · © Wiley → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md), [ch18-cns](dossiers/ch18-cns.md)
+- Cards: E15.08.03
 
 ### R05hb
 Kancherla V, Sundar M, Tandaki L, et al. Prevalence and mortality among children with anorectal malformation: a multi-country analysis. Birth Defects Res 2023;115:390–404. — *ICBDSR, 24 programmes, 18 countries: ARM 3.26 per 10,000 total births; ~60 % multiple or syndromic; first-week mortality 12.5 %*
 - [DOI ↗](https://doi.org/10.1002/bdr2.2129) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/36401554/) · Tier 1 · human · © Wiley (PMC) → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.08.03
 
 ### R05hc
 Forrester MB, Merz RD. Epidemiology of intestinal malrotation, Hawaii, 1986–99. Paediatr Perinat Epidemiol 2003;17:195–200. — *Population registry: malrotation 2.86 per 10,000 live births + fetal deaths; 94 % with other major defects; first-year mortality 16 %*
@@ -1153,16 +1223,19 @@ Forrester MB, Merz RD. Epidemiology of intestinal malrotation, Hawaii, 1986–99
 Suphamungmee W, Taradolpisut N, Yurasakpong L, Senarai T, Suwannakhan A. The prevalence of pancreas divisum and its association with pancreatic diseases: a systematic review and meta-analysis. — *117 studies, 193,672 subjects: pooled 11.1 %; autopsy 8.8 %, healthy 5.6 %, pancreatic disease 18.7 %*
 - [DOI ↗](https://doi.org/10.3390/medicina62050953) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/42195206/) · Tier 1 · human · CC BY 4.0 → facts; reuse with credit after a check
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.06.02
 
 ### R05he
 Romer T, Wiesner W. The accessory spleen: prevalence and imaging findings in 1,735 consecutive patients examined by multidetector computed tomography. JBR-BTR 2012;95:61–5. PMID 22764656. — *Accessory spleen in 11 % of adults on CT; mostly at the hilum*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22764656/) · Tier 1 · human · © Belgian Soc. Radiol. → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.07
 
 ### R05hf
 Byrnes KG, Walsh D, Lewton-Brain P, McDermott K, Coffey JC. Anatomy of the mesentery: historical development and recent advances. Semin Cell Dev Biol 2019;92:4–11. — *Review: the adult mesentery is one continuous, helical organ (not separate "mesenteries")*
 - [DOI ↗](https://doi.org/10.1016/j.semcdb.2018.10.003) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30316830/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.03.01, E15.07.03
 
 ### R05hg
 Guimo F, Renard Y, Malafosse C, et al. Unraveling renal arteries morphogenesis from tridimensional human embryos reconstruction. Ann Vasc Surg 2024;108:65–75. — *Human 3D, 28 embryos CS14–23 (Carnegie + French collections): metanephros CS14–23; mesonephric arteries never reach it*
@@ -1697,7 +1770,7 @@ Sefton EM, Gallardo M, Kardon G. Developmental origin and morphogenesis of the d
 
 ### R05li
 Papageorghiou AT, Kennedy SH, Salomon LJ, et al. (INTERGROWTH-21st). — *4,265 low-risk singleton pregnancies, 8 countries: prescriptive CRL-against-age standard for 9–14 weeks GA (LMP clock), with published mean/SD equations*
-- [DOI ↗](https://doi.org/10.1002/uog.13448) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25044000/) · Tier 1 · © Wiley / the authors (PMC deposit; no CC licence recorded) → facts only
+- [DOI ↗](https://doi.org/10.1002/uog.13448) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/25044000/) · Tier 1 · CC BY-NC-ND → reference only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
 
 ### R05lj
@@ -1714,6 +1787,7 @@ Villar J, Cheikh Ismail L, Victora CG, et al. (INTERGROWTH-21st). — *20,486 lo
 Abele H, Starz S, Hoopmann M, Yazdi B, Rall K, Kagan KO. Idiopathic polyhydramnios and postnatal abnormalities. Fetal Diagn Ther 2012;32:251–5. — *Retrospective, single-centre (Tübingen, 2004–10), 272 pregnancies with polyhydramnios defined as a deepest fluid pool ≥ 8 cm (not by volume*
 - [DOI ↗](https://doi.org/10.1159/000338659) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22760013/) · Tier 1 · human · © Karger → facts only
 - Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.07.02
 
 ### R05lm
 Hauspurg A, Jeyabalan A. Postpartum preeclampsia or eclampsia: defining its place and management among the hypertensive disorders of pregnancy. Am J Obstet Gynecol 2022;226(2S):S1211–21. — *A narrative review that states definitions vary and proposes its own*
@@ -1724,26 +1798,31 @@ Hauspurg A, Jeyabalan A. Postpartum preeclampsia or eclampsia: defining its plac
 Centers for Disease Control and Prevention (CDC). Update on overall prevalence of major birth defects — Atlanta, Georgia, 1978–2005. MMWR Morb Mortal Wkly Rep 2008;57(1):1–5. — *Metropolitan Atlanta Congenital Defects Program, the oldest US population-based programme with active case-finding.*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/18185492/) · Tier 1 · human · US Government work (public domain)
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.01.01
 
 ### R05lo
 Almli LM, Ely DM, Ailes EC, et al. Infant mortality attributable to birth defects — United States, 2003–2017. MMWR Morb Mortal Wkly Rep 2020;69(2):25–9. — *US linked birth/infant-death files: birth defects accounted for 20.6 % of infant deaths in 2017 (a figure the report itself cites from its reference 1).*
 - [DOI ↗](https://doi.org/10.15585/mmwr.mm6902a1) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/31945037/) · Tier 1 · human · US Government work (public domain)
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.01.01
 
 ### R05lp
 Leppig KA, Werler MM, Cann CI, Cook CA, Holmes LB. Predictive value of minor anomalies. I. Association with major malformations. J Pediatr 1987;110:531–7. — *4,305 white newborn infants examined for 114 minor physical features: a baby with three or more minor anomalies has a 19.6 % risk of a major malformation…*
 - [DOI ↗](https://doi.org/10.1016/s0022-3476(87)80543-7) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/3559800/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.01.01
 
 ### R05lq
 Firth HV, Boyd PA, Chamberlain PF, MacKenzie IZ, Morriss-Kay GM, Huson SM. Analysis of limb reduction defects in babies exposed to chorionic villus sampling. Lancet 1994;343:1069–71. — *75 babies with limb-reduction defects after CVS: severity correlates strongly with how early the CVS was done — median 56 days postmenstrual for absent limbs…*
 - [DOI ↗](https://doi.org/10.1016/s0140-6736(94)90182-1) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/7909100/) · Tier 1 · © Elsevier → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.02.02
 
 ### R05lr
 Mastroiacovo P, Tozzi AE, Agosti S, et al. (GIDEF). Transverse limb reduction defects after chorion villus sampling: a retrospective cohort study. Prenat Diagn 1993;13:1051–6. — *Retrospective cohort, 2,759 CVS pregnancies with known outcome (of 3,430 sampled)*
 - [DOI ↗](https://doi.org/10.1002/pd.1970131109) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/8140068/) · Tier 1 · © Wiley → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.02.02
 
 ### R05ls
 Cederholm M, Haglund B, Axelsson O. Infant morbidity following amniocentesis and chorionic villus sampling for prenatal karyotyping. BJOG 2005;112:394–402. — *Sweden 1991–96, 71,586 singleton births to women aged 35–49 (21,748 amniocentesis, 1,984 CVS, 47,854 unexposed).*
@@ -1754,11 +1833,13 @@ Cederholm M, Haglund B, Axelsson O. Infant morbidity following amniocentesis and
 Canadian Early and Mid-trimester Amniocentesis Trial (CEMAT) Group. Randomised trial to assess safety and fetal outcome of early and midtrimester amniocentesis. Lancet 1998;351:242–7. — *Randomised, 4,374 women: early amniocentesis (11+0–12+6 weeks GA) versus midtrimester (15+0–16+6 weeks GA) — the trial compares these two bands and says…*
 - [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9457093/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.02.02
 
 ### R05lu
 Otake M, Schull WJ. Radiation-related brain damage and growth retardation among the prenatally exposed atomic bomb survivors. Int J Radiat Biol 1998;74:159–71. — *Hiroshima and Nagasaki survivors exposed in utero: severe intellectual disability*
 - [DOI ↗](https://doi.org/10.1080/095530098141555) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/9712546/) · Tier 1 · © Taylor & Francis → facts only
 - Dossiers: [ch09-birth-defects-prenatal-dx](dossiers/ch09-birth-defects-prenatal-dx.md)
+- Cards: E09.01.03
 
 ### R05lv
 Mao H, Diehl AM, Li YX. Sonic hedgehog ligand partners with caveolin-1 for intracellular transport. Lab Invest 2009;89:290–300. — *Animal/cell data for the alcohol → Shh mechanism: the authors' earlier zebrafish work showed alcohol blocks the post-translational cholesterol modification of…*
@@ -1846,11 +1927,13 @@ Gest TR, Carron MA. Embryonic origin of the caudal mesenteric artery in the mous
 de Vries JI, Visser GH, Prechtl HF. The emergence of fetal behaviour. II. Quantitative aspects. Early Hum Dev 1985;12:99-120. — *Human longitudinal ultrasound, 12 pregnancies, first half of gestation: breathing movements present by 10 wk and increasing; interval shortens 10–19 wk*
 - [DOI ↗](https://doi.org/10.1016/0378-3782(85)90174-4) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/3905353/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch14-respiratory](dossiers/ch14-respiratory.md)
+- Cards: E14.04.01
 
 ### R05mm
 Plutecki D, Ostrowski P, Bonczar M, et al. Exploring the clinical characteristics and prevalence of the annular pancreas: a meta-analysis. HPB (Oxford) 2024;26:486-502. — *Meta-analysis, 12.7 M people (mixed imaging/autopsy/clinical series): annular pancreas pooled prevalence 0.0045 %*
 - [DOI ↗](https://doi.org/10.1016/j.hpb.2024.01.006) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38310080/) · Tier 1 · human · © Elsevier → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.06.02
 
 ### R05mn
 Gomez Perdiguero E, Schulz C, Geissmann F. Development and homeostasis of "resident" myeloid cells: the case of the microglia. Glia 2013;61:112-20. — *Mouse fate-mapping review: microglia, Kupffer cells and other resident macrophages from yolk-sac, Myb-independent precursors that colonise the fetal liver*
@@ -1861,11 +1944,13 @@ Gomez Perdiguero E, Schulz C, Geissmann F. Development and homeostasis of "resid
 Matsumoto A, Hashimoto K, Yoshioka T, et al. — *Human 133 embryos CS12–23 (LM, SEM, TEM, morphometry): duodenal lumen narrows → occludes → vacuoles → recanalises in a cranio-caudal wave*
 - [DOI ↗](https://doi.org/10.1007/s00429-001-0226-5) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11875666/) · Tier 1 · human · © Springer → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.04
 
 ### R05mp
 Liu X, Song Y, Hao P, et al. Delayed development of vacuoles and recanalization in the duodenum: a study in human fetuses to understand susceptibility to duodenal atresia/stenosis. — *Human 6 fetuses 8–10 wk of gestation: duodenum recanalises later than jejunum and ileum*
 - [DOI ↗](https://doi.org/10.1080/15513815.2021.1876191) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/33511891/) · Tier 1 · human · © Taylor & Francis → facts only
 - Dossiers: [ch15-digestive](dossiers/ch15-digestive.md)
+- Cards: E15.04.04
 
 ### R05mq
 Herlin M, Bjørn AM, Rasmussen M, et al. Prevalence and patient characteristics of Mayer-Rokitansky-Küster-Hauser syndrome: a nationwide registry-based study. Hum Reprod 2016;31:2384–90. — *Denmark (born 1974–96): MRKH 1 in 4,982 live female births; kidney anomalies in 34 % of those imaged*
@@ -2481,6 +2566,122 @@ Spemann H, Mangold H. Induction of embryonic primordia by implantation of organi
 - Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md)
 - Cards: E05.03.03
 
+### R05uv
+Chang LC, Haggstrom AN, Drolet BA, et al. Growth characteristics of infantile hemangiomas: implications for management. Pediatrics 2008;122:360–7. — *Human, 526 haemangiomas in 433 children under 18 months, abstract read: often not seen at birth*
+- [DOI ↗](https://doi.org/10.1542/peds.2007-2767) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/18676554/) · Tier 1 · human · PubMed has no licence data, and the publisher page could not be opened (28 Dec 2
+- Cards: E06.02.09
+
+### R05uw
+Krowchuk DP, Frieden IJ, Mancini AJ, et al. Clinical practice guideline for the management of infantile hemangiomas. Pediatrics 2019;143:e20183475. — *Human, guideline, abstract read: in up to 5 % of infants; most are small, harmless and go away by themselves*
+- [DOI ↗](https://doi.org/10.1542/peds.2018-3475) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/30584062/) · Tier 1 · human · © 2019 American Academy of Pediatrics (PubMed) → facts only
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+- Cards: E06.02.09
+
+### R05ux
+Dequéant ML, Glynn E, Gaudenz K, et al. A complex oscillating network of signaling genes underlies the mouse segmentation clock. Science 2006;314:1595–8. — *Mouse, abstract read: a large network of genes cycles in the presomitic mesoderm*
+- [DOI ↗](https://doi.org/10.1126/science.1133141) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/17095659/) · Tier 1 · mouse · PubMed has no licence data, and the publisher page could not be opened (28 Dec 2
+- Cards: E06.02.03
+
+### R05uy
+Bulman MP, Kusumi K, Frayling TM, et al. Mutations in the human delta homologue, DLL3, cause axial skeletal defects in spondylocostal dysostosis. Nat Genet 2000;24:438–41. — *Human, three families, abstract read: changes in DLL3, a gene of the NOTCH pathway, in a condition with misshapen vertebrae and joined or missing ribs*
+- [DOI ↗](https://doi.org/10.1038/74307) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/10742114/) · Tier 1 · human · PubMed has no licence data, and the publisher page could not be opened (28 Dec 2
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+- Cards: E06.02.03
+
+### R05uz
+Diaz-Cuadros M, Wagner DE, Budjan C, et al. In vitro characterization of the human segmentation clock. Nature 2020;580:113–8. — *Human and mouse cells in a dish, paper read through a page reader: the clock genes cycle with a period of about 5 hours in human cells and 2.5 hours in mouse…*
+- [DOI ↗](https://doi.org/10.1038/s41586-019-1885-9) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/31915384/) · Tier 1 · cells, human, mouse · © Springer Nature (author manuscript in PMC, no licence line shown) → facts only
+- Dossiers: [ch06-embryonic-period](dossiers/ch06-embryonic-period.md)
+- Cards: E06.02.03
+
+### R05va
+Ford ND, Cox S, Ko JY, et al. Hypertensive disorders in pregnancy and mortality at delivery hospitalization — United States, 2017–2019. MMWR Morb Mortal Wkly Rep 2022;71:585–91. — *Human, US hospital data, paper read: preeclampsia can be diagnosed without protein in the urine if high blood pressure comes with another sign*
+- [DOI ↗](https://doi.org/10.15585/mmwr.mm7117a1) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/35482575/) · Tier 1 · human · Public domain (CC0 mark in PMC) → facts only
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.02.02
+
+### R05vb
+US Centers for Disease Control and Prevention. — *Official health page, read: eclampsia means seizures in a woman with preeclampsia and is an emergency*
+- [Web ↗](https://www.cdc.gov/high-blood-pressure/about/high-blood-pressure-during-pregnancy.html) · Tier 1 · human · US government work, public domain → facts only
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.02.02
+
+### R05vc
+US Centers for Disease Control and Prevention. — *Official health page, read: get medical care at once for a headache that will not go away or gets worse, for changes in vision*
+- [Web ↗](https://www.cdc.gov/hearher/maternal-warning-signs/index.html) · Tier 1 · human · US government page, public domain; its list of signs was developed by the Allian
+- Cards: E08.02.02, E08.04.05, E08.06.01, E08.07.02, E08.08.02, E08.09.01
+
+### R05vd
+Douglas KA, Redman CW. Eclampsia in the United Kingdom. BMJ 1994;309:1395–400. — *Human, all 383 confirmed cases in the UK in 1992, abstract read: 44 % after the birth; fits may come without warning signs*
+- [DOI ↗](https://doi.org/10.1136/bmj.309.6966.1395) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/7819845/) · Tier 1 · human · PubMed and PMC show no licence; © BMJ assumed → facts only
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.02.02
+
+### R05ve
+Valensise H, Vasapollo B, Gagliardi G, Novelli GP. Early and late preeclampsia: two different maternal hemodynamic states in the latent phase of the disease. Hypertension 2008;52:873–80. — *Human, 1,345 women scanned at 24 weeks of pregnancy, 107 later had preeclampsia*
+- [DOI ↗](https://doi.org/10.1161/HYPERTENSIONAHA.108.117358) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/18824660/) · Tier 1 · human · PubMed has no licence data and the publisher page could not be opened (28 Dec 20
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.02.02
+
+### R05vf
+Neumann K, Depenbusch M, Schultze-Mosgau A, Griesinger G. — *Human, 88 pregnancies with no corpus luteum, blood taken until 65 to 71 days after transfer*
+- [DOI ↗](https://doi.org/10.1016/j.rbmo.2020.01.019) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/32336650/) · Tier 1 · human · © Reproductive Healthcare Ltd / Elsevier, all rights reserved (PubMed); no open 
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.04.03
+
+### R05vg
+Mayhew TM, Barker BL. Villous trophoblast: morphometric perspectives on growth, differentiation, turnover and deposition of fibrin-type fibrinoid during gestation. Placenta 2001;22:628–38. — *Human, placentas from 10 to 41 weeks of gestation, abstract read: all compartments of the villous trophoblast increase in volume or surface*
+- [DOI ↗](https://doi.org/10.1053/plac.2001.0700) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11504531/) · Tier 1 · human · © 2001 Harcourt Publishers (PubMed), now Elsevier; no open licence and no free f
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.06.01
+
+### R05vh
+Tiblad E, Taune Wikman A, Ajne G, et al. Targeted routine antenatal anti-D prophylaxis in the prevention of RhD immunisation: outcome of a new antenatal screening and prevention program. — *Human, Stockholm region, paper read: fetal RHD test from the mother's blood in early pregnancy*
+- [DOI ↗](https://doi.org/10.1371/journal.pone.0070984) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/23940682/) · Tier 1 · human · CC BY 4.0 (PMC) → facts only
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.04.04
+
+### R05vi
+Eichelberger KY, Haeri S, Kessler DC, Swartz A, Herring A, Wolfe HM. Placenta previa in the second trimester: sonographic and clinical factors associated with its resolution. — *Human, 366 single pregnancies with previa on a scan, author manuscript read: 203 of 243 complete and 121 of 123 marginal previas resolved*
+- [DOI ↗](https://doi.org/10.1055/s-0031-1280853) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/21660901/) · Tier 1 · human · © Thieme Medical Publishers (PubMed); free author manuscript in PMC, no open lic
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.04.05
+
+### R05vj
+Fitzpatrick KE, Sellers S, Spark P, Kurinczuk JJ, Brocklehurst P, Knight M. Incidence and risk factors for placenta accreta/increta/percreta in the UK: a national case-control study. — *Human, all UK maternity hospitals, 2010 to 2011, 134 women, paper read: 1.7 per 10,000 births overall*
+- [DOI ↗](https://doi.org/10.1371/journal.pone.0052893) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/23300807/) · Tier 1 · human · CC BY 4.0 (PMC) → facts only
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.04.05
+
+### R05vk
+Yeaton-Massey A, Sparks TN, Norton ME, Jelliffe-Pawlowski L, Currier RJ. Twin chorionicity and zygosity both vary with maternal age. Prenat Diagn 2021;41:1074–9. — *Human, California, 7,861 twin pregnancies with a first-trimester scan (April 2009 to December 2012), paper read: 18.6 % of the pairs had one chorion*
+- [DOI ↗](https://doi.org/10.1002/pd.5997) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/35280337/) · Tier 1 · human · © Wiley (Crossref); free author manuscript in PMC, no open licence shown (Crossr
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.08.01
+
+### R05vl
+Mutchinick OM, Luna-Muñoz L, Amar E, et al. Conjoined twins: a worldwide collaborative epidemiological study of the International Clearinghouse for Birth Defects Surveillance and Research. — *Human, 383 pairs of conjoined twins in 26,138,837 births, 21 surveillance programmes, abstract read: 1.47 per 100,000 births*
+- [DOI ↗](https://doi.org/10.1002/ajmg.c.30321) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/22002822/) · Tier 1 · human · © 2011 Wiley (PubMed); free author manuscript in PMC, no open licence shown (Cro
+- Cards: E08.08.02
+
+### R05vm
+Oladapo OT, Souza JP, Fawole B, et al. Progression of the first stage of spontaneous labour: a prospective cohort study in two sub-Saharan African countries. PLoS Med 2018;15:e1002492. — *Human, 5,606 women in Nigeria and Uganda with one baby, at term, vaginal birth, no harm*
+- [DOI ↗](https://doi.org/10.1371/journal.pmed.1002492) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/29338000/) · Tier 1 · human · CC0 (PMC, Crossref) → facts only
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.09.01
+
+### R05vn
+Hamburg-Shields E, Mesiano S. The hormonal control of parturition. Physiol Rev 2024;104:1121–45. — *Review, human and animals, abstract read: progesterone blocks labour for most of pregnancy; labour follows when this block is lost and estradiol gains effect*
+- [DOI ↗](https://doi.org/10.1152/physrev.00019.2023) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/38329421/) · Tier 1 · human · © 2024 American Physiological Society (PubMed); free in PMC, no open licence sho
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.09.01
+
+### R05vo
+Ross MG, Brace RA; National Institute of Child Health and Development Workshop Participants. — *Report of a 1999 workshop, abstract read: in the second half of pregnancy the two major inflows are fetal urine and lung liquid*
+- [DOI ↗](https://doi.org/10.1080/714904292) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/11332413/) · Tier 1 · human · No licence data (PubMed, Crossref, 28 Dec 2026); © Taylor & Francis assumed → fa
+- Dossiers: [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md)
+- Cards: E08.07.01
+
 ### R05vp
 Palmer LD, McManus Z, Heung T, et al. Reproductive outcomes in adults with 22q11.2 deletion syndrome. Genes (Basel) 2022;13:2126. — *Human, 368 adults with the deletion: of 63 with a pregnancy history, 35 (55.6 %) were diagnosed only after their child*
 - [DOI ↗](https://doi.org/10.3390/genes13112126) · [PubMed ↗](https://pubmed.ncbi.nlm.nih.gov/36421801/) · Tier 1 · human · CC BY 4.0 → facts only
@@ -2491,13 +2692,13 @@ Palmer LD, McManus Z, Heung T, et al. Reproductive outcomes in adults with 22q11
 Moore, Persaud & Torchia, The Developing Human, 10e. — *Second opinion on any book fact; clinical correlates*
 - [Web ↗](https://shop.elsevier.com/books/the-developing-human/moore/978-0-323-31338-4) · Tier 2 · human · © Elsevier → facts only, in our own words
 - Dossiers: [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md), [ch13-cardiovascular](dossiers/ch13-cardiovascular.md)
-- Cards: E00.01.01, E00.01.02, E00.01.04, E00.01.05, E01.00.01, E01.01.02, E01.01.03, E01.02.01, E01.02.02, E01.03.01, E01.03.02, E01.04.01, E01.04.02, E01.05.01, E01.05.02, E01.05.03, E01.05.04, E01.05.05, E05.00.01, E05.00.02, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.02.02, E05.03.03, E05.04.01, E05.05.02, E05.05.03, E05.06.01, E05.06.02, E05.06.03, E06.00.01, E06.01.01, E06.01.02, E06.01.04, E06.01.05, E06.01.06, E06.01.07, E06.02.01, E06.02.04, E06.02.05, E06.02.06, E06.02.07, E06.03.01, E06.03.02, E06.03.03, E07.03.01, E07.03.02, E07.04.01, E07.04.02, E07.05.01, E07.05.02, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01, E13.00.01, E13.01.01, E13.02.01, E13.02.02, E13.03.01, E13.06.01, E13.06.02, E13.06.03, E13.06.04, E13.06.05, E13.06.06, E13.06.07, E13.08.01, E13.08.04, E13.08.06, E13.08.07
+- Cards: E00.01.01, E00.01.02, E00.01.04, E00.01.05, E01.00.01, E01.01.02, E01.01.03, E01.02.01, E01.02.02, E01.03.01, E01.03.02, E01.04.01, E01.04.02, E01.05.01, E01.05.02, E01.05.03, E01.05.04, E01.05.05, E05.00.01, E05.00.02, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.02.02, E05.03.03, E05.04.01, E05.05.02, E05.05.03, E05.06.01, E05.06.02, E05.06.03, E06.00.01, E06.01.01, E06.01.02, E06.01.03, E06.01.04, E06.01.05, E06.01.06, E06.01.07, E06.02.01, E06.02.03, E06.02.04, E06.02.05, E06.02.06, E06.02.07, E06.02.09, E06.03.01, E06.03.02, E06.03.03, E06.05.01, E06.05.02, E07.03.01, E07.03.02, E07.04.01, E07.04.02, E07.05.01, E07.05.02, E08.01.01, E08.01.02, E08.01.03, E08.02.01, E08.02.02, E08.03.01, E08.04.01, E08.04.02, E08.04.03, E08.04.04, E08.04.05, E08.05.01, E08.06.01, E08.07.01, E08.07.02, E08.08.01, E08.08.02, E08.09.01, E09.01.01, E09.01.02, E09.01.03, E09.01.04, E09.02.01, E09.02.02, E09.03.01, E13.00.01, E13.01.01, E13.02.01, E13.02.02, E13.03.01, E13.06.01, E13.06.02, E13.06.03, E13.06.04, E13.06.05, E13.06.06, E13.06.07, E13.08.01, E13.08.04, E13.08.06, E13.08.07, E14.01.01, E14.01.02, E14.02.01, E14.03.01, E14.03.02, E14.04.01, E14.04.02, E14.04.03, E15.01.01, E15.02.01, E15.03.01, E15.04.01, E15.04.02, E15.04.03, E15.04.04, E15.04.05, E15.04.06, E15.04.07, E15.05.01, E15.05.02, E15.06.01, E15.06.02, E15.07.01, E15.07.02, E15.07.03, E15.07.04, E15.08.01, E15.08.02, E15.08.03
 
 ### R11
 Schoenwolf et al., Larsen's Human Embryology, 4e. — *A second textbook: where it states the same fact, we give its chapter and page. It dates from 2009, so we do not use it for newer molecular findings.*
 - [Web ↗](https://shop.elsevier.com/books/larsens-human-embryology/schoenwolf/978-0-443-06811-9) · Tier 2 · human · © Elsevier → facts only, in our own words
 - Dossiers: [ch03-first-week](dossiers/ch03-first-week.md), [ch05-gastrulation](dossiers/ch05-gastrulation.md), [ch06-embryonic-period](dossiers/ch06-embryonic-period.md), [ch07-gut-tube-body-cavities](dossiers/ch07-gut-tube-body-cavities.md), [ch08-fetus-placenta](dossiers/ch08-fetus-placenta.md), [ch10-axial-skeleton](dossiers/ch10-axial-skeleton.md)
-- Cards: E00.01.01, E00.01.04, E00.01.05, E01.01.02, E01.02.01, E01.02.02, E01.03.01, E01.03.02, E01.04.01, E01.04.02, E01.05.01, E01.05.02, E01.05.03, E01.05.04, E01.05.05, E05.00.02, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.02.02, E05.03.01, E05.03.02, E05.03.03, E05.04.02, E05.05.01, E05.05.02, E05.05.03, E05.05.04, E05.06.01, E05.06.02, E05.06.03, E06.01.01, E06.01.02, E06.01.04, E06.01.05, E06.02.01, E06.02.02, E06.02.04, E06.02.05, E06.02.06, E06.02.08, E06.03.01, E06.03.02, E06.03.03, E06.04.01, E07.01.01, E07.02.01, E07.03.01, E07.04.02, E07.05.01, E08.01.03, E08.03.01, E08.04.01, E08.04.02, E08.05.01, E13.00.01, E13.01.01, E13.02.01, E13.02.02, E13.03.01, E13.06.01, E13.06.02, E13.06.03, E13.06.04, E13.06.05, E13.06.06, E13.06.07, E13.08.01, E13.08.04, E13.08.06, E13.08.07
+- Cards: E00.01.01, E00.01.04, E00.01.05, E01.01.02, E01.02.01, E01.02.02, E01.03.01, E01.03.02, E01.04.01, E01.04.02, E01.05.01, E01.05.02, E01.05.03, E01.05.04, E01.05.05, E05.00.02, E05.01.01, E05.01.02, E05.01.03, E05.01.04, E05.02.01, E05.02.02, E05.03.01, E05.03.02, E05.03.03, E05.04.02, E05.05.01, E05.05.02, E05.05.03, E05.05.04, E05.06.01, E05.06.02, E05.06.03, E06.01.01, E06.01.02, E06.01.03, E06.01.04, E06.01.05, E06.01.07, E06.02.01, E06.02.02, E06.02.03, E06.02.04, E06.02.05, E06.02.06, E06.02.08, E06.02.09, E06.03.01, E06.03.02, E06.03.03, E06.04.01, E06.05.01, E06.05.02, E07.01.01, E07.02.01, E07.03.01, E07.04.02, E07.05.01, E08.01.01, E08.01.02, E08.01.03, E08.02.01, E08.02.02, E08.03.01, E08.04.01, E08.04.02, E08.04.03, E08.04.04, E08.04.05, E08.05.01, E08.06.01, E08.07.01, E08.07.02, E08.08.01, E08.08.02, E08.09.01, E09.01.01, E09.01.02, E09.01.03, E09.01.04, E09.02.01, E09.02.02, E09.03.01, E13.00.01, E13.01.01, E13.02.01, E13.02.02, E13.03.01, E13.06.01, E13.06.02, E13.06.03, E13.06.04, E13.06.05, E13.06.06, E13.06.07, E13.08.01, E13.08.04, E13.08.06, E13.08.07, E14.01.01, E14.01.02, E14.02.01, E14.03.01, E14.04.01, E14.04.02, E14.04.03, E15.01.01, E15.02.01, E15.03.01, E15.04.01, E15.04.02, E15.04.03, E15.04.04, E15.04.05, E15.04.06, E15.04.07, E15.05.01, E15.06.01, E15.06.02, E15.07.01, E15.07.02, E15.07.03, E15.07.04, E15.08.01, E15.08.02, E15.08.03
 
 ### R12
 Gilbert, Developmental Biology 6e. — *Mechanisms (signalling, gastrulation movements) — mostly non-human models*

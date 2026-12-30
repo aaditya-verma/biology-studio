@@ -346,7 +346,7 @@ html.dev-d .today{grid-template-columns:repeat(3,minmax(0,1fr))}
 .nu-card .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--fs-sm)}
 html:not(.dev-d) .nu-card .nm{overflow-wrap:anywhere}   /* the tile is capped to its row: a very long word breaks instead of running out */
 .nu-card .id{font:var(--fs-xs) var(--mono);color:var(--muted)}
-.stat{display:flex;flex-direction:column} .stat b{font-size:1.75rem;line-height:1.1}
+.stat{display:flex;flex-direction:column} .stat b{font-size:1.5rem;line-height:1.1}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:var(--gap)}
 .lrow{display:flex;align-items:center;gap:10px;width:100%;min-width:0;flex:1 1 auto;min-height:var(--tap);padding:6px 8px;border:0;border-radius:var(--r-sm);background:none;text-align:left;cursor:pointer;color:var(--ink)}
 .lrow:hover{background:var(--surface-2)} html.dev-p .lrow.c .id{display:none} .lrow .nm{flex:1;min-width:0;overflow-wrap:break-word;hyphens:manual}
@@ -1706,7 +1706,7 @@ html.dev-d .dk-les{padding:10px 12px;margin-bottom:4px}
 
 /* Today: three equal columns */
 html.dev-d .td-dk{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:stretch} html.d-xs.d-wrap .td-dk{grid-template-columns:repeat(2,minmax(0,1fr))} html.d-xs.d-wrap .td-dk>[data-pane="more"]{grid-column:1/-1} html.d-stack .td-dk{grid-template-columns:minmax(0,1fr)} html.d-stack .td-dk>div{grid-column:auto!important}
-.td-dk>div{display:flex;flex-direction:column;gap:var(--gap);min-width:0} .td-dk h1{margin:0 0 12px} .td-dk .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} html:is(.big-text,.d-wrap,.d-stack) .td-dk .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,6em),1fr))} .td-dk>div>.card:last-of-type{flex:1 1 auto}
+.td-dk>div{display:flex;flex-direction:column;gap:var(--gap);min-width:0} .td-dk h1{margin:0 0 12px} .td-dk .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .td-dk .td-hero .stats{grid-template-columns:minmax(max-content,1fr) minmax(max-content,1.6fr) minmax(max-content,1fr)} html:is(.big-text,.d-wrap,.d-stack) .td-dk .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.6em),1fr))}   /* CK2: cards started is up to 313/313, three digits each side */ .td-dk>div>.card:last-of-type{flex:1 1 auto}
 html.dev-d .td-nextup>.row>span.sm{flex:1 0 100%} html.dev-d .td-nextup>.row>.sp{display:none} html.d-xs .nu-card .id{display:none}
 .dk-tles .nm{flex:1 1 9em} .dk-tles .dk-bar{flex:none;width:80px;margin:0} .dk-tles .n{min-width:3.6em;text-align:right}
 

@@ -1,0 +1,417 @@
+{
+ "spec": 1,
+ "id": "E15.07.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The gut loop leaves the belly",
+ "tier": "A",
+ "objective": {
+  "verb": "trace",
+  "text": "Trace the path of the midgut loop as it grows."
+ },
+ "body": {
+  "general": "Why does an early embryo have gut in its umbilical cord? The midgut, the middle part of the gut tube, grows fast and forms a hairpin, the primary intestinal loop [f1]. The gut outgrows the abdomen (the belly), so its loop bulges into the cord [f3]. This starts in week 6 after fertilization [f4]. It is normal, and its name is physiological umbilical herniation [f5]. In week 10 after fertilization the loops start to return, small bowel first [f8,f9]. If they do not return, the baby has an omphalocele, a birth defect [f10].",
+  "mbbs": "The midgut lengthens fast and folds into a hairpin, the primary intestinal loop [f1]. Along its middle runs the superior mesenteric artery, and the vitelline duct joins its tip to the yolk sac [f2]. The gut outgrows the abdomen, so its loop bulges into the cord [f3]. This physiological umbilical herniation starts in week 6 after fertilization and is normal [f4,f5]. In the cord, the small bowel coils; the large bowel lengthens but does not coil [f6]. The caecal bud, which forms the caecum and appendix, appears at about week 6 too [f7]. In week 10 after fertilization the loops start to return [f8]. The jejunum comes back first and settles on the left; the caecum comes last [f9]. A larger belly cavity and a slower-growing liver may help [f11]. If the loops do not return, the result is an omphalocele [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The midgut and its mesentery lengthen fast and fold into a hairpin, the primary intestinal loop.",
+   "cite": "E15.07 · R05gc, R10 ch11 p223, R11 ch14 p456",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gc: a single hairpin loop in human embryos from CS16"
+  },
+  {
+   "id": "f2",
+   "text": "The superior mesenteric artery runs along the middle of the loop. The vitelline duct joins its tip to the yolk sac.",
+   "cite": "E15.07 · R10 ch11 p223, R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: the duct joins the tip to the umbilicus"
+  },
+  {
+   "id": "f3",
+   "text": "The gut outgrows the abdomen, so its loop bulges into the cord.",
+   "cite": "E15.07 · R05ge, R10 ch11 p224, R11 ch14 p456",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f4",
+   "text": "The loop enters the umbilical cord in week 6 after fertilization.",
+   "cite": "E15.07, E15.09 · R05ga, R10 ch11 p223, R11 ch14 p456",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05ga: noticeable after CS17, about day 42"
+  },
+  {
+   "id": "f5",
+   "text": "This is a normal stage of growth, called physiological umbilical herniation.",
+   "cite": "E15.07, E15.09 · R05gq, R10 ch5 p78, R11 ch14 p461",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gq: seen in all 29 healthy pregnancies"
+  },
+  {
+   "id": "f6",
+   "text": "While the loop is out, the small bowel forms coils. The large bowel gets longer but does not coil.",
+   "cite": "E15.07 · R05gc, R10 ch11 p224",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05gc: only the coils of the small bowel. Moore: the large-bowel limb changes very little"
+  },
+  {
+   "id": "f7",
+   "text": "The caecal bud, the start of the caecum and appendix, appears at about week 6 after fertilization.",
+   "cite": "E15.07 · R10 ch11 p225",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "In week 10 after fertilization the loops start to return to the belly.",
+   "cite": "E15.07, E15.09 · R05gj, R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gj: return during the 10th week"
+  },
+  {
+   "id": "f9",
+   "text": "The first part of the jejunum returns first and settles on the left. The caecum returns last.",
+   "cite": "E15.07 · R10 ch11 p224",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: the small bowel returns first, to the middle of the belly"
+  },
+  {
+   "id": "f10",
+   "text": "If the loops do not return, the result is an omphalocele: gut stays in the cord, covered by amnion.",
+   "cite": "E15.07 CC, E07.03 CC · R10 ch11 p226",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen gives this as one of three possible causes (E15.07.04)"
+  },
+  {
+   "id": "f11",
+   "text": "Why the loops return is not fully known. A larger belly cavity and slower growth of the liver may help.",
+   "cite": "E15.07 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman and Moore also name the shrinking early kidneys. Larsen: only the larger cavity"
+  },
+  {
+   "id": "f12",
+   "text": "⚑ Langman, Moore and Larsen all name the big, fast-growing liver as a reason: it leaves too little room in the belly.",
+   "cite": "E15.07 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f13",
+   "text": "⚑ The gut also entered the cord in four human embryos whose liver was missing or too small. So a normal liver is not needed for it.",
+   "cite": "E15.07 · R05ge",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f14",
+   "text": "Scans count weeks of pregnancy from the last period, about 2 weeks more. In 29 pregnancies, the loops were always in the cord at 8.5–10.5 weeks and back by 12 completed weeks.",
+   "cite": "· R05gq",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "In another study of 112 pregnancies, 5 % of the fetuses still had gut in the cord at 12 weeks of pregnancy.",
+   "cite": "· R05gr",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Sources differ on the end, counted from fertilization. Larsen has all the gut back by week 11. Langman's Ch 8 says by week 12. Its Ch 6 says at the end of month 3.",
+   "cite": "E08.01, E06.06 · R11 ch14 p456",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman Ch 8 (p118) also has about the end of month 3. Larsen's chapter opening (p435): weeks 10 to 12"
+  },
+  {
+   "id": "f17",
+   "text": "Books differ on the caecum's first sign, counted from fertilization. Langman and Moore have it in week 6, Larsen by week 5.",
+   "cite": "E15.07 · R10 ch11 p225, R11 ch14 p456",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.primary-intestinal-loop"
+  ],
+  "known": [
+   "E.t.midgut",
+   "E.t.vitelline-duct",
+   "E.t.omphalocele"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Gut in the umbilical cord at week 8 after fertilization is a birth defect.",
+   "right": "It is normal then. It is a defect, an omphalocele, only if the loops do not return.",
+   "cite": "E15.07, E15.07 CC · R05gq, R10 ch11 p223",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In week 6 after fertilization, the midgut loop is too long for the belly. Where does it bulge?",
+   "options": [
+    "Into the chest",
+    "Into the umbilical cord",
+    "Into the pelvis",
+    "Into the back wall"
+   ],
+   "answer": 1,
+   "why": "The loop enters the start of the umbilical cord, where there is still space.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A scan at week 8 after fertilization shows gut in the umbilical cord. What does this mean?",
+   "options": [
+    "The baby has a birth defect",
+    "The gut has stopped growing",
+    "This stage is normal",
+    "The cord is too short"
+   ],
+   "answer": 2,
+   "why": "Embryos normally go through this stage. It is a defect only if the gut never goes back.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "When do the gut loops start to return from the umbilical cord?",
+   "options": [
+    "In week 10 after fertilization",
+    "In week 16 after fertilization",
+    "In week 24 after fertilization",
+    "At birth"
+   ],
+   "answer": 0,
+   "why": "The loops spend about four weeks in the cord, from week 6 after fertilization.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Which part of the gut normally returns first from the umbilical cord?",
+   "options": [
+    "The caecum",
+    "The transverse colon",
+    "The appendix",
+    "The small bowel"
+   ],
+   "answer": 3,
+   "why": "The first loops of the small bowel lead the way. The large bowel follows.",
+   "tests": "objective"
+  }
+ ],
+ "clinical": "If the loops do not return, the baby is born with an omphalocele: gut in the cord, under a thin membrane called the amnion [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What is physiological umbilical herniation?",
+   "a": "The normal bulge of the gut loop into the umbilical cord [f3,f5]."
+  },
+  {
+   "id": "r2",
+   "q": "In which week does the gut loop enter the umbilical cord?",
+   "a": "Week 6 after fertilization [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "In which week do the gut loops start to return from the umbilical cord?",
+   "a": "Week 10 after fertilization [f8]."
+  },
+  {
+   "id": "r4",
+   "q": "Which part of the gut returns first from the umbilical cord?",
+   "a": "The small bowel [f9]."
+  },
+  {
+   "id": "r5",
+   "q": "What is it called if the gut loops do not return from the umbilical cord?",
+   "a": "An omphalocele, a birth defect [f10]."
+  }
+ ],
+ "shows_up": [
+  "E15.07.02",
+  "E07.03.02",
+  "E15.07.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 2",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2 and confirmed the last fixes. Checked against the pages of the three books; papers as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered in light. Not looked at by eye: General, MBBS dark and the questions in the other theme; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). Small, not a fail: in More f15 \"5 %\" breaks between 5 and % at this width. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

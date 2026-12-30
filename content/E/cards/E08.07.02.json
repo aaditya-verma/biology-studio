@@ -1,0 +1,417 @@
+{
+ "spec": 1,
+ "id": "E08.07.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Too much or too little amniotic fluid",
+ "tier": "C",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain what can change the amount of fluid around a baby, and why this matters."
+ },
+ "body": {
+  "general": "What if there is too much or too little fluid around a baby? A baby swallows fluid and passes urine into it [f1]. Some cannot swallow properly: the food pipe is closed, or a large part of the brain is missing [f3]. Fluid then builds up [f3]. The mother's diabetes can also lie behind this; often no cause is found [f4]. If the kidneys have not formed, there is no urine and too little fluid [f5]. The lungs can then stay small [f6]. Before birth, breathing movements draw fluid in and help the lungs to grow [f7].",
+  "mbbs": "Polyhydramnios (hydramnios) is an excess of amniotic fluid; oligohydramnios is too little [f2]. Both go with more birth defects [f8]. Polyhydramnios arises when the fetus cannot swallow the fluid, as in anencephaly or oesophageal atresia [f3]. Other cases go with maternal diabetes, and many stay unexplained [f4]. Oligohydramnios is rare and can follow renal agenesis, because fetal urine is lacking [f5]. It leads to lung hypoplasia and to compression of the fetus, with clubfoot and a flattened face [f6,f9]. Premature (prelabour) rupture of the membranes (PROM) means that they break before contractions begin [f10]. Before 37 completed weeks it is preterm PROM, a common cause of preterm labour [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Normally the baby swallows amniotic fluid and passes urine into it.",
+   "cite": "E08.07, E08.10 · R10 ch7 p127, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "E08.07.01 f5, f7"
+  },
+  {
+   "id": "f2",
+   "text": "Too much fluid is called polyhydramnios, or hydramnios. Too little is called oligohydramnios.",
+   "cite": "E08.07 CC · R10 ch7 p129, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman's limits in mL: f12"
+  },
+  {
+   "id": "f3",
+   "text": "Some birth defects keep a baby from swallowing the fluid properly, so too much of it builds up. Two examples are a closed food pipe (oesophageal atresia) and anencephaly, in which a large part of the brain is missing.",
+   "cite": "E08.07 CC, E08.10 · R10 ch7 p129, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "On E14.01.02 the baby swallows, but the fluid cannot reach the gut (Langman p225, p235). Langman has both versions"
+  },
+  {
+   "id": "f4",
+   "text": "Diabetes of the mother can also lie behind too much fluid. In many pregnancies no cause is found.",
+   "cite": "E08.07 CC · R05ll",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05ll: abstract read, 272 pregnancies: diabetes in 23.9 %, no cause found before birth in 43.4 %. Shares: f13"
+  },
+  {
+   "id": "f5",
+   "text": "If the kidneys have not formed, the baby makes no urine. Then there is too little fluid.",
+   "cite": "E08.07 CC, E16.01 · R10 ch7 p129, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "Renal agenesis on both sides: E16.01.05"
+  },
+  {
+   "id": "f6",
+   "text": "With far too little fluid, the lungs of the baby can stay small (lung hypoplasia).",
+   "cite": "E08.07 CC, E16.01 · R10 ch7 p129, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Before birth, a baby makes breathing movements that draw amniotic fluid into its lungs. These movements help the lungs to grow.",
+   "cite": "E08.07 CC, E14.04 · R10 ch10 p204, R10 ch10 p205",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman p228. How too little fluid keeps the lungs small is not settled: f14"
+  },
+  {
+   "id": "f8",
+   "text": "With too much fluid or too little, birth defects are more common than usual.",
+   "cite": "E08.07 CC · R10 ch7 p129",
+   "mark": "✔",
+   "where": "main",
+   "note": "More common does not mean in every baby"
+  },
+  {
+   "id": "f9",
+   "text": "With too little fluid, the uterus presses on the baby. The feet can turn in (clubfoot), and the face can be flattened.",
+   "cite": "E08.07 CC, E16.01 CC, E09.01 · R10 ch7 p129, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman p177: most clubfoot has no known cause. Moore p374: the part that pressure plays is still open"
+  },
+  {
+   "id": "f10",
+   "text": "The membranes around the baby can break before the contractions begin. This is called premature rupture of the membranes, PROM.",
+   "cite": "E08.07 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "If this happens before 37 full weeks of pregnancy, it is preterm PROM. It is a common cause of labour that starts too early.",
+   "cite": "E08.07 CC, E08.09 CC · R10 ch7 p111, R10 ch7 p129",
+   "mark": "✔",
+   "where": "main",
+   "note": "Weeks counted from the last period. Rates: f15"
+  },
+  {
+   "id": "f16",
+   "text": "An ultrasound scan shows how much amniotic fluid there is.",
+   "cite": "E09.02 · R10 ch7 p129",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Langman gives limits: too much means 1,500 to 2,000 mL, too little means less than 400 mL. Moore and Larsen give none. Moore compares with what is usual for the week of pregnancy.",
+   "cite": "E08.07 CC · R10 ch7 p129, R11 ch6 p179",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on the causes of too much fluid. Langman gives no known cause for 35 %, diabetes for 25 %, and also names birth defects. Moore gives no known cause for 60 %, the mother for 20 % and the fetus for 20 %; twins make it more likely. Larsen gives no shares. In a German study of 272 pregnancies, a birth defect was found in 33 %, diabetes in 24 %, and no cause before birth in 43 %.",
+   "cite": "E08.07 CC · R05ll, R10 ch7 p129, R11 ch6 p179",
+   "mark": "✔",
+   "where": "more",
+   "note": "Moore's line on twins stands on p506. R05ll measured the depth of the fluid on a scan (8 cm or more), not its volume, so the shares cannot be compared directly"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on why the lungs stay small. Langman names too little fluid to breathe in, and also says that the fetus may be squeezed. Moore names pressure on the chest, and lower fluid pressure on the lungs. Larsen takes too little fluid breathed in as the likely cause; pressure on the chest may add to it.",
+   "cite": "E08.07 CC · R10 ch7 p129, R10 ch10 p205, R11 ch11 p334",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on how often the membranes break too early. Langman gives 10 % of pregnancies for a break before the contractions begin, and 3 % for one before 37 weeks. Moore gives about 10 % for a preterm break. Larsen gives no figure.",
+   "cite": "E08.07 CC · R10 ch7 p129",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Moore says that a break of the membranes is the most common cause of too little fluid; Larsen names it too. Another cause in Moore is a placenta with too little blood flow. Both books also name a blocked way out for the urine.",
+   "cite": "· R10 ch7 p129, R11 ch6 p179, R11 ch11 p334",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "In the German study, no cause was found before birth in 118 of the pregnancies with too much fluid. In 11 of these a birth defect was found after birth, most often a closed part of the gut.",
+   "cite": "· R05ll",
+   "mark": "✚",
+   "where": "more",
+   "note": "Human, abstract read. One hospital, 2004 to 2010"
+  },
+  {
+   "id": "f19",
+   "text": "Strands of amnion, called amniotic bands, can wrap around a part of the baby, such as a finger. All three books name tears in the amnion. But Langman also says that where the bands come from is not clear. Moore names a problem of the blood vessels as another possible cause of such defects.",
+   "cite": "E08.07 CC, E12.02 CC · R10 ch7 p129, R11 ch4 p107",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman p120, p177. Moore also p506. Larsen: in some cases. More on E12.02.05. The cause is never tested"
+  },
+  {
+   "id": "f20",
+   "text": "The US health agency CDC gives this advice for pregnancy: get medical care at once if fluid leaks from the vagina.",
+   "cite": "· R05vc",
+   "mark": "✚",
+   "where": "more",
+   "note": "CDC page, read through a page reader, stored copy of 27 Dec 2026"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.amniochorionic-membrane"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "If there is too much fluid, the baby simply does not want to drink.",
+   "right": "Sometimes the baby cannot swallow properly, or the mother has diabetes. In many pregnancies no cause is found.",
+   "cite": "E08.07 CC",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "With too little fluid the lungs grow as usual, because a baby does not use them before birth.",
+   "right": "The lungs already grow before birth. With far too little fluid, they can stay small.",
+   "cite": "E08.07 CC, E14.04 · R10 ch10 p205",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "There is too much fluid around a baby. Which of these can be the reason?",
+   "options": [
+    "The baby does not want to drink",
+    "The baby cannot swallow properly",
+    "The baby drinks too much"
+   ],
+   "answer": 1,
+   "why": "Fluid that is not swallowed builds up.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "There has been far too little fluid around a baby for many weeks. What can happen to its lungs?",
+   "options": [
+    "They grow as usual",
+    "They fill with air",
+    "They stay small"
+   ],
+   "answer": 2,
+   "why": "The lungs grow before birth. Far too little fluid can hold them back.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which of these leaves too little fluid around a baby?",
+   "options": [
+    "Its food pipe is closed",
+    "Its kidneys have not formed",
+    "A large part of its brain is missing"
+   ],
+   "answer": 1,
+   "why": "The kidneys make urine, and the baby's urine is a part of the fluid.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which illness of the mother can lie behind too much amniotic fluid?",
+   "a": "Diabetes [f4]."
+  },
+  {
+   "id": "r2",
+   "q": "How does a baby help its own lungs to grow before birth?",
+   "a": "With breathing movements, which draw fluid in [f7]."
+  },
+  {
+   "id": "r3",
+   "q": "When doctors look for the cause of too much amniotic fluid, what is often the result?",
+   "a": "No cause is found [f4]."
+  }
+ ],
+ "clinical": "An ultrasound scan shows how much fluid there is [f16]. Membranes that break before 37 full weeks of pregnancy, counted from the last period, are a common cause of labour that starts too early [f11]. In many pregnancies with too much fluid, no cause is found [f4]. But birth defects are more common than usual [f8]. In any pregnancy, get medical care at once if fluid leaks from the vagina [f20].",
+ "shows_up": [
+  "E08.07.01",
+  "E14.01.02",
+  "E16.01.05",
+  "E14.04.03",
+  "E12.02.05",
+  "E08.01.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB26 Ch 8 fluid, twins, labour",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "CDC line in Clinical: clear order (what, when to act), stands last, no new term; no Check or Remember prompt asks it (D-185). It does not change what the Checks test. Diffed against the earlier passed text by script: only the logged lines differ. Read the whole card (body, facts, mix-ups, Checks, Remember, Clinical). Counted words per level and per sentence: within budget, no sentence over 25 words. Lines not changed also rest on the earlier G-Learn review. Not checked: marks and cites (G-Sci), glossary wording, titles of the shows_up cards. CDC page not opened."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f16": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "f20": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Opened registry row R05vc, D-185 and the CDC page (15 May 2024; read through a page reader on 30 Dec 2026). The new clinical sentence says what f20 says and no more; the page asks for care immediately for fluid leaking from the vagina in pregnancy. It is cited to the CDC fact only, the fact stays under More, and no Check or Remember prompt asks it. All other lines are identical to the last passed text (my own diff); for them I rest on the earlier G-Sci review and did not reopen their pages. I read the whole card for contradictions and found none."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light and dark, first two columns (body, Clinical link, Don't confuse, Remember) of General in light and dark, every Check question asked and answered in light and dark; whole JSON read. No picture or 3D on the card (Try it says Coming soon), so nothing needs an alternative. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. CDC line stands in the Clinical link with its number 20 and again under More; eight long More lines wrap clean. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB26 Ch 8 fluid, twins, labour"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB26 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB26 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "CDC line added to the Clinical link (owner, CB26WARN = A; standing rule, D-185). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

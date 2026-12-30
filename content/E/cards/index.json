@@ -359,8 +359,8 @@
    "title": "The neuropores close",
    "status": "reviewed",
    "version": 1,
-   "fp": "24c0b047",
-   "changed": "2026-12-26T16:38Z"
+   "fp": "846570e2",
+   "changed": "2026-12-30T06:07Z"
   },
   {
    "id": "E06.01.04",
@@ -391,8 +391,8 @@
    "title": "When the neural tube stays open",
    "status": "reviewed",
    "version": 1,
-   "fp": "15b312a8",
-   "changed": "2026-12-28T13:32Z"
+   "fp": "173c2ffa",
+   "changed": "2026-12-30T06:13Z"
   },
   {
    "id": "E06.02.01",
@@ -409,6 +409,14 @@
    "version": 1,
    "fp": "63de63d0",
    "changed": "2026-12-25T06:13Z"
+  },
+  {
+   "id": "E06.02.03",
+   "title": "The clock that times the somites",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "054001c7",
+   "changed": "2026-12-30T06:07Z"
   },
   {
    "id": "E06.02.04",
@@ -451,6 +459,14 @@
    "changed": "2026-12-28T13:32Z"
   },
   {
+   "id": "E06.02.09",
+   "title": "Capillary haemangiomas",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "82f89137",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
    "id": "E06.03.01",
    "title": "Body folding",
    "status": "reviewed",
@@ -481,6 +497,22 @@
    "version": 1,
    "fp": "5f2134e4",
    "changed": "2026-12-28T13:32Z"
+  },
+  {
+   "id": "E06.05.01",
+   "title": "The outside of the embryo in month 2",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "248c06b8",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E06.05.02",
+   "title": "How old is this embryo?",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "cca8905e",
+   "changed": "2026-12-30T06:07Z"
   },
   {
    "id": "E07.01.01",
@@ -555,12 +587,44 @@
    "changed": "2026-12-28T13:32Z"
   },
   {
+   "id": "E08.01.01",
+   "title": "How the fetus grows until birth",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "6c575e07",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.01.02",
+   "title": "Why some babies weigh little at birth",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "cce8399b",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
    "id": "E08.01.03",
    "title": "Counting to birth: 38 or 40 weeks?",
    "status": "reviewed",
    "version": 1,
-   "fp": "d72a8c90",
-   "changed": "2026-12-26T06:32Z"
+   "fp": "29ba8eb8",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.02.01",
+   "title": "What surrounds the fetus",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "9d904f65",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.02.02",
+   "title": "Preeclampsia",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "3e7332f7",
+   "changed": "2026-12-30T06:07Z"
   },
   {
    "id": "E08.03.01",
@@ -587,12 +651,140 @@
    "changed": "2026-12-23T15:12Z"
   },
   {
+   "id": "E08.04.03",
+   "title": "Hormones from the placenta",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "90a97c15",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.04.04",
+   "title": "Rh disease and hydrops",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "dbd2be0e",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.04.05",
+   "title": "Placenta previa",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "9039297c",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
    "id": "E08.05.01",
    "title": "How the umbilical cord forms",
    "status": "reviewed",
    "version": 1,
    "fp": "c958c0b2",
    "changed": "2026-12-23T15:12Z"
+  },
+  {
+   "id": "E08.06.01",
+   "title": "The placenta at the end of pregnancy",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "eb722041",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.07.01",
+   "title": "Amniotic fluid",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "d1826efb",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.07.02",
+   "title": "Too much or too little amniotic fluid",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "3e321815",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.08.01",
+   "title": "Twins and their membranes",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "c29c8fe8",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.08.02",
+   "title": "Risks for twins before birth",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "a9b5d200",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E08.09.01",
+   "title": "How labour works",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "9486b1bb",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E09.01.01",
+   "title": "Types of birth defects",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "506d95d9",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E09.01.02",
+   "title": "What makes an exposure harmful",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "6fa29907",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E09.01.03",
+   "title": "Key teratogens",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "d6ee12df",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E09.01.04",
+   "title": "Preventing birth defects",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "2e824ceb",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E09.02.01",
+   "title": "Prenatal screening",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "af0d548d",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E09.02.02",
+   "title": "Amniocentesis and chorionic villus sampling",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "00a24317",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E09.03.01",
+   "title": "Treating a baby before birth",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "d306a140",
+   "changed": "2026-12-30T06:07Z"
   },
   {
    "id": "E13.00.01",
@@ -613,10 +805,10 @@
   {
    "id": "E13.02.01",
    "title": "From horseshoe to heart tube",
-   "status": "draft",
+   "status": "reviewed",
    "version": 1,
-   "fp": "5340047f",
-   "changed": "2026-12-28T13:32Z"
+   "fp": "04697384",
+   "changed": "2026-12-30T06:07Z"
   },
   {
    "id": "E13.02.02",
@@ -721,6 +913,238 @@
    "version": 1,
    "fp": "76ef4605",
    "changed": "2026-12-28T13:32Z"
+  },
+  {
+   "id": "E14.01.01",
+   "title": "The lungs bud from the gut",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "d774258a",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E14.01.02",
+   "title": "When windpipe and food pipe do not part",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "d88c13a7",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E14.02.01",
+   "title": "How the voice box is built and wired",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "2627aa5c",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E14.03.01",
+   "title": "From two buds to a bronchial tree",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "3aeb8f51",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E14.03.02",
+   "title": "How the lungs get their pleura",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "28e1e565",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E14.04.01",
+   "title": "Four phases that ready the lung for air",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "a10c1011",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E14.04.02",
+   "title": "Surfactant and the preterm baby",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "4c029c60",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E14.04.03",
+   "title": "When lungs form differently",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "39149722",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.01.01",
+   "title": "Three gut parts, three arteries",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "976dc51a",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.02.01",
+   "title": "How gut regions get their identity",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "88f83ddc",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.03.01",
+   "title": "The sheets that hold the gut",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "dc9e0caf",
+   "changed": "2026-12-30T06:13Z"
+  },
+  {
+   "id": "E15.04.01",
+   "title": "How the oesophagus forms",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "bd9cf589",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.04.02",
+   "title": "The stomach turns and tilts",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "d12072af",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.04.03",
+   "title": "The lesser sac and the apron",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "140107b7",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.04.04",
+   "title": "How the duodenum takes shape",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "f97fe485",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.04.05",
+   "title": "How the liver and gallbladder start",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "d20c02cc",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.04.06",
+   "title": "Pyloric stenosis",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "6da39f75",
+   "changed": "2026-12-30T06:13Z"
+  },
+  {
+   "id": "E15.04.07",
+   "title": "Where the spleen comes from",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "c327fad2",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.05.01",
+   "title": "What starts the liver",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "ad38f6e0",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.05.02",
+   "title": "Biliary atresia and duct variants",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "3a376249",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.06.01",
+   "title": "How the pancreas forms",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "9e31f8af",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.06.02",
+   "title": "When the pancreas forms differently",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "7112ade8",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.07.01",
+   "title": "The gut loop leaves the belly",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "3eceed67",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.07.02",
+   "title": "How the midgut loop turns",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "a90214f9",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.07.03",
+   "title": "How the bowel settles in place",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "0d2afa5d",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.07.04",
+   "title": "When a midgut step goes wrong",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "97700de4",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.08.01",
+   "title": "How the cloaca divides",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "31d8764d",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.08.02",
+   "title": "How the anal canal forms",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "ff930795",
+   "changed": "2026-12-30T06:07Z"
+  },
+  {
+   "id": "E15.08.03",
+   "title": "Defects of the hindgut",
+   "status": "reviewed",
+   "version": 1,
+   "fp": "7c49018e",
+   "changed": "2026-12-30T06:07Z"
   }
  ]
 }

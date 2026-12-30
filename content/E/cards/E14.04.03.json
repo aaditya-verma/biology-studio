@@ -1,0 +1,331 @@
+{
+ "spec": 1,
+ "id": "E14.04.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "When lungs form differently",
+ "tier": "C",
+ "objective": {
+  "verb": "compare",
+  "text": "Compare how lung cysts, extra lobules, ectopic lobes and small lungs arise and matter."
+ },
+ "body": {
+  "general": "Is an unusual lung always a problem? No: extra lobules, small extra pieces of lung, have little effect on how it works [f4]. Lung cysts, pockets made by widened airways (bronchi), matter most [f1,f2]. They drain poorly, so infections often follow [f2]. An ectopic (out of place) lobe is thought to grow from an extra bud of the early gut tube (foregut) [f3]. A lung can also stay small when belly organs sit in the chest and hold back its growth: hypoplasia [f6]. A missing lung is rare [f5].",
+  "mbbs": "Congenital lung cysts form when terminal or larger bronchi dilate [f1]. Many small cysts give a honeycomb look on X-ray; others are few and larger [f1]. They usually drain poorly and often cause chronic infections, so they matter most clinically [f2]. Extra lobules come from unusual branching of the bronchi [f4]. They have little effect on function but can surprise a doctor during bronchoscopy [f4]. Ectopic lobes arise from the trachea or oesophagus, probably from extra respiratory buds of the foregut [f3]. Absence of one or both lungs (agenesis) is rare [f5]. In congenital diaphragmatic hernia, abdominal organs in the chest inhibit lung growth, causing hypoplasia [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Congenital lung cysts form when terminal or larger bronchi widen. Many small ones give a honeycomb look on X-ray; others are few and larger.",
+   "cite": "E14.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Lung cysts matter most clinically. They usually drain poorly and often cause long-lasting infections.",
+   "cite": "E14.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Ectopic lung lobes arise from the trachea or oesophagus. They are thought to form from extra respiratory buds of the foregut.",
+   "cite": "E14.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Unusual branching of the bronchi is more common than a missing lung, and sometimes gives extra lobules. They have little effect on function but can surprise a doctor during bronchoscopy.",
+   "cite": "E14.04 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Absence of one or both lungs (agenesis) is rare.",
+   "cite": "E14.04 CC · R10 ch10 p206",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In congenital diaphragmatic hernia, abdominal organs in the chest inhibit lung growth, so the lungs are small (hypoplasia).",
+   "cite": "E07.05 CC · R10 ch10 p206, R11 ch11 p324",
+   "mark": "✔",
+   "where": "main",
+   "note": "CDH rate left out (D-043 b)"
+  },
+  {
+   "id": "f7",
+   "text": "All three books give another cause of small lungs: too little amniotic fluid.",
+   "cite": "E08.07 CC · R10 ch10 p205, R11 ch11 p334",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f8",
+   "text": "Moore says that there can also be a blind branch from the trachea (tracheal bronchus). It can end in normal lung tissue and may cause repeated infections.",
+   "cite": "· R10 ch10 p200",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f9",
+   "text": "In one UK region, lung malformations rose from 1.27 per 10,000 births (1994–1998) to 4.15 (2008–2012). Most were found by scans before birth.",
+   "cite": "· R05fw",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Rat study: a chemical that causes diaphragmatic hernia also reduced branching in lung tissue grown on its own. Small lungs may not come from pressure alone.",
+   "cite": "· R05fy",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.ectopic"
+  ],
+  "known": [
+   "E.t.foregut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Any extra piece of lung is dangerous.",
+   "right": "Extra lobules have little effect on how the lung works.",
+   "cite": "E14.04 CC",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "An X-ray shows many small pockets, like a honeycomb, in one lung. What fits best?",
+   "options": [
+    "An extra lobule",
+    "Congenital lung cysts",
+    "A missing lung",
+    "A small, squeezed lung"
+   ],
+   "answer": 1,
+   "why": "Widened bronchi make the pockets. They drain poorly, so infections often follow.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A chest scan shows an extra lobule in one lung. What does it most likely mean?",
+   "options": [
+    "Little effect on how the lung works",
+    "A serious danger to health",
+    "A lung that will stay small",
+    "A lung cyst that will grow"
+   ],
+   "answer": 0,
+   "why": "Extra lobules come from unusual branching and seldom change how the lung works.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Belly organs sit in the chest before birth. What can this do to the lung?",
+   "options": [
+    "It grows extra lobes",
+    "It fills with cysts",
+    "It stays small",
+    "It moves into the belly"
+   ],
+   "answer": 2,
+   "why": "Organs in the chest hold back the lung’s growth. A small, underdeveloped lung is called hypoplasia.",
+   "tests": "objective"
+  }
+ ],
+ "clinical": "Lung cysts often cause long-lasting infections, because they drain poorly [f2]. Extra lobules seldom matter, but can surprise a doctor who looks into the airways [f4].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Why do congenital lung cysts matter?",
+   "a": "They drain poorly, so infections often follow [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "What are ectopic lung lobes thought to grow from?",
+   "a": "Extra respiratory buds of the foregut [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which more often leads to trouble, a lung cyst or an extra lobule?",
+   "a": "A lung cyst. Extra lobules have little effect on how the lung works [f2,f4]."
+  }
+ ],
+ "shows_up": [
+  "E07.05.02",
+  "E17.06.02",
+  "E14.01.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB8 Ch 14 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f8 is clear. The branch may cause infections, but it is not an extra lobule, so m1, q2 and r3 still hold. Opened: Moore p200 (pdf 272) (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb8: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "m1": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "f8: opened Moore p200 (pdf 272): tracheal diverticulum or bronchus, normal-looking lung tissue, repeated infection. Langman p229 has ectopic lobes from the trachea (f3) but no blind tracheal bronchus. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot in light, folds open; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. The X-ray in q1 is described in words (many small pockets, like a honeycomb). All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: General level shots and the MBBS page in dark (audit lines only), Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch14-respiratory.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f8: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

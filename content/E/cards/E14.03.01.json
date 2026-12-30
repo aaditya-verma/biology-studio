@@ -1,0 +1,329 @@
+{
+ "spec": 1,
+ "id": "E14.03.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "From two buds to a bronchial tree",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how the two bronchial buds branch into the bronchial tree."
+ },
+ "body": {
+  "general": "Why does the right lung have three lobes and the left only two? At the start of week 5 after fertilization, two buds from the lung bud grow into the main bronchi, the first big airways [f1]. The right one then forms three lobar bronchi and the left forms two, one for each future lobe [f2]. These divide into segmental bronchi, one for each small segment of a lobe [f3]. Mesoderm, the embryo’s middle layer, sends the branching signals, such as fibroblast growth factors (FGFs) [f4]. The airway tree is complete before birth [f5].",
+  "mbbs": "The lung bud gives the trachea and two bronchial buds [f1]. At the start of week 5 after fertilization, these enlarge into the right and left main (primary) bronchi [f1]. Three secondary (lobar) bronchi grow on the right and two on the left, matching the future lobes [f2]. These divide into 10 tertiary (segmental) bronchi on the right and 8 on the left [f3]. This creates the bronchopulmonary segments [f3]. Branching depends on interactions between endoderm and the splanchnic mesoderm around it [f4]. The mesoderm sends the branching signals, including fibroblast growth factors (FGFs) [f4]. The airway tree is complete before birth [f5]. The lungs move caudally as they grow; by birth the trachea divides opposite T4 [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The lung bud gives the trachea and two bronchial buds. At the start of week 5 after fertilization, these enlarge into the right and left main bronchi.",
+   "cite": "E14.03",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05fh (human): trachea and lobar bronchi uniform from Carnegie stage 15; its abstract does not date the main bronchi"
+  },
+  {
+   "id": "f2",
+   "text": "The right main bronchus forms three lobar bronchi and the left forms two, matching the future lobes.",
+   "cite": "E14.03 · R11 ch11 p321",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Lobar bronchi divide into segmental bronchi, 10 on the right and 8 on the left, creating the bronchopulmonary segments.",
+   "cite": "E14.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Branching depends on interactions between endoderm and the mesoderm around it. The mesoderm sends branching signals, including fibroblast growth factors (FGFs).",
+   "cite": "E14.03 · R11 ch11 p328",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The airway tree is complete before birth.",
+   "cite": "E14.03 · R05ff, R05fg",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-072",
+   "note": "D-072 (d), option 2 (owner, 14 Dec 2026): newer answer on the card, book answer in More"
+  },
+  {
+   "id": "f6",
+   "text": "The lungs move caudally as they grow; by birth the trachea divides opposite the fourth thoracic vertebra (T4).",
+   "cite": "E14.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "⚑ The book's answer (D-072): about 17 rounds of branching by the end of month 6, and six more after birth. Moore has about 17 by week 24 and seven more after birth. Larsen has about 16 by week 28. All after fertilization.",
+   "cite": "E14.03 · R10 ch10 p201, R11 ch11 p321",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f8",
+   "text": "⚑ Newer evidence (D-072): counts in three human fetal lungs give about 20 rounds of branching well before birth. A review also has the airways complete before birth.",
+   "cite": "E14.03 · R05fg, R05ff",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on the segmental bronchi of the left lung. Langman has 8 and Moore 8 or 9. Larsen has 10 in its text and 8 in its timeline.",
+   "cite": "E14.03 · R10 ch10 p201, R11 ch11 p320, R11 ch11 p321",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on dates. Larsen has two bronchial buds by days 26 to 28 and segmental bronchi in week 6; Moore has segmental bronchi by week 7.",
+   "cite": "E14.03 · R11 ch11 p321, R10 ch10 p201",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Human scans: the right upper lobe bronchus appears after the right middle and left upper ones.",
+   "cite": "· R05fh",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.fibroblast-growth-factors-fgfs"
+  ],
+  "known": [
+   "E.t.mesoderm",
+   "E.t.endoderm",
+   "E.t.visceral-splanchnic-layer"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The left and right lungs are built the same.",
+   "right": "The right main bronchus forms three lobar bronchi; the left forms two.",
+   "cite": "E14.03 · R11 ch11 p321",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How many lobar bronchi form on each side?",
+   "options": [
+    "Three on the right, two on the left",
+    "Two on the right, three on the left",
+    "Three on each side",
+    "One on each side"
+   ],
+   "answer": 0,
+   "why": "Each lobar bronchus serves one lobe: three on the right and two on the left.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "order",
+   "prompt": "Put these in the order they form.",
+   "options": [
+    "The lung bud",
+    "Main bronchi",
+    "Lobar bronchi",
+    "Segmental bronchi"
+   ],
+   "why": "First one bud, then one bronchus for each lung, each lobe and each segment.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which tissue sends the signals that make the buds branch?",
+   "options": [
+    "The ectoderm over the chest",
+    "The neural tube behind the gut",
+    "The mesoderm around the buds",
+    "The amnion around the embryo"
+   ],
+   "answer": 2,
+   "why": "The mesoderm sends the signals, FGFs among them, and the endoderm of the buds branches.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Lobar bronchi serve the lobes of the adult lung, three right and two left [f2]; segmental bronchi serve its bronchopulmonary segments [f3].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "How many lobar bronchi form in the right lung, and how many in the left?",
+   "a": "Three in the right, two in the left [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "In which week do the main bronchi form?",
+   "a": "At the start of week 5 after fertilization [f1]."
+  },
+  {
+   "id": "r3",
+   "q": "Which tissue sends the signals that make lung buds branch?",
+   "a": "The mesoderm around the buds [f4]."
+  }
+ ],
+ "shows_up": [
+  "E14.03.02",
+  "E14.04.01",
+  "E14.04.03"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB8 Ch 14 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB8 Ch 14 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts, two (R05ff, R05fq) also searched in full text. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB8 Ch 14 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot in light, folds open; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. q2 is an order question: seen with up and down buttons and Check the order, crosses plus the right order in words; its keyboard walk was not recorded (same control as E14.04.01 q1, and the code gives each arrow a spoken label). All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: General level shots and the MBBS page in dark (audit lines only), Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch14-respiratory.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

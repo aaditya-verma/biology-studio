@@ -1,0 +1,370 @@
+{
+ "spec": 1,
+ "id": "E15.07.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the bowel settles in place",
+ "tier": "B",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the bowel is held in place."
+ },
+ "body": {
+  "general": "What keeps your bowel in place? Part of an embryo's gut lies in the umbilical cord for a time, then returns to the belly [f1]. The ascending colon (right) and descending colon (left) then attach to the belly's back wall [f1]. The small bowel's jejunum and ileum stay free, and so do the transverse and sigmoid colon [f3]. Each hangs by a sheet of tissue, its mesentery [f3]. Many books call the attached parts retroperitoneal, which means behind the belly's lining [f5]. If the ascending colon does not attach, it can twist [f9].",
+  "mbbs": "After the gut returns, the mesenteries of the ascending and descending colon attach to the back wall of the belly [f1]. A layer called Toldt fascia forms between the peritoneum of the attached mesentery and that of the wall [f2]. The pancreas and most of the duodenum settle there too [f4]. Many books call all these parts retroperitoneal [f5]. Free mesenteries stay with the jejunum and ileum, the transverse colon and the sigmoid colon [f3]. The turn of the gut twists the mesentery around the start of the superior mesenteric artery [f6]. The mesentery still runs on as one sheet, from the end of the duodenum to the rectum [f7]. The appendix forms while the caecum moves down, so it often lies behind the caecum or colon [f8]. If the ascending colon does not attach, this mobile colon can twist (volvulus) [f9]. If it attaches only in part, small bowel can get trapped in pockets behind it [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "After the gut returns from the umbilical cord, the ascending and descending colon attach to the back wall of the belly. Their mesenteries join its peritoneum.",
+   "cite": "E15.07 · R05gj, R10 ch11 p224, R10 ch11 p233, R11 ch14 p456",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05gj: the ascending part, shortly after the return in week 10. The timing is from R05gj, Moore and Larsen"
+  },
+  {
+   "id": "f2",
+   "text": "Toldt fascia, a thin layer, forms between the peritoneum of the attached mesentery and that of the back wall.",
+   "cite": "E15.07, E15.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Free mesenteries stay with the jejunum and ileum, the transverse colon and the sigmoid colon.",
+   "cite": "E15.07 · R10 ch11 p224, R10 ch11 p233, R11 ch14 p456, R11 ch14 p457",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore's text: jejunum, ileum and sigmoid colon; its Fig 11-15 shows the transverse colon's"
+  },
+  {
+   "id": "f4",
+   "text": "The pancreas and most of the duodenum also settle against the back wall. The duodenum's first short piece stays free.",
+   "cite": "E15.04 · R10 ch11 p224",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p451: the pancreas and the duodenum too"
+  },
+  {
+   "id": "f5",
+   "text": "Many books call the attached parts retroperitoneal, which means behind the peritoneum, the belly's lining.",
+   "cite": "E15.03 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman names the label but advises against it (f12)"
+  },
+  {
+   "id": "f6",
+   "text": "As the bowel turns, the mesentery twists around the start of the superior mesenteric artery.",
+   "cite": "E15.07",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The mesentery stays one continuous sheet, from the end of the duodenum to the rectum.",
+   "cite": "E15.07 · R05hf",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05hf: the adult mesentery is one continuous organ"
+  },
+  {
+   "id": "f8",
+   "text": "The appendix forms while the caecum moves down. So it often ends up behind the caecum or the colon.",
+   "cite": "E15.07 · R10 ch11 p226",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "If the ascending colon does not attach, it stays mobile and can twist on itself (volvulus).",
+   "cite": "E15.07 CC · R10 ch11 p231, R11 ch14 p458",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: a mobile caecum. Larsen: any freely hanging loop"
+  },
+  {
+   "id": "f10",
+   "text": "If the ascending colon attaches only in part, pockets can stay behind it. Small bowel can get trapped there (retrocolic hernia).",
+   "cite": "E15.07 CC",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the mesentery behind the ascending colon. Langman: it stays, attached to the wall. Moore: it fuses with the wall and disappears. Larsen: it shortens, folds and sticks.",
+   "cite": "E15.07 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Langman says that the labels “retroperitoneal” and “secondarily retroperitoneal” are not correct. Moore and Larsen still use them.",
+   "cite": "E15.03 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on how often the appendix lies behind the caecum: Langman has about half of people (behind caecum or colon), Moore about 64 %.",
+   "cite": "E15.07 · R10 ch11 p226",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "In human fetuses, the mesentery of the ascending colon stuck to the front of the duodenum, stomach and pancreas soon after the gut's return.",
+   "cite": "· R05gj",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.retroperitoneal"
+  ],
+  "known": [
+   "E.t.mesentery",
+   "E.t.dorsal-mesentery"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The whole colon attaches to the back wall of the belly.",
+   "right": "Only the ascending and descending colon attach. The transverse and sigmoid colon hang from free mesenteries.",
+   "cite": "E15.07 · R10 ch11 p233, R11 ch14 p456",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How much of the colon attaches to the back wall of the belly?",
+   "options": [
+    "The ascending and descending parts",
+    "All of it",
+    "The transverse and sigmoid parts",
+    "The ascending part only"
+   ],
+   "answer": 0,
+   "why": "The transverse and sigmoid parts hang from free mesenteries.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "When do the ascending and descending colon attach to the back wall?",
+   "options": [
+    "Before the midgut loop forms",
+    "While the loop is in the umbilical cord",
+    "After the gut has returned to the belly",
+    "In the first year after birth"
+   ],
+   "answer": 2,
+   "why": "The colon must first reach its place on each side of the belly.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The ascending colon has not attached to the back wall. What can happen to it?",
+   "options": [
+    "It can open into the bladder",
+    "It can twist on itself",
+    "It can open at the navel",
+    "It can end up without nerve cells"
+   ],
+   "answer": 1,
+   "why": "A loose piece of bowel can turn around its own mesentery.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "This becomes the adult layout: colon fixed on both sides, small bowel free in the middle [f1,f3].",
+ "clinical": "If the ascending colon does not attach, it can twist on itself (volvulus) [f9]. If it attaches only in part, small bowel can get trapped behind it [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which two parts of the colon attach to the back wall of the belly?",
+   "a": "The ascending and the descending colon [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Which two parts of the colon keep a free mesentery?",
+   "a": "The transverse and the sigmoid colon [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "When do the ascending and descending colon attach to the back wall of the belly?",
+   "a": "After the gut has returned from the umbilical cord [f1]."
+  },
+  {
+   "id": "r4",
+   "q": "What can happen if the ascending colon does not attach to the back wall of the belly?",
+   "a": "It can twist on itself [f9]."
+  }
+ ],
+ "shows_up": [
+  "E15.03.01",
+  "E15.04.04",
+  "E15.07.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 2",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2 and confirmed the last fixes. Checked against the pages of the three books; papers as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered in dark. Not looked at by eye: General, MBBS dark and the questions in the other theme; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). Long options (q1, q2, q3) wrap to two lines. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: one fix line",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

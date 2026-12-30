@@ -1,0 +1,381 @@
+{
+ "spec": 1,
+ "id": "E08.02.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "What surrounds the fetus",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what surrounds the fetus in the womb."
+ },
+ "body": {
+  "general": "What lies between a fetus and the wall of the uterus, the womb? There are two sacs, one inside the other [f1]. The inner sac, the amnion, holds the fluid in which the fetus floats [f2]. The outer sac is the chorion [f1]. Its finger-like villi take food and oxygen from the mother's blood [f3,f4]. Part of the chorion becomes the baby's part of the placenta, the organ that feeds the baby [f4,f13]. Both sacs grow from the fertilized egg, not from the mother's body [f5]. Later they join into one membrane, which breaks during labour [f6].",
+  "mbbs": "Two fetal membranes surround the fetus: the amnion inside, filled with amniotic fluid, and the chorion outside [f1,f2]. The chorion consists of trophoblast and extraembryonic mesoderm [f7]. The amnion is lined by cells of the epiblast [f5]. By the start of month 2 after fertilization, the chorion bears many secondary and tertiary villi [f8]. Stem villi run from the chorionic plate to the outer cell shell [f9]. A villus has a surface of syncytium, then cytotrophoblast, then a core of mesoderm with vessels [f10]. In the months that follow, many free villi sprout from the stem villi into the intervillous spaces [f11]. Later the cytotrophoblast is lost in many villi, so only syncytium and capillary wall separate the two bloods [f12]. The chorion gives the baby's part of the placenta, and the endometrium the maternal part [f13]. Amnion and chorion fuse as the amniochorionic membrane, which ruptures during labour [f6]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Two sacs surround the fetus. The amnion is the inner one, and the chorion is the outer one.",
+   "cite": "E08.03, E08.05 · R10 ch7 p107",
+   "mark": "✔",
+   "where": "main",
+   "note": "In Moore the chorionic sac is the outermost membrane"
+  },
+  {
+   "id": "f2",
+   "text": "The amnion holds the amniotic fluid, in which the fetus floats on its cord.",
+   "cite": "E08.07, E08.10",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The chorion carries the villi, which are finger-like growths with vessels of the fetus inside.",
+   "cite": "E08.02, E08.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The mother's blood flows around the villi. Food and oxygen pass from it through the wall of the villi to the fetus.",
+   "cite": "E08.02, E08.04 · R10 ch7 p111, R11 ch6 p173",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Both sacs grow from the fertilized egg. The chorion starts from the trophoblast, the outer cells of the early ball that the egg grows into. The amnion is lined by cells of the epiblast, the upper layer of the early embryo.",
+   "cite": "E04.01, E08.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Later the amnion and the chorion join as one membrane, the amniochorionic membrane. It breaks during labour, when the waters break.",
+   "cite": "E08.03 · R10 ch7 p111",
+   "mark": "✔",
+   "where": "main",
+   "note": "The full line is on E08.03.01"
+  },
+  {
+   "id": "f7",
+   "text": "The chorion is made of trophoblast and extraembryonic mesoderm.",
+   "cite": "E08.02, E04.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "By the start of month 2 after fertilization, the chorion has many secondary and tertiary villi.",
+   "cite": "E08.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Stem villi reach from the chorionic plate to the outer cell shell.",
+   "cite": "E08.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "The surface of a villus is syncytium. Under it lies cytotrophoblast, and then a core of mesoderm with vessels.",
+   "cite": "E08.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "In the months after the start of month 2 after fertilization, many free villi sprout from the stem villi. They grow into the spaces that hold the mother's blood.",
+   "cite": "E08.02",
+   "mark": "✔",
+   "where": "main",
+   "note": "When villi branch: books differ, E05.06.02 f12"
+  },
+  {
+   "id": "f12",
+   "text": "Later in pregnancy the cytotrophoblast is lost in many villi. Then only the syncytium and the wall of the capillary lie between the two bloods.",
+   "cite": "E08.02, E08.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "When: f15"
+  },
+  {
+   "id": "f13",
+   "text": "The placenta has two parts. The baby's part comes from the bushy part of the chorion. The mother's part comes from the lining of her uterus.",
+   "cite": "E08.02, E08.03 · R10 ch7 p109",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f14",
+   "text": "Pieces of the syncytium with several nuclei, the syncytial knots, come off into the mother's blood. There they usually break down and cause no symptoms.",
+   "cite": "E08.02 · R10 ch7 p114",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Books differ on when the wall of the villi gets thin, counted from fertilization. Langman has the cytotrophoblast go from many villi by the start of month 4. Moore has the change after about week 20, and some tissue stays between the two bloods in most places. Larsen has gaps in that layer in villi that reach full length in week 16.",
+   "cite": "E08.02, E08.04 · R10 ch7 p113, R10 ch7 p114, R11 ch6 p171",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on when the amnion reaches the chorion, counted from fertilization. Langman has the end of month 3. Larsen has it between weeks 4 and 8. Moore's text gives no week, but its scan at week 9 still shows a space between them.",
+   "cite": "E08.05 · R10 ch6 p94, R10 ch7 p111, R10 ch7 p126, R11 ch6 p171, R11 ch6 p179",
+   "mark": "✔",
+   "where": "more",
+   "note": "Moore's figures differ among themselves: p108 has them joined in the last drawing, week 22; p112 labels the joined membrane in a drawing marked 4 weeks"
+  },
+  {
+   "id": "f17",
+   "text": "Moore counts four fetal membranes: the chorion, the amnion, the yolk sac and the allantois.",
+   "cite": "· R10 ch7 p107",
+   "mark": null,
+   "where": "more",
+   "note": "Moore's name for the yolk sac is umbilical vesicle"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.chorion"
+  ],
+  "known": [
+   "E.t.amnion"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Amnion and chorion are two names for one sac.",
+   "right": "They are two sacs, one inside the other. The amnion is the inner one.",
+   "cite": "E08.03, E08.05",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The mother's uterus makes the sacs around the fetus.",
+   "right": "Both sacs grow from the fertilized egg, just as the fetus does.",
+   "cite": "E04.01, E08.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What are the amnion and the chorion?",
+   "options": [
+    "Two names for one sac",
+    "Two sacs, with the amnion inside",
+    "Two sacs, with the chorion inside",
+    "Two sacs that lie side by side"
+   ],
+   "answer": 1,
+   "why": "The amnion is the inner sac. The chorion lies around it.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "From what do the amnion and the chorion grow?",
+   "options": [
+    "The lining of the uterus",
+    "The fertilized egg",
+    "The mother's blood",
+    "The wall of the placenta"
+   ],
+   "answer": 1,
+   "why": "The fertilized egg builds the fetus and both sacs around it. The uterus holds the sacs but does not make them.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What does the chorion do for the fetus?",
+   "options": [
+    "Its villi take food from the fluid around the fetus",
+    "Its muscle pumps blood to the fetus",
+    "Its villi take food from the mother's blood",
+    "Its vessels bring the mother's blood to the fetus"
+   ],
+   "answer": 2,
+   "why": "Food passes through the wall of the villi into the vessels of the fetus. The mother's blood stays outside.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "The bushy part of the chorion becomes the baby's part of the placenta [f13]. The chorion also joins the amnion as the membrane that breaks during labour [f6].",
+ "scene": {
+  "id": "sc-E08.03.01",
+  "day": 56
+ },
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In which sac does the fetus float?",
+   "a": "In the amnion, which holds the fluid [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "Which of the sacs around the fetus carries villi?",
+   "a": "The outer one, the chorion [f1,f3]."
+  },
+  {
+   "id": "r3",
+   "q": "The placenta has a part from the mother and a part from the baby. Which one grows from the chorion?",
+   "a": "The baby's part [f13]."
+  }
+ ],
+ "shows_up": [
+  "E08.03.01",
+  "E08.04.01",
+  "E08.05.01",
+  "E08.07.01",
+  "E08.08.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB24 Ch 8 growth and membranes",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB24 Ch 8 G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole: every line of the card, both body levels, the Checks and the notes, against the cited pages of Langman, Moore and Larsen (OCR text layer; figures by caption only). Changed lines re-read after each round of fixes and after the freeze. Main terms of wrong options and 'books differ' lines word-searched in the three whole books; some options judged by reading alone. Books only on this card, no papers."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB24 Ch 8 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; changed lines re-read after each round of fixes and compared with the frozen text before stamping. Remember prompts compared with 11 neighbour cards. r3 was narrowed to one answer in review. Not checked: facts, marks, page cites, licences and the lines under More (G-Sci); whole-book word search of the wrong options; 7-word overlap with the books; scenes and device layout."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot in light, folds open; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. 3D scene sc-E08.03.01: words only checked in the scene file: title, summary, text labels and facts say what the view shows (the code puts summary and facts in the About tab); its note 'colours show fetal vs maternal tissue' is backed by named labels. Card text has no colour cue. The 3D view itself (its layout, contrast, controls) is judged by another reviewer, not here. Opened fact boxes behind the small numbers were not in the shots. Not looked at: General level shots and the MBBS page in dark (audit lines only), Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §1, §3 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB24 Ch 8 growth and membranes"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB24 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB24 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

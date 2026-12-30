@@ -1,0 +1,425 @@
+{
+ "spec": 1,
+ "id": "E09.02.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Prenatal screening",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what tests on the mother can show about her unborn baby."
+ },
+ "body": {
+  "general": "What can doctors learn about a baby before birth? Ultrasound uses sound waves to show growth and many defects [f2,f3]. In weeks 11 to 14 of pregnancy, it can measure fluid behind the baby’s neck, a clue to Down syndrome [f6]. One blood test measures AFP (alpha-fetoprotein), a protein from the baby’s liver [f8]. A high level can mean an opening in the baby’s spine or belly wall [f9]. Another reads bits of DNA from the placenta, which feeds the baby [f12]. A screening test only shows who needs a further test [f14].",
+  "mbbs": "Prenatal tests give women at risk information for their own choices [f1]. Ultrasound shows age, growth, anomalies, amniotic fluid, the placenta and twins [f3]. Crown–rump length gives age early; later, head, abdomen and femur are measured [f4]. Nuchal translucency, measured at 11 to 14 weeks of pregnancy, is combined with serum markers and maternal age to estimate Down syndrome risk [f6,f7]. Alpha-fetoprotein (AFP) from the fetal liver reaches maternal serum [f8]. It is high in neural tube and abdominal wall defects [f9]. It is low in Down syndrome and trisomy 18 [f10]. Adding hCG, estriol and inhibin A improves detection [f11]. Some cell-free DNA in maternal blood comes from dying trophoblast cells of the placenta [f12]. It screens for trisomies 13, 18 and 21 better than standard tests [f13]. A positive screen is confirmed by an invasive test [f14]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "These tests aim to give women at risk the information they need to make their own choices.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Ultrasound makes pictures from sound waves that bounce back from the tissues. Langman calls it safe.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Ultrasound shows the baby’s age and growth, many defects, the fluid, the placenta, and whether there are twins.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Early on, the length from crown to rump is measured. Later, the head, the belly and the thigh bone are measured.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Defects that ultrasound can show include spina bifida, openings in the belly wall, heart defects and cleft lip.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In weeks 11 to 14 of pregnancy, ultrasound can measure the fluid behind the baby’s neck (nuchal translucency). Fluid collects there in Down syndrome and some other conditions, such as heart defects.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The neck measurement, blood tests and the mother’s age together give the risk of Down syndrome.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "Alpha-fetoprotein (AFP) is a protein made by the baby’s liver. Some of it passes through the placenta into the mother’s blood.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "AFP in the mother’s blood is high in neural tube defects and in openings of the belly wall. It is high in some other defects too.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "AFP in the mother’s blood is low in Down syndrome and trisomy 18.",
+   "cite": "E09.02 · R10 ch6 p101",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "Testing for other substances in the blood as well as AFP finds more birth defects. These are hCG, estriol and inhibin A.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f12",
+   "text": "Some of the cell-free DNA (DNA outside cells) in the mother’s blood comes from dying cells of the placenta.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "Testing this DNA finds an extra chromosome 13, 18 or 21 better than the standard screening tests.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f14",
+   "text": "A screening test is not a diagnosis. A positive result has to be confirmed by a test such as amniocentesis.",
+   "cite": "E09.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f15",
+   "text": "One study tested 38,167 pregnancies. It combined the neck measurement with two blood markers. This found 87 in 100 cases of Down syndrome at week 11 of pregnancy, 85 at week 12 and 82 at week 13. A later test of four blood markers found 81. Each gave about 5 false alarms in 100.",
+   "cite": "· R05bq",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Studies of the DNA test have been pooled. For Down syndrome in the general population, it found 99.3 in 100 cases. About 1 in 1,000 other pregnancies had a false alarm.",
+   "cite": "· R05bo",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "Langman says that 5 to 50% of the cell-free DNA in the mother’s blood is from the placenta. In a study of 6,993 women, the middle value was 13.7% when the chromosomes were normal. It was lower with an extra chromosome 13 or 18.",
+   "cite": "E09.02 · R05cc",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f18",
+   "text": "Books differ on AFP over time. In Langman, the level in the mother’s blood rises in the second trimester and falls after week 30 of pregnancy. Larsen says that it rises steadily during pregnancy.",
+   "cite": "E09.02 · R11 ch6 p182",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f19",
+   "text": "Larsen says that the search for neural tube defects gives many false alarms. Of women with a high AFP at weeks 16 to 18 of pregnancy, only 1 in 16 to 33 has an affected baby.",
+   "cite": "· R11 ch6 p182",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f20",
+   "text": "Books differ on the DNA test. Moore says that it still needs work to be reliable. Langman says that many expect it to replace the needle tests.",
+   "cite": "E09.02 · R10 ch6 p102",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "A positive screening test means that the baby has the condition.",
+   "right": "It shows a higher risk. Another test has to confirm it.",
+   "cite": "E09.02",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The DNA that tells about the baby comes straight from the baby’s own body.",
+   "right": "It comes from dying cells of the placenta.",
+   "cite": "E09.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "A screening test for Down syndrome comes back positive. What does this mean?",
+   "options": [
+    "The baby has the condition",
+    "The mother has the condition",
+    "A further test is needed to know",
+    "The test has gone wrong"
+   ],
+   "answer": 2,
+   "why": "Screening picks out who should be tested further.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A blood test on the mother reads bits of DNA. Where do the bits that tell about the baby come from?",
+   "options": [
+    "The baby’s liver",
+    "The placenta",
+    "The baby’s skin",
+    "The fluid around the baby"
+   ],
+   "answer": 1,
+   "why": "Dying cells there shed their DNA into her blood.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "The protein AFP is high in the mother’s blood. Which finding in the baby could explain it?",
+   "options": [
+    "Down syndrome",
+    "A cleft lip",
+    "A club foot",
+    "An open spine"
+   ],
+   "answer": 3,
+   "why": "AFP can leak out where the baby’s body is not closed.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In pregnancy, what does a positive screening test mean?",
+   "a": "The risk is higher; a further test has to confirm it [f14]."
+  },
+  {
+   "id": "r2",
+   "q": "What can a high level of the protein AFP in the mother’s blood point to?",
+   "a": "An opening in the baby’s spine or belly wall [f9]."
+  },
+  {
+   "id": "r3",
+   "q": "In which weeks of pregnancy is the fluid behind the baby’s neck measured?",
+   "a": "Weeks 11 to 14 [f6]."
+  },
+  {
+   "id": "r4",
+   "q": "A blood test in pregnancy reads bits of DNA to learn about the baby. Where do they come from?",
+   "a": "The placenta [f12]."
+  }
+ ],
+ "shows_up": [
+  "E06.01.07",
+  "E07.03.02",
+  "E09.02.02",
+  "E09.03.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB7 Ch 9 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f19 is clear: the claim first, then the figure that shows it. It supports m1, q1 and r1 (a high or positive screen is not a diagnosis); nothing clashes with q3 or r2. Opened: Larsen p182 (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb7: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "body.mbbs.11": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "f18": "ok",
+    "f19": "ok",
+    "f20": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "f19: opened Larsen p182: high false-positive rate, 1 in 16 to 1 in 33, weeks 16 to 18 all there. Langman p141 to p144 and a term search give no false-positive figure. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light, all three questions asked and answered in light and dark. Not opened: MBBS page in dark, General page. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch09-birth-defects-prenatal-dx.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass, with suggested fixes",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f19: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

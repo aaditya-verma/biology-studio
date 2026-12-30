@@ -1,0 +1,393 @@
+{
+ "spec": 1,
+ "id": "E08.09.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How labour works",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what happens during labour."
+ },
+ "body": {
+  "general": "How does a baby leave the uterus, the womb? Labour, or birth (parturition), has three stages [f3]. First, the cervix, the neck of the uterus, gets thinner and opens [f4]. The uterus contracts (tightens) in waves, with pauses [f6]. The baby needs the pauses: a strong contraction slows the blood flow to it [f7]. The sac of fluid presses on the cervix like a wedge; after it breaks, the baby's head usually does this [f5]. In the second stage, the uterus and the mother's belly muscles push the baby out [f8]. Last, the placenta comes out [f9].",
+  "mbbs": "For most of pregnancy the myometrium does not answer to labour signals [f1]. In its last weeks its upper part thickens, and the lower uterus and cervix soften and thin [f2]. Parturition has three stages [f3]. In stage 1 the cervix shortens (effacement) and dilates in full; the amniotic sac, or the presenting part after rupture, acts as a wedge [f4,f5]. Stage 2 is the delivery of the fetus; Langman gives most of the force to raised abdominal pressure [f8]. Stage 3 delivers the placenta and membranes [f9]. The upper uterus retracts while the lower part expands, which gives the force its direction [f10]. Contractions come in pulses, which protects the fetus, because each can reduce uteroplacental flow [f6,f7]. What starts labour is not fully known; Langman suggests both withdrawal of supporting factors and active stimulation [f11]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "For most of pregnancy, the muscle of the uterus does not answer to the signals for birth.",
+   "cite": "E08.09",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: the first 34 to 38 weeks"
+  },
+  {
+   "id": "f2",
+   "text": "About 2 to 4 weeks before the end, the uterus gets ready. The muscle of its upper part gets thicker. Its lower part and the cervix, the neck of the uterus, get softer and thinner.",
+   "cite": "E08.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Birth is also called parturition. Labour has three stages.",
+   "cite": "E08.09, E08.10 · R10 ch7 p119",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "In the first stage, the cervix gets shorter and thinner, and it opens. It lasts until the cervix is open all the way.",
+   "cite": "E08.09, E08.10 · R10 ch7 p119",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The contractions press the sac of fluid against the cervix like a wedge. If the sac has already broken, the part of the baby that lies in front does this, usually the head.",
+   "cite": "E08.09, E08.07",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In labour the uterus contracts in waves, with pauses in between.",
+   "cite": "E08.09 · R10 ch7 p119",
+   "mark": "✔",
+   "where": "main",
+   "note": "Times: f12"
+  },
+  {
+   "id": "f7",
+   "text": "The baby needs these pauses. A contraction is so strong that it can reduce the blood flow between the uterus and the placenta.",
+   "cite": "E08.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "In the second stage, the baby is born. The uterus contracts, and the mother's belly muscles push as well.",
+   "cite": "E08.09 · R10 ch7 p119",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman calls the pressure from the belly muscles the most important force of this stage. That rank is never tested. Moore has the stage, not the muscles"
+  },
+  {
+   "id": "f9",
+   "text": "In the third stage, the placenta and the membranes come out.",
+   "cite": "E08.09, E08.10 · R10 ch7 p119, R10 ch7 p121",
+   "mark": "✔",
+   "where": "main",
+   "note": "More on E08.06.01"
+  },
+  {
+   "id": "f10",
+   "text": "With each contraction the upper part of the uterus pulls back and leaves less room inside. The lower part widens. So the force points toward the way out.",
+   "cite": "E08.09",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "What starts labour is not fully known. Langman suggests that factors which hold the pregnancy are withdrawn and that others stimulate the uterus. Because so little is known, preterm birth is hard to prevent.",
+   "cite": "E08.09 CC, E08.10 · R10 ch7 p119",
+   "mark": "✔",
+   "where": "main",
+   "note": "Never tested. The books' views: f13"
+  },
+  {
+   "id": "f16",
+   "text": "Preterm birth means birth before 37 full weeks of pregnancy. It can follow membranes that break early or labour that starts early. Or doctors bring the birth forward because of a problem in the pregnancy.",
+   "cite": "E08.09 CC · R10 ch7 p111, R10 ch7 p129",
+   "mark": "✔",
+   "where": "main",
+   "note": "Weeks counted from the last period. Moore has the membranes only"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on the times. Langman gives contractions about 10 minutes apart at first. In the second stage they last 30 to 90 seconds, less than 1 minute apart. Moore gives less than 10 minutes apart in the first stage. It gives this stage about 12 hours for a first baby and 7 for a later one. The second stage takes 50 or 20 minutes. Larsen gives no times.",
+   "cite": "E08.09 · R10 ch7 p119",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on what starts labour. Langman calls it unknown, but in its chapter on the lungs, signals from the fetus may take part. Moore names several hormones, among them oxytocin; in sheep and monkeys, the fetus seems to be in control. Larsen names less progesterone compared with estrogen, and prostaglandins. In its kidney chapter, substances from the adrenal gland of the fetus may also take part.",
+   "cite": "E08.09 CC, E14.04 · R10 ch7 p119, R11 ch6 p179, R11 ch15 p500",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman p125, p126, p228"
+  },
+  {
+   "id": "f14",
+   "text": "A review of 2024 of studies in humans and animals: the hormone progesterone keeps the uterus quiet for most of pregnancy. Labour comes when this block is lost and estrogens gain ground. How the block is lost differs between species.",
+   "cite": "· R05vn",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read"
+  },
+  {
+   "id": "f15",
+   "text": "Human study of 5,606 women in Nigeria and Uganda who gave birth through the vagina, without serious harm to mother or baby. Until the cervix was 5 cm wide, it often opened by less than 1 cm an hour. Labour differed much from woman to woman.",
+   "cite": "· R05vm",
+   "mark": "✚",
+   "where": "more",
+   "note": "Paper read in part: all had a normal birth at term with one baby. Half took more than 1 hour for each cm up to 5 cm"
+  },
+  {
+   "id": "f17",
+   "text": "The US health agency CDC gives this advice for pregnancy. Get medical care at once for leaking fluid, or for bleeding that is more than spotting.",
+   "cite": "· R05vc",
+   "mark": "✚",
+   "where": "more",
+   "note": "CDC page, read through a page reader, stored copy of 27 Dec 2026"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.parturition"
+  ],
+  "known": [
+   "E.t.amniochorionic-membrane"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "In labour, the uterus squeezes without a break until the baby is born.",
+   "right": "It contracts in waves. The baby needs the pauses, because a strong contraction slows the blood flow to it.",
+   "cite": "E08.09",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "The uterus pushes the baby out all by itself.",
+   "right": "The mother's belly muscles help to push in the second stage.",
+   "cite": "E08.09",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "order",
+   "prompt": "Put the three stages of labour in order.",
+   "options": [
+    "The cervix opens",
+    "The baby comes out",
+    "The placenta comes out"
+   ],
+   "why": "The cervix must open before the baby can pass. The placenta leaves last.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "How does the uterus contract in labour?",
+   "options": [
+    "Once, as the baby comes out",
+    "In one long squeeze until the birth",
+    "In waves, with pauses"
+   ],
+   "answer": 2,
+   "why": "The pauses let more blood flow to the baby again.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What pushes the baby out in the second stage of labour?",
+   "options": [
+    "The uterus alone",
+    "The mother's belly muscles alone",
+    "The uterus and the belly muscles",
+    "The baby's own kicks"
+   ],
+   "answer": 2,
+   "why": "The two work together until the baby is born.",
+   "tests": "objective",
+   "refutes": "m2"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In labour, what presses on the cervix like a wedge before the baby's head does?",
+   "a": "The sac of fluid around the baby [f5]."
+  },
+  {
+   "id": "r2",
+   "q": "Which part of the uterus is called the cervix?",
+   "a": "Its neck [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "Why does the baby need the pauses between contractions in labour?",
+   "a": "A strong contraction slows the blood flow to the baby [f7]."
+  }
+ ],
+ "clinical": "Birth before 37 full weeks of pregnancy is called preterm [f16]. The membranes may break early, labour may start early, or doctors may bring the birth forward because of a problem [f16]. What starts labour is not fully known, which makes preterm birth hard to prevent [f11]. In any pregnancy, get medical care at once for leaking fluid or for bleeding that is more than spotting [f17].",
+ "shows_up": [
+  "E08.01.03",
+  "E08.03.01",
+  "E08.06.01",
+  "E08.01.02",
+  "E13.08.07",
+  "E08.07.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB26 Ch 8 fluid, twins, labour",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "CDC line in Clinical: clear, stands last, no new term; agrees with the first stage, where the sac can break; no Check or Remember prompt asks it (D-185). Diffed against the earlier passed text by script: only the logged lines differ. Read the whole card (body, facts, mix-ups, Checks, Remember, Clinical). Counted words per level and per sentence: within budget, no sentence over 25 words. Lines not changed also rest on the earlier G-Learn review. Not checked: marks and cites (G-Sci), glossary wording, titles of the shows_up cards. CDC page not opened."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer B (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f16": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Opened registry row R05vc, D-185 and the CDC page (15 May 2024; read through a page reader on 30 Dec 2026). The new clinical sentence says what f17 says and no more; the page asks for care immediately for bleeding beyond spotting and leaking fluid. It is cited to the CDC fact only, the fact stays under More, and no Check or Remember prompt asks it. All other lines are identical to the last passed text (my own diff); for them I rest on the earlier G-Sci review and did not reopen their pages. I read the whole card for contradictions and found none."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light and dark, first two columns (body, Clinical link, Don't confuse, Remember) of General in light and dark, every Check question asked and answered in light and dark; whole JSON read. No picture or 3D on the card (Try it says Coming soon), so nothing needs an alternative. q1 (order) has up and down buttons and a Check the order button, worked by keyboard in report.txt; q2 and q3 are button choices. Right and wrong told by tick, cross and words, with the right order written out. CDC line stands in the Clinical link with its number 17 and again under More. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB26 Ch 8 fluid, twins, labour"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB26 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB26 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "CDC line added to the Clinical link (owner, CB26WARN = A; standing rule, D-185). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer B (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

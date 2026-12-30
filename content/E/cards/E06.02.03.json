@@ -1,0 +1,344 @@
+{
+ "spec": 1,
+ "id": "E06.02.03",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The clock that times the somites",
+ "tier": "D",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the segmentation clock works."
+ },
+ "body": {
+  "general": "What tells an embryo when to form its next pair of somites, the blocks along its back? They form from a strip of tissue near the tail end, the presomitic mesoderm [f1]. In its cells, a set of genes switches on and off, again and again: the segmentation clock [f2]. With each round, a protein called Notch builds up where the next somite will form, then falls again [f4]. Other signals, retinoic acid, FGF8 and WNT3a, set where each somite ends [f6]. The first is strongest toward the head, the others toward the tail [f7].",
+  "mbbs": "Somites form from the unsegmented presomitic (paraxial) mesoderm at the tail end [f1]. Their timing depends on a segmentation clock: genes that are expressed in cycles [f2]. Some belong to the NOTCH pathway and some to the WNT pathway [f3]. Notch protein builds up in the tissue that will form the next somite, and falls as that somite is established [f4]. The rise switches on further segmentation genes, which set up the somite [f5]. The boundaries are regulated by retinoic acid and by FGF8 with WNT3a [f6]. Retinoic acid is high toward the head and falls toward the tail; FGF8 and WNT3a run the other way [f7]. Together, these overlapping gradients control the clock and the NOTCH pathway [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Somites form from presomitic mesoderm, the part of the paraxial strip near the tail end that is not yet divided.",
+   "cite": "E06.02 Fig 6.10 · R11 ch3 p90",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The segmentation clock is a set of genes in this tissue that switch on and off, again and again. The timing of the somites depends on it.",
+   "cite": "E06.02 MR · R11 ch3 p90, R11 ch3 p91",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Some of these genes belong to the NOTCH pathway, and some to the WNT pathway.",
+   "cite": "E06.02 MR · R11 ch3 p91",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Notch protein builds up in the tissue that will form the next somite. It falls again as that somite is set up.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The rise in Notch switches on other genes, and these set up the somite.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Other signals regulate where one somite ends and the next begins: retinoic acid, and FGF8 together with WNT3a.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p91: retinoic acid and FGF8"
+  },
+  {
+   "id": "f7",
+   "text": "Retinoic acid is strongest toward the head and falls toward the tail. FGF8 and WNT3a are strongest toward the tail.",
+   "cite": "E06.02 MR · R11 ch3 p91",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen names retinoic acid and FGF8 for the two slopes"
+  },
+  {
+   "id": "f8",
+   "text": "The slopes of these signals overlap, and together they control the clock and the NOTCH pathway.",
+   "cite": "E06.02 MR",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on how sure the clock is. Langman describes it as fact. Larsen describes it as part of a model that experiments support. Moore says that such a clock has been proposed.",
+   "cite": "E06.02 MR · R10 ch4 p62, R11 ch3 p91, R11 ch3 p92",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "The beat differs between animals. Larsen gives 90 minutes for each pair of somites in the chick and 20 minutes in the zebrafish, at 25 °C. For the human embryo, the books give only the rate of new pairs: about three a day in Langman, three or four in Larsen.",
+   "cite": "E06.02 · R11 ch3 p87, R11 ch3 p91",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Human cells grown in a dish: the clock genes go through one round in about 5 hours, about twice as long as in mouse cells. This is not the rate of somites in an embryo.",
+   "cite": "· R05q, R05uz",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstracts read; R05uz also through a page reader: 4.9 hours in human cells and 2.5 hours in mouse cells. Its correction of 2026 was not read"
+  },
+  {
+   "id": "f12",
+   "text": "Mouse study: many genes of the NOTCH, FGF and WNT pathways take part. NOTCH and FGF genes are on in one part of each round, and WNT genes in another.",
+   "cite": "· R05ux",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read: the two groups are active at different times in each cycle"
+  },
+  {
+   "id": "f13",
+   "text": "Human study: in three families, changes in DLL3, a NOTCH pathway gene, caused a rare condition. In it, vertebrae are misshapen, and ribs are joined or missing.",
+   "cite": "· R05uy",
+   "mark": "✚",
+   "where": "more",
+   "note": "Abstract read. The condition is spondylocostal dysostosis; Larsen p92 links it to the same gene"
+  },
+  {
+   "id": "f14",
+   "text": "Larsen says that a new border forms where the wave of clock genes meets a set level of FGF8. In chick embryos, beads soaked in FGF8 stop the tissue there from starting to divide into somites.",
+   "cite": "· R11 ch3 p91, R11 ch3 p92",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.somites",
+   "E.t.paraxial-mesoderm"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The segmentation clock follows day and night.",
+   "right": "It is kept by genes in the tissue itself, which switch on and off again and again.",
+   "cite": "E06.02 MR",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "Once Notch has built up in a piece of the strip, it stays high there.",
+   "right": "It falls again as the somite is set up.",
+   "cite": "E06.02 MR",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What keeps the beat of the segmentation clock?",
+   "options": [
+    "The change from day to night",
+    "The switching on and off of genes",
+    "The beating of the embryo's heart",
+    "The pulse of the mother"
+   ],
+   "answer": 1,
+   "why": "This goes on in the cells of the strip that the somites form from.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Notch protein builds up where the next somite will form. What happens to it as that somite forms?",
+   "options": [
+    "It stays high there",
+    "It falls again",
+    "It keeps rising there",
+    "It moves into the neural tube"
+   ],
+   "answer": 1,
+   "why": "With the next round, it builds up where the somite after that will form.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In the strip that somites form from, where are retinoic acid, FGF8 and WNT3a strongest?",
+   "options": [
+    "Retinoic acid toward the tail, FGF8 and WNT3a toward the head",
+    "All three toward the head",
+    "Retinoic acid toward the head, FGF8 and WNT3a toward the tail",
+    "All three toward the tail"
+   ],
+   "answer": 2,
+   "why": "They run in opposite directions along the strip.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which name, meaning before the somites, is given to the strip near the tail end that has not yet divided?",
+   "a": "Presomitic mesoderm [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "In each round of the segmentation clock, which protein does Langman say builds up and then falls again?",
+   "a": "Notch [f4]."
+  },
+  {
+   "id": "r3",
+   "q": "Which three signals does Langman name as setting where each somite ends?",
+   "a": "Retinoic acid, FGF8 and WNT3a [f6]."
+  }
+ ],
+ "shows_up": [
+  "E06.02.02",
+  "E06.02.04",
+  "E10.02.01",
+  "E01.05.05"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB23 Ch 6 rest",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB23 Ch 6 rest G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole: every line of the card, both body levels, the Checks and the notes, against the cited pages of Langman, Moore and Larsen (text layer). Main terms of the wrong options word-searched in the three whole books. PubMed abstracts re-read: R05q, R05uz, R05ux, R05uy. Not checked: full texts, the 2026 correction to R05uz."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB23 Ch 6 rest G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Checks tried blind first, then the card read whole; re-read after the fixes and again after the freeze. Neighbour cards judged from their prompts only. Not checked: papers, page cites and the numbers under More (G-Sci). Heart and mother's pulse in q1 judged by sense, not word-searched."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light and dark, the first two columns of the General page in light and dark, every question in both themes. The three-line options of q3 fit, also in bold after the answer. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch06-embryonic-period.md §1 to §5 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB23 Ch 6 rest"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB23 Ch 6 rest G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB23 Ch 6 rest G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

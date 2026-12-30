@@ -235,7 +235,7 @@ const STR={
   // learning core (L1): card reader, statuses, Check, Remember deck, Try it (docs/card-spec.md §7, design plan §4.8)
   ln:{cardsT:'Cards', cardsLead:'Each card teaches one idea. Read it, pass its Check, then explain it in your own words.',
     loading:'Loading cards…', loadFail:'Could not load the cards', noCard:id=>'No card '+id+'.', notYet:'This card is not reviewed yet.',
-    groups:{E00:'Part 0 · Reading an embryo',E01:'Ch 1 · Genes and signals',E05:'Ch 5 · Gastrulation',E06:'Ch 6 · Weeks 3 to 8',E07:'Ch 7 · Gut tube and body cavities',E08:'Ch 8 · Fetus and placenta',E13:'Ch 13 · Heart and vessels'}, groupOf:ch=>'Chapter '+ch.slice(1),
+    groups:{E00:'Part 0 · Reading an embryo',E01:'Ch 1 · Genes and signals',E05:'Ch 5 · Gastrulation',E06:'Ch 6 · Weeks 3 to 8',E07:'Ch 7 · Gut tube and body cavities',E08:'Ch 8 · Fetus and placenta',E09:'Ch 9 · Birth defects and tests',E13:'Ch 13 · Heart and vessels',E14:'Ch 14 · Lungs and airways',E15:'Ch 15 · The gut'}, groupOf:ch=>'Chapter '+ch.slice(1),
     st:{none:'New',read:'Read',und:'Understood',exp:'Can explain'}, stHelp:{none:'not opened yet',read:'opened',und:'Check passed',exp:'you explained it in your own words'},
     stLine:(n,t)=>n+' of '+t, progressT:'Your cards', statusT:'Status',
     viewGroup:'Group cards', viewChapter:'By chapter', viewStatus:'By status',

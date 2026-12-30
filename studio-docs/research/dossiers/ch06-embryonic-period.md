@@ -1,6 +1,6 @@
 # Research dossier — Ch 6 · Weeks 3–8 · the embryonic period (for C1 cards + S1 episodes)
 
-*(Purpose: cited, marked facts, misconceptions and staging for Ch 6 — the source C1 drafts from. Updated: 28 Dec 2026 · Bio · Content · K1 cards commit (notes from the C3B cards). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E06–E08) (§9 third textbook check against R11, D-152). Before: 17 Dec 2026 · Bio · Content · flag answers (§4 owner picks written in). Before: 16 Dec 2026 · Bio · Fix · R10 incorporate (§9 second textbook check against R10, D-122). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (four “AN — none found ≈” headings closed against NMC Vol I). Before: 19 Nov 2026 · Bio · Research · X1 Ch 06. Own words only; no book sentences, figures or tables (RULES §G). Pattern: `ch05-gastrulation.md`.)*
+*(Purpose: cited, marked facts, misconceptions and staging for Ch 6 — the source C1 drafts from. Updated: 30 Dec 2026 · Bio · Content · K2 cards commit (notes from the CB23 cards, E06.01.03 and E06.01.07). Before: 28 Dec 2026 · Bio · Content · K1 cards commit (notes from the C3B cards). Before: 24 Dec 2026 · Bio · Fix · R11 incorporate (E06–E08) (§9 third textbook check against R11, D-152). Before: 17 Dec 2026 · Bio · Content · flag answers (§4 owner picks written in). Before: 16 Dec 2026 · Bio · Fix · R10 incorporate (§9 second textbook check against R10, D-122). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 1 (four “AN — none found ≈” headings closed against NMC Vol I). Before: 19 Nov 2026 · Bio · Research · X1 Ch 06. Own words only; no book sentences, figures or tables (RULES §G). Pattern: `ch05-gastrulation.md`.)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (More / Tier D only, "beyond Langman") · **≈** blocks final.
 **Ages:** days after fertilization (the book's convention). R06/R08 count post-ovulation (≈ same, ±1 day). R02's ages differ by stage — see §1 and D-039 (c).
@@ -191,3 +191,17 @@ Folding is 3D in two directions at once (head–tail and side-to-side), and neur
 - Blood stem cells: Larsen also has yolk sac stem cells reach the liver first, about days 23–24, then AGM cells by day 30 (ch13 p390).
 - Folic acid: Larsen says up to 75 % fewer defects (ch4 p117); Langman 50–70 %.
 - Moore avoids the word anencephaly and says meroencephaly, because part of the brain is present (ch17 p390).
+
+## Notes from the cards · CB23, 30 Dec 2026
+- **§3, month 2:** "both by early week 5" stands. Langman uses *ray* for the groove (p91) and for the strip (p167). Levels of the buds differ inside Langman (p91 against p178).
+- **§3, age:** Moore p62 still lists somites as one of several criteria in week 5; its table (p76) stops at day 31 to 32. Langman's Table 6.4 has other lengths than Table 6.3.
+- **§3, haemangiomas:** three newer sources give 4.5 to 5 % (R05s, R05uw; R05r on weak older counts). In newborns the most common tumour is the sacrococcygeal teratoma in all three books. A tissue study (PMID 10024670, not used, licence not checked) reports high VEGF in growing ones; Langman (p87) leaves it open.
+- **§3, clock:** a second human-cell study agrees on about 5 hours (R05uz). DLL3 families (R05uy) link the clock pathway to a human condition. Animal data stay under More.
+- **§4 (b) of ch08, D-044:** R05ar is from 1975 and R05as from 1984: not "newer" (CB23OLD = A).
+- **§5:** add the eight misconceptions (CB23MIS = A).
+- **Page offsets, checked on the page heads:** Moore + 30 at p61 and p62, + 33 at p74 to p78, + 34 at p83 and p84, + 35 at p85, + 36 at p86, + 37 at p87, + 38 at p88, + 39 at p93 and p94, + 115 at p363 to p367, + 140 at p442, + 154 at p512. Larsen + 7 in ch 3, + 8 in the Intro, + 3 in ch 13, 0 in ch 18. Langman + 19.
+
+## Notes from the cards · LEC1, 30 Dec 2026
+- **E06.01.03 f8** (owner, LEC1.q4): the books differ by a day or two on when the two ends close: Langman days 25 and 28, Moore about 25 and 27, Larsen 24 and 26. Moore's Table 5-1 has them closed on days 28 to 30. More only, never tested.
+- **E06.01.07 f4, f15** (owner, LEC1.q6): spina bifida is the result of a failure to close anywhere below the head, not the failure itself. All three books also describe the skin-covered form, spina bifida occulta (Langman p158, p322–323; Moore p390; Larsen p113, p116). No Check may use it as a wrong option.
+- **Open:** Langman also names a family history among the risks (p80, p324); it is on no card yet.

@@ -1,0 +1,365 @@
+{
+ "spec": 1,
+ "id": "E08.07.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Amniotic fluid",
+ "tier": "B",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe what the amniotic fluid does and what happens to it before birth."
+ },
+ "body": {
+  "general": "What does a baby float in before birth? In a clear, watery liquid, the amniotic fluid, held by a thin sac, the amnion [f1]. The fluid softens knocks [f3]. It keeps the embryo, the early baby, from sticking to the amnion, and it leaves room to move [f3]. It does not stay the same fluid: it is replaced about every three hours [f4]. The baby swallows some, and its gut takes it up [f5,f6]. The baby's urine, which is mostly water, joins the fluid [f7]. The amount rises until mid-pregnancy, then stays roughly level [f8].",
+  "mbbs": "Amniotic fluid is clear and watery [f1]. Cells of the amnion make a part of it [f2]. It absorbs shocks, keeps amnion and embryo apart and permits movement [f3]. The whole volume turns over about every 3 hours [f4]. The fetus swallows fluid; the gut absorbs it, and the placenta clears it [f5,f6]. Fetal urine is added; it is mainly water, since metabolic waste leaves through the placenta [f7]. Volume rises to about 800 mL by mid-pregnancy and then stays roughly level until term [f8]. In labour the fluid-filled amniochorionic membrane works as a hydrostatic wedge on the cervix [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Before birth, the baby floats in amniotic fluid, a clear, watery liquid. The amnion, a thin sac, holds it.",
+   "cite": "E08.07, E08.10 · R10 ch7 p126",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "Cells of the amnion make a part of the fluid.",
+   "cite": "E08.07 · R10 ch7 p126",
+   "mark": "✔",
+   "where": "main",
+   "note": "Where the rest comes from: f12, f13. Never tested"
+  },
+  {
+   "id": "f3",
+   "text": "The fluid softens knocks. It keeps the embryo from sticking to the amnion, and it gives the fetus room to move.",
+   "cite": "E08.07, E08.10 · R10 ch7 p129",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The fluid is replaced about every three hours.",
+   "cite": "E08.07 · R10 ch7 p127",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: its volume. Moore: its water"
+  },
+  {
+   "id": "f5",
+   "text": "The fetus swallows amniotic fluid.",
+   "cite": "E08.07, E08.10 · R10 ch7 p127, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "From when, and how much a day: f11"
+  },
+  {
+   "id": "f6",
+   "text": "The gut of the fetus absorbs the swallowed fluid. The placenta then clears it.",
+   "cite": "E08.10 · R10 ch7 p127, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "The fetus passes urine into the fluid. It is mostly water: the waste in the blood of the fetus leaves through the placenta.",
+   "cite": "E08.07, E08.10 · R10 ch7 p127, R11 ch6 p179",
+   "mark": "✔",
+   "where": "main",
+   "note": "From when: f11"
+  },
+  {
+   "id": "f8",
+   "text": "The amount of fluid rises to about 800 mL by mid-pregnancy, about week 22 counted from the last period. Then it stays roughly level until the end of pregnancy.",
+   "cite": "E08.07 · R05be",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-044",
+   "note": "Owner's pick, D-044 (e). R05be: abstract read, 705 volumes from normal pregnancies. The book's own figures: f10. Never tested"
+  },
+  {
+   "id": "f9",
+   "text": "During labour, the amnion and chorion, which have joined into one membrane, and the fluid inside work like a wedge. They help to open the cervix.",
+   "cite": "E08.07 · R11 ch6 p179",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f14",
+   "text": "An ultrasound scan shows how much amniotic fluid there is.",
+   "cite": "E09.02 · R10 ch7 p129",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f15",
+   "text": "In amniocentesis, a needle takes out a small sample of the fluid. It holds cells of the fetus, whose chromosomes can be checked.",
+   "cite": "E09.02 · R10 ch6 p100, R10 ch7 p127",
+   "mark": "✔",
+   "where": "main",
+   "note": "More on E09.02.02"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on the amount. Langman gives a steady rise: 30 mL in week 10, 450 mL in week 20, then 800 to 1,000 mL in week 37. Moore gives 30 mL, 350 mL and 700 to 1,000 mL at the same weeks. Moore also gives about 200 mL for weeks 15 to 18, the time when fluid is sampled. In Larsen it rises through month 7, then falls a little; at birth it is about 1 litre. In the study behind the main line, the average was about 780 mL from week 22 to week 39 of pregnancy. In 95 of 100 healthy pregnancies it lay between about 300 and 2,000 mL.",
+   "cite": "E08.07 · R05be, R10 ch6 p100, R10 ch7 p127, R11 ch6 p179",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-044",
+   "note": "R05be counts weeks from the last period; the books' weeks are as printed"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on when the fetus begins, and on how much. For the first swallowing, Langman gives week 10 in a table, but month 5 in the text, with about 400 mL a day. For urine it gives about week 12 in its kidney chapter and month 5 in this one. Moore gives weeks 9 to 12 for urine in one chapter and week 11 in another. Late in pregnancy, it gives about 500 mL of urine a day, and up to 400 mL a day swallowed. In Larsen, the kidneys work from week 10, and urine matters for the fluid after about week 16.",
+   "cite": "E08.01 Tbl 8.2, E08.07, E16.01 · R10 ch6 p94, R10 ch7 p127, R11 ch6 p179, R11 ch15 p489",
+   "mark": "✔",
+   "where": "more",
+   "note": "Langman p109, p119, p260, p263. Weeks and months as each book prints them; these passages do not name the clock"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on where the fluid comes from. Langman names amnion cells and, for the most part, the mother's blood. Moore adds the skin of the fetus early on, then its lungs, gut and kidneys. Larsen names transport across the amnion first, and an important share of urine after about week 16.",
+   "cite": "E08.07 · R10 ch7 p126, R10 ch7 p127, R11 ch6 p179",
+   "mark": "✔",
+   "where": "more",
+   "note": "Weeks as Larsen prints them (p179); its p334 has week 16 of gestation"
+  },
+  {
+   "id": "f13",
+   "text": "The report of an expert meeting in 1999 names the main flows from mid-pregnancy on. The two main sources are the urine and the lung fluid of the fetus. The two main ways out are swallowing and uptake through the membranes.",
+   "cite": "· R05vo",
+   "mark": "✚",
+   "where": "more",
+   "note": "Conference report, printed in 2001, abstract read. Older than Langman 14e, so not called newer"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.amnion"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The baby floats in the same amniotic fluid from the start until birth.",
+   "right": "The fluid is replaced again and again, about every three hours.",
+   "cite": "E08.07 · R10 ch7 p127",
+   "mark": "✔"
+  },
+  {
+   "id": "m2",
+   "wrong": "A healthy baby does not swallow the fluid around it.",
+   "right": "It does. Its gut takes the fluid up, and the placenta clears it.",
+   "cite": "E08.07, E08.10 · R10 ch7 p127, R11 ch6 p179",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What happens to the amniotic fluid in the months before birth?",
+   "options": [
+    "It stays the same fluid until birth",
+    "It is replaced only once, halfway",
+    "It is replaced again and again"
+   ],
+   "answer": 2,
+   "why": "This takes only about three hours each time.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What does a healthy baby do with the fluid around it before birth?",
+   "options": [
+    "It keeps the fluid out of its body",
+    "It takes its oxygen from the fluid",
+    "It swallows some of the fluid"
+   ],
+   "answer": 2,
+   "why": "The baby's gut takes the fluid up.",
+   "tests": "objective",
+   "refutes": "m2"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "How does the amniotic fluid help the embryo?",
+   "options": [
+    "It holds the embryo still in one place",
+    "It keeps the embryo from sticking to the amnion",
+    "It brings the embryo blood from the mother"
+   ],
+   "answer": 1,
+   "why": "It also softens knocks and leaves room to move.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "What in the amniotic fluid comes from the baby's kidneys?",
+   "a": "Its urine, which is mostly water [f7]."
+  },
+  {
+   "id": "r2",
+   "q": "How does the amniotic fluid help when something bumps the mother's belly?",
+   "a": "It softens the knock [f3]."
+  },
+  {
+   "id": "r3",
+   "q": "Which part of the baby takes up the amniotic fluid that it has swallowed?",
+   "a": "Its gut [f6]."
+  }
+ ],
+ "clinical": "An ultrasound scan shows how much fluid there is [f14]. A small sample, taken through a needle, can be tested for changes in the chromosomes of the fetus [f15].",
+ "scene": {
+  "id": "sc-E08.03.01",
+  "day": 112
+ },
+ "shows_up": [
+  "E08.07.02",
+  "E08.02.01",
+  "E08.05.01",
+  "E09.02.02",
+  "E16.01.05",
+  "E14.01.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB26 Ch 8 fluid, twins, labour",
+  "date": "28 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB26 Ch 8 G-Sci reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole twice in round 2, new to the card: body, facts, notes, misconceptions, clinical line, Checks and Remember answers against the cited pages of Langman, Moore and Larsen (OCR text layer). My findings were sent before stamping; reworded lines re-read; card compared with the frozen copy. Wrong options searched by topic in the three whole books, plain ones judged by reading. Abstracts read: R05be on PubMed, R05vo in the pack; not their full texts. Not checked by me: book figures as pictures, licences beyond the registry rows."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB26 Ch 8 G-Learn reviewer agent (round 2)",
+   "date": "28 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "m2": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "The Checks were not tried blind in round 2: the keys were seen while opening the file, so the options were judged by reading. Then the whole frozen card was read, More lines included, and its prompts were compared with the neighbour prompts in the review pack. No adult section on this card; none is needed. Not read: the three books and the papers; facts and cites are the G-Sci reviewer's."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 5 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at 360x640, 125 % text: whole page MBBS in light and dark, first two columns (body, Clinical link, Don't confuse, Remember) of General in light and dark, every Check question asked and answered in light and dark; whole JSON read. Keyboard walk in report.txt reaches and picks the answer; all questions are button choices. Tick, cross and the words Right / Not quite / The right answer are shown. 3D sc-E08.03.01 day 112: scene summary and facts give the words. The two very long More lines (f10, f11: amounts; when the fetus begins) wrap clean in both themes. App/scene, not card: on the phone the chips cover the lower rim of the picture. No live device or screen reader was used."
+  }
+ },
+ "log": [
+  {
+   "date": "28 Dec 2026",
+   "ev": "drafted from research/dossiers/ch08-fetus-placenta.md §2 to §6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB26 Ch 8 fluid, twins, labour"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the round 2 reviewer",
+   "by": "Research librarian · CB26 Ch 8 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "28 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the round 2 reviewer",
+   "by": "Learning designer · CB26 Ch 8 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 5 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

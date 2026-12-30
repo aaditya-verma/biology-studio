@@ -38,11 +38,11 @@
 | E01.03.02 | Epithelial–mesenchymal interactions | B | M | s |  | none | mol | E01.03.01 |  | PY1.3 | ✔ |
 | E01.04.01 | Paracrine and juxtacrine signalling | B | M | x |  | none | mol | E01.03.01 | 13 | PY1.3, PY1.4 | ✔ |
 | E01.04.02 | Morphogen gradients | B | M | s |  | none | mol | E01.04.01 |  | PY1.3 | ✔ |
-| E01.05.01 | Sonic hedgehog (SHH) pathway | D | M | x |  | none | mol | E01.04.01 | 4 | PY1.3 | ✔ |
+| E01.05.01 | Sonic hedgehog (SHH) pathway | C | M | x |  | none | mol | E01.04.01 | 4 | PY1.3 | ✔ |
 | E01.05.02 | WNT pathway | D | M | s |  | none | mol | E01.04.01 |  | PY1.3 | ✔ |
 | E01.05.03 | TGF-β superfamily (BMPs, Nodal) | D | M | s |  | none | mol | E01.04.01 |  | PY1.3, PY1.4 | ✔ |
 | E01.05.04 | FGFs and receptor tyrosine kinases | D | M | s |  | none | mol | E01.04.01 | 2 | PY1.3 | ✔ |
-| E01.05.05 | Notch signalling | D | M | d |  | none | mol | E01.04.01 | 1 | PY1.3 | ⚑ |
+| E01.05.05 | Notch signalling | C | M | d |  | none | mol | E01.04.01 | 1 | PY1.3 | ⚑ |
 
 *Misconceptions to refute (cited in the chapter dossier):* E01.00.01 — “Packing DNA only saves space.” · E01.01.01 — “Introns are never copied into RNA.” · E01.01.02 — “A transcription factor can only turn genes on.” · E01.01.03 — “An enhancer must sit right beside its gene.” · E01.02.01 — “One gene always makes one protein.” · E01.02.02 — “Imprinting changes the DNA sequence.” · E01.03.01 — “Induction is a one-way, one-off signal (most are reciprocal and repeated).” · E01.03.02 — “Only the epithelium sends signals; the mesenchyme just follows.” · E01.04.01 — “Paracrine signals reach their target through the blood.” · E01.04.02 — “Any signal between cells is a morphogen.” · E01.05.01 — “SHH switches Smoothened on directly.” · E01.05.02 — “A tissue can only get longer by making more cells.” · E01.05.03 — “BMPs only make bone.” · E01.05.04 — “The signal alone decides what a cell will do.” · E01.05.05 — “Like many receptors, Notch needs a chain of molecules to carry its message to the nucleus.”
 
@@ -163,7 +163,7 @@
 | E06.05.01 | External appearance in month 2 | B | T | s | 29–56 | multi | early | E06.03.01 | 3 |  | ⚑ |
 | E06.05.02 | Estimating embryo age | B | T | s | 20–56 | multi | early | E06.05.01, E06.02.02 |  | AN79.6 | ✔ |
 
-*Misconceptions to refute (cited in the chapter dossier):* E06.00.01 — “The most dangerous time for teratogens is late pregnancy.” · E06.01.02 — “The neural tube closes all at once.” · E06.01.04 — “Neural crest is part of the CNS.” · E06.02.02 — “Somites are segments of the neural tube.” · E06.02.04 — “The dermatome forms the epidermis.” · E06.02.07 — “The two words mean the same thing.” · E06.03.01 — “The whole yolk sac becomes the gut.”
+*Misconceptions to refute (cited in the chapter dossier):* E06.00.01 — “The most dangerous time for teratogens is late pregnancy.” · E06.01.02 — “The neural tube closes all at once.” · E06.01.04 — “Neural crest is part of the CNS.” · E06.02.02 — “Somites are segments of the neural tube.” · E06.02.03 — “The segmentation clock follows day and night.” · “Once Notch has built up in a piece of the strip, it stays high there.” · E06.02.04 — “The dermatome forms the epidermis.” · E06.02.07 — “The two words mean the same thing.” · E06.02.09 — “A capillary haemangioma is a bruise: blood that has leaked under the skin.” · “All capillary haemangiomas cause the same trouble.” · E06.03.01 — “The whole yolk sac becomes the gut.” · E06.05.01 — “In month 2 the embryo only gets bigger.” · “A limb bud is a tiny finished arm or leg that only has to grow.” · E06.05.02 — “The length of an embryo gives its exact age, to the day.” · “Crown–rump length runs from the top of the head to the heels.”
 
 ## E07 — The Gut Tube and the Body Cavities · pp 96–105 · 9 concepts
 
@@ -204,7 +204,7 @@
 | E08.08.02 | Twin complications | C | C | s |  | extra | defects | E08.08.01 |  | AN80.4 | ✔ |
 | E08.09.01 | Parturition (labour) | B |  | s | 266–266 | none | plac | E08.01.03 |  | AN80.5 | ✔ |
 
-*Misconceptions to refute (cited in the chapter dossier):* E08.01.03 — “Forty weeks is counted from fertilization.” · E08.04.01 — “Maternal and fetal blood mix in the placenta.” · E08.04.02 — “The placenta blocks drugs and microbes.” · E08.05.01 — “Umbilical arteries carry oxygen-rich blood.” · E08.08.01 — “All identical twins share one placenta.”
+*Misconceptions to refute (cited in the chapter dossier):* E08.01.01 — “The head grows faster than the rest of the fetus, so its share is largest at birth.” · “A fetus gains length and weight evenly until birth.” · E08.01.02 — “A baby with a low birth weight was born too early.” · “If a baby grew too little in the womb, the cause lies in what the mother did.” · E08.01.03 — “Forty weeks is counted from fertilization.” · E08.02.01 — “Amnion and chorion are two names for one sac.” · “The mother's uterus makes the sacs around the fetus.” · E08.02.02 — “Preeclampsia is dangerous for the mother alone.” · “In a healthy pregnancy, the arteries that supply the placenta stay as they were.” · E08.04.01 — “Maternal and fetal blood mix in the placenta.” · E08.04.02 — “The placenta blocks drugs and microbes.” · E08.04.03 — “The hormone hCG is only a sign of pregnancy. It does nothing.” · “The hormones of the placenta act on the baby alone.” · E08.04.04 — “Rh disease is worst in the first Rh-positive baby.” · “In Rh disease, the mother's antibodies destroy her own red blood cells.” · E08.04.05 — “In placenta previa, the placenta starts high in the uterus and slides down over the opening.” · “Placenta previa is a danger only once the birth has begun.” · E08.05.01 — “Umbilical arteries carry oxygen-rich blood.” · E08.06.01 — “The placenta stays in the uterus after the baby is born.” · “Both sides of the placenta look the same.” · E08.07.01 — “The baby floats in the same amniotic fluid from the start until birth.” · “A healthy baby does not swallow the fluid around it.” · E08.07.02 — “If there is too much fluid, the baby simply does not want to drink.” · “With too little fluid the lungs grow as usual, because a baby does not use them before birth.” · E08.08.01 — “All identical twins share one placenta.” · “Non-identical twins are more alike than other brothers and sisters.” · E08.08.02 — “Twins who share a placenta always get the same amount of blood.” · “Twins are often born late, because two babies need more time to grow.” · E08.09.01 — “In labour, the uterus squeezes without a break until the baby is born.” · “The uterus pushes the baby out all by itself.”
 
 ## E09 — Birth Defects and Prenatal Diagnosis · pp 128–144 · 7 concepts
 
@@ -218,7 +218,7 @@
 | E09.02.02 | Amniocentesis and chorionic villus sampling | B | C | x |  | extra | defects | E09.02.01 |  | AN81.2, AN81.3 | ⚑ |
 | E09.03.01 | Fetal therapy | C | C | d |  | none | defects | E09.02.01 |  | AN81.1 | ✔ |
 
-*Misconceptions to refute (cited in the chapter dossier):* E09.01.02 — “Weeks 1–2 are the most sensitive (exposure then usually is all-or-none).”
+*Misconceptions to refute (cited in the chapter dossier):* E09.01.01 — “Every birth defect is a part that formed wrongly from the start.” · E09.01.02 — “Weeks 1 and 2 after fertilization are the most sensitive time for structural defects.” · “After week 8 the organs have formed, so nothing can harm the baby.” · E09.01.03 — “If the mother feels well, an infection cannot harm her baby.” · E09.01.04 — “Prevention can wait until the first pregnancy visit.” · “If a woman has diabetes, nothing can lower her baby’s risk of birth defects.” · E09.02.01 — “A positive screening test means that the baby has the condition.” · “The DNA that tells about the baby comes straight from the baby’s own body.” · E09.02.02 — “The smaller sample, from the placenta, takes longer to give a result.” · E09.03.01 — “Surgery before birth is a cure with no risk.”
 
 ## E10 — The Axial Skeleton · pp 147–159 · 11 concepts
 
@@ -319,7 +319,7 @@
 | E14.04.02 | Surfactant and preterm breathing | B | C | x | 168–266 | endo | resp | E14.04.01 |  | AN25.2 | ⚑ |
 | E14.04.03 | Lung anomalies | C | C | s |  | endo | defects | E14.03.01 |  | AN52.5, AN47.14, AN25.2 | ⚑ |
 
-*Misconceptions to refute (cited in the chapter dossier):* E14.04.01 — “All alveoli form before birth.”
+*Misconceptions to refute (cited in the chapter dossier):* E14.01.01 — “The lungs grow from the chest wall.” · “The lung bud grows from the back of the gut.” · E14.01.02 — “A tracheo-oesophageal fistula is a hole in the oesophagus.” · “Too much amniotic fluid here means that the baby makes too much.” · E14.02.01 — “The whole larynx comes from the endoderm of the lung bud.” · E14.03.01 — “The left and right lungs are built the same.” · E14.03.02 — “The pleura is one sheet that wraps the finished lung.” · E14.04.01 — “All alveoli form before birth.” · “The first breath is the baby's first breathing movement.” · E14.04.02 — “Surfactant carries oxygen into the blood.” · E14.04.03 — “Any extra piece of lung is dangerous.”
 
 ## E15 — Digestive System · pp 230–255 · 21 concepts
 
@@ -327,12 +327,12 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | E15.01.01 | Gut divisions and their arteries | A | SA | core | 22–28 | endo | gi | E06.03.02 | 22 | AN52.6, AN47.9 | ⚑ |
 | E15.02.01 | Molecular regionalisation of the gut | D | M | d |  | endo | gi | E06.03.02 |  | AN52.6 | ✔ |
-| E15.03.01 | Dorsal and ventral mesenteries | A | S | core | 28–35 | meso | gi | E07.03.01 | 2 | AN52.6, AN47.1, AN47.2, AN79.4 | ✔ |
+| E15.03.01 | Dorsal and ventral mesenteries | A | S | core | 28–35 | meso | gi | E07.03.01 | 5 | AN52.6, AN47.1, AN47.2, AN79.4 | ✔ |
 | E15.04.01 | Oesophagus | B | S | s | 28–56 | endo | gi | E14.01.01 |  | AN23.1, AN52.6 | ✔ |
 | E15.04.02 | Stomach rotation | A | F | core | 28–49 | endo | gi | E15.01.01 | 6 | AN52.6, AN47.5 | ⚑ |
 | E15.04.03 | Omenta and lesser sac | B | A | x | 35–70 | meso | gi | E15.04.02, E15.03.01 | 1 | AN47.1, AN47.2, AN52.6 | ✔ |
 | E15.04.04 | Duodenum | B | S | x | 28–56 | endo | gi | E15.04.02 | 2 | AN52.6, AN47.5 | ⚑ |
-| E15.04.05 | Liver and gallbladder | A | SG | core | 22–42 | endo | gi | E15.01.01, E07.04.01 | 2 | AN52.6, AN47.5, AN47.8 | ⚑ |
+| E15.04.05 | Liver and gallbladder | A | SG | core | 22–42 | endo | gi | E15.01.01, E07.04.01, E15.03.01 | 2 | AN52.6, AN47.5, AN47.8 | ⚑ |
 | E15.04.06 | Pyloric stenosis | C | C | x |  | endo | defects | E15.04.02 |  | AN52.6 | ⚑ |
 | E15.04.07 | Spleen | B | S | x | 35–56 | meso | gi | E15.04.03 |  | AN47.6, AN47.5 | ✔✔ |
 | E15.05.01 | Molecular regulation of liver induction | D | M | d |  | endo | gi | E15.04.05, E01.05.04 |  | AN52.6 | ✔ |
@@ -347,7 +347,7 @@
 | E15.08.02 | Anal canal: two origins | A | SA | core | 49–63 | multi | gi | E15.08.01 |  | AN48.2, AN49.2, AN52.6 | ✔ |
 | E15.08.03 | Hindgut defects | C | C | x |  | multi | defects | E15.08.01, E06.01.04 |  | AN52.6, AN48.2 | ✔ |
 
-*Misconceptions to refute (cited in the chapter dossier):* E15.04.07 — “The spleen is a gut (endoderm) organ.” · E15.07.01 — “Physiological herniation is an omphalocele.”
+*Misconceptions to refute (cited in the chapter dossier):* E15.01.01 — “The hindgut starts where the colon starts.” · E15.02.01 — “The arteries of the gut decide what each region becomes.” · E15.03.01 — “Each organ of the early gut hangs from its own separate sheet.” · E15.04.01 — “The stomach starts in its final place in the belly.” · E15.04.02 — “The left vagus nerve stays on the stomach's left side.” · E15.04.03 — “The lesser sac is sealed off from the rest of the belly cavity.” · E15.04.04 — “The whole duodenum comes from the foregut.” · E15.04.05 — “Liver cells come from the mesoderm of the septum transversum.” · E15.04.06 — “The baby vomits because the muscle at the stomach's outlet is too weak.” · E15.04.07 — “The spleen is a gut (endoderm) organ.” · E15.05.01 — “The foregut starts the liver on its own.” · E15.05.02 — “In biliary atresia, the liver makes no bile.” · E15.06.01 — “The pancreas grows from a single bud.” · E15.06.02 — “In pancreas divisum, the two halves of the gland fail to join.” · E15.07.01 — “Physiological herniation is an omphalocele.” · “Gut in the umbilical cord at week 8 after fertilization is a birth defect.” · E15.07.02 — “The transverse colon normally lies behind the duodenum.” · E15.07.03 — “The whole colon attaches to the back wall of the belly.” · E15.07.04 — “A Meckel diverticulum is a remnant of the allantois.” · E15.08.01 — “The back part of the cloaca forms the bladder.” · E15.08.02 — “The whole anal canal comes from the gut tube.” · E15.08.03 — “In Hirschsprung disease, the bowel wall has no muscle.”
 
 ## E16 — Urogenital System · pp 256–283 · 23 concepts
 
@@ -538,15 +538,15 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | A | 6 | 1 | 5 | 7 | 5 | 7 | 13 | 5 | 5 | 1 | 2 | 2 | 2 | 10 | 2 | 9 | 7 | 8 | 4 | 2 | 2 | · | 105 |
 | B | · | 8 | 4 | 7 | 6 | 7 | 6 | 2 | 7 | 5 | 5 | 7 | 2 | 9 | 4 | 5 | 8 | 6 | 12 | 2 | 5 | 6 | 123 |
-| C | · | · | 4 | 2 | 2 | 4 | 2 | 2 | 6 | 1 | 4 | 1 | 2 | 6 | 2 | 5 | 7 | 4 | 3 | 1 | 1 | 1 | 60 |
-| D | · | 6 | · | 1 | · | 2 | 2 | · | · | · | · | 3 | 2 | 1 | · | 2 | 1 | 2 | 2 | · | 1 | · | 25 |
+| C | · | 2 | 4 | 2 | 2 | 4 | 2 | 2 | 6 | 1 | 4 | 1 | 2 | 6 | 2 | 5 | 7 | 4 | 3 | 1 | 1 | 1 | 62 |
+| D | · | 4 | · | 1 | · | 2 | 2 | · | · | · | · | 3 | 2 | 1 | · | 2 | 1 | 2 | 2 | · | 1 | · | 23 |
 
 ### System × Tier
 
 | | A | B | C | D | Σ |
 |---|---|---|---|---|---|
 | Orientation | 6 | · | · | · | 6 |
-| Molecular basics | 1 | 8 | · | 7 | 16 |
+| Molecular basics | 1 | 8 | 2 | 5 | 16 |
 | Gametes & fertilization | 8 | 6 | 2 | · | 16 |
 | Early embryo | 17 | 10 | 2 | 3 | 32 |
 | Placenta & membranes | 7 | 15 | · | · | 22 |

@@ -1,6 +1,6 @@
 # Research dossier — Ch 14 · Respiratory system (for C-step cards + episodes)
 
-*(Purpose: cited, marked facts, staging, misconceptions and clinical correlates for Ch 14, the fifth chapter of Part 2 and one of its shortest — so this file goes deep rather than wide. Cards draft from this file. Updated: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 2a (step X2b — §10 gaps: fetal breathing movements) · by Aaditya. Before: 22 Nov 2026 · Bio · Research · X1 Ch 14 · by Aaditya. Own words only; no book sentences, figures or tables (RULES §G) — every list below is regrouped in our own order (by mechanism or by time), never the book's. Pattern: `ch13-cardiovascular.md`.)*
+*(Purpose: cited, marked facts, staging, misconceptions and clinical correlates for Ch 14, the fifth chapter of Part 2 and one of its shortest — so this file goes deep rather than wide. Cards draft from this file. Updated: 30 Dec 2026 · Bio · Content · K2 cards commit (notes from the CB8 cards). Before: 17 Dec 2026 · Bio · Content · flag answers (§5 owner picks written in). Before: 22 Nov 2026 · Bio · Research · X2 gaps Part 2a (step X2b — §10 gaps: fetal breathing movements) · by Aaditya. Before: 22 Nov 2026 · Bio · Research · X1 Ch 14 · by Aaditya. Own words only; no book sentences, figures or tables (RULES §G) — every list below is regrouped in our own order (by mechanism or by time), never the book's. Pattern: `ch13-cardiovascular.md`.)*
 
 **How to read a line:** fact in our words · `[book section · registry source]` · mark (RULES B6–B7): **✔✔** book + Tier 1 agree · **✔** book only · **⚑** book vs Tier 1 disagree (D-entry) · **✚** beyond the book (Tier 1 only; More / Tier D only, "beyond Langman") · **≈** blocks final. **Species tag:** a Tier 1 line from mouse, rat, sheep or frog says so (*mouse*). Those lines can confirm a mechanism; they never give a human day or number. **Rates** are per 10,000 births unless stated.
 
@@ -218,3 +218,16 @@ Codes sit on the Ch 14 rows of `tools/map/research.txt` → map.json `an`.
 - **2024 wording** of AN24/25/38 (MGMUHS reprint): not in `references\`. *Still open.*
 - **Carried, not reopened:** D-043 (b, c), D-068, D-067 — see §5.
 - **G-Sci (22 Nov 2026, fresh-eyes Research-librarian agent):** **pass with fixes — 8 MUST and 15 SHOULD, all applied in this chat.** MUSTs: R05fl's own "half of adult" figure hidden behind a one-third ratio (both now given); R05fk wrongly used in ⚑ d (removed; new lead i); an unsourced monopodial-branching ✚ (deleted); ⚑ a overstated (fistula-clustering claim removed, R05fb/R05fc re-attributed, R05ff's opposing view added — Tier 1 is split, recommendation now (3)); larynx arch numbers and nerves were ✔✔ without a source naming them (now ✔ book; ventricle origin added to ⚑ e); misconception 16 ✔✔ without the book (now ✚); surfactant therapy cited to a steroid review (new R05fz); NMC note over-claimed Vols II–III. SHOULDs: one-bud note (h), R05fd wording, RDS ✔✔ narrowed to "common", labour signal ✔ + ✚ *mouse*, EA type split and Group 2 regrouped out of the book's order, three close paraphrases rewritten, misquotes fixed, clocks labelled, per-10,000 conversions, misconceptions 12 and 15 tightened, a heading fixed, E14.04.03 mark → ⚑ (carries D-043 b), AN52.6 added, two missing rates kept as named leads.
+
+## Notes from the cards · CB8, 30 Dec 2026
+- **§4 Group 1, signs at birth:** "frothy and drooly" and the feeding tube that stops short are not in Langman's Ch 14. It has only "excessive fluids in its mouth" (p229, a problem). The card has the tube line as ✚ (R05fq).
+- **Marks lowered to ✔ on the cards:** the first three phases (R05ff has other weeks, and puts respiratory bronchioles earlier) · alveolar phase · main bronchi (R05fh's abstract does not date them) · type I and type II cells · lung-liquid clearance (R05fv has the speed, not the route).
+- **§1, R05fd:** the tubes "moved apart" in CS13–16. The abstract does not say that they *became* separate then. The card has it as ✚.
+- **§2, R05fo:** the 26 babies had several rare lethal lung disorders, not one "lung hypoplasia".
+- **§2, front wall at CS12:** R05fb's abstract gives the stage only. R05fq gives the ventral wall.
+- **§6 no. 6 (larynx):** Moore p195 gives the larynx's connective tissue to splanchnic mesoderm, so "same wall tissue as the trachea" can't be a wrong option.
+- **§6 no. 11 (lungs too small):** R05ff says that survival depends mostly on the gas-exchange area. Not used in a Check.
+- **§6 no. 13 (steroids):** some preterm babies do get steroids after birth (R05ff). Not used as a misconception.
+- **§2, surfactant:** Larsen p326 has surfactant proteins A and D defend against germs.
+- **Map, E14.03.01:** its link back from E18.02.07 (meninges) shares only the word *mesoderm*; left out of *Where it shows up*.
+- **Map, pleura:** E07.05.01 teaches the canals and folds but is not a prerequisite of E14.03.02.

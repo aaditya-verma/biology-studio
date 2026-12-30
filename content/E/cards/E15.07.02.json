@@ -1,0 +1,378 @@
+{
+ "spec": 1,
+ "id": "E15.07.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the midgut loop turns",
+ "tier": "A",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how the midgut loop turns into its final position."
+ },
+ "body": {
+  "general": "How does so much bowel find its place? The midgut loop, the middle part of the gut tube, turns around its main artery, the superior mesenteric artery [f1]. 270° counterclockwise is the classic summary, seen from the front [f2]. The turn starts in the umbilical cord and goes on as the gut returns to the belly [f3]. The transverse colon, which crosses the belly, ends up in front of the duodenum, the first part of the small bowel [f4]. Last, the caecum, the start of the large bowel, moves down to the lower right [f6,f7].",
+  "mbbs": "The primary intestinal loop turns around the superior mesenteric artery [f1]. 270° counterclockwise is the classic summary, seen from the front [f2]. Part of the turn happens in the umbilical cord, the rest during the return to the belly [f3]. The small bowel keeps growing and coils as it turns [f8]. The jejunum settles on the left, and later loops lie further to the right [f5]. The transverse colon ends up in front of the duodenum [f4]. The caecal bud returns last and lies at first at the upper right, under the liver [f6]. It then moves down to the right iliac fossa, so the ascending colon lies on the right [f7]. The appendix grows from the tip of the caecal bud on the way down [f9]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The midgut loop turns around the superior mesenteric artery, which acts as its axis.",
+   "cite": "E15.07 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "270° counterclockwise is the classic summary of the turn, seen from the front.",
+   "cite": "E15.07, E15.09 · R10 ch11 p223, R11 ch14 p456",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f3",
+   "text": "Part of the turn happens while the loop is in the umbilical cord. The rest happens as it returns to the belly.",
+   "cite": "E15.07 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "The transverse colon ends up in front of the duodenum.",
+   "cite": "E15.07 · R11 ch14 p456",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman: Fig 15.25. Larsen: the duodenum normally lies behind the transverse colon. Moore p229: the same order, told by the artery between them"
+  },
+  {
+   "id": "f5",
+   "text": "The jejunum settles on the left. The loops that return later lie more and more to the right.",
+   "cite": "E15.07",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore p224: the small bowel takes the middle of the belly"
+  },
+  {
+   "id": "f6",
+   "text": "The caecal bud returns last. At first it lies at the upper right, just under the liver.",
+   "cite": "E15.07 · R11 ch14 p457",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen: only the place under the liver"
+  },
+  {
+   "id": "f7",
+   "text": "The caecum then moves down to the lower right (the right iliac fossa). This puts the ascending colon on the right.",
+   "cite": "E15.07 · R05gb, R10 ch11 p223, R11 ch14 p457",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gb: the last ileum and the caecum reach the lower right only after the return"
+  },
+  {
+   "id": "f8",
+   "text": "The small bowel keeps getting longer during the turn and forms coils.",
+   "cite": "E15.07 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The appendix grows as a narrow tube from the tip of the caecal bud while the caecum moves down.",
+   "cite": "E15.07",
+   "mark": "✔",
+   "where": "main",
+   "note": "Larsen p456: the appendix already sprouts while the gut is in the cord"
+  },
+  {
+   "id": "f10",
+   "text": "If the loop does not turn fully, the bowel can twist on itself (volvulus) and lose its blood supply.",
+   "cite": "E15.07 CC · R10 ch11 p228, R11 ch14 p458",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ Langman, Moore and Larsen split the turn in two: about 90° in the umbilical cord, then 180° during the return.",
+   "cite": "E15.07 · R10 ch11 p224, R11 ch14 p456",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074",
+   "note": "Moore's drawings (p223) show the last 180° as two steps of 90°"
+  },
+  {
+   "id": "f12",
+   "text": "⚑ In human embryos, the loop circled the artery only early on. The loops seem to move because parts of the gut grow at different speeds, not because they turn as one block.",
+   "cite": "E15.07 · R05ga, R05gb, R05gc",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074",
+   "note": "R05gc: the borders between the four secondary loops stay fixed"
+  },
+  {
+   "id": "f13",
+   "text": "Moore says where the artery lies: the duodenum normally ends up behind the superior mesenteric artery, and the transverse colon in front of it.",
+   "cite": "· R10 ch11 p229",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on the front limb of the loop. Langman: the jejunum, with the rest of the duodenum and some of the ileum. Larsen: mostly the ileum.",
+   "cite": "E15.07 · R11 ch14 p456",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.midgut",
+   "E.t.primary-intestinal-loop"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The transverse colon normally lies behind the duodenum.",
+   "right": "It lies in front of the duodenum. It lies behind only if the loop turned the wrong way.",
+   "cite": "E15.07, E15.07 CC · R11 ch14 p456",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which artery does the midgut loop turn around?",
+   "options": [
+    "The coeliac artery",
+    "The inferior mesenteric artery",
+    "The renal artery",
+    "The superior mesenteric artery"
+   ],
+   "answer": 3,
+   "why": "The superior mesenteric artery feeds the midgut and runs along the middle of the loop.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "After the normal turn, where does the transverse colon lie?",
+   "options": [
+    "Behind the duodenum",
+    "In front of the duodenum",
+    "Below the bladder",
+    "Above the liver"
+   ],
+   "answer": 1,
+   "why": "The turn carries the transverse colon across the front.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "prompt": "Put the steps of the midgut's turn in order.",
+   "options": [
+    "The loop turns while it is out in the umbilical cord",
+    "The loop turns while it goes back to the belly",
+    "The caecum moves down to the lower right"
+   ],
+   "why": "The turn starts outside and goes on during the return. The caecum reaches its place last.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "These become the adult positions: jejunum on the left, caecum at the lower right, transverse colon across the front [f4,f5,f7].",
+ "clinical": "If the loop does not turn fully, the bowel can twist on itself (volvulus) and lose its blood supply [f10].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which artery does the midgut loop turn around?",
+   "a": "The superior mesenteric artery [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "In the classic summary, how far and which way does the midgut turn?",
+   "a": "270° counterclockwise, seen from the front [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "After the midgut's turn, where does the transverse colon lie relative to the duodenum?",
+   "a": "In front of it [f4]."
+  },
+  {
+   "id": "r4",
+   "q": "Where does the caecum end up after the midgut's turn?",
+   "a": "At the lower right of the belly [f7]."
+  }
+ ],
+ "shows_up": [
+  "E15.07.03",
+  "E15.07.04",
+  "E15.04.04"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 2",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f13 is clear enough and agrees with q2, m1 and r3 (transverse colon in front). Optional polish, not a fix: \"Moore says how the gut lies around the artery: ...\". For G-Sci: Langman pdf 268 puts the transverse colon behind this artery in reversed rotation, so it is not fully silent on the point. Opened: Moore p229, Langman pdf 268 (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb9: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "clinical": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "f13: opened Moore p229: normal positions given by contrast with reversed rotation. Langman p249 says only that in reversed rotation the transverse colon lies behind the artery; it does not state the normal places, and never places the duodenum by the artery. Accepted as silent. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered, light and dark. Not looked at by eye: General and MBBS dark; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. q1 and q2 are mcq buttons, q1 walked by keyboard in report.txt. q3 is an order question: up and down buttons plus a Check button, no drag; read in src/js/18-learn.js that they are real buttons with spoken names and that each place is marked right or wrong in hidden words. q3 was not walked by keyboard and its Check button lies under the floating bar in the picture, so I did not see it. report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). The order items wrap to three lines beside the buttons. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 2"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 2 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 2 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f13: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

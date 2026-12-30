@@ -1,0 +1,356 @@
+{
+ "spec": 1,
+ "id": "E09.03.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Treating a baby before birth",
+ "tier": "C",
+ "objective": {
+  "verb": "describe",
+  "text": "Describe how an unborn baby can be treated."
+ },
+ "body": {
+  "general": "Can a baby be treated before it is born? Medicine is usually given to the mother, and it reaches the baby across the placenta, which feeds the baby [f3]. A baby with anaemia, too few red blood cells, can be given blood through a needle into a vein of the umbilical cord [f2]. Some defects can be operated on in the womb, such as spina bifida, an open spine [f6]. This can help the child to move and walk better [f8]. But it can start labour too early, so it needs a good reason [f5,f9].",
+  "mbbs": "Fetal anaemia, for example from maternal antibodies, is treated by transfusion into the umbilical vein under ultrasound [f2]. Medicines for infection, arrhythmia or thyroid problems are usually given to the mother and cross the placenta [f3]. Sometimes they are injected into the fetus or the umbilical vein [f4]. Surgery carries risks for mother, infant and later pregnancies, so only trained centres do it, when no reasonable alternative exists [f5]. Open surgery, at 18 to 30 weeks, opens the uterus to repair neural tube defects, heart defects or diaphragmatic hernia [f6]. Fetoscopic surgery uses small incisions, for example to place shunts or release amniotic bands [f7]. Repair of neural tube defects reduced shunt dependence and improved motor skills [f8]. Preterm labour is the main risk [f9]. Before 18 weeks the fetus has no immune response, so transplanted stem cells might not be rejected [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Because some conditions can now be treated in the womb, the unborn baby is a patient too.",
+   "cite": "E09.02, E09.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "A baby with anaemia (too few red blood cells) can be given blood before birth. Ultrasound guides a needle into the vein of the umbilical cord.",
+   "cite": "E09.03 · R10 ch6 p103",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "Medicine for an infection, an irregular heartbeat or a thyroid problem is usually given to the mother. It crosses the placenta to the baby.",
+   "cite": "E09.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Sometimes medicine is injected into the baby’s buttock muscle or into the vein of the cord.",
+   "cite": "E09.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "Surgery before birth has risks for the mother, the baby and later pregnancies. So only trained centres do it, and only when there is no other reasonable choice.",
+   "cite": "E09.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "In open surgery, at 18 to 30 weeks of pregnancy, the womb is opened. It is used for spina bifida, heart defects and a hole in the diaphragm.",
+   "cite": "E09.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "In fetoscopic surgery, small cuts are enough, so there are fewer risks. It can drain blocked urine, free the baby from amniotic bands, or treat joined blood vessels in twins.",
+   "cite": "E09.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "After spina bifida was repaired before birth, fewer children needed a shunt, a tube that drains fluid from the brain. They also moved and walked better.",
+   "cite": "E09.03 · R05br",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "The main risk of this surgery is that labour starts too early.",
+   "cite": "E09.03 · R05br",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "Before week 18 of pregnancy, the baby’s immune system does not yet reject foreign cells. So stem cells might be given then; this is still being studied.",
+   "cite": "E09.03",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f11",
+   "text": "In a trial, spina bifida was repaired before week 26 of pregnancy or after birth. A shunt was needed in 40 in 100 children after repair in the womb, and in 82 after repair at birth. Early birth and opening of the womb’s scar were more common after surgery in the womb.",
+   "cite": "· R05br",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Books differ on a hole in the diaphragm. Langman lists repair before birth. Larsen says that trials found no better survival than with repair after birth, which is still the usual treatment.",
+   "cite": "E09.03 · R11 ch6 p187",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "Larsen says that for most operations in the womb it is largely unknown how well they work.",
+   "cite": "· R11 ch6 p188",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Moore says that blood can also be given into the baby’s belly cavity.",
+   "cite": "· R10 ch6 p103",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": []
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Surgery before birth is a cure with no risk.",
+   "right": "It can help, but it can start labour too early, and it has risks for the mother.",
+   "cite": "E09.03 · R05br",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How does a medicine usually reach a baby in the womb?",
+   "options": [
+    "The mother takes it, and it crosses the placenta",
+    "It is put into the fluid around the baby",
+    "It is given through a tube into the baby’s mouth",
+    "It is given through a needle into the baby’s arm"
+   ],
+   "answer": 0,
+   "why": "Many medicines in her blood can pass to the baby.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Spina bifida is repaired in the womb. What should parents expect?",
+   "options": [
+    "A full cure, with no risk",
+    "Some help, with some risk",
+    "A full cure, with some risk",
+    "Some help, with no risk"
+   ],
+   "answer": 1,
+   "why": "Labour may start too early.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A baby in the womb has too few red blood cells. Where can new blood be given?",
+   "options": [
+    "Into a vein of the mother’s arm",
+    "Into the wall of the womb",
+    "Into a vein of the umbilical cord",
+    "Into the fluid around the baby"
+   ],
+   "answer": 2,
+   "why": "From there it flows straight into the baby.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "How is medicine usually given to an unborn baby?",
+   "a": "The mother takes it, and it crosses the placenta [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "How is blood given to an unborn baby with anaemia?",
+   "a": "Through a needle into the vein of the umbilical cord [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "What is the main risk of repairing spina bifida in the womb?",
+   "a": "Labour can start too early [f9]."
+  }
+ ],
+ "shows_up": [
+  "E07.05.02",
+  "E08.08.02",
+  "E18.01.06"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB7 Ch 9 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f13 and f14 are clear. f13 speaks of most operations; q2 and m1 rest on the spina bifida trial and still hold. f14 gives a second route for blood; no q3 option names the belly cavity, so q3 keeps one right answer, and r2 is still right. Opened: Larsen p188, Moore p103 (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb7: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "f13: opened Larsen p187 and p188: efficacy of most of the other fetal operations largely unknown. f14: opened Moore p103: transfusion into the fetal peritoneal cavity. Langman p143 names only the umbilical vein and makes no general statement on efficacy (it gives results for spina bifida repair only). Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 1 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, at 360x640 and 125 % text: MBBS page whole in light, all three questions asked and answered in light and dark. Not opened: MBBS page in dark, General page. Read all the card's text: no picture or 3D view on the card, no text that leans on one, no colour-only cue. 'Red blood cells' is a name, not a cue. report.txt lists no audit, overflow or script fault. Keyboard walk covers question 1 only: each option takes focus, no missing outline; the others are the same button type. Not checked: a live screen reader, contrast by measurement, other screen sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch09-birth-defects-prenatal-dx.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass, with suggested fixes",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB7 Ch 9 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB7 Ch 9 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB7 Ch 9 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f13, f14: rest on Larsen or Moore alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 1 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

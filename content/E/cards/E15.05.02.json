@@ -1,0 +1,370 @@
+{
+ "spec": 1,
+ "id": "E15.05.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "Biliary atresia and duct variants",
+ "tier": "C",
+ "objective": {
+  "verb": "distinguish",
+  "text": "Distinguish biliary atresia from common variants of the bile ducts and gallbladder."
+ },
+ "body": {
+  "general": "How does bile, the green fluid that the liver makes, reach the gut? Small tubes, the bile ducts, carry it to the first part of the small bowel, the duodenum [f1]. In biliary atresia, the ducts outside the liver are blocked [f2]. The liver still makes bile, but the bile cannot flow to the gut [f1,f2]. Some people have an extra duct from the liver, an accessory hepatic duct [f6]. Others have two gallbladders, the pouches that store bile [f7]. Both usually cause no symptoms [f6,f7].",
+  "mbbs": "The liver makes bile from about week 12 after fertilization, and the bile ducts carry it to the duodenum [f1]. In extrahepatic biliary atresia, the bile ducts outside the liver are blocked [f2]. Langman gives a rate of about 1 in 15,000 live births [f4]. Rarely, the ducts inside the liver are closed or underdeveloped: intrahepatic biliary duct atresia and hypoplasia [f5]. Accessory hepatic ducts are extra ducts from the liver and usually cause no symptoms [f6]. A double gallbladder usually causes none either [f7]. Small differences in the lobes of the liver are common [f8]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The liver starts to make bile at about week 12 after fertilization. The bile ducts carry it to the duodenum.",
+   "cite": "E15.04 · R10 ch11 p217",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: bile enters the duodenum after week 13"
+  },
+  {
+   "id": "f2",
+   "text": "In extrahepatic biliary atresia, the bile ducts outside the liver are blocked.",
+   "cite": "E15.05 CC · R10 ch11 p218",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: in most cases at or above the porta hepatis, where the ducts leave the liver"
+  },
+  {
+   "id": "f3",
+   "text": "Moore says that in biliary atresia the skin turns yellow (jaundice) soon after birth. The stools are pale and the urine is dark.",
+   "cite": "· R10 ch11 p218",
+   "mark": null,
+   "where": "more"
+  },
+  {
+   "id": "f4",
+   "text": "Langman puts extrahepatic biliary atresia at about 1 in 15,000 live births. A register in Texas found nearly the same rate.",
+   "cite": "E15.05 CC · R05gx",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gx: 0.65 per 10,000 live births in Texas, about 1 in 15,400. Rates differ between books and countries (f10, f14)"
+  },
+  {
+   "id": "f5",
+   "text": "Rarely, the bile ducts inside the liver are closed or underdeveloped (intrahepatic biliary duct atresia and hypoplasia).",
+   "cite": "E15.05 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman only"
+  },
+  {
+   "id": "f6",
+   "text": "An accessory hepatic duct is an extra duct from the liver. It usually causes no symptoms.",
+   "cite": "E15.05 CC · R10 ch11 p218",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: the extra duct, not the symptoms; surgeons need to know of it (f11)"
+  },
+  {
+   "id": "f7",
+   "text": "The gallbladder can be double. This usually causes no symptoms.",
+   "cite": "E15.05 CC",
+   "mark": "✔",
+   "where": "main",
+   "note": "Langman only"
+  },
+  {
+   "id": "f8",
+   "text": "Small differences in the lobes of the liver are common.",
+   "cite": "E15.05 CC · R10 ch11 p218",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "Books differ on the cause of biliary atresia. Langman: ducts that are solid for a time do not reopen. Moore: this may not be true; it could be faulty remodelling near the liver, an infection or an immune reaction late in fetal life.",
+   "cite": "E15.05 CC · R10 ch11 p218",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on how common biliary atresia is. Langman: 1 in 15,000 live births. Moore: 1 in 5,000 to 20,000.",
+   "cite": "E15.05 CC · R10 ch11 p218",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books stress different points on accessory hepatic ducts. Langman: common and usually silent, but they matter when there is disease. Moore: in about 5 % of people, and surgeons must know of them.",
+   "cite": "E15.05 CC · R10 ch11 p218",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f12",
+   "text": "Langman adds that infections before birth may cause the form inside the liver.",
+   "cite": "E15.05 CC",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f13",
+   "text": "In Texas, biliary atresia was found in 0.65 per 10,000 live births. It was more common in girls and in babies born early.",
+   "cite": "· R05gx",
+   "mark": "✚",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "In Taiwan, biliary atresia was found in 1.46 per 10,000 live births, among the highest rates reported.",
+   "cite": "· R05gy",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.atresia"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "In biliary atresia, the liver makes no bile.",
+   "right": "The liver makes bile. The bile ducts outside the liver are blocked.",
+   "cite": "E15.04, E15.05 CC · R10 ch11 p217, R10 ch11 p218",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In biliary atresia, why does bile not reach the gut?",
+   "options": [
+    "The liver makes no bile",
+    "The gallbladder keeps it all",
+    "The bile ducts are blocked",
+    "The ducts lead to the pancreas"
+   ],
+   "answer": 2,
+   "why": "Atresia means that a passage is closed. The liver does make bile.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A person has two gallbladders. What does this usually cause?",
+   "options": [
+    "Bile cannot leave the liver",
+    "No symptoms",
+    "A blocked duodenum",
+    "A liver that stays too small"
+   ],
+   "answer": 1,
+   "why": "The gallbladder is double, but bile can still flow.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What is an accessory hepatic duct?",
+   "options": [
+    "A bile duct that is blocked",
+    "The main duct of the pancreas",
+    "A duct from the spleen",
+    "An extra duct from the liver"
+   ],
+   "answer": 3,
+   "why": "Accessory means extra, and hepatic means of the liver.",
+   "tests": "objective"
+  }
+ ],
+ "remember": [
+  {
+   "id": "r1",
+   "q": "In biliary atresia, what is blocked?",
+   "a": "The bile ducts outside the liver [f2]."
+  },
+  {
+   "id": "r2",
+   "q": "In biliary atresia, does the liver make bile?",
+   "a": "Yes. The blocked ducts keep it from reaching the gut [f1,f2]."
+  },
+  {
+   "id": "r3",
+   "q": "What does a double gallbladder usually cause?",
+   "a": "No symptoms [f7]."
+  },
+  {
+   "id": "r4",
+   "q": "What is an accessory hepatic duct, and what does it usually cause?",
+   "a": "An extra duct from the liver. It usually causes no symptoms [f6]."
+  }
+ ],
+ "shows_up": [
+  "E14.01.02",
+  "E15.04.04",
+  "E15.04.05"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 3",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB10BK changed lines G-Sci reviewer agent",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2. Checked against the pages of the three books; papers as PubMed abstracts only. Pass. Changed lines after the owner’s CB10BK answer read by a further new reviewer. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB10BK changed lines G-Learn reviewer agent",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second, new reviewer read the changed lines in round 2. Pass. Changed lines after the owner’s CB10BK answer read by a further new reviewer. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 4 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "360x640, 125 % text, from screenshots. Looked at MBBS light (all folds open) and all questions asked and answered in dark. Not looked at by eye: General, MBBS dark and the questions in the other theme; those rest on report.txt. Whole text read. No scene or picture in this card and no \"see the picture\", so no text alternative is missing. No colour-only cue in the text; answers show tick or cross plus words. All Checks are mcq = buttons; report.txt walks the first one by keyboard with a visible outline (the later ones use the same buttons). report.txt has no layout, sideways or script fault in either theme. Nothing cut or overlapping, contrast readable by eye (not measured). \"Skin turns yellow\" (f3) and \"green fluid\" are facts, with the word jaundice / bile given, not cues. Not tested: live device, screen reader, Research view, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §2–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after round 1",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 3"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 3 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 3 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "owner answers CB10BK (A) and CB9ONE: a line that rests on Moore or Larsen alone moved to More, book named, no mark",
+   "by": "Lead scientist · Bio · Content · CB10 Ch 16 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass (changed lines)",
+   "by": "Research librarian · CB10BK changed lines G-Sci reviewer agent"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass (changed lines)",
+   "by": "Learning designer · CB10BK changed lines G-Learn reviewer agent"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 4 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

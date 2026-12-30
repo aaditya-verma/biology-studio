@@ -103,7 +103,7 @@ const CONFIG={
     deckDays:[1,3,7],                         // Remember deck spacing in days: step 0 → +1 d, 1 → +3 d, 2+ → +7 d (master plan §9 lists 21/60 later)
     deckSession:20,                           // most prompts in one deck session
     readMs:1500,                              // a card counts as Read after it has been open this long
-    groups:['E00','E01','E05','E06','E07','E08','E13'],   // EDIT: card list order (chapters with cards)
+    groups:['E00','E01','E05','E06','E07','E08','E09','E13','E14','E15'],   // EDIT: card list order (chapters with cards)
     // EDIT (L2, D-070; docs/lesson-spec.md): the chapter path — one lesson per chapter in content/<book>/lessons/<ch>.json, in this order
     lessons:['E00','E05','E06','E07','E08'],
     lessonDir:'content/E/lessons/',

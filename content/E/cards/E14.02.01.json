@@ -1,0 +1,328 @@
+{
+ "spec": 1,
+ "id": "E14.02.01",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the voice box is built and wired",
+ "tier": "B",
+ "objective": {
+  "verb": "relate",
+  "text": "Relate each part of the larynx to the tissue and arch nerve it comes from."
+ },
+ "body": {
+  "general": "Why do two nerves serve your voice box? The larynx (voice box) is lined by endoderm, the embryo’s inner layer, like the rest of the airway [f1]. Its cartilages and muscles come from pharyngeal arches 4 and 6, two bars of tissue in the early neck [f2]. Each arch has its own branch of the vagus, a cranial nerve: one that leaves the brain directly [f4]. Arch 4 has the superior laryngeal nerve; arch 6 has the recurrent laryngeal nerve [f4].",
+  "mbbs": "The larynx is lined by endoderm [f1]. Its cartilages and muscles come from mesenchyme of pharyngeal arches 4 and 6 [f2]. The main cartilages are the thyroid, cricoid and arytenoids [f3]. The vagus nerve (cranial nerve X) supplies all laryngeal muscles through its branches [f4]. The superior laryngeal nerve supplies arch 4 derivatives; the recurrent laryngeal nerve supplies arch 6 derivatives [f4]. As the mesenchyme grows, the laryngeal opening changes from a slit to a T-shape [f5]. It gains its adult shape when the cartilages form [f5]. The larynx is sealed for a while, then reopens; two side pockets become the ventricles [f6]. Folds beside the ventricles become the false and true vocal cords [f7]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Endoderm lines the larynx, like the rest of the airway.",
+   "cite": "E14.01, E14.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f2",
+   "text": "The cartilages and muscles of the larynx come from mesenchyme of pharyngeal arches 4 and 6.",
+   "cite": "E14.02 · R10 ch10 p198",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05fj (human) has them arise from surrounding mesoderm but gives no arch numbers in its abstract"
+  },
+  {
+   "id": "f3",
+   "text": "These two arches form the thyroid, cricoid and arytenoid cartilages.",
+   "cite": "E14.02 · R10 ch9 p160",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Branches of the vagus supply all laryngeal muscles: the superior laryngeal nerve for arch 4, the recurrent laryngeal nerve for arch 6.",
+   "cite": "E14.02 · R11 ch16 p555",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "As the mesenchyme around it grows, the laryngeal opening changes from a slit to a T-shape. It gains its adult shape when the cartilages form.",
+   "cite": "E14.02",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The larynx is sealed for a while, then reopens; two side pockets become the ventricles.",
+   "cite": "E14.02 · R05fj",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-072",
+   "note": "D-072 (e), option 2 (owner, 14 Dec 2026): no cause on the card; both accounts in More"
+  },
+  {
+   "id": "f7",
+   "text": "Folds beside the ventricles become the false and true vocal cords.",
+   "cite": "E14.02 · R10 ch10 p196",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "⚑ The book's account (D-072): lining cells multiply and block the larynx for a while. When it reopens, the ventricles are left. Moore says the same, with reopening by week 10 after fertilization.",
+   "cite": "E14.02 · R10 ch10 p196",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f9",
+   "text": "⚑ Newer evidence (D-072), human study: surrounding mesoderm squeezes the larynx shut. The ventricles arise from an early pouch of the larynx, the laryngeal cecum.",
+   "cite": "E14.02 · R05fj",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-072"
+  },
+  {
+   "id": "f10",
+   "text": "Books differ on where the cells start. Moore and Larsen have neural crest cells for the cartilages. Langman’s head and neck chapter has lateral plate mesoderm for the arytenoids and cricoid. Larsen has the muscle cells come from occipital somites.",
+   "cite": "E17.00 · R10 ch10 p196, R11 ch16 p555",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f11",
+   "text": "Books differ on the nerve of arch 4. Langman and Larsen give only the superior laryngeal nerve. Moore adds the recurrent laryngeal nerve.",
+   "cite": "E14.02 · R11 ch16 p555, R10 ch9 p161",
+   "mark": "✔",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.cranial-nerves-cns"
+  ],
+  "known": [
+   "E.t.pharyngeal-arches",
+   "E.t.endoderm",
+   "E.t.mesenchyme"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The whole larynx comes from the endoderm of the lung bud.",
+   "right": "Only its lining is endoderm. Its cartilages and muscles come from pharyngeal arches 4 and 6.",
+   "cite": "E14.02",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where do the muscles of the larynx come from?",
+   "options": [
+    "The endoderm of the lung bud",
+    "The ectoderm of the neck",
+    "Pharyngeal arches 4 and 6",
+    "The septum transversum"
+   ],
+   "answer": 2,
+   "why": "Arches 4 and 6 build both the muscles and the cartilages. Each arch brings its own nerve.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which nerve belongs to pharyngeal arch 6?",
+   "options": [
+    "The phrenic nerve",
+    "The recurrent laryngeal nerve",
+    "The facial nerve",
+    "The glossopharyngeal nerve"
+   ],
+   "answer": 1,
+   "why": "Arch 6 has the recurrent laryngeal nerve and arch 4 the superior laryngeal nerve. Both are vagus branches.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which part of the larynx comes from endoderm?",
+   "options": [
+    "The cartilages",
+    "The muscles",
+    "The branches of the vagus",
+    "The inner lining"
+   ],
+   "answer": 3,
+   "why": "Endoderm makes the lining, here as in the rest of the airway.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "Arches 4 and 6 become the cartilages and muscles of the larynx, still supplied by branches of the vagus [f2,f4].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which germ layer lines the larynx (voice box)?",
+   "a": "Endoderm [f1]."
+  },
+  {
+   "id": "r2",
+   "q": "Which pharyngeal arches build the cartilages and muscles of the larynx?",
+   "a": "Arches 4 and 6 [f2]."
+  },
+  {
+   "id": "r3",
+   "q": "Which nerve goes with pharyngeal arch 4, and which with arch 6?",
+   "a": "Arch 4: the superior laryngeal nerve. Arch 6: the recurrent laryngeal nerve [f4]."
+  }
+ ],
+ "shows_up": [
+  "E17.01.01",
+  "E17.01.02"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB8 Ch 14 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB8 Ch 14 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts, two (R05ff, R05fq) also searched in full text. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB8 Ch 14 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 2 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Whole-page MBBS shot in light, folds open; every question asked and answered, light and dark (360x640, 125 %; the fixed header or floating bar covers a strip in some shots). report.txt: no layout, overflow or script line for this card; keyboard walk of question 1 reaches every option button with a visible focus outline. Order of options, tick, cross, dashed or solid border and the words Right / Not quite carry the answer, not colour alone. All fields of the card JSON read: no picture on the card and no text that needs one; no colour cue. Opened fact boxes behind the small numbers were not in the shots. Not looked at: General level shots and the MBBS page in dark (audit lines only), Research view, other screen sizes, a real screen reader."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch14-respiratory.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB8 Ch 14 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB8 Ch 14 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB8 Ch 14 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 2 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

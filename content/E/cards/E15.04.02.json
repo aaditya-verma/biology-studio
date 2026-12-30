@@ -1,0 +1,397 @@
+{
+ "spec": 1,
+ "id": "E15.04.02",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "The stomach turns and tilts",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how growth and turning bring the stomach to its adult position."
+ },
+ "body": {
+  "general": "Why does a nerve from your left side end up on the front of your stomach? In week 4 after fertilization, the stomach is a small spindle-shaped swelling of the foregut [f1]. Its back wall grows faster than its front wall and becomes the long outer curve, the greater curvature [f2]. The stomach turns 90° on its long axis, then tilts, so its outlet ends up right and higher [f3]. This quarter turn brings the left side to the front [f5]. The nerve on that side, the left vagus, comes with it [f6].",
+  "mbbs": "The stomach appears in week 4 after fertilization as a spindle-shaped widening of the foregut [f1]. Its back wall grows faster than its front wall, which makes the greater and lesser curvatures [f2]. At first, the inlet and outlet both lie in the midline [f7]. The stomach turns 90° on its long axis, then tilts, so its outlet ends up right and higher [f3]. The turn is clockwise, seen from above [f4]. The left side now faces forwards and the right side backwards [f5]. So the left vagus supplies the front wall and the right vagus the back wall [f6]. In the end the pylorus (outlet) lies to the right and higher than before, and the cardia (inlet) to the left and slightly lower [f8]. The long axis then runs from upper left to lower right [f9]. The turn also pulls the dorsal mesentery to the left, which opens a space behind the stomach [f10]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The stomach starts in week 4 after fertilization as a spindle-shaped widening of the foregut.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p445",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05gf: a local widening after CS13, so about the end of week 4 or later"
+  },
+  {
+   "id": "f2",
+   "text": "The stomach's back wall outgrows its front wall. This makes the greater curvature (from the back) and the lesser curvature (from the front).",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p445",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The stomach turns 90° on its long axis, then tilts, so its outlet ends up right and higher.",
+   "cite": "E15.04 · R10 ch11 p211",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f4",
+   "text": "The 90° turn is clockwise, seen from above.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p446",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The turn brings the left side of the stomach to the front and the right side to the back.",
+   "cite": "E15.04 · R10 ch11 p211",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "The left vagus nerve therefore supplies the front wall of the stomach, and the right vagus the back wall.",
+   "cite": "E15.04 · R10 ch11 p211",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f7",
+   "text": "Before the turn, the upper and lower ends of the stomach lie in the midline.",
+   "cite": "E15.04 · R10 ch11 p211",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The outlet end (pylorus) moves right and up. The inlet end (cardia) moves left and slightly down.",
+   "cite": "E15.04 · R10 ch11 p211",
+   "mark": "✔",
+   "where": "main",
+   "note": "R05gf disagrees: see f12"
+  },
+  {
+   "id": "f9",
+   "text": "In its final position, the long axis of the stomach runs from upper left to lower right.",
+   "cite": "E15.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f10",
+   "text": "The turn pulls the dorsal mesogastrium (the dorsal mesentery of the stomach) to the left and opens a space behind the stomach.",
+   "cite": "E15.04 · R11 ch14 p445",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: the turn enlarges a space that clefts have already made"
+  },
+  {
+   "id": "f11",
+   "text": "⚑ Langman describes the second movement as a turn around an axis that runs from front to back.",
+   "cite": "E15.04",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f12",
+   "text": "⚑ MRI of 377 human embryos found that the line from inlet to outlet turns around a side-to-side axis instead. Both ends stayed close to the midline, and the greater curvature moved left and down.",
+   "cite": "E15.04 · R05gf",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f13",
+   "text": "Books differ on when the stomach turns. Langman has the turn under way in week 5. Moore describes a slow turn while the stomach grows. Larsen has weeks 7 and 8 in its text and weeks 6 and 7 in its summary. Weeks are after fertilization.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p435, R11 ch14 p445",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f14",
+   "text": "Books differ on why it turns. Moore names growth of the stomach wall, its mesentery and nearby organs. Larsen points to thinning on the right of the dorsal mesogastrium.",
+   "cite": "E15.04 · R10 ch11 p211, R11 ch14 p445",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f15",
+   "text": "Larsen says that the two vagus nerves mix on the way, so each trunk on the stomach holds some fibres from both sides.",
+   "cite": "· R11 ch14 p445",
+   "mark": null,
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [],
+  "known": [
+   "E.t.foregut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "The left vagus nerve stays on the stomach's left side.",
+   "right": "The 90° turn brings the left side, and the left vagus nerve, to the front.",
+   "cite": "E15.04 · R10 ch11 p211",
+   "mark": "✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Where does the left vagus nerve end up on the stomach?",
+   "options": [
+    "On the left side",
+    "On the front",
+    "On the back",
+    "On the underside"
+   ],
+   "answer": 1,
+   "why": "The stomach turns on its long axis. Its left side, with the left vagus nerve, comes to face forwards.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "How far does the stomach turn on its long axis?",
+   "options": [
+    "45°",
+    "180°",
+    "270°",
+    "90°"
+   ],
+   "answer": 3,
+   "why": "A quarter turn, 90°, brings the left side to the front.",
+   "tests": "objective"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What makes the greater curvature of the stomach?",
+   "options": [
+    "The back wall grows faster than the front wall",
+    "The front wall grows faster than the back wall",
+    "Food stretches the front wall",
+    "The stomach folds in half"
+   ],
+   "answer": 0,
+   "why": "The faster-growing back wall becomes the long curve. The front wall becomes the short one.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "After its turn, the stomach tilts. Which way does the tilt move its outlet?",
+   "options": [
+    "Down and to the left",
+    "Up and to the left",
+    "Up and to the right",
+    "Down and to the right"
+   ],
+   "answer": 2,
+   "why": "The outlet moves up and to the right, while the inlet moves slightly down and to the left.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "This becomes the adult stomach, with the left vagus nerve on its front [f6]. The outlet has moved up, but it still lies lower than the inlet [f8,f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "How far does the stomach turn on its long axis?",
+   "a": "90°, a quarter turn [f3]."
+  },
+  {
+   "id": "r2",
+   "q": "Which wall of the stomach does the left vagus nerve supply, and why?",
+   "a": "The front wall: the turn brings the left side forwards [f5,f6]."
+  },
+  {
+   "id": "r3",
+   "q": "How does the greater curvature of the stomach form?",
+   "a": "The back wall grows faster than the front wall [f2]."
+  },
+  {
+   "id": "r4",
+   "q": "After the stomach turns and tilts, where is its outlet?",
+   "a": "To the right and higher than before [f3]."
+  }
+ ],
+ "shows_up": [
+  "E15.04.03",
+  "E15.04.04",
+  "E15.04.07"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "K2 G-Learn reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "f15 is clear. Mixed fibres do not change which trunk lies in front, so q1, m1 and r2 still hold. Opened: Larsen p445 (pdf 528) (OCR text), to see that the line says what the page says; full accuracy is left to G-Sci. Read the whole card; counted words (both bodies within budget, no sentence over 25 words); no body, adult, clinical or Remember line cites a More fact. Diff against handoff/cb9: only the logged line(s) changed, so objective, terms, Checks, misconceptions and shows_up rest partly on the earlier G-Learn pass. Not checked: other cites, whether known terms are taught earlier, the app view."
+  },
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "K2 G-Sci reviewer A (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok"
+   },
+   "notes": "f15: opened Larsen p445 (pdf 528): the left and right vagal plexuses mix to some degree and each trunk holds fibres from both. Langman p235 has left to front and right to back, nothing on mixing. Read the whole card against the changed line. All other text is identical to the handoff draft (compared by script), so those lines rest on the earlier G-Sci pass; I did not reopen their pages or the primary papers. Books read as OCR text."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 % (b3): the whole MBBS page with every fold open in light, q1 and q2 asked and answered in light, q3 and q4 in dark. Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. The MRI and week lines in More and the two-line q3 options wrap and stay whole; directions are in words, with the viewpoint given (seen from above). report.txt: no layout issue, no sideways overflow, no script error in light or dark, both levels; Tab walks the 4 options with a visible outline. Did not look at: the General page, the dark MBBS page. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci fail: fix lines",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "f15: rests on Moore or Larsen alone, so no mark, no Langman section, book named first (D-174). Earlier results cleared (G-Sci pass, G-Learn pass); fresh reviewers needed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Learn pass, written into the card by the reviewer",
+   "by": "Learning designer · K2 G-Learn reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci pass, written into the card by the reviewer",
+   "by": "Research librarian · K2 G-Sci reviewer A (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}

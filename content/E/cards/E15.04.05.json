@@ -1,0 +1,416 @@
+{
+ "spec": 1,
+ "id": "E15.04.05",
+ "version": 1,
+ "book": "E",
+ "status": "reviewed",
+ "title": "How the liver and gallbladder start",
+ "tier": "A",
+ "objective": {
+  "verb": "explain",
+  "text": "Explain how the liver and the gallbladder form."
+ },
+ "body": {
+  "general": "Where does your largest inner organ come from? The liver bud appears early in week 4 (about day 24–26 after fertilization) [f1]. It grows from endoderm, the inner germ layer, which lines the foregut [f2]. It pushes into the septum transversum, a plate of mesoderm, the middle layer [f3]. The bud forms the liver cells, or parenchyma: the working tissue [f4]. The plate gives the connective tissue [f5]. The bud's stalk becomes the bile duct, and a small outgrowth of it forms the gallbladder [f8,f9]. Before birth, the liver also makes blood cells [f10].",
+  "mbbs": "The liver bud appears early in week 4 (about day 24–26 after fertilization) [f1]. It is an outgrowth of the endoderm at the end of the foregut [f2]. Its cells grow into the septum transversum, a mesoderm plate between the heart cavity and the yolk stalk [f3]. Endoderm forms the liver cells (parenchyma) and the lining of the bile ducts [f4]. The septum forms the connective tissue [f5]. Cords of liver cells grow among the umbilical and vitelline veins, which turn into the hepatic sinusoids [f6,f7]. The link between bud and gut narrows into the bile duct [f8]. A small outgrowth forms the gallbladder and cystic duct [f9]. The fetal liver makes blood cells, one reason why it is about 10 % of body weight in week 10 after fertilization [f10,f11]. Liver cells make bile from about week 12 [f12]."
+ },
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The liver bud appears early in week 4 (about day 24–26 after fertilization).",
+   "cite": "E15.04 · R05ak, R05gh, R10 ch11 p217",
+   "mark": "⚑",
+   "where": "main",
+   "decision": "D-074"
+  },
+  {
+   "id": "f2",
+   "text": "The liver bud is an outgrowth of endoderm at the end of the foregut.",
+   "cite": "E15.04, E15.09 · R10 ch11 p217",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f3",
+   "text": "The liver bud grows into the septum transversum, a plate of mesoderm between the pericardial cavity and the yolk stalk.",
+   "cite": "E15.04 · R05gh, R10 ch11 p217, R11 ch14 p446",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f4",
+   "text": "Endoderm of the liver bud forms the liver cells (parenchyma) and the lining of the bile ducts.",
+   "cite": "E15.04, E15.09 · R10 ch11 p217, R11 ch14 p439",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f5",
+   "text": "The septum transversum forms the connective tissue of the liver.",
+   "cite": "E15.04 · R05ak, R10 ch11 p217, R11 ch14 p446",
+   "mark": "✔✔",
+   "where": "main"
+  },
+  {
+   "id": "f6",
+   "text": "Cords of liver cells grow among the vitelline and umbilical veins.",
+   "cite": "E15.04 · R05gh",
+   "mark": "✔✔",
+   "where": "main",
+   "note": "R05gh: the bud engulfs the vitelline veins at CS13 and the umbilical veins at CS14"
+  },
+  {
+   "id": "f7",
+   "text": "These veins form the hepatic sinusoids, the small blood channels of the liver.",
+   "cite": "E15.04",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f8",
+   "text": "The link between the liver bud and the duodenum narrows and becomes the bile duct.",
+   "cite": "E15.04 · R10 ch11 p217",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f9",
+   "text": "A small outgrowth of the bile duct forms the gallbladder and the cystic duct.",
+   "cite": "E15.04",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore and Larsen place this outgrowth elsewhere (f16)"
+  },
+  {
+   "id": "f10",
+   "text": "Before birth the liver makes blood cells. This slows in the last two months before birth.",
+   "cite": "E15.04 · R10 ch11 p217, R11 ch14 p448",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore and Larsen: the blood-making only, not the last two months"
+  },
+  {
+   "id": "f11",
+   "text": "In week 10 after fertilization the liver is about 10 % of body weight, partly because it makes blood cells.",
+   "cite": "E15.04 · R10 ch11 p217",
+   "mark": "✔",
+   "where": "main",
+   "note": "Moore: about 10 % by week 9"
+  },
+  {
+   "id": "f12",
+   "text": "Liver cells start to make bile at about week 12 after fertilization.",
+   "cite": "E15.04 · R10 ch11 p217",
+   "mark": "✔",
+   "where": "main"
+  },
+  {
+   "id": "f13",
+   "text": "⚑ Langman's text puts the liver bud in the middle of week 3. Its own figure shows the bud at about 25 days.",
+   "cite": "E15.04",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f14",
+   "text": "⚑ Studies of staged embryos put the bud at CS11 and show it already spreading into the septum at CS12. That is about week 4 after fertilization.",
+   "cite": "E15.04 · R05ak, R05gh",
+   "mark": "⚑",
+   "where": "more",
+   "decision": "D-074"
+  },
+  {
+   "id": "f15",
+   "text": "Langman gives the blood-forming cells two origins. The gut chapter has septum mesoderm; Ch 6 has cells from around the aorta that settle in the liver. Moore has the first. Larsen has cells that move in from the yolk sac and the aorta region.",
+   "cite": "E15.04, E06.02 · R10 ch11 p217, R11 ch14 p448",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f16",
+   "text": "Books differ on where the gallbladder starts. Langman: on the bile duct. Moore: in the lower part of the liver bud. Larsen: as a separate bud of the duodenum.",
+   "cite": "E15.04 · R10 ch11 p217, R11 ch14 p448",
+   "mark": "✔",
+   "where": "more"
+  },
+  {
+   "id": "f17",
+   "text": "In human embryos, the vitelline and umbilical veins could still be traced inside the liver for a time. They were not broken up on a large scale.",
+   "cite": "· R05gh",
+   "mark": "✚",
+   "where": "more"
+  }
+ ],
+ "terms": {
+  "new": [
+   "E.t.parenchyma",
+   "E.t.septum-transversum"
+  ],
+  "known": [
+   "E.t.ventral-mesentery",
+   "E.t.mesentery",
+   "E.t.lesser-omentum",
+   "E.t.falciform-ligament",
+   "E.t.foregut"
+  ]
+ },
+ "misconceptions": [
+  {
+   "id": "m1",
+   "wrong": "Liver cells come from the mesoderm of the septum transversum.",
+   "right": "Liver cells come from the endoderm of the foregut. The septum gives the connective tissue.",
+   "cite": "E15.04, E15.09 · R05ak, R10 ch11 p217",
+   "mark": "✔✔"
+  }
+ ],
+ "checks": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which tissue does the liver bud grow into?",
+   "options": [
+    "The septum transversum",
+    "The dorsal mesentery",
+    "The wall of the yolk sac",
+    "The wall of the heart"
+   ],
+   "answer": 0,
+   "why": "The septum transversum is the plate of mesoderm between the heart cavity and the yolk stalk.",
+   "tests": "objective"
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What do the liver cells come from?",
+   "options": [
+    "Mesoderm of the septum transversum",
+    "Endoderm that lines the gut",
+    "Ectoderm of the body wall",
+    "Mesoderm of the heart"
+   ],
+   "answer": 1,
+   "why": "The liver bud grows out of the gut lining. The septum transversum gives the connective tissue.",
+   "tests": "objective",
+   "refutes": "m1"
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What does the stalk between the liver bud and the gut become?",
+   "options": [
+    "The umbilical vein",
+    "The falciform ligament",
+    "The portal vein",
+    "The bile duct"
+   ],
+   "answer": 3,
+   "why": "The stalk narrows into the bile duct, which still opens into the gut.",
+   "tests": "objective"
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Which part of the gut tube do the liver and the gallbladder both come from?",
+   "options": [
+    "The midgut",
+    "The hindgut",
+    "The foregut",
+    "The pharynx"
+   ],
+   "answer": 2,
+   "why": "They start as outgrowths near the end of the foregut, just below the stomach.",
+   "tests": "objective"
+  }
+ ],
+ "adult": "This becomes the adult liver, with its bile duct and gallbladder [f4,f8,f9].",
+ "remember": [
+  {
+   "id": "r1",
+   "q": "Which germ layer forms the liver cells?",
+   "a": "Endoderm, from the foregut [f2,f4]."
+  },
+  {
+   "id": "r2",
+   "q": "What does the septum transversum give to the liver?",
+   "a": "Its connective tissue [f5]."
+  },
+  {
+   "id": "r3",
+   "q": "What does the stalk of the liver bud become?",
+   "a": "The bile duct [f8]."
+  },
+  {
+   "id": "r4",
+   "q": "Which cells does the liver make for the body before birth?",
+   "a": "Blood cells [f10]."
+  },
+  {
+   "id": "r5",
+   "q": "Which part of the gut tube do the liver and gallbladder come from?",
+   "a": "The foregut [f2,f8,f9]."
+  }
+ ],
+ "shows_up": [
+  "E15.05.01",
+  "E15.05.02",
+  "E13.08.04",
+  "E15.06.01"
+ ],
+ "made": {
+  "by": "Aaditya",
+  "role": "Lead scientist",
+  "agent": "Bio · Content · CB9 Ch 15 cards, chat 1",
+  "date": "26 Dec 2026"
+ },
+ "review": {
+  "G-Sci": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Research librarian",
+   "agent": "CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "cited": true,
+    "sections": true,
+    "accuracy": true,
+    "flags": true,
+    "plus": true,
+    "noapprox": true
+   },
+   "lines": {
+    "body.general.1": "ok",
+    "body.general.2": "ok",
+    "body.general.3": "ok",
+    "body.general.4": "ok",
+    "body.general.5": "ok",
+    "body.general.6": "ok",
+    "body.general.7": "ok",
+    "body.general.8": "ok",
+    "body.mbbs.1": "ok",
+    "body.mbbs.2": "ok",
+    "body.mbbs.3": "ok",
+    "body.mbbs.4": "ok",
+    "body.mbbs.5": "ok",
+    "body.mbbs.6": "ok",
+    "body.mbbs.7": "ok",
+    "body.mbbs.8": "ok",
+    "body.mbbs.9": "ok",
+    "body.mbbs.10": "ok",
+    "f1": "ok",
+    "f2": "ok",
+    "f3": "ok",
+    "f4": "ok",
+    "f5": "ok",
+    "f6": "ok",
+    "f7": "ok",
+    "f8": "ok",
+    "f9": "ok",
+    "f10": "ok",
+    "f11": "ok",
+    "f12": "ok",
+    "f13": "ok",
+    "f14": "ok",
+    "f15": "ok",
+    "f16": "ok",
+    "f17": "ok",
+    "m1": "ok",
+    "adult": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok"
+   },
+   "notes": "Read whole in round 1 against the pages of the three books; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Primary papers read as PubMed abstracts only. Pass."
+  },
+  "G-Learn": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "Learning designer",
+   "agent": "CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)",
+   "date": "26 Dec 2026",
+   "checklist": {
+    "objective": true,
+    "checks": true,
+    "refutes": true,
+    "terms": true,
+    "budget": true,
+    "adult": true
+   },
+   "lines": {
+    "obj": "ok",
+    "terms": "ok",
+    "q1": "ok",
+    "q2": "ok",
+    "q3": "ok",
+    "q4": "ok",
+    "m1": "ok",
+    "r1": "ok",
+    "r2": "ok",
+    "r3": "ok",
+    "r4": "ok",
+    "r5": "ok",
+    "shows_up": "ok"
+   },
+   "notes": "Read whole in round 1; a second reviewer read the changed lines in round 2 and confirmed the last fixes. Pass."
+  },
+  "G-A11y": {
+   "result": "pass",
+   "by": "Fresh-eyes reviewer",
+   "role": "QA & accessibility",
+   "agent": "K2 G-A11y reviewer 3 (fresh agent)",
+   "date": "30 Dec 2026",
+   "checklist": {
+    "alt": true,
+    "input": true,
+    "colour": true,
+    "text125": true
+   },
+   "lines": {},
+   "notes": "Looked at, 360x640 at 125 %: the whole MBBS page with every fold open in light and dark, the General page in light, and all 4 questions asked and answered in light and dark (b3). Read the whole card text. No 3D, video or picture on this card yet and no question needs one; all 4 checks are mcq buttons with words. No colour word in any text; answers show tick or cross, 'Right' or 'Not quite' and the right answer in words. Long lines wrap: the long 'Mesoderm of the septum transversum' option and the 5 More facts. report.txt: no layout issue, no sideways overflow, no script error; Tab walks the 4 options with a visible outline. Did not look at: the General page in dark. Not tested by hand: screen reader, other sizes."
+  }
+ },
+ "log": [
+  {
+   "date": "26 Dec 2026",
+   "ev": "drafted from research/dossiers/ch15-digestive.md §1–§6 and the cited pages of the three books",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass, small fixes proposed",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn fail: fix lines",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 1)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "fixes applied after rounds 1 and 2",
+   "by": "Lead scientist · Bio · Content · CB9 Ch 15 cards, chat 1"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Sci pass",
+   "by": "Research librarian · CB9 Ch 15 chat 1 G-Sci reviewer agent (round 2)"
+  },
+  {
+   "date": "26 Dec 2026",
+   "ev": "G-Learn pass",
+   "by": "Learning designer · CB9 Ch 15 chat 1 G-Learn reviewer agent (round 2)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-A11y pass, written into the card by the reviewer",
+   "by": "QA & accessibility · K2 G-A11y reviewer 3 (fresh agent)"
+  },
+  {
+   "date": "30 Dec 2026",
+   "ev": "G-Sci, G-Learn and G-A11y pass: status reviewed",
+   "by": "Lead scientist · Bio · Content · K2 cards commit"
+  }
+ ]
+}
