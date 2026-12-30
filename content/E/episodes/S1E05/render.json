@@ -340,19 +340,19 @@
        null
       ],
       [
-       0.773,
+       0.5449,
        "head"
       ],
       [
-       0.8192,
+       0.6142,
        "half"
       ],
       [
-       0.8654,
+       0.6835,
        "tail"
       ],
       [
-       0.9232,
+       0.7643,
        null
       ]
      ],
@@ -852,14 +852,14 @@
        ]
       ],
       [
-       0.7337,
+       0.8004,
        [
         1,
         2
        ]
       ],
       [
-       0.8378,
+       0.8609,
        [
         1,
         2,
@@ -867,7 +867,7 @@
        ]
       ],
       [
-       0.892,
+       0.9215,
        [
         1,
         2,
@@ -882,19 +882,27 @@
        null
       ],
       [
+       0.1261,
+       "tail"
+      ],
+      [
+       0.2538,
+       null
+      ],
+      [
        0.5203,
        "head"
       ],
       [
-       0.6937,
+       0.7604,
        "half"
       ],
       [
-       0.7978,
+       0.8209,
        "back"
       ],
       [
-       0.852,
+       0.8815,
        "tail"
       ],
       [
@@ -1095,6 +1103,14 @@
        null
       ],
       [
+       0.1509,
+       "head"
+      ],
+      [
+       0.22,
+       "half"
+      ],
+      [
        0.2822,
        "head"
       ],
@@ -1150,7 +1166,7 @@
        17
       ]
      ],
-     "outside": "margin",
+     "outside": true,
      "alpha": {
       "epi": 0.1
      },
@@ -1439,7 +1455,7 @@
       "fill": 0.6
      },
      "cam_short": {
-      "fill": 0.36,
+      "fill": 0.3,
       "at": [
        0.5,
        0.565
@@ -1611,7 +1627,7 @@
       "fill": 0.6
      },
      "cam_short": {
-      "fill": 0.36,
+      "fill": 0.3,
       "at": [
        0.5,
        0.565
@@ -1656,7 +1672,7 @@
       "fill": 0.6
      },
      "cam_short": {
-      "fill": 0.36,
+      "fill": 0.3,
       "at": [
        0.5,
        0.565
@@ -1736,7 +1752,7 @@
      "go": {
       "3": [
        0,
-       0.9
+       0.72
       ]
      },
      "marks": [
@@ -1786,7 +1802,7 @@
       "fill": 0.6
      },
      "cam_short": {
-      "fill": 0.36,
+      "fill": 0.3,
       "at": [
        0.5,
        0.565
@@ -1829,7 +1845,7 @@
       "why": "tail frame: the margin runs out of view"
      },
      "cam_short": {
-      "fill": 0.36,
+      "fill": 0.3,
       "at": [
        0.5,
        0.565
@@ -1878,7 +1894,7 @@
       "fill": 0.36,
       "at": [
        0.5,
-       0.565
+       0.545
       ],
       "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
      }
@@ -1984,7 +2000,7 @@
       "fill": 0.36,
       "at": [
        0.5,
-       0.565
+       0.545
       ],
       "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
      }
@@ -1992,56 +2008,6 @@
     {
      "f": [
       0.44,
-      0.72
-     ],
-     "scene": "sc-E00.01.04",
-     "day": 17,
-     "outside": true,
-     "alpha": {
-      "epi": 0.1
-     },
-     "dim": {
-      "meso": 0.82,
-      "endo": 0.8,
-      "hypo": 0.8
-     },
-     "hl": "both",
-     "glow": 0.15,
-     "settled": [
-      1,
-      2,
-      3,
-      4
-     ],
-     "marks": [
-      1,
-      2,
-      3,
-      4
-     ],
-     "cam_lesson": {
-      "az": 180,
-      "el": 70,
-      "fit": "all",
-      "fill": 0.72,
-      "at": [
-       0.5,
-       0.42
-      ],
-      "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
-     },
-     "cam_short": {
-      "fill": 0.36,
-      "at": [
-       0.5,
-       0.565
-      ],
-      "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
-     }
-    },
-    {
-     "f": [
-      0.72,
       1
      ],
      "scene": "sc-E00.01.04",
@@ -2081,10 +2047,13 @@
       "why": "the fit counts the soft margin; the disc itself is about 0.6 of the height"
      },
      "cam_short": {
-      "fill": 0.36,
+      "fill": [
+       0.33,
+       0.36
+      ],
       "at": [
        0.5,
-       0.565
+       0.545
       ],
       "why": "D-119: subject inside the Short band 38-75 %, clear of the top-left block and the captions"
      }
