@@ -1,6 +1,6 @@
 # S1E05 Streak position decides mesoderm type — storyboard + shot list
 
-*(Purpose: what each shot shows, with cameras, labels, tags and new work. Updated: 30 Dec 2026 · Bio · Build · S1E05 scenes (S07 tail cell, day range, cell size, margin in every entry shot, end card stamps). Created: 23 Dec 2026 · Bio · Episode · S1E05 script (S1E05P). Data: `content/E/episodes/S1E05/shots.json`.)*
+*(Purpose: what each shot shows, with cameras, labels, tags and new work. Updated: 31 Dec 2026 · Bio · Build · S1E05 render (lengths in the final voice, end card as rendered). Before: 30 Dec 2026 · Bio · Build · S1E05 scenes (S07 tail cell, day range, cell size, margin in every entry shot, end card stamps). Created: 23 Dec 2026 · Bio · Episode · S1E05 script (S1E05P). Data: `content/E/episodes/S1E05/shots.json`.)*
 
 ## Rules for every shot
 
@@ -38,10 +38,10 @@ The book gives this order but no lengths. Zone borders are ours, with soft ends 
 
 | Idea | Title | Lines | Shots | Length | Pause at | Next question |
 |---|---|---|---|---|---|---|
-| S1E05.G.i01 | Does it matter? | G01–G09 | S01–S07 | 59.3 s | 0:59 | Which gate builds what? |
-| S1E05.G.i02 | Walk the streak | G10–G15 | S08–S12 | 46.6 s | 1:46 | Is there a pattern? |
-| S1E05.G.i03 | Midline to outside | G16–G18 | S13–S14 | 25.0 s | 2:11 | What set them apart? |
-| S1E05.G.i04 | Back to our question | G19–G22 | S15–S18 | 53.4 s | end | — |
+| S1E05.G.i01 | Does it matter? | G01–G09 | S01–S07 | 56.4 s | 0:56 | Which gate builds what? |
+| S1E05.G.i02 | Walk the streak | G10–G15 | S08–S12 | 49.3 s | 1:46 | Is there a pattern? |
+| S1E05.G.i03 | Midline to outside | G16–G18 | S13–S14 | 27.4 s | 2:13 | What set them apart? |
+| S1E05.G.i04 | Back to our question | G19–G22 | S15–S18 | 56.3 s | end | — |
 
 Primer: 15.1 s, with a 2 s hold at the end.
 
@@ -195,7 +195,7 @@ Primer: 15.1 s, with a 2 s hold at the end.
 - New: all zones, as S13 · needs N3, N5, N6
 
 **SS7** · R07 · day —
-- Picture: 'Full episode in the app' + chip 'Mesoderm · Part 5'; backdrop = the SS6 frame, with that shot's own day, size and scale bar kept on screen.
+- Picture: 'Mesoderm · Part 5' at the title place (the voice alone says 'Full episode in the app', MM5); backdrop = the SS6 frame, with that shot's own day, size and scale bar kept on screen.
 - Camera: —.
 - Labels: none · tag: Exaggerated for clarity
 - New: none · starts from S1E01/SS7
