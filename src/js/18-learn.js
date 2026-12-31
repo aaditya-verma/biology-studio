@@ -240,8 +240,12 @@ const lnIsDrill=q=>LN_LIVE.includes(q.type)||LN_STILL.includes(q.type);
 function lnCkNew(card){const perm=(q,n,keep)=>{const ix=[...Array(n).keys()];if(keep)return ix;let p=lnShuffle(ix);for(let k=0;['order','frames'].includes(q.type)&&k<20&&p.every((v,j)=>v===j);k++)p=lnShuffle(ix);return p;};   // an order/frames item never starts solved (G-Eng, G-Learn)
   return {i:0,res:[],run:Date.now(),perm:Object.fromEntries(card.checks.map(q=>[q.id,perm(q,(q.options||[]).length,q.type==='day'||q.type==='folded')])),
     iperm:Object.fromEntries(card.checks.filter(q=>q.type==='folded').map(q=>[q.id,perm(q,q.items.length)])),pick:null,done:false,sel:[],fold:{},words:false};}
+/* the card on this page and its open run. Homework (CPA Part 2, 28-homework.js) asks a card's question on the pack's own page: a small copy of the card that carries its own run (card.hw, card.ck) */
+const lnHere=()=>ROUTE.name==='card'?LN.open[ROUTE.id]||null:ROUTE.name==='pack'&&typeof hwCard==='function'?hwCard():null;
+const lnOn=card=>card.hw?lnHere()===card:ROUTE.name==='card'&&ROUTE.id===card.id;
+const lnCk=card=>card.hw?card.ck:LN.ck[card.id];
 /* the question that needs the live 3D now (rotate in words needs none) */
-function lnLiveQ(card){const ck=LN.ck[card.id];if(!ck||ck.done)return null;const q=card.checks[ck.i];return q&&LN_LIVE.includes(q.type)&&!(q.type==='rotate'&&ck.words)?q:null;}
+function lnLiveQ(card){const ck=lnCk(card);if(!ck||ck.done)return null;const q=card.checks[ck.i];return q&&LN_LIVE.includes(q.type)&&!(q.type==='rotate'&&ck.words)?q:null;}
 const lnTwoPane=()=>['dev-pl','dev-tl','dev-d'].includes(DEV.cls)&&!document.documentElement.classList.contains('d-stack');   // LAT: a stacked desktop (very big text) is one column
     // the 3D column sits beside the Check: the drill stays there (phone landscape: that column turns sticky + screen-tall while a drill is open — G-Art)
 function lnShowState(S,sh){const v=sh.view,w=typeof v==='string'?(S.views||[]).find(x=>x.id===v):v&&typeof v==='object'?v:null;
@@ -250,9 +254,9 @@ function lnShowState(S,sh){const v=sh.view,w=typeof v==='string'?(S.views||[]).f
 const lnView=(S,id)=>(S.views||[]).find(x=>x.id===id)||null;
 /* move the one canvas into the drill (same engine, D-036 (1)); Try it's own view is kept in LN.keep and given back by lnDrillEnd */
 function lnDrillMount(card){const q=lnLiveQ(card);if(!q){lnDrillEnd(card);return;}
-  scFile(card.scene.id).then(S=>{if(ROUTE.name!=='card'||ROUTE.id!==card.id)return;const ck=LN.ck[card.id];if(!ck||lnLiveQ(card)!==q)return;
+  scFile(card.scene.id).then(S=>{if(!lnOn(card))return;const ck=lnCk(card);if(!ck||lnLiveQ(card)!==q)return;
     const two=lnTwoPane(),host=two?$('#lnVw'):$('#lnDVw');if(!host)return;const key=card.id+':'+q.id+':'+ck.run;
-    if(!LN.keep)LN.keep={id:S.id,card:card.id,st:JSON.parse(JSON.stringify(SC.st[S.id]||{}))};
+    if(!LN.keep)LN.keep={id:S.id,card:card.hw?'':card.id,hw:!!card.hw,st:JSON.parse(JSON.stringify(SC.st[S.id]||{}))};
     const home=lnShowState(S,q.show);if(LN.drillKey!==key){LN.drillKey=key;SC.st[S.id]=JSON.parse(JSON.stringify(home));SC.cur=null;}
     const fr=(SC.frames||{})[key];   // L1F: a ruler scene frames itself (scene-spec §8a); the framed view is this drill's Start view
     const tp=q.type==='trace'?(S.parts.find(p=>p.kind==='tracer'&&p.id===q.tracer)||{path:[]}).path:null,t1=tp&&tp.length?tp[tp.length-1].day:q.show.day;   // V3: the trace scrubs show.day → the path's end, stepping over its keys
@@ -265,15 +269,15 @@ function lnDrillMount(card){const q=lnLiveQ(card);if(!q){lnDrillEnd(card);return
     scViewer(host,S,{inline:true,drill:SC.drill});lnPinFit();dlog('learn','drill',q.type,card.id,q.id,two?'beside':'in check');});}
 function lnDrillEnd(card){if(!SC.drill&&!LN.keep)return;SC.drill=null;SC.pinFocus=-1;LN.drillKey=null;const k=LN.keep;LN.keep=null;if(k){SC.st[k.id]=k.st;SC.cur=null;}
   $('#lnTry')?.classList.remove('drill');const d=$('#lnDVw');if(d)d.innerHTML='';
-  if(card&&ROUTE.name==='card'&&ROUTE.id===card.id){const t=$('#lnVw'),S=card.scene&&SC.loaded[card.scene.id];if(t&&S)scViewer(t,S,{inline:true});}}
+  if(card&&!card.hw&&lnOn(card)){const t=$('#lnVw'),S=card.scene&&SC.loaded[card.scene.id];if(t&&S)scViewer(t,S,{inline:true});}}
 /* stills for frames, folded and the rotate target: the same engine renders each show (no labels) with its scale bar drawn in (B2) */
-function lnSnapsFill(card,tries=0){const imgs=$$('#lnCheck img[data-snap]:not([src])');if(!imgs.length)return;const S=SC.loaded[card.scene.id],ck=LN.ck[card.id];
+function lnSnapsFill(card,tries=0){const imgs=$$('#lnCheck img[data-snap]:not([src])');if(!imgs.length)return;const S=SC.loaded[card.scene.id],ck=lnCk(card);
   if(SC.engErr||!S||!ck){imgs.forEach(i=>{const f=i.closest('figure');if(f)f.classList.add('nopic');});return;}
-  if(!SC.eng||SC.cur!==S.id||!SC.ready||SC.eng.lost()){if(tries<60)setTimeout(()=>{if(ROUTE.name==='card'&&ROUTE.id===card.id)lnSnapsFill(card,tries+1);},250);else imgs.forEach(i=>i.closest('figure')?.classList.add('nopic'));return;}   // gave up: the text alternative shows (G-Eng)
+  if(!SC.eng||SC.cur!==S.id||!SC.ready||SC.eng.lost()){if(tries<60)setTimeout(()=>{if(lnOn(card))lnSnapsFill(card,tries+1);},250);else imgs.forEach(i=>i.closest('figure')?.classList.add('nopic'));return;}   // gave up: the text alternative shows (G-Eng)
   for(const img of imgs){const k=img.dataset.snap,r=lnStill(card,k,CONFIG.viewer.still);if(!r){img.closest('figure')?.classList.add('nopic');continue;}
     img.src=r.url;if(k[0]==='i'&&r.cap){const c=img.closest('figure')?.querySelector('figcaption');if(c)c.textContent+=' · '+STR.ln.dr.bar(r.cap);}}}   // V5e part 2 (G-A11y): sorting pictures can turn on size, so the scale bar's value is also real text (grows with text size)
 /* one still of the open question (k: f<n> a frame · i<n> an item · t the rotate target) → {url, cap}; null = the engine can't draw it. The small size is kept, a larger one is drawn when asked */
-function lnStill(card,k,size){const S=SC.loaded[card.scene.id],ck=LN.ck[card.id],q=ck&&card.checks[ck.i],W=size.w,H=size.h;if(!S||!q||!SC.eng||SC.cur!==S.id||SC.eng.lost())return null;
+function lnStill(card,k,size){const S=SC.loaded[card.scene.id],ck=lnCk(card),q=ck&&card.checks[ck.i],W=size.w,H=size.h;if(!S||!q||!SC.eng||SC.cur!==S.id||SC.eng.lost())return null;
   let cap='';const deco=(g,i)=>{const C=CONFIG.viewer.scaleSteps,nice=C.filter(m=>m*i.pxPerMm<=i.w*0.3).pop()||C[0],t=i.illus?STR.vw.illus:STR.vw.mm(nice),u=i.w/360,L=Math.round(i.illus?100*u:nice*i.pxPerMm);cap=i.illus?'':t;   // V5b part 2 (Q9): no cited size → words, no number
     g.fillStyle='rgba(20,22,26,.85)';g.fillRect(i.w-L-26*u,i.h-36*u,L+18*u,28*u);g.strokeStyle='#fff';g.lineWidth=2*u;if(!i.illus){g.beginPath();g.moveTo(i.w-L-17*u,i.h-14*u);g.lineTo(i.w-17*u,i.h-14*u);g.stroke();}
     g.fillStyle='#fff';g.font='600 '+12*u+'px system-ui,sans-serif';g.textAlign='right';g.fillText(t,i.w-17*u,i.h-19*u);};   // u: the bar grows with the still, so it reads the same at every size
@@ -303,12 +307,12 @@ function lnZoom(card,k){const src=$$('#lnCheck img[data-snap]').filter(i=>i.data
   d._show(k);if(!d.open)d.showModal();const b=$(`[data-z="${d._k}"]`,d);if(b)b.focus();d.scrollTop=0;dlog('learn','picture larger',card.id,k);}
 addEventListener('hashchange',()=>{const d=$('#lnZoom');if(d&&d.open)d.close();});   // Back leaves the card: the picture goes with it
 /* one option list (mcq, day, rotate in words) */
-function lnOptsHtml(q,ck,answered,fmt){return `<div class="ln-opts" role="group" aria-labelledby="lnQ">${ck.perm[q.id].map(k=>{const right=k===q.answer,mine=ck.pick===k;
+function lnOptsHtml(q,ck,answered,fmt){return `<div class="ln-opts" role="group" aria-labelledby="lnQ">${ck.perm[q.id].map(k=>{const right=k===q.answer,mine=ck.pick===k,hold=ck.end&&!answered;
       const mark=answered?(right?' ok':mine?' no':''):'';
-      return `<button type="button" class="ln-opt${mark}" data-ln="pick" data-o="${k}" ${answered?'aria-disabled="true"':''} data-fk="ln-o${k}">${answered&&(right||mine)?`<span aria-hidden="true">${right?'✓':'✗'}</span> `:''}${esc(fmt(q.options[k]))}${answered&&right?` <span class="sr">— ${esc(STR.ln.right)}</span>`:answered&&mine?` <span class="sr">— ${esc(STR.ln.wrong)}</span>`:''}</button>`;}).join('')}</div>`;}
+      return `<button type="button" class="ln-opt${mark}" data-ln="pick" data-o="${k}" ${answered?'aria-disabled="true"':hold?`aria-pressed="${ck.hold===k}"`:''} data-fk="ln-o${k}">${answered&&(right||mine)?`<span aria-hidden="true">${right?'✓':'✗'}</span> `:''}${esc(fmt(q.options[k]))}${answered&&right?` <span class="sr">— ${esc(STR.ln.right)}</span>`:answered&&mine?` <span class="sr">— ${esc(STR.ln.wrong)}</span>`:''}</button>`;}).join('')}</div>${ck.end&&!answered?`<button type="button" class="btn pri hw-ok" data-ln="hwok" data-fk="ln-hwok" ${ck.hold==null?'aria-disabled="true"':''}>${esc(hwSaveT())}</button>`:''}`;}   // CPA Part 2: answers at the end → tap to choose, change your mind, then save
 function lnOrderHtml(q,ck,answered,item,label){const perm=ck.perm[q.id],ord=ck.ord||(ck.ord=perm.slice());
   return `<ol class="ln-order${q.type==='frames'?' ln-frames':''}">${ord.map((k,j)=>`<li>${item(k)}${answered?(ck.pickOk[j]?` <span class="ln-ok" aria-hidden="true">✓</span><span class="sr"> — ${esc(STR.ln.rightPlace)}</span>`:` <span class="ln-x" aria-hidden="true">✗</span><span class="sr"> — ${esc(STR.ln.wrongPlace)}</span>`):`<span class="ln-mv"><button type="button" class="btn icon" data-ln="mv" data-j="${j}" data-d="-1" aria-label="${esc(STR.ln.up(label(k)))}" ${j===0?'disabled':''} data-fk="ln-u${k}">${icon('up',18)}</button><button type="button" class="btn icon ln-dn" data-ln="mv" data-j="${j}" data-d="1" aria-label="${esc(STR.ln.down(label(k)))}" ${j===ord.length-1?'disabled':''} data-fk="ln-d${k}">${icon('up',18)}</button></span>`}</li>`).join('')}</ol>
-    ${answered?'':`<button type="button" class="btn pri" data-ln="order" data-fk="ln-order">${esc(STR.ln.checkOrder)}</button>`}`;}
+    ${answered?'':`<button type="button" class="btn pri" data-ln="order" data-fk="ln-order">${esc(ck.end?hwSaveT():STR.ln.checkOrder)}</button>`}`;}
 const lnFig=(snap,alt,cap)=>`<figure class="ln-fig" data-n="${esc(cap)}"><span class="ln-pic"><img data-snap="${snap}" alt="${esc(alt)}" width="480" height="320">${snap==='t'?'':`<button type="button" class="ln-zoomb" data-ln="zoom" data-k="${snap}" data-fk="ln-z${snap}" aria-haspopup="dialog" aria-label="${esc(STR.ln.dr.zoom(cap))}"><i aria-hidden="true">⤢</i></button>`}</span><figcaption class="xs">${esc(cap)}</figcaption><p class="xs ln-nopic">${esc(STR.ln.dr.noPic)} ${esc(alt)}</p></figure>`;
 /* LAT (RULES C13 "Look and act together"): the live stage + the rotate target = one block. One column (phone + tablet portrait): it stands above the question
    and stays pinned under the header while the question and answers scroll (app.css .ln-pinb); two panes: it stays in the drill's body, the stage is in the 3D column. */
@@ -327,20 +331,20 @@ function lnDrillHtml(card,q,ck,answered,pinned){const D=STR.ln.dr,S=SC.loaded[ca
   if(q.type==='rotate'){const t=S&&lnView(S,q.target),lab=t?t.label:q.target;
     if(ck.words)return h+`<p class="sm"><b>${esc(D.wordsQ)}</b></p>`+lnOptsHtml(q,ck,answered,o=>o)+(answered?'':`<p><button type="button" class="lk sm" data-ln="rwords">${esc(D.useView)}</button></p>`)+altD(q.alt);
     return h+stage
-      +(answered?'':`<div class="row ln-dact"><button type="button" class="btn pri" data-ln="rcheck" data-fk="ln-rcheck">${esc(D.checkView)}</button><button type="button" class="lk sm" data-ln="rwords" data-fk="ln-rwords">${esc(D.words)}</button></div>`)+altD(q.alt);}
+      +(answered?'':`<div class="row ln-dact"><button type="button" class="btn pri" data-ln="rcheck" data-fk="ln-rcheck">${esc(ck.end?hwSaveT():D.checkView)}</button><button type="button" class="lk sm" data-ln="rwords" data-fk="ln-rwords">${esc(D.words)}</button></div>`)+altD(q.alt);}
   if(q.type==='day')return h+stage+lnOptsHtml(q,ck,answered,D.dayOpt)+altD(q.alt);
   if(q.type==='trace')return h+(answered?'':`<p class="xs mut">${esc(D.traceHint)}</p>`)+stage+lnOptsHtml(q,ck,answered,o=>o)+altD(q.alt,!!SC.engErr);   // no WebGL: the path is told in words (open)
   if(q.type==='label'){const perm=ck.perm[q.id],all=q.pins.every((_,i)=>ck.sel[i]!=null);
     return h+stage+`<div class="ln-pins">${q.pins.map((p,i)=>{const mine=ck.sel[i],okp=answered&&mine===p.answer;
       return `<label class="ln-pin"><span class="ln-pnum" aria-hidden="true">${i+1}</span><span class="sm">${esc(D.pinIs(i+1))}</span><select data-lnpin="${i}" ${answered?'disabled':''} data-fk="ln-pin${i}"><option value="">${esc(D.choose)}</option>${perm.map(k=>`<option value="${k}"${mine===k?' selected':''}>${esc(q.options[k])}</option>`).join('')}</select>${answered?(okp?' <span class="ln-ok" aria-hidden="true">✓</span>':' <span class="ln-x" aria-hidden="true">✗</span>')+`<span class="sr"> — ${esc(okp?STR.ln.right:STR.ln.wrong)}</span>`:''}</label>`;}).join('')}</div>`
-      +(answered?'':`<button type="button" class="btn pri" data-ln="lcheck" data-fk="ln-lcheck" ${all?'':'disabled'}>${esc(D.checkLabels)}</button>`)+altD(q.alt);}
+      +(answered?'':`<button type="button" class="btn pri" data-ln="lcheck" data-fk="ln-lcheck" ${all?'':'disabled'}>${esc(ck.end?hwSaveT():D.checkLabels)}</button>`)+altD(q.alt);}
   if(q.type==='frames'){const perm=ck.perm[q.id],L=k=>LN_ABC[perm.indexOf(k)];
     return h+`<p class="xs mut">${esc(D.framesHint)}</p>`+lnOrderHtml(q,ck,answered,k=>lnFig('f'+k,q.options[k].text,D.pic(L(k))),k=>D.pic(L(k)))
       +`<details class="ln-alt"><summary>${esc(D.altMany)}</summary><ul class="sm">${perm.map(k=>`<li>${esc(D.pic(L(k)))}: ${esc(q.options[k].text)}</li>`).join('')}</ul></details>`;}
   if(q.type==='folded'){const ip=ck.iperm[q.id],all=q.items.every((_,i)=>ck.fold[i]!=null);
     return h+`<ul class="ln-fold">${ip.map((i,j)=>{const it=q.items[i],mine=ck.fold[i],okp=answered&&mine===it.answer;
       return `<li>${lnFig('i'+i,it.text,D.pic(LN_ABC[j]))}<div class="seg" role="group" aria-label="${esc(D.pic(LN_ABC[j]))}">${q.options.map((o,k)=>`<button type="button" data-ln="fold" data-i="${i}" data-o="${k}" aria-pressed="${mine===k}" ${answered?'aria-disabled="true"':''} data-fk="ln-f${i}-${k}">${esc(o)}</button>`).join('')}</div>${answered?`<p class="xs">${okp?'<span class="ln-ok" aria-hidden="true">✓</span>':'<span class="ln-x" aria-hidden="true">✗</span> '+esc(STR.ln.rightWas(q.options[it.answer]))}<span class="sr"> — ${esc(okp?STR.ln.right:STR.ln.wrong)}</span></p>`:''}</li>`;}).join('')}</ul>`
-      +(answered?'':`<button type="button" class="btn pri" data-ln="fcheck" data-fk="ln-fcheck" ${all?'':'disabled'}>${esc(D.checkAll)}</button>`)
+      +(answered?'':`<button type="button" class="btn pri" data-ln="fcheck" data-fk="ln-fcheck" ${all?'':'disabled'}>${esc(ck.end?hwSaveT():D.checkAll)}</button>`)
       +`<details class="ln-alt"><summary>${esc(D.altMany)}</summary><ul class="sm">${ip.map((i,j)=>`<li>${esc(D.pic(LN_ABC[j]))}: ${esc(q.items[i].text)}</li>`).join('')}</ul></details>`;}
   return h;}
 /* the right answer, said in the feedback */
@@ -353,27 +357,30 @@ function lnRightHtml(card,q,ck){const D=STR.ln.dr;
   if(q.type==='order')return `</p><p class="sm">${esc(STR.ln.rightOrder)}</p><ol class="sm">${q.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ol><p>`;
   if(q.type==='frames')return `</p><p class="sm">${esc(STR.ln.rightOrder)}</p><ol class="sm">${q.options.map(o=>`<li>${esc(o.text)}</li>`).join('')}</ol><p>`;
   return '';}
-function lnCheckHtml(card){const id=card.id,ck=LN.ck[id],n=card.checks.length,rec=state.cards[id]||{};
-  const head=`<h2 id="lnCkT" class="ln-h">${esc(STR.ln.checkT)}</h2>`;
+function lnCheckHtml(card){const id=card.id,ck=lnCk(card),n=card.checks.length,rec=state.cards[id]||{};
+  const head=card.hw?hwHead():`<h2 id="lnCkT" class="ln-h">${esc(STR.ln.checkT)}</h2>`;
   if(!ck)return head+`<p class="sm">${esc(STR.ln.checkLead(n))}</p>${rec.und?`<p class="sm"><span class="ln-ok" aria-hidden="true">✓</span> ${esc(STR.ln.passedBefore)}</p>`:''}<button type="button" class="btn pri" data-ln="start" data-fk="ln-start">${esc(rec.und?STR.ln.checkAgain:STR.ln.checkStart)}</button>`;
   if(ck.done){const r=ck.res.filter(Boolean).length,pass=r===n;
     return head+`<p class="ln-res" tabindex="-1" id="lnRes"><span class="${pass?'ln-ok':'ln-x'}" aria-hidden="true">${pass?'✓':'✗'}</span> ${esc(pass?STR.ln.passed(r,n):STR.ln.failed(r,n))}</p><button type="button" class="btn" data-ln="start" data-fk="ln-start">${esc(STR.ln.checkAgain)}</button>`;}
   const q=card.checks[ck.i],answered=ck.pick!==null,last=ck.i===n-1;
   let body='',above=false;
   if(q.type==='mcq')body=lnOptsHtml(q,ck,answered,o=>o);
-  else if(q.type==='order')body=`<p class="xs mut">${esc(STR.ln.orderHint)}</p>`+lnOrderHtml(q,ck,answered,k=>`<span class="ln-ot">${esc(q.options[k])}</span>`,k=>q.options[k]);
+  else if(q.type==='order')body=`<p class="xs mut">${esc(ck.end?STR.pk.hw.orderHint:STR.ln.orderHint)}</p>`+lnOrderHtml(q,ck,answered,k=>`<span class="ln-ot">${esc(q.options[k])}</span>`,k=>q.options[k]);
   else if(lnIsDrill(q)){if(q.type==='rotate'&&SC.engErr)ck.words=true;above=!!lnLiveQ(card)&&!lnTwoPane();body=lnDrillHtml(card,q,ck,answered,above);}
   LN.pinAbove=above;
   const ok=answered&&ck.res[ck.i];
   const fb=answered?`<div class="ln-fb" id="lnFb" tabindex="-1"><p><b><span class="${ok?'ln-ok':'ln-x'}" aria-hidden="true">${ok?'✓':'✗'}</span> ${esc(ok?STR.ln.right:STR.ln.wrong)}</b>${ok&&!['rotate'].includes(q.type)?'':lnRightHtml(card,q,ck)}</p>
       <p class="sm">${esc(q.why)}</p>
-      <button type="button" class="btn pri" data-ln="next" data-fk="ln-next">${esc(last?STR.ln.finish:STR.ln.next)}</button></div>`:'';
-  return head+`<p class="xs mut">${esc(STR.ln.qOf(ck.i+1,n))}</p>${above?lnPinHtml(card,q):''}<p class="ln-q" id="lnQ" aria-describedby="lnHidT"><b>${esc(q.prompt)}</b></p>${body}${fb}`;}
+      <button type="button" class="btn pri" data-ln="next" data-fk="ln-next">${esc(card.hw?hwNextT():last?STR.ln.finish:STR.ln.next)}</button></div>`:'';
+  return head+`${card.hw?'':`<p class="xs mut">${esc(STR.ln.qOf(ck.i+1,n))}</p>`}${above?lnPinHtml(card,q):''}<p class="ln-q" id="lnQ"${card.hw?'':' aria-describedby="lnHidT"'}><b>${esc(q.prompt)}</b></p>${body}${fb}`;}
 /* Next / Start on one column (V5e part 2, G-A11y): the pinned picture takes the focus and the question stands right under it; a pin that doesn't stick scrolls into view itself.
    The picture gets its height later (lnPinFit), so LN.toQ asks for the same place once more, until the learner scrolls or types. */
 function lnShowQ(){const p=$('#lnPin'),q=$('#lnQ'),t=p&&p.classList.contains('unpin')?p:q;LN.toQ=true;LN.pinWas=null;if(t)t.scrollIntoView({block:'start',behavior:'instant'});}
 ['wheel','touchmove','keydown'].forEach(e=>addEventListener(e,()=>{LN.toQ=false;},{passive:true,capture:true}));
-function lnCheckAct(card,a,b){const id=card.id;let ck=LN.ck[id],focus=null;
+function lnCheckAct(card,a,b){const id=card.id;let ck=lnCk(card),focus=null;
+  if(card.hw){if(!ck||a==='start')return;if(a==='next')return hwNext();   // homework: one question at a time, no run on the card
+    if(ck.end&&a==='pick'){ck.hold=+b.dataset.o;lnPaint('check');const o=$(`[data-fk="ln-o${ck.hold}"]`);if(o)o.focus({preventScroll:true});return;}
+    if(a==='hwok'){if(ck.hold==null)return;a='pick';b={dataset:{o:ck.hold}};}}
   if(a==='start'){ck=LN.ck[id]=lnCkNew(card);focus='#lnQ';}
   else if(!ck)return;
   else if(a==='pick'){if(ck.pick!==null)return;const q=card.checks[ck.i];ck.pick=+b.dataset.o;ck.res[ck.i]=ck.pick===q.answer;lnLog(card,q,ck.res[ck.i]);focus='#lnFb';}
@@ -390,9 +397,11 @@ function lnCheckAct(card,a,b){const id=card.id;let ck=LN.ck[id],focus=null;
   else if(a==='next'){if(ck.i<card.checks.length-1){ck.i++;ck.pick=null;ck.ord=null;ck.pickOk=null;ck.sel=[];ck.fold={};ck.words=false;focus='#lnQ';}
     else{ck.done=true;const r=ck.res.filter(Boolean).length,rec=lnRec(id);rec.checks=(rec.checks||0)+1;rec.best=Math.max(rec.best||0,r/card.checks.length);rec.t=Date.now();
       if(r===card.checks.length){lnSet(id,'read');lnDeckAdd(card);lnSet(id,'und');}stSave();focus='#lnRes';lnPaint('status');lnPaint('expl');lnPaint('remember');}}
+  if(card.hw&&ck.end&&focus==='#lnFb')return hwNext();   // answers at the end: straight on, nothing says right or wrong
   lnPaint('check');const f=focus==='#lnQ'&&LN.pinAbove?$('#lnPin'):focus&&$(focus);if(f){if(f.id==='lnQ'&&!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');const pin=f.id==='lnPin';f.focus({preventScroll:pin});if(pin)lnShowQ();}}
 /* every answer is kept (answers store, union-merged — A1): card:<id>:<q> → {t, ok} */
-function lnLog(card,q,ok){state.answers['card:'+card.id+':'+q.id]={t:Date.now(),ok,v:card.version};stSave();}
+function lnLog(card,q,ok){if(card.hw)return hwGot(card,q,ok);   // homework never touches the card's answers, status or deck
+  state.answers['card:'+card.id+':'+q.id]={t:Date.now(),ok,v:card.version};stSave();}
 
 /* ---------- Can explain (after Understood) ---------- */
 function lnExplHtml(card){const id=card.id,s=lnStatus(id),ex=LN.ex[id]||{},head=`<h2 id="lnExT" class="ln-h">${esc(STR.ln.explT)}</h2>`;
@@ -409,13 +418,13 @@ function lnRemHtml(card){const ks=(card.remember||[]).map(r=>state.deck[card.id+
   <ul class="ln-rq">${(card.remember||[]).map(r=>`<li><details><summary>${esc(r.q)}</summary><p class="sm">${esc(lnPlain(r.a))}</p></details></li>`).join('')}</ul>`;}
 
 /* partial repaints: the 3D, scroll and focus stay (no full render) */
-function lnPaint(what){const card=LN.open[ROUTE.id];if(ROUTE.name!=='card'||!card)return;gnPillSoon();   // the pill drops the day while a Check runs
+function lnPaint(what){const card=lnHere();if(!card||card.hw&&what!=='check')return;gnPillSoon();   // the pill drops the day while a Check runs
  
   const el={check:'#lnCheck',expl:'#lnExpl',remember:'#lnRem',status:'#lnStatus'}[what],h=$(el);if(!h)return;
   h.innerHTML=what==='check'?lnCheckHtml(card):what==='expl'?lnExplHtml(card):what==='remember'?lnRemHtml(card):lnChip(card.id);
-  if(what==='check'){$('#lnCard')?.classList.toggle('ck-on',lnRun(card.id));if(SC.runOff!==lnRun(card.id)){SC.runOff=lnRun(card.id);if(typeof scOverlay==='function')scOverlay();}if(lnLiveQ(card))lnDrillMount(card);else{lnDrillEnd(card);lnPinFit();}lnSnapsFill(card);}
+  if(what==='check'){const on=!!card.hw||lnRun(card.id);$('#lnCard')?.classList.toggle('ck-on',on);if(card.hw)$('#lnCard')?.classList.toggle('no-3d',!lnLiveQ(card));if(SC.runOff!==on){SC.runOff=on;if(typeof scOverlay==='function')scOverlay();}if(lnLiveQ(card))lnDrillMount(card);else{lnDrillEnd(card);lnPinFit();}lnSnapsFill(card);}
   if(what==='status')$$('.ln-rail [aria-current] .ln-st').forEach(x=>{x.outerHTML=lnChip(card.id);});
-  if(what==='status'||what==='check')lsOnCard();}   // L2: the lesson bar follows Read and a finished run
+  if(!card.hw&&(what==='status'||what==='check'))lsOnCard();}   // L2: the lesson bar follows Read and a finished run
 
 /* ---------- #deck: one session ---------- */
 SCREENS.deck=function(v){
@@ -467,14 +476,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!
       if(d){$('#lnfSt',d).value='';$('#lnfCh',d).value='';$('#lnfTier',d).value='';$('#lnfHas3d',d).checked=false;}
       lnCardsRepaint();return;}
     return;}
-  const card=LN.open[ROUTE.id];if(ROUTE.name!=='card'||!card)return;
+  const card=lnHere();if(!card)return;
+  if(card.hw&&!['pick','hwok','mv','order','next','rwords','rcheck','rshow','lcheck','fold','fcheck','zoom','tochk'].includes(a))return;
   if(a==='ref'){e.preventDefault();const o=b.getAttribute('aria-expanded')!=='true',box=document.getElementById('lnR-'+b.dataset.k);b.setAttribute('aria-expanded',o);if(box)box.classList.toggle('hidden',!o);return;}
   if(a==='srcv'){const v=b.dataset.v;if(!CONFIG.learn.srcViews.includes(v)||card.kind==='guide')return;state.settings.src=v;state.settings.t=Date.now();stSave();   // a tap is a choice: it is saved even on the view a &facts link already shows (else the view would flip back)
     if(ROUTE.facts){ROUTE.facts=null;ROUTE.raw=ROUTE.raw.replace(/&facts=[a-z]+/,'');history.replaceState(history.state,'','#'+ROUTE.raw);}   // the saved choice wins once you switch
     lnSVPaint(card);dlog('learn','facts view',v,card.id);return;}
   if(a==='level'){const l=b.dataset.l;state.settings.level=l;state.settings.t=Date.now();stSave();$('#lnBody').innerHTML=lnBodyHtml(card,l);
     $$('.ln-lv [data-l]').forEach(x=>x.setAttribute('aria-current',x===b));{const h=$('#lnLvH');if(h)h.textContent=lnLvHelp(l);}if(LN.ex[card.id]&&LN.ex[card.id].shown)lnPaint('expl');return;}
-  if(['start','pick','mv','order','next','rwords','rcheck','rshow','lcheck','fold','fcheck'].includes(a)){lnCheckAct(card,a,b);return;}
+  if(['start','pick','mv','order','next','rwords','rcheck','rshow','lcheck','fold','fcheck','hwok'].includes(a)){lnCheckAct(card,a,b);return;}
   if(a==='zoom'){lnZoom(card,b.dataset.k);return;}
   if(a==='reread'){if(!lnRun(card.id))return;dlog('learn','read again — run ended unscored',card.id);delete LN.ck[card.id];lnPaint('check');toast(STR.ln.runEnded);   // D-053: no run counted, answers already given stay logged
     const bd=$('#lnBody');if(bd){bd.scrollIntoView({block:'start',behavior:motionReduced()?'auto':'smooth'});bd.focus({preventScroll:true});}return;}
@@ -489,12 +499,12 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matche
   LN.filt[t.dataset.filt]=t.dataset.filt==='has3d'?t.checked:t.value;lnCardsRepaint();});
 document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.matches&&e.target.matches('a.ln-ref')){e.preventDefault();e.target.click();}});   // role=button: Space too
 /* label drill: one select per pin; the pin glows while its select has focus */
-document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('[data-lnpin]'))return;const card=LN.open[ROUTE.id],ck=card&&LN.ck[card.id];if(!ck)return;
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('[data-lnpin]'))return;const card=lnHere(),ck=card&&lnCk(card);if(!ck)return;
   ck.sel[+t.dataset.lnpin]=t.value===''?null:+t.value;const q=card.checks[ck.i],btn=$('[data-ln="lcheck"]');if(btn)btn.disabled=!q.pins.every((_,i)=>ck.sel[i]!=null);});
 document.addEventListener('focusin',e=>{const t=e.target,i=t.matches&&t.matches('[data-lnpin]')?+t.dataset.lnpin:-1;if(SC.drill&&SC.pinFocus!==i){SC.pinFocus=i;scOverlay();}});
-function lnPinSync(){if(ROUTE.name!=='card')return;const card=LN.open[ROUTE.id];if(!card||!lnLiveQ(card)||!SC.drill)return;
+function lnPinSync(){const card=lnHere();if(!card||!lnLiveQ(card)||!SC.drill)return;
   if(LN.pinAbove===lnTwoPane()){const fk=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.fk;lnPaint('check');const n=fk&&$(`#lnCheck [data-fk="${CSS.escape(fk)}"]`);if(n)n.focus({preventScroll:true});return true;}}   // the pinned block moves above / back into the question
-onDevice(()=>{if(ROUTE.name!=='card')return;const card=LN.open[ROUTE.id];if(card&&lnLiveQ(card)&&SC.drill&&!lnPinSync())lnDrillMount(card);});
-addEventListener('resize',()=>{if(ROUTE.name==='card')requestAnimationFrame(()=>{if(!lnPinSync()){clearTimeout(LN.pinT);LN.pinT=setTimeout(lnPinFit,120);}});});   // phone/tablet portrait ↔ two panes: the drill moves with the layout
+onDevice(()=>{const card=lnHere();if(card&&lnLiveQ(card)&&SC.drill&&!lnPinSync())lnDrillMount(card);});
+addEventListener('resize',()=>{if(lnHere())requestAnimationFrame(()=>{if(!lnPinSync()){clearTimeout(LN.pinT);LN.pinT=setTimeout(lnPinFit,120);}});});   // phone/tablet portrait ↔ two panes: the drill moves with the layout
 /* L1F (G-Learn): a run never survives leaving its card (other screens show labels) */
-addEventListener('hashchange',()=>{clearTimeout(LN.readT);{const r=parseHash(location.hash);for(const id of Object.keys(LN.ck))if(lnRun(id)&&!(r.name==='card'&&r.id===id)){delete LN.ck[id];dlog('learn','left the card — run ended unscored',id);}if(r.name!=='card')SC.runOff=false;}{const r=parseHash(location.hash);if(LN.keep&&!(r.name==='card'&&r.id===LN.keep.card)){SC.st[LN.keep.id]=LN.keep.st;LN.keep=null;SC.drill=null;LN.drillKey=null;SC.cur=null;}}if(parseHash(location.hash).name!=='deck'&&LN.deck&&(!LN.deck.q||LN.deck.done))LN.deck=null;});
+addEventListener('hashchange',()=>{clearTimeout(LN.readT);{const r=parseHash(location.hash);for(const id of Object.keys(LN.ck))if(lnRun(id)&&!(r.name==='card'&&r.id===id)){delete LN.ck[id];dlog('learn','left the card — run ended unscored',id);}if(r.name!=='card')SC.runOff=false;}{const r=parseHash(location.hash);if(LN.keep&&!(LN.keep.hw?r.raw===ROUTE.raw:r.name==='card'&&r.id===LN.keep.card)){SC.st[LN.keep.id]=LN.keep.st;LN.keep=null;SC.drill=null;LN.drillKey=null;SC.cur=null;}}if(parseHash(location.hash).name!=='deck'&&LN.deck&&(!LN.deck.q||LN.deck.done))LN.deck=null;});

@@ -74,7 +74,7 @@ const giLabel=(scene,layer,text)=>[...new Set(giSc(scene).labels.filter(l=>l.lay
 
 /* ---------- rules: what may be opened now (mode-aware) ----------
    check = a question is open (card Check, drill, board Test me, player Check): nothing that names a part, a day or another card's answer. */
-function gnMode(){const r=ROUTE;if(r.name==='card')return lnRun(r.id)||(typeof SC!=='undefined'&&SC.drill)?'check':'learn';if(r.name==='board')return r.mode==='test'?'check':'learn';
+function gnMode(){const r=ROUTE;if(r.name==='pack')return typeof hwOn==='function'&&hwOn()?'check':'learn';if(r.name==='card')return lnRun(r.id)||(typeof SC!=='undefined'&&SC.drill)?'check':'learn';if(r.name==='board')return r.mode==='test'?'check':'learn';
   if(r.name==='ep')return PL.open&&PL.open.kind==='check'?'check':'player';if(r.name==='mix'||r.name==='deck')return 'check';return r.name==='scene'?'explore':'learn';}
 const gnMay=()=>gnMode()!=='check';
 

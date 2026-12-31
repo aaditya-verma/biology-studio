@@ -34,7 +34,7 @@ const CONFIG={
     boardPin:0.55, boardMin:96,                                               // a board figure is pinned when it takes at most this share of the free height
     /* layout-check: visual v and each control c of the pair must be on screen together (min = share of the visual that must show); in = look for v + c inside each of these */
     pairs:[{n:'3D viewer',in:'.vw:not(.inl):not(.drill)',v:'.vw-stage',c:'.vw-sheet :is(button,input)',min:.5},{n:'Try it',in:'.vw.inl',v:'.vw-stage',c:'.vw-sheet :is(button,input)',min:.5},
-      {n:'drill',in:'#lnCard:has(.vw.drill)',v:'#vwStage',c:'#lnCheck :is([data-ln=pick],[data-ln=rcheck],[data-ln=lcheck],[data-lnpin])',min:.85},{n:'picture',in:':is(.ln-frames,.ln-fold) li',v:'.ln-fig img',c:'button',min:.85},
+      {n:'drill',in:'#lnCard:not(.pk-hw):has(.vw.drill)',v:'#vwStage',c:'#lnCheck :is([data-ln=pick],[data-ln=rcheck],[data-ln=lcheck],[data-lnpin])',min:.85},{n:'homework',in:'#lnCard.pk-hw:has(.vw.drill)',v:'#vwStage',c:'#lnCheck :is([data-ln=pick],[data-ln=hwok],[data-ln=rcheck],[data-ln=lcheck],[data-lnpin])',min:.85},{n:'picture',in:':is(.ln-frames,.ln-fold) li',v:'.ln-fig img',c:'button',min:.85},
       {n:'board',in:'.bd[data-look]',v:'.bd-svg',c:':is(#bdCtl button,#bdPanel .ln-opt)',min:.85},{n:'player',in:'.pl',v:'#plView',c:':is(#plCtl .pl-bar button,#plCtl .pl-bar input,#plPanel button)',min:.5},{n:'test',in:'[data-look-box]',v:'[data-look-v]',c:'[data-look-c]',min:.5}]
   },
   viewer:{
@@ -117,10 +117,11 @@ const CONFIG={
   },
   // EDIT (CPA; docs/pack-spec.md): class packs. A lower limit here never breaks a link already sent: the reader's own cap is readMax
   packs:{
-    homework:false,                           // EDIT: Part 2 turns it on with the homework run (shows its switch on Share)
-    live:false,                               // EDIT: true = learners can open packs (testing mode always can). Part 2 (homework run) turns it on
+    homework:true,                            // EDIT: false hides the answers switch on Share and leaves homework out of the minutes and the message (28-homework.js)
+    live:true,                                // EDIT: false = packs open in testing mode only
     base:'https://aaditya-verma.github.io/biology-studio/', format:1,
     title:80, note:400, items:20, links:3, questions:10, url:300, label:60, mid:200, msg:600,   // characters / counts per pack
+    name:40, missQ:90,                        // homework sent back: longest name or roll number · characters of a missed question in the message
     maxLink:1800, qrMax:900, readMax:4096, scan:200,   // longest link made · longest link drawn as a QR code · longest code read · entries looked at in one list
     min:{card:2,scene:1,video:3,questionS:40},         // minutes a card / scene takes, a video whose length is unknown, seconds a question
     keep:12, keepDays:60, dayOpts:30, soonMax:8, showLink:64,   // packs remembered on a student's device · for how long · most start days listed · most "Coming" rows · characters of the link shown

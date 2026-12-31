@@ -103,6 +103,8 @@ SCREENS = {
     "pack": "pack=" + PACK_CODE["full"], "pack-guide": "pack=" + PACK_CODE["full"] + "&v=guide", "pack-note": "pack=" + PACK_CODE["full"] + "&at=4", "pack-link": "pack=" + PACK_CODE["full"] + "&at=7",
     "pack-card": f"card=E05.02.01&pk={pack_key(PACK_CODE['full'])}.2", "pack-scene": f"scene=sc-E05.02.01&day=17&pk={pack_key(PACK_CODE['full'])}.3",
     "pack-locked": "pack=" + PACK_CODE["locked"], "pack-locked-scene": f"scene=sc-E05.02.01&day=17&pk={pack_key(PACK_CODE['locked'])}.2", "pack-broken": "pack=1.eyJ0",
+    # CPA Part 2, the homework run: first page, then states of the same address set with hwDemo (HW_DEMO); keep them together and in this order
+    **{k: "pack=" + PACK_CODE["hw"] + "&at=2" for k in ("pack-hw", "pack-hw-q", "pack-hw-label", "pack-hw-turn", "pack-hw-pics", "pack-hw-end")},
     # L3 episode player (D-127) on the testing-only fixtures (?fixture=player: script.json times, a fake media clock — never real video); last, one reload
     "player-lesson": "ep=S1E01&cut=lesson&t=60", "player-lesson-pause": "ep=S1E01&cut=lesson&idea=i03&at=panel",
     "player-check": "ep=S1E01&cut=lesson&at=check", "player-short": "ep=S1E01&cut=short&t=20", "player-general": "ep=S1E01&cut=general&t=14",
@@ -115,6 +117,7 @@ PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "playe
 WATCH_SCREENS = ("today-watch", "cards-watch")   # in every full run since DL2 (CI limit 120 min)
 REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
 
+HW_DEMO = {"pack-hw-q": "E05.02.01#q1", "pack-hw-label": "E05.02.01#q5", "pack-hw-turn": "E06.01.03#q5", "pack-hw-pics": "E06.01.02#q5", "pack-hw-end": "done"}
 PACK_SCREENS = tuple(k for k in SCREENS if k.startswith("pack"))   # CPA
 
 
@@ -192,7 +195,7 @@ def shell_diff():
 # V5LF) and one per flow. CI spreads the units over parallel jobs (tools/layout-check/shards.py); a local run does them all.
 # EDIT: a new flow in run() = a name here + `if U.start("<name>"):` around its call (shards.py --selftest fails if either is missing).
 FLOW_UNITS = ["files", "rotate-map", "rotate-viewer", "viewer-cut", "viewer-day", "studio", "tracker", "learn", "drill", "player", "review",
-              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "packs", "sfb", "nav", "tip", "resize-load", "real-mode"]
+              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "packs", "homework", "sfb", "nav", "tip", "resize-load", "real-mode"]
 
 
 def full_plan(preview=False):
@@ -386,6 +389,9 @@ async def run(a):
                         if route.startswith("pack"):   # CPA: items, cards and the QR library loaded + drawn
                             await page.wait_for_function("h=>window.PK_READY===h", arg=route, timeout=40000)
                             await page.wait_for_timeout(80)
+                            if sname in HW_DEMO:   # a homework question or the result
+                                await page.evaluate("w=>hwDemo(w)", HW_DEMO[sname]); await page.wait_for_function("h=>window.PK_READY===h", arg=route, timeout=40000)
+                                await page.wait_for_function(HW_READY if "#" in HW_DEMO[sname] else "()=>!!document.querySelector('#hwNm')", timeout=40000); await page.wait_for_timeout(120)
                         if route.startswith("board="):   # CB1: the board, its cards and scenes loaded + drawn
                             await page.wait_for_function(f"window.BD_READY==={json.dumps(route)}", timeout=20000)
                         if route.startswith(("progress", "step")):   # progress map: wait for steps.json + draw (W1)
@@ -589,6 +595,8 @@ async def run(a):
             await board_flows(browser, base, report)
         if U.start("packs", not a.only or a.only.startswith("pack")):   # CPA
             await pack_flows(browser, base, report)
+        if U.start("homework", not a.only or a.only.startswith("pack")):   # CPA Part 2
+            await hw_flows(browser, base, report)
         if U.start("sfb", not a.only or a.only.startswith(("card", "player", "viewer"))):   # SFB
             await sfb_flows(browser, base, report)
         if U.start("nav", not a.only or a.only.startswith(("card", "map", "viewer"))):   # GAN
@@ -2342,10 +2350,10 @@ async def pack_flows(browser, base, report):
         off = False
     ok("a pack opened once opens offline", off)
     await ctx.close()
-    # 1b. outside testing mode (packs switched on by hand): what a student opened stays in this device's own storage; two packs in a row; past its date = this tab only
+    # 1b. outside testing mode: what a student opened stays in this device's own storage; two packs in a row; past its date = this tab only
     ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); page = await ctx.new_page()
     try:
-        logs = []; page.on("console", lambda m: logs.append(m.text)); await page.goto(f"{base}?debug=1"); await page.wait_for_function("window.BOOTED", timeout=40000); await page.evaluate("CONFIG.packs.live=true")
+        logs = []; page.on("console", lambda m: logs.append(m.text)); await page.goto(f"{base}?debug=1"); await page.wait_for_function("window.BOOTED", timeout=40000); ok("packs open outside testing mode", await page.evaluate("CONFIG.packs.live && CONFIG.packs.homework && !FLAGS.test"))
         for k in ("full", "locked"):
             await page.evaluate("c=>{location.hash='#pack='+c}", codes[k]); await page.wait_for_function("c=>PK.cur&&PK.cur.code===c&&!!document.querySelector('[data-pk=start]')", arg=codes[k], timeout=40000)
         await page.evaluate("c=>{const x=pkRead(c).pack,i=x.items.findIndex(q=>q.k==='c');location.hash='#card='+x.items[i].id+'&pk='+pkKey(c)+'.'+(i+1)}", codes["full"]); await page.wait_for_function("ROUTE.name==='card'&&!!document.querySelector('.pk-next:not([disabled])')", timeout=40000)
@@ -2428,7 +2436,7 @@ async def pack_flows(browser, base, report):
             ok("Share: QR drawn, WhatsApp text holds the message and link, a switch changes the link" + at, m["u"].startswith("https://wa.me/?text=Test%20%3Cb%3E") and "%23pack%3D1." in m["u"] and m["o"] is False and m["c"] == "false" and m["x"]["ok"] and m["x"]["pack"]["title"] == "Test <b>pack</b>" and m["x"]["pack"]["o"]["r"] is False, m)
             m0 = await page.input_value("#pkMs"); await page.fill("#pkMs", "Read this first."); s1 = await page.evaluate("[document.querySelector('#pkOwn').hidden,layoutAudit().length,pkGet('pfx2').msg]"); n = await page.evaluate("(()=>{const b=document.createElement('button');b.dataset.pk='copy';b.dataset.id='pfx2';const k=new Set(Object.keys(state.packs.list));pkClick(b,new Event('click'));const id=Object.keys(state.packs.list).find(x=>!k.has(x));return state.packs.list[id].msg})()")
             await ready(page, "packs=share&p=pfx2"); await page.click("[data-pk=automsg]"); s2 = await page.evaluate("[document.querySelector('#pkOwn').hidden,document.querySelector('#pkMs').value,pkGet('pfx2').msg]")
-            ok("Share: an edited message says so, can go back to the automatic one, and is not copied to a new pack; no homework is promised" + at, s1 == [False, 0, "Read this first."] and n is None and s2 == [True, m0, None] and "omework" not in m0 and "question" not in m0, [s1, n, s2, m0])
+            ok("Share: an edited message says so, can go back to the automatic one, and is not copied to a new pack; the homework is named" + at, s1 == [False, 0, "Read this first."] and n is None and s2 == [True, m0, None] and "5 questions" in m0 and "Homework is due" in m0, [s1, n, s2, m0])
             await page.evaluate("location.hash='#packs'"); await ready(page, "packs"); await page.click("[data-pk=longest]"); await page.wait_for_function("ROUTE.view==='share' && window.PK_READY===ROUTE.raw", timeout=20000)
             m = await page.evaluate("(()=>{const p=pkGet(ROUTE.p),o=pkOut(p),r=pkRead(o.code);return {len:o.len,max:CONFIG.packs.maxLink,n:r.ok&&r.pack.items.length,drop:r.drop}})()"); ok("the test pack reaches the longest allowed link" + at, 0 <= m["max"] - m["len"] <= 2 and m["n"] == 20 and not m["drop"], m)
             own = [x for x in every if any(k in x for k in (codes["full"], codes["locked"], key, "pack=", "pk="))]   # no address of any request, this site's own files included, names a pack
@@ -2438,6 +2446,153 @@ async def pack_flows(browser, base, report):
             ok("ran to the end" + at, False, str(e).split("\n")[0])
         await ctx.close()
     await asyncio.gather(*(one(*c) for c in PACK_SIZES))
+
+
+HW_SIZES = [(390, 844, True, "hw"), (844, 390, True, "hwnow"), (820, 1180, True, "hwnow"), (1180, 820, True, "hw"), (1440, 900, False, "hw")]   # EDIT (CPA Part 2): one per class; hw = answers at the end, hwnow = after each question
+HW_READY = """()=>hwOn()&&(q=>lnLiveQ(PK.hw.card)?!!SC.drill&&window.VW_READY===true&&!!document.querySelector('#vwStage')&&(q.type!=='rotate'||!!document.querySelector('#lnPin img[data-snap][src],#lnCheck img[data-snap][src]')):!document.querySelector('#lnCheck img[data-snap]:not([src])'))(PK.hw.card.checks[0])"""
+# what the 3D side of the page says (words, names, tooltips) while a question is open: none of it may be the answer
+HW_LEAK = """()=>{const q=PK.hw.card.checks[0],box=[...document.querySelectorAll('#lnTry,#lnPin,#gnPill,.vw')],say=box.map(b=>[...b.querySelectorAll('*')].filter(e=>e.getClientRects().length&&!e.closest('.ln-fig,.vw-turn')).map(e=>[[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join(' '),e.getAttribute('aria-label')||'',e.title||'',e.getAttribute('aria-valuetext')||''].join(' ')).join(' | ')).join(' | ').toLowerCase();
+  const ans=q.type==='label'?q.pins.map(p=>q.options[p.answer]):q.type==='trace'?[q.options[q.answer]]:q.type==='day'?[STR.ln.dr.dayOpt(q.options[q.answer]),'day '+q.options[q.answer]]:[];
+  return {hit:ans.filter(a=>say.includes(String(a).toLowerCase())),chips:q.type==='mcq'||q.type==='order'?document.querySelectorAll('.vw-chip').length:0,card:document.querySelector('#view').innerText.includes(PK.hw.card.title),marks:document.querySelectorAll('#lnCheck .ln-ok,#lnCheck .ln-x,#lnCheck .ok,#lnCheck .no,#lnFb').length}}"""
+
+
+async def hw_answer(page, right):
+    """answer the open homework question as a student would (a tap on each control); the order questions are sorted by hand first"""
+    t = await page.evaluate("PK.hw.card.checks[0].type"); end = await page.evaluate("PK.hw.card.ck.end")
+    if t in ("mcq", "day", "trace"):
+        k = await page.evaluate("r=>{const q=PK.hw.card.checks[0];return r?q.answer:(q.answer+1)%q.options.length}", right)
+        if end:   # change your mind before saving
+            await page.click(f"[data-ln=pick][data-o='{0 if k else 1}']")
+        await page.click(f"[data-ln=pick][data-o='{k}']")
+        if end: await page.click("[data-ln=hwok]")
+    elif t in ("order", "frames"):
+        await page.evaluate("r=>{const ck=PK.hw.card.ck,n=PK.hw.card.checks[0].options.length;ck.ord=[...Array(n).keys()];if(!r)ck.ord.reverse();lnPaint('check')}", right); await page.click("[data-ln=order]")
+    elif t == "label":
+        for i, k in enumerate(await page.evaluate("r=>{const q=PK.hw.card.checks[0];return q.pins.map(p=>r?p.answer:(p.answer+1)%q.options.length)}", right)):
+            await page.select_option(f"[data-lnpin='{i}']", str(k))
+        await page.click("[data-ln=lcheck]")
+    elif t == "folded":
+        for i, k in enumerate(await page.evaluate("r=>{const q=PK.hw.card.checks[0];return q.items.map(p=>r?p.answer:(p.answer+1)%q.options.length)}", right)):
+            await page.click(f"[data-ln=fold][data-i='{i}'][data-o='{k}']")
+        await page.click("[data-ln=fcheck]")
+    else:
+        await page.evaluate("r=>{const q=PK.hw.card.checks[0],v=lnView(SC.loaded[PK.hw.card.scene.id],q.target);SC.eng.view(v.azimuth_deg+(r?0:150),v.elevation_deg,null)}", right); await page.wait_for_timeout(700); await page.click("[data-ln=rcheck]")
+
+
+async def hw_flows(browser, base, report, extra=True):   # extra=False: only the full runs of HW_SIZES (small local tests)
+    """CPA Part 2 (28-homework.js): the homework run outside testing mode: every kind of question, both answer modes, reload, turning, nothing else changes,
+    nothing gives the answer away, nothing is kept or sent but by the student's tap."""
+    ok = lambda name, good, detail=None: report["flows"].append({"flow": "CPA homework: " + name, "ok": bool(good), "seen": "" if good else str(detail)[:500]})
+    codes = {k: pack_code(v) for k, v in PACK_FX["links"].items()}
+    played = []
+    async def one(w, h, touch, mode):
+        at = f" at {w}x{h} ({'answers at the end' if mode == 'hw' else 'answers after each question'})"; code = codes[mode]; end = mode == "hw"; NAME = "Zqx Roll 4711"
+        ctx = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": w, "height": h}, has_touch=touch, is_mobile=touch); page = await ctx.new_page(); logs, urls, errs = [], [], []
+        page.on("console", lambda m: logs.append(m.text)); page.on("request", lambda r: urls.append(r.method + " " + r.url + " " + (r.post_data or ""))); page.on("pageerror", lambda e: errs.append(str(e)))
+        STATE = "JSON.stringify([state.cards,state.deck,state.answers])"; KEPT = "([b,c])=>(JSON.parse(window[b].getItem(CONFIG.keys.pack)||'{}')[pkKey(c)]||{}).h||null"
+        try:
+            await page.goto(f"{base}?debug=1#pack={code}&at=2"); await page.wait_for_function("window.BOOTED && !!document.querySelector('[data-hw=start]')", timeout=40000)
+            await page.evaluate("window.pkOpen=u=>{window.HW_URL=u}"); before = await page.evaluate(STATE)
+            bad = await page.evaluate("layoutAudit().map(i=>i.kind+': '+i.what)"); ok("the first page is clean" + at, not bad, bad); await page.click("[data-hw=start]")
+            n = 8; want = []; leaks = []; dirty = []
+            for i in range(n):
+                await page.wait_for_function(HW_READY, timeout=40000); await page.wait_for_timeout(250)
+                s = await page.evaluate("({k:PK.hw.card.hwk,t:PK.hw.card.checks[0].type,n:document.querySelector('.hw-n').textContent,f:(document.activeElement.id||document.activeElement.tagName),two:lnTwoPane(),live:!!lnLiveQ(PK.hw.card)})")
+                if f"question {i + 1} of {n}" not in s["n"] or s["f"] not in ("lnQ", "lnPin"): dirty.append([i + 1, s])
+                lk = await page.evaluate(HW_LEAK)
+                if s["live"]:   # the settings sheet too
+                    await page.evaluate("(()=>{const b=[...document.querySelectorAll('#vw [data-vw=sheet]')].find(e=>e.getClientRects().length);if(b)b.click()})()"); await page.wait_for_timeout(150); l2 = await page.evaluate(HW_LEAK); lk["hit"] += l2["hit"]; await page.evaluate("(()=>{const v=document.querySelector('#vw');if(v&&v.classList.contains('open')){const b=[...document.querySelectorAll('#vw .vw-shx,#vw [data-vw=sheet]')].find(e=>e.getClientRects().length);if(b)b.click()}})()"); await page.wait_for_timeout(100)
+                    p = await page.evaluate("(()=>{const st=document.querySelector('#vwStage').getBoundingClientRect(),c=document.querySelector('#lnCheck').getBoundingClientRect();return {in:!!document.querySelector('#lnPin #vwStage'),side:st.right<=c.left+1}})()")
+                    if (p["side"] if s["two"] else p["in"]) is not True: dirty.append([s["t"], "3D is not beside / above the question", p])
+                if lk["hit"] or lk["chips"] or lk["card"] or lk["marks"]: leaks.append([s["t"], lk])
+                bad = await page.evaluate("layoutAudit().map(i=>i.kind+': '+i.what)")
+                if bad: dirty.append([s["t"], bad[:3]])
+                if s["t"] == "day":   # Play left running in the question before must not move this one
+                    await page.wait_for_timeout(500); d = await page.evaluate("[SC.st[PK.hw.card.scene.id].day,PK.hw.card.checks[0].show.day,!!SC.playing]")
+                    if d[0] != d[1] or d[2]: dirty.append(["day", "the model moved by itself", d])
+                if s["t"] == "trace" and await page.locator("#vwPlay").is_visible(): await page.click("#vwPlay"); played.append(w)
+                right = i not in (1, 4); want.append([s["k"], right]); await hw_answer(page, right)
+                if end:
+                    await page.wait_for_function("k=>!hwOn()||PK.hw.card.hwk!==k", arg=s["k"], timeout=20000); m = await page.evaluate("document.querySelectorAll('#lnFb').length")
+                    if m: dirty.append([s["t"], "an answer showed before the end"])
+                else:
+                    fb = await page.evaluate("(document.querySelector('#lnFb b')||{}).textContent||''"); bad = await page.evaluate("layoutAudit().map(i=>i.kind+': '+i.what)")
+                    if ("✓" in fb) != right or bad: dirty.append([s["t"], fb, bad[:3]])
+                    await page.click("[data-ln=next]")
+                if i == 2:   # a reload in the middle goes on at the next question; the answers are in this device's own store only
+                    keep = await page.evaluate(KEPT, ["localStorage", code]); await page.reload(); await page.wait_for_function("window.BOOTED && hwOn()", timeout=40000); await page.evaluate("window.pkOpen=u=>{window.HW_URL=u}")
+                    r = await page.evaluate("document.querySelector('.hw-n').textContent"); ok("a reload goes on at the next question" + at, "question 4 of 8" in r and keep and len(keep["p"]) == 3 and [v[0] for v in keep["p"].values()] == [1, 0, 1], [r, keep])
+                if i == 3 and touch:   # turn the device in the middle of a question
+                    await page.wait_for_function(HW_READY, timeout=40000); k0 = await page.evaluate("PK.hw.card.hwk"); await page.set_viewport_size({"width": h, "height": w}); await page.wait_for_timeout(700); await page.wait_for_function(HW_READY, timeout=40000)
+                    z = await page.evaluate("({k:PK.hw.card.hwk,ok:lnTwoPane()?!document.querySelector('#lnPin #vwStage'):!!document.querySelector('#lnPin #vwStage'),bad:layoutAudit().map(i=>i.kind+': '+i.what)})"); ok("turning the device keeps the question, the 3D moves with it" + at, z["k"] == k0 and z["ok"] and not z["bad"], z)
+                    await page.set_viewport_size({"width": w, "height": h}); await page.wait_for_timeout(700)
+            ok("every kind of question: in order, focus on it, 3D beside or above it, clean" + at, not dirty, dirty); ok("no chip, label, sheet or pill gives an answer away" + at, not leaks, leaks)
+            await page.wait_for_selector("#hwNm", timeout=20000); s = await page.evaluate("({h:document.querySelector('#hwT').textContent,f:document.activeElement.id,rows:[...document.querySelectorAll('.hw-r')].map(e=>e.textContent),bad:layoutAudit().map(i=>i.kind+': '+i.what)})")
+            ok("the result counts the first try" + at, s["h"] == "6 of 8 right" and s["f"] == "hwT" and [r == "Right" for r in s["rows"]] == [r for _, r in want] and not s["bad"], s)
+            await page.click(".hw-d >> nth=1 >> summary"); bad = await page.evaluate("layoutAudit().map(i=>i.kind+': '+i.what)"); ok("an opened answer is clean" + at, not bad, bad)
+            # the missed ones once more: the first try stays the score
+            await page.click("[data-hw=again]")
+            for _ in range(2):
+                await page.wait_for_function(HW_READY, timeout=40000); await page.wait_for_timeout(150); await hw_answer(page, True); await page.click("[data-ln=next]")
+            await page.wait_for_selector("#hwNm", timeout=20000); s = await page.evaluate("[document.querySelector('#hwT').textContent,[...document.querySelectorAll('.hw-r')].filter(e=>e.textContent==='Right on the second try').length]"); ok("a second try never changes the score" + at, s == ["6 of 8 right", 2], s)
+            ok("card status, deck, recall and answers did not change" + at, await page.evaluate(STATE) == before)
+            # send back: built on the tap, the name only in its field
+            await page.fill("#hwNm", NAME)
+            if touch:
+                await page.set_viewport_size({"width": h, "height": w}); await page.wait_for_timeout(400); v = await page.input_value("#hwNm"); await page.set_viewport_size({"width": w, "height": h}); await page.wait_for_timeout(400); ok("turning keeps the typed name" + at, v == NAME, v)
+            SCAN = """async nm=>{const hit=[],L=[nm,encodeURIComponent(nm),'6 of 8'],see=(w,t)=>{if(L.some(x=>String(t).includes(x))||w!=='localStorage'&&w!=='title'&&/E\\d\\d\\.\\d\\d\\.\\d\\d#q\\d/.test(String(t)))hit.push(w)};see('localStorage',JSON.stringify({...localStorage}));see('sessionStorage',JSON.stringify({...sessionStorage}));see('address',location.href);see('title',document.title);see('history',JSON.stringify(history.state));see('state',JSON.stringify(state));see('debug box',(document.querySelector('#dbg')||{}).innerText||'');see('DBG',JSON.stringify(typeof DBG==='undefined'?'':DBG));
+              for(const d of await indexedDB.databases()){const db=await new Promise((o,x)=>{const r=indexedDB.open(d.name);r.onsuccess=()=>o(r.result);r.onerror=x});for(const s of db.objectStoreNames){const v=await new Promise(o=>{const r=db.transaction(s).objectStore(s).getAll();r.onsuccess=()=>o(r.result)});see('IndexedDB '+s,JSON.stringify(v))}db.close()}
+              for(const k of await caches.keys())for(const r of await (await caches.open(k)).keys())see('cache',r.url);return hit}"""
+            z = await page.evaluate(SCAN, NAME); ok("before the tap the name and the score are nowhere but on the page" + at, not z and not await page.evaluate("window.HW_URL"), z)
+            await page.click("[data-hw=wa]"); u = await page.evaluate("window.HW_URL"); import urllib.parse as up; txt = up.unquote(u.split("text=", 1)[1]); miss = await page.evaluate("hwMissed(PK.hw).map(k=>hwQ(PK.hw,k).card.title+': '+hwQ(PK.hw,k).q.prompt.slice(0,20))")
+            ok("WhatsApp gets title, name, first-try score, missed questions and the time" + at, u.startswith("https://wa.me/?text=") and PACK_FX["links"][mode]["t"] in txt and NAME in txt and "6 of 8" in txt and len(miss) == 2 and all(m in txt for m in miss) and "Finished: " in txt and "not marks" in txt and "after the due date" not in txt, txt)
+            z = [await page.evaluate(KEPT, [b, code]) for b in ("localStorage", "sessionStorage")]; ok("sent: the answers are cleared from this device" + at, z == [None, None], z)
+            await page.click("[data-hw=mail]"); u = await page.evaluate("window.HW_URL"); ok("email gets the same text, no address filled in" + at, u.startswith("mailto:?subject=") and up.quote(NAME) in u, u[:200])
+            await page.evaluate("Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true})"); await page.click("[data-hw=copy]"); v = await page.input_value("#editTxt"); bad = await page.evaluate("layoutAudit().map(i=>i.kind+': '+i.what)"); await page.keyboard.press("Escape"); await page.wait_for_timeout(150); v2 = await page.input_value("#editTxt"); ok("copy by hand shows the text; it goes when the box closes" + at, NAME in v and v2 == "" and not bad, [v[:80], v2, bad])
+            await page.evaluate("typeof stSave==='function'&&stSave()"); await page.wait_for_timeout(600); z = await page.evaluate(SCAN, NAME); g = [t[:120] for t in logs + urls if "Zqx" in t or "6 of 8" in t or "6%20of%208" in t]; ok("after sending: not in storage, cache, address, saved state, console, debug box or any request" + at, not z and not g, [z, g[:3]])
+            fr = [x for x in urls if not x.startswith("GET ") or "pack=" in x or code[:30] in x]; ok("no request carries the pack or an answer" + at, not fr and not errs, [fr[:3], errs[:2]])
+            await page.reload(); await page.wait_for_function("window.BOOTED && !!document.querySelector('[data-hw=start]')", timeout=40000); ok("after sending and a reload the homework is new" + at, True)
+        except Exception as e:
+            ok("ran to the end" + at, False, str(e).split("\n")[0] + " · " + "; ".join(errs[:2]))
+        await ctx.close()
+    await asyncio.gather(*(one(*c) for c in HW_SIZES[:3])); await asyncio.gather(*(one(*c) for c in HW_SIZES[3:]))
+    if HW_SIZES: ok("Play was running when a question was saved, in at least one size", played, "the Play button was never on the page")
+    if not extra: return
+    # no WebGL: words stand in, the run can be finished; storage blocked: the first page does not promise to keep anything; two tabs: sent answers stay gone
+    async def small(name, js, body):
+        ctx = await browser.new_context(viewport={"width": 1180, "height": 820}, has_touch=True, is_mobile=True)
+        if js: await ctx.add_init_script(js)
+        page = await ctx.new_page()
+        try:
+            await page.goto(f"{base}#pack={codes['hw']}&at=2"); await page.wait_for_function("window.BOOTED && !!document.querySelector('[data-hw=start]')", timeout=40000); await body(ctx, page)
+        except Exception as e:
+            ok(name + ": ran to the end", False, str(e).split("\n")[0])
+        await ctx.close()
+    async def nogl(ctx, page):
+        await page.click("[data-hw=start]"); await page.evaluate("(()=>{PK.hw.list.filter(k=>k!=='E06.01.03#q5').forEach(k=>{PK.hw.got[k]=[1,-1]});hwStop();hwShow()})()")
+        await page.wait_for_function("hwOn()&&PK.hw.card.ck.words&&!!document.querySelector('[data-ln=pick]')", timeout=40000); z = await page.evaluate("({side:[...document.querySelectorAll('.ln-media')].filter(e=>e.getClientRects().length).length,bad:layoutAudit().map(i=>i.kind+': '+i.what)})")
+        await hw_answer_words(page); await page.wait_for_selector("#hwNm", timeout=20000); ok("no WebGL: the turn question is asked in words, no empty 3D column", not z["side"] and not z["bad"], z)
+    async def hw_answer_words(page):
+        await page.click("[data-ln=pick] >> nth=0"); await page.click("[data-ln=hwok]")
+    async def blocked(ctx, page):
+        t = await page.inner_text("#view"); ok("storage blocked: the page says that closing it clears the answers", "clears your answers" in t and "You can stop and come back" not in t, t[:300])
+        await page.click("[data-pk=home]"); await page.wait_for_selector("[data-pk=start]", timeout=20000); t = await page.inner_text("#view"); ok("storage blocked: the pack's first page promises nothing either", "until you close this tab" in t and "on this device only" not in t, t[:300])
+    async def tabs(ctx, page):
+        await page.click("[data-hw=start]"); await page.wait_for_function(HW_READY, timeout=40000); await hw_answer(page, True); p2 = await ctx.new_page(); await p2.goto(f"{base}#pack={codes['hw']}"); await p2.wait_for_function("window.BOOTED && !!document.querySelector('[data-pk=start]')", timeout=40000)
+        a = await p2.evaluate("({h:Object.keys(PKS.hw(PK.cur.key,PK.cur.code).h.p).length,t:document.querySelector('.pk-rows').innerText})"); await page.evaluate("(()=>{PK.hw.sent=true;hwSave()})()"); await p2.click("[data-pk=item][data-n='1']"); await p2.wait_for_timeout(500)
+        b = await page.evaluate("PKS.hw(PK.cur.key,PK.cur.code)"); ok("two tabs: progress shows in both, sent answers do not come back", a["h"] == 1 and "1 of 8 answered" in a["t"] and not b.get("h") and 1 in b["s"], [a, b])
+    await small("no WebGL", "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}", nogl)
+    await small("storage blocked", "Storage.prototype.setItem=function(){throw new Error('blocked')}", blocked); await small("two tabs", "", tabs)
+    # past the due date: still open, the page and the message say so, nothing is kept in any store
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True); page = await ctx.new_page()
+    try:
+        code = codes["past"]; await page.goto(f"{base}#pack={code}&at=2"); await page.wait_for_function("window.BOOTED && !!document.querySelector('[data-hw=start]')", timeout=40000); await page.evaluate("window.pkOpen=u=>{window.HW_URL=u}"); t = await page.inner_text("#view")
+        await page.click("[data-hw=start]"); await page.wait_for_function(HW_READY, timeout=40000); await hw_answer(page, True); await page.wait_for_selector("#hwNm", timeout=20000)
+        z = await page.evaluate("[localStorage.getItem(CONFIG.keys.pack),(sessionStorage.getItem(CONFIG.keys.pack)||'').includes('\"h\"')]"); await page.click("[data-hw=wa]"); u = await page.evaluate("decodeURIComponent(window.HW_URL)")
+        ok("after the due date: open, marked, kept nowhere", "This was due" in t and "(after the due date)" in u and z == [None, False], [t[:200], u, z])
+    except Exception as e:
+        ok("after the due date: ran to the end", False, str(e).split("\n")[0])
+    await ctx.close()
 
 
 async def sfb_flows(browser, base, report):

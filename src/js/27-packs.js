@@ -76,7 +76,7 @@ async function pkResolve(p){const has=k=>p.items.some(x=>x.k===k),qc=[...new Set
   const cards={};await Promise.all(qc.filter(pkShown).map(id=>cdCard(id).then(c=>{cards[id]=c;})));
   const q=p.q.filter(x=>{const [id,qi]=x.split('#');return cards[id]&&cards[id].checks.some(k=>k.id===qi);}),rows=[];
   p.items.forEach((x,i)=>{const r=pkRow(x,{sc,eps,q});if(r)rows.push({...r,n:i+1});});
-  return {rows,q,gone:p.items.length-rows.length+(p.q.length-q.length),min:pkMin(rows)};}
+  return {rows,q,gone:p.items.length-rows.length+(p.q.length-q.length),min:pkMin(rows),cards};}
 /* one item → what a row shows; null = not in the app's lists */
 function pkRow(x,L){const T=STR.pk,M=CONFIG.packs.min;
   if(x.k==='c'){const m=pkShown(x.id);return m?{x,icon:'cards',title:m.title,sub:T.kind.c,min:M.card}:null;}
@@ -94,13 +94,17 @@ const pkPast=d=>!!d&&stLocalDate()>d;
 const PKS={mem:{},
   box(late){return FLAGS.test||late?'sessionStorage':'localStorage';},
   read(b){try{const j=JSON.parse(window[b].getItem(CONFIG.keys.pack)),o={};if(j&&typeof j==='object')for(const k of Object.keys(j)){const e=j[k];
-      if(/^[a-z0-9]{1,8}$/.test(k)&&e&&typeof e.c==='string'&&pkKey(e.c)===k&&Array.isArray(e.s))o[k]={c:e.c,s:e.s.filter(n=>Number.isInteger(n)&&n>0&&n<=CONFIG.packs.items),t:+e.t||0,d:pkDate(e.d)};}return o;}catch(_){return {};}},
-  write(b,o){try{if(Object.keys(o).length)window[b].setItem(CONFIG.keys.pack,JSON.stringify(o));else window[b].removeItem(CONFIG.keys.pack);return true;}catch(_){return false;}},
+      if(/^[a-z0-9]{1,8}$/.test(k)&&e&&typeof e.c==='string'&&pkKey(e.c)===k&&Array.isArray(e.s)){o[k]={c:e.c,s:e.s.filter(n=>Number.isInteger(n)&&n>0&&n<=CONFIG.packs.items),t:+e.t||0,d:pkDate(e.d)};const h=b==='localStorage'&&hwClean(e.h);if(h)o[k].h=h;if(+e.z>0)o[k].z=+e.z;}}return o;}catch(_){return {};}},
+  /* homework answers (h) go to this device's own store only, before the due date: never to sessionStorage (a late pack, testing mode) */
+  write(b,o){try{if(b!=='localStorage')o=Object.fromEntries(Object.entries(o).map(([k,{h,...e}])=>[k,e]));if(Object.keys(o).length)window[b].setItem(CONFIG.keys.pack,JSON.stringify(o));else window[b].removeItem(CONFIG.keys.pack);return true;}catch(_){return false;}},
   /* past the due date or too old: gone from this device */
   tidy(){if(FLAGS.test)return;const o=this.read('localStorage'),n=Object.keys(o).length,old=Date.now()-CONFIG.packs.keepDays*864e5;for(const k of Object.keys(o))if(pkPast(o[k].d)||o[k].t<old)delete o[k];
     Object.keys(o).sort((a,b)=>o[b].t-o[a].t).slice(CONFIG.packs.keep).forEach(k=>delete o[k]);if(Object.keys(o).length!==n)this.write('localStorage',o);},
   get(k){return this.mem[k]||this.read('sessionStorage')[k]||(FLAGS.test?null:this.read('localStorage')[k])||null;},
-  put(k,e){this.mem[k]=e;const late=pkPast(e.d),b=this.box(late),o=this.read(b);o[k]=e;this.write(b,o);if(late&&!FLAGS.test){const l=this.read('localStorage');if(l[k]){delete l[k];this.write('localStorage',l);}}},   // past its date: this tab only
+  /* the homework part (h = answers, z = when it was sent) belongs to the store, not to this tab: only hwSave writes it (own), so a second tab never brings sent answers back or wipes new ones */
+  hw(k,c){const e=FLAGS.test?null:this.read('localStorage')[k];return e&&e.c===c?e:null;},
+  put(k,e,own){const late=pkPast(e.d),b=this.box(late),o=this.read(b),l=b==='localStorage'&&o[k]&&o[k].c===e.c?o[k]:null;if(!own){const {h,z,...r}=e;e=r;if(l&&l.h)e.h=l.h;if(l&&l.z)e.z=l.z;}if(l)e.s=[...new Set(l.s.concat(e.s))];
+    this.mem[k]=e;o[k]=e;this.ok=this.write(b,o);if(late&&!FLAGS.test){const l=this.read('localStorage');if(l[k]){delete l[k];this.write('localStorage',l);}}},   // past its date: this tab only
   open(code,due){const k=pkKey(code);let e=this.get(k);if(!e||e.c!==code){delete PK.res[k];e={c:code,s:[],d:due};}   // two codes with one key (a crafted link): the newer one replaces the older
     e.t=Date.now();e.d=due;this.put(k,e);return k;},
   mark(k,n){const e=this.get(k);if(!e||e.s.includes(n))return;e.s=e.s.concat(n);e.t=Date.now();this.put(k,e);}};
@@ -108,7 +112,9 @@ const PKS={mem:{},
 /* ---------- the pack a page belongs to (05-router.js calls pkEnter on every route change, before the page is drawn) ---------- */
 const pkMatch=(r,x)=>!!x&&((r.name==='card'&&x.k==='c'&&x.id===r.id)||(r.name==='scene'&&x.k==='s'&&x.id===r.id)||(r.name==='ep'&&x.k==='v'&&x.ep===r.id));
 const pkParsePk=v=>{const m=/^([a-z0-9]{1,8})\.(\d{1,2})$/.exec(v||'');return m?{key:m[1],n:+m[2]}:null;};
-function pkEnter(r){let c=null;PK.say='';
+function pkEnter(r,was){let c=null;PK.say='';
+  PK.back=was&&was.name===r.name?r.name==='pack'&&was.v==='guide'&&!r.v?'guide':r.name==='packs'&&was.view==='share'&&r.view!=='share'?'share':'':'';   // closing the guide or Share: the focus goes back to its button
+
   if(pkLive()&&r.name==='pack'){const d=pkRead(r.code);PK.why=d.ok?'':d.why;if(d.ok){c={key:PKS.open(r.code,d.pack.due),code:r.code,pack:d.pack,drop:d.drop,n:r.at&&'lmh'.includes((d.pack.items[r.at-1]||{k:'-'}).k)?r.at:0};}PK.bad=d.ok?null:d;}
   else if(pkLive()&&r.pk){const a=pkParsePk(r.pk),e=a&&PKS.get(a.key),d=e&&pkRead(e.c);if(d&&d.ok&&pkMatch(r,d.pack.items[a.n-1]))c={key:a.key,code:e.c,pack:d.pack,drop:d.drop,n:a.n};else r.pk=null;}
   PK.cur=c;if(c&&c.n)PKS.mark(c.key,c.n);if(c)pkReady(c);
@@ -142,33 +148,35 @@ SCREENS.pack=function(v){const T=STR.pk,c=PK.cur;ROUTE.crumbs=[{label:T.crumb}];
   if(R.err){page(T.loadT,T.loadP,`<button type="button" class="btn pri" data-pk="retry">${esc(T.retry)}</button>`);return;}
   if(!R.rows){v.innerHTML=`<p class="mut" role="status">${esc(T.loading)}</p>`;return;}
   if(!R.rows.length){page(T.bad.none.t,T.bad.none.p,pkLocked()?'':`<button type="button" class="btn pri" data-go="${CONFIG.home}">${esc(T.openApp)}</button>`);return;}
-  if(ROUTE.at){const r=R.rows.find(x=>x.n===ROUTE.at);if(r&&['l','m','h'].includes(r.x.k)){pkStep(v,c,R,r);window.PK_READY=ROUTE.raw;return;}}
+  if(ROUTE.at){const r=R.rows.find(x=>x.n===ROUTE.at);if(r&&['l','m','h'].includes(r.x.k)){if(pkStep(v,c,R,r)!==false)window.PK_READY=ROUTE.raw;return;}}
   const g=ROUTE.v==='guide'&&c.pack.o.g,side=g&&DEV.cls==='dev-d',sheet=g&&DEV.cls==='dev-tl';
   if(g&&!side&&!sheet)v.innerHTML=`<div class="pk-guidep"><button type="button" class="btn ghost pk-back" data-pk="home">${icon('back',18)} ${esc(T.backTo)}</button>${pkGuide(c,R,'h1')}</div>`;
   else{v.innerHTML=pkHomeHtml(c,R,side)+(sheet?`<dialog class="pk-dlg" id="pkGd" aria-labelledby="pkGT"><div class="pk-dsc" data-cue>${pkGuide(c,R,'h2')}</div><div class="row pk-dft"><span class="sp"></span><button type="button" class="btn" data-pk="home">${esc(STR.close)}</button></div></dialog>`:'');
     if(sheet)pkDialog('#pkGd',pkToHome);}
   window.PK_READY=ROUTE.raw;};
 function pkDialog(s,leave){const d=$(s);if(!d)return;d.addEventListener('cancel',e=>{e.preventDefault();leave();});d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)leave();});d.showModal();cueSoon();}
-function pkHomeHtml(c,R,side){const T=STR.pk,p=c.pack,e=PKS.get(c.key)||{s:[]},did=R.rows.filter(r=>e.s.includes(r.n)).length,next=R.rows.find(r=>!e.s.includes(r.n)),gone=c.drop+R.gone;
-  const start=`<p class="xs mut">${esc(PKS.box(pkPast(p.due))==='localStorage'?T.stays:T.staysTab)}</p><div class="pk-start"><div class="pk-go">${p.o.g?`<button type="button" class="btn" data-pk="guide" data-fk="pk-guide"${side?' aria-expanded="true"':''}>${esc(T.guide)}</button>`:''}<button type="button" class="btn pri pk-big" data-pk="start" data-fk="pk-start">${icon('play',20)} ${esc(!did?T.start:next?T.goOn:T.again)}</button></div></div>`;
+function pkHomeHtml(c,R,side){const T=STR.pk,p=c.pack,e=PKS.get(c.key)||{s:[]},did=R.rows.filter(r=>e.s.includes(r.n)).length,next=pkNextRow(c,R),gone=c.drop+R.gone;
+  const start=`<p class="xs mut">${esc(PKS.box(pkPast(p.due))==='localStorage'&&PKS.ok!==false?T.stays:T.staysTab)}</p><div class="pk-start"><div class="pk-go">${p.o.g?`<button type="button" class="btn" data-pk="guide" data-fk="pk-guide"${PK.back==='guide'?' data-focus-first':''}${side?' aria-expanded="true"':''}>${esc(T.guide)}</button>`:''}<button type="button" class="btn pri pk-big" data-pk="start" data-fk="pk-start">${icon('play',20)} ${esc(!did?T.start:next?T.goOn:T.again)}</button></div></div>`;
   return `<div class="pk-home${side?' has-guide':''}">
     <div class="pk-lead"><p class="sm mut">${esc(T.made)}</p><h1>${esc(p.title||T.untitled)}</h1>
       ${p.note?`<section class="card pk-note"><p class="pk-text">${esc(p.note)}</p><p class="sm mut">${esc(T.noteFrom)}</p></section>`:''}
       <div class="row pk-meta"><p><b>${esc(T.about(R.min))}</b>${p.due?` · ${esc((pkPast(p.due)?T.wasDue:T.due)(pkDue(p.due),CONFIG.packs.homework?p.q.length:0))}`:''}${did?` · ${esc(T.opened(did,R.rows.length))}`:''}</p></div>
       ${gone?`<p class="sm pk-gone" role="status">${esc(T.gone(gone))}</p>`:''}${start}</div>
-    <div class="pk-list"><h2 class="sr">${esc(T.inPack)}</h2><ol class="pk-rows">${R.rows.map(r=>`<li>${pkStuRow(r,e.s.includes(r.n))}</li>`).join('')}</ol>
+    <div class="pk-list"><h2 class="sr">${esc(T.inPack)}</h2><ol class="pk-rows">${R.rows.map(r=>`<li>${pkStuRow(r,e.s.includes(r.n),r.x.k==='h'?hwSo(c,R):null)}</li>`).join('')}</ol>
       ${p.o.r?`<p class="pk-expl"><button type="button" class="btn sm" data-go="${CONFIG.home}">${esc(T.explore)}</button></p>`:''}${editBtn('screen','pack','src/js/27-packs.js + content/strings.js (STR.pk)')}</div>
     ${side?`<aside class="card pk-side" aria-label="${esc(T.guideT)}">${pkGuide(c,R,'h2')}<button type="button" class="btn" data-pk="home">${esc(T.hideGuide)}</button></aside>`:''}</div>`;}
-const pkStuRow=(r,on)=>`<button type="button" class="pk-row" data-pk="item" data-n="${r.n}"><span class="pk-ic">${icon(r.icon,24)}</span><span class="pk-tx"><b class="${r.x.k==='m'?'pk-clip':''}">${esc(r.title)}</b><span class="sm mut">${esc(r.sub)}${on?' · '+esc(STR.pk.seen):''}</span></span><span class="sm mut pk-min">${on?icon('check',20):''}${r.min?esc(STR.pk.min(Math.max(1,Math.round(r.min)))):''}</span></button>`;
+/* where Continue goes: the first item not opened yet, or homework that is not finished */
+const pkHwHalf=c=>{const w=hwSo(c,PK.res[c.key]);return !!w&&w.n<w.m;};
+function pkNextRow(c,R){const s=(PKS.get(c.key)||{s:[]}).s;return R.rows.find(r=>!s.includes(r.n)||r.x.k==='h'&&pkHwHalf(c));}
+const pkStuRow=(r,on,hw)=>`<button type="button" class="pk-row" data-pk="item" data-n="${r.n}"><span class="pk-ic">${icon(r.icon,24)}</span><span class="pk-tx"><b class="${r.x.k==='m'?'pk-clip':''}">${esc(r.title)}</b><span class="sm mut">${esc(r.sub)}${hw?' · '+esc(STR.pk.hw.so(hw.n,hw.m)):on?' · '+esc(STR.pk.seen):''}</span></span><span class="sm mut pk-min">${on&&!(hw&&hw.n<hw.m)?icon('check',20):''}${r.min?esc(STR.pk.min(Math.max(1,Math.round(r.min)))):''}</span></button>`;
 function pkGuide(c,R,h){const T=STR.pk.guideW,has=k=>R.rows.some(r=>r.x.k===k),rows=[['packs',T.start]];   // only what is in this pack
   if(has('v'))rows.push(['play',R.rows.some(r=>r.x.k==='v'&&r.x.cut!=='short')?T.v:T.vShort]);if(has('c'))rows.push(['cards',T.c]);if(has('s'))rows.push(['scene',DEV.input==='in-mouse'?T.sMouse:T.s]);if(has('l'))rows.push(['link',T.l]);if(has('h'))rows.push(['quiz',T.h(R.q.length)]);
   return `<${h} id="pkGT" class="pk-ghd" tabindex="-1" autofocus>${esc(T.t)}</${h}><p class="mut">${esc(T.lead)}</p><ul class="pk-gl">${rows.map(([i,w])=>`<li><span class="pk-ic">${icon(i,24)}</span><div><${h==='h1'?'h2':'h3'}>${esc(w.t)}</${h==='h1'?'h2':'h3'}><p>${esc(w.p)}</p></div></li>`).join('')}</ul><p class="card pk-wa"><b>${esc(T.waT)}</b> ${esc(T.waP)}</p>`;}
-/* a note, a web link (site name shown, one tap to confirm by leaving) or the homework's place */
-function pkStep(v,c,R,r){const T=STR.pk,x=r.x;
+/* a note or a web link (site name shown, one tap to confirm by leaving); the homework is 28-homework.js. false = still loading */
+function pkStep(v,c,R,r){const T=STR.pk,x=r.x;if(x.k==='h')return hwDraw(v,c,R,r);
   v.innerHTML=`<section class="card pk-step"><span class="pk-ic">${icon(r.icon,24)}</span>${x.k==='m'?`<h1>${esc(T.kind.m)}</h1><p class="pk-text">${esc(x.text)}</p><p class="sm mut">${esc(T.noteFrom)}</p>`
-    :x.k==='l'?`<h1>${esc(r.title)}</h1><p>${esc(T.leaveP)}</p><p class="pk-host"><b>${esc(x.host)}</b></p><p class="xs mut pk-url">${esc(x.url)}</p><p class="sm mut">${esc(T.leaveWarn)}</p><p><a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" data-pk="leave">${esc(T.leaveB(x.host))}</a></p>`
-    :`<h1>${esc(r.title)}</h1><p>${esc(T.hwSoon)}</p><ul>${[...new Set(R.q.map(q=>q.split('#')[0]))].map(id=>`<li>${esc(((LN.idx&&LN.idx.cards.find(c=>c.id===id))||{title:id}).title)}</li>`).join('')}</ul>`}
-    <div class="row"><button type="button" class="btn" data-pk="home">${esc(T.backTo)}</button></div>${editBtn('screen','pack step','src/js/27-packs.js + content/strings.js (STR.pk)')}</section>`;}
+    :x.k==='l'?`<h1>${esc(r.title)}</h1><p>${esc(T.leaveP)}</p><p class="pk-host"><b>${esc(x.host)}</b></p><p class="xs mut pk-url">${esc(x.url)}</p><p class="sm mut">${esc(T.leaveWarn)}</p><p><a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" data-pk="leave">${esc(T.leaveB(x.host))}</a></p>`:''}
+    <div class="row"><button type="button" class="btn" data-pk="home">${esc(T.backTo)}</button></div>${editBtn('screen','pack step','src/js/27-packs.js + content/strings.js (STR.pk)')}</section>`;return true;}
 
 /* ---------- maker: saved drafts (state.packs, add-only; 04-storage.js calls pkFill / pkMerge) ---------- */
 const pkNewSt=()=>({on:false,list:{},t:0});
@@ -252,7 +260,7 @@ const pkMini=p=>{const T=STR.pk,R=pkRowsOf(p);return R.length?`<ol class="pk-min
 function pkDeskHtml(p){const T=STR.pk,F=pkFindList();return `<div class="pk-desk"><section class="card pk-dl" data-cue aria-label="${esc(T.filters)}">${pkFilters(F)}<p><button type="button" class="btn sm" data-go="packs">${esc(T.packsT)}</button></p></section>
     <section class="pk-dm" aria-label="${esc(T.findT)}"><h1>${esc(T.findT)}</h1>${pkSearch()}<div class="pk-res" id="pkRes" data-cue>${pkRowsHtml(p,F)}</div><div class="card pk-prev" id="pkPrev">${pkPrevHtml(F)}</div></section>
     <section class="card pk-dr" aria-labelledby="pkPT"><h2 id="pkPT">${esc(p.title||T.untitled)}</h2><div class="pk-drs" data-cue>${pkArrangeHtml(p)}</div><div class="pk-foot"><p class="sm mut" data-pklen>${esc(pkLenT(p))}</p>${pkGoShare(p)}</div></section></div>`;}
-const pkGoShare=p=>`<button type="button" class="btn pri pk-big" data-pk="view" data-v="share" data-fk="pk-share" id="pkGoShare"${p.items.length?'':' disabled'}>${esc(STR.pk.shareB)}</button>`;
+const pkGoShare=p=>`<button type="button" class="btn pri pk-big" data-pk="view" data-v="share" data-fk="pk-share" id="pkGoShare"${PK.back==='share'?' data-focus-first':''}${p.items.length?'':' disabled'}>${esc(STR.pk.shareB)}</button>`;
 function pkPrevHtml(F){const T=STR.pk,r=F.rows.find(x=>x.s&&x.s===PK.look)||(F.rows[0]&&F.rows[0].s?F.rows[0]:null);return r?`<h2>${esc(r.title)}</h2><p class="sm mut">${esc(r.sub)}</p><p>${esc(r.text||'')}</p>`:`<p class="sm mut">${esc(T.prevNone)}</p>`;}
 
 function pkArrangeHtml(p){const T=STR.pk,C=CONFIG.packs,R=pkRowsOf(p),D=isDesk(),h=D?'h2':'h1',links=R.filter(r=>r.x.k==='l').length;
@@ -275,7 +283,7 @@ const pkSum=p=>{const O=pkOut(p);return STR.pk.itemsN(O.rows.length)+' · '+STR.
 const pkLenT=p=>{const O=pkOut(p),T=STR.pk;return O.over>0?T.tooLong(O.over):T.len(O.len,CONFIG.packs.maxLink);};
 /* homework: the Checks of the cards in this pack (and of cards already chosen), one tick per question */
 function pkHwPick(p){const T=STR.pk,ids=[...new Set(p.items.map(pkItem).filter(x=>x.k==='c').map(x=>x.id).concat(p.q.map(q=>q.split('#')[0])))].filter(pkShown);
-  return `<p class="sm"><b>${esc(T.hwPick(p.q.length,CONFIG.packs.questions))}</b></p>${CONFIG.packs.homework?'':`<p class="sm mut">${esc(T.hwNot)}</p>`}${ids.length?ids.map(id=>{const c=PK.cards&&PK.cards[id];return c?`<fieldset class="pk-fs"><legend>${esc(c.title)}</legend>${c.checks.map(q=>{const k=id+'#'+q.id,on=p.q.includes(k);return `<label class="pk-ql"><input type="checkbox" data-pkq="${esc(k)}" id="pkq-${esc(id.replace(/\./g,'_')+'_'+q.id)}"${on?' checked':''}${!on&&p.q.length>=CONFIG.packs.questions?' disabled':''}><span>${esc(q.prompt)}${lnIsDrill(q)?` <span class="xs mut">${esc(T.is3d)}</span>`:''}</span></label>`;}).join('')}</fieldset>`:'';}).join(''):`<p class="sm mut">${esc(T.hwNone)}</p>`}`;}
+  return `<p class="sm"><b>${esc(T.hwPick(p.q.length,CONFIG.packs.questions))}</b></p>${ids.length?ids.map(id=>{const c=PK.cards&&PK.cards[id];return c?`<fieldset class="pk-fs"><legend>${esc(c.title)}</legend>${c.checks.map(q=>{const k=id+'#'+q.id,on=p.q.includes(k);return `<label class="pk-ql"><input type="checkbox" data-pkq="${esc(k)}" id="pkq-${esc(id.replace(/\./g,'_')+'_'+q.id)}"${on?' checked':''}${!on&&p.q.length>=CONFIG.packs.questions?' disabled':''}><span>${esc(q.prompt)}${lnIsDrill(q)?` <span class="xs mut">${esc(T.is3d)}</span>`:''}</span></label>`;}).join('')}</fieldset>`:'';}).join(''):`<p class="sm mut">${esc(T.hwNone)}</p>`}`;}
 
 /* ---------- share ---------- */
 function pkShareHtml(p){const T=STR.pk,O=pkOut(p),bad=O.over>0,one=['dev-p','dev-tp'].includes(DEV.cls),sw=(k,l,on,off)=>`<button type="button" class="tgl-row pk-sw" role="switch" aria-checked="${!!p.o[k]}" data-pk="opt" data-v="${k}" data-fk="pk-o-${k}"><span class="nm">${esc(l)}<span class="sm mut" data-pkon="${esc(on)}" data-pkoff="${esc(off)}">${esc(p.o[k]?on:off)}</span></span><span class="sm" aria-hidden="true">${esc(p.o[k]?T.on:T.off)}</span><i class="tgl" aria-hidden="true"></i></button>`;
@@ -283,12 +291,12 @@ function pkShareHtml(p){const T=STR.pk,O=pkOut(p),bad=O.over>0,one=['dev-p','dev
   return `<div class="pk-share"><div class="pk-s1"><section class="card"><h2>${esc(p.title||T.untitled)}</h2><p class="pk-link" id="pkLinkT">${esc(pkShort(O.url))}</p><p class="sm${bad?' pk-err':' mut'}" data-pklen${bad?' role="alert"':''}>${esc(pkLenT(p))}</p>
       <div class="row"><button type="button" class="btn" data-pk="cplink"${bad?' disabled':''}>${icon('link',20)} ${esc(T.copyLink)}</button><button type="button" class="btn" data-pk="try"${bad?' disabled':''}>${esc(T.tryIt)}</button></div></section>
       ${one?'':qr}</div>
-    <div class="pk-s2"><label for="pkMs"><b>${esc(T.msgL)}</b></label><textarea id="pkMs" rows="5"${p.msg==null?'':' aria-describedby="pkOwnT"'} maxlength="${CONFIG.packs.msg}">${esc(pkMsg(p,O))}</textarea><div class="pk-own" id="pkOwn"${p.msg==null?' hidden':''}><p class="sm" id="pkOwnT">${esc(T.ownMsg)}</p><button type="button" class="btn sm" data-pk="automsg">${esc(T.autoMsg)}</button></div>
+    <div class="pk-s2"><section class="card">${sw('g',T.oG,T.oGon,T.oGoff)}${CONFIG.packs.homework&&O.q.length?sw('a',T.oA,T.oAon,T.oAoff):''}${sw('r',T.oR,T.oRon,T.oRoff)}</section>
+      <label for="pkMs"><b>${esc(T.msgL)}</b></label><textarea id="pkMs" rows="5"${p.msg==null?'':' aria-describedby="pkOwnT"'} maxlength="${CONFIG.packs.msg}">${esc(pkMsg(p,O))}</textarea><div class="pk-own" id="pkOwn"${p.msg==null?' hidden':''}><p class="sm" id="pkOwnT">${esc(T.ownMsg)}</p><button type="button" class="btn sm" data-pk="automsg">${esc(T.autoMsg)}</button></div>
       <div class="pk-send"><button type="button" class="btn pri pk-big" data-pk="send"${bad?' disabled':''}>${icon('send',20)} ${esc(navigator.share?T.send:T.copyAll)}</button><p class="xs mut">${esc(navigator.share?T.sendSub:T.copySub)}</p><p class="sm pk-ok" role="status" id="pkSayS"></p>
       <div class="row"><button type="button" class="btn" data-pk="wa"${bad?' disabled':''}>WhatsApp</button><button type="button" class="btn" data-pk="mail"${bad?' disabled':''}>${esc(T.email)}</button></div></div>
       ${one?qr:''}
-      <section class="card">${sw('g',T.oG,T.oGon,T.oGoff)}${CONFIG.packs.homework&&O.q.length?sw('a',T.oA,T.oAon,T.oAoff):''}${sw('r',T.oR,T.oRon,T.oRoff)}</section>
-      <p class="sm mut">${esc(T.oldLink)}</p>${O.q.length?`<p class="sm mut">${esc(CONFIG.packs.homework?T.practice:T.hwNot)}</p>`:''}${FLAGS.test?`<p class="sm mut">${esc(T.testLink)}</p>`:''}</div>
+      <p class="sm mut">${esc(T.oldLink)}</p>${CONFIG.packs.homework&&O.q.length?`<p class="sm mut">${esc(T.practice)}</p>`:''}${FLAGS.test?`<p class="sm mut">${esc(T.testLink)}</p>`:''}</div>
     ${editBtn('screen','packs share','src/js/27-packs.js + content/strings.js (STR.pk)')}</div>`;}
 const pkShort=u=>{const s=u.replace(/^https:\/\//,'');return s.length>CONFIG.packs.showLink?s.slice(0,CONFIG.packs.showLink)+'…':s;};
 /* the QR library loads on this screen only; nothing goes to an online service */
@@ -298,7 +306,8 @@ function pkQrSvg(url){const q=window.qrcode(0,'L');q.addData(url,'Byte');q.make(
 function pkQr(p){const el=$('#pkQr'),O=pkOut(p),T=STR.pk;if(!el)return;if(O.len>CONFIG.packs.qrMax){el.innerHTML=`<p class="sm">${esc(T.qrLong)}</p>`;return;}
   pkQrLoad().then(()=>{const e=$('#pkQr');if(e&&ROUTE.view==='share'&&ROUTE.p===p.id)e.innerHTML=pkQrSvg(pkOut(p).url)+`<p class="xs mut">${esc(T.qrHint)}</p>`;},()=>{const e=$('#pkQr');if(e)e.innerHTML=`<p class="sm">${esc(T.qrFail)}</p>`;});}
 async function pkCopy(t,ok){try{await navigator.clipboard.writeText(t);if($('#pkSh'))pkSay(ok);else toast(ok);}   // a toast sits behind the desktop Share dialog
-  catch(_){const d=$('#editdlg');$('#editT').textContent=STR.pk.copyHand;$('#editChatL').parentElement.classList.add('hidden');$('#editTxt').value=t;$('#editMsg').textContent='';d.addEventListener('close',()=>$('#editChatL').parentElement.classList.remove('hidden'),{once:true});d.showModal();$('#editTxt').select();}}
+  catch(_){pkCopyHand(t);}}
+function pkCopyHand(t){const d=$('#editdlg');$('#editT').textContent=STR.pk.copyHand;$('#editChatL').parentElement.classList.add('hidden');$('#editTxt').value=t;$('#editMsg').textContent='';d.addEventListener('close',()=>$('#editChatL').parentElement.classList.remove('hidden'),{once:true});d.showModal();$('#editTxt').select();}
 
 /* ---------- events ---------- */
 const pkSay=s=>{const e=$('#pkSayS')||$('#pkSay');if(e){e.textContent='';setTimeout(()=>{e.textContent=s;},30);}};
@@ -316,7 +325,7 @@ function pkClick(b,e){const a=b.dataset.pk,T=STR.pk,c=PK.cur,p=ROUTE.name==='pac
   if(a==='home')return pkToHome();if(a==='next')return pkNext();if(a==='retry')return pkRetry();
   if(a==='mretry'){PK.err='';PK.epsP=null;if(!SC.idx){SC.idxP=null;SC.err=null;}LN.err=null;return render();}
   if(a==='guide'&&c)return ROUTE.v==='guide'?pkToHome():go(pkHome(c)+'&v=guide');
-  if(a==='start'&&c){const R=PK.res[c.key],s=(PKS.get(c.key)||{s:[]}).s;return go(pkHash(c,R.rows.find(r=>!s.includes(r.n))||R.rows[0]));}
+  if(a==='start'&&c){const R=PK.res[c.key];return go(pkHash(c,pkNextRow(c,R)||R.rows[0]));}
   if(a==='item'&&c){const r=PK.res[c.key].rows.find(x=>x.n===+b.dataset.n);if(r)go(pkHash(c,r));return;}
   if(a==='new'){const n=pkNew();PK.q='';PK.type='';PK.ch='';PK.open=null;PK.form='';return go(pkTo('find',n));}
   if(a==='longest')return pkLongest();if(a==='delno'){const id=PK.del;PK.del='';render();const n=$(`#view [data-fk="pk-del-${id}"]`);if(n)n.focus();return;}
@@ -373,8 +382,8 @@ document.addEventListener('pointermove',e=>{const D=PK.drag;if(!D||e.pointerId!=
 const pkDrop=ok=>{const D=PK.drag;if(!D)return;PK.drag=null;D.li.style.transform='';D.li.classList.remove('dragging');$$('#pkAl>li').forEach(x=>x.classList.remove('drop-a','drop-b'));const p=pkGet(ROUTE.p);if(ok&&p&&pkMove(p,D.i,D.to)){pkArrPaint(p);pkSay(STR.pk.moved(D.to+1,p.items.length));}};
 document.addEventListener('pointerup',e=>{if(PK.drag&&PK.drag.id===e.pointerId)pkDrop(true);});document.addEventListener('pointercancel',e=>{if(PK.drag&&PK.drag.id===e.pointerId)pkDrop(false);});
 onDevice(()=>{if(ROUTE.name!=='packs'&&!(ROUTE.name==='pack'&&ROUTE.v==='guide'))return;
-  const f=document.activeElement&&document.activeElement.id,y=scrollY,keep=[...document.querySelectorAll('#view :is(input[type=text],textarea)[id]')].map(e=>[e.id,e.value]);render();   // half-typed words stay through a turn
-  for(const [id,val] of keep){const e=document.getElementById(id);if(e&&e.value!==val)e.value=val;}if(f&&$('#'+f))$('#'+f).focus({preventScroll:true});scrollTo(0,y);});   // guide and share change place (page · sheet · side panel), so these two redraw; picks, words and scroll live in PK / state
+  const ae=document.activeElement,f=ae&&ae.id,dp=ae&&ae.dataset&&ae.dataset.pk,y=scrollY,keep=[...document.querySelectorAll('#view :is(input[type=text],textarea)[id]')].map(e=>[e.id,e.value]);render();   // half-typed words stay through a turn
+  for(const [id,val] of keep){const e=document.getElementById(id);if(e&&e.value!==val)e.value=val;}if(f&&$('#'+f))$('#'+f).focus({preventScroll:true});else if(dp&&!document.activeElement.matches('[data-pk]')){const b=$v(`#view [data-pk="${dp}"]`);if(b)b.focus({preventScroll:true});}scrollTo(0,y);});   // guide and share change place (page · sheet · side panel), so these two redraw; picks, words and scroll live in PK / state
 
 /* overlay line: numbers and reasons only — never the note, a title or a name */
 function pkDbg(){if(typeof dbgOn!=='function'||!dbgOn('packs'))return;const c=PK.cur,R=c&&PK.res[c.key]||{},p=ROUTE.name==='packs'&&ROUTE.p?pkGet(ROUTE.p):null;

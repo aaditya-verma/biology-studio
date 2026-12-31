@@ -8,6 +8,8 @@
  "links": {
   "full": {"t": "Week 3: from two layers to three strips", "n": "Watch the video first. Turn the 3D slice yourself before you try the questions.", "i": ["v:S1E01.general", "c:E05.02.01", "s:sc-E05.02.01@17", "m:Pause here: which layer does the notochord come from?", "c:E06.02.01", "c:E99.01.01", "l:https://example.org/reading/week-3|Extra reading", "h"], "h": {"q": ["E05.02.01#q2", "E05.02.01#q3", "E06.02.01#q2", "E06.02.01#q4"], "d": "2099-01-08"}, "o": {"g": 1, "a": 0, "r": 1}},
   "locked": {"t": "Only this pack", "i": ["c:E05.02.01", "s:sc-E05.02.01@17", "v:S1E01.general"], "o": {"g": 1, "a": 0, "r": 0}},
+  "hw": {"t": "Homework: every kind of question, answers at the end", "i": ["c:E05.02.01", "h"], "h": {"q": ["E05.02.01#q1", "E05.02.01#q2", "E05.02.01#q5", "E06.01.03#q5", "E06.01.04#q4", "E06.02.02#q4", "E05.02.01#q4", "E06.01.02#q5"], "d": "2099-01-08"}, "o": {"g": 1, "a": 0, "r": 1}},
+  "hwnow": {"t": "Homework: every kind of question, answers straight away", "i": ["c:E05.02.01", "h"], "h": {"q": ["E05.02.01#q1", "E05.02.01#q2", "E05.02.01#q5", "E06.01.03#q5", "E06.01.04#q4", "E06.02.02#q4", "E05.02.01#q4", "E06.01.02#q5"], "d": "2099-01-08"}, "o": {"g": 1, "a": 1, "r": 0}},
   "past": {"t": "Last month's pack", "i": ["c:E05.01.01", "h"], "h": {"q": ["E05.01.01#q1"], "d": "2020-01-08"}}
  },
  "bad": {

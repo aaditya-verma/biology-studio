@@ -2086,6 +2086,19 @@ html.dev-pl .pk-start{position:sticky;z-index:12;bottom:0;padding:6px 0 calc(6px
 html.dev-pl .pk-gl{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pk-step,.pk-msg{max-width:640px;margin:0 auto} .pk-step .row{margin-top:14px;gap:12px} .pk-step h1{margin-top:12px;overflow-wrap:anywhere} .pk-host{font-size:1.25em;overflow-wrap:anywhere} .pk-url{overflow-wrap:anywhere} .pk-step .btn{white-space:normal;overflow-wrap:anywhere}
 html.big-text:is(.dev-p,.dev-pl) :is(.pk-start,.pk-tray){position:static} html.big-text.dev-p .pk-home{padding-bottom:0}   /* big text on a short window: nothing stays pinned over the page */
+/* homework run (28-homework.js; design-plan §4.15): the card's own Check panes with no head, title or rail — 3D │ question sideways, question under the pinned 3D upright */
+html:not(.dev-p,.dev-tp,.d-stack) #lnCard.pk-hw.pk-hw:not(.no-3d){grid-template-columns:minmax(0,1fr) minmax(0,min(46%,68ch));grid-template-areas:"media text";grid-template-rows:auto}
+html.dev-pl #lnCard.pk-hw.pk-hw:not(.no-3d){grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
+html:is(.dev-p,.dev-tp,.d-stack) #lnCard.pk-hw.pk-hw,html #lnCard.pk-hw.pk-hw.no-3d{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"text"!important;grid-template-rows:auto!important}
+html:is(.dev-p,.dev-tp,.d-stack) #lnCard.pk-hw>.ln-media,html #lnCard.pk-hw.no-3d>.ln-media{display:none}
+#lnCard.pk-hw>h1{grid-area:text} html #lnCard.pk-hw.no-3d .ln-text,html:is(.dev-p,.dev-tp,.d-stack) #lnCard.pk-hw .ln-text{max-width:var(--measure);margin-inline:auto}
+.hw-off{position:fixed;left:0;top:0;width:360px;height:300px;overflow:hidden;visibility:hidden;pointer-events:none}   /* picture questions: the engine draws their pictures from a stage nobody sees, so no day row can give the order away */
+.ln-opt[aria-pressed="true"]{border:2px solid var(--accent-text);background:var(--pill-on);font-weight:700} .hw-ok{margin-top:10px} .hw-ok[aria-disabled="true"]{opacity:.55;cursor:default}
+.hw-l{margin:12px 0;padding-left:1.2em;display:grid;gap:6px}
+.hw-end{max-width:760px;margin:0 auto;display:grid;gap:var(--gap)} .hw-end>*{min-width:0} .hw-e1 h1{margin-top:0} .hw-e1 h1:focus{outline:none}
+html:is(.dev-pl,.dev-tl,.dev-d):not(.d-stack) .hw-end{max-width:1120px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(var(--gap)*1.5);align-items:start} .hw-end>.edit{grid-column:1/-1;justify-self:start}
+.hw-rows>li{padding:0} .hw-d summary{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:10px 12px;cursor:pointer} .hw-d summary .nm{flex:1 1 0;min-width:0;overflow-wrap:break-word} .hw-r{flex:none;max-width:8em;text-align:end;font-weight:600} .hw-b{padding:0 12px 12px}
+.hw-e2{display:grid;gap:10px;align-content:start} .hw-e2>*{margin:0} #view #hwNm{width:100%} #view #hwNm::placeholder{color:var(--muted);opacity:1} #hwWhat p{margin:0}
 /* the pack bar sits in the top bar, in the trail's place: it covers nothing */
 html.pk-on :is(#backb,#dock,.dkfold,#brand,#srchb){display:none!important}
 html.pk-on .crumbs{flex:1 1 auto;overflow:visible}

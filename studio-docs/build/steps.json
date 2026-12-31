@@ -2682,27 +2682,29 @@
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Learn": "pass", "G-A11y": "pass", "G-Art": "pass"},
    "check": {"id": "T43", "state": "open", "note": "App session 6, the Professor (D-182, 29 Dec 2026); no pass without her reply"},
-   "decisions": ["D-168", "D-179"],
+   "decisions": ["D-168", "D-179", "D-189"],
    "prompt": null,
    "log": "29 Dec 2026 · app v71, Part 1: pick cards, scenes, videos, questions, links and notes, arrange them, share one link or a QR code; the link holds the whole pack; testing mode only until Part 2 · D-179 · G-Eng, G-Learn, G-A11y, G-Art pass · T43 · by Aaditya",
    "todo": [
     "DONE (29 Dec 2026, app v72): Class packs in the testing-mode menu, message and send buttons before the QR code on upright screens, T43 steps 1 and 4 corrected",
     "DONE (29 Dec 2026, Part 1): make, arrange, share, open, pack bar, exploring switch, QR code, format in docs/pack-spec.md",
     "NEXT, Part 2: chat `Bio · Build · Class packs 2`, prompt in Studio home handoff\\class-packs\\part-2-prompt.md: homework run in the viewer's Check mode (D-168), progress on the student's device only, send back by WhatsApp or email, then packs go live outside testing mode",
-    "If T43 shows that WhatsApp cuts the longest link: lower CONFIG.packs limits and the numbers in docs/pack-spec.md",
+    "DONE (29 Dec 2026, T43): WhatsApp does not cut the longest link; the limit stays at 1800",
     "Later: Pack 3D scene on an upright phone runs off the sides (the 3D tab's own framing)",
     "Later: with exploring off, card links in a video's opening panel still show and only say that they are not part of the pack",
     "Later: at 200 % text Start is below the fold on a sideways phone, a tablet and a laptop; desktop filters fill the first screen",
-    "Later (review of v72): the guide and explore switches change the link but come after Send; on a sideways phone Studio and Progress are below the fold of the testing-mode menu; turning the device on Share loses the focus on Send",
+    "Later (review of v72): on a sideways phone Studio and Progress are below the fold of the testing-mode menu",
     "Later: ask for a title before Share; check with a real student whether 2 minutes per card is right; the iPhone WhatsApp menu may say Open in Safari",
-    "Later: closing Share or Guide puts the focus on the page title, not on the button that opened it; the first QR code made offline cannot be drawn until Share was opened once online"
+    "Later: the first QR code made offline cannot be drawn until Share was opened once online",
+    "Later (review of homework): order questions of E05.03.01, E07.02.01 and E07.05.01 say only Put the steps in order; name the process in the question; a turn question names its answer view to screen readers (18-learn.js, lnPinHtml)"
    ],
    "inputs": [
     {"id": "CPA.q1", "kind": "decide", "ask": "Which kind of link carries a pack?", "asked_in": "Bio · Ideation · Class packs", "asked": "2026-12-26", "answer": "A, the list inside the link, first; then B, a pack file on GitHub approved by the owner's commit. No Cloudflare. Accounts stay parked", "by": "owner", "on": "2026-12-26", "status": "answered", "d": "D-179"},
     {"id": "CPA.q2", "kind": "decide", "ask": "Who makes packs?", "asked_in": "Bio · Ideation · Class packs", "asked": "2026-12-26", "answer": "The owner and the Professor first. An A pack says made with Biology Studio; no verified name until B", "by": "owner", "on": "2026-12-26", "status": "answered", "d": "D-179"},
     {"id": "CPA.q3", "kind": "decide", "ask": "How does homework come back?", "asked_in": "Bio · Ideation · Class packs", "asked": "2026-12-26", "answer": "WhatsApp or email, written on the student's device. No names or scores stored, never through GitHub", "by": "owner", "on": "2026-12-26", "status": "answered", "d": "D-179"},
     {"id": "CPA.q4", "kind": "decide", "ask": "May students roam the full app from a pack?", "asked_in": "Bio · Ideation · Class packs", "asked": "2026-12-26", "answer": "Yes, with an off switch", "by": "owner", "on": "2026-12-26", "status": "answered", "d": "D-179"},
-    {"id": "CPA.q5", "kind": "action", "ask": "App session 6, Teach with it (~20 min, laptop), after Class packs 2; covers T43, T27. Not blocking; no reply 7 days after it is sent: the owner decides, logged as not tested by the Professor", "for": "prof", "status": "open", "asked_in": "Bio · Review · Professor sessions", "asked": "2026-12-29", "answer": null, "d": "D-182"}
+    {"id": "CPA.q5", "kind": "action", "ask": "App session 6, Teach with it (~20 min, laptop), after Class packs 2; covers T43, T27. Not blocking; no reply 7 days after it is sent: the owner decides, logged as not tested by the Professor", "for": "prof", "status": "open", "asked_in": "Bio · Review · Professor sessions", "asked": "2026-12-29", "answer": null, "d": "D-182"},
+    {"id": "CPA.q6", "kind": "decide", "ask": "May homework be opened after the due date? Recommended: yes. Built this way in v77: the page and the message to the teacher both say that it is after the due date", "status": "open", "asked_in": "Bio · Build · Class packs 2", "asked": "2026-12-31", "answer": null}
    ],
    "est": {"chats": 2},
    "runs": [{"chat": "Bio · Build · Class packs", "by": "Aaditya", "start": "2026-12-29 02:43", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-cpk, pre-commit hook on; lock lane, away mode, no GPU); drafted, tested and reviewed while waiting for the lock; Part 1 done, app v71; pack flows, app tests, small checks and the full layout check: see the build log", "end": "2026-12-29 04:01"}, {"chat": "Bio · Build · Class packs", "by": "Aaditya", "start": "2026-12-29 11:36", "end": "2026-12-29 12:54", "outcome": "partial", "note": "owner order after the first T43 try: Class packs in the testing-mode menu, send buttons above the QR code, T43 wording; clone repo\\bio-cpk, no GPU"}, {"chat": "Bio · Build · Class packs 2", "by": "Aaditya", "start": "2026-12-31 15:45", "outcome": "partial", "note": "Part 2; route A (Claude Code desktop, clone repo\\bio-cpk, pre-commit hook on; lock lane, away mode, no GPU); S1E05 renders beside it"}],

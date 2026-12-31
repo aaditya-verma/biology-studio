@@ -272,7 +272,7 @@ function scMount(S,st){
     if(!SC.eng){const e=mod.createViewer(SC.canvas,()=>$('#vwStage'),{dprCap:CONFIG.viewer.dprCap,still:document.documentElement.classList.contains('still'),
         onLost:()=>{dlog('viewer','context lost');clearTimeout(SC.lostT);SC.lostT=setTimeout(()=>{if(SC.eng&&SC.eng.lost())$('#vwLost')?.classList.remove('hidden');},CONFIG.viewer.lostMs);},   // Android may restore on its own: wait a moment
         onRestored:()=>{dlog('viewer','context restored');clearTimeout(SC.lostT);$('#vwLost')?.classList.add('hidden');scOverlay();}});
-      if(!e.ok){SC.engErr=e.err||'WebGL';throw new Error(SC.engErr);}SC.eng=e;}
+      if(!e.ok){SC.engErr=e.err||'WebGL';setTimeout(()=>{if(typeof hwNoGl==='function')hwNoGl();},0);throw new Error(SC.engErr);}SC.eng=e;}
     const E=SC.eng;E.onFrame(scOverlay);E.setPan(SC.drill?0:scStart(S).pan);E.setShift(SC.drill?(SC.drill.shift??(SC.drill.type==='label'?CONFIG.viewer.drillShift:0)):scShift0(S));   // drills: the subject sits below the stamp + notes plate (G-Art); phone: the scene's start framing (L1F)
     const trace=scTr()?scTr().trace:null;   // V3: the marked cell only in its trace drill (never Try it)
     if(SC.cur!==S.id){E.setScene(S,{day:st.day,layersOn:st.layersOn,opac:st.opac,cut:st.cut,az:st.az,el:st.el,zoom:st.zoom??scStart(S).zoom,tgt:st.tgt,trace});SC.cur=S.id;}else{E.setTokens();if((E.state().trace||null)!==trace){E.setTrace(trace);dlog('viewer','trace',trace||'off');}if(Math.abs(E.state().day-st.day)>1e-6)E.setDay(st.day);}
@@ -367,7 +367,8 @@ function scFrameDrill(){const E=SC.eng,d=SC.drill,stage=$('#vwStage');if(!E||!d|
   E.setShift(sh);E.view(null,null,z);scSave();
   dlog('viewer','drill framed',d.key,'zoom',z.toFixed(2),'shift',sh.toFixed(2),'free',Math.round(top)+'–'+Math.round(bot));}
 function scSave(){const S=scCur();if(!S||!SC.eng)return;if(SC.eng.atHome&&!SC.eng.atHome()&&!SC.ptr.size)vzKeep();const {trace,...st}=SC.eng.state();Object.assign(SC.st[S.id],st);}   // V3: the marked cell is the drill's, never saved into the scene's view (Try it)
-function scCur(){const id=ROUTE.name==='scene'?ROUTE.id:ROUTE.name==='card'?SC.inline:null;return id?SC.loaded[id]||null:null;}
+const scPage=()=>ROUTE.name==='card'||ROUTE.name==='pack';   // pages that hold the viewer inline: a card, a pack's homework question (28-homework.js)
+function scCur(){const id=ROUTE.name==='scene'?ROUTE.id:scPage()?SC.inline:null;return id?SC.loaded[id]||null:null;}
 
 /* day: stamp, slider, address (replaceState: scrubbing never floods history) */
 function scDay(d,quiet){const S=scCur();if(!S)return;const K=S.days,tr=scTr();d=Math.max(tr?tr.d0:K[0].day,Math.min(tr?tr.d1:K[K.length-1].day,Math.round(d*10)/10));   // a trace keeps its path's days (V3)
@@ -426,7 +427,7 @@ function scOverlay(){
   const hdr=$('header.top'),cov=hdr&&hdr.getClientRects().length?Math.max(0,Math.min(H,hdr.getBoundingClientRect().bottom-stage.getBoundingClientRect().top)):0;
   if(cov>0)blocked.push({l:-1e4,t:-1e4,r:1e4,b:cov+4});SC.cov=cov;
   const ov=(r,o)=>r.l<o.r&&r.r>o.l&&r.t<o.b&&r.b>o.t,hit=r=>blocked.some(o=>ov(r,o))||placed.some(o=>ov(r,o));
-  const lblOn=SC.drill?SC.drill.labels:SC.labels&&!(SC.runOff&&ROUTE.name==='card'),segs=[];   // L1F (G-Learn): no Try it labels while a Check run is open — they would answer it
+  const lblOn=SC.drill?SC.drill.labels:SC.labels&&!(SC.runOff&&scPage()),segs=[];   // L1F (G-Learn): no Try it labels while a Check run is open — they would answer it
   /* leader lines never cross each other or another label (V1 note: phone landscape at 125 %) */
   const cross=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x));return o(a,b,c)!==o(a,b,d)&&o(c,d,a)!==o(c,d,b);};
   const segHitsRect=(a,b,r)=>{const P=[{x:r.l,y:r.t},{x:r.r,y:r.t},{x:r.r,y:r.b},{x:r.l,y:r.b}];return [0,1,2,3].some(i=>cross(a,b,P[i],P[(i+1)%4]));};
@@ -579,7 +580,7 @@ const scFold=S=>S.parts.some(p=>p.kind==='loft'&&(p.path||{}).kind==='curved'); 
 const scWide=S=>S.parts.some(p=>p.kind==='form')||!S.orient&&S.parts.some(p=>p.kind==='loft')&&S.days.every(k=>k.drawn==='illustrative');   // V5e: a whole body, or a body slice drawn at one size, fills a phone's stage, so its subjects get the same wider search for a spot
 const scSliceSay=S=>scFold(S)?STR.vw.midSlice+' ':scWide(S)&&!S.parts.some(p=>p.kind==='form')?STR.vw.crossSlice+' ':'';   // said before the view: which way the slice runs (V5e: across the body)
 function scOffCut(S,az){const d=t=>Math.abs(((az-t+540)%360+360)%360-180);if(scFold(S))return Math.min(d(-90),d(90));return S.parts.some(p=>p.kind==='loft')?Math.min(d(0),d(180)):d(-90);}
-function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.drill||(SC.runOff&&ROUTE.name==='card'))return;   // hover names a structure: never in a drill (it would answer it)
+function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.drill||(SC.runOff&&scPage()))return;   // hover names a structure: never in a drill (it would answer it)
   const r=SC.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,id=E.pick(x,y);
   if(!id){el.classList.add('hidden');return;}const l=S.layers.find(q=>q.id===id);el.textContent=l?l.label:id;el.classList.remove('hidden');
   el.style.transform=`translate(${Math.round(Math.min(x+14,r.width-el.offsetWidth-6))}px,${Math.round(Math.max(6,y-el.offsetHeight-10))}px)`;}
@@ -657,7 +658,7 @@ document.addEventListener('keydown',e=>{
   if(!e.target.closest||!e.target.closest('#vw')||e.target.matches('input:not([type=range]),textarea,select'))return;   // keys only while focus is in the viewer (WCAG 2.1.4)
   const k=e.key,S=scCur(),st=S&&SC.st[S.id],onStage=e.target.id==='vwStage';if(!st)return;
   {const cb=e.target.closest('[data-vw=chip]');if(cb&&(k==='s'||k==='S')){e.preventDefault();scChipSee(cb);return;}}   // FVC: hold = S on the keyboard
-  if(SC.runOff&&ROUTE.name==='card'&&!SC.drill&&['l','L','c','C'].includes(k))return;
+  if(SC.runOff&&scPage()&&!SC.drill&&['l','L','c','C'].includes(k))return;
   if(SC.drill&&(scTr()?['l','L','c','C','0']:['[',']',' ','l','L','c','C','0']).includes(k))return;   // a drill keeps its day, cut and labels (the answer must not be one key away); a trace scrubs its day (V3)
   if(k==='['){e.preventDefault();scStop();scDay(scStep(st.day,-1));}else if(k===']'){e.preventDefault();scStop();scDay(scStep(st.day,1));}
   else if(k===' '&&!e.target.matches('button')){e.preventDefault();scPlay();}
@@ -668,7 +669,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* leaving a scene (Back, nav, a link) stops Play + Measure before the router reads the new address (listener added before routerStart) */
-function scLeave(){const r=parseHash(location.hash);if(r.name==='scene'&&r.id===SC.viewing||r.name==='card'&&r.raw===ROUTE.raw)return;   // GAN: a sheet that opens or closes over a card leaves its 3D running
+function scLeave(){const r=parseHash(location.hash);if(r.name==='scene'&&r.id===SC.viewing||(r.name==='card'||r.name==='pack')&&r.raw===ROUTE.raw)return;   // GAN: a sheet that opens or closes over a card leaves its 3D running
   if(r.name!=='card')SC.inline=null;SC.openTry=false;scStop();if(SC.meas)SC.meas=2;if(SC.ro){SC.ro.disconnect();SC.ro=null;}}
 addEventListener('hashchange',scLeave);addEventListener('popstate',scLeave);
 

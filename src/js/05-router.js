@@ -130,7 +130,7 @@ function routerStart(){
   addEventListener('hashchange',routeChanged);
   routeChanged();
 }
-function routeChanged(){posKeep();const prev=ROUTE,n0=HIST.n;ROUTE=parseHash(location.hash);pkEnter(ROUTE);HIST.seq=(HIST.seq|0)+1;   // V5LF: counts every route change (hashchange, replace-go, popstate step) — a render() alone does not
+function routeChanged(){posKeep();const prev=ROUTE,n0=HIST.n;ROUTE=parseHash(location.hash);pkEnter(ROUTE,prev);HIST.seq=(HIST.seq|0)+1;   // V5LF: counts every route change (hashchange, replace-go, popstate step) — a render() alone does not
   const st0=history.state||{bs:'app'},fresh=HIST.push||!history.state;HIST.push=false;HIST.busy=false;HIST.fresh=fresh;   // an unmarked entry reached by Back (pre-v18 history) counts down, a new one up
   if(st0.n==null)history.replaceState(Object.assign({},st0,{n:st0.bs==='base'?0:fresh?HIST.n+1:Math.max(1,HIST.n-1)}),'',location.hash||'#'+CONFIG.home);   // every entry is marked: reloads never add a second base; a new step = n + 1
   HIST.n=Math.max(1,history.state.n|0);HIST.names[HIST.n]=ROUTE.name;
