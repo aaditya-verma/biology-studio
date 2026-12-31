@@ -904,7 +904,7 @@ html.dev-pl .ln-media:has(.ln-try.drill) .ln-watch,html.dev-pl .ln-try.drill>.ro
 .ln-frames .ln-fig{flex:1 1 auto;min-width:0}
 .ln-pins{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
 .ln-pin{display:flex;align-items:center;gap:8px;flex-wrap:wrap} html.dev-pl:not(.big-text) .ln-pin{gap:6px} html.dev-pl:not(.big-text) .ln-pin>:not(select){flex:none} html.dev-pl:not(.big-text) .ln-pin select{flex:0 1 auto;min-width:0}   /* V5e part 2 (G-A11y): the select is as wide as its longest answer; no room for that beside "Pin 1 is" → it takes its own line, so a chosen answer is not clipped */
-.ln-pin select{min-height:var(--tap);min-width:10em;max-width:100%;font:inherit;padding:4px 8px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
+.ln-pin select{min-height:var(--tap);min-width:min(10em,100%);max-width:100%;font:inherit;padding:4px 8px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
 .ln-pnum{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;border:2px solid var(--accent-text);flex:none}
 .ln-fold{list-style:none;padding:0;margin:4px 0 10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .ln-fold li{display:flex;flex-direction:column;gap:6px}
@@ -2099,12 +2099,13 @@ html:has(:is(.pk-hw,.hw-in,.hw-end)) .crumbs .pk-bar button.pk-next{background:v
 /* a phone on its side: the target view beside its name, so target, 3D and Save are on one screen */
 html.dev-pl:not(.d-stack) .pk-hw .ln-dvw{display:none} html.dev-pl:not(.d-stack) .pk-hw .ln-pinb .ln-fig{display:flex;align-items:center;gap:10px;max-width:none} html.dev-pl:not(.d-stack) .pk-hw .ln-pinb .ln-fig img{width:132px;flex:none}
 html:is(.dev-tp,.dev-tl,.dev-d) .pk-hw .ln-fold .ln-fig{max-width:none} html:is(.dev-tl,.dev-d) .pk-hw .ln-fold{grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5em),1fr))}   /* pictures as wide as their answers, three in a row */
+html:is(.dev-pl,.big-text:not(.dev-p)) .pk-hw .ln-fold{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))} html:is(.dev-pl,.big-text:not(.dev-p)) .pk-hw .ln-fold li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);align-items:start;gap:6px 12px} html:is(.dev-pl,.big-text:not(.dev-p)) .pk-hw .ln-fold li>p{grid-column:1/-1} html:is(.dev-pl,.big-text:not(.dev-p)) .pk-hw .ln-fold .ln-fig{max-width:180px}   /* a short screen: the answers stand beside their picture, so both are in view at any text size */
 .pk-hw .ln-pin .sm{font-variant-numeric:tabular-nums}
 html:is(.dev-pl,.dev-tl,.dev-d):not(.d-stack) .hw-jump{display:none} #hwS{scroll-margin-top:calc(var(--top-h,56px) + 12px)} #hwS:focus{outline:none}   /* one column: a way to the send part, which is below the list */
 .hw-l{margin:12px 0;padding-left:1.2em;display:grid;gap:6px}
 .hw-end{max-width:760px;margin:0 auto;display:grid;gap:var(--gap)} .hw-end>*{min-width:0} .hw-e1 h1{margin-top:0} .hw-e1 h1:focus{outline:none}
 html:is(.dev-pl,.dev-tl,.dev-d):not(.d-stack) .hw-end{max-width:1120px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(var(--gap)*1.5);align-items:start} .hw-end>.edit{grid-column:1/-1;justify-self:start} .hw-end>.edit{min-width:var(--tap)}
-.hw-rows>li{padding:0} .hw-d summary{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:10px 12px;cursor:pointer} .hw-d summary .nm{flex:1 1 0;min-width:0;overflow-wrap:break-word} html.big-text .hw-d summary{flex-wrap:wrap} html.big-text .hw-d summary .nm{flex:1 1 9em} .hw-r{flex:none;max-width:8em;text-align:end;font-weight:600} .hw-b{padding:0 12px 12px}
+.hw-rows>li{padding:0} .hw-d summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:var(--tap);padding:10px 12px;cursor:pointer} .hw-d summary .nm{flex:1 1 9em;min-width:0;overflow-wrap:break-word} .hw-r{flex:none;max-width:8em;text-align:end;font-weight:600} .hw-b{padding:0 12px 12px}
 .hw-e2{display:grid;gap:10px;align-content:start} .hw-e2>*{margin:0} #view #hwNm{width:100%} #view #hwNm::placeholder{color:var(--muted);opacity:1} #hwWhat p{margin:0}
 /* the pack bar sits in the top bar, in the trail's place: it covers nothing */
 html.pk-on :is(#backb,#dock,.dkfold,#brand,#srchb){display:none!important}
