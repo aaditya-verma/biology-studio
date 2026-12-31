@@ -1,11 +1,11 @@
 # S1E05 Streak position decides mesoderm type — storyboard + shot list
 
-*(Purpose: what each shot shows, with cameras, labels, tags and new work. Created: 23 Dec 2026 · Bio · Episode · S1E05 script (S1E05P). Data: `content/E/episodes/S1E05/shots.json`.)*
+*(Purpose: what each shot shows, with cameras, labels, tags and new work. Updated: 30 Dec 2026 · Bio · Build · S1E05 scenes (S07 tail cell, day range, cell size, margin in every entry shot, end card stamps). Created: 23 Dec 2026 · Bio · Episode · S1E05 script (S1E05P). Data: `content/E/episodes/S1E05/shots.json`.)*
 
 ## Rules for every shot
 
 - **One scene:** `sc-E00.01.04`, days 16–17: the S1E01 disc. Camera numbers are starting points for the animatic.
-- **3D shots** carry the day and size stamp (day 16–17 · CS07 · ≈0.4 mm), scale bar and axes, with cranial and caudal visible.
+- **3D shots** carry the day and size stamp ("Day 16", "Day 17", or "Days 16 to 17" as a range where the shot runs over both, never a counter; CS07 · ≈ 0.4 mm), scale bar and axes, with cranial and caudal visible.
 - **One colour for all mesoderm.** The kinds differ by place, pattern and label, never by a new hue (B3).
 - **The accent ring means "look here"**, one at a time.
 - **Said, not drawn:** the stadium, vertebrae, ribs, kidneys, body wall.
@@ -84,7 +84,7 @@ Primer: 15.1 s, with a 2 s hold at the end.
 - New: ring places on the streak · needs N3
 
 **S07** · G08, G09 · day 16
-- Picture: Three cells go in at the three ringed places and their paths part. They stop short of any named part. No stadium, ticket or gate is drawn.
+- Picture: Three cells go in at the three ringed places and their paths part. The tail-end cell goes out over the tail edge into the plain margin, which has no label. No stadium, ticket or gate is drawn.
 - Camera: same camera, still.
 - Labels: none · tag: Exaggerated for clarity
 - New: three paths · needs N3, N4
@@ -195,7 +195,7 @@ Primer: 15.1 s, with a 2 s hold at the end.
 - New: all zones, as S13 · needs N3, N5, N6
 
 **SS7** · R07 · day —
-- Picture: 'Full episode in the app' + chip 'Mesoderm · Part 5'; backdrop = the SS6 frame.
+- Picture: 'Full episode in the app' + chip 'Mesoderm · Part 5'; backdrop = the SS6 frame, with that shot's own day, size and scale bar kept on screen.
 - Camera: —.
 - Labels: none · tag: Exaggerated for clarity
 - New: none · starts from S1E01/SS7
@@ -235,7 +235,7 @@ Primer: 15.1 s, with a 2 s hold at the end.
 - **N1** — Host takes: Nani asks G01, the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E05V.
 - **N2** — Primer: streak, node and mesoderm must all read in one day-16 frame at 210 px high. The mesoderm sits under the top layer, so the top layer goes see-through, as S1E01 S11. Step: S1E05V animatic (G-Art).
 - **N3** — NEW · entry zones. Overlay on the disc, no new anatomy. Zone 0 front of the node · 1 node edges + front of the streak · 2 middle · 3 behind the middle · 4 very tail end. The book gives the order but no lengths, so the borders are ours: soft ends, no numbers, never a hard line. A bracket and a pattern beside the streak, plus one accent ring at a time. Step: S1E05V.
-- **N4** — NEW · entering cells and paths. Zone 0: straight forward in the midline. Zones 1–3: in through the streak, then sideways and forward under the top layer, on both sides. Zone 4: out over the nearest disc edge at the tail end, not toward the head. No cell crosses back over the streak. Same cell size and look as the S1E01 marked cell, but no 'our cell' and no cell-size claim. Step: S1E05V (G-Sci on stills).
+- **N4** — NEW · entering cells and paths. Zone 0: straight forward in the midline. Zones 1–3: in through the streak, then sideways and forward under the top layer, on both sides. Zone 4: out over the nearest disc edge at the tail end, not toward the head. No cell crosses back over the streak. Same look as the S1E01 marked cell at 0.83 of its size, the same in every S1E05 shot, with the tag "Exaggerated for clarity"; no 'our cell' and no cell-size claim. Step: S1E05V (G-Sci on stills).
 - **N5** — Colour: every kind of mesoderm keeps the one --g-meso token (B3). Tell the kinds apart by place, pattern and label, never by a new hue. Do not draw finished strips: on day 17 these are places cells settle, not the separate strips of S1E11. Step: S1E05V (G-Sci on stills).
 - **N6** — NEW · tissue outside the disc. sc-E00.01.04 draws nothing beyond the disc edge. Add a plain, soft-edged margin (--g-ctx, with a few faint --g-meso cells already there before zone 4 cells arrive, because this tissue has a second source: f9), named only 'Outside the embryo'. Do not draw or label a chorion, amnion, yolk sac or stalk. Step: S1E05V (G-Sci on stills).
 - **N7** — S14 has four labels of up to 3 words, in the short form the voice says. Primitive node in S08 is carried by the overlay's recall. Allowed (≤ 6), but check that the leaders don't cross at 210 px high. All four are on the same side of the midline. Step: S1E05V (G-Art).
@@ -248,4 +248,10 @@ Primer: 15.1 s, with a 2 s hold at the end.
 - Prechordal plate, notochord, somites, chorion and extraembryonic mesoderm are not named. The cards teach them.
 - The second source of the mesoderm outside the embryo (f9, More only) is not said; the picture only shows a few cells already there.
 - Fate maps like this one come from animal embryos. The description of both cuts says so.
+- S07 leaves out the mesoderm cells already outside the disc, which S12 and S17 show on day 16 too. The margin itself is drawn in every shot from S05 on (not in the primer, S02–S04).
 - Time is compressed, cells are drawn larger, zone borders are illustrative.
+
+## Rough cuts (S1E05V, 31 Dec 2026)
+- **Made:** General 3:07, Short 0:49, scratch voice. Cameras: `render.json`. Labels, stamps, quick checks: drawn in 2D. S01, S18 and the host part of SS1 are placeholders.
+- **Changed after the gates:** S15 labels read "Head end: backbone" and "Halfway: kidneys"; S16 shows the cells outside the disc too, so they do not hint at the answer of S17; the title of SS5 becomes "TAIL END" at the ringed tail; SS6 ends on "Builds backbone" and "Builds kidneys"; rings follow the spoken places in S07, S13 and S15.
+- **Decided (T49, 31 Dec 2026):** the white entry marks stay, as a second cue beside colour; the teaser says node.
