@@ -2016,6 +2016,16 @@ async def look_flows(browser, base, report, preview):
                         t = await page.evaluate("(()=>{const r=document.querySelector('#vwStage').getBoundingClientRect(),P=SC.eng.outline(),f=k=>Math.max(...P.map(p=>p[k]))-Math.min(...P.map(p=>p[k]));return {w:+(f('x')/r.width).toFixed(2),h:+(f('y')/r.height).toFixed(2),stage:Math.round(r.height),want:r.height<CONFIG.viewer.fill.small?CONFIG.viewer.fit.min:CONFIG.viewer.fill.want,labels:SC.lbl.filter(i=>i.el&&!i.el.classList.contains('hidden')).length,two:lnTwoPane(),bad:layoutAudit().filter(i=>['label-on-model','stage-collide','frame-small'].includes(i.kind)).map(i=>i.what)}})()")
                         await page.evaluate("scrollTo(0,900)"); await page.wait_for_timeout(150); seen = await page.evaluate("lookSeen(document.querySelector('#vwStage'))")
                         ok(f"Try it {cid} fills its panel at {tag}", max(t["w"], t["h"]) >= t["want"] and t["labels"] > 0 and not t["bad"] and (not t["two"] or seen > .97), [t, seen])
+                        # CPA: a resize moves the labels in the same step as the model, also while the next frame is late (red on CI three times: labels stood where the bigger stage had them)
+                        SYNC = "(()=>{const r=document.querySelector('#vwCv').getBoundingClientRect(),q=SC.eng.size();return Math.abs(q[0]-r.width)<2.5&&Math.abs(q[1]-r.height)<2.5;})()"   # the engine has the picture area's size (2.5: the stage's border; the steps are 32 px and more)
+                        await page.evaluate("scrollTo(0,0)"); late = []
+                        for dw, dh in ((0, 32), (14, 32), (30, 40)):
+                            was = await page.evaluate("([dw,dh])=>{const s=document.querySelector('#vwStage'),r=s.getBoundingClientRect(),p=(k,v)=>s.style.setProperty(k,v,'important');p('width',r.width+dw+'px');p('height',r.height+dh+'px');p('min-height','0');p('max-width','none');p('max-height','none');return s.getBoundingClientRect().height-r.height;}", [dw, dh]); await page.wait_for_function(SYNC, timeout=20000); await page.wait_for_timeout(200)
+                            await page.evaluate("(()=>{const o=window.requestAnimationFrame,q=[];window.lateQ=q;window.requestAnimationFrame=f=>q.push(f);window.lateGo=()=>{window.requestAnimationFrame=o;q.forEach(f=>o(f));};['width','height','min-height','max-width','max-height'].forEach(k=>document.querySelector('#vwStage').style.removeProperty(k));})()"); await page.wait_for_function(SYNC, timeout=20000)
+                            late += await page.evaluate("layoutAudit().filter(i=>['label-on-model','stage-collide'].includes(i.kind)).map(i=>i.what)")
+                            if abs(was - dh) > 1 or not await page.evaluate("lateQ.some(f=>f.name==='frame')"): late.append(f'the test did not resize the stage or hold a frame: {was}')
+                            await page.evaluate("lateGo()"); await page.wait_for_timeout(100)
+                        ok(f"Try it {cid} labels follow a resize before the next frame at {tag}", not late, late[:4])
                 await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#scene=sc-E07.01.01")
                 await page.wait_for_function("window.VW_READY===true", timeout=45000); await page.wait_for_timeout(250)
                 await page.evaluate("scSheet(true)"); await page.wait_for_timeout(200)

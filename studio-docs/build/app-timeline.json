@@ -24,6 +24,6 @@
   {"date": "2026-12-29", "what": "S1E08 Weeks 3 to 8 plays in the app (General and Short); Up next follows the whole season", "steps": ["S1E08L"], "shipped": "2026-12-29"},
   {"date": "2026-12-30", "label": "~30 Dec", "what": "Embryo map in 2D (Rings) and side view with a day slider; Trace a cell; your checks → milestone done", "steps": ["K3", "K4", "IB07"]},
   {"date": "2026-12-31", "what": "S1E11 Mesoderm strips and S1E13 Body folding play in the app (General and Short of each)", "steps": ["S1E11L", "S1E13L"], "shipped": "2026-12-31"},
-  {"date": "2027-01-01", "what": "Class packs for everyone: a pack by one link, homework with 3D questions, the result sent back by WhatsApp or email (app v77)", "steps": ["CPA"], "shipped": "2027-01-01"}
+  {"date": "2027-01-01", "what": "Class packs for everyone: a pack by one link, homework with 3D questions, the result sent back by WhatsApp or email (app v77, label fix v78)", "steps": ["CPA"], "shipped": "2027-01-01"}
  ]
 }

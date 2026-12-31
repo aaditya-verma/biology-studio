@@ -2681,7 +2681,7 @@
    "unblocks": ["CPB"],
    "lock": true,
    "gates": {"G-Eng": "pass", "G-Learn": "pass", "G-A11y": "pass", "G-Art": "pass"},
-   "check": {"id": "T52", "state": "open", "note": "Homework, app v77 (~10 min, phone, tablet, laptop). T43 (Part 1) stays with App session 6, the Professor (D-182)"},
+   "check": {"id": "T52", "state": "open", "note": "Homework, app v78 (~10 min, phone, tablet, laptop). T43 (Part 1) stays with App session 6, the Professor (D-182)"},
    "decisions": ["D-168", "D-179", "D-189"],
    "prompt": null,
    "log": "1 Jan 2027 · app v77, Part 2: homework from the cards' own questions, result sent back by the student, packs open for everyone · D-189 · G-Eng, G-Learn, G-A11y, G-Art pass · T52 · by Aaditya. Before: 29 Dec 2026 · app v71, Part 1: pick cards, scenes, videos, questions, links and notes, arrange them, share one link or a QR code; the link holds the whole pack; testing mode only until Part 2 · D-179 · G-Eng, G-Learn, G-A11y, G-Art pass · T43 · by Aaditya",
