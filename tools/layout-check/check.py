@@ -2576,7 +2576,7 @@ async def hw_flows(browser, base, report, extra=True):   # extra=False: only the
         await page.click("[data-ln=pick] >> nth=0"); await page.click("[data-ln=hwok]")
     async def blocked(ctx, page):
         t = await page.inner_text("#view"); ok("storage blocked: the page says that closing it clears the answers", "clears your answers" in t and "You can stop and come back" not in t, t[:300])
-        await page.click("[data-pk=home]"); await page.wait_for_selector("[data-pk=start]", timeout=20000); t = await page.inner_text("#view"); ok("storage blocked: the pack's first page promises nothing either", "until you close this tab" in t and "on this device only" not in t, t[:300])
+        await page.click("[data-pk=home]"); await page.wait_for_selector("[data-pk=start]", timeout=20000); t = await page.inner_text("#view"); ok("storage blocked: the pack's first page promises nothing either", "until you close this tab" in t and "only on this device" not in t, t[:300])
     async def tabs(ctx, page):
         await page.click("[data-hw=start]"); await page.wait_for_function(HW_READY, timeout=40000); await hw_answer(page, True); p2 = await ctx.new_page(); await p2.goto(f"{base}#pack={codes['hw']}"); await p2.wait_for_function("window.BOOTED && !!document.querySelector('[data-pk=start]')", timeout=40000)
         a = await p2.evaluate("({h:Object.keys(PKS.hw(PK.cur.key,PK.cur.code).h.p).length,t:document.querySelector('.pk-rows').innerText})"); await page.evaluate("(()=>{PK.hw.sent=true;hwSave()})()"); await p2.click("[data-pk=item][data-n='1']"); await p2.wait_for_timeout(500)

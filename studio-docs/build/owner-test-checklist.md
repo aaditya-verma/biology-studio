@@ -16,8 +16,8 @@ Run on real devices. Write each result on its **Result** line, then tick it in `
 
 ## T52. Homework in a class pack (T-CPA2) *(~10 min: phone, then tablet, then laptop)* — OPEN (CPA, app **v77**, 31 Dec 2026)
 Settings › **Export backup** first. Testing mode off. Hard-refresh so **v77** loads (Settings › Version).
-1. Phone: open `…/biology-studio/#packs` once. New pack: a card, then its *questions* (take a card with 3D questions, such as The notochord). Set a due date. Share › WhatsApp to yourself.
-2. Tap the link in WhatsApp. Start the homework. Is each question clear, with the 3D above it? No right or wrong before the end?
+1. Phone: open `…/biology-studio/#packs` once. New pack: a card, then its *questions* (take a card with 3D questions, such as *Notochord*). Set a due date and leave *Show answers after each question* off. Share › WhatsApp to yourself.
+2. Tap the link in WhatsApp. Start the homework. Is each question clear? If it uses the 3D, is the 3D above it? No right or wrong before the end?
 3. Miss one on purpose. Halfway, close the page and open the link again: does it go on where you were?
 4. At the end: is the score right? Tap *Try the missed one again*. The score must stay the first try.
 5. Type a name, tap *Send on WhatsApp* and send it to yourself. Is the message right?
