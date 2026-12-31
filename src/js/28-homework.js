@@ -39,15 +39,18 @@ function hwNoGl(){const c=hwCard();if(!c||c.noGl)return;c.noGl=true;const q=c.ch
 function hwStop(){scStop();const H=PK.hw;if(H&&H.card){lnDrillEnd(H.card);H.card=null;}SC.runOff=false;}
 function hwNext(){const H=PK.hw;if(!H)return;hwStop();if(!hwLeft(H).length)H.again=null;hwShow();}
 /* redraw this page and put the focus where the next thing is */
-function hwShow(){render();scrollTo(0,0);hwReady.then(()=>{if(ROUTE.name!=='pack'||!PK.hw)return;const f=hwOn()?LN.pinAbove?$('#lnPin'):$('#lnQ'):$('#hwT');if(!f)return;if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:true});});}
+function hwShow(){render();scrollTo(0,0);hwReady.then(()=>{if(ROUTE.name!=='pack'||!PK.hw)return;PK.hw.fk=hwOn()?PK.hw.card.hwk:'';hwFocus();});}
+function hwFocus(){const f=hwOn()?LN.pinAbove?$('#lnPin'):$('#lnQ'):$('#hwT');if(!f)return;if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:true});}
+/* a redraw of the open question (light ↔ dark, a late file) must not drop the focus: true while it is still where hwShow put it, or nowhere */
+const hwHeld=H=>{const a=document.activeElement;return !!H.card&&H.fk===H.card.hwk&&(!a||a===document.body||['lnQ','lnPin'].includes(a.id)||a.matches('#view h1.sr'));};
 let hwReady=Promise.resolve();
 function hwDraw(v,c,R,r){const T=STR.pk.hw,H=hwGet(c,R,r.n),nm=($('#hwNm')||{}).value;hwReady=Promise.resolve();
   if(H.again&&!H.card&&!hwLeft(H).length)H.again=null;const left=hwLeft(H);if(!H.card&&(!left.length||!H.on)){v.innerHTML=left.length?hwIntro(c,H,r):hwEnd(c,H);const f=$('#hwNm');if(f&&nm)f.value=nm;return true;}   // a redraw (light ↔ dark) keeps the typed name; it is never stored
   if(!H.card)H.card=hwNew(H,left[0]);
-  const card=H.card,q=card.checks[0],sc=lnIsDrill(q)&&card.scene?card.scene.id:null;
+  const turn=H.turn=(H.turn|0)+1,held=hwHeld(H),card=H.card,q=card.checks[0],sc=lnIsDrill(q)&&card.scene?card.scene.id:null;
   if(sc&&!SC.loaded[sc]){v.innerHTML=`<h1 class="sr">${esc(T.t)}</h1><p class="mut" role="status">${esc(STR.pk.loading)}</p>`;
-    hwReady=scIndexLoad().then(()=>scFile(sc)).then(()=>{if(hwCard()===card){hwRun(v,H);window.PK_READY=ROUTE.raw;}},()=>{if(hwCard()===card){v.innerHTML=`<section class="card pk-msg" role="alert"><h1 id="hwT" tabindex="-1">${esc(STR.pk.loadT)}</h1><p>${esc(T.noScene)}</p><button type="button" class="btn pri" data-hw="retry">${esc(STR.pk.retry)}</button></section>`;window.PK_READY=ROUTE.raw;}});return false;}
-  hwRun(v,H);return true;}
+    hwReady=scIndexLoad().then(()=>scFile(sc)).then(()=>{if(hwCard()===card&&H.turn===turn){const k=held||hwHeld(H);hwRun(v,H);if(k)hwFocus();window.PK_READY=ROUTE.raw;}},()=>{if(hwCard()===card&&H.turn===turn){v.innerHTML=`<section class="card pk-msg" role="alert"><h1 id="hwT" tabindex="-1">${esc(STR.pk.loadT)}</h1><p>${esc(T.noScene)}</p><button type="button" class="btn pri" data-hw="retry">${esc(STR.pk.retry)}</button></section>`;window.PK_READY=ROUTE.raw;}});return false;}
+  hwRun(v,H);if(held)hwReady=Promise.resolve().then(()=>{if(hwCard()===card&&hwHeld(H))hwFocus();});return true;}
 /* live 3D question: the card page's own two panes. Picture question: the engine draws its pictures from a stage nobody sees. Words only: one column. */
 function hwRun(v,H){const card=H.card,q=card.checks[0];if(q.type==='rotate'&&SC.engErr)card.ck.words=true;const live=!!lnLiveQ(card),pics=LN_STILL.includes(q.type);SC.inline=card.scene?card.scene.id:null;SC.runOff=true;
   v.innerHTML=`<div class="ln-card ck-on pk-hw${live?'':' no-3d'}" id="lnCard" data-id="${esc(card.id)}"><h1 class="sr">${esc(STR.pk.hw.t)}</h1>
@@ -89,7 +92,7 @@ function hwEnd(c,H){const T=STR.pk.hw,n=hwScore(H),m=H.list.length,miss=hwMissed
       <p class="sm mut">${esc(T.practice)}</p><div class="row"><button type="button" class="btn" data-pk="home">${esc(STR.pk.backTo)}</button></div></section>
     ${editBtn('screen','pack homework result','src/js/28-homework.js + content/strings.js (STR.pk.hw)')}</div>`;}
 /* the student's message, as plain text (pure; appTests). name = what is in the field at the tap */
-function hwText(p,H,name){const T=STR.pk.hw,cut=s=>{const a=[...s];return a.length>CONFIG.packs.missQ?a.slice(0,CONFIG.packs.missQ-1).join('').trimEnd()+'…':s;},nm=pkClean(name),miss=hwMissed(H),t=new Date(H.fin||Date.now());
+function hwText(p,H,name){const T=STR.pk.hw,cut=s=>{const a=[...s];return a.length>CONFIG.packs.missQ?a.slice(0,CONFIG.packs.missQ-1).join('').trimEnd()+'…':s;},nm=pkClean(name).replace(/ {2,}/g,' '),miss=hwMissed(H),t=new Date(H.fin||Date.now());
   return [T.mT(p.title||STR.pk.untitled),nm&&T.mName([...nm].slice(0,CONFIG.packs.name).join('')),T.mScore(hwScore(H),H.list.length),miss.length?T.mMiss+'\n'+miss.map(k=>(H.list.indexOf(k)+1)+'. '+cut(hwQ(H,k).card.title+': '+hwQ(H,k).q.prompt)).join('\n'):T.mNone,
     T.mWhen(t.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),hwIsLate(p.due,t)),T.mFoot].filter(Boolean).join('\n');}
 function hwClick(b){const a=b.dataset.hw,H=PK.hw,c=PK.cur,T=STR.pk.hw;if(!H||!c)return;

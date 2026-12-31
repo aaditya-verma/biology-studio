@@ -39,7 +39,7 @@ const STR={
   vw:{title:'3D scene', listTitle:'3D scenes', listLead:'Turn the embryo, scrub through the days and slice it. Each scene says its day, stage and size, and where every fact comes from.',
     open:'Open in 3D', all:'All 3D scenes', loading:'Loading…', loading3d:'Starting 3D…', loadFail:'Could not load the 3D scenes',
     noScene:id=>'No scene '+id+'.', noGL:'3D needs WebGL, which this browser has turned off. The facts are still under About.',
-    stageLabel:t=>'3D view: '+t+'. Drag to turn, pinch or scroll to zoom, two fingers or right-drag to move. Keys: arrows turn, Shift+arrows move.', controls:'3D controls', sections:'Control sections',
+    stageLabel:t=>'3D view'+(t?': '+t:'')+'. Drag to turn, pinch or scroll to zoom, two fingers or right-drag to move. Keys: arrows turn, Shift+arrows move.', controls:'3D controls', sections:'Control sections',
     dayGroup:'Day', day:'Day', dayPrev:'One day back', dayNext:'One day on', trPrev:'Back one step of the path', trNext:'On one step of the path',   // trace drill (V3)
     play:'Play the days', pause:'Pause',
     dayShort:d=>'d'+d, dayLong:d=>'Day '+d, weekLong:w=>'Week '+w, lmpLine:w=>'= week '+w+' from the last period',   // EDIT (V5a, D-125 b): fetal stamp

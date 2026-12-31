@@ -2096,7 +2096,7 @@ html:is(.dev-p,.dev-tp,.d-stack) #lnCard.pk-hw>.ln-media,html #lnCard.pk-hw.no-3
 .ln-opt[aria-pressed="true"]{border:2px solid var(--accent-text);background:var(--pill-on);font-weight:700} .hw-ok{margin-top:10px} .hw-ok[aria-disabled="true"]{opacity:.55;cursor:default}
 .hw-l{margin:12px 0;padding-left:1.2em;display:grid;gap:6px}
 .hw-end{max-width:760px;margin:0 auto;display:grid;gap:var(--gap)} .hw-end>*{min-width:0} .hw-e1 h1{margin-top:0} .hw-e1 h1:focus{outline:none}
-html:is(.dev-pl,.dev-tl,.dev-d):not(.d-stack) .hw-end{max-width:1120px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(var(--gap)*1.5);align-items:start} .hw-end>.edit{grid-column:1/-1;justify-self:start}
+html:is(.dev-pl,.dev-tl,.dev-d):not(.d-stack) .hw-end{max-width:1120px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(var(--gap)*1.5);align-items:start} .hw-end>.edit{grid-column:1/-1;justify-self:start} .hw-end>.edit{min-width:var(--tap)}
 .hw-rows>li{padding:0} .hw-d summary{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:10px 12px;cursor:pointer} .hw-d summary .nm{flex:1 1 0;min-width:0;overflow-wrap:break-word} .hw-r{flex:none;max-width:8em;text-align:end;font-weight:600} .hw-b{padding:0 12px 12px}
 .hw-e2{display:grid;gap:10px;align-content:start} .hw-e2>*{margin:0} #view #hwNm{width:100%} #view #hwNm::placeholder{color:var(--muted);opacity:1} #hwWhat p{margin:0}
 /* the pack bar sits in the top bar, in the trail's place: it covers nothing */

@@ -117,7 +117,7 @@ function scViewer(v,S,o={}){
     </div>`;
   $$('.vw-keys').forEach(k=>k._ro&&k._ro.disconnect());   // G-Eng: old day rows' observers go with them
   v.innerHTML=`<div class="vw${o.inline?' inl':''}${tight?' vw-tight':''}${o.drill?' drill dt-'+esc(o.drill.type):''}${!o.drill&&scOpen()?' open':''}${!o.drill&&scDockFolded()?' ctl-fold':''}" id="vw" data-id="${esc(S.id)}" data-tab="${esc(SC.tab)}">
-  ${o.inline||o.drill?'':`<h1 id="cpT" class="sr" tabindex="-1">${esc(S.title)}</h1>`}<section class="vw-stage stage-dark" id="vwStage" tabindex="0"${o.inline||o.drill?'':' data-pane="stage"'} aria-label="${esc(STR.vw.stageLabel(S.title))}" aria-describedby="${o.drill?'lnQ ':''}vwLblList">
+  ${o.inline||o.drill?'':`<h1 id="cpT" class="sr" tabindex="-1">${esc(S.title)}</h1>`}<section class="vw-stage stage-dark" id="vwStage" tabindex="0"${o.inline||o.drill?'':' data-pane="stage"'} aria-label="${esc(STR.vw.stageLabel(typeof hwOn==='function'&&hwOn()?'':S.title))}" aria-describedby="${o.drill?'lnQ ':''}vwLblList">
     <div class="vw-cv" id="vwCv"></div>
     <svg class="vw-lead" id="vwLead" aria-hidden="true"></svg><div class="vw-lbls" id="vwLbls" aria-hidden="true"></div>
     <div class="vw-stamp" id="vwStamp" role="status" aria-live="polite"></div>

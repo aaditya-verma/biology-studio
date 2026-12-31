@@ -503,7 +503,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matche
   ck.sel[+t.dataset.lnpin]=t.value===''?null:+t.value;const q=card.checks[ck.i],btn=$('[data-ln="lcheck"]');if(btn)btn.disabled=!q.pins.every((_,i)=>ck.sel[i]!=null);});
 document.addEventListener('focusin',e=>{const t=e.target,i=t.matches&&t.matches('[data-lnpin]')?+t.dataset.lnpin:-1;if(SC.drill&&SC.pinFocus!==i){SC.pinFocus=i;scOverlay();}});
 function lnPinSync(){const card=lnHere();if(!card||!lnLiveQ(card)||!SC.drill)return;
-  if(LN.pinAbove===lnTwoPane()){const fk=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.fk;lnPaint('check');const n=fk&&$(`#lnCheck [data-fk="${CSS.escape(fk)}"]`);if(n)n.focus({preventScroll:true});return true;}}   // the pinned block moves above / back into the question
+  if(LN.pinAbove===lnTwoPane()){const fk=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.fk,hd=card.hw&&hwHeld(PK.hw);lnPaint('check');const n=fk&&$(`#lnCheck [data-fk="${CSS.escape(fk)}"]`);if(n)n.focus({preventScroll:true});else if(hd)hwFocus();return true;}}   // the pinned block moves above / back into the question
 onDevice(()=>{const card=lnHere();if(card&&lnLiveQ(card)&&SC.drill&&!lnPinSync())lnDrillMount(card);});
 addEventListener('resize',()=>{if(lnHere())requestAnimationFrame(()=>{if(!lnPinSync()){clearTimeout(LN.pinT);LN.pinT=setTimeout(lnPinFit,120);}});});   // phone/tablet portrait ↔ two panes: the drill moves with the layout
 /* L1F (G-Learn): a run never survives leaving its card (other screens show labels) */
