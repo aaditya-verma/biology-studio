@@ -260,7 +260,7 @@ function scGizFit(){const g=$('#vwGiz'),st=$('#vwStage');if(!g||g.hidden||!st||S
   const hits=()=>{const r=g.getBoundingClientRect();return ['#vwStamp','#vwDisc','#vwCtl .vw-bar','#vwCtl .vw-chips'].some(s=>{const e=$(s),q=e&&e.getBoundingClientRect();return q&&q.width&&r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top;});};
   g.classList.remove('s','off');if(hits()){g.classList.add('s');if(hits())g.classList.add('off');}}
 function scSheetFocus(){const sb=$('#vwSheet'),bt=$('#vw [data-vw=sheet]');if(!scOpen()&&sb&&bt&&sb.contains(document.activeElement)&&!document.activeElement.getClientRects().length)bt.focus({preventScroll:true});}
-function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace);return p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;}
+function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace),D=p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;return SC.drill&&SC.drill.mask?D.filter(x=>!/\bdays? \d/i.test(x)):D;}   // while the day is the question, a note that names a day waits until it is answered
 /* one engine + one canvas for the whole session; a re-render moves the canvas into the new stage (rotate keeps everything) */
 function scMount(S,st){
   const stage=$('#vwStage'),host=$('#vwCv');SC.ready=false;window.VW_READY=false;

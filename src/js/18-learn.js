@@ -317,7 +317,7 @@ const lnFig=(snap,alt,cap)=>`<figure class="ln-fig" data-n="${esc(cap)}"><span c
 /* LAT (RULES C13 "Look and act together"): the live stage + the rotate target = one block. One column (phone + tablet portrait): it stands above the question
    and stays pinned under the header while the question and answers scroll (app.css .ln-pinb); two panes: it stays in the drill's body, the stage is in the 3D column. */
 function lnPinHtml(card,q){const D=STR.ln.dr,S=SC.loaded[card.scene.id],t=q.type==='rotate'&&S&&lnView(S,q.target);
-  return `<div class="ln-pinb${q.type==='rotate'?' ln-dr':''}" id="lnPin" role="group" aria-labelledby="lnQ" tabindex="-1"><div class="ln-dvw" id="lnDVw"></div>${q.type==='rotate'?lnFig('t',D.targetAlt(t?t.label:q.target),D.target):''}</div>`;}
+  return `<div class="ln-pinb${q.type==='rotate'?' ln-dr':''}" id="lnPin" role="group" aria-labelledby="lnQ"${card.hw?' aria-describedby="hwN"':''} tabindex="-1"><div class="ln-dvw" id="lnDVw"></div>${q.type==='rotate'?lnFig('t',D.targetAlt(t?t.label:q.target),D.target):''}</div>`;}
 /* the stage takes CONFIG.look.pin of the screen's height, less when the rows under it (big text, small phones) would leave the answers too little room */
 function lnPinFit(){const p=$('#lnPin'),c=$('#lnCheck'),st=p&&p.querySelector('#vwStage');if(!c)return;if(!st||!LN.pinAbove){c.style.removeProperty('--pin-h');c.style.removeProperty('--ln-stage');return;}
   const K=CONFIG.look,a=lookArea(),U=a.bot-a.top,rest=p.offsetHeight-st.offsetHeight,done=!c.querySelector('[data-ln=lcheck],[data-ln=rcheck],[data-ln=pick]:not([aria-disabled=true])'),h=Math.round(Math.max(K.minStage,Math.min(innerHeight*(done?K.pinDone:DEV.cls==='dev-p'?K.pin:K.pinTab),U*(1-(done?0.22:K.answers))-rest)));   // answered: nothing left to choose, so the picture grows back and its answer labels fit
@@ -372,7 +372,7 @@ function lnCheckHtml(card){const id=card.id,ck=lnCk(card),n=card.checks.length,r
   const fb=answered?`<div class="ln-fb" id="lnFb" tabindex="-1"><p><b><span class="${ok?'ln-ok':'ln-x'}" aria-hidden="true">${ok?'✓':'✗'}</span> ${esc(ok?STR.ln.right:STR.ln.wrong)}</b>${ok&&!['rotate'].includes(q.type)?'':lnRightHtml(card,q,ck)}</p>
       <p class="sm">${esc(q.why)}</p>
       <button type="button" class="btn pri" data-ln="next" data-fk="ln-next">${esc(card.hw?hwNextT():last?STR.ln.finish:STR.ln.next)}</button></div>`:'';
-  return head+`${card.hw?'':`<p class="xs mut">${esc(STR.ln.qOf(ck.i+1,n))}</p>`}${above?lnPinHtml(card,q):''}<p class="ln-q" id="lnQ"${card.hw?'':' aria-describedby="lnHidT"'}><b>${esc(q.prompt)}</b></p>${body}${fb}`;}
+  return head+`${card.hw?'':`<p class="xs mut">${esc(STR.ln.qOf(ck.i+1,n))}</p>`}${above?lnPinHtml(card,q):''}<p class="ln-q" id="lnQ" aria-describedby="${card.hw?'hwN':'lnHidT'}"><b>${esc(q.prompt)}</b></p>${body}${fb}`;}
 /* Next / Start on one column (V5e part 2, G-A11y): the pinned picture takes the focus and the question stands right under it; a pin that doesn't stick scrolls into view itself.
    The picture gets its height later (lnPinFit), so LN.toQ asks for the same place once more, until the learner scrolls or types. */
 function lnShowQ(){const p=$('#lnPin'),q=$('#lnQ'),t=p&&p.classList.contains('unpin')?p:q;LN.toQ=true;LN.pinWas=null;if(t)t.scrollIntoView({block:'start',behavior:'instant'});}

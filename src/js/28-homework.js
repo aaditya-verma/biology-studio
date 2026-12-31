@@ -40,7 +40,7 @@ function hwStop(){scStop();const H=PK.hw;if(H&&H.card){lnDrillEnd(H.card);H.card
 function hwNext(){const H=PK.hw;if(!H)return;hwStop();if(!hwLeft(H).length)H.again=null;hwShow();}
 /* redraw this page and put the focus where the next thing is */
 function hwShow(){render();scrollTo(0,0);hwReady.then(()=>{if(ROUTE.name!=='pack'||!PK.hw)return;PK.hw.fk=hwOn()?PK.hw.card.hwk:'';hwFocus();});}
-function hwFocus(){const f=hwOn()?LN.pinAbove?$('#lnPin'):$('#lnQ'):$('#hwT');if(!f)return;if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:true});}
+function hwFocus(){const f=hwOn()&&(LN.pinAbove?$('#lnPin'):$('#lnQ'))||$('#hwT');if(!f)return;if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:true});}
 /* a redraw of the open question (light ↔ dark, a late file) must not drop the focus: true while it is still where hwShow put it, or nowhere */
 const hwHeld=H=>{const a=document.activeElement;return !!H.card&&H.fk===H.card.hwk&&(!a||a===document.body||['lnQ','lnPin'].includes(a.id)||a.matches('#view h1.sr'));};
 let hwReady=Promise.resolve();
@@ -50,7 +50,7 @@ function hwDraw(v,c,R,r){const T=STR.pk.hw,H=hwGet(c,R,r.n),nm=($('#hwNm')||{}).
   const turn=H.turn=(H.turn|0)+1,held=hwHeld(H),card=H.card,q=card.checks[0],sc=lnIsDrill(q)&&card.scene?card.scene.id:null;
   if(sc&&!SC.loaded[sc]){v.innerHTML=`<h1 class="sr">${esc(T.t)}</h1><p class="mut" role="status">${esc(STR.pk.loading)}</p>`;
     hwReady=scIndexLoad().then(()=>scFile(sc)).then(()=>{if(hwCard()===card&&H.turn===turn){const k=held||hwHeld(H);hwRun(v,H);if(k)hwFocus();window.PK_READY=ROUTE.raw;}},()=>{if(hwCard()===card&&H.turn===turn){v.innerHTML=`<section class="card pk-msg" role="alert"><h1 id="hwT" tabindex="-1">${esc(STR.pk.loadT)}</h1><p>${esc(T.noScene)}</p><button type="button" class="btn pri" data-hw="retry">${esc(STR.pk.retry)}</button></section>`;window.PK_READY=ROUTE.raw;}});return false;}
-  hwRun(v,H);if(held)hwReady=Promise.resolve().then(()=>{if(hwCard()===card&&hwHeld(H))hwFocus();});return true;}
+  const fb=(document.activeElement||{}).id==='lnFb';hwRun(v,H);if(fb&&$('#lnFb'))hwReady=Promise.resolve().then(()=>{const f=$('#lnFb');if(f)f.focus({preventScroll:true});});else if(held)hwReady=Promise.resolve().then(()=>{if(hwCard()===card&&hwHeld(H))hwFocus();});return true;}
 /* live 3D question: the card page's own two panes. Picture question: the engine draws its pictures from a stage nobody sees. Words only: one column. */
 function hwRun(v,H){const card=H.card,q=card.checks[0];if(q.type==='rotate'&&SC.engErr)card.ck.words=true;const live=!!lnLiveQ(card),pics=LN_STILL.includes(q.type);SC.inline=card.scene?card.scene.id:null;SC.runOff=true;
   v.innerHTML=`<div class="ln-card ck-on pk-hw${live?'':' no-3d'}" id="lnCard" data-id="${esc(card.id)}"><h1 class="sr">${esc(STR.pk.hw.t)}</h1>
@@ -59,7 +59,7 @@ function hwRun(v,H){const card=H.card,q=card.checks[0];if(q.type==='rotate'&&SC.
   if(live)lnDrillMount(card);else{lnPinFit();if(pics&&SC.loaded[card.scene.id])scViewer($('#lnVw'),SC.loaded[card.scene.id],{inline:true});}
   lnSnapsFill(card);}
 /* the line over the question (18-learn.js lnCheckHtml) */
-const hwHead=()=>{const H=PK.hw,T=STR.pk.hw,L=H.again||H.list;return `<p class="xs mut hw-n">${esc(H.again?T.againOf(L.indexOf(H.card.hwk)+1,L.length):T.qOf(L.indexOf(H.card.hwk)+1,L.length))}${H.again?` <button type="button" class="lk sm" data-hw="stop">${esc(T.backB)}</button>`:''}</p>`;};
+const hwHead=()=>{const H=PK.hw,T=STR.pk.hw,L=H.again||H.list;return `<p class="xs mut hw-n"><span id="hwN">${esc(H.again?T.againOf(L.indexOf(H.card.hwk)+1,L.length):T.qOf(L.indexOf(H.card.hwk)+1,L.length))}</span>${H.again?` <button type="button" class="lk sm" data-hw="stop">${esc(T.backB)}</button>`:''}</p>`;};
 const hwLast=()=>{const H=PK.hw;return !hwLeft(H).filter(k=>k!==H.card.hwk).length;};
 const hwNextT=()=>hwLast()?PK.hw.again?STR.pk.hw.backB:STR.pk.hw.finish:STR.ln.next;
 /* answers at the end: one button saves the answer and goes on; nothing says right or wrong yet */
@@ -83,9 +83,9 @@ function hwRow(c,H,k,i){const T=STR.pk.hw,{card,q}=hwQ(H,k),[ok,pick]=H.got[k]||
     ${row||c.pack.o.r?`<p><button type="button" class="btn sm" data-go="${esc(row?pkHash(c,row):'card='+card.id)}">${esc(T.openCard(card.title))}</button></p>`:''}</div></details></li>`;}
 function hwEnd(c,H){const T=STR.pk.hw,n=hwScore(H),m=H.list.length,miss=hwMissed(H).length,todo=hwTodo(H).length;
   return `<div class="hw-end"><div class="hw-e1"><h1 id="hwT" tabindex="-1">${esc(T.score(n,m))}</h1><p class="mut">${esc(todo?T.missP(todo):miss?T.gotP:T.allP)}</p>
-      ${todo?`<p><button type="button" class="btn" data-hw="again" data-fk="hw-again">${esc(T.again(todo))}</button></p>`:''}
+      <div class="row">${todo?`<button type="button" class="btn" data-hw="again" data-fk="hw-again">${esc(T.again(todo))}</button>`:''}<button type="button" class="btn hw-jump" data-hw="tosend">${esc(T.sendT)}</button></div>
       <p class="sm mut">${esc(T.tapQ)}</p><ol class="pk-rows hw-rows">${H.list.map((k,i)=>hwRow(c,H,k,i)).join('')}</ol></div>
-    <section class="hw-e2" aria-labelledby="hwS"><h2 id="hwS">${esc(T.sendT)}</h2><label for="hwNm"><b>${esc(T.name)}</b></label><input type="text" id="hwNm" maxlength="${CONFIG.packs.name}" autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="${esc(T.namePh)}" aria-describedby="hwWhat">
+    <section class="hw-e2" aria-labelledby="hwS"><h2 id="hwS" tabindex="-1">${esc(T.sendT)}</h2><label for="hwNm"><b>${esc(T.name)}</b></label><input type="text" id="hwNm" maxlength="${CONFIG.packs.name}" autocomplete="off" autocapitalize="words" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="${esc(T.namePh)}" aria-describedby="hwWhat">
       <div class="card" id="hwWhat"><p><b>${esc(T.whatT)}</b></p><p class="sm">${esc(T.whatP(n,m,miss,hwIsLate(c.pack.due,H.fin)))}</p></div>
       <div class="pk-send"><button type="button" class="btn pri pk-big" data-hw="wa">${icon('send',20)} ${esc(T.wa)}</button><p class="sm pk-ok" role="status" id="hwSay"></p>
         <div class="row"><button type="button" class="btn" data-hw="mail">${esc(STR.pk.email)}</button><button type="button" class="btn" data-hw="copy">${esc(T.copy)}</button></div></div>
@@ -99,6 +99,7 @@ function hwClick(b){const a=b.dataset.hw,H=PK.hw,c=PK.cur,T=STR.pk.hw;if(!H||!c)
   if(a==='start'){delete PK.hws[c.code];hwGet(c,{q:H.list,cards:H.cards},H.n).on=true;return hwShow();}   // the run starts now, from what this device holds now: another tab may have answered or sent since this page opened
   if(a==='retry'){SC.idxP=SC.idx?SC.idxP:null;return hwShow();}
   if(a==='again'){H.again=hwTodo(H);H.now={};return hwShow();}
+  if(a==='tosend'){const s=$('#hwS');s.scrollIntoView({block:'start',behavior:'instant'});s.focus({preventScroll:true});return;}
   if(a==='stop'){hwStop();H.again=null;return hwShow();}
   const f=$('#hwNm'),t=hwText(c.pack,H,f?f.value:''),done=w=>{H.sent=true;hwSave();const s=$('#hwSay');if(s){s.textContent='';setTimeout(()=>{s.textContent=w;},30);}};   // handed over: the score leaves this device's storage, the page keeps it until it is closed
   if(a==='wa'){pkOpen('https://wa.me/?text='+encodeURIComponent(t));return done(T.sentWa);}

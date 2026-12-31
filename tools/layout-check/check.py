@@ -2454,7 +2454,7 @@ HW_READY = """()=>hwOn()&&(q=>lnLiveQ(PK.hw.card)?!!SC.drill&&window.VW_READY===
 # Not counted: the "not to scale" note (.d-long; it may name a structure, never which pin it is; every option is in the list anyway) and the stage nobody sees (.hw-off)
 HW_LEAK = """()=>{const q=PK.hw.card.checks[0],box=[...document.querySelectorAll('#lnTry,#lnPin,#gnPill,.vw')],say=box.map(b=>[...b.querySelectorAll('*')].filter(e=>e.getClientRects().length&&!e.closest('.ln-fig,.vw-turn,.d-long')).map(e=>[[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join(' '),e.getAttribute('aria-label')||'',e.title||'',e.getAttribute('aria-valuetext')||''].join(' ')).join(' | ')).join(' | ').toLowerCase();
   const ans=q.type==='label'?q.pins.map(p=>q.options[p.answer]):q.type==='trace'?[q.options[q.answer]]:q.type==='day'?[STR.ln.dr.dayOpt(q.options[q.answer]),'day '+q.options[q.answer]]:[];
-  return {hit:ans.filter(a=>say.includes(String(a).toLowerCase())),chips:q.type==='mcq'||q.type==='order'?document.querySelectorAll('.vw-chip').length:0,card:[...document.querySelectorAll('#view *')].some(e=>!e.closest('option,select,.ln-opt,.ln-opts,#lnQ,.hw-off')&&e.getClientRects().length&&[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()===PK.hw.card.title)),marks:document.querySelectorAll('#lnCheck .ln-ok,#lnCheck .ln-x,#lnCheck .ok,#lnCheck .no,#lnFb').length}}"""
+  return {hit:ans.filter(a=>say.includes(String(a).toLowerCase())),chips:q.type==='mcq'||q.type==='order'?document.querySelectorAll('.vw-chip').length:0,card:[...document.querySelectorAll('#view *')].some(e=>!e.closest('option,select,.ln-opt,.ln-opts,#lnQ,.hw-off')&&e.getClientRects().length&&[...e.childNodes].some(n=>n.nodeType===3&&n.data.includes(PK.hw.card.title)))||(e=>!!e&&e.getAttribute('aria-label').includes(PK.hw.card.scene.title||PK.hw.card.title))(document.querySelector('.ln-try #vwStage,#lnPin #vwStage')),marks:document.querySelectorAll('#lnCheck .ln-ok,#lnCheck .ln-x,#lnCheck .ok,#lnCheck .no,#lnFb').length}}"""
 
 
 async def hw_answer(page, right):
@@ -2511,6 +2511,9 @@ async def hw_flows(browser, base, report, extra=True):   # extra=False: only the
                 if lk["hit"] or lk["chips"] or lk["card"] or lk["marks"]: leaks.append([s["t"], lk])
                 bad = await page.evaluate(AUD)
                 if bad: dirty.append([s["t"], bad[:3]])
+                if s["t"] == "day":   # the notes behind (i): none names a day while the day is asked
+                    d = await page.evaluate("[...document.querySelectorAll('#vwDiscL li')].map(e=>e.textContent).filter(t=>/\\bdays? \\d/i.test(t))")
+                    if d: leaks.append(["day", d])
                 if s["t"] == "day":   # Play left running in the question before must not move this one
                     await page.wait_for_timeout(500); d = await page.evaluate("[SC.st[PK.hw.card.scene.id].day,PK.hw.card.checks[0].show.day,!!SC.playing]")
                     if d[0] != d[1] or d[2]: dirty.append(["day", "the model moved by itself", d])
@@ -2527,8 +2530,8 @@ async def hw_flows(browser, base, report, extra=True):   # extra=False: only the
                     keep = await page.evaluate(KEPT, ["localStorage", code]); await page.reload(); await page.wait_for_function("window.BOOTED && hwOn()", timeout=40000); await page.evaluate("window.pkOpen=u=>{window.HW_URL=u}")
                     r = await page.evaluate("document.querySelector('.hw-n').textContent"); ok("a reload goes on at the next question" + at, "question 4 of 8" in r and keep and len(keep["p"]) == 3 and [v[0] for v in keep["p"].values()] == [1, 0, 1], [r, keep])
                 if i == 3 and touch:   # turn the device in the middle of a question
-                    await page.wait_for_function(HW_READY, timeout=40000); k0 = await page.evaluate("PK.hw.card.hwk"); await page.set_viewport_size({"width": h, "height": w}); await page.wait_for_timeout(700); await page.wait_for_function(HW_READY, timeout=40000)
-                    z = await page.evaluate("({k:PK.hw.card.hwk,ok:lnTwoPane()?!document.querySelector('#lnPin #vwStage'):!!document.querySelector('#lnPin #vwStage'),bad:" + AUD + "})"); ok("turning the device keeps the question, the 3D moves with it" + at, z["k"] == k0 and z["ok"] and not z["bad"], z)
+                    await page.wait_for_function(HW_READY, timeout=40000); k0 = await page.evaluate("hwShow(),PK.hw.card.hwk"); await page.wait_for_function(HW_READY, timeout=40000); await page.wait_for_timeout(200); await page.set_viewport_size({"width": h, "height": w}); await page.wait_for_timeout(700); await page.wait_for_function(HW_READY, timeout=40000)
+                    z = await page.evaluate("({k:PK.hw.card.hwk,f:document.activeElement.id||document.activeElement.tagName,ok:lnTwoPane()?!document.querySelector('#lnPin #vwStage'):!!document.querySelector('#lnPin #vwStage'),bad:" + AUD + "})"); ok("turning the device keeps the question and the focus, the 3D moves with it" + at, z["k"] == k0 and z["f"] in ("lnQ", "lnPin") and z["ok"] and not z["bad"], z)
                     await page.set_viewport_size({"width": w, "height": h}); await page.wait_for_timeout(700)
             ok("every kind of question: in order, focus on it, 3D beside or above it, clean" + at, not dirty, dirty); ok("no chip, label, sheet or pill gives an answer away" + at, not leaks, leaks)
             await page.wait_for_selector("#hwNm", timeout=20000); s = await page.evaluate("({h:document.querySelector('#hwT').textContent,f:document.activeElement.id,rows:[...document.querySelectorAll('.hw-r')].map(e=>e.textContent),bad:" + AUD + "})")
@@ -2559,7 +2562,7 @@ async def hw_flows(browser, base, report, extra=True):   # extra=False: only the
         except Exception as e:
             ok("ran to the end" + at, False, str(e).split("\n")[0] + " · " + "; ".join(errs[:2]))
         await ctx.close()
-    await asyncio.gather(*(one(*c) for c in HW_SIZES[:3])); await asyncio.gather(*(one(*c) for c in HW_SIZES[3:]), *([one(*HW_SIZES[0], 1)] if HW_SIZES else []))
+    await asyncio.gather(*(one(*c) for c in HW_SIZES[:3])); await asyncio.gather(*(one(*c) for c in HW_SIZES[3:]), *([one(*HW_SIZES[0], 1), one(*HW_SIZES[0][:3], "hwnow", 1)] if HW_SIZES else []))
     if HW_SIZES: ok("Play was running when a question was saved, in at least one size", played, "the Play button was never on the page")
     if not extra: return
     # no WebGL: words stand in, the run can be finished; storage blocked: the first page does not promise to keep anything; two tabs: sent answers stay gone

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "purpose": "On the app — by day: what the owner will see in the app on each day, and which steps bring it. Hand-edited, Desk-owned (LTT). Each row's state is never stored: tools/live/timeline.py works it out from build/steps.json (status) and tools/tracker/check.py --next (dates). Drawn on the live hub (out/live/index.html) and out/live/app-timeline.html.",
- "updated": "29 Dec 2026 · Bio · Fix · S1E08 play files — S1E08 shipped (v73). Before: 28 Dec 2026 · Bio · Fix · GATE split — GATE row: 1 use day + 24-h cold Check, 28 Dec (D-171). Before: 24 Dec 2026 · Bio · Fix · S1E03 play files — S1E03 shipped (v53). Before: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp — Short, Lesson, V5b shipped; S1E03 row added; V5c–V5e, K3/K4 re-dated from the scheduler. Before: 20 Dec 2026 · Bio · Fix · ticker app timeline — first seed (owner's 20 Dec list, re-dated after D-130 moved V5a before GATE)",
+ "updated": "31 Dec 2026 · Bio · Build · Class packs 2 — class packs with homework (v77). Before: 29 Dec 2026 · Bio · Fix · S1E08 play files — S1E08 shipped (v73). Before: 28 Dec 2026 · Bio · Fix · GATE split — GATE row: 1 use day + 24-h cold Check, 28 Dec (D-171). Before: 24 Dec 2026 · Bio · Fix · S1E03 play files — S1E03 shipped (v53). Before: 23 Dec 2026 · Bio · Fix · Lesson v06 day stamp — Short, Lesson, V5b shipped; S1E03 row added; V5c–V5e, K3/K4 re-dated from the scheduler. Before: 20 Dec 2026 · Bio · Fix · ticker app timeline — first seed (owner's 20 Dec list, re-dated after D-130 moved V5a before GATE)",
  "note": "EDIT: one row per day. date = the day you expect to see it (YYYY-MM-DD); until = last day of a range (optional); label = text shown instead of the date, for a rough date like ~early Jan (optional); what = what you will see in the app, plain words; steps = the step ids that bring it (from steps.json; [] = nothing new that day). Keep rows in date order.",
  "rows": [
   {"date": "2026-12-20", "what": "Seven Ch 6–7 cards get a 3D question on the new trunk slice (app v37 + v38)", "steps": ["V5a"]},
@@ -23,6 +23,7 @@
   {"date": "2026-12-28", "what": "The use gate closes: one use day and a 24-hour cold Check", "steps": ["GATE"]},
   {"date": "2026-12-29", "what": "S1E08 Weeks 3 to 8 plays in the app (General and Short); Up next follows the whole season", "steps": ["S1E08L"], "shipped": "2026-12-29"},
   {"date": "2026-12-30", "label": "~30 Dec", "what": "Embryo map in 2D (Rings) and side view with a day slider; Trace a cell; your checks → milestone done", "steps": ["K3", "K4", "IB07"]},
-  {"date": "2026-12-31", "what": "S1E11 Mesoderm strips and S1E13 Body folding play in the app (General and Short of each)", "steps": ["S1E11L", "S1E13L"], "shipped": "2026-12-31"}
+  {"date": "2026-12-31", "what": "S1E11 Mesoderm strips and S1E13 Body folding play in the app (General and Short of each)", "steps": ["S1E11L", "S1E13L"], "shipped": "2026-12-31"},
+  {"date": "2026-12-31", "what": "Class packs for everyone: a pack by one link, homework with 3D questions, the result sent back by WhatsApp or email (app v77)", "steps": ["CPA"], "shipped": "2026-12-31"}
  ]
 }

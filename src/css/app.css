@@ -839,8 +839,8 @@ html.dev-d .tr-dk-cols{columns:3}
 .ln-rq summary,.ln-more summary,.ln-srcf summary{min-height:var(--tap);display:flex;align-items:center;gap:6px;cursor:pointer}
 .ln-more summary .ln-h{margin:0}
 /* folded sections show they open (a flex summary drops the browser's marker — T7: "empty headings") */
-.ln-rq summary::before,.ln-more summary::before,.ln-srcf summary::before,.ln-alt summary::before{content:'▸' / '';flex:none;width:1em;color:var(--muted);font-weight:700}
-.ln-rq details[open]>summary::before,.ln-more[open]>summary::before,.ln-srcf[open]>summary::before,.ln-alt[open]>summary::before{content:'▾' / ''}
+.ln-rq summary::before,.ln-more summary::before,.ln-srcf summary::before,.ln-alt summary::before,.hw-d summary::before{content:'▸' / '';flex:none;width:1em;color:var(--muted);font-weight:700}
+.ln-rq details[open]>summary::before,.ln-more[open]>summary::before,.ln-srcf[open]>summary::before,.ln-alt[open]>summary::before,.hw-d[open]>summary::before{content:'▾' / ''}
 .ln-srcs{list-style:none;padding-left:0}
 .ln-srcs li{padding-left:1em;text-indent:-1em}
 .ln-srcs .mono{font-size:var(--fs-xs);color:var(--muted)}
@@ -2006,7 +2006,7 @@ html.big-text.dev-p.gn-over .gn-sheet{max-height:46dvh}
 .pk-row[aria-checked="true"] .pk-box{background:var(--accent);border-color:var(--accent-text);color:var(--accent-ink)}
 .pk-text{white-space:pre-line;overflow-wrap:anywhere}
 .pk-big{width:100%;min-height:52px;font-size:var(--fs)}
-.pk-ok{margin:0;font-weight:600} .pk-ok:empty{display:none} html.pk-full{scroll-padding-bottom:7.5rem}
+.pk-ok{margin:0;font-weight:600} html.pk-full{scroll-padding-bottom:7.5rem}
 .pk-err{color:var(--bad);font-weight:600}
 #view :is(.pk-aset,.pk-form,.pk-s2)>label{display:block;font-weight:600;margin:10px 0 4px}
 #view :is(.pk-aset,.pk-form,.pk-s2) :is(input,textarea){width:100%}
@@ -2094,10 +2094,17 @@ html:is(.dev-p,.dev-tp,.d-stack) #lnCard.pk-hw>.ln-media,html #lnCard.pk-hw.no-3
 #lnCard.pk-hw>h1{grid-area:text} html #lnCard.pk-hw.no-3d .ln-text,html:is(.dev-p,.dev-tp,.d-stack) #lnCard.pk-hw .ln-text{max-width:var(--measure);margin-inline:auto}
 .hw-off{position:fixed;left:0;top:0;width:360px;height:300px;overflow:hidden;visibility:hidden;pointer-events:none}   /* picture questions: the engine draws their pictures from a stage nobody sees, so no day row can give the order away */
 .ln-opt[aria-pressed="true"]{border:2px solid var(--accent-text);background:var(--pill-on);font-weight:700} .hw-ok{margin-top:10px} .hw-ok[aria-disabled="true"]{opacity:.55;cursor:default}
+/* G-Art: Done in the bar stays quiet while the homework is on the page, so its own button is the main one */
+html:has(:is(.pk-hw,.hw-in,.hw-end)) .crumbs .pk-bar button.pk-next{background:var(--L2);border-color:var(--line-strong);color:var(--ink)}
+/* a phone on its side: the target view beside its name, so target, 3D and Save are on one screen */
+html.dev-pl:not(.d-stack) .pk-hw .ln-dvw{display:none} html.dev-pl:not(.d-stack) .pk-hw .ln-pinb .ln-fig{display:flex;align-items:center;gap:10px;max-width:none} html.dev-pl:not(.d-stack) .pk-hw .ln-pinb .ln-fig img{width:132px;flex:none}
+html:is(.dev-tp,.dev-tl,.dev-d) .pk-hw .ln-fold .ln-fig{max-width:none} html:is(.dev-tl,.dev-d) .pk-hw .ln-fold{grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5em),1fr))}   /* pictures as wide as their answers, three in a row */
+.pk-hw .ln-pin .sm{font-variant-numeric:tabular-nums}
+html:is(.dev-pl,.dev-tl,.dev-d):not(.d-stack) .hw-jump{display:none} #hwS{scroll-margin-top:calc(var(--top-h,56px) + 12px)} #hwS:focus{outline:none}   /* one column: a way to the send part, which is below the list */
 .hw-l{margin:12px 0;padding-left:1.2em;display:grid;gap:6px}
 .hw-end{max-width:760px;margin:0 auto;display:grid;gap:var(--gap)} .hw-end>*{min-width:0} .hw-e1 h1{margin-top:0} .hw-e1 h1:focus{outline:none}
 html:is(.dev-pl,.dev-tl,.dev-d):not(.d-stack) .hw-end{max-width:1120px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(var(--gap)*1.5);align-items:start} .hw-end>.edit{grid-column:1/-1;justify-self:start} .hw-end>.edit{min-width:var(--tap)}
-.hw-rows>li{padding:0} .hw-d summary{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:10px 12px;cursor:pointer} .hw-d summary .nm{flex:1 1 0;min-width:0;overflow-wrap:break-word} .hw-r{flex:none;max-width:8em;text-align:end;font-weight:600} .hw-b{padding:0 12px 12px}
+.hw-rows>li{padding:0} .hw-d summary{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:10px 12px;cursor:pointer} .hw-d summary .nm{flex:1 1 0;min-width:0;overflow-wrap:break-word} html.big-text .hw-d summary{flex-wrap:wrap} html.big-text .hw-d summary .nm{flex:1 1 9em} .hw-r{flex:none;max-width:8em;text-align:end;font-weight:600} .hw-b{padding:0 12px 12px}
 .hw-e2{display:grid;gap:10px;align-content:start} .hw-e2>*{margin:0} #view #hwNm{width:100%} #view #hwNm::placeholder{color:var(--muted);opacity:1} #hwWhat p{margin:0}
 /* the pack bar sits in the top bar, in the trail's place: it covers nothing */
 html.pk-on :is(#backb,#dock,.dkfold,#brand,#srchb){display:none!important}
