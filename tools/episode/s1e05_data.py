@@ -23,7 +23,7 @@ GENERAL = [
   dict(id="G02", seg="Open", shot="S02", text="To answer that, meet three parts.", facts=[], hold=0.3, kind="primer"),
   dict(id="G03", seg="Open", shot="S02", text="The primitive streak: the groove cells go in through.", facts=E1("f1") + E2("f1"), hold=0.3, kind="primer"),
   dict(id="G04", seg="Open", shot="S03", text="The primitive node: at the streak's head end.", facts=E2("f3"), new=["primitive node"], hold=0.3, kind="primer"),
-  dict(id="G05", seg="Open", shot="S04", text="And the mesoderm: the middle layer.", facts=E2("f1"), hold=2.0, kind="primer"),
+  dict(id="G05", seg="Open", shot="S04", text="And the mesoderm: the middle layer.", facts=E2("f1") + ["E00.01.04#f3"], hold=2.0, kind="primer"),
   # 1 — does the spot matter?
   dict(id="G06", seg="1 Does it matter?", shot="S05", text="Here is the embryo from above, around day sixteen. Watch the cells forming mesoderm.", facts=[], hold=0.5, kind="frame"),
   dict(id="G07", seg="1 Does it matter?", shot="S06", text="Take a guess: does it matter if a cell goes in at the head end, halfway or at the tail end?", facts=[], hold=2.0, kind="question"),
@@ -46,7 +46,7 @@ GENERAL = [
   dict(id="G20a", seg="Close", shot="S16", text="The body wall, from lateral plate mesoderm.", facts=E2("f5"), hold=1.5, kind="reveal"),
   dict(id="G21", seg="Close", shot="S17", text="And cells from the very tail end: do they build the feet, tissue outside the embryo, or the hips?", facts=[], hold=4.0, kind="check", check="own options, after card E05.04.02 q1 (refutes m2; f6); chips 'The feet' / 'Outside the embryo' / 'The hips'"),
   dict(id="G21a", seg="Close", shot="S17", text="Tissue outside the embryo. The spot sets the kind of mesoderm.", facts=E2("f6", "f1", "m2"), hold=2.0, kind="reveal"),
-  dict(id="G22", seg="Close", shot="S18", text="Next: can cells from the node's very front help start the brain?", facts=[], hold=1.0, kind="teaser"),
+  dict(id="G22", seg="Close", shot="S18", text="Next: can some of the first cells through the node help start the brain?", facts=[], hold=1.0, kind="teaser"),
 ]
 
 SHORT = [
@@ -71,7 +71,7 @@ SHOTS = [
   shot("S04", "3D", SC, "16", "same camera, eases ≤ 15° down; top layer goes see-through", "Primer 3: the mesoderm lit under the see-through top layer; then all three parts in place for the 2 s hold. The streak and node labels carry over, no new fade-in", ["Mesoderm", "Primitive streak", "Primitive node"], "Simplified", ["N2"], reuse="S1E01/S11"),
   shot("S05", "3D", SC, "16", "from the back, tilted (az 180, el 60), slow push-in to the streak", "The whole disc; a few plain cells go in at several places along the streak", ["Mesoderm"], "Exaggerated for clarity", ["N4"], "entering cells at several places", "S1E01/S06"),
   shot("S06", "3D", SC, "16", "same camera as S05, still", "The guess: one ring steps to the head end, halfway, the tail end, in time with the voice. No paths, no zone names", ["Head end", "Halfway", "Tail end"], "Simplified", ["N3"], "ring places on the streak"),
-  shot("S07", "3D", SC, "16", "same camera, still", "Three cells go in at the three ringed places and their paths part. They stop short of any named part. No stadium, ticket or gate is drawn", [], "Exaggerated for clarity", ["N3", "N4"], "three paths"),
+  shot("S07", "3D", SC, "16", "same camera, still", "Three cells go in at the three ringed places and their paths part. The tail-end cell goes out over the tail edge into the plain margin, which has no label. The cells already outside are left out here (a simplification). No stadium, ticket or gate is drawn", [], "Exaggerated for clarity", ["N3", "N4"], "three paths"),
   shot("S08", "3D", SC, "16", "close on the node (az 180, el 60)", "Zone 0: the front of the node ringed; its cells run straight forward in the midline", ["Primitive node"], "Exaggerated for clarity", ["N3", "N4"], Z + " 0 + path", "S1E01/S14"),
   shot("S09", "3D", SC, "16→17", "close on node and front of the streak (az 180, el 60), eases back", "Zone 1: node edges and front of the streak marked; cells settle on both sides, right beside the midline. No vertebrae or ribs drawn", ["Paraxial mesoderm"], "Exaggerated for clarity", ["N3", "N4", "N5"], Z + " 1 + paths"),
   shot("S10", "3D", SC, "16→17", "tracks back along the streak, same height", "Zone 2: the middle of the streak marked; cells settle a little farther out on both sides", ["Intermediate mesoderm"], "Exaggerated for clarity", ["N3", "N4", "N5"], Z + " 2 + paths"),
@@ -89,14 +89,14 @@ SHOTS = [
   shot("SS4", "3D", SC, "16→17", "halfway ringed → cells going in → wider (3 cuts, none over 3 s)", "Zone 2: cells go in and settle farther out", [], "Exaggerated for clarity", ["N3", "N4"], Z + " 2, as S10"),
   shot("SS5", "3D", SC, "16→17", "behind halfway, cells settling → tail end ringed → disc edge, cells crossing (3 cuts, none over 3 s)", "Zone 3 settles inside the disc; zone 4 crosses the edge on 'Tissue outside'", [], "Exaggerated for clarity", ["N3", "N4", "N6"], Z + "s 3 and 4, as S11 and S12"),
   shot("SS6", "3D", SC, "17", "close along the streak → all zones → whole disc, paths lit → wider, 2 s hold (4 cuts, none over 3 s)", "Close on 'One groove', all zones on 'many ways in', then the whole disc with every path lit", [], "Exaggerated for clarity", ["N3", "N5", "N6"], "all zones, as S13"),
-  shot("SS7", "endcard", "end card", None, "—", "'Full episode in the app' + chip 'Mesoderm · Part 5'; backdrop = the SS6 frame", [], "Exaggerated for clarity", (), "none", "S1E01/SS7"),
+  shot("SS7", "endcard", "end card", None, "—", "'Full episode in the app' + chip 'Mesoderm · Part 5'; backdrop = the SS6 frame, with that shot's own day, size and scale bar kept on screen", [], "Exaggerated for clarity", (), "none", "S1E01/SS7"),
 ]
 
 NEEDS = {
   "N1": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E05V.",
   "N2": "Primer: streak, node and mesoderm must all read in one day-16 frame at 210 px high. The mesoderm sits under the top layer, so the top layer goes see-through, as S1E01 S11. Step: S1E05V animatic (G-Art).",
   "N3": "NEW · entry zones. Overlay on the disc, no new anatomy. Zone 0 front of the node · 1 node edges + front of the streak · 2 middle · 3 behind the middle · 4 very tail end. The book gives the order but no lengths, so the borders are ours: soft ends, no numbers, never a hard line. A bracket and a pattern beside the streak, plus one accent ring at a time. Step: S1E05V.",
-  "N4": "NEW · entering cells and paths. Zone 0: straight forward in the midline. Zones 1–3: in through the streak, then sideways and forward under the top layer, on both sides. Zone 4: out over the nearest disc edge at the tail end, not toward the head. No cell crosses back over the streak. Same cell size and look as the S1E01 marked cell, but no 'our cell' and no cell-size claim. Step: S1E05V (G-Sci on stills).",
+  "N4": "NEW · entering cells and paths. Zone 0: straight forward in the midline. Zones 1–3: in through the streak, then sideways and forward under the top layer, on both sides. Zone 4: out over the nearest disc edge at the tail end, not toward the head. No cell crosses back over the streak. Same look as the S1E01 marked cell at 0.83 of its size, the same in every S1E05 shot, with the tag Exaggerated for clarity; no 'our cell' and no cell-size claim. Step: S1E05V (G-Sci on stills).",
   "N5": "Colour: every kind of mesoderm keeps the one --g-meso token (B3). Tell the kinds apart by place, pattern and label, never by a new hue. Do not draw finished strips: on day 17 these are places cells settle, not the separate strips of S1E11. Step: S1E05V (G-Sci on stills).",
   "N6": "NEW · tissue outside the disc. sc-E00.01.04 draws nothing beyond the disc edge. Add a plain, soft-edged margin (--g-ctx, with a few faint --g-meso cells already there before zone 4 cells arrive, because this tissue has a second source: f9), named only 'Outside the embryo'. Do not draw or label a chorion, amnion, yolk sac or stalk. Step: S1E05V (G-Sci on stills).",
   "N7": "S14 has four labels of up to 3 words, in the short form the voice says. Primitive node in S08 is carried by the overlay's recall. Allowed (≤ 6), but check that the leaders don't cross at 210 px high. All four are on the same side of the midline. Step: S1E05V (G-Art).",
@@ -136,23 +136,23 @@ VCHECKS = {
 
 # Pauses for Mary (respell.json). The words never change.
 PAUSES = {
-  "G22": "Next: [pause 400] can cells from the node's very front [pause 300] help start the brain?",
+  "G22": "Next: [pause 400] can some of the first cells through the node [pause 300] help start the brain?",
   "G02": "To answer that, [pause 200] meet three parts.",
   "G03": "The primitive streak: [pause 300] the groove cells go in through.",
   "G04": "The primitive node: [pause 300] at the streak's head end.",
   "G01": "The cells behind your backbone and kidneys [pause 300] slipped in through one groove in the early embryo. [pause 400] What set them apart?",
-  "G07": "Take a guess: [pause 300] does it matter if a cell goes in at the head end, [pause 300] halfway [pause 300] or at the tail end?",
+  "G07": "Take a guess: [pause 300] does it matter if a cell goes in at the head end, halfway or at the tail end?",
   "G08": "It does. [pause 500] Where a cell goes in [pause 300] decides its kind of mesoderm.",
-  "G09": "At a stadium, your ticket picks your gate. [pause 400] Here, [pause 200] the gate picks what the cell helps to build. [pause 500] So which gate builds what?",
+  "G09": "At a stadium, your ticket picks your gate. [pause 400] Here, the gate picks what the cell helps to build. [pause 500] So which gate builds what?",
   "G10": "Start at the head end. [pause 500] Cells entering the very front of the node [pause 300] keep to the midline.",
   "G11": "Cells using the node's edges, [pause 200] or the head end of the streak, [pause 200] make paraxial mesoderm, [pause 300] right beside the midline.",
   "G12": "There is your backbone: [pause 200] this mesoderm builds the vertebrae, the ribs and skeletal muscle.",
-  "G13": "Halfway along, [pause 200] cells form intermediate mesoderm. [pause 500] It builds your kidneys, [pause 200] and the ovaries or testes.",
+  "G13": "Halfway along, cells form intermediate mesoderm. [pause 500] It builds your kidneys, [pause 200] and the ovaries or testes.",
   "G14": "Farther back, [pause 300] cells form lateral plate mesoderm, [pause 500] which helps build the body wall.",
   "G15": "And the very tail end? [pause 400] Those cells join the mesoderm [pause 200] outside the embryo. [pause 400] So is there a pattern?",
   "G16": "There is. [pause 400] You might think tail-end cells build a tail. [pause 400] But the pattern runs [pause 200] from the midline outward.",
   "G17": "Go in near the node, [pause 200] and the mesoderm lies near the midline. [pause 400] Go in farther back, [pause 200] and it lies farther out.",
-  "G18": "In order: [pause 200] paraxial, [pause 200] intermediate, [pause 200] lateral plate, [pause 200] then outside the embryo.",
+  "G18": "In order: paraxial, [pause 200] intermediate, [pause 200] lateral plate, [pause 200] then outside the embryo.",
   "G19": "What set them apart? [pause 400] Where they went in. [pause 400] Backbone: [pause 200] head end, settling by the midline. [pause 400] Kidneys: [pause 200] halfway, settling farther out.",
   "G20": "Quick check. [pause 300] A cell enters between halfway and the tail end. [pause 400] Will it help build a kidney, [pause 200] the body wall, [pause 200] or tissue outside the embryo?",
   "G21": "And cells from the very tail end: [pause 400] do they build the feet, [pause 200] tissue outside the embryo, [pause 200] or the hips?",
@@ -160,7 +160,7 @@ PAUSES = {
   "R01": "Backbone or kidney? [pause 400] For an early cell, it depends on where it goes in.",
   "R02": "This groove is the primitive streak. [pause 400] We follow the cells that go in here and form the middle layer.",
   "R03": "At the groove's head end, [pause 300] cells form the part that builds your backbone, ribs and skeletal muscle.",
-  "R04": "Halfway along, [pause 300] cells help build your kidneys, [pause 300] and the ovaries or testes.",
+  "R04": "Halfway along, cells help build your kidneys, [pause 300] and the ovaries or testes.",
   "R05": "Farther back: [pause 300] the body wall. [pause 500] And the very tail end? [pause 400] Tissue outside the embryo.",
   "R06": "One groove, [pause 200] many ways in. [pause 400] And where a cell goes in [pause 300] decides what it helps to build.",
 }

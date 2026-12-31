@@ -2,16 +2,16 @@
  "errors": [],
  "warnings": [],
  "lengths": {
-  "general": 184.3,
+  "general": 185.2,
   "short": 50.3
  },
  "words": {
-  "general": 359,
+  "general": 361,
   "short": 98
  },
  "wpm_speech": 143,
  "wpm_overall": {
-  "general": 116.9,
+  "general": 117.0,
   "short": 116.9
  },
  "new_terms": {
@@ -69,7 +69,7 @@
     "S1E05.G.i04",
     "G19",
     "G22",
-    53.4
+    54.3
    ]
   ]
  },

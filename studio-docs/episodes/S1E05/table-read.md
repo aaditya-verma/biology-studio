@@ -6,12 +6,12 @@
 
 | Cut | Words | Planned at 143 wpm | Estimate in Mary's voice | Target | Mary, speech + pauses |
 |---|---|---|---|---|---|
-| General Lesson cut | 359 | 3:04 | **3:09** | 1:40–3:10 | 138 wpm |
+| General Lesson cut | 361 | 3:05 | **3:09** | 1:40–3:10 | 138 wpm |
 | 9:16 Short | 98 | 0:50 | **0:49** | 0:44–1:00 | 146 wpm |
 
 **How Mary is estimated:** a straight-line fit on syllables, from the 22 measured lines of S1E01 General v01. Tested on lines left out of the fit, it is off by about 9 % on average and 22 % at worst. S1E05R measures the real voice.
 
-- **Key-term lines (limit 165 wpm):** the highest estimate is **162 wpm** (G22), with the pauses in `respell.json`. A miss at the worst end could still push a line over, so measure these first.
+- **Key-term lines (limit 165 wpm):** measured in the final voice (S1E05R, 31 Dec 2026): all at 165 wpm or under, the highest G09 at 165. General 189.4 s, Short 51.9 s. The other rows below are the estimates of 23 Dec 2026.
 - **Other lines:** G07 is estimated at about 170 wpm. It is a question with no key term; the learning designer rules on it after the real read.
 - `respell.json` holds the pause markers. The words do not change.
 
@@ -42,7 +42,7 @@
 | G20a | 7 | 2.9 | 3.5 | — | 1.5 | 121 | yes |
 | G21 | 19 | 8.0 | 6.8 | 0.8 | 4.0 | 151 |  |
 | G21a | 11 | 4.6 | 4.8 | 0.4 | 2.0 | 126 | yes |
-| G22 | 12 | 5.0 | 3.7 | 0.7 | 1.0 | 162 | yes |
+| G22 | 14 | 5.9 | 4.6 | 0.7 | 1.0 | 160 (measured) | yes |
 
 ## 9:16 Short
 
@@ -96,4 +96,4 @@
 | "backbone" for vertebrae | G01, G12, G19, R01, R03 | f8 |
 | "ovaries or testes" for gonads | G13, R04 | f8 |
 | "help build", "make" for "form" | G11, G14, R04, R06 | Same claim or softer |
-| "can cells from the node's very front help start the brain?" | G22 | A question; it states nothing. Card E05.00.01 (S1E02) answers it (f1, f4, f5) |
+| "can some of the first cells through the node help start the brain?" | G22 | A question; it states nothing. Card E05.00.01 (S1E02) answers it (f1, f4, f5) |

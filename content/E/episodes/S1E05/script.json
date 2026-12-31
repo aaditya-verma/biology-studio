@@ -142,7 +142,8 @@
     "shot": "S04",
     "text": "And the mesoderm: the middle layer.",
     "facts": [
-     "E05.04.02#f1"
+     "E05.04.02#f1",
+     "E00.01.04#f3"
     ],
     "hold": 2.0,
     "kind": "primer",
@@ -155,6 +156,12 @@
       "mark": "✔",
       "section": "E05.04",
       "cite": "E05.04"
+     },
+     {
+      "ref": "E00.01.04#f3",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p66, R11 ch3 p78"
      }
     ]
    },
@@ -643,13 +650,13 @@
     "id": "G22",
     "seg": "Close",
     "shot": "S18",
-    "text": "Next: can cells from the node's very front help start the brain?",
+    "text": "Next: can some of the first cells through the node help start the brain?",
     "facts": [],
     "hold": 1.0,
     "kind": "teaser",
     "_start": 178.3,
-    "_words": 12,
-    "_dur": 5.0,
+    "_words": 14,
+    "_dur": 5.9,
     "refs": []
    }
   ],
@@ -861,14 +868,14 @@
   ]
  },
  "lengths_s": {
-  "general": 184.3,
+  "general": 185.2,
   "short": 50.3
  },
  "needs": {
   "N1": "Host takes: Nani asks G01, the Short's cut-in and the teaser (S18), in both cameras. Same rig as S1E01. Step: S1E05V.",
   "N2": "Primer: streak, node and mesoderm must all read in one day-16 frame at 210 px high. The mesoderm sits under the top layer, so the top layer goes see-through, as S1E01 S11. Step: S1E05V animatic (G-Art).",
   "N3": "NEW · entry zones. Overlay on the disc, no new anatomy. Zone 0 front of the node · 1 node edges + front of the streak · 2 middle · 3 behind the middle · 4 very tail end. The book gives the order but no lengths, so the borders are ours: soft ends, no numbers, never a hard line. A bracket and a pattern beside the streak, plus one accent ring at a time. Step: S1E05V.",
-  "N4": "NEW · entering cells and paths. Zone 0: straight forward in the midline. Zones 1–3: in through the streak, then sideways and forward under the top layer, on both sides. Zone 4: out over the nearest disc edge at the tail end, not toward the head. No cell crosses back over the streak. Same cell size and look as the S1E01 marked cell, but no 'our cell' and no cell-size claim. Step: S1E05V (G-Sci on stills).",
+  "N4": "NEW · entering cells and paths. Zone 0: straight forward in the midline. Zones 1–3: in through the streak, then sideways and forward under the top layer, on both sides. Zone 4: out over the nearest disc edge at the tail end, not toward the head. No cell crosses back over the streak. Same look as the S1E01 marked cell at 0.83 of its size, the same in every S1E05 shot, with the tag Exaggerated for clarity; no 'our cell' and no cell-size claim. Step: S1E05V (G-Sci on stills).",
   "N5": "Colour: every kind of mesoderm keeps the one --g-meso token (B3). Tell the kinds apart by place, pattern and label, never by a new hue. Do not draw finished strips: on day 17 these are places cells settle, not the separate strips of S1E11. Step: S1E05V (G-Sci on stills).",
   "N6": "NEW · tissue outside the disc. sc-E00.01.04 draws nothing beyond the disc edge. Add a plain, soft-edged margin (--g-ctx, with a few faint --g-meso cells already there before zone 4 cells arrive, because this tissue has a second source: f9), named only 'Outside the embryo'. Do not draw or label a chorion, amnion, yolk sac or stalk. Step: S1E05V (G-Sci on stills).",
   "N7": "S14 has four labels of up to 3 words, in the short form the voice says. Primitive node in S08 is carried by the overlay's recall. Allowed (≤ 6), but check that the leaders don't cross at 210 px high. All four are on the same side of the midline. Step: S1E05V (G-Art).",
@@ -922,7 +929,7 @@
     "check_by": "G21",
     "title": "Back to our question",
     "_start": 130.9,
-    "_dur": 53.4
+    "_dur": 54.3
    }
   ]
  },

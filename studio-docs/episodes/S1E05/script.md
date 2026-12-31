@@ -4,7 +4,7 @@
 
 Voice: Mary (D-138). Planning rate **143 wpm**; Mary estimates are in `table-read.md`. Times = speech at 143 wpm + the hold after each line. Marks: ✔ book. No ⚑, no ≈, no ✚ in any spoken line. **◆** = the words lean on the exact wording of card E05.04.02: re-check if it changes.
 
-## General Lesson cut — 16:9 (1920×1080 master, 1280×720 ship) · 3:04 · 359 words
+## General Lesson cut — 16:9 (1920×1080 master, 1280×720 ship) · 3:05 · 361 words
 
 Primer (15.1 s): primitive streak (G03, `E00.01.01`, ctx, lit) · primitive node (G04, `E05.01.02`, ctx + accent ring) · mesoderm (G05, `E00.01.04`, meso)
 
@@ -21,7 +21,7 @@ Primer (15.1 s): primitive streak (G03, `E00.01.01`, ctx, lit) · primitive node
 - **G04** `0:16` · S03 — The primitive node: at the streak's head end.  
   ↳ `E05.04.02#f3` [E05.04] ✔ · **new:** primitive node
 - **G05** `0:20` · S04 — And the mesoderm: the middle layer.  
-  ↳ `E05.04.02#f1` [E05.04] ✔
+  ↳ `E05.04.02#f1` [E05.04] ✔; `E00.01.04#f3` [E05.01] ✔
 
 **1 Does it matter?**
 
@@ -62,7 +62,7 @@ Primer (15.1 s): primitive streak (G03, `E00.01.01`, ctx, lit) · primitive node
 
 **Close**
 
-- ▸ **S1E05.G.i04** Back to our question · 53.4 s · objective: Say that the very tail end of the streak adds to tissue outside the embryo. · check by `G21`
+- ▸ **S1E05.G.i04** Back to our question · 54.3 s · objective: Say that the very tail end of the streak adds to tissue outside the embryo. · check by `G21`
 - **G19** `2:11` · S15 — What set them apart? Where they went in. Backbone: head end, settling by the midline. Kidneys: halfway, settling farther out. ◆  
   ↳ `E05.04.02#f1` [E05.04] ✔; `E05.04.02#f3` [E05.04] ✔; `E05.04.02#f4` [E05.04] ✔; `E05.04.02#f7` [E05.04 Fig 5.7] ✔; `E05.04.02#f8` [E06.02] ✔
 - **G20** `2:21` · S16 — Quick check. A cell enters between halfway and the tail end. Will it help build a kidney, the body wall, or tissue outside the embryo?  
@@ -73,7 +73,7 @@ Primer (15.1 s): primitive streak (G03, `E00.01.01`, ctx, lit) · primitive node
   ↳ *(check, no fact)* · Check: own options, after card E05.04.02 q1 (refutes m2; f6); chips 'The feet' / 'Outside the embryo' / 'The hips'
 - **G21a** `2:52` · S17 — Tissue outside the embryo. The spot sets the kind of mesoderm.  
   ↳ `E05.04.02#f6` [E05.04] ✔; `E05.04.02#f1` [E05.04] ✔; `E05.04.02#m2` [E05.04] ✔
-- **G22** `2:58` · S18 — Next: can cells from the node's very front help start the brain?  
+- **G22** `2:58` · S18 — Next: can some of the first cells through the node help start the brain?  
   ↳ *(teaser, no fact)*
 
 ## 9:16 Short — 9:16 (1080×1920 master, 720×1280 ship) · 0:50 · 98 words
