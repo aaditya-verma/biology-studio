@@ -1,5 +1,6 @@
 /* Biology Studio — desktop panes (DL2, D-140): what the wide window adds beside the touch layouts — chapter tree, chapter canvas, an inspector that is
-   never empty, Learn preview, lesson list + next step, 3D scene list, Today in three columns. Desktop (dev-d) only; hidden by CSS elsewhere (.d-only).
+   never empty, Learn preview, lesson list + next step, 3D scene list, Today in three columns. Desktop (dev-d) only; hidden by CSS elsewhere (.d-only);
+   except a concept's Open card (dActs, dCardRow), which every device shows (OCM).
    Owner doc: build/design-plan.md §2 + §4.3; keys, search, drawers: 07-dshell.js. Every function returns HTML; the screens place it.
    Scrolling panes are class dp + data-pane="name" + data-key (same key after a redraw = the pane keeps its scroll, 07-dshell.js paneKeep).
    Data that loads later (cards, lessons, scenes) fills in place: [data-dfill] hosts, dFill(). EDIT: words in STR.dk; counts in CONFIG.desk. */
@@ -47,14 +48,28 @@ function dChap(ch,opener){const c=MAPD.M.chapters.find(x=>x.id===ch);if(!c)retur
     ${opener?`<button type="button" class="btn pri dk-wide" data-go="map=${esc(ch)}">${esc(STR.mv.openCh)} ${icon('fwd',18)}</button>`:''}${lesson}
     ${start?`<h3>${esc(STR.startT)}</h3><div data-rove="list">${start}</div>`:''}
     <h3>${esc(STR.dk.sections)}</h3><div data-rove="list">${secs.map(s=>`<button type="button" class="lrow dk-row" data-ri data-go="map=${esc(ch)}&sec=${esc(s.id)}"><span class="id">${esc(s.id)}</span><span class="nm">${esc(s.title)}</span>${dNum(L.filter(o=>o.sec===s.id).length,STR.concepts)}</button>`).join('')}</div></div>`;}
-/* a concept: the buttons at the top of its page */
-function dActs(id){const card=LN.idx&&LN.idx.cards.find(c=>c.id===id&&lnVisible(c)),s=scenesFor(id)[0];
-  return `<div class="d-only row dk-acts" data-dfill="acts" data-id="${esc(id)}">${card?`<button type="button" class="btn pri" data-go="card=${esc(id)}">${esc(STR.dk.openCard)}</button>`:''}${s?`<button type="button" class="btn" data-go="scene=${esc(s.id)}">${icon('scene',18)} ${esc(STR.dk.open3d)}</button>`:''}</div>`;}
+/* a concept: the buttons at the top of its page, on every device (OCM: a concept found by search or on the map leads to its card in one tap). Phone + tablet:
+   no second 3D button (Open in 3D is lower on the page), and the row keeps its height while the card list loads, so nothing below it moves */
+const dCardOf=id=>LN.idx?LN.idx.cards.find(c=>c.id===id&&lnVisible(c)):null;
+const dHere=id=>ROUTE.name==='card'&&ROUTE.id===id;   // this page in a sheet over its own card (26-nav.js): a button would lead nowhere, so it says so
+const dNoCard=w=>LN.idx?w:LN.err?STR.dk.cardErr:STR.ln.loading;   // no card · the list did not load · still loading
+function dActs(id){const card=dCardOf(id),s=scenesFor(id)[0];
+  return `<div class="row dk-acts" data-dfill="acts" data-id="${esc(id)}">${card&&dHere(id)?`<span class="sm mut">${esc(STR.gn.hereNow)}</span>`:card?`<button type="button" class="btn pri" data-go="card=${esc(id)}">${esc(STR.dk.openCard)}</button>`:`<span class="t-only sm mut">${esc(dNoCard(STR.dk.noCard))}</span>`}${s?`<button type="button" class="btn d-only" data-go="scene=${esc(s.id)}">${icon('scene',18)} ${esc(STR.dk.open3d)}</button>`:''}</div>`;}
+/* the same page, lower: the row "Card" */
+function dCardRow(id){const c=dCardOf(id);
+  return `<dd class="dk-cardrow" data-dfill="card" data-id="${esc(id)}">${c&&dHere(id)?esc(c.title)+' · '+esc(STR.gn.hereNow):c?`<div class="links"><button type="button" class="lk" data-go="card=${esc(id)}">${esc(STR.dk.openCard)} · ${esc(c.title)}</button></div>`:esc(dNoCard(STR.planned))}</dd>`;}
+/* the last row, "3D": it used to be missing when the page was drawn before the list of scenes arrived */
+function dSceneRow(id){const L=scenesFor(id);
+  return `<div class="dk-scrow" data-dfill="scenes" data-id="${esc(id)}">${L.length?`<dt>${esc(STR.nav.scene)}</dt><dd><div class="links">${L.map(s=>`<button type="button" class="lk" data-go="scene=${esc(s.id)}">${esc(STR.vw.open)} · ${esc(s.title)}</button>`).join('')}</div></dd>`:''}</div>`;}
 /* load what the panes show, then fill them where they are (no redraw: scroll and focus stay) */
-function dNeed(ch){if(!isDesk())return;const w=[];if(!LN.idx&&!LN.err)w.push(lnLoad());if(!SC.idx&&!SC.err)w.push(scIndexLoad());
+function dNeed(ch){const con=ROUTE.name==='concept',w=[];if(!isDesk()&&!con)return;   // touch: only a concept page needs the card list
+  if(!LN.idx&&(con||!LN.err)){const again=!!LN.err;LN.err=null;if(again)dFill();   // a concept page asks again after a failed load
+    const id=ROUTE.id,p=lnLoad();w.push(p);if(con)p.catch(()=>null).then(()=>{if(ROUTE.name==='concept'&&ROUTE.id===id)deskSay(dCardOf(id)?STR.dk.openCard:dNoCard(STR.dk.noCard));});}   // the change is spoken once
+  if(!SC.idx&&!SC.err)w.push(scIndexLoad());
+  if(!isDesk()){w.forEach(p=>p.catch(()=>null).then(dFill));return;}   // each on its own: Open card never waits for the scenes
   if(ch&&CONFIG.learn.lessons.includes(ch)&&!LS.les[ch]&&!LS.err[ch])w.push(lsLoad(ch));
   if(w.length)Promise.all(w.map(p=>Promise.resolve(p).catch(()=>null))).then(dFill);}
-function dFill(){$$('[data-dfill]').forEach(h=>{const x=h.dataset.dfill==='chap'?dChap(h.dataset.ch,!!h.dataset.op):dActs(h.dataset.id);if(h.outerHTML!==x&&!h.contains(document.activeElement))h.outerHTML=x;});roveSync();}
+function dFill(){$$('[data-dfill]').forEach(h=>{const k=h.dataset.dfill,x=k==='chap'?dChap(h.dataset.ch,!!h.dataset.op):k==='card'?dCardRow(h.dataset.id):k==='scenes'?dSceneRow(h.dataset.id):dActs(h.dataset.id);if(h.outerHTML!==x&&!h.contains(document.activeElement))h.outerHTML=x;});roveSync();}
 onDevice(()=>{if(isDesk()&&DK_MAP.includes(ROUTE.name))dNeed(ROUTE.ch||ROUTE.pick);});
 
 /* ---------- canvas: one chapter ---------- */

@@ -25,6 +25,7 @@
   {"date": "2026-12-30", "label": "~30 Dec", "what": "Embryo map in 2D (Rings) and side view with a day slider; Trace a cell; your checks → milestone done", "steps": ["K3", "K4", "IB07"]},
   {"date": "2026-12-31", "what": "S1E11 Mesoderm strips and S1E13 Body folding play in the app (General and Short of each)", "steps": ["S1E11L", "S1E13L"], "shipped": "2026-12-31"},
   {"date": "2027-01-01", "what": "Class packs for everyone: a pack by one link, homework with 3D questions, the result sent back by WhatsApp or email (app v77, label fix v78)", "steps": ["CPA"], "shipped": "2027-01-01"},
-  {"date": "2027-01-01", "what": "S1E05 Mesoderm fates plays in the app (General and Short); Notochord now leads to it (app v79)", "steps": ["S1E05L"], "shipped": "2027-01-01"}
+  {"date": "2027-01-01", "what": "S1E05 Mesoderm fates plays in the app (General and Short); Notochord now leads to it (app v79)", "steps": ["S1E05L"], "shipped": "2027-01-01"},
+  {"date": "2027-01-01", "what": "A concept found by search or on the map opens its card in one tap, on phone and tablet too (app v80)", "steps": ["OCM"], "shipped": "2027-01-01"}
  ]
 }

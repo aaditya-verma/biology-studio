@@ -1646,6 +1646,8 @@ html.dev-d :is(.lrow,.mv-line)[aria-current="true"]{background:var(--sel);box-sh
 .dk-bar{display:block;height:6px;margin:6px 0;border-radius:999px;background:var(--line);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line-strong)} .dk-bar i{display:block;height:100%;background:var(--accent-text)}
 .dk-box{margin:14px 0 0;padding:14px;border-radius:16px;background:var(--L2)} .dk-box h3{margin:0 0 4px} .dk-box .btn{margin-top:6px}
 .dk-wide{width:100%;margin:6px 0} .dk-acts{margin:8px 0 14px} .dk-acts:empty{display:none!important}
+/* OCM: phone + tablet show Open card too; the row and the Card line keep their height while the card list loads */
+html:not(.dev-d) :is(.dk-acts,.dk-cardrow){min-height:var(--tap);min-height:max(var(--tap),calc(1lh + 2px))} html.dev-d .dk-acts:not(:has(.btn,span:not(.t-only))){display:none} .cp .dk-scrow{display:contents}
 .dk-rank{list-style:none;margin:0;padding:0} .dk-rank .lrow{flex-wrap:nowrap} .dk-rank .r{flex:none;width:1.1em;text-align:right} .dk-rank .id{flex:none}
 html.d-short .dk-rank li:nth-child(n+6){display:none} html:is(.d-wrap,.d-stack) :is(.dk-rank,.nu-card) .id{display:none}   /* bigger text: the name needs the room */
 .dk-chips,.dk-key{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px} .dk-chips .badge{padding:3px 10px;border-radius:999px} .dk-chips .on,.dk-chips [aria-current]{font-weight:700;border-color:var(--ink)}

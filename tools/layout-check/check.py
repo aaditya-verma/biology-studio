@@ -196,7 +196,7 @@ def shell_diff():
 # V5LF) and one per flow. CI spreads the units over parallel jobs (tools/layout-check/shards.py); a local run does them all.
 # EDIT: a new flow in run() = a name here + `if U.start("<name>"):` around its call (shards.py --selftest fails if either is missing).
 FLOW_UNITS = ["files", "rotate-map", "rotate-viewer", "viewer-cut", "viewer-day", "studio", "tracker", "learn", "drill", "player", "review",
-              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "packs", "homework", "sfb", "nav", "tip", "resize-load", "real-mode"]
+              "guide", "k5", "look", "dock", "tbf", "subject", "v6", "dl2", "board", "packs", "homework", "sfb", "nav", "opencard", "tip", "resize-load", "real-mode"]
 
 
 def full_plan(preview=False):
@@ -602,6 +602,8 @@ async def run(a):
             await sfb_flows(browser, base, report)
         if U.start("nav", not a.only or a.only.startswith(("card", "map", "viewer"))):   # GAN
             await nav_flows(browser, base, report); await nav_scene(browser, base, report)
+        if U.start("opencard", not a.only or a.only.startswith(("card", "map", "concept"))):   # OCM
+            await opencard_flows(browser, base, report)
         if U.start("tip", not a.only or a.only.startswith("viewer")):   # TIP
             await tip_flows(browser, base, report)
         if U.start("resize-load", not a.only or a.only == "today"):   # RBL
@@ -1898,6 +1900,87 @@ async def nav_flows(browser, base, report, views=None):
             await ctx.close()
 
     await asyncio.gather(*[view(*v) for v in views or [(390, 844, True, 100), (360, 640, True, 200), (844, 390, True, 100), (820, 1180, True, 100), (1024, 553, True, 100), (1180, 820, True, 125), (1440, 900, False, 100), (1440, 900, False, 200)]])
+
+
+OC_SIZES = [(390, 844, True, 100), (360, 640, True, 200), (844, 390, True, 100), (820, 1180, True, 100), (1024, 553, True, 100), (1440, 900, False, 100)]
+
+
+async def opencard_flows(browser, base, report, sizes=None):
+    """OCM (Professor session 1): search › concept › Open card › Back, for a learner (no ?test) on phone, tablet and desktop. A concept with a card shows one
+    Open card near the top, in the first screen; one without says so and has no button; the row "Card" tells the truth; a card list that loads late moves
+    nothing and keeps the focus; one that fails says so, and the next visit loads it."""
+    report.setdefault("flows", []); gate = asyncio.Semaphore(3)
+    page_js = """(()=>{const a=$('.dk-acts'),r=$('.dk-cardrow'),vis=e=>!!e&&e.getClientRects().length>0,g=[...a.querySelectorAll('[data-go]')].filter(vis),n=$('#nav').getBoundingClientRect(),low=n.top>innerHeight/2?n.top:innerHeight;
+      return {id:ROUTE.id,top:g.map(b=>b.dataset.go.split('=')[0]),fold:g[0]?g[0].getBoundingClientRect().bottom<=low:null,tap:g.every(b=>b.getBoundingClientRect().height>=43.5),says:vis(a)?a.innerText.trim():'',row:r.innerText.trim(),link:[...r.querySelectorAll('[data-go]')].map(b=>b.dataset.go),y:Math.round($('.cp dl').getBoundingClientRect().top),f:document.activeElement.id||document.activeElement.tagName,s:Math.round(scrollY)}})()"""
+
+    async def view(w, h, touch, text):
+        tag = f"{w}x{h} {text}%"
+        def ok(name, cond, info=""):
+            report["flows"].append({"flow": f"OCM {name} ({tag})", "ok": bool(cond), "seen": str(info)[:400]})
+        async with gate:
+            ctx = await browser.new_context(viewport={"width": w, "height": h}, screen={"width": w, "height": 640 if (w, h) == (1024, 553) else h}, has_touch=touch, is_mobile=touch)
+            if text != 100:
+                await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{font-size:%d%%!important}';document.head.appendChild(s);});" % text)
+            p = await ctx.new_page(); p.set_default_timeout(20000); ev = p.evaluate; errs = []; p.on("pageerror", lambda e: errs.append(str(e)))
+
+            async def find(q, cid):   # as a learner does it: the search button (or Ctrl K), type, tap the row
+                if touch:
+                    await p.click("#srchb")
+                    await p.locator("#bmq:visible").fill(q)
+                else:
+                    await p.keyboard.press("Control+k"); await p.keyboard.press("Control+a"); await p.keyboard.type(q)
+                await p.locator(f'#view [data-go="concept={cid}"]:visible').first.click()
+                await p.wait_for_function(f"ROUTE.raw==='concept={cid}'&&!!$('.dk-acts')")
+
+            await p.goto(f"{base}?debug=0#today"); await p.wait_for_function("window.BOOTED&&MAPD&&MAPD.M&&SC.idx")
+            await find("neural tube", "E06.01.02"); await p.wait_for_function("!!$v('.dk-acts [data-go^=\"card=\"]')"); st = await ev(page_js)
+            want = ["card"] if touch else ["card", "scene"]
+            ok("search opens the concept, Open card is there, 44 px, no second 3D button on touch", st["top"] == want and (st["tap"] or not touch), st)
+            if text == 100:
+                ok("Open card is in the first screen", st["fold"] and st["s"] == 0, st)
+            ok("Open in 3D is lower on the page", await p.locator('.dk-scrow [data-go^="scene="]:visible').count() >= 1)
+            ok("the row Card links to the card", st["link"] == ["card=E06.01.02"] and await ev("STR.planned") not in st["row"], st)
+            b = p.locator('.dk-acts [data-go="card=E06.01.02"]:visible'); await b.scroll_into_view_if_needed(); await p.wait_for_timeout(200); y0 = await ev("scrollY")
+            await b.click(); await p.wait_for_function("window.LN_READY==='card=E06.01.02'&&ROUTE.name==='card'")
+            ok("one tap opens the card", await ev("ROUTE.raw") == "card=E06.01.02")
+            # G-Eng r1: the sheet of a concept over its own card has no Open card (it would lead nowhere); another concept's sheet has one
+            sh = "({k:$('#gnSh')&&$('#gnSh').open?$('#gnSh').dataset.k:'',card:[...document.querySelectorAll('#gnB [data-go^=\"card=\"]')].filter(e=>e.getClientRects().length).map(e=>e.dataset.go),here:$('#gnB').innerText.split(STR.gn.hereNow).length-1})"
+            await ev("gnOpen('concept','E06.01.01',$('#gnPill'))"); await p.wait_for_function("!!$('#gnB .dk-acts')"); s1 = await ev(sh)
+            await ev("gnOpen('concept','E06.01.02',$('#gnPill'))"); await p.wait_for_function("$('#gnB .dk-acts')&&$('#gnB .dk-acts').dataset.id==='E06.01.02'"); s2 = await ev(sh)
+            ok("a concept sheet over a card: Open card for another card, You are here for this one", s1["k"] == s2["k"] == "concept" and set(s1["card"]) == {"card=E06.01.01"} and not s1["here"] and not s2["card"] and s2["here"] == 2, [s1, s2])
+            for _ in range(2):   # each sheet is one step back: wait for the step, never for a fixed time
+                n = await ev("HIST.n"); await p.go_back(); await p.wait_for_function("n=>HIST.n===n-1&&!HIST.busy", arg=n)
+            await p.wait_for_function("!GN.open&&!$('#gnSh').open&&ROUTE.raw==='card=E06.01.02'")
+            await p.go_back(); await p.wait_for_function("ROUTE.raw==='concept=E06.01.02'&&!!$v('.dk-acts .btn')&&!HIST.busy"); await p.wait_for_timeout(500); back = await ev(page_js)
+            ok("Back returns to the concept, same place, button still there", back["top"] == want and abs(back["s"] - y0) < 3, [y0, back])
+            await p.go_back(); await p.wait_for_function("ROUTE.name==='map'"); await p.wait_for_timeout(300)   # desktop: leaving the map for a card clears the search (07-dshell.js)
+            ok("Back again returns to the map" + (", to the search results" if touch else ""), not touch or await ev("BM.q") == "neural tube" and await p.locator('#view [data-go="concept=E06.01.02"]:visible').count() >= 1, await ev("[ROUTE.raw,BM.q]"))
+            none = await ev("(MAPD.C.find(o=>o.ch==='E18'&&!dCardOf(o.id))||MAPD.C.find(o=>!dCardOf(o.id))||{}).id||''")   # the day every concept has a card, this part has nothing to test
+            if none:
+                await find(none, none); await p.wait_for_timeout(300); st = await ev(page_js)
+                ok("a concept without a card: no Open card, and it says so", "card" not in st["top"] and not st["link"] and st["row"] == await ev("STR.planned") and st["says"].startswith(await ev("STR.dk.noCard") if touch else ""), [none, st])
+            # the card list arrives late: nothing moves, the focus stays; then it fails once
+            hold, mode = asyncio.Event(), {"m": "hold"}
+            async def index(route, *_):
+                if mode["m"] == "fail" and "cards" in route.request.url:
+                    return await route.abort()
+                await hold.wait(); await route.continue_()
+            await ctx.route("**/cards/index.json*", index); await ctx.route("**/scenes/index.json*", index)
+            await p.goto("about:blank"); await p.goto(f"{base}?debug=0#concept=E06.01.02"); await p.wait_for_function("window.BOOTED&&!!$('.dk-acts')"); await p.wait_for_timeout(500)
+            await ev("$('#cpT').focus({preventScroll:true})"); a = await ev(page_js); hold.set(); await p.wait_for_function("!!$v('.dk-acts [data-go^=\"card=\"]')&&!!$v('.dk-scrow [data-go]')"); await p.wait_for_timeout(200); c = await ev(page_js)
+            ok("a late card list: the button arrives, focus and scroll stay", "card" not in a["top"] and c["top"] == want and c["f"] == "cpT" and a["s"] == c["s"], [a, c])
+            if touch:
+                ok("a late card list moves nothing", abs(a["y"] - c["y"]) <= 1, [a["y"], c["y"]])
+            mode["m"] = "fail"; await p.goto("about:blank"); await p.goto(f"{base}?debug=0#concept=E06.01.02"); await p.wait_for_function("window.BOOTED&&!!$('.dk-cardrow')&&!!LN.err"); await p.wait_for_timeout(300); st = await ev(page_js)
+            ok("a card list that fails: says so, never planned", st["row"] == await ev("STR.dk.cardErr") and "card" not in st["top"], st)
+            mode["m"] = "ok"; await ev("go('concept=E06.01.04')"); await p.wait_for_function("ROUTE.raw==='concept=E06.01.04'&&!!$v('.dk-acts [data-go=\"card=E06.01.04\"]')")
+            
+            try: await p.wait_for_function("($('#dkSay')||{}).textContent===STR.dk.openCard", timeout=8000)   # spoken after a pause (deskSay)
+            except Exception: pass
+            ok("the next concept loads it, and it is spoken", await ev("!LN.err&&$('#dkSay').textContent===STR.dk.openCard"), await ev("$('#dkSay').textContent")); ok("no page error", not errs, errs)
+            await ctx.close()
+
+    await asyncio.gather(*[view(*v) for v in sizes or OC_SIZES])
 
 
 async def nav_scene(browser, base, report, views=None):

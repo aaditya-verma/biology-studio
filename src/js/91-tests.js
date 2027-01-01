@@ -22,6 +22,11 @@ function appTests(){
     t('DL2: the bar takes two lines only with bigger text and no room',!has(T(1024,768),'d-wrap')&&has(T(1280,720,1.25),'d-wrap')&&has(T(1440,900,1.5),'d-wrap')&&!has(T(1440,900,1.25),'d-wrap'));
     t('DL2: one search field, page switches host, sidebar fold',!!(document.getElementById('cmdq')&&document.getElementById('cmdq').getAttribute('aria-label')&&document.getElementById('cmd')&&document.getElementById('sbfold')));
     t('DL2: --sel and --hover set',['--sel','--hover'].every(k=>/^#[0-9A-F]{6}$/i.test(getComputedStyle(document.documentElement).getPropertyValue(k).trim())));
+    { const I=LN.idx,E=LN.err,id='E06.01.02',m=s=>{LN.idx={cards:[{id,title:'T <b>',status:s}]};LN.err=null;},H=()=>dActs(id)+dCardRow(id),T=FLAGS.test;
+      try{FLAGS.test=false;m(CONFIG.learn.show[0]);const a=H();m('draft');const b=H();LN.idx=null;const c=H();LN.err='x';const d=H();
+        t('OCM: a concept leads to its card, on every device',(a.match(/data-go="card=E06\.01\.02"/g)||[]).length===2&&!/class="d-only row/.test(a)&&!a.includes('T <b>')&&!a.includes(STR.planned));
+        t('OCM: planned only when a learner can open no card; loading and failed say neither',!b.includes('data-go="card=')&&b.includes('>'+STR.planned+'<')&&b.includes(STR.dk.noCard)&&!c.includes(STR.planned)&&!c.includes(STR.dk.noCard)&&d.includes(STR.dk.cardErr)&&!d.includes(STR.planned));
+      }finally{LN.idx=I;LN.err=E;FLAGS.test=T;} }
     t('DL2: a block shown twice never repeats an id',dIds('<h2 id="a" x aria-labelledby="a b">')==='<h2 id="a-dk" x aria-labelledby="a-dk b-dk">'); }
   // router: parse ↔ hash round trip, Up
   ['today','map','map=E05','concept=E05.02.01','x=layer&y=day','settings','colours','scene','scene=sc-E00.01.04','scene=sc-E00.01.04&day=16','scene=sc-E00.01.04&day=15.5','day=16'].forEach(h=>t('route '+h,hashOf(parseHash('#'+h))===h,hashOf(parseHash('#'+h))));

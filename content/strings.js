@@ -17,7 +17,7 @@ const STR={
   continueT:'Continue', continueNone:'Nothing opened yet. Start with Part 0, then gastrulation.',
   startT:'Start here', startPart0:'Part 0 · Reading an embryo', startGastr:'Ch 5 · Gastrulation (researched\u00a0✔)', start3d:'3D · Two layers become three',
   mapStatsT:'The book, mapped', concepts:'concepts', bmDone:(d,n)=>d+' of '+n+' done', chapters:'chapters', researched:'researched (X1)',
-  comingT:'Coming next', coming:['Trace a cell in 3D (V3)','More chapters after the 7-day use gate'],
+  comingT:'Coming next', coming:['More cards and chapters','More episodes of Season 1'],
   // Book map
   mapTitle:'Book map', tree:'Chapters', chapterView:'Chapter', crosstab:'Crosstab', unlocks:'Unlocks most',
   searchPh:'Search…', searchLabel:'Search concepts, terms, ids', filters:'Filters', clearFilters:'Clear filters',
@@ -25,7 +25,7 @@ const STR={
   shown:(n,t)=>`${n} of ${t} concepts`,
   pickConcept:'Pick a concept to see its page.', pickChapter:'Pick a chapter, or open a crosstab.',
   where:'Where', day:'Day', stage:'Stage', needs:'Needs first', unlocksT:'Unlocks', related:'Related', showsUp:'Shows up in', terms:'Glossary terms',
-  an:'NMC AN', markT:'Confidence', cardEp:'Card · episode', planned:'planned', mixup:'Common mix-up:', notRight:'— not right.',
+  an:'NMC AN', markT:'Confidence', planned:'planned', mixup:'Common mix-up:', notRight:'— not right.',
   approx:'≈ not yet cited', cited:'cited (X1)', locator:'locator',
   parts:['Part 0 · Orientation','Part 1 · General embryology','Part 2 · Systems-based embryology'],
   marks:{'✔✔':'book + Tier 1 source agree','✔':'book; not fully confirmed by a Tier 1 source','⚑':'book vs newer evidence — see More','✚':'beyond the book','≈':'not yet cited','ⓘ':'how the app works (guide card)'},
@@ -478,7 +478,7 @@ const STR={
   dk:{researched:'researched', tdStart:'Start', tdPlan:'Plan and lessons', tdMore:'Watch, next up and the book', card3d:'3D and video', searchShort:'Search', contents:'Contents', scenes:'3D scenes', scenesN:n=>'3D scenes · '+n, collapse:'Collapse sidebar (remembered on this device)', expand:'Expand sidebar', collapseS:'Collapse',
     sideT:'Sidebar collapsed on this device', sideHint:'Icons only, more room for the page. Desktop only.',
     mastered:'mastered', cards:'cards', unlocksCap:'concepts unlocked', chEye:'Chapter overview', glance:ch=>ch+' at a glance', sections:'Sections', lessonOf:n=>'Lesson · '+n, contLesson:'Continue lesson', startLesson:'Start lesson',
-    cardKind:'Card', openCard:'Open card', open3d:'Open 3D', bookLine:(c,n)=>c+' chapters · '+n+' concepts', byChapter:'Cards by chapter', preview:'Preview', questions:n=>n+(n===1?' question':' questions'), inShort:'In short',
+    cardKind:'Card', openCard:'Open card', noCard:'Card planned', cardErr:'The card list did not load. Open this page again to retry.', open3d:'Open 3D', bookLine:(c,n)=>c+' chapters · '+n+' concepts', byChapter:'Cards by chapter', preview:'Preview', questions:n=>n+(n===1?' question':' questions'), inShort:'In short',
     lsLead:'One lesson per chapter. Nothing is locked.', allDone:'Lesson done', goTo:'Go to it', afterThat:'After that', stepsSr:'steps done'},
   // graph-aware navigation (GAN, src/js/26-nav.js)
   gn:{inMap:'Open in the Book map', hereNow:'You are here', pill:'Where am I', day:d=>'day '+d, chapter:'Chapter', section:'Section', sits:'Where this sits', came:'You came from', jumpsT:'Links',
