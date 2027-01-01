@@ -184,6 +184,8 @@ def check(timings=None):
                     errs += body_errors(f"{cut} {s['id']} seg {i}", g, cams_of(cut))
                 if build_of(s["id"], spec) == "entry":
                     errs += entry_errors(f"{cut} {s['id']} seg {i}", g, cams_of(cut))
+                if build_of(s["id"], spec) == "membrane":
+                    errs += membrane_errors(f"{cut} {s['id']} seg {i}", spec, g, cams_of(cut))
                 for cam in cams_of(cut):
                     c = cam_of(g, cam)
                     moves = [k for k in ("fill", "az", "el", "pan") if isinstance(c.get(k), list) and c[k][0] != c[k][1]]
@@ -563,6 +565,8 @@ def blender_main(a):
             return fold_wall_shot(a, info, spec, cam_id)      # both, a hard cut between them (S1E13 S19): a builder of its own, so a change of one kind leaves the other's look ids alone
         elif build == "entry":
             built = entry_seg(scene, subj, seg, R, D, info, (sa, sb), a.seed)      # the S1E01 disc + where cells go in, their paths, the outside (S1E05)
+        elif build == "membrane":
+            built = membrane_seg(scene, subj, seg, R, D, info, (sa, sb), a.seed)      # the day-17 disc + the two closed membranes, the prechordal plate, two groups of cells (S1E02)
         elif build != "embryo":
             raise SystemExit(f"[r1a] FAILED: {a.shot}: no builder {build!r}")
         else:
@@ -3236,6 +3240,354 @@ def entry_seg(scene, coll, seg, R, D, info, span, seed):
                 A[f"cell{z}"] = tuple(p)
         return A
     draw(d0, 0.0, span[0])      # blender_main lists the graded objects before the first frame: they must be there by then
+    return update, fit_pts, anchors_at, focus, unit
+
+
+# ---- membrane (S1E02): the day 16-17 disc of sc-E05.02.01 + the two places where ectoderm lies on endoderm (front = oropharyngeal, back = cloacal membrane), the prechordal plate as a
+# patch of its own ahead of the rod's tip, and the two groups of cells of S12. embryo_seg and disc.py run unchanged: they get a Disc and an Embryo derived here. README §11.
+MEM_SCENE, MEM_DAYS = "sc-E05.02.01", (16, 17)
+MEM_FILE = "content/E/scenes/sc-E00.01.04.json"      # the S1E01 disc under it: read too, so every shot lists it in `files` (the look id does not find it by itself)
+MEM_STREAK = 0.12           # EDIT: tail end of the streak, share of the length (S1E01: 0.04): makes room for the back membrane behind it (N3)
+MEM_SPOT = {"front": (0.86, 0.18, 0.09), "back": (-0.875, 0.10, 0.09)}      # EDIT: (middle, share of the half-length; half width; half length) of the patch where the two layers touch
+MEM_EDGE = {"front": (0.26, 0.16), "back": (0.30, 0.16)}      # EDIT: around the patch the mesoderm thins to nothing over this distance (sideways, lengthwise): shorter = the endoderm climbs too steeply, its cells turn into spikes
+MEM_PRESS = {"front": 0.03, "back": 0.015}      # EDIT: the endoderm is pressed this far into the ectoderm there, so the rounded cells of the two layers meet and no strip shows between them
+MEM_BACK = 0.45             # EDIT: how much thinner the sheet is around the back membrane: less to climb for the endoderm in the little room at the tail
+MEM_PLATE = (0.68, 0.19, 0.16, 0.20)      # EDIT: prechordal plate: middle (share of the half-length), half width, half length, thickness. 0.68 = 0.84 of the length from the tail
+MEM_RIM = {"front": 1.0, "back": 0.85}      # EDIT: between a membrane and the margin the sheet keeps only 1 - this share of its depth in the midline: there is no room there to climb down again
+MEM_JOIN = 0.02             # EDIT: the rod's sheath ends this far behind the plate's edge; its round end cells then touch the plate
+MEM_PLATE_CELL = 0.088      # EDIT: its cell spacing: one row of tall cells, so it never looks like the rod's rows of round cells
+MEM_R = 0.056               # EDIT: radius of a travelling cell (S12)
+MEM_ROD = (7, 0.31, 0.115)  # EDIT: S12, later cells: how many, the first one's distance behind the plate, spacing
+MEM_PHASE = (0.16, 0.28)    # a cell's way: on the surface to the front of the streak, in, then forward under the top layer
+MEM_FRAMES = {"whole": (0.0, 0.80), "head": (1.28, 0.46), "plate": (1.36, 0.40), "plate-wide": (1.36, 0.48), "rod": (0.98, 0.46)}      # EDIT: lengthwise cut: (middle, half height) of what the camera frames, 0.1 mm
+MEM_TOP = {"third": ((-0.9, 0.9), (-0.9, 0.9)), "axis": ((-0.62, 0.62), (-0.35, 1.75))}      # EDIT: from above: x and y range the camera frames
+MEM_RING = {"cut": 0.23, "top": 0.22}      # EDIT: radius of the one accent ring
+MEM_RING_UP = {"cut": 0.3, "top": 0.12}      # EDIT: how far it floats towards the camera: from above it stays near the surface, so it is in focus
+MEM_KEYS = {"f", "day", "scene", "cut", "sacs", "pitch", "mix", "alpha", "dim", "glow", "hl", "groups", "mark_ring", "cam_lesson", "cam_short", "why"}
+EXTRA_LAYERS = {**EXTRA_LAYERS, "membrane": {"meso": [*LAYERS["meso"], "MemPlate", "MemPlateCore", "MemCells1", "MemCells2"]}}      # set as a whole, as `entry`
+
+
+def membrane_errors(name, spec, seg, cams):
+    """Data rules of a membrane segment (README §11)"""
+    errs, bad = [], lambda k, want: errs.append(f"{name}: {k} {seg.get(k)!r}: {want}")
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)      # noqa: E731
+    keys = lambda v: isinstance(v, list) and v and all(isinstance(x, list) and len(x) == 2 and num(x[0]) and 0 <= x[0] <= 1 for x in v) and all(x[0] < y[0] for x, y in zip(v, v[1:]))      # noqa: E731
+    state = lambda v: num(v) or isinstance(v, list) and (len(v) == 2 and all(map(num, v)) or keys(v) and all(num(x[1]) for x in v))      # noqa: E731
+    cut, groups, ring, day = seg.get("cut"), seg.get("groups"), seg.get("mark_ring"), seg.get("day", 17)
+    if MEM_FILE not in (spec.get("files") or []):
+        errs.append(f"{name}: `files` of the shot must list {MEM_FILE} (else the look id misses a change of the disc)")
+    if set(seg) - MEM_KEYS:
+        errs.append(f"{name}: unknown keys {sorted(set(seg) - MEM_KEYS)}; this builder reads {sorted(MEM_KEYS)}")
+    if seg.get("scene") != MEM_SCENE:
+        bad("scene", f"must be {MEM_SCENE} (it is part of the look id)")
+    if seg.get("sacs") is not False:
+        bad("sacs", "must be false: amnion and yolk sac are not shown in this episode")
+    # types first: what is wrong here would stop the later rules or the build
+    form = len(errs)
+    if not (cut is None or isinstance(cut, list) and len(cut) == 2 and (cut[0] == "x" and num(cut[1]) and -1 < cut[1] < 1 or cut == ["y", 0.0])):
+        bad("cut", 'none = from above, ["x", share of the half-length] = across, ["y", 0.0] = lengthwise in the midline')
+    if not state(day):
+        bad("day", "a day, [from, to] or [[share, day], …]")
+    if "pitch" in seg and not (num(seg["pitch"]) and 0.05 <= seg["pitch"] <= 0.2):
+        bad("pitch", "cell spacing, 0.05 to 0.2")
+    for k in ("mix", "glow"):
+        if k in seg and not state(seg[k]):
+            bad(k, "a number, [from, to] or [[share, value], …]")
+    for k, known in (("alpha", {"epi", "meso", "endo", "hypo"}), ("dim", {"epi", "meso", "endo", "hypo", "noto", "plate"})):
+        v = seg.get(k, {})
+        if not (isinstance(v, dict) and set(v) <= known and all(map(state, v.values()))):
+            bad(k, f"{{name: number, [from, to] or [[share, value], …]}}, names: {sorted(known)}")
+    if seg.get("hl") not in (None, "node", "streak", "both"):
+        bad("hl", "node, streak or both")
+    if groups is not None and not (isinstance(groups, list) and len(groups) == 2 and all(isinstance(w, list) and len(w) == 2 and all(map(num, w)) and 0 <= w[0] < w[1] <= 1 for w in groups)):
+        bad("groups", "[[from, to] of the plate's cells, [from, to] of the notochord's cells], shares of the segment")
+    if not (ring is None or isinstance(ring, str) or keys(ring) and all(x[1] is None or isinstance(x[1], str) for x in ring)):
+        bad("mark_ring", "a name or [[share of the segment, name or null], …], in order of time")
+    if len(errs) > form:
+        return errs
+    days = days_in(day)
+    if not all(MEM_DAYS[0] <= d <= MEM_DAYS[1] for d in days) or days != sorted(days):
+        bad("day", f"within {MEM_DAYS}, never backwards")
+    elif groups is None and days != [17.0]:
+        bad("day", "17; only a segment with groups (S12) may run over days")
+    if cut and cut[0] == "x" and cut[1] > 0 and abs(cut[1] - MEM_SPOT["front"][0]) > 0.5 * MEM_SPOT["front"][2]:
+        bad("cut", f"a slice across ahead of the node, but not through the front membrane, would show a midline without rod or plate: use 0 or less, or {MEM_SPOT['front'][0]}")
+    see = [track((seg.get("alpha") or {}).get("epi"), f / 100, 1.0) for f in range(101)]
+    if groups and (cut is not None or max(see) >= 0.9):
+        bad("groups", "needs the view from above with a top layer that is see-through all the time (alpha.epi)")
+    if groups and groups[1][0] < groups[0][1]:
+        bad("groups", "the notochord's cells set off only when the plate's are in place: two groups, never one stream (N8)")
+    for k, v in (seg.get("alpha") or {}).items():
+        solid = {track(v, f / 100, 1.0) > 0.9 for f in range(101)}
+        if len(solid) > 1:
+            bad("alpha", f"{k} crosses 0.9: there the see-through material turns solid at once, the picture jumps")
+    if min(see) < 0.9 and not groups and cut is None:
+        bad("alpha", "a see-through top layer without groups would show a disc with no plate")
+    if any(r not in (None, "front", "plate", "back") for r in ([ring] if isinstance(ring, str) else [x[1] for x in ring or []])):
+        bad("mark_ring", "front, plate or back")
+    if ring and cut and cut[0] == "x":
+        bad("mark_ring", "no ring on a slice across")
+    for cam in cams:
+        c = cam_of(seg, cam)
+        fit, pan, kinds = str(c.get("fit")), c.get("pan"), {"layers", "mid"} if cut and cut[0] == "x" else set(MEM_FRAMES) if cut else {"disc", *MEM_TOP}
+        if not set(fit.split(">")) <= kinds or fit.count(">") > (1 if cut and cut[0] == "y" else 0):
+            errs.append(f"{name} {cam}: fit {fit!r}: one of {sorted(kinds)}" + (', or "a>b" with pan [0, 1]' if cut and cut[0] == "y" else ""))
+        elif ">" in fit and not (isinstance(pan, list) and len(pan) == 2 and all(num(x) and 0 <= x <= 1 for x in pan)):
+            errs.append(f"{name} {cam}: fit {fit!r} needs pan [from, to] within 0 and 1, not {pan!r}")
+    return errs
+
+
+def membrane_geometry(D, seg):
+    """disc.py with this episode's disc: the same module for embryo_seg, but its Disc and Embryo know the membranes, the plate and the rod's tip. disc.py itself is not touched."""
+    import types
+    import numpy as np
+    lengthwise = bool(seg.get("cut")) and seg["cut"][0] == "y"
+    yp, px, py, thick = MEM_PLATE
+
+    class MemDisc(D.Disc):
+        def __init__(self, P, day, pitch=D.PITCH):
+            super().__init__(P, day, pitch)
+            self.y0 = -self.L + MEM_STREAK * 2 * self.L
+            self.size = pitch / D.PITCH                          # the rod's cells follow the cell size, so its room does too
+
+        def patch(self, x, y, at, rx, ry, edge):
+            """1 inside an oval patch on the midline, falling to 0 at the oval that is `edge` (sideways, lengthwise) larger"""
+            u = np.asarray(y, float) - at * self.L
+            a = np.maximum(2e-6, np.sqrt((x / rx) ** 2 + (u / ry) ** 2))
+            b = np.maximum(1e-6, np.sqrt((x / (rx + edge[0])) ** 2 + (u / (ry + edge[1])) ** 2))
+            return 1 - D.smooth((1 - 1 / a) / (1 / b - 1 / a))
+
+        def touch(self, x, y):
+            """1 where ectoderm lies on endoderm: no mesoderm, no gap"""
+            return np.maximum(*(self.patch(x, y, *MEM_SPOT[k], MEM_EDGE[k]) for k in ("front", "back")))
+
+        def rim_thin(self, x, y):
+            """How much the sheet is thinned between a membrane and the margin"""
+            out = 0.0
+            for k, side in (("front", 1), ("back", -1)):
+                at, rx, _ry = MEM_SPOT[k]
+                out = np.maximum(out, MEM_RIM[k] * D.smooth(side * (np.asarray(y, float) - at * self.L) / 0.10) * (1 - D.smooth((np.abs(x) - rx) / MEM_EDGE[k][0])))
+            return out
+
+        def plate(self, x, y):
+            return self.patch(x, y, yp, px, py, (0.07, 0.05))
+
+        def reach(self, y):
+            """1 along the rod, from the node to its tip at the plate's tail edge"""
+            g = (np.asarray(y, float) - self.tip) / (yp * self.L - py - MEM_JOIN - self.tip)
+            return D.smooth(g / 0.04 + 0.5) * D.smooth((1 - g) / 0.04 + 0.5)
+
+        def noto_stage(self, y):
+            """Lengthwise: a finished rod from the node to the plate, so the layers meet only at the membranes (N5). Every other view: none, its cells are drawn by this builder or not in view"""
+            r = self.reach(y) if lengthwise else np.zeros_like(np.asarray(y, float))
+            return r, r, r
+
+        def sheet_t(self, x, y):
+            """By day 17 the sheet has reached the margin at full depth, also beside and ahead of the front membrane"""
+            return np.maximum(super().sheet_t(x, y), D.T_MESO * D.smooth((self.day - 16.4) / 0.5)) * (1 - MEM_BACK * D.smooth((-1.15 - np.asarray(y, float)) / 0.35))
+
+        def meso_t(self, x, y):
+            m = self.sheet_t(x, y)
+            if lengthwise:
+                w = np.maximum(self.reach(y), self.reach(np.asarray(y, float) - 0.05)) * (1 - D.smooth((np.abs(x) - 0.15 * self.size) / 0.20))
+                m = m * (1 - w) + (0.33 * self.size + 0.015) * w
+            p = self.plate(x, y)
+            return (m * (1 - p) + thick * p) * (1 - np.maximum(self.touch(x, y), self.rim_thin(x, y)))
+
+        def press(self, x, y):
+            return sum(MEM_PRESS[k] * self.patch(x, y, *MEM_SPOT[k], MEM_EDGE[k]) for k in MEM_PRESS)
+
+        def low_top(self, x, y):
+            return super().low_top(x, y) + self.press(x, y)
+
+        def plate_half(self, y):
+            return (px + 0.07) * np.sqrt(np.maximum(0.0, 1 - ((np.asarray(y, float) - yp * self.L) / (py + 0.09)) ** 2))
+
+        def midgap(self, y):
+            """Where the sheet leaves the midline free: beside the rod (or the cells that will form it) and the plate; closed ahead of them"""
+            y = np.asarray(y, float)
+            return np.maximum(0.17 * (self.size if lengthwise else 1.0) * self.reach(y), self.plate_half(y))
+
+    class MemEmbryo(D.Embryo):
+        def disc(self, day):
+            d = MemDisc(self.P, day, self.pitch)
+            d.plate_w = self.noto_look[1]
+            if self.top_view:
+                d.thin_to = 0.10
+            if self.cut0 is not None and self.cut0[0] == "y":
+                d.face_y = self.cut_spec[1] * d.L
+            return d
+
+        def build(self, day, noto_show=True):
+            return super().build(day, noto_show and lengthwise)
+
+        def axial_half(self, d, y):
+            own = super().axial_half(d, y)
+            return np.maximum(own, d.plate_half(y)) if lengthwise else own
+    return types.SimpleNamespace(      # named one by one, what embryo_seg reads: handing the whole module on would put all of shots.py and disc.py into every look id
+        GHOST_R=D.GHOST_R, GROOVE_SIGMA=D.GROOVE_SIGMA, MARKED_R=D.MARKED_R, NODE_R=D.NODE_R, NOTO_R=D.NOTO_R, PITCH=D.PITCH, Params=D.Params, T_LOW=D.T_LOW,
+        ball_cells=D.ball_cells, smooth=D.smooth, Disc=MemDisc, Embryo=MemEmbryo, PRECHORDAL_AT=(1 + yp) / 2)
+
+
+def membrane_plate_points(D, cut):
+    """Cells of the prechordal plate, head end first: points, row from the cut, cell field"""
+    import numpy as np
+    rng, (_at, px, py, _t) = np.random.default_rng(5), MEM_PLATE
+    pts, row = D.hexgrid((px + 0.1, py + 0.1), MEM_PLATE_CELL, cut, rng, jitter=0.05)
+    keep = (pts[:, 0] / px) ** 2 + (pts[:, 1] / py) ** 2 <= 1.0
+    pts, row = pts[keep], row[keep]
+    o = np.argsort(-pts[:, 1], kind="stable")
+    return pts[o], row[o], D.CellField(pts[o], row[o], cut, MEM_PLATE_CELL, power=3.4, hi_rows=100, rng=rng)
+
+
+def membrane_way(d, side, to, u):
+    """A cell's place at share u of its way: on the surface to the front of the streak, in through it, then straight forward in the midline to its place"""
+    import numpy as np
+    import disc as D
+    a, b = MEM_PHASE
+    s1, s2 = min(1.0, u / a), float(D.smooth((u - a) / (b - a)))
+    s3 = min(1.0, max(0.0, (u - b) / (1 - b)))
+    x0, y0 = side * (0.34 - 0.30 * s1), d.tip - 0.10 * (1 - s1)
+    x = x0 * (1 - 0.6 * s2) if u <= b else side * 0.016 + (to[0] - side * 0.016) * float(D.smooth((s3 - 0.55) / 0.45))
+    y = y0 + (to[1] - y0) * s3
+    top, low = float(d.epi_top(np.array(x), np.array(y))) + 0.05, float(d.epi_bot(np.array(x), np.array(y))) - 0.03 - MEM_R
+    return np.array([x, y, top + (low - top) * s2])
+
+
+def membrane_u(window, n, i, f):
+    """How far cell i of a group of n has come at segment share f: one after the other, all in place at the window's end"""
+    a, b = window
+    lag = 0.62 * (b - a) * i / max(1, n - 1)
+    t = min(1.0, max(0.0, (f - a - lag) / (0.38 * (b - a))))
+    return t * t * (3 - 2 * t)
+
+
+def membrane_cell_material(name, group):
+    """A travelling cell: top-layer colour while on the surface; once in, the plate's cells are mesoderm, the later ones have the rod's paler look (two groups, N8). Tint per cell."""
+    m = S.glass_cells(name, "epi", "noto" if group == 2 else "meso", None, sss=0.6, outlined=group == 2)
+    nt = m.node_tree
+    tint = S.N(nt).add("ShaderNodeAttribute", attribute_name="tint").outputs["Fac"]
+    for lk in list(nt.nodes["mix"].outputs[0].links):
+        nt.links.new(tint, lk.to_socket)
+    return m
+
+
+def membrane_seg(scene, coll, seg, R, D, info, span, seed):
+    """embryo_seg on this episode's disc + plate, groups of cells, ring. Returns what embryo_seg returns."""
+    import numpy as np
+    from mathutils import Matrix, Vector
+    G = membrane_geometry(D, seg)
+    base_upd, base_fit, base_anchors, focus, unit = embryo_seg(scene, coll, seg, R, G, info, span, seed)
+    P = D.Params(jload(SCENES / f"{MEM_SCENE}.json"), base=D.Params(jload(SCENES / "sc-E00.01.04.json")))
+    cut, groups, pitch = seg.get("cut"), seg.get("groups"), seg.get("pitch", D.PITCH if seg.get("cut") else 0.105)
+    lengthwise = bool(cut) and cut[0] == "y"
+    yp, px, py, thick = MEM_PLATE
+    d0 = G.Disc(P, track(seg.get("day", 17), 0), pitch)
+    obs, mats, ways = {}, {}, {}
+    has_plate = lengthwise or bool(groups)                 # elsewhere it lies hidden under the top layer or behind the cut face
+
+    def put(name, V, F, mat, nuc):
+        if name not in obs:
+            obs[name] = S.mesh_obj(scene, coll, name, V, F, mat)
+        else:
+            obs[name].data.vertices.foreach_set("co", np.asarray(V, np.float32).ravel())
+            obs[name].data.update()
+        S.set_attr(obs[name], "nuc", nuc, "FLOAT_VECTOR")
+    if has_plate:
+        mats["plate"] = S.glass_cells("mem_plate", "meso", None, PATTERN["meso"])      # the book counts it as mesoderm (D-175): this token, never another
+        pts, _row, field = membrane_plate_points(D, ("x", 0.0) if lengthwise else None)
+        if lengthwise:
+            U, F = D.icosphere(4)
+            core = U * [px * 0.86, py * 0.86, thick * 0.36]
+            core[:, 0] = np.minimum(core[:, 0], -0.42 * MEM_PLATE_CELL)
+            core += [0.0, yp * d0.L, float(d0.epi_bot(np.array(0.0), np.array(yp * d0.L))) - thick / 2]
+            put("MemPlateCore", core, F, mats["plate"], np.full((len(core), 3), 9.0))
+    if groups:
+        n, first, step = MEM_ROD
+        edge = yp * d0.L - py
+        ways = {1: [(1 if i % 2 else -1, (x, y + yp * d0.L)) for i, (x, y) in enumerate(pts)], 2: [(1 if i % 2 else -1, (0.03 if i % 2 else -0.03, edge - first - step * i)) for i in range(n)]}
+        for k in ways:
+            mats[f"cells{k}"] = membrane_cell_material(f"mem_cells{k}", k)
+    ring_keys = seg.get("mark_ring")
+    rings = {"halo": entry_ring(scene, coll, "RingHalo", (1.0, 0.93, 0.95), 0.115), "ring": entry_ring(scene, coll, "Ring", S.hex_lin(S.TOKENS_ALL["accent"]), 0.075)} if ring_keys else {}
+
+    def spot(d, k):
+        """The point a ring or label sits on: from above on the surface, in the lengthwise cut on the cut face"""
+        x, y = np.array(0.0), np.array((yp if k == "plate" else MEM_SPOT[k][0]) * d.L)
+        z = float(d.epi_bot(x, y)) - (thick / 2 if k == "plate" else 0.0) if cut else float(d.epi_top(x, y)) + 0.05
+        return np.array([0.0, float(y), z])
+
+    def draw(d, f):
+        """Plate and travelling cells at segment share f; returns where the travelling cells are"""
+        now = {}
+        for k, L in ways.items():
+            u = [membrane_u(groups[k - 1], len(L), i, f) for i in range(len(L))]
+            now[k] = (np.array([membrane_way(d, s, to, v) for (s, to), v in zip(L, u)]), np.array(u))
+            fade = 1 - D.smooth((now[k][1] - 0.93) / 0.07) if k == 1 else 1.0      # at its place a cell of the first group becomes a cell of the plate
+            rad = MEM_R * D.smooth(now[k][1] / 0.05) * fade
+            V, F, nuc = D.ball_cells(now[k][0], np.maximum(np.repeat(rad[:, None], 3, 1), 1e-4), sub=3, cam_dir=(0, 0, 1))
+            put(f"MemCells{k}", V, F, mats[f"cells{k}"], nuc)
+            S.set_attr(obs[f"MemCells{k}"], "tint", np.repeat(D.smooth((now[k][1] - MEM_PHASE[0]) / 0.14), len(V) // len(L)))
+        if has_plate:
+            sc = D.smooth((now[1][1] - 0.90) / 0.10) if groups else np.ones(len(pts))
+            V, nuc = field.place(pts + [0.0, yp * d.L], lambda x, y: d.epi_bot(x, y) - 0.008, lambda x, y: np.maximum(d.epi_bot(x, y) - 0.002 - d.meso_t(x, y), d.epi_bot(x, y) - thick), np.maximum(sc, 1e-4))
+            put("MemPlate", V, field.faces(), mats["plate"], nuc)
+        return now
+
+    def update(f, t, place, q):
+        st = base_upd(f, t, place, q)
+        d = st["d"]
+        if groups or "MemPlate" not in obs:
+            st["groups"] = draw(d, f)
+        if "plate" in mats:
+            S.set_values(mats["plate"], dim=track((seg.get("dim") or {}).get("plate"), f, 0.0))
+        if ring_keys:
+            k = ring_keys if isinstance(ring_keys, str) else next((x[1] for x in reversed(ring_keys) if f >= x[0]), None)
+
+            def orient(cam):
+                for nm, ob in rings.items():
+                    ob.hide_render = k is None
+                    if k is None:
+                        continue
+                    c0 = Vector([float(x) for x in spot(d, k)])
+                    far = (cam.matrix_world.translation - c0).length
+                    up = MEM_RING_UP["cut" if cut else "top"] + (0.012 if nm == "ring" else 0.0)      # a marker, not tissue: drawn in front of every layer
+                    ob.matrix_world = Matrix.Translation(c0 + (cam.matrix_world.translation - c0).normalized() * up) @ cam.matrix_world.to_quaternion().to_matrix().to_4x4() @ Matrix.Scale(MEM_RING["cut" if cut else "top"] * (far - up) / far, 4)
+            st["ring"] = orient
+        return st
+
+    def fit_pts(kind, day, pan=0.0):
+        d = G.Disc(P, day, pitch)
+        if lengthwise:
+            a, b = (MEM_FRAMES[k] for k in (kind.split(">") * 2)[:2])
+            y, h = a[0] + (b[0] - a[0]) * pan, a[1] + (b[1] - a[1]) * pan
+            z = float(d.surf(np.array(0.0), np.array(y))) - 0.43      # the middle of the three layers
+            return np.array([(0.0, y + dy, z + dz) for dy in (-0.01, 0.01) for dz in (-h, h)])
+        if kind in MEM_TOP:
+            x, y = (v.ravel() for v in np.meshgrid(MEM_TOP[kind][0], np.linspace(*MEM_TOP[kind][1], 6)))
+            y = y + pan * d.L
+            return np.stack([x, y, d.surf(x, y)], -1)
+        return base_fit(kind, day, pan)
+
+    def anchors_at(st):
+        A, d = base_anchors(st), st["d"]
+        one = lambda fn, x, y: float(fn(np.array(float(x)), np.array(float(y))))      # noqa: E731
+        if cut and cut[0] == "x":                          # a slice across: the two layers where they meet, in the middle of the slice
+            y = cut[1] * d.L
+            A["ecto-mid"], A["endo-mid"] = (0.0, y, (one(d.epi_top, 0, y) + one(d.epi_bot, 0, y)) / 2), (0.0, y, (one(d.low_top, 0, y) + one(d.low_bot, 0, y)) / 2)
+            A.pop("notochord", None)
+            return A
+        for nm, k in {"front-membrane": "front", "plate": "plate", "back-membrane": "back"}.items():
+            A[nm] = tuple(spot(d, k))
+        if lengthwise:
+            A.pop("mesoderm", None)      # it would lie on the rod here
+            y = yp * d.L
+            A["ecto-plate"] = (0.0, y, (one(d.epi_top, 0, y) + one(d.epi_bot, 0, y)) / 2)
+            A["rod"] = A["notochord"] = (0.0, 0.92, one(d.epi_bot, 0, 0.92) - 0.17 * d.size)
+        else:
+            A.pop("notochord", None)
+        return A
+    draw(d0, 0.0)      # blender_main lists the graded objects before the first frame: they must be there by then
     return update, fit_pts, anchors_at, focus, unit
 
 

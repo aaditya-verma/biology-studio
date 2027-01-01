@@ -1,6 +1,6 @@
 # tools/look-dev — the Blender look + the S1E01 shot builder
 
-*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 29 Dec 2026 · Bio · Build · S1E05 builder port (§10: builder `entry`; §9: yolk stalk, allantois and tail gut). Before: 29 Dec 2026 · Bio · Build · S1E13 builder port (§9: builders `fold`, `wall` and `fold_wall`). Before: 28 Dec 2026 · Bio · Build · S1E08 builder port (§8: builders `body` and `pot`). Before: 27 Dec 2026 · Bio · Build · S1E11 builder port (§7: builder `mesoderm`, the app's own shapes, orthographic camera). Before: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
+*(Purpose: spec + how-to for the LD1 look-dev script. It builds one Blender shot in the D-041 look and measures it in Cycles and Eevee Next, so the render plan is set from Measured numbers (RULES C4). Owner docs: `studio-docs/build/visual-style.md` §1–§10, D-111. Updated: 1 Jan 2027 · Bio · Build · S1E02 builder port (§11: builder `membrane`). Before: 29 Dec 2026 · Bio · Build · S1E05 builder port (§10: builder `entry`; §9: yolk stalk, allantois and tail gut). Before: 29 Dec 2026 · Bio · Build · S1E13 builder port (§9: builders `fold`, `wall` and `fold_wall`). Before: 28 Dec 2026 · Bio · Build · S1E08 builder port (§8: builders `body` and `pot`). Before: 27 Dec 2026 · Bio · Build · S1E11 builder port (§7: builder `mesoderm`, the app's own shapes, orthographic camera). Before: 23 Dec 2026 · Bio · Build · episode tools (§6: any episode, one builder function per kind of picture; EPT, D-147). Before: 20 Dec 2026 · Bio · Fix · S15P notochord plate (cross-cut plate stage: sheet keeps its depth, plate cells span it). Before: 20 Dec 2026 · Bio · Fix · S15 day-16 scene (D16: no HANDOVER, `dof_track`, marked cell turns meso orange). Before: 17 Dec 2026 · Bio · Fix · picture drift + pause check (shots cut on the cut's timeline); 15 Dec 2026 · Bio · Build · R1a scene build (module split, §6 shot builder); 14 Dec 2026 · Bio · Build · LD1 look-dev (new).)*
 
 GPU lane, no lock (D-105, D-110, D-111 a): LD1 and R1a write this folder. Changes after R1a go through a lock-lane Fix.
 
@@ -210,3 +210,26 @@ The S1E01 disc (`embryo` builder, `disc.py`, both unchanged) plus: soft zone mar
 **Paths** stay on their own side of the streak; no two cells overlap to the eye (closest: 1.03 of two radii); the left cell of a pair sets off a little later (`ENTRY_PAIR`). After an edit of `ENTRY_CELLS` or `entry_way`, check both again.
 **Anchors:** `front head-end halfway farther-back tail-end` (on the streak) · `midline paraxial intermediate lateral outside` (the places; no suffix = the embryo's right, `_b` = its left) · `cell0` to `cell4` (first cell of each zone in the segment, moving or settled) · all `embryo` anchors.
 **Not to scale:** cells are larger than life, and 0.83 of S1E01's marked cell (`ENTRY_R`), so three places fit side by side. **Not drawn, on purpose:** amnion, yolk sac, chorion, stalk. **EDIT:** the `ENTRY_*` constants.
+
+## 11. Builder `membrane` (S1E02): the two membranes and the prechordal plate
+The disc of `sc-E05.02.01`, days 16 to 17: `embryo_seg` and `disc.py` run unchanged on a `Disc` and an `Embryo` derived in `membrane_geometry`. New code sits in its own functions, so no other shot's look id changes. It also calls `entry_ring` of §10: an edit there changes this episode's look ids too.
+
+**render.json**, per shot: `build: "membrane"` and `files: ["content/E/scenes/sc-E00.01.04.json"]` (the S1E01 disc is read too; without it the look id misses a change there, so the check refuses). Per segment, besides the `embryo` keys `f`, `cam_*`, `hl`, `alpha`, `dim`, `glow`, `mix`, `pitch`, `why` (any other key is an error):
+
+| Key | Meaning |
+|---|---|
+| `scene`, `sacs` | always `sc-E05.02.01` and `false` |
+| `day` | 17; only a segment with `groups` may run from 16 to 17 |
+| `cut` | none = from above · `["x", share of the half-length]` = slice across (0.86 front membrane, -0.84 back membrane, -0.3 streak; refused between the node and the front membrane, where rod and plate would be missing) · `["y", 0.0]` = lengthwise in the midline |
+| `groups` | `[[from, to], [from, to]]`, shares of the segment: the plate's cells, then the notochord's. The second starts only when the first is in place: two groups, never one stream |
+| `mark_ring` | the one accent ring: `front plate back`, or `[[share of the segment, name or null], …]`; not on a slice across |
+| `dim.plate` | dims the plate by itself |
+| `alpha` | stays on one side of 0.9: above it the see-through material turns solid at once, so a fade across it jumps (the check refuses it). `alpha.epi` under 0.9 only with `groups` |
+| `cam_*.fit` | from above: `disc third axis` · across: `layers mid` · lengthwise: `whole head plate plate-wide rod`, or `"a>b"` with `pan: [0, 1]` |
+
+**Membranes:** ectoderm lies on endoderm, nothing between, both layers closed; `MEM_PRESS` presses the rounded cells together so no strip shows. From above there is nothing to see there: the ring only marks the place. No hole, no rupture.
+**Plate:** mesoderm colour (the book's count, D-175), one row of tall cells at 84 % of the length, touching the rod's tip.
+**Travelling cells:** top-layer colour on the surface; once in, the plate's are mesoderm, the later ones have the rod's paler look and stop behind the plate.
+**Streak:** starts at 12 % of the length from the tail (S1E01: 4 %), to make room for the back membrane; the node stays at 50 %.
+**Anchors:** `front-membrane plate back-membrane` · lengthwise also `ecto-plate rod notochord`, no `mesoderm` (it would lie on the rod) · across `ecto-mid endo-mid` · the other `embryo` anchors.
+**Simplified:** lengthwise cuts show a finished rod from node to plate; sizes are not measured; in the midline there is no mesoderm between the front membrane and the margin (`MEM_RIM`; in the embryo it joins there, so never say that there is none, and do not reuse this cut for the heart field), and little behind the back one; round the back membrane the sheet is about one row deep (`MEM_BACK`), so the endoderm stays an unbroken line there. **EDIT:** the `MEM_*` constants. If `MEM_SPOT` moves, move the slices in render.json too.
