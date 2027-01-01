@@ -5328,7 +5328,7 @@
    "check": null,
    "decisions": ["D-099", "D-105", "D-107", "D-123"],
    "prompt": null,
-   "log": "1 Jan 2027 · ready: both videos are published (S1E05R). Its place in the lock order is open: D-187 does not name it. Prompt: Studio home handoff\\s1e05r\\play-files-prompt.md",
+   "log": "1 Jan 2027 · ready: both videos are published (S1E05R). Next on the lock (D-191). Prompt: Studio home handoff\\s1e05r\\play-files-prompt.md",
    "todo": [
     "Tentative (D-099 a): 1 chat to wire the videos + catalog row, 1 kept for a tool or content Fix this episode needs"
    ],
@@ -7178,7 +7178,7 @@
    "title": "GNR readings fix — the GPU runner reads heat and processor at normal priority, and its planner and stop no longer hang",
    "type": "Fix",
    "chat": "Bio · Fix · GPU runner readings",
-   "status": "in progress",
+   "status": "done",
    "needs": ["GNQ"],
    "unblocks": [],
    "lock": true,
@@ -7193,7 +7193,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [{"chat": "Bio · Fix · GPU runner readings", "by": "Aaditya", "start": "2027-01-01 15:01", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-gnr, pre-commit hook on; lock lane, away mode, no GPU); drafted, tested and reviewed while waiting for the lock"}],
+   "runs": [{"chat": "Bio · Fix · GPU runner readings", "by": "Aaditya", "start": "2027-01-01 15:01", "end": "2027-01-01 16:13", "outcome": "done", "commit": "23155ae", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-gnr, pre-commit hook on; lock lane, away mode, no GPU); drafted, tested and reviewed while waiting for the lock"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   }
  ]
