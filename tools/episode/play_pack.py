@@ -198,11 +198,11 @@ def pack(script, vchecks, man, mix, timings, overlay, chapters_vtt, cut=None, id
                 idea_of[x] = d["id"]
     out_lines = [{"id": r["id"], "start": r["start"], "end": r["end"], "text": (text.get(r["id"]) or {}).get("text", ""), "idea": idea_of.get(r["id"])} for r in lines if r["id"] in text]
     if fixture:
-        labels = sorted({(n, at[L["id"]]["start"]) for L in tl for n in L.get("new", [])}, key=lambda x: x[1])
+        labels = sorted({(n, at[L["id"]]["start"]) for L in tl for n in L.get("new", [])}, key=lambda x: (x[1], x[0]))
     else:
-        labels = sorted({((l.get("term") or "").lower(), round(l.get("t_full", l.get("t_in", 0)), 3)) for l in (overlay or {}).get("labels", []) if l.get("term") and not l.get("carry_of")}, key=lambda x: x[1])
+        labels = sorted({((l.get("term") or "").lower(), round(l.get("t_full", l.get("t_in", 0)), 3)) for l in (overlay or {}).get("labels", []) if l.get("term") and not l.get("carry_of")}, key=lambda x: (x[1], x[0]))
     frame = "9:16" if cut == "short" else "16:9"
-    play = {"spec": 1, "episode": script.get("episode", EP), "title": script.get("title", ""), "cut": cut, "version": None if fixture else man["version"],
+    play = {"spec": 1, "episode": script.get("episode", EP), "title": data_value(script.get("episode", EP), "APP_TITLE", "") or script.get("title", ""), "cut": cut, "version": None if fixture else man["version"],
             "fixture": fixture, "question": data_value(script.get("episode", EP), "PANEL_Q", {}).get(cut) or question_of(tl), "frame": frame, "duration": round(dur, 3),
             "ideas": ideas, "primer": primer, "checks": checks, "lines": out_lines, "labels": [{"term": n, "t": t} for n, t in labels],
             "tool": "tools/episode/play_pack.py"}
@@ -210,6 +210,9 @@ def pack(script, vchecks, man, mix, timings, overlay, chapters_vtt, cut=None, id
     linked = [q["card"] for q in (primer or {}).get("parts", [])] + [d["check_by"] for d in ideas if re.match(r"^E\d\d\.\d\d\.\d\d$", d["check_by"] or "")] + [c["card"] for c in checks]
     linked = list(dict.fromkeys(linked)); core = [c for c in core_cards(script.get("episode", EP)) if c in linked]   # S1E03L: the packed episode's CORE, not S1E01's
     play["cards"] = {"core": core, "support": [c for c in linked if c not in core]}
+    about = data_value(script.get("episode", EP), "ABOUT", {}).get(cut)   # S1E05L: the release's public text; no key when the episode sets none (older play files stay byte-identical, H7)
+    if about:
+        play["about"] = list(about)
     return play, errs
 
 
@@ -415,6 +418,8 @@ def selftest():
     nob = json.loads(json.dumps(mix)); nob["ideas"][0].pop("pause_at")
     T.check("refuse: no measured pause_at (never _break)", any("no measured pause_at" in e for e in pack(script, vc, {"cut": "lesson", "version": "01"}, nob, tim, ov, chap)[1]))
     T.check("refuse: chapters ≠ ideas", any("chapters ≠ ideas" in e for e in pack(script, vc, {"cut": "lesson", "version": "01"}, mix, tim, ov, chap.replace("S1E01.L.i02", "X"))[1]))
+    tie = {**ov, "labels": ov["labels"] + [{"id": f"t{n}", "term": n, "t_in": 3, "t_full": 3.3, "t_out": 5, "box": [0, 0, 1, 1]} for n in "fbeacd"]}
+    T.check("labels with the same time: always in the same order (by name, S1E05L)", [x["term"] for x in pack(script, vc, {"cut": "lesson", "version": "01"}, mix, tim, tie, chap)[0]["labels"] if x["t"] == 3.3] == list("abcdef"))
     T.check("refuse: spatial Check with no label on screen", any("tap box" in e for e in pack(script, vc, {"cut": "lesson", "version": "01"}, mix, tim, {"size": [1, 1], "labels": []}, chap)[1]))
     # labels off at the tap (the General's G15): areas per layer from the shot's own anchor points
     vc3 = {"L31": {**vc["L31"], "options": ["Ectoderm", "Mesoderm", "Endoderm"]}}
@@ -441,6 +446,8 @@ def selftest():
     s3 = json.loads(json.dumps(script).replace("S1E01", "S1E03").replace('"C1"', '"E05.02.01"')); c3 = pack(s3, None, None, None, None, None, None, cut="lesson")[0]["cards"]
     T.check("core cards come from the packed episode's own data module (S1E03: E05.02.01)", c3["core"] == ["E05.02.01"] and core_cards("S1E01") != core_cards("S1E03"), c3)
     T.check("PANEL_Q names the subject when the spoken question does not; else the spoken question", pack(json.loads(json.dumps(s3).replace('"lesson"', '"general"')), None, None, None, None, None, None, cut="general")[0]["question"].startswith("How did the notochord") and play["question"] == "How does that happen?")
+    s5 = json.loads(json.dumps(s3).replace("S1E03", "S1E05").replace('"lesson"', '"general"')); p5 = pack(s5, None, None, None, None, None, None, cut="general")[0]
+    T.check("APP_TITLE and ABOUT come from the episode's data module; none set = the script's title and no about", p5["title"] == "Mesoderm fates" and len(p5["about"]) == 3 and "animal embryos" in p5["about"][0] and play["title"] == "T" and "about" not in play, p5.get("about"))
     # a full run on files: sha mismatch is refused, then a good run writes play/ + index.json, and a second, different write is refused (H7)
     vid = d / "lesson-v01-720p.mp4"; vid.write_bytes(b"fake video"); (d / "lesson-v01.vtt").write_text("WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.000\nHi\n", encoding="utf-8")
     (d / "lesson-v01.chapters.vtt").write_text(chap, encoding="utf-8")

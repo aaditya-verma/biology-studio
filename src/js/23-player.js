@@ -39,11 +39,11 @@ function plFile(ep,cut){const k=ep+'|'+cut;if(!PL.files[k])PL.files[k]=plIndex(e
 const plAllParts=(p,id)=>!!(p.primer&&p.primer.parts.length)&&p.primer.parts.every(q=>q.card===id);
 function plCardMap(){if(PL.cardMapP)return PL.cardMapP;
   PL.cardMapP=Promise.all(CONFIG.player.eps.map(ep=>plIndex(ep).then(ix=>Promise.all(Object.keys(ix.cuts||{}).map(c=>plFile(ep,c).catch(()=>null)))).catch(()=>[]))).then(all=>{
-    const m={},T=CONFIG.player.teaches||{};const add=(id,o)=>{if(plCardId(id))(m[id]||(m[id]=[])).push(o);};
+    const m={},T=CONFIG.player.teaches||{},TP=CONFIG.player.teachesPart||{};const add=(id,o)=>{if(plCardId(id))(m[id]||(m[id]=[])).push(o);};
     for(const list of all)for(const p of list||[]){if(!p||!p.ideas||!p.ideas.length)continue;
       const pi=p.primer?p.ideas.find(d=>d.start<=p.primer.start+1e-3&&p.primer.start<(d.end||1e9)):null;
-      const core=id=>list.some(q=>q&&((q.cards||{}).core||[]).includes(id)),lk=(id,d,tier)=>add(id,{ep:p.episode,name:p.title||'',cut:p.cut,idea:d.id,tier,core:core(id),t:tier===1||(d===pi&&plAllParts(p,id))?Math.ceil(p.primer.start*10)/10:null}),last=p.ideas.length>1?p.ideas[p.ideas.length-1]:null;
-      p.ideas.forEach(d=>{const c=(p.checks||[]).find(x=>x.line===d.check_by);[].concat(d.id in T?T[d.id]:c?c.card:d.check_by).forEach(id=>lk(id,d,d===last?2:0));});   // teaches: one card or a list (S1E11L)
+      const core=id=>list.some(q=>q&&((q.cards||{}).core||[]).includes(id)),lk=(id,d,tier,part)=>add(id,{ep:p.episode,name:p.title||'',cut:p.cut,idea:d.id,tier,part:part?d.title:'',core:core(id),t:tier===1||(d===pi&&plAllParts(p,id))?Math.ceil(p.primer.start*10)/10:null}),last=p.ideas.length>1?p.ideas[p.ideas.length-1]:null;
+      p.ideas.forEach(d=>{const c=(p.checks||[]).find(x=>x.line===d.check_by);[].concat(d.id in T?T[d.id]:c?c.card:d.check_by).forEach(id=>lk(id,d,d===last?2:0));[].concat(TP[d.id]||[]).forEach(id=>lk(id,d,d===last?2:0,true));});   // teaches: one card or a list (S1E11L); teachesPart: the link says it covers a part (S1E05L)
       if(p.primer&&pi)p.primer.parts.forEach(q=>lk(q.card,pi,1));}
     if(!all.some(l=>l&&l.length))PL.cardMapP=null;   // nothing loaded (offline?) → try again next time
     return (PL.cardMap=m);}).catch(()=>{PL.cardMapP=null;return (PL.cardMap={});});
@@ -54,7 +54,7 @@ const plWatchHash=w=>hashOf({name:'ep',id:w.ep,cut:w.cut,idea:w.idea,t:w.t});
 /* the card reader's Watch it strip (18-learn.js): Coming soon until a play file links the card */
 function plWatchHtml(id){const w=plWatchFor(id);
   if(!w)return `<h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><span class="badge">${esc(STR.ln.soon)}</span><span class="xs mut">${esc(STR.ln.watchSoon)}</span>`;
-  return `<h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><a class="btn" href="#${esc(plWatchHash(w))}">${esc(STR.player.watchIt)}</a><span class="xs mut">${esc(STR.player[w.tier===1?'watchLeadP':'watchLead'](w.name||w.ep,STR.player.cuts[w.cut]))}</span>${FLAGS.test&&plFx()?`<span class="badge">${esc(STR.player.fxBadge)}</span>`:''}`;}
+  return `<h2 id="lnWatchT" class="ln-h">${esc(STR.ln.watchT)}</h2><a class="btn" href="#${esc(plWatchHash(w))}">${esc(STR.player.watchIt)}</a><span class="xs mut">${esc(STR.player[w.part?'watchLeadI':w.tier===1?'watchLeadP':'watchLead'](w.name||w.ep,STR.player.cuts[w.cut],w.part))}</span>${FLAGS.test&&plFx()?`<span class="badge">${esc(STR.player.fxBadge)}</span>`:''}`;}
 function plWatchFill(id){plCardMap().then(()=>{const s=$('#lnWatch');if(s&&s.dataset.id===id)s.innerHTML=plWatchHtml(id);});}
 
 /* Watch entry (WEN): the Watch card on Today + the Watch row in the episode's chapter on Learn. One button per cut in play/index.json, so a
@@ -167,7 +167,7 @@ function plMount(play,cuts){const E=STR.player,ep=play.episode,cut=play.cut,S=pl
       <section class="card pl-end hidden" id="plEnd" aria-labelledby="plEndT"></section>
      </div>
      <aside class="pl-side" aria-labelledby="plTrT"><h2 class="ln-h" id="plTrT">${esc(E.trT)}</h2><div class="pl-tr" id="plTr">${plTranscript(play)}</div>
-       ${short?'':`<p class="xs mut">${esc(motionReduced()?E.rmNote:E.noAuto)}</p>`}</aside>
+       ${short?'':`<p class="xs mut">${esc(motionReduced()?E.rmNote:E.noAuto)}</p>`}${plAboutHtml(play)}</aside>
     </div><p class="sr" id="plLive" role="status" aria-live="polite"></p>`;
   ROUTE.crumbs=[{label:E.title,hash:'lessons'},{label:play.title||E.epT}];syncShell();   // SFB: the trail and the tab say the episode's name
   const m=fx?new PlFake(play.duration):$('#plVid');PL.media=m;
@@ -194,6 +194,9 @@ function plTranscript(play){const E=STR.player,I=play.ideas||[],L=play.lines||[]
   if(!I.length)return `<ol class="pl-lines">${L.map(l=>`<li data-l="${esc(l.id)}">${bold(l)}</li>`).join('')}</ol>`;
   return I.map((d,k)=>`<section class="pl-grp" data-k="${k}"><h3 class="pl-gh"><button type="button" class="lrow" data-pl="jump" data-k="${k}"><span class="mono xs mut">${plFmt(d.start)}</span> <span class="nm">${esc(E.ideaN(k+1,I.length))} · ${esc(d.title)}</span></button>${editBtn('idea',d.id,'content/E/episodes/'+play.episode+'/script.json (ideas) → play file')}</h3>
     <ol class="pl-lines">${L.filter(l=>l.idea===d.id).map(l=>`<li data-l="${esc(l.id)}">${bold(l)}</li>`).join('')}</ol></section>`).join('');}
+
+/* S1E05L: what the video is based on, what is simplified, the AI voice — the release's public text (play file `about`, optional; EDIT: ABOUT in tools/episode/<ep>_data.py) */
+const plAboutHtml=play=>{const A=(Array.isArray(play.about)?play.about:[]).filter(x=>typeof x==='string'&&x);return A.length?`<section class="pl-about" aria-labelledby="plAbT"><h2 class="ln-h" id="plAbT">${esc(STR.player.aboutT)}</h2>${A.map(x=>`<p class="sm">${esc(x)}</p>`).join('')}${editBtn('about',play.episode,'tools/episode/'+play.episode.toLowerCase()+'_data.py (ABOUT) → play file')}</section>`:'';};
 
 /* ---------- clock + stops ---------- */
 /* L3F (G-Learn): the transcript never shows a Check's answer line before you answer, skip or play past it (it sits right under the question on a tablet) */
@@ -326,7 +329,7 @@ function plDbgLine(){const m=PL.media,p=PL.play;if(!m||!p)return '';let buf=0;tr
   const k=plIdeaAt(p,m.currentTime),nx=PL.stops.find(s=>s.at>m.currentTime+1e-3);
   return ['player '+p.cut+' v'+(p.version||'fx')+' · '+(PL.fake?'fake clock':'video')+' · pace '+plPace(p)+' · host '+PL.host,
     'idea   '+(k>=0?p.ideas[k].id:'—')+' · next stop '+(nx?nx.kind+' '+nx.id+' @ '+nx.at:'—')+' · last Δ '+(PL.delta==null?'—':PL.delta+' s')+' · rVFC '+(typeof m.requestVideoFrameCallback==='function'),
-    'rung   '+(p.media&&p.media.rungs&&p.media.rungs[0]?p.media.rungs[0].rung:'—')+' · buffered '+buf.toFixed(1)+' s · up next '+((plNextEp(p.episode,PL.watch)||{}).ep||'—')].join('\n');}
+    'rung   '+(p.media&&p.media.rungs&&p.media.rungs[0]?p.media.rungs[0].rung:'—')+' · buffered '+buf.toFixed(1)+' s · up next '+((plNextEp(p.episode,PL.watch)||{}).ep||'—')+' · about '+(document.querySelectorAll('#pl .pl-about p').length||'none')].join('\n');}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');

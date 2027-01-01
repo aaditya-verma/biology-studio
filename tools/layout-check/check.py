@@ -110,10 +110,11 @@ SCREENS = {
     "player-check": "ep=S1E01&cut=lesson&at=check", "player-short": "ep=S1E01&cut=short&t=20", "player-general": "ep=S1E01&cut=general&t=14",
     # S1E03L: S1E03's three-option Check; the end card (Up next · a Short's full episode · S1E08L: the newest episode, no Up next)
     "player-check-mcq": "ep=S1E03&cut=general&at=check", "player-end": "ep=S1E01&cut=general&at=end", "player-end-short": "ep=S1E03&cut=short&at=end", "player-end-newest": "ep=S1E13&cut=general&at=end",
+    "player-about": "ep=S1E05&cut=general&t=70",   # S1E05L: About this video under the transcript
     # WEN: the Watch entry with every cut published (the fixtures); today + cards above show what is published now
     "today-watch": "today", "cards-watch": "cards",
 }
-PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general", "player-check-mcq", "player-end", "player-end-short", "player-end-newest")
+PLAYER_SCREENS = ("player-lesson", "player-lesson-pause", "player-check", "player-short", "player-general", "player-check-mcq", "player-end", "player-end-short", "player-end-newest", "player-about")
 WATCH_SCREENS = ("today-watch", "cards-watch")   # in every full run since DL2 (CI limit 120 min)
 REVIEW_SCREENS = ("review", "review-news", "review-mine", "rcard", "rcard-draft", "rtour", "rtour-3", "updates", "guide", "guide-6", "guide-9", "rpractice")
 
@@ -1112,11 +1113,16 @@ async def player_flows(browser, base, report):
     s = await page.evaluate(pos); ok("a reopened video never shows the old end card", not s["on"], s)
     await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0#today"); await page.wait_for_function("window.PL_WATCH===true", timeout=30000)
     got = await page.evaluate("""plCardMap().then(m=>{const k=state.settings.level,o={};for(const L of ['mbbs','general']){state.settings.level=L;for(const id of Object.keys(m).sort()){const w=plWatchFor(id);o[L+' '+id]=w.idea+(w.t?' at '+w.t:'');}}state.settings.level=k;return o;})""")
-    want = {"mbbs E05.01.01": "S1E01.L.i01", "mbbs E05.01.02": "S1E01.L.i02", "mbbs E05.01.03": "S1E01.L.i03", "mbbs E05.01.04": "S1E01.L.i04", "mbbs E05.02.01": "S1E03.G.i02", "mbbs E06.00.01": "S1E08.G.i03", "mbbs E00.01.04": "S1E08.G.i01 at 10.4",
+    want = {"mbbs E05.01.01": "S1E01.L.i01", "mbbs E05.01.02": "S1E01.L.i02", "mbbs E05.01.03": "S1E01.L.i03", "mbbs E05.01.04": "S1E01.L.i04", "mbbs E05.02.01": "S1E03.G.i02", "mbbs E05.04.01": "S1E05.G.i02", "mbbs E05.04.02": "S1E05.G.i02", "mbbs E00.01.01": "S1E01.L.i02", "mbbs E06.00.01": "S1E08.G.i03", "mbbs E00.01.04": "S1E08.G.i01 at 10.4",
             "mbbs E06.02.01": "S1E11.G.i01 at 9.3", "mbbs E06.02.02": "S1E11.G.i03", "mbbs E06.02.04": "S1E11.G.i03", "mbbs E06.02.06": "S1E11.G.i02", "mbbs E06.03.01": "S1E13.G.i01", "mbbs E06.03.02": "S1E13.G.i03",   # S1E11L, S1E13L
-            "general E05.01.01": "S1E01.G.i01 at 9.5", "general E05.01.02": "S1E01.G.i01", "general E05.01.03": "S1E01.G.i02", "general E05.01.04": "S1E01.G.i03", "general E05.02.01": "S1E03.G.i02", "general E06.00.01": "S1E08.G.i03", "general E00.01.04": "S1E08.G.i01 at 10.4",
+            "general E05.01.01": "S1E01.G.i01 at 9.5", "general E05.01.02": "S1E01.G.i01", "general E05.01.03": "S1E01.G.i02", "general E05.01.04": "S1E01.G.i03", "general E05.02.01": "S1E03.G.i02", "general E05.04.01": "S1E05.G.i02", "general E05.04.02": "S1E05.G.i02", "general E00.01.01": "S1E01.G.i01", "general E06.00.01": "S1E08.G.i03", "general E00.01.04": "S1E08.G.i01 at 10.4",
             "general E06.02.01": "S1E11.G.i01 at 9.3", "general E06.02.02": "S1E11.G.i03", "general E06.02.04": "S1E11.G.i03", "general E06.02.06": "S1E11.G.i02", "general E06.03.01": "S1E13.G.i01", "general E06.03.02": "S1E13.G.i03"}   # EDIT: when an episode or CONFIG.player.teaches changes
     ok("Watch it opens the idea that teaches the card, per Level", all(got.get(k) == v for k, v in want.items()), got)
+    says = await page.evaluate("Object.fromEntries(['E05.04.02','E05.04.01','E00.01.01'].map(id=>[id,plWatchHtml(id)]))")
+    ok("Watch it says when the idea covers only a part of the card", "teaches this card" in says["E05.04.02"] and all("covers part of this card" in says[k] for k in ("E05.04.01", "E00.01.01")), says)
+    for ep, n in (("S1E05", 3), ("S1E01", 0)):   # S1E05L: About this video is drawn from the play file, and only then
+        await page.goto("about:blank"); await page.goto(f"{base}?test=1&debug=0&fixture=player#ep={ep}&cut=general"); await page.wait_for_function(f"window.PL_READY==='ep={ep}&cut=general'", timeout=30000)
+        s = await page.evaluate("document.querySelectorAll('#pl .pl-about p').length"); ok(f"About this video: {n} paragraphs on {ep}", s == n, s)
     await ctx.close()
 
 

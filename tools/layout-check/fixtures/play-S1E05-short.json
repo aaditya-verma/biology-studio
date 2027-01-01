@@ -1,0 +1,89 @@
+{
+ "spec": 1,
+ "episode": "S1E05",
+ "title": "Mesoderm fates",
+ "cut": "short",
+ "version": null,
+ "fixture": true,
+ "question": "What decides if an early cell builds backbone or kidney?",
+ "frame": "9:16",
+ "duration": 50.3,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 5.9,
+   "text": "Backbone or kidney? For an early cell, it depends on where it goes in.",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 6.7,
+   "end": 14.7,
+   "text": "This groove is the primitive streak. We follow the cells that go in here and form the middle layer.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 15.4,
+   "end": 22.5,
+   "text": "At the groove's head end, cells form the part that builds your backbone, ribs and skeletal muscle.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 24.1,
+   "end": 29.1,
+   "text": "Halfway along, cells help build your kidneys, and the ovaries or testes.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 30.6,
+   "end": 36.5,
+   "text": "Farther back: the body wall. And the very tail end? Tissue outside the embryo.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 38.3,
+   "end": 45.4,
+   "text": "One groove, many ways in. And where a cell goes in decides what it helps to build.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 47.2,
+   "end": 49.3,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [
+  {
+   "term": "primitive streak",
+   "t": 6.7
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "about": [
+  "Fate maps like this one come from animal embryos, mainly chick and mouse.",
+  "Simplified: cells are drawn larger, time is shortened, and the borders between entry zones are illustrative.",
+  "Narration: AI-generated voice (Indic Parler-TTS). Host: our own 3D model and animation, based on an AI-generated design reference."
+ ],
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

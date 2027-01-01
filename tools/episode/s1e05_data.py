@@ -127,11 +127,16 @@ IDEAS = {"general": [
     dict(id="S1E05.G.i04", frm="G19", to="G22", objective="Say that the very tail end of the streak adds to tissue outside the embryo.", check_by="G21", title="Back to our question"),
 ]}
 RETIRED, SHOTS_RETIRED = [], []
+APP_TITLE = "Mesoderm fates"   # EDIT: the episode's name in the app, when TITLE is too long for a button; script.json keeps TITLE (a hashed render input) (app text only, play_pack.py; S1E05L)
+PANEL_Q = {"general": "What set apart the cells behind your backbone and your kidneys?", "short": "What decides if an early cell builds backbone or kidney?"}   # EDIT: the pause panel's question; the spoken one ("What set them apart?") names nothing (app text only, play_pack.py; S1E05L)
+_ABOUT = ["Fate maps like this one come from animal embryos, mainly chick and mouse.", "Simplified: cells are drawn larger, time is shortened, and the borders between entry zones are illustrative.",
+          "Narration: AI-generated voice (Indic Parler-TTS). Host: our own 3D model and animation, based on an AI-generated design reference."]
+ABOUT = {"general": _ABOUT, "short": _ABOUT}   # EDIT: About this video, under the transcript: the public text of the releases, word for word (N9, H9; play_pack.py; S1E05L)
 VCHECKS = {
   "G20": {"kind": "mcq", "card": "E05.04.02", "q": "q2", "options": ["A kidney", "The body wall", "Outside the embryo"], "answer": 1,
-          "panel": "A cell enters between halfway and the tail end of the streak. What will it help build?", "why": "Behind the halfway point, cells form lateral plate mesoderm, which helps build the body wall. Kidneys come from cells that go in halfway along."},
+          "panel": "A cell enters between halfway and the tail end of the streak. What will it help build?", "why": "Between halfway and the tail end, cells form lateral plate mesoderm, which helps build the body wall. Kidneys come from cells that go in halfway along."},
   "G21": {"kind": "mcq", "card": "E05.04.02", "q": "q1", "options": ["The feet", "Outside the embryo", "The hips"], "answer": 1,
-          "panel": "Around day 16, what do cells from the very tail end of the streak build?", "why": "The last stretch of the streak adds to mesoderm outside the embryo. Where a cell goes in sets its kind of mesoderm, not simply how near the head or tail it ends up."},
+          "panel": "Around day 16, what do cells from the very tail end of the streak build?", "why": "Cells from the very tail end join the mesoderm outside the embryo. Where a cell goes in sets its kind of mesoderm; tail-end cells do not simply build the tail end of the body."},
 }
 
 # Pauses for Mary (respell.json). The words never change.

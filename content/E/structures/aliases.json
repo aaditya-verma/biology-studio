@@ -1,7 +1,7 @@
 {
  "spec": 1,
  "id": "SI.aliases",
- "status": "G-Sci passed 26 Dec 2026 (handoff SI); GAN added the sheet rows’ cards, card order, 10 episode links and 5 day-row fixes from its own G-Sci; S1E08L (29 Dec 2026) added two episode_never_link rows: the closing teaser S1E08 G20 teaches neither the brain nor the ectoderm (G-Learn); S1E11L and S1E13L (30 Dec 2026) added six more (the S1E11 teaser G20, and lines that only ask or say where it is not: S1E11 G01, G11, S1E13 G01) and seven episode_links_by_hand rows (S1E11 G13 to G15 speak of the somites as pairs, them and blocks; four parts a line teaches without their name: sclerotome, vitelline duct, head and tail fold; G-Learn)",
+ "status": "G-Sci passed 26 Dec 2026 (handoff SI); GAN added the sheet rows’ cards, card order, 10 episode links and 5 day-row fixes from its own G-Sci; S1E08L (29 Dec 2026) added two episode_never_link rows: the closing teaser S1E08 G20 teaches neither the brain nor the ectoderm (G-Learn); S1E11L and S1E13L (30 Dec 2026) added six more (the S1E11 teaser G20, and lines that only ask or say where it is not: S1E11 G01, G11, S1E13 G01) and seven episode_links_by_hand rows (S1E11 G13 to G15 speak of the somites as pairs, them and blocks; four parts a line teaches without their name: sclerotome, vitelline duct, head and tail fold; G-Learn); S1E05L (1 Jan 2027) added four more never-link rows (the S1E05 teaser G22, and the opening question G01) and three by hand (S1E05 G18 says the short names paraxial, intermediate, outside the embryo)",
  "made": "26 Dec 2026 · Bio · Content · SI structure index",
  "main": "46b8d8d",
  "rules": {
@@ -21984,9 +21984,37 @@
   {
    "structure": "st.tail-fold",
    "line": "S1E13.G.i01:G08"
+  },
+  {
+   "structure": "st.paraxial-mesoderm",
+   "line": "S1E05.G.i03:G18"
+  },
+  {
+   "structure": "st.intermediate-mesoderm",
+   "line": "S1E05.G.i03:G18"
+  },
+  {
+   "structure": "st.extraembryonic-mesoderm",
+   "line": "S1E05.G.i03:G18"
   }
  ],
  "episode_never_link": [
+  {
+   "structure": "st.brain",
+   "line": "S1E05.G.i04:G22"
+  },
+  {
+   "structure": "st.primitive-node",
+   "line": "S1E05.G.i04:G22"
+  },
+  {
+   "structure": "st.vertebrae",
+   "line": "S1E05.G.i01:G01"
+  },
+  {
+   "structure": "st.kidney",
+   "line": "S1E05.G.i01:G01"
+  },
   {
    "structure": "st.kidney",
    "line": "S1E11.G.i04:G20"

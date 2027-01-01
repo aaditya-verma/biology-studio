@@ -1,0 +1,111 @@
+{
+ "spec": 1,
+ "episode": "S1E05",
+ "title": "Mesoderm fates",
+ "cut": "short",
+ "version": "01",
+ "fixture": false,
+ "question": "What decides if an early cell builds backbone or kidney?",
+ "frame": "9:16",
+ "duration": 51.887,
+ "ideas": [],
+ "primer": null,
+ "checks": [],
+ "lines": [
+  {
+   "id": "R01",
+   "start": 0.0,
+   "end": 5.597,
+   "text": "Backbone or kidney? For an early cell, it depends on where it goes in.",
+   "idea": null
+  },
+  {
+   "id": "R02",
+   "start": 6.397,
+   "end": 13.595,
+   "text": "This groove is the primitive streak. We follow the cells that go in here and form the middle layer.",
+   "idea": null
+  },
+  {
+   "id": "R03",
+   "start": 14.395,
+   "end": 21.18,
+   "text": "At the groove's head end, cells form the part that builds your backbone, ribs and skeletal muscle.",
+   "idea": null
+  },
+  {
+   "id": "R04",
+   "start": 22.68,
+   "end": 28.309,
+   "text": "Halfway along, cells help build your kidneys, and the ovaries or testes.",
+   "idea": null
+  },
+  {
+   "id": "R05",
+   "start": 29.809,
+   "end": 37.689,
+   "text": "Farther back: the body wall. And the very tail end? Tissue outside the embryo.",
+   "idea": null
+  },
+  {
+   "id": "R06",
+   "start": 39.489,
+   "end": 47.5,
+   "text": "One groove, many ways in. And where a cell goes in decides what it helps to build.",
+   "idea": null
+  },
+  {
+   "id": "R07",
+   "start": 49.3,
+   "end": 50.887,
+   "text": "Full episode in the app.",
+   "idea": null
+  }
+ ],
+ "labels": [
+  {
+   "term": "primitive streak",
+   "t": 7.833
+  },
+  {
+   "term": "builds backbone",
+   "t": 46.633
+  },
+  {
+   "term": "builds kidneys",
+   "t": 46.633
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [],
+  "support": []
+ },
+ "about": [
+  "Fate maps like this one come from animal embryos, mainly chick and mouse.",
+  "Simplified: cells are drawn larger, time is shortened, and the borders between entry zones are illustrative.",
+  "Narration: AI-generated voice (Indic Parler-TTS). Host: our own 3D model and animation, based on an AI-generated design reference."
+ ],
+ "media": {
+  "host": "github-release",
+  "tag": "media-S1E05-short-v01",
+  "rungs": [
+   {
+    "rung": "720x1280",
+    "file": "short-v01-720x1280.mp4",
+    "bytes": 2723672,
+    "sha256": "9bf926ec98f8084d807596093359c6aecc3f0dabfe1c92e96653d09318460e5c",
+    "size": [
+     720,
+     1280
+    ]
+   }
+  ]
+ },
+ "captions": {
+  "vtt": null,
+  "burned": true
+ },
+ "chapters": null,
+ "manifest_sha": "136135252c8e0185a98707504809e692b5cdcdabdfee5d821035ed7dfa6fe3ce"
+}

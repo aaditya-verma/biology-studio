@@ -1,0 +1,335 @@
+{
+ "spec": 1,
+ "episode": "S1E05",
+ "title": "Mesoderm fates",
+ "cut": "general",
+ "version": null,
+ "fixture": true,
+ "question": "What set apart the cells behind your backbone and your kidneys?",
+ "frame": "16:9",
+ "duration": 185.2,
+ "ideas": [
+  {
+   "id": "S1E05.G.i01",
+   "title": "Does it matter?",
+   "next_q": "Which gate builds what?",
+   "objective": "Say that the place a cell goes in decides the kind of mesoderm it forms.",
+   "check_by": "E05.04.02",
+   "from": "G01",
+   "to": "G09",
+   "start": 0.0,
+   "pause_at": 59.0,
+   "end": 59.3
+  },
+  {
+   "id": "S1E05.G.i02",
+   "title": "Walk the streak",
+   "next_q": "Is there a pattern?",
+   "objective": "Match a place along the streak to what its cells help to build.",
+   "check_by": "G20",
+   "from": "G10",
+   "to": "G15",
+   "start": 59.3,
+   "pause_at": 105.6,
+   "end": 105.9
+  },
+  {
+   "id": "S1E05.G.i03",
+   "title": "Midline to outside",
+   "next_q": "What set them apart?",
+   "objective": "Put the four kinds of mesoderm in order, from the head end of the streak to its tail end.",
+   "check_by": "E05.04.02",
+   "from": "G16",
+   "to": "G18",
+   "start": 105.9,
+   "pause_at": 130.6,
+   "end": 130.9
+  },
+  {
+   "id": "S1E05.G.i04",
+   "title": "Back to our question",
+   "next_q": "",
+   "objective": "Say that the very tail end of the streak adds to tissue outside the embryo.",
+   "check_by": "G21",
+   "from": "G19",
+   "to": "G22",
+   "start": 130.9,
+   "pause_at": null,
+   "end": 185.2
+  }
+ ],
+ "primer": {
+  "start": 9.4,
+  "end": 24.5,
+  "parts": [
+   {
+    "term": "primitive streak",
+    "card": "E00.01.01",
+    "line": "G03",
+    "start": 12.2
+   },
+   {
+    "term": "primitive node",
+    "card": "E05.01.02",
+    "line": "G04",
+    "start": 16.3
+   },
+   {
+    "term": "mesoderm",
+    "card": "E00.01.04",
+    "line": "G05",
+    "start": 19.9
+   }
+  ]
+ },
+ "checks": [
+  {
+   "line": "G20",
+   "kind": "mcq",
+   "prompt": "Quick check. A cell enters between halfway and the tail end. Will it help build a kidney, the body wall, or tissue outside the embryo?",
+   "options": [
+    "A kidney",
+    "The body wall",
+    "Outside the embryo"
+   ],
+   "answer": 1,
+   "why": "Between halfway and the tail end, cells form lateral plate mesoderm, which helps build the body wall. Kidneys come from cells that go in halfway along.",
+   "cite": "E05.04",
+   "card": "E05.04.02",
+   "panel": "A cell enters between halfway and the tail end of the streak. What will it help build?",
+   "at": 151.6,
+   "reveal_at": 155.3,
+   "region": null
+  },
+  {
+   "line": "G21",
+   "kind": "mcq",
+   "prompt": "And cells from the very tail end: do they build the feet, tissue outside the embryo, or the hips?",
+   "options": [
+    "The feet",
+    "Outside the embryo",
+    "The hips"
+   ],
+   "answer": 1,
+   "why": "Cells from the very tail end join the mesoderm outside the embryo. Where a cell goes in sets its kind of mesoderm; tail-end cells do not simply build the tail end of the body.",
+   "cite": "E05.04",
+   "card": "E05.04.02",
+   "panel": "Around day 16, what do cells from the very tail end of the streak build?",
+   "at": 168.0,
+   "reveal_at": 171.7,
+   "region": null
+  }
+ ],
+ "lines": [
+  {
+   "id": "G01",
+   "start": 0.0,
+   "end": 8.4,
+   "text": "The cells behind your backbone and kidneys slipped in through one groove in the early embryo. What set them apart?",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G02",
+   "start": 9.4,
+   "end": 11.9,
+   "text": "To answer that, meet three parts.",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G03",
+   "start": 12.2,
+   "end": 16.0,
+   "text": "The primitive streak: the groove cells go in through.",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G04",
+   "start": 16.3,
+   "end": 19.7,
+   "text": "The primitive node: at the streak's head end.",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G05",
+   "start": 19.9,
+   "end": 22.4,
+   "text": "And the mesoderm: the middle layer.",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G06",
+   "start": 24.5,
+   "end": 30.4,
+   "text": "Here is the embryo from above, around day sixteen. Watch the cells forming mesoderm.",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G07",
+   "start": 30.8,
+   "end": 39.6,
+   "text": "Take a guess: does it matter if a cell goes in at the head end, halfway or at the tail end?",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G08",
+   "start": 41.6,
+   "end": 46.6,
+   "text": "It does. Where a cell goes in decides its kind of mesoderm.",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G09",
+   "start": 47.7,
+   "end": 57.4,
+   "text": "At a stadium, your ticket picks your gate. Here, the gate picks what the cell helps to build. So which gate builds what?",
+   "idea": "S1E05.G.i01"
+  },
+  {
+   "id": "G10",
+   "start": 59.3,
+   "end": 66.4,
+   "text": "Start at the head end. Cells entering the very front of the node keep to the midline.",
+   "idea": "S1E05.G.i02"
+  },
+  {
+   "id": "G11",
+   "start": 67.0,
+   "end": 75.0,
+   "text": "Cells using the node's edges, or the head end of the streak, make paraxial mesoderm, right beside the midline.",
+   "idea": "S1E05.G.i02"
+  },
+  {
+   "id": "G12",
+   "start": 75.9,
+   "end": 81.8,
+   "text": "There is your backbone: this mesoderm builds the vertebrae, the ribs and skeletal muscle.",
+   "idea": "S1E05.G.i02"
+  },
+  {
+   "id": "G13",
+   "start": 82.6,
+   "end": 88.9,
+   "text": "Halfway along, cells form intermediate mesoderm. It builds your kidneys, and the ovaries or testes.",
+   "idea": "S1E05.G.i02"
+  },
+  {
+   "id": "G14",
+   "start": 89.9,
+   "end": 95.4,
+   "text": "Farther back, cells form lateral plate mesoderm, which helps build the body wall.",
+   "idea": "S1E05.G.i02"
+  },
+  {
+   "id": "G15",
+   "start": 96.4,
+   "end": 104.0,
+   "text": "And the very tail end? Those cells join the mesoderm outside the embryo. So is there a pattern?",
+   "idea": "S1E05.G.i02"
+  },
+  {
+   "id": "G16",
+   "start": 105.9,
+   "end": 113.9,
+   "text": "There is. You might think tail-end cells build a tail. But the pattern runs from the midline outward.",
+   "idea": "S1E05.G.i03"
+  },
+  {
+   "id": "G17",
+   "start": 114.9,
+   "end": 123.7,
+   "text": "Go in near the node, and the mesoderm lies near the midline. Go in farther back, and it lies farther out.",
+   "idea": "S1E05.G.i03"
+  },
+  {
+   "id": "G18",
+   "start": 124.7,
+   "end": 128.9,
+   "text": "In order: paraxial, intermediate, lateral plate, then outside the embryo.",
+   "idea": "S1E05.G.i03"
+  },
+  {
+   "id": "G19",
+   "start": 130.9,
+   "end": 139.3,
+   "text": "What set them apart? Where they went in. Backbone: head end, settling by the midline. Kidneys: halfway, settling farther out.",
+   "idea": "S1E05.G.i04"
+  },
+  {
+   "id": "G20",
+   "start": 140.8,
+   "end": 151.3,
+   "text": "Quick check. A cell enters between halfway and the tail end. Will it help build a kidney, the body wall, or tissue outside the embryo?",
+   "idea": "S1E05.G.i04"
+  },
+  {
+   "id": "G20a",
+   "start": 155.3,
+   "end": 158.2,
+   "text": "The body wall, from lateral plate mesoderm.",
+   "idea": "S1E05.G.i04"
+  },
+  {
+   "id": "G21",
+   "start": 159.7,
+   "end": 167.7,
+   "text": "And cells from the very tail end: do they build the feet, tissue outside the embryo, or the hips?",
+   "idea": "S1E05.G.i04"
+  },
+  {
+   "id": "G21a",
+   "start": 171.7,
+   "end": 176.3,
+   "text": "Tissue outside the embryo. The spot sets the kind of mesoderm.",
+   "idea": "S1E05.G.i04"
+  },
+  {
+   "id": "G22",
+   "start": 178.3,
+   "end": 184.2,
+   "text": "Next: can some of the first cells through the node help start the brain?",
+   "idea": "S1E05.G.i04"
+  }
+ ],
+ "labels": [
+  {
+   "term": "primitive node",
+   "t": 16.3
+  },
+  {
+   "term": "paraxial mesoderm",
+   "t": 67.0
+  },
+  {
+   "term": "intermediate mesoderm",
+   "t": 82.6
+  },
+  {
+   "term": "lateral plate mesoderm",
+   "t": 89.9
+  }
+ ],
+ "tool": "tools/episode/play_pack.py",
+ "cards": {
+  "core": [
+   "E05.04.02"
+  ],
+  "support": [
+   "E00.01.01",
+   "E05.01.02",
+   "E00.01.04"
+  ]
+ },
+ "about": [
+  "Fate maps like this one come from animal embryos, mainly chick and mouse.",
+  "Simplified: cells are drawn larger, time is shortened, and the borders between entry zones are illustrative.",
+  "Narration: AI-generated voice (Indic Parler-TTS). Host: our own 3D model and animation, based on an AI-generated design reference."
+ ],
+ "media": null,
+ "captions": {
+  "vtt": null,
+  "burned": false
+ },
+ "chapters": null,
+ "manifest_sha": null,
+ "note": "TESTING ONLY (?test=1&fixture=player): times from script.json `_start`/`_break`, a fake media clock, a made-up tap box — never shown as real"
+}

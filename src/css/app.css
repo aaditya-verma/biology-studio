@@ -1487,6 +1487,7 @@ html.dev-p .rv-hsheet{max-height:92dvh}
 .pl-short .pl-col{min-width:min(260px,calc(100vw - 32px))}   /* a 9:16 stage is narrow in landscape: the controls keep room */
 .pl-fix textarea{width:100%;min-height:72px;margin:6px 0;font:inherit;padding:8px;border-radius:var(--r-input);border:1px solid var(--line-strong);background:var(--L0);color:var(--ink)}
 .pl-side{min-width:0}
+.pl-about{margin:12px 0 8px} .pl-about p{margin:0 0 6px;line-height:1.5;max-width:var(--measure)}   /* About this video (S1E05L), under the transcript */
 .pl-tr{display:flex;flex-direction:column;gap:2px}
 .pl-gh{position:sticky;top:0;z-index:1;margin:0;background:var(--L0);display:flex;align-items:center;gap:4px}
 html.dev-pl .pl-gh{top:var(--top-h)}   /* here the transcript scrolls with the page: its headings park under the header, not behind it (2.4.11) */
@@ -1879,6 +1880,7 @@ html:is(.dev-pl,.dev-tl) .pl:not(.pl-short) .pl-stage:not(:fullscreen):has(.pl-p
 html:is(.dev-pl,.dev-tl) .pl:not(.pl-short) .pl-stage:not(:fullscreen):has(.pl-panel:not(.hidden)) .pl-panel{position:static;width:auto;max-height:none;margin-top:0}
 html.dev-p .pl-bar :is(button,input){scroll-margin-bottom:72px}   /* Play clear of the floating Back dock */
 html:is(.dev-p,.dev-tp) .pl-tr{max-height:max(180px,calc(100dvh - var(--top-h) - 56.25vw - 300px));overflow:auto;overscroll-behavior:contain}
+html:is(.dev-p,.dev-tp) .pl-short .pl-tr{max-height:none}   /* a Short has few lines and nothing to focus in them: show them all (S1E05L) */
 
 /* ── FVC "Floating viewer controls" (RULES C13, D-168; owner, 26 Dec 2026) ── the dock sits on the stage, so the day slider, Play, the layer chips and Settings are always
    in view with the model; the sheet opens beside or below the stage, never over all of it. EDIT: sizes here, shares in CONFIG.look, hold time and corners in CONFIG.viewer.dock */
