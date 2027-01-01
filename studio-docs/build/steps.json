@@ -5289,13 +5289,7 @@
    "unblocks": ["S1E05L"],
    "lock": false,
    "gates": {"G-Sci": "pass", "G-Learn": "pass", "G-Story": "pass", "G-Art": "pass", "G-Eng": "pass", "G-A11y": "pass"},
-   "check": {
-    "id": "T53",
-    "state": "pass",
-    "since": "2026-12-31",
-    "by": "Aaditya",
-    "note": "pass, no notes, voice ok (owner, 31 Dec 2026, in chat). Day stamps and pointer lines: keep, one exception for S1E05 (D-190)"
-   },
+   "check": {"id": "T53", "state": "pass", "since": "2026-12-31", "by": "Aaditya", "note": "pass, no notes, voice ok (owner, 31 Dec 2026, in chat). Day stamps and pointer lines: keep, one exception for S1E05 (D-190)"},
    "decisions": ["D-099", "D-105", "D-107", "D-123", "D-177", "D-190"],
    "prompt": null,
    "log": "1 Jan 2027 · S1E05R — General v01 (3:09) and Short v01 (0:52) published: F:, releases media-S1E05-general-v01 and media-S1E05-short-v01 · T53 pass · all gates pass on both cuts (fresh reviewers, 2 rounds) · owner exception D-190 · by Aaditya. Before: 31 Dec 2026 · S1E05R — both finished cuts are made (General 3:09, Short 0:52; 22 Cycles finals, final voice; G-Sci, G-Art, G-Eng pass on the test frames of all 22 shots; render_check is red on MM1 stamp length in both cuts, and on MM2 long leaders and MM4 one short label in the General); not published; owner check T53 · by Aaditya",
@@ -5317,25 +5311,8 @@
    ],
    "inputs": [],
    "uses": ["gpu"],
-   "runs": [
-    {
-     "chat": "Bio · Build · S1E05 render",
-     "by": "Aaditya",
-     "start": "2026-12-31 09:20",
-     "end": "2026-12-31 21:45",
-     "outcome": "partial",
-     "note": "final voice, test frames, three gates, 22 finals, three Nani takes, both finished cuts; waits for T53; Claude Code desktop, clone repo\\bio-s1e05r; GPU lane, no lock, away mode; one laptop restart on the owner's order (17:25 to 17:41), no frame lost"
-    },
-    {
-     "chat": "Bio · Build · S1E05 render",
-     "by": "Aaditya",
-     "start": "2026-12-31 23:52",
-     "end": "2027-01-01 00:10",
-     "outcome": "done",
-     "note": "part 2: gates on the finished cuts, three label fixes, signed, published; CPU only, no lock"
-    }
-   ],
    "est": {"chats": 2, "days": 3},
+   "runs": [{"chat": "Bio · Build · S1E05 render", "by": "Aaditya", "start": "2026-12-31 09:20", "end": "2026-12-31 21:45", "outcome": "partial", "note": "final voice, test frames, three gates, 22 finals, three Nani takes, both finished cuts; waits for T53; Claude Code desktop, clone repo\\bio-s1e05r; GPU lane, no lock, away mode; one laptop restart on the owner's order (17:25 to 17:41), no frame lost"}, {"chat": "Bio · Build · S1E05 render", "by": "Aaditya", "start": "2026-12-31 23:52", "end": "2027-01-01 00:10", "outcome": "done", "note": "part 2: gates on the finished cuts, three label fixes, signed, published; CPU only, no lock"}],
    "run": {"on": "Code", "why": "renders on the laptop GPU: desktop app with the laptop shell on"}
   },
   {
@@ -7198,16 +7175,16 @@
   },
   {
    "id": "GNR",
-   "title": "GNR readings fix — the GPU runner reads heat and processor at normal priority",
+   "title": "GNR readings fix — the GPU runner reads heat and processor at normal priority, and its planner and stop no longer hang",
    "type": "Fix",
    "chat": "Bio · Fix · GPU runner readings",
-   "status": "planned",
+   "status": "in progress",
    "needs": ["GNQ"],
    "unblocks": [],
    "lock": true,
    "gates": {"G-Eng": "open"},
    "check": null,
-   "decisions": ["D-187"],
+   "decisions": ["D-187", "D-191"],
    "prompt": null,
    "log": "—",
    "todo": [
@@ -7218,7 +7195,7 @@
    ],
    "inputs": [],
    "est": {"chats": 1},
-   "runs": [],
+   "runs": [{"chat": "Bio · Fix · GPU runner readings", "by": "Aaditya", "start": "2027-01-01 15:01", "outcome": "partial", "note": "route A (Claude Code desktop, fresh clean clone repo\\bio-gnr, pre-commit hook on; lock lane, away mode, no GPU); drafted, tested and reviewed while waiting for the lock"}],
    "run": {"on": "Code", "why": "takes the build lock: changes app or tools, runs the checks, pushes"}
   }
  ]
