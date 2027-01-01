@@ -1,0 +1,1601 @@
+{
+ "spec": 1,
+ "episode": "S1E02",
+ "about": "State + cameras per 3D shot (format: tools/look-dev/README.md sections 6 and 11). Made by handoff/s1e02v/work/make_render.py from the animatic (scratch) voice: run it again with the final voice. `build: membrane` = the day-17 disc with both membranes and the prechordal plate; S02-S04 and SS2 = the embryo builder.",
+ "fps": 30,
+ "env_seed": 0,
+ "words": {
+  "Oropharyngeal membrane": "oropharyngeal",
+  "Cloacal membrane": "cloacal",
+  "Prechordal plate": "prechordal",
+  "Primitive streak": "primitive"
+ },
+ "overlay": {
+  "part": "Prechordal plate · Part 2",
+  "labels": {
+   "Oropharyngeal membrane": [
+    [
+     "front-membrane"
+    ],
+    [
+     "ecto",
+     "endo"
+    ]
+   ],
+   "Cloacal membrane": [
+    [
+     "back-membrane"
+    ],
+    [
+     "ecto",
+     "endo"
+    ]
+   ],
+   "Prechordal plate": [
+    [
+     "plate"
+    ],
+    [
+     "meso"
+    ]
+   ]
+  }
+ },
+ "shots": {
+  "S01": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "note": "From 'What are they?' the host's own plate is cut in (composited)",
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "mark_ring": [
+      [
+       0,
+       null
+      ],
+      [
+       0.4317,
+       "front"
+      ],
+      [
+       0.4986,
+       "plate"
+      ],
+      [
+       0.5748,
+       "back"
+      ],
+      [
+       0.7485,
+       null
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 88,
+      "fit": "disc",
+      "fill": [
+       0.52,
+       0.6
+      ]
+     },
+     "cam_short": {
+      "fill": 0.4,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S02": {
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "dim": {
+      "meso": 0.72,
+      "endo": 0.72,
+      "hypo": 0.72
+     },
+     "cam_lesson": {
+      "az": 0,
+      "el": 16,
+      "fit": "layers",
+      "fill": 0.46,
+      "at": [
+       0.41,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S03": {
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "dim": {
+      "epi": 0.72,
+      "endo": 0.72,
+      "hypo": 0.72
+     },
+     "cam_lesson": {
+      "az": 0,
+      "el": 16,
+      "fit": "layers",
+      "fill": 0.46,
+      "at": [
+       0.41,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S04": {
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "dim": {
+      "epi": [
+       [
+        0,
+        0.72
+       ],
+       [
+        0.5984,
+        0.72
+       ],
+       [
+        0.7184,
+        0
+       ]
+      ],
+      "meso": [
+       [
+        0,
+        0.72
+       ],
+       [
+        0.5984,
+        0.72
+       ],
+       [
+        0.7184,
+        0
+       ]
+      ]
+     },
+     "cam_lesson": {
+      "az": 0,
+      "el": [
+       16,
+       28
+      ],
+      "fit": "layers",
+      "fill": 0.46,
+      "at": [
+       0.41,
+       0.44
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ],
+   "overlay": {
+    "recall": [
+     "Ectoderm",
+     "Mesoderm"
+    ]
+   }
+  },
+  "S05": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.6613
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "layers",
+      "fill": 0.5,
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    },
+    {
+     "f": [
+      0.6613,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      0.86
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "layers",
+      "fill": 0.5,
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S06": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      0.86
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "layers",
+      "fill": [
+       0.5,
+       0.57
+      ],
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S07": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Ectoderm": [
+      "ecto-mid"
+     ],
+     "Endoderm": [
+      "endo-mid"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      0.4281
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      0.86
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "mid",
+      "fill": 0.57,
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    },
+    {
+     "f": [
+      0.4281,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      -0.84
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "mid",
+      "fill": 0.57,
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S08": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Oropharyngeal membrane": [
+      "front-membrane"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "mark_ring": "front",
+     "cam_lesson": {
+      "az": 180,
+      "el": 88,
+      "fit": "third",
+      "fill": 0.6,
+      "pan": [
+       0.33,
+       0.42
+      ]
+     },
+     "cam_short": {
+      "fill": 0.4,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S09": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Cloacal membrane": [
+      "back-membrane"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "mark_ring": "back",
+     "cam_lesson": {
+      "az": 180,
+      "el": 88,
+      "fit": "third",
+      "fill": 0.6,
+      "pan": [
+       -0.34,
+       -0.42
+      ],
+      "at": [
+       0.5,
+       0.38
+      ]
+     },
+     "cam_short": {
+      "fill": 0.4,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S10": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "mark_ring": [
+      [
+       0,
+       null
+      ],
+      [
+       0.1999,
+       "front"
+      ],
+      [
+       0.4007,
+       "back"
+      ],
+      [
+       0.6562,
+       null
+      ]
+     ],
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "whole",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.19,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S11": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Prechordal plate": [
+      "plate"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "dim": {
+      "epi": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1,
+        0.72
+       ]
+      ],
+      "meso": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1,
+        0.72
+       ]
+      ],
+      "endo": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1,
+        0.72
+       ]
+      ],
+      "noto": [
+       [
+        0,
+        0
+       ],
+       [
+        0.1,
+        0.72
+       ]
+      ]
+     },
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "whole>head",
+      "fill": 0.6,
+      "pan": [
+       0,
+       1
+      ]
+     },
+     "cam_short": {
+      "fill": 0.24,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S12": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": [
+      [
+       0.02,
+       16
+      ],
+      [
+       0.98,
+       17
+      ]
+     ],
+     "sacs": false,
+     "mix": [
+      [
+       0.02,
+       0
+      ],
+      [
+       0.98,
+       1
+      ]
+     ],
+     "alpha": {
+      "epi": 0.13
+     },
+     "dim": {
+      "meso": 0.82,
+      "endo": 0.8,
+      "hypo": 0.8
+     },
+     "hl": "both",
+     "glow": 0.15,
+     "groups": [
+      [
+       0.02,
+       0.42
+      ],
+      [
+       0.42,
+       0.92
+      ]
+     ],
+     "cam_lesson": {
+      "az": 180,
+      "el": 42,
+      "fit": "axis",
+      "fill": 0.72,
+      "fstop": 0.6,
+      "why": "the travelling cells are small; the sides of the disc carry nothing in this shot"
+     },
+     "cam_short": {
+      "fill": 0.5,
+      "at": [
+       0.5,
+       0.565
+      ]
+     }
+    }
+   ]
+  },
+  "S13": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Mesoderm": [
+      "plate"
+     ]
+    },
+    "why": "the one label of this shot names the plate's layer, as the book has it (D-175)"
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "dim": {
+      "epi": 0.5,
+      "meso": 0.6,
+      "endo": 0.5,
+      "noto": 0.6
+     },
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "plate",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S14": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Ectoderm": [
+      "ecto-plate"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "dim": {
+      "meso": 0.72,
+      "endo": 0.72,
+      "noto": 0.72
+     },
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "plate",
+      "fill": [
+       0.6,
+       0.5
+      ]
+     },
+     "cam_short": {
+      "fill": [
+       0.33,
+       0.28
+      ],
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S15": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Notochord": [
+      "rod"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "dim": {
+      "epi": [
+       [
+        0,
+        0
+       ],
+       [
+        0.12,
+        0.5
+       ]
+      ],
+      "meso": [
+       [
+        0,
+        0.72
+       ],
+       [
+        0.12,
+        0.6
+       ]
+      ],
+      "endo": [
+       [
+        0,
+        0.72
+       ],
+       [
+        0.12,
+        0.5
+       ]
+      ],
+      "noto": [
+       [
+        0,
+        0.72
+       ],
+       [
+        0.12,
+        0
+       ]
+      ]
+     },
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "plate-wide>rod",
+      "fill": 0.6,
+      "pan": [
+       0,
+       1
+      ]
+     },
+     "cam_short": {
+      "fill": 0.28,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S16": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Oropharyngeal membrane": [
+      "front-membrane"
+     ],
+     "Prechordal plate": [
+      "plate"
+     ],
+     "Cloacal membrane": [
+      "back-membrane"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "dim": {
+      "epi": [
+       [
+        0,
+        0.5
+       ],
+       [
+        0.12,
+        0
+       ]
+      ],
+      "meso": [
+       [
+        0,
+        0.6
+       ],
+       [
+        0.12,
+        0
+       ]
+      ],
+      "endo": [
+       [
+        0,
+        0.5
+       ],
+       [
+        0.12,
+        0
+       ]
+      ]
+     },
+     "mark_ring": [
+      [
+       0,
+       null
+      ],
+      [
+       0.0816,
+       "front"
+      ],
+      [
+       0.3464,
+       "plate"
+      ],
+      [
+       0.6934,
+       "back"
+      ]
+     ],
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "rod>whole",
+      "fill": 0.6,
+      "pan": [
+       0,
+       1
+      ]
+     },
+     "cam_short": {
+      "fill": 0.2,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S17": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.6546
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "mark_ring": "front",
+     "cam_lesson": {
+      "az": 180,
+      "el": 88,
+      "fit": "third",
+      "fill": 0.6,
+      "pan": 0.42,
+      "at": [
+       0.42,
+       0.46
+      ]
+     },
+     "cam_short": {
+      "fill": 0.4,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    },
+    {
+     "f": [
+      0.6546,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      0.86
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "layers",
+      "fill": 0.42,
+      "at": [
+       0.37,
+       0.46
+      ],
+      "why": "the long thin section fills the frame's width; the share counts a nominal box"
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "S18": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "dim": {
+      "meso": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6402,
+        0
+       ],
+       [
+        0.6802,
+        0.72
+       ]
+      ],
+      "endo": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6402,
+        0
+       ],
+       [
+        0.6802,
+        0.72
+       ]
+      ],
+      "noto": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6402,
+        0
+       ],
+       [
+        0.6802,
+        0.72
+       ]
+      ],
+      "plate": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6402,
+        0
+       ],
+       [
+        0.6802,
+        0.5
+       ]
+      ]
+     },
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "plate",
+      "fill": 0.5,
+      "at": [
+       0.3,
+       0.46
+      ]
+     },
+     "cam_short": {
+      "fill": 0.28,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "SS1": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "note": "Frame 1 = the disc; the host cut-in from about 1.5 s is composited",
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "mark_ring": "front",
+     "cam_lesson": {
+      "az": 180,
+      "el": 88,
+      "fit": "disc",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "SS2": {
+   "segs": [
+    {
+     "f": [
+      0,
+      0.45
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cam_lesson": {
+      "az": 180,
+      "el": 88,
+      "fit": "disc",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.36,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    },
+    {
+     "f": [
+      0.45,
+      1
+     ],
+     "scene": "sc-E00.01.04",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "cam_lesson": {
+      "az": 0,
+      "el": 16,
+      "fit": "layers",
+      "fill": 0.5,
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "SS3": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.2222
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      -0.3
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "layers",
+      "fill": 0.5,
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    },
+    {
+     "f": [
+      0.2222,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      0.86
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "mid",
+      "fill": 0.57,
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "SS4": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      0.4319
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "mark_ring": "front",
+     "cam_lesson": {
+      "az": 180,
+      "el": 88,
+      "fit": "third",
+      "fill": 0.6,
+      "pan": 0.42
+     },
+     "cam_short": {
+      "fill": 0.4,
+      "at": [
+       0.5,
+       0.66
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    },
+    {
+     "f": [
+      0.4319,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "mark_ring": "back",
+     "cam_lesson": {
+      "az": 180,
+      "el": 88,
+      "fit": "third",
+      "fill": 0.6,
+      "pan": -0.42
+     },
+     "cam_short": {
+      "fill": 0.4,
+      "at": [
+       0.5,
+       0.42
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "SS5": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "overlay": {
+    "anchor": {
+     "Prechordal plate": [
+      "plate"
+     ]
+    }
+   },
+   "segs": [
+    {
+     "f": [
+      0,
+      0.4771
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "dim": {
+      "epi": 0.72,
+      "meso": 0.72,
+      "endo": 0.72,
+      "noto": 0.72
+     },
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "head",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    },
+    {
+     "f": [
+      0.4771,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "dim": {
+      "meso": 0.72,
+      "endo": 0.72,
+      "noto": 0.72
+     },
+     "cut": [
+      "y",
+      0.0
+     ],
+     "pitch": 0.105,
+     "cam_lesson": {
+      "az": -90,
+      "el": 14,
+      "fit": "plate",
+      "fill": 0.6
+     },
+     "cam_short": {
+      "fill": 0.33,
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  },
+  "SS6": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
+   "segs": [
+    {
+     "f": [
+      0,
+      1
+     ],
+     "scene": "sc-E05.02.01",
+     "day": 17,
+     "sacs": false,
+     "mix": 1,
+     "cut": [
+      "x",
+      0.86
+     ],
+     "pitch": 0.12,
+     "cam_lesson": {
+      "az": 0,
+      "el": 9,
+      "fit": "mid",
+      "fill": [
+       0.5,
+       0.57
+      ],
+      "at": [
+       0.5,
+       0.41
+      ]
+     },
+     "cam_short": {
+      "fill": [
+       0.28,
+       0.33
+      ],
+      "at": [
+       0.5,
+       0.565
+      ],
+      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
+     }
+    }
+   ]
+  }
+ }
+}
