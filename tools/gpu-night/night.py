@@ -40,6 +40,7 @@ SETTINGS = {
     "grace_day_s": 20, "grace_night_s": 180,    # wait this long for the piece in progress, then stop at once
     "replan_s": 600,                     # look for new work, and for a chat that opened a GPU step
 }
+PLAN_S = 600      # EDIT: a planner that takes longer is cut off. Not shorter: it needed up to about 350 s on a busy laptop (GNR: README, "Readings and helpers")
 MODES = {"off": "Off", "nights": "Nights only", "day_night": "Day + night"}
 DEFAULT_MODE = "day_night"
 PORT = 8803
@@ -182,6 +183,7 @@ class Queue:
         self.home, self.base = home, home / "render-queue"
         self.p, self.x, self.tail = None, X.Sensors(), collections.deque(maxlen=40)
         self.extra = []      # tests: the queue's stand-in renderer and sensors
+        self.log = lambda what, why="": None      # the service puts its own log here
 
     def cmd(self, *a):
         return [PY, "-X", "utf8", str(ROOT / "tools/render-queue/rq.py"), "--home", str(self.home), *self.extra, *a]
@@ -213,7 +215,16 @@ class Queue:
         return not self.running() and X.locked(self.base)
 
     def stop(self, now=False):
-        subprocess.run(self.cmd("--stop", *(["--now"] if now else [])), capture_output=True, timeout=60, **X.QUIET)
+        """Ask the queue to stop: the same flag files as `rq.py --stop [--now]`, written here. That command needed a new Python each time, up to 41 s on a
+        busy laptop, and hung past its limit of 60 s three times (GNR). The queue clears the flags itself at every start and end;
+        a stop written while it is still starting is lost: supervise() then asks at once after the grace time, and ends it by force a minute later."""
+        try:
+            d = self.base / "control"
+            d.mkdir(parents=True, exist_ok=True)
+            for f in ("stop", "now") if now else ("stop",):
+                (d / f).write_text(stamp(), encoding="utf-8")
+        except OSError as e:      # supervise() goes on: at once, then by force
+            self.log("error", f"the stop flag of the render queue could not be written: {e}")
 
     def kill(self):
         if self.running():
@@ -261,7 +272,7 @@ class Queue:
 
 def run_plan(home, add):
     """plan.py as its own process, so it reads the code and data that are on disk now."""
-    r = subprocess.run([PY, "-X", "utf8", str(HERE / "plan.py"), "--json", "--home", str(home), *(["--add"] if add else [])], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600, **X.QUIET)
+    r = X.helper("plan.py" + (" --add" if add else ""), [PY, "-X", "utf8", str(HERE / "plan.py"), "--json", "--home", str(home), *(["--add"] if add else [])], PLAN_S)
     if r.returncode:
         raise RuntimeError("plan.py: " + (r.stderr.strip().splitlines() or ["no output"])[-1][:300])
     return json.loads(r.stdout.strip().splitlines()[-1])
@@ -315,6 +326,7 @@ class Service:
         self.why, self.state, self.restart, self.err, self.chat = "starting", "waiting", False, None, None
         self.fresh, self.began = {}, 0           # done jobs and the moment when the run started
         self.saved = (None, 0)                   # what status.json said last, and when
+        self.q.log = self.log
         self.aside = lambda f: threading.Thread(target=f, daemon=True).start()      # work that may take long must not hold up the turns
 
     # ---- log
@@ -497,7 +509,7 @@ class Service:
             self.state, self.why = "rendering", ""
             self.log("start", f"{len(self.p['todo'])} job(s), about {self.p['hours']} h")
         except Exception as e:  # noqa: BLE001 — said on the page; tried again in 10 minutes
-            self.err = f"{type(e).__name__}: {e}"[:300]
+            self.err = (str(e) if isinstance(e, X.Hung) else f"{type(e).__name__}: {e}")[:300]
             self.why = "could not start: " + self.err
             self.log("error", self.err)
 

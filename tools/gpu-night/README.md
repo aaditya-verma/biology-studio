@@ -1,6 +1,6 @@
 # tools/gpu-night — the GPU runner (GNQ)
 
-*(Purpose: how the laptop GPU keeps rendering day and night without a chat, within the owner's health limits. Updated: 26 Dec 2026 · Bio · Build · GPU night queue — new.)*
+*(Purpose: how the laptop GPU keeps rendering day and night without a chat, within the owner's health limits. Updated: 1 Jan 2027 · Bio · Fix · GPU runner readings (GNR: readings and helpers at normal priority, hangs). Before: 26 Dec 2026 · Bio · Build · GPU night queue — new.)*
 
 A Windows task starts it at sign-in. It works out what can render, hands it to `tools/render-queue/` one job at a time, and stops when the laptop is needed or not well. It renders nothing itself, never edits the queue's code or a look id, never commits and never pushes.
 
@@ -27,6 +27,12 @@ python tools/gpu-night/night.py --status
 - **No internet:** it goes on with its last copy of GitHub main and says so on the page. **On battery** it doesn't ask the GPU, so the GPU can sleep.
 - **Single-page browser tests** may run beside a render (owner, 27 Dec 2026); the memory limit protects them. What counts as a full check: `LAYOUT` and `LOCAL_CI` in `health.py`; the layout check with `--only`, `--preview` or `--selftest` doesn't. **A chat that starts the full check from a script of its own names that script `ci_local…`**, or the runner can't see it.
 - The laptop must be on and signed in; the runner doesn't wake it (so it never starts in a bag).
+
+## Readings and helpers (GNR, 1 Jan 2027)
+- **Normal priority.** The Windows task has priority 7: low processor, low disk and low memory priority, and everything it starts inherits that. The heat and processor readings and `plan.py` now start at normal processor priority (`BRISK`, `out_of()`, `helper()` in `tools/render-queue/sensors.py`). The render (`rq.py --run`, Blender) keeps its own start and priority; no limit changed.
+- **Measured** (1 Jan, other checks running, a parent with the task's three priorities): heat reading up to 5.1 s, at normal priority 0.1 s (once 2.8 s); processor reading up to 7.1 s, then 2.2 s. The same plan of 44 jobs: 34 s from a shell, **250 s** with the task's priorities, and the same 30 s of processor time both times; files took 0.1 s. In this measurement the planner did not wait for git or a file lock, it waited for its turn. One low priority alone did not slow it; low processor and low disk priority together did; at normal processor priority it took 36 s again. Not proven: that this was the cause on 30 Dec (that load could not be repeated), and why Windows holds back exactly this pair.
+- **When the planner hangs** it and everything it started are ended after 600 s (`PLAN_S` in `night.py`), `log.jsonl` names it in one line, and it is tried again in the next turn. Not shorter, because a plan that worked took about 350 s on 30 Dec; a chat that changes the planner may measure again. While it plans nothing renders, so nothing is stopped late.
+- **A stop starts no program any more.** The runner writes the queue's flag files (`render-queue\control\stop`, `now`) itself, as `rq.py --stop` does. That command took 1 to 41 s with the task's priorities on a busy laptop (0.5 to 21 s at normal priority) and hung past 60 s three times.
 
 ## What it renders (`plan.py`)
 Every GPU step in `steps.json` whose needs are done (or built and waiting for your check), in plan order, if its `render.json` is on main:
@@ -57,6 +63,6 @@ Every GPU step in `steps.json` whose needs are done (or built and waiting for yo
 **EDIT:** `SETTINGS` at the top of `night.py`, or `<Studio home>\gpu-night\settings.json` with only the keys to change. The heat limits of the render itself stay in the queue (RQC.q1).
 
 **Debug:** `--once --debug` (every reading and rule, nothing started) · `plan.py --debug` · `health.py` · page `?debug=gpu`.
-**Tests:** `night.py --selftest` (about 1 min; stand-in laptop and clock, and the real queue code with its stand-in renderer; also in CI) · `panel.py --page-check`.
+**Tests:** `night.py --selftest` (about 2 min; stand-in laptop and clock, and the real queue code with its stand-in renderer; also in CI) · `panel.py --page-check`.
 
 Parts: `night.py` service, rules, switch, summary · `plan.py` ready list · `health.py` readings · `panel.py` status page (joined in `tools/live/progress.py`) · `night_selftest.py`.

@@ -8,14 +8,52 @@ from pathlib import Path
 WIN = os.name == "nt"
 TEMP_EVERY, OTHERS_EVERY, OLD = 3, 15, 25      # EDIT: seconds between readings; a temperature older than OLD counts as unknown
 QUIET = {"creationflags": subprocess.CREATE_NO_WINDOW} if WIN else {}
+# Readings and short helper commands: normal Windows priority, also when a low-priority task started us (GNR: under load readings then took seconds, the planner minutes). Never for Blender.
+BRISK = {"creationflags": subprocess.CREATE_NO_WINDOW | subprocess.NORMAL_PRIORITY_CLASS} if WIN else {}
 
 
 def out_of(cmd, timeout=15):
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, **QUIET)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, **BRISK)
         return r.stdout if r.returncode == 0 else ""
     except (OSError, subprocess.TimeoutExpired):
         return ""
+
+
+class Hung(Exception):
+    """A helper command did not end in time; it was ended, with everything it started that could be tied to it."""
+
+
+def helper(name, cmd, timeout):
+    """Run a helper command at normal priority. In time: its CompletedProcess. Too late: it is ended with everything it started (where that could be tied to it; if not, the text says so), and Hung names it.
+    Never for a render. (On Windows what a helper leaves behind ends with it, also when it ended in time.)"""
+    job = _job_object() if WIN else None
+    kw = {"creationflags": BRISK["creationflags"] | (0x4 if job else 0)} if WIN else {"start_new_session": True}      # 0x4 = CREATE_SUSPENDED: in the job before it can start anything
+    p, tied = None, not WIN
+
+    def end():
+        nonlocal job
+        if job:
+            job[0].CloseHandle(job[1])      # = ends what is still in it
+            job = None
+        if p and p.returncode is None:      # not read yet, so its number still is this helper's (Linux: its group, also when only a child is left)
+            with contextlib.suppress(OSError):
+                p.kill() if WIN else os.killpg(p.pid, signal.SIGKILL)
+    try:
+        p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", **kw)
+        if job:
+            tied = bool(job[0].AssignProcessToJobObject(job[1], int(p._handle)))
+            if ctypes.WinDLL("ntdll").NtResumeProcess(ctypes.c_void_p(int(p._handle))):
+                raise OSError(f"{name} could not be started")
+        out, err = p.communicate(timeout=timeout)
+        return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+    except subprocess.TimeoutExpired:
+        end()
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            p.communicate(timeout=5)
+        raise Hung(f"{name} did not end within {timeout:g} s and was cut off" + ("" if tied else " (what it started could not be tied to it and may still run)")) from None
+    finally:
+        end()
 
 
 # ------------------------------------------------------------------------------------------------------------------- one runner
@@ -99,6 +137,7 @@ def _job_object():
     k.CreateJobObjectW.argtypes = [ctypes.c_void_p, W.LPCWSTR]
     k.SetInformationJobObject.argtypes = [W.HANDLE, ctypes.c_int, ctypes.c_void_p, W.DWORD]
     k.AssignProcessToJobObject.argtypes = [W.HANDLE, W.HANDLE]
+    k.CloseHandle.argtypes = [W.HANDLE]
     h = k.CreateJobObjectW(None, None)
     e = Ext()
     e.Basic.LimitFlags = 0x2000      # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE

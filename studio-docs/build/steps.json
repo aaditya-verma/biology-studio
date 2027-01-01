@@ -7182,16 +7182,14 @@
    "needs": ["GNQ"],
    "unblocks": [],
    "lock": true,
-   "gates": {"G-Eng": "open"},
+   "gates": {"G-Eng": "pass"},
    "check": null,
    "decisions": ["D-187", "D-191"],
    "prompt": null,
-   "log": "—",
+   "log": "1 Jan 2027: readings and planner at normal priority, hung helpers ended, stop by flag files; the homework test of the layout check waits for what it reads (b595312). G-Eng pass",
    "todo": [
-    "CI on 237f369 (docs only, 1 Jan 2027) is red on one check, CPA homework at 1440x900 (answers at the end); the same app code is green on dd9869f. Very likely a race in the test, not in the app: after the reload hw_flows (tools/layout-check/check.py) waits for hwOn() but reads .hw-n before the question is drawn. Small fix for a lock-lane chat: wait for .hw-n first. GNR waits for a green run before it takes the lock",
-    "Seen again by S1E11L (30 Dec 2026, 23:51): plan.py --json --add cut off after 600 s once more, the third time that day; the same plan without --add takes 28 s from a normal shell. Other checks were running at the time; the cause is open",
-    "Start the two readings (nvidia-smi, typeperf) at normal Windows priority; no limit and no heat check changes. Why: 29 Dec, 20:49 to 21:53, the readings failed while a lighting program used over two cores (very likely the cause, not proven)",
-    "Notes: Studio home handoff\\s1e11r\\README.md, part Lost temperature and processor readings; files tools/gpu-night/ (sensors.py)"
+    "Small, for the next chat that opens tools/gpu-night: git() in night.py still uses a plain run; on Windows its time limit ends only git itself, so a stuck git-remote-https could hold up the start of a run without limit (no render runs then). Fix: give helper() an env argument and use it there (G-Eng, 1 Jan 2027)",
+    "Not proven: that the low priorities were the cause of the lost readings on 29 Dec and the cut-off plans on 30 Dec; if either comes back, read gpu-night log.jsonl and health.jsonl first"
    ],
    "inputs": [],
    "est": {"chats": 1},

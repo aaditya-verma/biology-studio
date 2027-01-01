@@ -241,6 +241,61 @@ def main():
     w.q.on = False
     w.go(1300, 10)
     chk("a plan that fails is an error on the page, not the end", "ZeroDivisionError" in (w.s.err or ""))
+    # ---- a helper that hangs: cut off with all it started, logged by name, the runner carries on, the render stays
+    d = Path(tempfile.mkdtemp(prefix="gpu-night-hang-"))
+    beat = f"import time\nwhile True:\n open({str(d / 'beat')!r},'a').write('x'); time.sleep(.05)"
+    hang = f"import subprocess,sys,time\nsubprocess.Popen([sys.executable,'-c',{beat!r}])\ntime.sleep(600)"
+    size = lambda: (d / "beat").stat().st_size if (d / "beat").exists() else 0      # noqa: E731
+
+    def ended():
+        """The child's child wrote its beat, and does not any more."""
+        a = size()
+        time.sleep(0.6)
+        return a > 0 and size() == a
+    (d / "plan.py").write_text(hang)
+    old = N.HERE, N.PLAN_S
+    N.HERE, N.PLAN_S = d, 12
+    try:
+        w = world()
+        w.s.plan = N.run_plan
+        t0 = time.time()
+        w.go(2)
+        x = [r["why"] for r in N.lines(w.s.base / "log.jsonl") if r["what"] == "error"]
+        chk("a planner that hangs: cut off at its limit with everything it started, one plain log line that names it", time.time() - t0 < 45 and ended() and x == ["plan.py --add did not end within 12 s and was cut off"])
+        w.s.plan = lambda h, add: w.p
+        chk("… the runner carries on: says it on the page, and starts at the next plan", "plan.py" in w.s.why and w.go(620) and not w.s.err)
+    finally:
+        N.HERE, N.PLAN_S = old
+    r = N.X.helper("x", [sys.executable, "-c", "import sys; print('out'); print('err', file=sys.stderr); sys.exit(3)"], 60)
+    chk("a helper that ends in time gives its output and its exit code", (r.stdout.strip(), r.stderr.strip(), r.returncode) == ("out", "err", 3))
+    if os.name == "nt":
+        real, N.X._job_object = N.X._job_object, lambda: None
+        try:
+            N.X.helper("x", [sys.executable, "-c", "import time; time.sleep(600)"], 1)
+            said = ""
+        except N.X.Hung as e:
+            said = str(e)
+        finally:
+            N.X._job_object = real
+        chk("a hung helper that could not be tied: ended too, and the line says that its children may still run", "could not be tied" in said)
+    if os.name == "nt":      # the runner's task has a low priority; its readings must not inherit it
+        cls = "import ctypes; k = ctypes.WinDLL('kernel32'); k.GetCurrentProcess.restype = ctypes.c_void_p; k.GetPriorityClass.argtypes = [ctypes.c_void_p]; print(k.GetPriorityClass(k.GetCurrentProcess()))"
+        code = f"import sys, subprocess; sys.path.insert(0, {str(P.ROOT / 'tools/render-queue')!r}); import sensors as X; c = [sys.executable, '-c', {cls!r}]; print(subprocess.run(c, capture_output=True, text=True).stdout.strip(), X.out_of(c).strip(), X.helper('x', c, 60).stdout.strip())"
+        r = N.subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, creationflags=N.subprocess.CREATE_NO_WINDOW | N.subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+        chk("from a below-normal parent: an ordinary child stays below normal, a reading and a helper run at normal priority", r.stdout.split() == ["16384", "32", "32"])
+    else:
+        print("skip  priority of the readings: Windows only", flush=True)
+    q, said, ran = N.Queue(d), [], []
+    q.log, q.cmd = lambda *a: said.append(a), lambda *a: ran.append(a)
+    st = P.Q.Store(d)
+    q.stop()
+    a = st.flag("stop"), st.flag("now")
+    q.stop(now=True)
+    chk("a stop starts no program that could hang: it writes the queue's own flags", a == (True, False) and st.flag("now") and not said and not ran)
+    q.base = d / "file"
+    q.base.write_text("")
+    q.stop()
+    chk("a stop flag that can't be written is one line in the log, not an error", len(said) == 1 and "could not be written" in said[0][1])
     # ---- results, summary, docs queue
     w = world()
     w.go(4)
