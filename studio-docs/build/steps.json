@@ -7211,6 +7211,7 @@
    "prompt": null,
    "log": "—",
    "todo": [
+    "CI on 237f369 (docs only, 1 Jan 2027) is red on one check, CPA homework at 1440x900 (answers at the end); the same app code is green on dd9869f. Very likely a race in the test, not in the app: after the reload hw_flows (tools/layout-check/check.py) waits for hwOn() but reads .hw-n before the question is drawn. Small fix for a lock-lane chat: wait for .hw-n first. GNR waits for a green run before it takes the lock",
     "Seen again by S1E11L (30 Dec 2026, 23:51): plan.py --json --add cut off after 600 s once more, the third time that day; the same plan without --add takes 28 s from a normal shell. Other checks were running at the time; the cause is open",
     "Start the two readings (nvidia-smi, typeperf) at normal Windows priority; no limit and no heat check changes. Why: 29 Dec, 20:49 to 21:53, the readings failed while a lighting program used over two cores (very likely the cause, not proven)",
     "Notes: Studio home handoff\\s1e11r\\README.md, part Lost temperature and processor readings; files tools/gpu-night/ (sensors.py)"
