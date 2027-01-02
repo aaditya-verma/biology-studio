@@ -1,0 +1,489 @@
+{
+ "spec": 1,
+ "id": "E06.L1",
+ "book": "E",
+ "version": 1,
+ "status": "draft",
+ "title": "How the neural tube closes",
+ "audience": {"level": "mbbs", "year": 1, "class_max": 30, "codes": ["AN79.3"]},
+ "goals": [
+  {"text": "Describe how the flat plate becomes a tube.", "card": "E06.01.02"},
+  {"text": "Put the closing events in order.", "card": "E06.01.03"},
+  {"text": "Say what an open end leads to, and why folic acid starts before conception.", "card": "E06.01.03"}
+ ],
+ "minutes": 45,
+ "spare": 3,
+ "views": [
+  {
+   "id": "V1",
+   "scene": "sc-E06.01.02",
+   "day": 18,
+   "cam": {"az": 180, "el": 12, "cut": {"on": true, "axis": "x", "at": 0, "slab_mm": 0.02}, "hide": [], "zoom": 1.6, "labels": ["Neural plate", "Notochord"]}
+  },
+  {
+   "id": "V2a",
+   "scene": "sc-E06.01.02",
+   "day": 18,
+   "cam": {"az": 180, "el": 12, "cut": {"on": true, "axis": "x", "at": 0, "slab_mm": 0.02}, "hide": [], "zoom": 1.6, "labels": ["Neural plate"]}
+  },
+  {
+   "id": "V2b",
+   "scene": "sc-E06.01.02",
+   "day": 20,
+   "cam": {
+    "az": 180,
+    "el": 12,
+    "cut": {"on": true, "axis": "x", "at": 0, "slab_mm": 0.02},
+    "hide": [],
+    "zoom": 1.6,
+    "labels": ["Neural fold", "Neural groove"]
+   }
+  },
+  {
+   "id": "V2c",
+   "scene": "sc-E06.01.02",
+   "day": 22,
+   "cam": {
+    "az": 180,
+    "el": 12,
+    "cut": {"on": true, "axis": "x", "at": 0, "slab_mm": 0.02},
+    "hide": [],
+    "zoom": 1.6,
+    "labels": ["Neural fold", "Neural groove"]
+   }
+  },
+  {
+   "id": "V3",
+   "scene": "sc-E06.01.02",
+   "day": 20,
+   "cam": {"az": -90, "el": 86, "cut": {"on": false, "axis": "x", "at": 0, "slab_mm": 0.02}, "hide": ["endoderm"], "zoom": 1.35, "labels": []},
+   "lock": true,
+   "ends": true
+  },
+  {
+   "id": "V4",
+   "scene": "sc-E06.01.02",
+   "day": 22,
+   "cam": {
+    "az": -90,
+    "el": 86,
+    "cut": {"on": false, "axis": "x", "at": 0, "slab_mm": 0.02},
+    "hide": ["endoderm"],
+    "zoom": 1.35,
+    "labels": ["First join", "Somites"]
+   }
+  },
+  {
+   "id": "V5",
+   "scene": "sc-E06.01.02",
+   "day": 25,
+   "cam": {
+    "az": -90,
+    "el": 86,
+    "cut": {"on": false, "axis": "x", "at": 0, "slab_mm": 0.02},
+    "hide": ["endoderm", "crest", "sclerotome"],
+    "zoom": 1.35,
+    "labels": ["Tail neuropore", "Brain swellings"]
+   }
+  },
+  {
+   "id": "V6",
+   "scene": "sc-E06.01.02",
+   "day": 28,
+   "cam": {
+    "az": -90,
+    "el": 86,
+    "cut": {"on": false, "axis": "x", "at": 0, "slab_mm": 0.02},
+    "hide": ["endoderm", "crest", "sclerotome"],
+    "zoom": 1.35,
+    "labels": ["Neural tube", "Brain swellings"]
+   }
+  },
+  {
+   "id": "V7a",
+   "scene": "sc-E06.01.02",
+   "day": 22,
+   "cam": {"az": 180, "el": 12, "cut": {"on": true, "axis": "x", "at": 0, "slab_mm": 0.02}, "hide": [], "zoom": 1.6, "labels": []},
+   "lock": true,
+   "mask_day": true
+  },
+  {
+   "id": "V7b",
+   "scene": "sc-E06.01.02",
+   "day": 24,
+   "cam": {"az": 180, "el": 12, "cut": {"on": true, "axis": "x", "at": 0, "slab_mm": 0.02}, "hide": [], "zoom": 1.6, "labels": []},
+   "lock": true,
+   "mask_day": true
+  },
+  {
+   "id": "V7c",
+   "scene": "sc-E06.01.02",
+   "day": 20,
+   "cam": {"az": 180, "el": 12, "cut": {"on": true, "axis": "x", "at": 0, "slab_mm": 0.02}, "hide": [], "zoom": 1.6, "labels": []},
+   "lock": true,
+   "mask_day": true
+  }
+ ],
+ "slides": [
+  {
+   "id": "s1",
+   "type": "case",
+   "title": "The case",
+   "min": 2,
+   "tag": "Example case",
+   "case": "Eight weeks after her last period, a woman has her first positive test and starts folic acid that day. A later scan shows spina bifida.",
+   "ask": "Was that soon enough?",
+   "facts": ["E06.01.03#f7", "E06.01.03#f6", "E06.01.03#f5", "E06.01.03#f3"],
+   "mix": {"ref": "E06.01.03#m2"},
+   "terms": [{"word": "spina bifida", "card": "E06.01.03"}, {"word": "folic acid", "card": "E06.01.03"}],
+   "notes": [
+    {
+     "k": "fact",
+     "t": "Spina bifida can follow when the tube that becomes the spinal cord fails to close low down. Today we see how.",
+     "f": ["E06.01.03#f5", "E06.01.03#f3"]
+    },
+    {"k": "say", "t": "Take a guess and keep it. We come back to it at the end."},
+    {"k": "do", "t": "Take two answers. Judge neither."},
+    {"k": "fact", "t": "Folic acid prevents a large share of defects like this, not all of them.", "f": ["E06.01.03#f6"]},
+    {"k": "say", "t": "This is an invented case. It does not prove a cause, and nobody is to blame."},
+    {"k": "say", "t": "Today: how a flat sheet becomes a tube, in what order it closes, and what happens if an end stays open."},
+    {"k": "do", "t": "This may be personal for someone in the room. Keep a calm tone and ask for no personal stories."}
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "video",
+   "title": "What was the rod for?",
+   "min": 1,
+   "clip": {"ep": "S1E03", "cut": "general", "v": "01", "idea": "S1E03.G.i03", "from": 98.41, "to": 116.4},
+   "facts": ["E05.02.01#f5", "E05.02.01#f7"],
+   "mix": {"ref": "E05.02.01#m1"},
+   "terms": ["st.notochord"],
+   "notes": [
+    {"k": "say", "t": "Watch the thin rod in the middle. What is its job?"},
+    {"k": "do", "t": "Play. The clip stops by itself before the line about adults."},
+    {"k": "fact", "t": "The rod signals to the tissue around it.", "f": ["E05.02.01#f5"], "when": "reveal"},
+    {"k": "ask", "t": "What does it tell the layer above?", "when": "reveal"}
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "scene",
+   "title": "Meet the parts",
+   "min": 2,
+   "ask": "What is this rod under the plate?",
+   "steps": [{"view": "V1", "labels": []}, {"view": "V1"}],
+   "facts": ["E06.01.01#f1", "E06.01.01#f7", "E06.01.03#f7"],
+   "mix": {"ref": "E05.02.01#m2"},
+   "terms": ["st.notochord", "st.neural-plate"],
+   "notes": [
+    {"k": "do", "t": "Labels are off. Say: this is one thin slice across the body, back at the top. Ask, wait, then press Next."},
+    {
+     "k": "fact",
+     "t": "The rod is the notochord. With the tissue ahead of it, it tells the layer above to thicken into the neural plate.",
+     "f": ["E06.01.01#f1"],
+     "when": "reveal"
+    },
+    {"k": "fact", "t": "The plate becomes the brain and spinal cord.", "f": ["E06.01.01#f1"], "when": "reveal"},
+    {"k": "fact", "t": "The days on screen count from fertilization.", "f": ["E06.01.03#f7"], "when": "reveal"}
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "scene",
+   "title": "Plate to groove",
+   "min": 4,
+   "ask": "Watch one level fold. Is it a tube yet?",
+   "steps": [{"view": "V2a"}, {"view": "V2b"}, {"view": "V2c"}],
+   "facts": ["E06.01.02#f1", "E06.01.02#f2", "E06.01.02#f3"],
+   "mix": {"guess": "The groove is already a tube."},
+   "terms": ["st.neural-plate", "st.neural-fold", "st.neural-groove"],
+   "notes": [
+    {"k": "do", "t": "One level only. Stop at each day."},
+    {
+     "k": "fact",
+     "t": "First the plate is nearly flat. Then its edges rise as folds, with a groove between them.",
+     "f": ["E06.01.02#f1", "E06.01.02#f3"]
+    },
+    {"k": "fact", "t": "The plate also gets longer as its cells crowd to the midline.", "f": ["E06.01.02#f2"]},
+    {"k": "ask", "t": "Is it a tube yet?"},
+    {"k": "fact", "t": "No. The top is still open here.", "f": ["E06.01.02#f3", "E06.01.02#q5"], "when": "reveal"}
+   ]
+  },
+  {
+   "id": "s5",
+   "type": "question",
+   "title": "Class question 1",
+   "min": 5,
+   "check": "E06.01.02#q1",
+   "rounds": 2,
+   "talk_min": 2,
+   "steps": [{"view": "V3"}],
+   "facts": ["E06.01.02#f4"],
+   "mix": {"ref": "E06.01.02#m1"},
+   "terms": ["st.neural-fold"],
+   "notes": [
+    {"k": "do", "t": "Say: new view. We look down on the back. Head end and tail end are marked."},
+    {"k": "ask", "t": "On your own first: which letter?"},
+    {"k": "do", "t": "Count the cards and type the numbers."},
+    {"k": "do", "t": "Most right? Skip the talk and explain. Very few right? Show *Plate to groove* again, then talk."},
+    {"k": "say", "t": "Now convince your neighbour."},
+    {"k": "do", "t": "Two minutes, then count again. Then reveal."},
+    {"k": "do", "t": "The day is locked: day 22 would show the answer."}
+   ]
+  },
+  {
+   "id": "s6",
+   "type": "scene",
+   "title": "The first join",
+   "min": 3,
+   "line": "Here: the future neck",
+   "keep": true,
+   "steps": [{"view": "V4"}],
+   "facts": ["E06.01.02#f4", "E06.01.02#f9"],
+   "mix": {"ref": "E06.02.02#m1"},
+   "terms": ["st.neural-fold", "st.somites"],
+   "notes": [
+    {"k": "fact", "t": "The paired blocks beside the tube are somites. They are not pieces of the tube.", "f": ["E06.01.02#f9", "E06.02.02#m1"]},
+    {
+     "k": "fact",
+     "t": "The folds first meet in the future neck, about level with the fifth pair of somites. From there the join runs both ways.",
+     "f": ["E06.01.02#f4"]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "type": "diagram",
+   "title": "Zip it with your hands",
+   "min": 2,
+   "tag": "A model, not to scale",
+   "draw": "hands",
+   "steps": [{"state": "open"}, {"state": "edges-up"}, {"state": "joined-middle"}],
+   "facts": ["E06.01.02#f1", "E06.01.02#f3", "E06.01.02#f4"],
+   "mix": {"ref": "E06.01.02#m1", "as": "It zips like a coat, from the bottom up."},
+   "terms": ["st.neural-fold"],
+   "notes": [
+    {"k": "do", "t": "Palms up, little fingers together. Fingertips are the head end, wrists the tail end."},
+    {"k": "do", "t": "Raise the outer edges. Let them touch in the middle, then close outwards."},
+    {"k": "fact", "t": "The real folds also join first between the ends, then zip both ways.", "f": ["E06.01.02#f4"]},
+    {"k": "fact", "t": "Your hands are two; the real plate is one flat sheet.", "f": ["E06.01.02#f1"]},
+    {"k": "do", "t": "Or use a sheet of paper: raise both long edges and pinch them together in the middle."}
+   ]
+  },
+  {
+   "id": "s8",
+   "type": "scene",
+   "title": "Zip to both ends",
+   "min": 5,
+   "ask": "Two openings left. Which shuts first?",
+   "keep": true,
+   "steps": [{"view": "V4", "labels": ["Head neuropore", "Tail neuropore"]}, {"view": "V5"}, {"view": "V6"}],
+   "facts": ["E06.01.02#f5", "E06.01.03#f1", "E06.01.03#f2", "E06.01.03#f3"],
+   "mix": {"guess": "The head end is wider, so it shuts last."},
+   "terms": ["st.cranial-neuropore", "st.caudal-neuropore", "st.neural-tube", "st.brain-vesicles"],
+   "notes": [
+    {
+     "k": "fact",
+     "t": "These openings are the neuropores. The head one is called cranial, the tail one caudal.",
+     "f": ["E06.01.02#f5", "E06.01.03#f1", "E06.01.03#f2"]
+    },
+    {"k": "ask", "t": "Which opening shuts first?"},
+    {"k": "do", "t": "Take answers before you press Next."},
+    {"k": "fact", "t": "About day 25: the head end, the cranial neuropore, has just shut.", "f": ["E06.01.03#f1"], "when": "reveal"},
+    {"k": "fact", "t": "About day 28: the tail end, the caudal neuropore, shuts last. The tube is sealed.", "f": ["E06.01.03#f2"], "when": "reveal"},
+    {"k": "fact", "t": "The broad head part becomes the brain, the narrow part the spinal cord.", "f": ["E06.01.03#f3"], "when": "reveal"},
+    {"k": "say", "t": "Learn the order first, then the days.", "when": "reveal"}
+   ]
+  },
+  {
+   "id": "s9",
+   "type": "question",
+   "title": "Class question 2",
+   "min": 4,
+   "check": "E06.01.02#q5",
+   "rounds": 1,
+   "steps": [{"view": "V7a"}, {"view": "V7b"}, {"view": "V7c"}],
+   "facts": ["E06.01.02#f3", "E06.01.02#f4"],
+   "mix": {"guess": "High folds mean the tube is closed."},
+   "terms": ["st.neural-groove", "st.neural-tube"],
+   "notes": [
+    {"k": "do", "t": "One show of hands per picture. Reveal, then ask the next line."},
+    {"k": "ask", "t": "Is the thin top layer unbroken across the top?", "when": "reveal"},
+    {"k": "fact", "t": "Unbroken on top means closed at this level.", "f": ["E06.01.02#q5"], "when": "reveal"},
+    {
+     "k": "fact",
+     "t": "After the third picture: each level closes at its own time. The two ends come last.",
+     "f": ["E06.01.02#q5", "E06.01.02#m1"],
+     "when": "reveal"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "compare",
+   "title": "When an end stays open",
+   "min": 4,
+   "tag": "Diagram, not to scale. The 3D shows normal closure only.",
+   "stop": "E06.B.s6",
+   "ask": "One end stays open. Which part is harmed?",
+   "steps": [{"state": "base"}, {"state": "head"}, {"state": "tail"}],
+   "facts": ["E06.01.03#f2", "E06.01.03#f5", "E06.01.03#f3"],
+   "mix": {"opt": "E06.B.s6.t1#2"},
+   "terms": [{"word": "anencephaly", "card": "E06.01.03"}, {"word": "spina bifida", "card": "E06.01.03"}],
+   "notes": [
+    {"k": "ask", "t": "Which part is harmed here?"},
+    {"k": "do", "t": "Ask before each switch."},
+    {"k": "fact", "t": "Head end open: the brain cannot form normally. This is anencephaly.", "f": ["E06.01.03#f5", "E06.01.03#f3"], "when": "reveal"},
+    {
+     "k": "fact",
+     "t": "Open lower down, where the spinal cord forms: spina bifida. Most often it is in the lower back (lumbosacral).",
+     "f": ["E06.01.03#f5", "E06.01.03#f3"],
+     "when": "reveal"
+    },
+    {"k": "do", "t": "Say it one way only: open end first, then the defect. Do not turn it round."}
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "question",
+   "title": "Class question 3",
+   "min": 4,
+   "check": "E06.01.03#q3",
+   "rounds": 2,
+   "talk_min": 2,
+   "facts": ["E06.01.03#f7", "E06.01.03#f6"],
+   "mix": {"ref": "E06.01.03#m2"},
+   "terms": [{"word": "folic acid", "card": "E06.01.03"}],
+   "notes": [
+    {"k": "do", "t": "Vote, talk for two minutes, vote again, reveal."},
+    {"k": "do", "t": "Most right? Skip the talk and explain. Very few right? Show the last picture of *Zip to both ends* again, then talk."},
+    {"k": "ask", "t": "When do most people learn that they are pregnant?", "when": "reveal"}
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "diagram",
+   "title": "Back to the case",
+   "min": 3,
+   "tag": ["Example case", "Weeks count from the first day of the last period, 4-week cycle"],
+   "draw": "two-clocks",
+   "ask": "Was that soon enough?",
+   "keep": true,
+   "clocks": {
+    "names": ["weeks after the last period", "days after fertilization"],
+    "rows": [
+     {"id": "sealed", "label": "Tube sealed", "lmp_weeks": 6, "fert_day": 28, "about": true, "f": "E06.01.03#f7"},
+     {"id": "started", "label": "She started folic acid", "lmp_weeks": 8, "fert_day": 42, "about": true, "case": "s1"}
+    ]
+   },
+   "steps": [{"state": "sealed"}, {"state": "started"}, {"state": "gap"}],
+   "facts": ["E06.01.03#f7", "E06.01.03#f6", "E06.01.03#f2"],
+   "mix": {"guess": "Six weeks pregnant means six weeks after fertilization."},
+   "terms": [{"word": "folic acid", "card": "E06.01.03"}, "st.neural-tube"],
+   "notes": [
+    {"k": "ask", "t": "Remember your first guess. Would you change it?"},
+    {"k": "fact", "t": "Two clocks. The one from the last period starts about two weeks before fertilization.", "f": ["E06.01.03#f7"]},
+    {
+     "k": "fact",
+     "t": "By six weeks after the last period the tube is sealed. That is about day 28 after fertilization.",
+     "f": ["E06.01.03#f7"],
+     "when": "reveal"
+    },
+    {
+     "k": "fact",
+     "t": "She started eight weeks after her last period. The tube had been sealed for about two weeks.",
+     "f": ["E06.01.03#f7"],
+     "when": "reveal"
+    },
+    {
+     "k": "fact",
+     "t": "So the advice is: start before conception. It prevents a large share of these defects, not all.",
+     "f": ["E06.01.03#f7", "E06.01.03#f6"],
+     "when": "reveal"
+    },
+    {"k": "say", "t": "She started as soon as she knew. The case does not prove a cause, and nobody is to blame."}
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "recap",
+   "title": "Three events, in order",
+   "min": 3,
+   "check": "E06.01.03#q1",
+   "show_order": [3, 1, 2],
+   "on_paper": true,
+   "qr": "home",
+   "facts": ["E06.01.02#f4", "E06.01.03#f1", "E06.01.03#f2", "E06.01.03#f5"],
+   "mix": {"ref": "E06.01.03#m1"},
+   "terms": ["st.cranial-neuropore", "st.caudal-neuropore"],
+   "notes": [
+    {"k": "do", "t": "One minute, alone, on paper."},
+    {"k": "say", "t": "Now compare with your neighbour."},
+    {"k": "do", "t": "Reveal the order."},
+    {
+     "k": "fact",
+     "t": "First the join in the future neck. Then the head end shuts. The tail end shuts last.",
+     "f": ["E06.01.02#f4", "E06.01.03#f1", "E06.01.03#f2"],
+     "when": "reveal"
+    },
+    {"k": "ask", "t": "One more, aloud: which defect follows an open head end? And lower down?", "when": "reveal"},
+    {"k": "fact", "t": "Head end: anencephaly. Lower down: spina bifida.", "f": ["E06.01.03#f5"], "when": "reveal"},
+    {"k": "do", "t": "Show the code for the student link last.", "when": "reveal"}
+   ]
+  }
+ ],
+ "checkpoints": [{"after": "s1", "min": 2}, {"after": "s5", "min": 14}, {"after": "s8", "min": 24}, {"after": "s11", "min": 36}],
+ "late": [
+  {"behind": 1, "skip": ["s2"]},
+  {"behind": 2, "skip": ["s7"]},
+  {"behind": 4, "skip": ["s9"]},
+  {"behind": 6, "skip": ["s7", "s9"]},
+  {"behind": 9, "skip": ["s2", "s7", "s9"], "one_vote": ["s11"]}
+ ],
+ "home": {
+  "link": null,
+  "scenes": [{"id": "sc-E06.01.02", "day": 22}, {"id": "sc-E06.01.02", "day": 25}, {"id": "sc-E06.01.02", "day": 28}],
+  "cards": ["E06.01.02", "E06.01.03"],
+  "checks": ["E06.01.02#q2", "E06.01.02#q4", "E06.01.02#q5", "E06.01.03#q1", "E06.01.03#q3", "E06.01.03#q4", "E06.01.03#q5"],
+  "handout": "E06.L1.h1",
+  "if_skipped": {"s2": "E05.02.01", "s7": "handout", "s9": "E06.01.02#q5"}
+ },
+ "retired": [],
+ "review": {
+  "guard": {
+   "E06.01.02#q1": {
+    "langman": "p75, p313",
+    "moore": "p380-381",
+    "larsen": "p107-108",
+    "by": "G-Sci agent (fresh), LEC1a",
+    "date": "2027-01-02",
+    "hash": "9fbf77e393ba"
+   },
+   "E06.01.02#q5": {
+    "langman": "p75-77",
+    "moore": "p380-381",
+    "larsen": "p107-110",
+    "by": "G-Sci agent (fresh), LEC1a",
+    "date": "2027-01-02",
+    "hash": "9809a2f0080c"
+   },
+   "E06.01.03#q3": {
+    "langman": "p76, p79, p93, p324",
+    "moore": "p381, p392",
+    "larsen": "p107, p117",
+    "by": "G-Sci agent (fresh), LEC1a",
+    "date": "2027-01-02",
+    "hash": "310937ed0361"
+   },
+   "E06.01.03#q1": {
+    "langman": "p75-76, p313",
+    "moore": "p76, p381",
+    "larsen": "p107-108",
+    "by": "G-Sci agent (fresh), LEC1a",
+    "date": "2027-01-02",
+    "hash": "fd96e57ff509"
+   }
+  }
+ }
+}

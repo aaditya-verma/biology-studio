@@ -484,7 +484,22 @@ function appTests(){
     const S={id:'sc-X',camera:{azimuth_deg:10,elevation_deg:20},cut:{axis:'x',at:0,on:false},parts:[],layers:[{id:'neural'},{id:'endo'},{id:'path',on:false},{id:'dr',on:false,drill:1}]},s=scCamSt(S,P(full).cam);
     t('view: it sets angle, cut and every layer, and ignores a layer the scene lacks',s.az===-90&&s.el===86&&s.cut.on&&s.cut.slab_mm===0.02&&s.layersOn.endo===false&&s.layersOn.path===true&&s.layersOn.neural===true&&!('crest' in s.layersOn)&&s.opac.neural===0.35&&s.zoomed);
     const n=scCamNow(S,{...s,tgt:[0,0,0]},false);t('view: what is on screen gives the same view; no zoom unless the reader set one',camStr(n)==='&az=-90&el=86&cut=x,0,0.02&hide=endo&show=path&see=neural:0.35',camStr(n));
+    { const q='scene=sc-X&az=0&el=0&labels=first-join,somites',T={...S,labels:[{text:'First join'},{text:'Somites'}]};
+      t('view: a label list survives a link; none = no labels',hashOf(P(q))===q&&hashOf(P('scene=sc-X&az=0&el=0&labels=none'))==='scene=sc-X&az=0&el=0&labels=none'&&P('scene=sc-X&labels=none').cam.labels.length===0);
+      t('view: unknown label texts are ignored',scCamSt(T,{labels:['first-join','zz']}).lbl.join()==='first-join'&&scCamSt(T,{labels:['zz']}).lbl===undefined&&scCamSt(T,{labels:[]}).lbl.length===0); }
     t('view: missing parts take the scene’s own start',(x=>x.az===10&&x.el===20&&x.cut.on===false&&x.layersOn.endo===true&&!x.zoomed)(scCamSt(S,{hide:['zz']}))); }
+  // LEC1a saved lecture views: step labels win, lock and mask end at the reveal, nothing holds outside the view's own scene or in a drill
+  { const L={id:'X.L1',views:[{id:'V1',scene:'sc-X',day:18,cam:{az:180,el:12,zoom:1.6,labels:['A','B']},lock:true,mask_day:true}],slides:[{id:'s1',title:'T',steps:[{view:'V1'},{view:'V1',labels:[]},{fig:'f'}]}]},X=lvSteps(L),kl=SC.lec,kd=SC.drill,kr=ROUTE;
+    { const box=[{x:100,y:150},{x:700,y:150},{x:700,y:250},{x:100,y:250}],f=(B,max,ex,lb,W=800,H=400)=>lvFillZoom(box,B,W,H,1,0,max,ex,lb);
+      t('lecture view: the zoom is a ceiling, never passed',f([],1.2).zoom===1.2&&f([],3).zoom<1.33);
+      t('lecture view: a note box moves or shrinks the model, a hopeless stage gives null',(r=>r.zoom<=1.2&&200+(r.shift)*400-50*r.zoom>=180)(f([{l:0,r:800,t:0,b:180}],1.2))&&f([{l:0,r:800,t:0,b:400}],1)===null);
+      t('lecture view: end words and labels get their room',f([],1.3,{e:{w:90,h:30},at:'beside'}).zoom<f([],1.3,{e:{w:90,h:30},at:'above'}).zoom&&f([{l:0,r:800,t:0,b:150}],1.3,null,{w:120,h:30}).shift>f([{l:0,r:800,t:0,b:150}],1.3).shift); }
+    t('lecture view: a picture once revealed opens revealed',(x=>!lvView(x).rev&&!lvView(x,new Set(['b'])).rev&&lvView(x,new Set(['a'])).rev)({key:'a',labels:[],view:{scene:'s',day:1,cam:{}}}));
+    t('lecture view: a step’s own label list wins; a step without a view is left out',X.length===2&&X[0].labels.join()==='A,B'&&X[1].labels.length===0&&X[1].key==='X.L1:s1:2');
+    try{SC.drill=null;SC.lec=lvView(X[0]);ROUTE=parseHash('#scene=sc-X');t('lecture view: locked and day hidden until the reveal',lvLock()&&lvMask()&&lvMute()&&gnHere().day===null);
+      SC.lec.rev=true;t('lecture view: the reveal frees both, the labels stay as listed',!lvLock()&&!lvMask()&&!lvMute()&&SC.lec.labels.join()==='A,B');
+      SC.lec.rev=false;ROUTE=parseHash('#scene=sc-Y');t('lecture view: another scene is never held',!lvLock()&&!lvMask()&&!lvNow());
+      ROUTE=parseHash('#scene=sc-X');SC.drill={};t('lecture view: a drill is never held by it',!lvLock()&&!lvNow());}finally{SC.lec=kl;SC.drill=kd;ROUTE=kr;} }
   // GAN graph-aware navigation: which structures a layer or label stands for, when jumps are allowed, safe rows, days in the card's own words
   { const kd=GI.d,kr=ROUTE,ko=GN.open,st=(name,days)=>({name,teach:[{card:'E05.02.01',facts:['f1']}],cards:[],scenes:[{id:'sc-X',days}],episodes:[],boards:[],differs:[],sources:[]});try{
       GI.d={structures:{'st.gut':st('Gut',[20,25]),'st.cloaca':st('Cloaca',[24,30])},scenes:{'sc-X':{layers:{a:['st.gut','st.cloaca']},labels:[{layer:'a',text:'Gut tube',ids:['st.gut']},{layer:'a',text:'Cloaca',ids:['st.cloaca']}]}},

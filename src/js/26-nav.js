@@ -85,7 +85,7 @@ function gnHere(){const r=ROUTE,B=MAPD.byId,h={ch:null,idea:'',day:null,id:r.id|
   else if(r.name==='scene'){const s=SC.idx&&SC.idx.scenes.find(x=>x.id===r.id);h.ch=(r.id||'').slice(3,6);h.idea=s?s.title:'';h.day=vis(r.id);}
   else if(r.name==='board'){h.ch=r.ch;h.id=r.ch+(r.stop?'.B.s'+r.stop:'.B');h.idea=(bdStops(r.ch).find(x=>x.id===h.id)||{title:STR.bd.title}).title;}
   else if(r.name==='ep'){h.ch=CONFIG.player.chapter[r.id]||null;const p=PL.play,k=p&&PL.media?plIdeaAt(p,PL.media.currentTime):-1;h.idea=p?(k>=0?p.ideas[k].title:p.title):'';}
-  if(!gnMay())h.day=null;   // the day may be the question, now or in the next one
+  if(!gnMay()||lvNow())h.day=null;   // the day may be the question, now or in the next one
   if(h.day!=null&&!isFinite(h.day))h.day=null;return h;}
 function gnPillHtml(){const h=gnHere(),d=h.day!=null?STR.gn.day(fmtDay(h.day)):'',full=[h.ch&&STR.ls.chShort(h.ch),h.idea,d,h.id].filter(Boolean);
   return `<button type="button" class="gn-pill" id="gnPill" data-gn="trail" aria-haspopup="dialog" aria-label="${esc(STR.gn.pill+': '+full.join(', '))}">${h.ch?`<b>${esc(STR.ls.chShort(h.ch))}</b>`:''}<span class="gn-pi">${esc(h.idea)}</span>${d?`<span class="gn-pd">${esc(d)}</span>`:''}<span class="gn-pid mono">${esc(h.id)}</span></button>`;}
@@ -171,7 +171,7 @@ function gnTipFit(){const t=$('#gnTip'),st=t&&$v('#vwStage');if(!st)return;
   for(let i=+(t.dataset.try||0);i<GN_TIP_TRY.length;i++){const [k,m]=GN_TIP_TRY[i];t.dataset.try=i;if(t.textContent!==STR.gn[k])t.textContent=STR.gn[k];t.style.marginLeft=m;if(gnTipPut(t,st)){t.dataset.on=t.dataset.on||Date.now();return;}}
   if(!t.dataset.on&&!GN.tipGone)vzSay(STR.gn.tip);   // no room on the picture, but a screen reader still says it, once
   t.remove();GN.tipGone=true;if(!(Date.now()-t.dataset.on>2000)){state.settings.tapTip=0;stSave();}dlog('nav','tip','no room, next scene');}
-function gnTip(){giLoad();if(state.settings.tapTip||pkLocked()||ROUTE.name!=='scene'||ROUTE.cam)return;setTimeout(()=>{const st=ROUTE.name==='scene'&&!GN.open&&$v('#vwStage');if(!st||state.settings.tapTip||pkLocked()||$('#gnTip'))return;state.settings.tapTip=1;stSave();
+function gnTip(){giLoad();if(state.settings.tapTip||pkLocked()||ROUTE.name!=='scene'||ROUTE.cam||SC.lec)return;setTimeout(()=>{const st=ROUTE.name==='scene'&&!GN.open&&$v('#vwStage');if(!st||state.settings.tapTip||pkLocked()||$('#gnTip'))return;state.settings.tapTip=1;stSave();
   const t=document.createElement('p');t.id='gnTip';t.className='gn-tip';t.setAttribute('role','status');st.appendChild(t);t.textContent=STR.gn.tip;
   gnTipFit();scOverlay();setTimeout(()=>{t.remove();if($v('#vwStage'))scOverlay();},CONFIG.nav2.tipShowMs);},CONFIG.nav2.tipMs);}
 /* what lies under a point of the stage: a drawn label first (it sits on top), else the part of the model */
@@ -183,11 +183,11 @@ function gnDbg(ids){if(!dbgOn('structures'))return;const n=ids.reduce((a,i)=>{co
 /* one short, still tap with one finger; a second tap, a second finger or a drag = zoom, pinch, turn — never a jump */
 const GN_TAP={p:null,t:0,n:0};   // n: a later press or another page cancels a tap that waits for the index
 function gnTapOff(){clearTimeout(GN_TAP.t);GN_TAP.t=0;GN_TAP.n++;}
-function gnTapGo(p){GN_TAP.t=0;if(GN.open||pkLocked()||SC.drill||!gnMay()||!scCur())return;const L=gnAt(p.x,p.y);dlog('nav','tap',L.join()||'no structure');gnDbg(L);gnOpenIds(L,$('#vwStage'));}
+function gnTapGo(p){GN_TAP.t=0;if(GN.open||pkLocked()||lvMute()||SC.drill||!gnMay()||!scCur())return;const L=gnAt(p.x,p.y);dlog('nav','tap',L.join()||'no structure');gnDbg(L);gnOpenIds(L,$('#vwStage'));}
 document.addEventListener('pointerdown',e=>{gnTapOff();GN_TAP.p=e.target===SC.canvas&&e.button===0&&e.isPrimary?{x:e.clientX,y:e.clientY,t:e.timeStamp}:null;},true);
 document.addEventListener('pointercancel',()=>{GN_TAP.p=null;gnTapOff();},true);
 document.addEventListener('dblclick',gnTapOff,true);
-document.addEventListener('pointerup',e=>{const p=GN_TAP.p,N=CONFIG.nav2;GN_TAP.p=null;if(!p||SC.drill||!gnMay()||Math.hypot(e.clientX-p.x,e.clientY-p.y)>N.tapPx||e.timeStamp-p.t>N.tapMs)return;
+document.addEventListener('pointerup',e=>{const p=GN_TAP.p,N=CONFIG.nav2;GN_TAP.p=null;if(!p||lvMute()||SC.drill||!gnMay()||Math.hypot(e.clientX-p.x,e.clientY-p.y)>N.tapPx||e.timeStamp-p.t>N.tapMs)return;
   const twice=GN_TAP.up&&e.timeStamp-GN_TAP.up<N.dblMs;GN_TAP.up=e.timeStamp;if(twice)return;const n=GN_TAP.n,r=ROUTE;GN_TAP.t=setTimeout(()=>{if(r!==ROUTE)return;if(GI.d)gnTapGo(p);else giLoad().then(d=>{if(n!==GN_TAP.n||r!==ROUTE)return;if(d)gnTapGo(p);else toast(STR.gn.ixFail);});},N.dblMs);},true);
 
 /* ---------- the player: the parts named in the idea on screen (the player stops first; back = the same second) ---------- */

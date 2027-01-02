@@ -29,7 +29,7 @@ function posRestore(){if(posStop)posStop();const k=HIST.pos[HIST.n];if(!k||k.raw
     if(off){scrollTo({top:k.y,behavior:'instant'});ok=0;}tall=Math.abs(scrollY-k.y)>1?0:h;if(off);else if(late())ok=0;else if(++ok>C.settleFrames){stop();return;}
     requestAnimationFrame(step);})();
   dlog('nav','back to',pkRedact(k.raw),'y',k.y);return true;}
-/* GAN (owner, 26 Dec 2026, for Lecture Studio): a whole 3D view in a scene address — docs/scene-spec.md "Saved view". Pure (91-tests). cam = {az, el, cut:{on,axis,at,slab_mm?}, hide:[layer], show:[layer], see:{layer:opacity}, zoom?, at?:[x,y,z]};
+/* GAN (owner, 26 Dec 2026, for Lecture Studio): a whole 3D view in a scene address — docs/scene-spec.md "Saved view". Pure (91-tests). cam = {az, el, cut:{on,axis,at,slab_mm?}, hide:[layer], show:[layer], see:{layer:opacity}, zoom?, at?:[x,y,z], labels?:[slug]} (LEC1a: [] = no labels; a lecture's lock never stands here);
    a part that is missing or broken is left out, and the scene's own start is used for it. EDIT: limits here = the engine's (14-scene3d.mjs view, setOpacity) and card-check's slab_mm */
 const camN=(s,a,b)=>{const n=s==null||String(s).trim()===''?NaN:+s;return isFinite(n)&&n>=a&&n<=b?n:null;},camR=(n,d)=>String(+(+n).toFixed(d)),camId=s=>/^[a-z][a-z0-9-]{0,39}$/i.test(s);
 function camParse(p){const c={},az=camN(p.get('az'),-3600,3600),el=camN(p.get('el'),-89,89),z=camN(p.get('zoom'),0.35,10);
@@ -39,13 +39,15 @@ function camParse(p){const c={},az=camN(p.get('az'),-3600,3600),el=camN(p.get('e
   for(const w of ['hide','show']){const l=(p.get(w)||'').split(',').filter(camId);if(l.length)c[w]=l;}
   const see={};(p.get('see')||'').split(',').forEach(s=>{const [i,o]=s.split(':'),v=camN(o,0.05,1);if(camId(i)&&v!=null)see[i]=v;});if(Object.keys(see).length)c.see=see;
   if(z!=null)c.zoom=z;const t=(p.get('at')||'').split(',').map(x=>camN(x,-50,50));if(t.length===3&&t.every(x=>x!=null))c.at=t;
+  const lb=p.get('labels');if(lb==='none')c.labels=[];else if(lb){const l=lb.split(',').filter(s=>/^[a-z0-9][a-z0-9-]{0,39}$/i.test(s));if(l.length)c.labels=l;}
   return Object.keys(c).length?c:null;}
+const camSlug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);   // a label's text in an address
 const camAz=a=>{const m=((a%360)+360)%360;return m>180?m-360:m;};
 function camStr(c){if(!c)return '';const k=c.cut,L=l=>l&&l.length?l.join(','):'';
   return (c.az!=null&&c.el!=null?`&az=${camR(camAz(c.az),1)}&el=${camR(c.el,1)}`:'')
     +(k?`&cut=${k.on?'':'off'}${k.axis?`${k.on?'':','}${k.axis},${camR(k.at||0,2)}${k.slab_mm?','+camR(k.slab_mm,3):''}`:''}`:'')
     +(L(c.hide)?'&hide='+L(c.hide):'')+(L(c.show)?'&show='+L(c.show):'')+(c.see&&Object.keys(c.see).length?'&see='+Object.entries(c.see).map(([i,o])=>i+':'+camR(o,2)).join(','):'')
-    +(c.zoom!=null?'&zoom='+camR(c.zoom,2):'')+(c.at?'&at='+c.at.map(x=>camR(x,3)).join(','):'');}
+    +(c.zoom!=null?'&zoom='+camR(c.zoom,2):'')+(c.at?'&at='+c.at.map(x=>camR(x,3)).join(','):'')+(c.labels?'&labels='+(c.labels.map(camSlug).join(',')||'none'):'');}
 function parseHash(h){h=(h||'').replace(/^#/,'');if(!h)return {name:CONFIG.home,raw:''};
   let p;try{p=new URLSearchParams(h.replace(/^([a-z]+)$/,'$1='));}catch(_){return {name:CONFIG.home,raw:h,unknown:true};}   // URLSearchParams decodes; a bad escape never throws past here
   const name=[...p.keys()][0]||CONFIG.home,r={name,raw:h};
@@ -138,7 +140,7 @@ function routeChanged(){posKeep();const prev=ROUTE,n0=HIST.n;ROUTE=parseHash(loc
   if(state&&!['settings','colours','studio','calib','progress','step','pack','packs'].includes(ROUTE.name)){state.last.route=hashOf({...ROUTE,facts:null,pk:null});stSave();}   // G-Eng SR2: a one-visit view is never kept
   /* GAN: a step that only opens or closes a sheet over the same page never redraws the page under it */
   const back=HIST.n<n0,sh=typeof gnSync==='function';
-  if(sh&&prev&&prev.raw===ROUTE.raw&&HIST.n!==n0&&gnSync(history.state))return;
+  if(sh&&prev&&prev.raw===ROUTE.raw&&HIST.n!==n0&&gnSync(history.state)){lvStay();return;}
   if(!back)for(const k of Object.keys(HIST.pos))if(+k>=HIST.n)delete HIST.pos[k];   // a new step drops the places ahead of it
   if(sh&&GN.open)gnHide(true);   // a jump out of a sheet: it closes first, so the new page takes the focus
   render(prev||{});if(back)posRestore();if(sh)gnSync(history.state);}

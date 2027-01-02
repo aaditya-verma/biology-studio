@@ -8,11 +8,17 @@
    `day`, numbered pins for `label`, turn buttons; SC.drill holds it (set by 18-learn.js). Context loss: a message + Restart 3D (V1 note).
    V3 trace (D-075): SC.drill.trace = the tracer id → the engine draws the marked cell; the drill keeps a day row (◀ slider ▶ Play) over the path's
    days (SC.drill.d0…d1, steps = its key days; reduced motion = key to key); the cell keeps its label; its disclaimer goes first in the notes (B2).
+   LEC1a (docs/scene-spec.md §8b "In a lecture file"): SC.lec = the lecture's saved view on screen (set by 29-lecture.js, memory only, never in the address). lvNow() = it, lvLock() = day, Play, cut,
+   layers and labels are held until the reveal, lvMask() = the stamp hides the day until then. Its zoom is a ceiling (scFit0), its label list only takes labels away (scOverlay).
    EDIT: words in STR.vw; settings in CONFIG.viewer; scene data in content/<book>/scenes/. */
 'use strict';
 if(new URLSearchParams(location.search).has('still'))document.documentElement.classList.add('still');   // tools/stills: the stage alone
 const SC={idx:null,idxP:null,err:null,files:{},loaded:{},viewing:null,eng:null,engP:null,engErr:null,canvas:null,ro:null,st:{},tab:'layers',labels:true,
   playing:0,lbl:[],blocked:[],ptr:new Map(),hover:null,meas:null,ready:false,drill:null,pinFocus:-1};
+
+/* LEC1a: the saved lecture view this stage shows, or null. Everything below asks these four; the view itself is opened, revealed and closed in 29-lecture.js */
+const lvNow=()=>{const L=SC.lec;return L&&!SC.drill&&ROUTE.name==='scene'&&ROUTE.id===L.scene?L:null;},lvLock=()=>{const L=lvNow();return !!(L&&L.lock&&!L.rev);},lvMask=()=>{const L=lvNow();return !!(L&&L.mask&&!L.rev);},
+  lvMute=()=>{const L=lvNow();return !!L&&(lvLock()||!L.labels.length);};   // no name by hover or tap either: a view without labels names nothing
 
 /* ---------- data ---------- */
 function scIndexLoad(){if(!SC.idxP)SC.idxP=fetch(CONFIG.viewer.scenesUrl+'index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
@@ -34,8 +40,8 @@ SCREENS.scene=function(v){
   if(!S){v.innerHTML=`<p class="mut" role="status">${esc(STR.vw.loading)}</p>`;
     scFile(id).then(()=>{if(ROUTE.name==='scene'&&ROUTE.id===id)render();})
       .catch(e=>{if(ROUTE.name==='scene'&&ROUTE.id===id){view().innerHTML=`<div class="card"><h1>${esc(STR.vw.title)}</h1><p>${esc(e.message)}</p><button type="button" class="btn" data-go="scene">${esc(STR.vw.all)}</button></div>`;}});return;}
-  if(SC.viewing&&SC.viewing!==id)scStop();SC.viewing=id;
-  v.innerHTML=`<div class="vw-dk">${dPane('scenes','scenes',STR.dk.scenes,dScenes(),'dl-only vw-sc')}<div id="vwHost"></div></div>`;   // DL2 (D-140): scenes │ stage │ controls from 1920 px
+  if(SC.viewing&&SC.viewing!==id)scStop();SC.viewing=id;lvMount(S);
+  v.innerHTML=`<div class="vw-dk">${dPane('scenes','scenes',STR.dk.scenes,dScenes(),'dl-only vw-sc')}${lvNow()?lvFrame():'<div id="vwHost"></div>'}</div>`;   // DL2 (D-140): scenes │ stage │ controls from 1920 px
   scViewer($('#vwHost'),S);gnTip();
 };
 SCREENS.day=function(){scIndexLoad().then(()=>{const d=+ROUTE.day,s=SC.idx&&SC.idx.scenes.find(x=>d>=x.days[0]&&d<=x.days[1]);
@@ -48,7 +54,7 @@ function scList(v){
      Card ids moved into the scene's own About section (13-viewer.js ~line 101) — no longer repeated here. */
   v.innerHTML=`<h1>${esc(STR.vw.listTitle)}</h1><p class="mut" style="max-width:var(--measure)">${esc(STR.vw.listLead)}</p>
   <div class="vw-list" data-pane="scenes" data-rove="list">${SC.idx.scenes.map(s=>`<div class="row"><button type="button" class="lrow ln-rowc" data-ri data-go="scene=${esc(s.id)}">
-    <span class="ln-rt"><span class="nm">${esc(s.title)}</span><span class="d-only sm mut">${esc(s.summary||'')}</span><span class="id">${esc(STR.vw.daysRange(s.days))} · ${esc(STR.vw.cardsN(s.cards.length))}</span></span>${icon('fwd',18)}</button>${editBtn('scene',s.id,CONFIG.viewer.scenesUrl+s.id+'.json')}</div>`).join('')}</div>`;
+    <span class="ln-rt"><span class="nm">${esc(s.title)}</span><span class="d-only sm mut">${esc(s.summary||'')}</span><span class="id">${esc(STR.vw.daysRange(s.days))} · ${esc(STR.vw.cardsN(s.cards.length))}</span></span>${icon('fwd',18)}</button>${editBtn('scene',s.id,CONFIG.viewer.scenesUrl+s.id+'.json')}</div>`).join('')}</div>${lvList()}`;
 }
 
 /* ---------- the viewer ---------- */
@@ -57,19 +63,20 @@ function scList(v){
 /* GAN: a whole view in the address (05-router.js camParse/camStr). scCamSt = the scene state it stands for; scCamNow = the view on screen; both pure on their inputs (91-tests).
    It is set once when its link opens (or the page reloads): turning the phone or coming Back keeps what the reader did since */
 function scCamSt(S,c){const on=Object.fromEntries(S.layers.map(l=>[l.id,l.on!==false])),has=i=>Object.hasOwn(on,i);(c.hide||[]).filter(has).forEach(i=>{on[i]=false;});(c.show||[]).filter(has).forEach(i=>{on[i]=true;});
-  return {az:c.az??S.camera.azimuth_deg,el:c.el??S.camera.elevation_deg,zoom:c.zoom,zoomed:c.zoom!=null,tgt:c.at,cut:{...S.cut,...(c.cut||{})},layersOn:on,opac:Object.fromEntries(Object.entries(c.see||{}).filter(([i])=>has(i))),focus:null};}
+  const know=new Set((S.labels||[]).map(l=>camSlug(l.text))),ask=c.labels&&c.labels.map(camSlug),lbl=ask&&(ask.length?ask.filter(x=>know.has(x)):ask);   // unknown label texts are ignored
+  return {lbl:lbl&&(lbl.length||!ask.length)?lbl:undefined,az:c.az??S.camera.azimuth_deg,el:c.el??S.camera.elevation_deg,zoom:c.zoom,zoomed:c.zoom!=null,tgt:c.at,cut:{...S.cut,...(c.cut||{})},layersOn:on,opac:Object.fromEntries(Object.entries(c.see||{}).filter(([i])=>has(i))),focus:null};}
 function scCamNow(S,s,zoomed){const D=Object.fromEntries(S.layers.map(l=>[l.id,l])),off=i=>s.layersOn[i]===false,c={az:s.az,el:s.el};
   if(!scLofty(S)&&s.cut&&s.cut.axis){c.cut={on:!!s.cut.on,axis:s.cut.axis,at:s.cut.at||0};if(s.cut.slab_mm&&s.cut.axis==='x')c.cut.slab_mm=s.cut.slab_mm;}
   c.hide=S.layers.filter(l=>!l.drill&&off(l.id)).map(l=>l.id);c.show=S.layers.filter(l=>l.on===false&&!off(l.id)).map(l=>l.id);c.see=Object.fromEntries(Object.entries(s.opac||{}).filter(([i])=>D[i]));
   if(zoomed){c.zoom=s.zoom;if(s.tgt&&s.tgt.some(x=>Math.abs(x)>1e-3))c.at=s.tgt.slice();}return c;}
 /* a link's angle, cut and layers belong to its own page: a card's Try it or a day-only address starts from the scene's own view (G-Eng); Back gives the reader's view of the link back */
-function scCamAway(S,st){if(!st.cam)return;SC.camKeep={id:S.id,st:{...st}};for(const k of ['cam','camFit','az','el','zoom','zoomed','tgt','cut','layersOn','opac','focus'])delete st[k];SC.cur=null;}
+function scCamAway(S,st){if(!st.cam)return;SC.camKeep={id:S.id,st:{...st}};for(const k of ['cam','camFit','az','el','zoom','zoomed','tgt','cut','layersOn','opac','focus','lbl'])delete st[k];SC.cur=null;}
 function scCamOpen(S,st){const c=ROUTE.name==='scene'&&ROUTE.id===S.id?ROUTE.cam:null,k=c?camStr(c):'',go=HIST.fresh,K=SC.camKeep;if(ROUTE.name==='scene')HIST.fresh=false;if(!c){scCamAway(S,st);return;}if(st.cam===k&&!go)return;
   if(!go&&K&&K.id===S.id&&K.st.cam===k){Object.assign(st,K.st,{day:st.day});SC.cur=null;return;}
   if(st.cam&&st.cam!==k)SC.camKeep={id:S.id,st:{...st}};Object.assign(st,scCamSt(S,c),{cam:k,camFit:true});SC.cur=null;dlog('viewer','saved view',k);}
-const scCamHash=()=>{const S=scCur();if(!S||!SC.eng)return '';const st=SC.st[S.id];return hashOf({name:'scene',id:S.id,day:st.day,cam:scCamNow(S,SC.eng.state(),!!st.zoomed)});};
+const scCamHash=()=>{const S=scCur();if(!S||!SC.eng)return '';const st=SC.st[S.id];return hashOf({name:'scene',id:S.id,day:st.day,cam:{...scCamNow(S,SC.eng.state(),!!st.zoomed),...(st.lbl?{labels:st.lbl}:{})}});};
 function scViewer(v,S,o={}){
-  const st=SC.st[S.id]||(SC.st[S.id]={});if(!o.inline&&!o.drill)scCamOpen(S,st);else scCamAway(S,st);
+  const st=SC.st[S.id]||(SC.st[S.id]={});if(!o.inline&&!o.drill){if(!lvNow())scCamOpen(S,st);}else scCamAway(S,st);
   if(ROUTE.day!=null&&isFinite(+ROUTE.day))st.day=+ROUTE.day;
   if(st.day==null)st.day=S.start_day??S.days[0].day;
   const K=S.days,d0=K[0].day,d1=K[K.length-1].day,lay=S.layers;
@@ -110,8 +117,8 @@ function scViewer(v,S,o={}){
       <textarea id="vwMeasOut" readonly aria-label="${esc(STR.vw.measOut)}" rows="8"></textarea><div class="row"><button type="button" class="btn" data-vw="mcopy">${esc(STR.copy)}</button><span class="sm mut" id="vwMeasMsg" role="status"></span></div></div>`:''}</div>`;
   const dayRow=`<div class="vw-day" role="group" aria-label="${esc(STR.vw.dayGroup)}">${tr?`<span class="vw-dl xs" aria-hidden="true">${esc(STR.vw.day)}</span>`:''}
       <button type="button" class="btn icon" data-vw="dprev" aria-label="${esc(tr?STR.vw.trPrev:STR.vw.dayPrev)}" title="${esc(tr?STR.vw.trPrev:STR.vw.dayPrev)} ( [ )">${icon('back',20)}</button>
-      <div class="vw-range"><label class="vw-rl"><span class="sr">${esc(STR.vw.day)}</span><input type="range" id="vwDay" min="${R0}" max="${R1}" step="0.1" value="${st.day}"></label>
-      ${tr?'':`<div class="vw-keys" aria-hidden="true">${K.map(k=>{const q=(k.day-d0)/((d1-d0)||1);return `<span data-d="${k.day}" style="--p:${q.toFixed(4)}">${esc(STR.vw.dayShort(k.day))}</span>`;}).join('')}</div>`}</div>
+      <div class="vw-range"><label class="vw-rl"><span class="sr">${esc(STR.vw.day)}</span><input type="range" id="vwDay" min="${R0}" max="${R1}" step="0.1" value="${lvMask()?R0:st.day}"></label>
+      ${tr||lvMask()?'':`<div class="vw-keys" aria-hidden="true">${K.map(k=>{const q=(k.day-d0)/((d1-d0)||1);return `<span data-d="${k.day}" style="--p:${q.toFixed(4)}">${esc(STR.vw.dayShort(k.day))}</span>`;}).join('')}</div>`}</div>
       <button type="button" class="btn icon" data-vw="dnext" aria-label="${esc(tr?STR.vw.trNext:STR.vw.dayNext)}" title="${esc(tr?STR.vw.trNext:STR.vw.dayNext)} ( ] )">${icon('fwd',20)}</button>
       <button type="button" class="btn icon" data-vw="play" id="vwPlay" aria-label="${esc(STR.vw.play)}" title="${esc(STR.vw.play)} (Space)">${icon('play',20)}</button>
     </div>`;
@@ -142,7 +149,7 @@ function scViewer(v,S,o={}){
     ${o.drill?'':o.inline?`<div class="row vw-inl-act">${tight?'':fullB}<span class="xs mut">${esc(DEV.input==='in-mouse'?STR.vw.hintMouse:STR.vw.hintTouch)}</span></div>`:sheetBody}
     <p class="sr" id="vwLblList"></p>
   </section>${o.inline&&!o.drill?`<section class="vw-sheet" id="vwSheet" aria-label="${esc(STR.vw.sheet)}">${sheetHead}${sheetBody}</section>`:''}</div>`;
-  scLaySync(S);scDockFit();scMount(S,st);
+  scLaySync(S);if(lvNow()){lvFit();lvSync();}scDockFit();scMount(S,st);
 }
 
 /* ---------- FVC (D-168): the floating dock, its layer chips and the settings sheet ---------- */
@@ -160,7 +167,7 @@ function scChips(S,d){const L=S.layers.filter(l=>!l.drill),row=l=>({id:l.id,text
 function scChipRow(S,swc){return SC.chips.length?`<div class="vw-chips" role="group" aria-label="${esc(STR.vw.chips)}" data-rove="list">${SC.drill?`<button type="button" class="vw-chip vw-seem" data-ri data-vw="seem" data-fk="chip-seem" aria-pressed="${!!SC.seem}" title="${esc(STR.vw.chipModeHint)}"><span aria-hidden="true">◐</span>${esc(STR.vw.chipMode)}</button>`:''}${SC.chips.map(c=>{const l=S.layers.find(x=>x.id===c.id);
     return `<button type="button" class="vw-chip" data-ri data-vw="chip" data-l="${esc(c.id)}"${c.guide?' data-guide':''} data-fk="chip-${esc(c.id)}" aria-pressed="true"${c.guide?'':` aria-describedby="vwChipH" aria-keyshortcuts="S" title="${esc(STR.vw.chipHint)}"`}>${c.pin?`<i class="vw-cn" aria-hidden="true">${c.pin}</i>`:`<i class="sw ${swc(l)}" aria-hidden="true"></i>`}<span class="nm${c.pin&&!SC.drill.labels?' sr':''}">${esc(c.text)}</span><span class="sr vw-cs"></span></button>`;}).join('')}</div><span class="sr" id="vwChipH">${esc(STR.vw.chipHint)}</span>`:'';}
 /* the sheet: open or closed, kept for the session (3D tab); a laptop opens with it, every other screen starts with the scene alone */
-function scOpen(){const h=document.documentElement.classList;return SC.mode==='try'?!!SC.openTry:SC.open==null?DEV.cls==='dev-d'&&!h.contains('big-text')&&!h.contains('d-wrap'):SC.open;}
+function scOpen(){const h=document.documentElement.classList;if(SC.mode==='explore'&&lvNow())return !!SC.lec.sheet&&!lvLock();return SC.mode==='try'?!!SC.openTry:SC.open==null?DEV.cls==='dev-d'&&!h.contains('big-text')&&!h.contains('d-wrap'):SC.open;}
 function scDockFolded(){if(SC.dockFold==null)try{SC.dockFold=localStorage.getItem(CONFIG.keys.vwDock)==='1';}catch(_){SC.dockFold=false;}return SC.dockFold;}   // per device, never in state (A1); read once, so it also works where storage is blocked (G-Eng)
 function scDockFold(on){SC.dockFold=on;try{localStorage.setItem(CONFIG.keys.vwDock,on?'1':'0');}catch(_){}
   const vw=$('#vw'),b=vw&&vw.querySelector('[data-vw=dfold]');if(!b)return;vw.classList.toggle('ctl-fold',on);const t=STR.vw.dockFold(on);b.setAttribute('aria-label',t);b.title=t;scDockFit();scRefit();}
@@ -175,7 +182,7 @@ function scDockFit(){const st=$('#vwStage'),c=$('#vwCtl');if(!st||!c)return;scBa
 /* the free room changed (dock folded, sheet moved): frame the model again unless the learner moved it. Two frames: the canvas takes its new size in between */
 function scRefit(){const S0=scCur(),had=!!(S0&&SC.fit&&$('#vwStage')&&SC.fit[scFitKey(S0)]);const go=late=>{const S=scCur(),st=$('#vwStage');if(!S||!SC.eng||!SC.ready||!st)return;if(late&&!had&&SC.fit&&scFitOk(S))delete SC.fit[scFitKey(S)];const r=st.getBoundingClientRect();if(r.width&&r.height)SC.eng.resize(r.width,r.height);if(scFitOk(S))scFit(S);if(SC.eng.atHome&&!SC.eng.atHome())vzKeep();scGizFit();scOverlay();};go(false);requestAnimationFrame(()=>requestAnimationFrame(()=>go(true)));}   // a size seen for the first time is measured again once its notes, chips and compass have settled
 /* press and hold a chip = see-through; the same by right-click, the menu key or S (keyboard). Settings has full switches for every state. */
-function scChipSee(b){const S=scCur();if(!S||!SC.eng||SC.meas||b.hasAttribute('data-guide'))return;const id=b.dataset.l;scLayDo(S,'see',id);const lv=scLv(S,SC.st[S.id],id);vzSay(STR.vw.chipSay(scChipName(S,id),lv==='see'));dlog('dock','hold',id,lv);}
+function scChipSee(b){const S=scCur();if(!S||!SC.eng||SC.meas||lvLock()||b.hasAttribute('data-guide'))return;const id=b.dataset.l;scLayDo(S,'see',id);const lv=scLv(S,SC.st[S.id],id);vzSay(STR.vw.chipSay(scChipName(S,id),lv==='see'));dlog('dock','hold',id,lv);}
 const scChipName=(S,id)=>{const c=SC.chips.find(x=>x.id===id);return c?c.text:(S.layers.find(l=>l.id===id)||{}).label||id;};   // in a Check the chip's own words, never the layer's name
 document.addEventListener('pointerdown',e=>{SC.held=null;const b=e.target.closest&&e.target.closest('[data-vw=chip]');clearTimeout(SC.holdT);SC.press=null;if(!b||e.button||e.ctrlKey)return;
   SC.press={b,x:e.clientX,y:e.clientY};SC.holdT=setTimeout(()=>{SC.press=null;SC.held=b;scChipSee(b);},CONFIG.viewer.dock.holdMs);});
@@ -248,7 +255,7 @@ function scFoldH(){const vw=$('#vw'),pn=$('#vwSheet');if(!vw||!pn)return;const s
   vw.classList.remove('vw-all');const sb=$('#vwSheetB');if(open&&sb){const tb=sb.querySelector('.vw-tabs'),chrome=sb.offsetTop+(tb?tb.offsetHeight+18:0);vw.classList.toggle('vw-all',pn.offsetHeight-chrome<K.sheetBody*parseFloat(getComputedStyle(document.documentElement).fontSize)/16);}
   {const z=pn.querySelector('[data-vw=ssize]'),big=SC.sheetH!=null&&SC.sheetH>=box*K.sheetMax-1;if(z&&(z.dataset.big==='1')!==big){z.dataset.big=big?'1':'0';z.title=STR.vw.sheetSize(big);z.setAttribute('aria-label',STR.vw.sheetSize(big));}}
   scDockFit();dlog('look','viewer box',box,'sheet',open?vw.style.getPropertyValue('--sheet-h'):'closed',vw.classList.contains('vw-all')?'(whole sheet scrolls)':'');$$('#vw [data-cue]').forEach(cueOne);cueSoon();}   // the sheet's height just changed: its More cue is worked out again
-function scSheet(open){const vw=$('#vw');if(SC.mode==='try')SC.openTry=open;else SC.open=open;if(!vw||!$('#vwSheet'))return;const sh=$('#vwSheet');
+function scSheet(open){const vw=$('#vw');if(SC.mode==='try')SC.openTry=open;else if(lvNow())SC.lec.sheet=open;else SC.open=open;if(!vw||!$('#vwSheet'))return;const sh=$('#vwSheet');
   if(!open&&sh.contains(document.activeElement)){const b=vw.querySelector('[data-vw=sheet]');scSheetSync();(b&&b.getClientRects().length?b:$('#vwStage')).focus({preventScroll:true});}   // a closed sheet never keeps focus (2.4.3)
   SC.sheetH=null;scSheetSync();scFoldH();if(open&&SC.mode==='try'&&scSheetCls())$('#vwStage').scrollIntoView({block:'start',behavior:'instant'});scRefit();cueSoon();setTimeout(vwKeysFit,0);dlog('dock','sheet',open?'open':'closed',SC.mode);}
 /* TBF (D-113 (1), T17): the page always shows the saved state — class + button — so a turn (or any re-measure) can never bring a closed sheet back */
@@ -260,7 +267,7 @@ function scGizFit(){const g=$('#vwGiz'),st=$('#vwStage');if(!g||g.hidden||!st||S
   const hits=()=>{const r=g.getBoundingClientRect();return ['#vwStamp','#vwDisc','#vwCtl .vw-bar','#vwCtl .vw-chips'].some(s=>{const e=$(s),q=e&&e.getBoundingClientRect();return q&&q.width&&r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top;});};
   g.classList.remove('s','off');if(hits()){g.classList.add('s');if(hits())g.classList.add('off');}}
 function scSheetFocus(){const sb=$('#vwSheet'),bt=$('#vw [data-vw=sheet]');if(!scOpen()&&sb&&bt&&sb.contains(document.activeElement)&&!document.activeElement.getClientRects().length)bt.focus({preventScroll:true});}
-function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace),D=p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;return SC.drill&&SC.drill.mask?D.filter(x=>!/\bdays? \d/i.test(x)):D;}   // while the day is the question, a note that names a day waits until it is answered
+function scDiscs(S){const t=scTr(),p=t&&S.parts.find(x=>x.kind==='tracer'&&x.id===t.trace),D=p&&p.disclaimer?[p.disclaimer,...S.disclaimers]:S.disclaimers;return SC.drill&&SC.drill.mask||lvMask()?D.filter(x=>!/\bdays? \d/i.test(x)):D;}   // while the day is the question, a note that names a day waits until it is answered
 /* one engine + one canvas for the whole session; a re-render moves the canvas into the new stage (rotate keeps everything) */
 function scMount(S,st){
   const stage=$('#vwStage'),host=$('#vwCv');SC.ready=false;window.VW_READY=false;
@@ -308,20 +315,22 @@ function scZoom0(S){const f=scFitOf(S);return f?f.zoom:scStart(S).zoom;}
 function scShift0(S){const f=scFitOf(S);return f?f.shift:scStart(S).shift;}
 function scFit(S,fresh){const E=SC.eng;const t0=E&&E.setTarget?E.state().tgt:null;if(t0)E.setTarget(null);try{scFit0(S,fresh);}finally{if(t0)E.setTarget(t0);}}   // VPZ: the start framing is measured about the scene origin, whatever the learner moved
 function scFit0(S,fresh){const E=SC.eng,stage=$('#vwStage');if(!E||!E.outline||!stage)return;const key=scFitKey(S),F=CONFIG.viewer.fit,fit=SC.fit||(SC.fit={});{const ks=Object.keys(fit);if(ks.length>40)delete fit[ks[0]];}
-  if(fit[key]&&!(fresh&&Math.abs(fit[key].day-E.state().day)>1e-6)){E.setShift(fit[key].shift);E.view(null,null,fit[key].zoom);SC.fitNow={id:S.id,...fit[key]};return;}
+  if(fit[key]&&!(fresh&&Math.abs(fit[key].day-E.state().day)>1e-6)){E.setShift(fit[key].shift);E.view(null,null,fit[key].zoom);SC.fitNow={id:S.id,...fit[key]};if(SC.lec&&fit[key].endAt)SC.lec.endAt=fit[key].endAt;return;}
   {const r=stage.getBoundingClientRect(),q=E.size&&E.size();if(q&&r.width&&r.height&&(Math.abs(q[0]-r.width)>0.5||Math.abs(q[1]-r.height)>0.5)){dlog('viewer','late size',q.join('x'),'→',r.width+'x'+r.height);E.resize(r.width,r.height);}}   // a header or dock that wrapped just now: the canvas takes the new size before it is measured, else the framing of the old size is kept under the new key (CI: 1180x820 at 150 %)
-  const W=stage.clientWidth,H=stage.clientHeight,cf=scCamF(S),pc=cf&&ROUTE.cam&&ROUTE.cam.az!=null?ROUTE.cam:null,c=pc?{azimuth_deg:pc.az,elevation_deg:pc.el}:scHome(S),ss=scStart(S),was=E.state(),z0=ss.zoom,s0=ss.shift,box=()=>{const P=E.outline();if(!P||P.length<3)return null;const xs=P.map(p=>p.x),ys=P.map(p=>p.y);return {l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};};
+  const W=stage.clientWidth,H=stage.clientHeight,cf=scCamF(S),lv=cf?lvNow():null,pc=lv?lv.cam:cf&&ROUTE.cam&&ROUTE.cam.az!=null?ROUTE.cam:null,c=pc?{azimuth_deg:pc.az,elevation_deg:pc.el}:scHome(S),ss=scStart(S),was=E.state(),z0=ss.zoom,s0=ss.shift,box=()=>{const P=E.outline();if(!P||P.length<3)return null;const xs=P.map(p=>p.x),ys=P.map(p=>p.y);return {l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};};
   E.view(c.azimuth_deg,c.elevation_deg,z0);E.setShift(s0);   // measure at the scene's own start view, whatever the learner turned it to
   const b=box();if(!b||!W||!H){E.view(was.az,was.el,was.zoom);E.setShift(scShift0(S));return;}const fw=(b.r-b.l)/W,fh=(b.b-b.t)/H,goal=F.min*1.1;   // aim at 55 %: the audit's 50 % is a floor, not a target (sub-pixel borders)
   const sr=stage.getBoundingClientRect(),cor=['#vwGiz','#vwScale','#vwCtl .vw-bar','#vwCtl .vw-chips'].map(s=>$(s)).filter(el=>el&&el.offsetParent!==null).map(el=>el.getBoundingClientRect()).map(r=>({t:r.top-sr.top,b:r.bottom-sr.top})),low=r=>(r.t+r.b)/2>H/2,bot=Math.min(H-F.bottom,...cor.filter(low).map(r=>r.t-6));let top=Math.max(F.top,...cor.filter(r=>!low(r)).map(r=>r.b+6),...['#vwStamp','#vwDisc'].map(s=>$(s)).filter(el=>el&&el.offsetParent!==null).map(el=>el.getBoundingClientRect().bottom-sr.top+6));   // G-Art r1: the corner gizmo + scale bar bound the band too (the orientation cue is never under the model)   // the free band: below the stamp + notes line as drawn (gizmo + scale bar sit in the bottom corners)
   if(S.parts.some(p=>p.kind==='form')){const sp=$('#vwStamp'),dc=$('#vwDisc');if(sp&&dc&&dc.offsetParent!==null){const cs=getComputedStyle(sp),px=k=>parseFloat(cs[k])||0;top=Math.max(top,px('top')+px('paddingTop')+px('paddingBottom')+(S.days.some(q=>q.clock==='LMP')?2:1)*(px('lineHeight')||px('fontSize')*1.4)+6+dc.offsetHeight+6);}}   // V5e: on open the stamp is still empty, and birth adds a second line: the notes plate's lowest place counts, so it never covers the head
   const m=Math.max(fw,fh),kIn=Math.max(1,Math.min(goal/m,F.maxW/fw,F.maxH/fh,(W-16)/(b.r-b.l))),k=Math.max(Math.min(kIn,(bot-top)/(b.b-b.t)),cf?0:F.min*1.02/m);   // a saved view shows all of its model, even under the 50 % floor (200 % text on a phone)
-  let z=Math.min(F.maxZoom,z0*k);   // zoom in to ~55 %, never past the free band; zoom OUT only to fit the band (a 4-line notes plate at 200 % text, G-A11y r1 #2), never below the 50 % floor
+  const kL=lv?Math.min(lv.zoom/z0,(W-16)/(b.r-b.l),Math.max(40,bot-top)/(b.b-b.t)):0;   // LEC1a: a lecture's zoom is a ceiling; lvFill below finds the largest zoom up to it that shows the whole model
+  let z=Math.min(F.maxZoom,z0*(lv?kL:k));   // zoom in to ~55 %, never past the free band; zoom OUT only to fit the band (a 4-line notes plate at 200 % text, G-A11y r1 #2), never below the 50 % floor
   if(cf||scCutOff(S))z=Math.min(z,z0*(W/2-8)/Math.max(1,Math.abs(b.l-W/2),Math.abs(b.r-W/2)));   // the zoom is about the stage's middle: what lies far to one side must still fit
   E.view(null,null,z);const b2=box();let sh=s0;   // then move the model to the middle of the free band (orthographic: shift moves everything by shift × H)
   if(b2){const mid=(b2.t+b2.b)/2,want=(b2.b-b2.t)<=bot-top?(top+bot)/2:S.parts.some(p=>p.kind==='form')?Math.min(top,H-8-(b2.b-b2.t))+(b2.b-b2.t)/2:mid;   /* V5e: a tall body starts right under the notes line and may run down beside the gizmo: the head stays in view */sh=Math.max(-0.45,Math.min(0.45,s0+(want-mid)/H));E.setShift(sh);}
+  if(lv){const q=lvFill(stage,z,sh);if(q){z=q.zoom;sh=q.shift;E.setShift(sh);E.view(null,null,z);}}
   if(scInl()){const q=scFill(stage,z,sh);if(q){z=q.zoom;sh=q.shift;E.setShift(sh);E.view(null,null,z);}}
-  fit[key]={zoom:z,shift:sh,day:E.state().day};SC.fitNow={id:S.id,...fit[key]};E.view(was.az,was.el,z);
+  fit[key]={zoom:z,shift:sh,day:E.state().day,...(lv?{endAt:lv.endAt}:{})};SC.fitNow={id:S.id,...fit[key]};E.view(was.az,was.el,z);
   dlog('viewer','start framing',key,'zoom',z0.toFixed(2),'→',z.toFixed(2),'shift',s0.toFixed(2),'→',sh.toFixed(2),'model',Math.round(fw*100)+'%×'+Math.round(fh*100)+'%');}
 /* LAT (owner T24): Try it fills its panel. The corner notes (stamp, notes line, gizmo, scale bar) are boxes, not full-width bands, so the model may grow between them:
    the largest zoom whose outline clears every box and stays inside CONFIG.viewer.fill, nearest the middle. A model wider than its panel comes back inside it. Zoom scales about the stage's middle + shift (orthographic). */
@@ -372,9 +381,9 @@ function scCur(){const id=ROUTE.name==='scene'?ROUTE.id:scPage()?SC.inline:null;
 
 /* day: stamp, slider, address (replaceState: scrubbing never floods history) */
 function scDay(d,quiet){const S=scCur();if(!S)return;const K=S.days,tr=scTr();d=Math.max(tr?tr.d0:K[0].day,Math.min(tr?tr.d1:K[K.length-1].day,Math.round(d*10)/10));   // a trace keeps its path's days (V3)
-  SC.st[S.id].day=d;gnPillSoon();const sl=$('#vwDay');if(sl&&+sl.value!==d)sl.value=d;
+  SC.st[S.id].day=d;gnPillSoon();const sl=$('#vwDay');if(sl&&+sl.value!==d&&!lvMask())sl.value=d;
   const p=(SC.mod||{}).stampOf?SC.mod.stampOf(S,d):null,stp=$('#vwStamp');
-  if(SC.drill&&SC.drill.mask&&stp){const html=`<b>${esc(STR.vw.masked)}</b>`;if(stp.innerHTML!==html)stp.innerHTML=html;}   // day drill: the day is the question (D-054); scale bar stays
+  if((SC.drill&&SC.drill.mask||lvMask())&&stp){const m=STR.vw.masked,i=m.indexOf(' · '),html=lvMask()&&i>0?`<b>${esc(m.slice(0,i))}<span class="st-r">${esc(m.slice(i))}</span></b>`:`<b>${esc(m)}</b>`;if(stp.innerHTML!==html)stp.innerHTML=html;}   // day drill: the day is the question (D-054); scale bar stays
   else if(p&&stp){const dl=p.week?STR.vw.weekLong(p.day):STR.vw.dayLong(p.day),parts=[dl,p.stage||(p.blend?STR.vw.blend:''),p.size].filter(Boolean);   // V5a (D-125 b): a fetal key has no stage — Week n · CRL ≈ …
     const html=`<b>${esc(parts[0])}</b><span class="st-r"> · ${parts.slice(1).map(esc).join(' · ')}${p.mark==='≈'?' <span class="xs">'+esc(STR.approx)+'</span>':''}${p.lmp?'<br><span class="xs">'+esc(STR.vw.lmpLine(p.lmp))+'</span>':''}</span>`;
     if(stp.innerHTML!==html)stp.innerHTML=html;   // write only on change: the live region speaks once per real change (G-A11y)
@@ -385,21 +394,22 @@ function scDay(d,quiet){const S=scCur();if(!S)return;const K=S.days,tr=scTr();d=
   if(!quiet&&SC.eng)SC.eng.setDay(d);
   if(tr&&!quiet)dlog('viewer','trace',tr.trace,'day',d);   // V3 (I5)
   const now=parseHash(location.hash);if(now.name!=='scene'||now.id!==S.id)return;   // the user has moved on (Back, nav): never rewrite their entry (G-Eng)
+  if(lvNow()){const h='#scene='+S.id;ROUTE.raw=h.slice(1);if(location.hash!==h)history.replaceState(history.state,'',h);return;}   // LEC1a: a lecture view never travels in an address (a link must not freeze a viewer, and the day may be the question)
   ROUTE.day=d;const h='#scene='+S.id+'&day='+fmtDay(d)+camStr(ROUTE.cam)+(ROUTE.pk?'&pk='+ROUTE.pk:'');ROUTE.raw=h.slice(1);if(location.hash!==h)history.replaceState(history.state,'',h);
   if(state){state.last.route=h.slice(1).replace(/&pk=[^&]*/,'');clearTimeout(SC.saveT);SC.saveT=setTimeout(stSave,800);}
 }
 
 /* ---------- overlay: labels on structures (D8), stamp, scale bar, gizmo ---------- */
 function scLabelsDom(S){
-  const box=$('#vwLbls');if(!box)return;const items=[];
+  const box=$('#vwLbls');if(!box)return;const items=[],lv=lvNow();
   const tok=id=>{const l=S.layers.find(x=>x.id===id);return l?l.token:'guide';};
   const cls=t=>['epi','hypo','ecto','meso','endo','crest','ctx'].includes(t)?'L-'+t:/^s-/.test(t)?'L-'+t:t==='accent'?'L-acc':'L-none';   // V5b part 2: segment swatches on labels too
-  S.labels.forEach((l,i)=>items.push({k:'l'+i,at:l.at||l.layer,layer:l.layer,text:l.text,days:l.days,pri:l.priority||5,sw:S.parts.some(p=>p.kind==='mark'&&p.on===l.at||p.kind==='loft'&&p.outlines.some(o=>o.id===l.at&&o.rim_mm))?'sw-ring':tok(l.layer)==='guide'?'':cls(tok(l.layer))+scShade(S.layers.find(x=>x.id===l.layer))}));
+  S.labels.forEach((l,i)=>items.push({k:'l'+i,at:l.at||l.layer,layer:l.layer,text:l.text,days:l.days,pri:lv?1:l.priority||5,sw:S.parts.some(p=>p.kind==='mark'&&p.on===l.at||p.kind==='loft'&&p.outlines.some(o=>o.id===l.at&&o.rim_mm))?'sw-ring':tok(l.layer)==='guide'?'':cls(tok(l.layer))+scShade(S.layers.find(x=>x.id===l.layer))}));
   S.parts.filter(p=>p.kind==='axes').forEach(p=>Object.keys(STR.vw.axes).forEach(a=>items.push({k:'axis-'+a,at:'axis-'+a,layer:p.layer,text:STR.vw.axes[a],axis:true,pri:3})));
   S.parts.filter(p=>p.kind==='planes').forEach(p=>p.planes.forEach(pl=>items.push({k:'plane-'+pl.id,at:'plane-'+pl.id,layer:pl.layer,text:(S.layers.find(x=>x.id===pl.layer)||{}).label||pl.id,pri:4})));
   const pins=SC.drill&&SC.drill.pins||[];
   box.innerHTML=items.map(it=>`<span class="vw-lb${it.axis?' ax':''}" data-k="${it.k}">${it.sw?`<i class="sw ${it.sw}"></i>`:''}${esc(it.text)}</span>`).join('')+'<span class="vw-lb hov hidden" data-k="hover"></span>'
-    +pins.map((p,i)=>`<span class="vw-pin hidden" data-pin="${i}">${p.n}</span>`).join('');
+    +pins.map((p,i)=>`<span class="vw-pin hidden" data-pin="${i}">${p.n}</span>`).join('')+(lv&&lv.ends?['head','tail'].map(k=>`<span class="vw-lb vw-end" data-end="${k}">${esc(STR.lv.ends[k])}</span>`).join(''):'');
   SC.lbl=items;$$('.vw-lb',box).forEach(el=>{const it=items.find(x=>x.k===el.dataset.k);if(it){it.el=el;}});SC.hoverEl=$('.vw-lb.hov',box);
 }
 /* pin spots: offsets on a 10 px grid covering the whole stage, nearest first (a slight preference for above: the pin reads before the layer under it) */
@@ -416,17 +426,18 @@ function scOverlay(){
   const sp=$('#vwStamp');if(sp)stage.style.setProperty('--stamp-h',sp.offsetHeight+'px');   // the notes plate sits under the stamp's real height (a wrapped stamp never covers it — CI fonts, V2)
   const W=stage.clientWidth,H=stage.clientHeight,A=E.anchors(!SC.drill||SC.drill.labels),st=E.state(),day=st.day;   // occlusion raycasts only when labels can show (G-Eng)
   const rel=el=>{if(!el||el.offsetParent===null)return null;const a=el.getBoundingClientRect(),b=stage.getBoundingClientRect();return {l:a.left-b.left-4,t:a.top-b.top-4,r:a.right-b.left+4,b:a.bottom-b.top+4};};
-  {const rb=$('#vwReset');if(rb){const hide=!!SC.drill||(!E.atHome||E.atHome())&&Math.abs(st.zoom-scZoom0(S))<1e-3;if(hide&&document.activeElement===rb)$('#vwStage').focus({preventScroll:true});rb.classList.toggle('hidden',hide);}}   // VPZ: Reset view shows once the view is moved or zoomed
+  {const rb=$('#vwReset');if(rb){const hide=!!SC.drill||(!E.atHome||E.atHome())&&Math.abs(st.zoom-scZoom0(S))<1e-3&&(!lvNow()||lvHome(st));if(hide&&document.activeElement===rb)$('#vwStage').focus({preventScroll:true});rb.classList.toggle('hidden',hide);}}   // VPZ: Reset view shows once the view is moved or zoomed
   /* scale bar — before the labels, which keep clear of it (V5c: a cut changes the bar's length at once): a round length ~ 60–130 px (B2) */
   const dp=$('#vwDisc'),dr=dp&&dp.offsetParent!==null?dp.getBoundingClientRect():null,sr0=stage.getBoundingClientRect(),room=dr&&dr.bottom>sr0.bottom-60?Math.max(30,sr0.right-dr.right-40):130;   // L1F: a notes plate at the bottom leaves the bar this much room
-  const ppm=E.pxPerMm(),nice=CONFIG.viewer.scaleSteps.filter(m=>m*ppm<=Math.min(130,room)).pop()||CONFIG.viewer.scaleSteps[0],sb=$('#vwScale');
+  const ppm=E.pxPerMm(),nice=CONFIG.viewer.scaleSteps.filter(m=>m*ppm<=Math.min(lvNow()?lvScaleMax(W,H):130,room)).pop()||CONFIG.viewer.scaleSteps[0],sb=$('#vwScale');
   if(sb){sb.querySelector('i').style.width=Math.round(nice*ppm)+'px';const il=!!(E.illustrative&&E.illustrative());sb.classList.toggle('illus',il);sb.querySelector('span').textContent=il?STR.vw.illus:STR.vw.mm(nice);}   // V5b part 2 (Q9): no cited size → no number
-  gnTipFit();const blocked=['#gnTip','#vwStamp','#vwDisc','#vwGiz','#vwScale','#vwReset','#vwCtl .vw-bar','#vwCtl .vw-chips','#vwCtl .vw-dfold'].map(s=>rel($(s))).filter(Boolean),placed=[],lines=[],seen=[];
+  gnTipFit();const blocked=['#gnTip','#vwStamp','#vwDisc','#vwGiz','#vwScale','#vwReset','#lvWhy','#vwCtl .vw-bar','#vwCtl .vw-chips','#vwCtl .vw-dfold'].map(s=>rel($(s))).filter(Boolean),placed=[],lines=[],seen=[];
   /* V5a part 2 (owner phone test): when the page scrolls, the sticky header covers the stage's top — that band is an obstacle, and a structure
      under it gets no label (no label clipped by the header). EDIT: the header selector */
   const hdr=$('header.top'),cov=hdr&&hdr.getClientRects().length?Math.max(0,Math.min(H,hdr.getBoundingClientRect().bottom-stage.getBoundingClientRect().top)):0;
   if(cov>0)blocked.push({l:-1e4,t:-1e4,r:1e4,b:cov+4});SC.cov=cov;
   const ov=(r,o)=>r.l<o.r&&r.r>o.l&&r.t<o.b&&r.b>o.t,hit=r=>blocked.some(o=>ov(r,o))||placed.some(o=>ov(r,o));
+  const only=SC.drill?null:(SC.st[S.id]||{}).lbl;   // LEC1a: a shared view can list its labels (labels= in the address) until the reader uses the Labels switch
   const lblOn=SC.drill?SC.drill.labels:SC.labels&&!(SC.runOff&&scPage()),segs=[];   // L1F (G-Learn): no Try it labels while a Check run is open — they would answer it
   /* leader lines never cross each other or another label (V1 note: phone landscape at 125 %) */
   const cross=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x));return o(a,b,c)!==o(a,b,d)&&o(c,d,a)!==o(c,d,b);};
@@ -435,6 +446,7 @@ function scOverlay(){
   const o0=A['axis-o'],arrows=[],inR=(p,r)=>p.x>r.l&&p.x<r.r&&p.y>r.t&&p.y<r.b;
   if(o0&&st.layersOn[o0.layer]!==false)for(const k of Object.keys(STR.vw.axes)){const t=A['axis-'+k];if(t)arrows.push([o0.s,{x:o0.s.x+(t.s.x-o0.s.x)/o0.len,y:o0.s.y+(t.s.y-o0.s.y)/o0.len}]);}
   const onArrow=r=>arrows.some(([p,q])=>segHitsRect(p,q,r)||inR(p,r)||inR(q,r));
+  const lv=lvNow();if(lv&&lv.ends)lvEnds(E,W,H,cov,hit,placed,seen);   // LEC1a: Head end and Tail end beside the two ends, before the labels
   /* drill pins first: each in the first free spot around its structure — never under the stamp, notes plate, gizmo, scale bar or another pin (T8).
      Once a label drill is answered, each pin carries its structure's label right beside it: pin + label are placed as one box, before any other label. */
   const pinAt={},PZ=22,late=[],PP=(SC.drill&&SC.drill.pins||[]).map(p=>A[p.at]&&A[p.at].s);   /* V5b part 2: no pin or label box covers another pinned structure (its pin could then find no free spot) */
@@ -486,7 +498,7 @@ function scOverlay(){
     const guideLbl=(SC.drill||SC.runOff)&&(it.at==='ruler'||(!!a&&!!a.tracer));   // the ruler keeps its length label in a drill (G-Art: "1 mm" must read); the marked cell keeps "Marked cell" (V3, B3)
     const off=a&&(a.s.x<2||a.s.y<Math.max(2,cov+2)||a.s.x>W-2||a.s.y>H-2);   // a structure off the stage gets no label (G-Art: no leader running off the edge)
     const inDays=!it.days||(day>=it.days[0]-1e-6&&day<=it.days[1]+1e-6);
-    const show=pr?inDays:(lblOn||guideLbl)&&(left>0||it.axis||guideLbl||(!SC.drill&&(it.pri||5)===1))&&a&&!a.hid&&!off&&st.layersOn[it.layer]!==false&&inDays;   // a pinned structure's label shows beside its pin (its pin already points at it)
+    const show=pr?inDays:(!lv||it.axis||lv.labels.includes(it.text))&&(lv||it.axis||!only||only.includes(camSlug(it.text)))&&(lblOn||guideLbl)&&(left>0||it.axis||guideLbl||(!SC.drill&&(it.pri||5)===1))&&a&&!a.hid&&!off&&st.layersOn[it.layer]!==false&&inDays;   // a pinned structure's label shows beside its pin (its pin already points at it)
     if(!show){el.classList.add('hidden');continue;}el.classList.remove('hidden');delete el.dataset.over;
     const w=el.offsetWidth,h=el.offsetHeight,x=a?a.s.x:0,y=a?a.s.y:0,g=it.axis?6:16;
     const cand=pr?[[pr.r+4,pr.t+(PZ-h)/2],[pr.l-4-w,pr.t+(PZ-h)/2],[pr.l+PZ/2-w/2,pr.b+4],[pr.l+PZ/2-w/2,pr.t-h-4],[pr.r+4,pr.b+2],[pr.l-4-w,pr.b+2],[pr.r+4,pr.t-h-2],[pr.l-4-w,pr.t-h-2]]
@@ -517,12 +529,12 @@ function scOverlay(){
       if(L.length>b2.n){over.clear();b2.v.forEach(i=>over.add(i));redo(b2.o);}}
     else if(n>best.n)redo(best.o);}
   const svg=$('#vwLead');if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=lines.join('');}
-  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.parts.some(p=>p.kind==='form')&&SC.mod?STR.vw.viewBody(st.el,st.az-(SC.mod.keyState(S,day).params.turn||0),scOrient(S)):S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):scSliceSay(S)+STR.vw.viewText(st.az,st.el,lofty?null:st.cut,scFold(S)))+(S.parts.some(p=>p.kind==='somites')&&SC.mod?' '+STR.vw.pairs(Math.floor(SC.mod.pairCount(S,day)+1e-6)):'')+(SC.drill?'':(st.cut.on&&st.cut.slab_mm>0&&!lofty?' '+STR.vw.thinSay:'')+STR.vw.hiddenSay(scCur().layers.filter(l=>l.on!==false&&st.layersOn[l.id]===false).map(l=>l.label)))+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
+  const ll=$('#vwLblList');if(ll){const lofty=scLofty(scCur()),t=(S.parts.some(p=>p.kind==='form')&&SC.mod?STR.vw.viewBody(st.el,st.az-(SC.mod.keyState(S,day).params.turn||0),scOrient(S)):S.orient?STR.vw.viewTextO(st.el,scOrient(S),scOffCut(S,st.az)):scSliceSay(S)+STR.vw.viewText(st.az,st.el,lofty?null:st.cut,scFold(S)))+(S.parts.some(p=>p.kind==='somites')&&SC.mod&&!lvMask()?' '+STR.vw.pairs(Math.floor(SC.mod.pairCount(S,day)+1e-6)):'')+(SC.drill?'':(st.cut.on&&st.cut.slab_mm>0&&!lofty?' '+STR.vw.thinSay:'')+STR.vw.hiddenSay(scCur().layers.filter(l=>l.on!==false&&st.layersOn[l.id]===false).map(l=>l.label)))+' '+STR.vw.labelsShown(seen);if(ll.textContent!==t)ll.textContent=t;}
   scGizmo(E.axisDirs(),S.orient);
   if(dbgOn('dock'))scDockFit();if(dbgOn('viewer')){const i=E.info(),tc=scTr()&&A['tracer-'+scTr().trace];DBG.viewer=`viewer ${S.id} · tris ${i.triangles} · calls ${i.calls} · ${i.px} @${i.dpr} · three r${SC.mod.REVISION}`+' · '+scLayDbg(S)+(tc?` · trace ${scTr().trace} d${fmtDay(day)} in ${tc.in}`:'');}   // V3: the marked cell's layer (I5)
 }
 function scGizmo(D,O){
-  const c=$('#vwGiz');if(!c||O==='none')return;const dpr=Math.min(devicePixelRatio||1,2),S=88;if(c.width!==S*dpr){c.width=c.height=S*dpr;}
+  const c=$('#vwGiz');if(!c||O==='none')return;const S=88,dpr=Math.min(devicePixelRatio||1,2)*Math.max(1,(c.clientWidth||S)/S);if(c.width!==Math.round(S*dpr)){c.width=c.height=Math.round(S*dpr);}
   const g=c.getContext('2d'),cs=getComputedStyle($('#vwStage')),ink=cs.getPropertyValue('--ink').trim(),mut=cs.getPropertyValue('--muted').trim();
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,S,S);g.fillStyle='rgba(20,22,26,.72)';g.beginPath();g.arc(44,44,43,0,7);g.fill();
   const R=O?16:27,ax=(O?[['dorsal',O.up.split(' ')[0],O.down.split(' ')[0]]]:[['cranial','Cr','Cd'],['dorsal','D','V'],['left','L','R']]).map(([k,p,n])=>({k,p,n,v:D[k]})).sort((a,b)=>a.v.z-b.v.z);
@@ -580,7 +592,7 @@ const scFold=S=>S.parts.some(p=>p.kind==='loft'&&(p.path||{}).kind==='curved'); 
 const scWide=S=>S.parts.some(p=>p.kind==='form')||!S.orient&&S.parts.some(p=>p.kind==='loft')&&S.days.every(k=>k.drawn==='illustrative');   // V5e: a whole body, or a body slice drawn at one size, fills a phone's stage, so its subjects get the same wider search for a spot
 const scSliceSay=S=>scFold(S)?STR.vw.midSlice+' ':scWide(S)&&!S.parts.some(p=>p.kind==='form')?STR.vw.crossSlice+' ':'';   // said before the view: which way the slice runs (V5e: across the body)
 function scOffCut(S,az){const d=t=>Math.abs(((az-t+540)%360+360)%360-180);if(scFold(S))return Math.min(d(-90),d(90));return S.parts.some(p=>p.kind==='loft')?Math.min(d(0),d(180)):d(-90);}
-function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.drill||(SC.runOff&&scPage()))return;   // hover names a structure: never in a drill (it would answer it)
+function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.drill||lvMute()||(SC.runOff&&scPage()))return;   // hover names a structure: never in a drill (it would answer it)
   const r=SC.canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,id=E.pick(x,y);
   if(!id){el.classList.add('hidden');return;}const l=S.layers.find(q=>q.id===id);el.textContent=l?l.label:id;el.classList.remove('hidden');
   el.style.transform=`translate(${Math.round(Math.min(x+14,r.width-el.offsetWidth-6))}px,${Math.round(Math.max(6,y-el.offsetHeight-10))}px)`;}
@@ -588,7 +600,7 @@ function scHover(e){const E=SC.eng,el=SC.hoverEl,S=scCur();if(!E||!el||!S||SC.dr
 const SC_FACE=[180,20];
 function scPairOn(S){const E=SC.eng;return !!(S&&S.cut&&S.cut.pair>0&&E&&E.state().cut.on);}
 function scHome(S){return scPairOn(S)?{azimuth_deg:SC_FACE[0],elevation_deg:SC_FACE[1]}:S.camera;}
-function scView(k,say){const S=scCur(),E=SC.eng;if(!S||!E)return;const c=scHome(S),V={three:[c.azimuth_deg,c.elevation_deg],top:[-90,89],side:[S.orient&&S.parts.some(p=>p.kind==='loft')?0:-90,0],cut:null,reset:[c.azimuth_deg,c.elevation_deg]}[k];
+function scView(k,say){const S=scCur(),E=SC.eng;if(!S||!E)return;if(k==='reset'&&lvNow()){lvReset();return;}const c=scHome(S),V={three:[c.azimuth_deg,c.elevation_deg],top:[-90,89],side:[S.orient&&S.parts.some(p=>p.kind==='loft')?0:-90,0],cut:null,reset:[c.azimuth_deg,c.elevation_deg]}[k];
   let t=V;if(k==='cut'){const cu=E.state().cut;t=cu.axis==='x'?[180,20]:[-90,20];}
   if(k==='reset'&&!SC.drill&&(E.state().cut.slab_mm||0)!==(S.cut.slab_mm||0))E.setCut({slab_mm:S.cut.slab_mm});   // a link's thin cut goes back to the scene's own thickness
   if(k==='reset'&&SC.st[S.id]){clearTimeout(SC.kt);SC.st[S.id].zoomed=false;SC.st[S.id].camFit=false;if(scFitOk(S))scFit(S);if(!SC.drill)E.setShift(scShift0(S));vzSay(say||STR.vw.resetDone);if(document.activeElement===$('#vwReset'))$('#vwStage').focus({preventScroll:true});}   // G-A11y #1: the chip hides — focus stays in the viewer   // Reset view: back to the start framing for this stage size (+ VPZ: the target goes home)
@@ -639,7 +651,7 @@ document.addEventListener('click',e=>{
   if(a==='chip'&&SC.seem&&SC.drill){scChipSee(b);return;}
   if(a==='chip'&&!b.hasAttribute('data-guide')){scLayDo(S,'show',b.dataset.l);return;}
   if(a==='layer'||a==='chip'){E.setLayer(b.dataset.l,!scOn(S,st,b.dataset.l));scSave();scLaySync(S);return;}
-  if(a==='labels'){SC.labels=!SC.labels;b.setAttribute('aria-checked',SC.labels);scOverlay();return;}
+  if(a==='labels'){SC.labels=!SC.labels;if(SC.st[S.id])delete SC.st[S.id].lbl;b.setAttribute('aria-checked',SC.labels);scOverlay();return;}
   if(a==='cut'){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);E.setCut({on});const cs=$('#vwCut');if(cs)cs.disabled=!on;if(S.cut.pair>0){scSave();scView('reset',on?STR.vw.cutPair(S.cut.pair):STR.vw.cutOff);return;}scSave();return;}
   if(a==='axis'){E.setCut({axis:b.dataset.a});const cs=$('#vwCut');if(cs)cs.setAttribute('aria-valuetext',STR.vw.cutText(b.dataset.a,+cs.value));$$('[data-vw=axis]').forEach(x=>x.setAttribute('aria-current',x===b));scSave();return;}
   if(a==='view'){scView(b.dataset.v);return;} if(a==='zin'){vzZoomAt(1.25);scSave();return;} if(a==='zout'){vzZoomAt(0.8);scSave();return;}   // VPZ: about the stage centre
@@ -657,6 +669,7 @@ document.addEventListener('keydown',e=>{
   if(!scCur()||!SC.eng||$('dialog[open]'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;   // browser shortcuts stay the browser's (G-Eng)
   if(!e.target.closest||!e.target.closest('#vw')||e.target.matches('input:not([type=range]),textarea,select'))return;   // keys only while focus is in the viewer (WCAG 2.1.4)
   const k=e.key,S=scCur(),st=S&&SC.st[S.id],onStage=e.target.id==='vwStage';if(!st)return;
+  if(lvLock()&&['[',']',' ','l','L','c','C','s','S'].includes(k)){if(!e.target.matches('button')||k!==' '){e.preventDefault();vzSay(STR.lv.locked);}return;}   // LEC1a: held until the reveal; turn and zoom stay free
   {const cb=e.target.closest('[data-vw=chip]');if(cb&&(k==='s'||k==='S')){e.preventDefault();scChipSee(cb);return;}}   // FVC: hold = S on the keyboard
   if(SC.runOff&&scPage()&&!SC.drill&&['l','L','c','C'].includes(k))return;
   if(SC.drill&&(scTr()?['l','L','c','C','0']:['[',']',' ','l','L','c','C','0']).includes(k))return;   // a drill keeps its day, cut and labels (the answer must not be one key away); a trace scrubs its day (V3)
@@ -670,7 +683,7 @@ document.addEventListener('keydown',e=>{
 
 /* leaving a scene (Back, nav, a link) stops Play + Measure before the router reads the new address (listener added before routerStart) */
 function scLeave(){const r=parseHash(location.hash);if(r.name==='scene'&&r.id===SC.viewing||(r.name==='card'||r.name==='pack')&&r.raw===ROUTE.raw)return;   // GAN: a sheet that opens or closes over a card leaves its 3D running
-  if(r.name!=='card')SC.inline=null;SC.openTry=false;scStop();if(SC.meas)SC.meas=2;if(SC.ro){SC.ro.disconnect();SC.ro=null;}}
+  if(!(SC.lec&&r.name==='scene'&&r.id===SC.lec.scene))lvClose();if(r.name!=='card')SC.inline=null;SC.openTry=false;scStop();if(SC.meas)SC.meas=2;if(SC.ro){SC.ro.disconnect();SC.ro=null;}}
 addEventListener('hashchange',scLeave);addEventListener('popstate',scLeave);
 
 /* ---------- ?debug=viewer › Measure fps (owner's phone → pipeline reference §2, H8, C4) ---------- */

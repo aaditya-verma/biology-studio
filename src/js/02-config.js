@@ -24,7 +24,7 @@ const CONFIG={
     fill:['today','cards','map','concept','x','explore','scene','card','lessons','lesson','settings','board']},
   sheet:{gripH:28,closePx:120,closeFrac:0.3},   // EDIT (D-087): phone bottom sheets — the grab zone at the top, and how far a drag must go to close (px, or share of the sheet's height)
   xt:{x:'layer',y:'day'},                     // default crosstab
-  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look','packs','dock','nav'],
+  debugAreas:['map','viewer','layout','store','router','device','test','studio','tracker','learn','review','lessons','guide','player','board','look','packs','dock','nav','lecture'],
   navPacks:'packs',                           // EDIT (CPA): nav item added once #packs has been opened on this device (testing mode always shows it: navTest)
   navReview:'review',                         // EDIT (H2): nav item added after Cards once Reviewer mode is on (not in testing mode — its nav is full)
   // EDIT: 3D viewer (V1; design plan §2 3D row, RULES H8). Budgets stay "Expected" until pipeline reference §2 is Measured (C4).
@@ -115,6 +115,13 @@ const CONFIG={
     dir:'content/E/boards/',
     list:['E06'],                             // boards that exist (testing mode opens all of them)
     live:[]                                   // boards learners see = status shipped (tools/board-check compares the two); any other chapter opens as before (C1)
+  },
+  lectures:{
+    dir:'content/E/lectures/',
+    list:['E06.L1'],                          // lectures that exist (testing mode only: their saved 3D views open with ?debug=lecture; the class view is LEC1b)
+    live:[],                                  // lectures learners see = status shipped (tools/lecture-check compares the two)
+    moveOn:0.7,                               // share of right answers after which the teacher panel may say "move on" (docs/lecture-spec.md §5)
+    moveOnHint:false                          // EDIT (LEC1.q5): off until the source of 0.7 is in research/source-registry.md
   },
   // EDIT (CPA; docs/pack-spec.md): class packs. A lower limit here never breaks a link already sent: the reader's own cap is readMax
   packs:{

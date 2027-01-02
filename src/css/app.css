@@ -2132,3 +2132,25 @@ html.pk-lock.d-l .vw-dk{grid-template-columns:minmax(0,1fr)}
 html.pk-on .crumbs .pk-bar button.pk-bb:focus-visible{outline-offset:2px}   /* the shell draws a trail link's ring inside: on the plum Next it could not be seen */
 #view .pk-dlg .pk-qr{max-width:min(300px,33dvh)}   /* whole at first sight on a short laptop */
 .pk-newr{gap:14px}
+
+/* ---------- LEC1a: a lecture's saved view (29-lecture.js). Held controls stay in place, greyed; the strip and the half stage are testing mode only until LEC1b ---------- */
+/* text for the back row (lecture-spec §9): labels, end words, stamp, notes and scale are at least 1/36 of the screen's height, as far as the stage is wide enough */
+.lv-on :is(.vw-lb,.vw-stamp,.vw-scale,.vw-disc,.vw-dbtn,.lv-why){font-size:max(var(--fs-xs),min(2.8dvh,5cqw))} .lv-on .vw-lb .sw{width:.8em;height:.8em} .lv-on .vw-disc{max-width:min(62%,26em)} .lv-on .vw-dbtn[aria-expanded="false"]{-webkit-line-clamp:3;line-clamp:3}   /* the honesty line is never cut (RULES B2) */
+.lv-on .vw-ctl .vw-chips{display:none}   /* a layer chip would name the part the slide asks about; the layers stay in Settings */
+.lv-why{position:absolute;left:0;bottom:calc(100% + 6px);margin:0;padding:1px 10px;border-radius:14px;background:rgb(20 22 26/.88);color:var(--ink);font-weight:600;line-height:1.5;max-width:62cqw}
+.lv-on .vw-stage:has(.vw-ctl):not(.ctl-w) .vw-scale{bottom:calc(2px + var(--ctl-b,0px))}
+@container vwstage (min-width:900px) and (min-height:600px){.lv-why{left:50%;transform:translateX(-50%)} .lv-on .vw-giz{width:132px;height:132px} .lv-on .vw-stage .vw-reset{top:146px!important}}
+.vw.lv-lock .vw-ctl [aria-disabled=true]{opacity:.5;cursor:not-allowed} .vw.lv-lock #vwDay{opacity:.45;cursor:not-allowed}
+.vw-end{font-weight:700;border-style:dashed}
+.lv{min-width:0} .lv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.lv-row{display:block} .lv-half .lv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+html:is(.dev-pl,.dev-tl,.dev-d) .lv .vw-stage,html:is(.dev-pl,.dev-tl,.dev-d) .lv .vw-panel{height:var(--lv-h)!important;min-height:0!important}
+.lv-words{min-width:0;align-self:start;padding:var(--pad);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:auto;max-height:var(--lv-h)} .lv-words h2{margin-top:0} .lv-words p,.lv-words li{font-size:1.15em;margin:.4em 0}
+html:is(.dev-p,.dev-tp) .lv-half .lv-row{grid-template-columns:minmax(0,1fr)} html:is(.dev-p,.dev-tp) .lv-half .vw:not(.inl){height:calc(var(--lv-h)*.55)!important} html:is(.dev-p,.dev-tp) .lv-half .lv-words{max-height:calc(var(--lv-h)*.45 - var(--gap))}
+@container vwstage (max-width:460px) or (max-height:320px){.lv-on .vw-giz{width:60px;height:60px}}   /* a small lecture stage: smaller compass, shorter scale bar (13-viewer.js scOverlay), so every listed label finds a spot */
+@container vwstage (max-width:360px){.lv-on :is(.vw-lb,.vw-stamp,.vw-scale,.vw-disc,.vw-dbtn,.lv-why){font-size:var(--fs-xs)} .lv-on .vw-stamp{white-space:nowrap;padding-inline:8px}}   /* a phone in the hand, not the back row: the model gets the room */
+/* largest text on a phone: the lock line stands over the picture, not on it; the stamp is its day, the rest is read out (as over an open sheet) */
+.lv-why2{display:none;font-weight:600} .lv-big .lv-why2{display:block;flex:1 1 100%} .lv-big .lv-why{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.lv-big .lv-on .st-r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html.dev-p .lv-bar{gap:4px} html.dev-p .lv-bar .btn{padding-inline:10px}
+.lv-list ul{list-style:none;margin:0;padding:0} .lv-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 0;border-top:1px solid var(--line)}

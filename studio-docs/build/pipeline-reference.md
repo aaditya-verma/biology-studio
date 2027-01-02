@@ -92,7 +92,7 @@ Numbers measured on one laptop are labelled with it; a step built on Measured nu
 | Same at 720p (the default for finals from S1E03 on, D-147) | ~half | **5.10 / 5.42 s/frame** = 2.1× / 1.7× faster · peak 68 °C · blind G-Art + G-Sci pass | same |
 | Finals of a whole episode, General + Short, 720p (render time in the queue) | — | **6.8 h** (S1E03: 5.4 + 1.4) → about 1 episode per 9 h night | same laptop, 24–25 Dec 2026 · render-queue `state.json` (GNQ, 26 Dec 2026) |
 | Same, Windows slow mode (EcoQoS) off · transparent bounces 20 → 10 | — | no speed-up here (Blender was not throttled) and the same picture · no speed-up, the same picture → stays 20 | same |
-| Every 2nd frame + RIFE | ~2× | **not tested** (RIFE not installed) — EPT.q2 | |
+| Every 2nd frame + RIFE | ~2× | **not tested** (RIFE not installed) — EPT.q2: owner yes, one test shot, own chat | |
 | Two runs of the same shot, same code and seed (16 spp still) | identical | not identical: ~1 % of values differ by **1 of 255**, never more | same laptop, EPT, 23 Dec 2026 |
 | 1080p rung (D-033), renders | ~2–2.5× 720p | **1.7–1.8× 720p** on this GPU (both engines) — the 1080p rung timed on the new laptop (the M1 to-do was for the retired one) | same |
 | Blender Eevee 720p, seconds per frame | ~0.5–3 s on a gaming GPU | **1.81 s** (Eevee Next) | Laptop 1 (retired), owner's MSI, 20 Nov 2026 · `out\hw.json` |

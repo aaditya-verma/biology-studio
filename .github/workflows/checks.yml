@@ -64,6 +64,10 @@ jobs:
         run: |
           python tools/board-check/check.py
           python tools/board-check/check.py --selftest
+      - name: Lecture check (LEC1a) — lectures point to card facts and Checks, saved views show no answer + selftest
+        run: |
+          python tools/lecture-check/check.py
+          python tools/lecture-check/check.py --selftest
       - name: Structure index check (GAN) — built from the data, every link opens, no id lost + selftest
         run: |
           python tools/index/build_index.py

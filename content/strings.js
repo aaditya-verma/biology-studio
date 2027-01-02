@@ -274,6 +274,9 @@ const STR={
     day:d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'}), todayW:'today', tomorrow:'tomorrow'},
   // Lessons, Today plans, Mixed review (L2, D-070; src/js/20-lessons.js; docs/lesson-spec.md)
   /* EDIT (CB1): chapter boards (25-board.js). Titles, prompts and labels of a stop live in content/E/boards/<ch>.json; facts come from the cards. */
+  lv:{ends:{head:'Head end',tail:'Tail end'}, locked:'Unlocks after the answer', dayHidden:'Day hidden until the answer', revealed:d=>'Answer shown'+(d?'. '+d:'')+'. Controls unlocked.',   // LEC1a saved views (29-lecture.js); the rest is testing mode only
+    listT:t=>'Lecture views: '+t, listLead:'Testing mode. Each view opens as the lecture will show it.', fail:'Could not load the lecture', lockW:'locked', maskW:'day hidden', noLbl:'no labels',
+    openL:(v,t,l)=>'Open view '+v+', slide '+t+', '+(l.length?'labels '+l.join(', '):'no labels'), slideN:n=>'Slide '+n, bar:'Lecture view', prev:'Back', next:'Next', reveal:'Reveal', half:'Half stage', close:'Close', words:'Slide words'},
   bd:{title:'Board', crumb:ch=>ch+' board', shown:'shown', qT:'Question', rightPic:l=>'The right picture: '+l+'.', swState:(l,on)=>l+': '+(on?'on':'off')+'.', swOff:l=>/ open$/.test(l)?l.replace(/ open$/,' closed.'):l+': off.', hiddenAt:{head:'Head end label: hidden',tail:'Tail end label: hidden'}, lead:(ch,n)=>ch+' · '+n+' diagrams', draft:'Draft', mode:'Mode', modes:{learn:'Learn',test:'Test me'}, stops:'Diagrams', panel:'Fact and cards', done:'answered right',
     loading:'Loading the board…', fail:'Could not load the board.', reload:'Try again', noFact:r=>'This fact is missing from its card: '+r,
     factT:'The fact', from:t=>'From the card '+t, mixup:'Mix-up:', pickFirst:'Tap a picture to see its fact.', more:'More', cardsT:'Cards behind this diagram',
