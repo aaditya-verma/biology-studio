@@ -68,11 +68,11 @@
        "front"
       ],
       [
-       0.4986,
+       0.5373,
        "plate"
       ],
       [
-       0.5748,
+       0.6429,
        "back"
       ],
       [
@@ -537,7 +537,7 @@
       ],
       "at": [
        0.5,
-       0.38
+       0.34
       ]
      },
      "cam_short": {
@@ -628,6 +628,20 @@
      "day": 17,
      "sacs": false,
      "mix": 1,
+     "mark_ring": [
+      [
+       0,
+       null
+      ],
+      [
+       0.0939,
+       "front"
+      ],
+      [
+       0.2042,
+       null
+      ]
+     ],
      "dim": {
       "epi": [
        [
@@ -741,12 +755,12 @@
      "glow": 0.15,
      "groups": [
       [
-       0.08,
-       0.74
+       0.19,
+       0.82
       ],
       [
-       0.74,
-       0.98
+       0.82,
+       1.0
       ]
      ],
      "cam_lesson": {
@@ -1487,51 +1501,44 @@
     {
      "f": [
       0,
-      0.4771
-     ],
-     "scene": "sc-E05.02.01",
-     "day": 17,
-     "sacs": false,
-     "mix": 1,
-     "dim": {
-      "epi": 0.72,
-      "meso": 0.72,
-      "endo": 0.72,
-      "noto": 0.72
-     },
-     "cut": [
-      "y",
-      0.0
-     ],
-     "pitch": 0.105,
-     "cam_lesson": {
-      "az": -90,
-      "el": 14,
-      "fit": "head",
-      "fill": 0.6
-     },
-     "cam_short": {
-      "fill": 0.33,
-      "at": [
-       0.5,
-       0.565
-      ],
-      "why": "tall frame: the picture fills its width and stays in the 38-75 % band (D-119)"
-     }
-    },
-    {
-     "f": [
-      0.4771,
       1
      ],
      "scene": "sc-E05.02.01",
      "day": 17,
      "sacs": false,
      "mix": 1,
+     "mark_ring": [
+      [
+       0,
+       null
+      ],
+      [
+       0.1067,
+       "front"
+      ],
+      [
+       0.2488,
+       null
+      ]
+     ],
      "dim": {
       "meso": 0.72,
       "endo": 0.72,
-      "noto": 0.72
+      "noto": 0.72,
+      "epi": [
+       [
+        0,
+        0.72
+       ],
+       [
+        0.4771,
+        0.72
+       ],
+       [
+        0.5571,
+        0
+       ]
+      ]
      },
      "cut": [
       "y",
@@ -1541,8 +1548,12 @@
      "cam_lesson": {
       "az": -90,
       "el": 14,
-      "fit": "plate",
-      "fill": 0.6
+      "fit": "head>plate",
+      "fill": 0.6,
+      "pan": [
+       0,
+       1
+      ]
      },
      "cam_short": {
       "fill": 0.33,
