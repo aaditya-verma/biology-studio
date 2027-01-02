@@ -1273,13 +1273,17 @@
    ]
   },
   "SS2": {
+   "build": "membrane",
+   "files": [
+    "content/E/scenes/sc-E00.01.04.json"
+   ],
    "segs": [
     {
      "f": [
       0,
       0.45
      ],
-     "scene": "sc-E00.01.04",
+     "scene": "sc-E05.02.01",
      "day": 17,
      "sacs": false,
      "mix": 1,
@@ -1303,7 +1307,7 @@
       0.45,
       1
      ],
-     "scene": "sc-E00.01.04",
+     "scene": "sc-E05.02.01",
      "day": 17,
      "sacs": false,
      "mix": 1,
@@ -1311,9 +1315,10 @@
       "x",
       -0.3
      ],
+     "pitch": 0.12,
      "cam_lesson": {
       "az": 0,
-      "el": 16,
+      "el": 9,
       "fit": "layers",
       "fill": 0.5,
       "at": [
