@@ -19,9 +19,9 @@ The two videos are in the chat `Bio · Build · S1E02 scenes` and in Studio home
 1. Phone upright: play the Short (0:54) once without sound, once with sound. Clear both times?
 2. Phone sideways: play the General (3:10). Can you read every label? Is any part too fast or too slow?
 3. Pause at 0:36 and 0:50. Is it clear that two layers stick together there, and that it is not a hole?
-4. Watch 1:30 to 1:41 twice. Do you see the cells go in at the groove and move to the head? The later, paler cells have no name yet: fine, or add "Later cells"?
+4. Watch 1:30 to 1:41 twice. Do you see the cells go in at the groove and move to the head? The later, paler cells now say "Later cells" (you chose this on 2 Jan).
 5. In the Short, do the captions stay clear of where the app puts its own title and buttons?
-- **Result T55:** ☐ pass ☐ notes · Short ☐ · General ☐ · layers stick ☐ · cells move ☐ · paler cells ☐ no name ☐ "Later cells" · captions clear ☐
+- **Result T55:** ☐ pass ☐ notes · Short ☐ · General ☐ · layers stick ☐ · cells move ☐ · paler cells ☑ "Later cells" (2 Jan 2027) · captions clear ☐
 
 ## T54. S1E05 Mesoderm fates in the app (T-S1E05L) *(~6 min: phone)* — OPEN (S1E05L, app **v79**, 1 Jan 2027)
 Hard-refresh first so **v79** loads (Settings › Version). By D-182 this is a check for the Professor; it is in no session yet and fits App session 5 (Watch) with T32, T46, T50 and T51.
