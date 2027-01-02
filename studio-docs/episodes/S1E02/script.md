@@ -6,7 +6,7 @@
 
 Voice: Mary (D-138). Planning rate **143 wpm**; Mary estimates are in `table-read.md`. Times = speech at 143 wpm + the hold after each line. Marks: ✔✔ book + Tier 1 · ✔ book · ⚑ book answer given, human evidence hedged (G14 only). No ≈, no ✚ in any spoken line.
 
-## General Lesson cut — 16:9 (1920×1080 master, 1280×720 ship) · 3:09 · 370 words
+## General Lesson cut — 16:9 (1920×1080 master, 1280×720 ship) · 3:10 · 370 words
 
 Primer (13.0 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`, meso) · endoderm (G05, `E00.01.04`, endo)
 
@@ -19,11 +19,11 @@ Primer (13.0 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`
 - **G02** `0:10` · S02 — To find them, meet the embryo's three layers.  
   ↳ *(primer, no fact)*
 - **G03** `0:14` · S02 — The ectoderm: the top layer.  
-  ↳ `E05.00.02#f1` [E05.01, E05.02] ✔
+  ↳ `E05.00.02#f1` [E05.01, E05.02] ✔; `E00.01.04#f2` [E05.01] ✔
 - **G04** `0:16` · S03 — The mesoderm: the middle layer.  
-  ↳ `E05.00.02#f1` [E05.01, E05.02] ✔
+  ↳ `E05.00.02#f1` [E05.01, E05.02] ✔; `E00.01.04#f3` [E05.01] ✔
 - **G05** `0:18` · S04 — And the endoderm: the bottom layer.  
-  ↳ `E05.00.02#f1` [E05.01, E05.02] ✔
+  ↳ `E05.00.02#f1` [E05.01, E05.02] ✔; `E00.01.04#f4` [E05.01] ✔
 
 **1 No filling**
 
@@ -46,34 +46,34 @@ Primer (13.0 s): ectoderm (G03, `E00.01.04`, ecto) · mesoderm (G04, `E00.01.04`
 
 **3 The helper**
 
-- ▸ **S1E02.G.i03** The helper · 50.4 s · objective: Tell the plate's job (it signals) from the ectoderm's job (it builds the forebrain). · check by `G19` · next: *So what are the three spots?*
+- ▸ **S1E02.G.i03** The helper · 51.7 s · objective: Tell the plate's job (it signals) from the ectoderm's job (it builds the forebrain). · check by `G19` · next: *So what are the three spots?*
 - **G12** `1:22` · S11 — Just behind the mouth spot is the third: not a membrane, but a patch of cells, the prechordal plate.  
   ↳ `E05.00.01#f2` [E05.01, E05.02] ✔✔ · **new:** prechordal plate
 - **G13** `1:31` · S12 — Its cells were among the first to go in at the front of a groove, the primitive streak. Then they moved straight towards the head.  
   ↳ `E05.00.01#f1` [E05.01] ✔
-- **G14** `1:42` · S13 — Our book counts them as mesoderm. Studies of human embryos suggest a different layer. The card in the app has more.  
+- **G14** `1:44` · S13 — Our book counts them as mesoderm. Studies of human embryos suggest a different layer. The card in the app has more.  
   ↳ `E05.00.01#f10` [E05.02 Fig 5.3] ⚑; `E05.00.01#f11` [E05.02 Fig 5.3] ⚑
-- **G15** `1:52` · S14 — Its job? Later, it helps to start the front of the brain. It sends signals, but the ectoderm above builds that part itself.  
+- **G15** `1:54` · S14 — Its job? Later, it helps to start the front of the brain. It sends signals, but the ectoderm above builds that part itself.  
   ↳ `E05.00.01#f4` [E05.01] ✔; `E05.00.01#m2` [E05.01, E06.01] ✔
-- **G16** `2:03` · S15 — Behind the plate lies a rod, the notochord. They are separate parts. So what are our three spots?  
+- **G16** `2:04` · S15 — Behind the plate lies a rod, the notochord. They are separate parts. So what are our three spots?  
   ↳ `E05.00.01#f2` [E05.01, E05.02] ✔✔; `E05.00.01#m1` [E05.01, E05.02] ✔ · **new:** notochord
 
 **Close**
 
 - ▸ **S1E02.G.i04** Three spots, named · 56.2 s · objective: Put the three spots in order from the head end. · check by `E05.00.01`
-- **G17** `2:12` · S16 — From the head end: the oropharyngeal membrane marks your future mouth. Next, the prechordal plate will help start the forebrain, the front of the brain. Last, the cloacal membrane marks the future anus.  
+- **G17** `2:14` · S16 — From the head end: the oropharyngeal membrane marks your future mouth. Next, the prechordal plate will help start the forebrain, the front of the brain. Last, the cloacal membrane marks the future anus.  
   ↳ `E05.00.02#f2` [E05.01, E05.02] ✔; `E05.00.02#f3` [E05.02] ✔✔; `E05.00.02#f4` [E15.08] ✔; `E05.00.01#f2` [E05.01, E05.02] ✔✔; `E05.00.01#f4` [E05.01] ✔ · **new:** forebrain
-- **G18** `2:28` · S17 — Quick check. Which layer is missing at the mouth spot: ectoderm, mesoderm or endoderm?  
+- **G18** `2:30` · S17 — Quick check. Which layer is missing at the mouth spot: ectoderm, mesoderm or endoderm?  
   ↳ *(check, no fact)* · Check: own options, after card E05.00.02 q1 (refutes m1); chips 'Ectoderm' / 'Mesoderm' / 'Endoderm'
-- **G18a** `2:38` · S17 — The mesoderm. The other two stick together.  
+- **G18a** `2:40` · S17 — The mesoderm. The other two stick together.  
   ↳ `E05.00.02#f1` [E05.01, E05.02] ✔
-- **G19** `2:43` · S18 — And what builds the forebrain itself: the notochord, the prechordal plate or the ectoderm?  
+- **G19** `2:44` · S18 — And what builds the forebrain itself: the notochord, the prechordal plate or the ectoderm?  
   ↳ *(check, no fact)* · Check: own options, after card E05.00.01 q3 (refutes m2); chips 'Notochord' / 'Prechordal plate' / 'Ectoderm'
-- **G19a** `2:53` · S18 — The ectoderm. The plate signals to it.  
+- **G19a** `2:54` · S18 — The ectoderm. The plate signals to it.  
   ↳ `E05.00.01#m2` [E05.01, E06.01] ✔
-- **G20** `2:58` · S19 — How the embryo first became flat is a later story.  
+- **G20** `2:59` · S19 — How the embryo first became flat is a later story.  
   ↳ *(frame, no fact)*
-- **G21** `3:03` · S19 — Next: how does it get a head end and a tail end?  
+- **G21** `3:04` · S19 — Next: how does it get a head end and a tail end?  
   ↳ *(teaser, no fact)*
 
 ## 9:16 Short — 9:16 (1080×1920 master, 720×1280 ship) · 0:53 · 106 words

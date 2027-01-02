@@ -6,10 +6,12 @@
 
 | Cut | Words | Planned at 143 wpm | Estimate in Mary's voice | Target | Mary, speech + pauses |
 |---|---|---|---|---|---|
-| General Lesson cut | 370 | 3:09 | **3:09** | 1:40–3:10 | 143 wpm |
+| General Lesson cut | 370 | 3:10 | **3:10** | 1:40–3:10 | 143 wpm |
 | 9:16 Short | 106 | 0:53 | **0:50** | 0:44–1:00 | 150 wpm |
 
 **How Mary is estimated:** a straight-line fit on syllables, from the 22 measured lines of S1E01 General v01, as for S1E15. Tested on lines left out of the fit, it is off by about 9 % on average and 22 % at worst. S1E02R measures the real voice.
+
+**Measured (S1E02R, 2 Jan 2027):** General **189.6 s**, Short **51.4 s**, holds included. Holds changed: G13 2.5 s (S12 needs it), G14 0.8 s. Pause marks between very short phrases are gone in G18, G19 and R02; the voice dragged on them. Silence was trimmed; no word changed.
 
 - **Key-term lines (limit 165 wpm):** the highest estimate is **164 wpm** (G13), with the pauses in `respell.json`. A miss at the worst end could still push a line over, so measure these first.
 - **Other lines:** Mary reads plain sentences faster than the 130–150 wpm of H6, as she did in S1E01. The learning designer rules on them after the real read.
@@ -32,8 +34,8 @@
 | G10 | 21 | 8.8 | 10.1 | 0.6 | 1.0 | 124 | yes |
 | G11 | 24 | 10.1 | 8.9 | 1.0 | 2.0 | 162 |  |
 | G12 | 19 | 8.0 | 7.4 | 0.9 | 1.0 | 154 | yes |
-| G13 | 25 | 10.5 | 9.1 | 1.0 | 1.0 | 164 | yes |
-| G14 | 21 | 8.8 | 9.5 | 0.5 | 1.0 | 133 | yes |
+| G13 | 25 | 10.5 | 9.1 | 1.0 | 2.5 | 164 | yes |
+| G14 | 21 | 8.8 | 9.5 | 0.5 | 0.8 | 133 | yes |
 | G15 | 23 | 9.7 | 8.7 | 0.6 | 1.0 | 158 | yes |
 | G16 | 18 | 7.6 | 7.7 | 0.9 | 2.0 | 141 | yes |
 | G17 | 33 | 13.8 | 14.3 | 0.9 | 2.0 | 139 | yes |

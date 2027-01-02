@@ -18,14 +18,15 @@ PROFILES = {
 P = lambda *n: [f"E05.00.01#{i}" for i in n]   # the plate card
 M = lambda *n: [f"E05.00.02#{i}" for i in n]   # the membranes card
 
+_P0 = "E00.01.04"   # the three-layers card (primer)
 GENERAL = [
   # Cold open — ≤ 10 s
   dict(id="G01", seg="Open", shot="S01", text="This flat embryo has no mouth and no brain yet. But three small spots show what is coming. What are they?", facts=M("f2", "m2") + P("f4"), hold=1.0, kind="question"),
   # Meet the parts — names and looks only
   dict(id="G02", seg="Open", shot="S02", text="To find them, meet the embryo's three layers.", facts=[], hold=0.3, kind="primer"),
-  dict(id="G03", seg="Open", shot="S02", text="The ectoderm: the top layer.", facts=M("f1"), hold=0.3, kind="primer"),
-  dict(id="G04", seg="Open", shot="S03", text="The mesoderm: the middle layer.", facts=M("f1"), hold=0.3, kind="primer"),
-  dict(id="G05", seg="Open", shot="S04", text="And the endoderm: the bottom layer.", facts=M("f1"), hold=2.0, kind="primer"),
+  dict(id="G03", seg="Open", shot="S02", text="The ectoderm: the top layer.", facts=M("f1") + [f"{_P0}#f2"], hold=0.3, kind="primer"),
+  dict(id="G04", seg="Open", shot="S03", text="The mesoderm: the middle layer.", facts=M("f1") + [f"{_P0}#f3"], hold=0.3, kind="primer"),
+  dict(id="G05", seg="Open", shot="S04", text="And the endoderm: the bottom layer.", facts=M("f1") + [f"{_P0}#f4"], hold=2.0, kind="primer"),
   # 1 — what is a thin spot?
   dict(id="G06", seg="1 No filling", shot="S05", text="Does the middle layer lie everywhere in between? Almost. It's missing at two of our spots.", facts=M("f1", "m1"), hold=1.0),
   dict(id="G07", seg="1 No filling", shot="S06", text="Picture a sandwich with the filling left out at two spots: bread on bread. Nothing was squeezed away. The mesoderm just stays out.", facts=M("f1"), hold=1.0, kind="analogy"),
@@ -36,8 +37,8 @@ GENERAL = [
   dict(id="G11", seg="2 Two openings", shot="S10", text="They don't open together. The front one breaks in week four, the back one at the end of week seven. And the third spot?", facts=M("f5", "f6"), hold=2.0),
   # 3 — the plate
   dict(id="G12", seg="3 The helper", shot="S11", text="Just behind the mouth spot is the third: not a membrane, but a patch of cells, the prechordal plate.", facts=P("f2"), new=["prechordal plate"], hold=1.0),
-  dict(id="G13", seg="3 The helper", shot="S12", text="Its cells were among the first to go in at the front of a groove, the primitive streak. Then they moved straight towards the head.", facts=P("f1"), hold=1.0),
-  dict(id="G14", seg="3 The helper", shot="S13", text="Our book counts them as mesoderm. Studies of human embryos suggest a different layer. The card in the app has more.", facts=P("f10", "f11"), hold=1.0, kind="flag-pointer", flex="f10/f11 are the ⚑ pair; decision D-175"),
+  dict(id="G13", seg="3 The helper", shot="S12", text="Its cells were among the first to go in at the front of a groove, the primitive streak. Then they moved straight towards the head.", facts=P("f1"), hold=2.5),
+  dict(id="G14", seg="3 The helper", shot="S13", text="Our book counts them as mesoderm. Studies of human embryos suggest a different layer. The card in the app has more.", facts=P("f10", "f11"), hold=0.8, kind="flag-pointer", flex="f10/f11 are the ⚑ pair; decision D-175"),
   dict(id="G15", seg="3 The helper", shot="S14", text="Its job? Later, it helps to start the front of the brain. It sends signals, but the ectoderm above builds that part itself.", facts=P("f4", "m2"), hold=1.0),
   dict(id="G16", seg="3 The helper", shot="S15", text="Behind the plate lies a rod, the notochord. They are separate parts. So what are our three spots?", facts=P("f2", "m1"), new=["notochord"], hold=2.0),
   # Close — payoff, 2 Checks, preview, teaser
@@ -91,7 +92,7 @@ SHOTS = [
   shot("SS4", "3D", NC, "17", "from above: head end → tail end (2 cuts)", "Front spot ringed, then back spot ringed", [], "Not to scale", ["N2", "N3", "N4"], "new: both membranes"),
   shot("SS5", "3D", NC, "17", "lengthwise cut, head end, close (2 cuts)", "The plate lit, just behind the front membrane. No brain, no signals drawn", [PP], "Not to scale", ["N2", "N6"], "part: as S11"),
   shot("SS6", "3D", NC, "17", "front-membrane slice, slow push-in; 1.8 s hold", "Two layers stuck together. The opening is said, not drawn", [], "Not to scale", ["N2", "N5", "N7"], "new: front-membrane slice"),
-  shot("SS7", "endcard", "end card", None, "—", "'Full episode in the app' + chip 'Prechordal plate · Part 2'; backdrop = the lengthwise section", [], "Simplified", ["N2", "N6"], "part: as S16"),
+  shot("SS7", "endcard", "end card", "17", "—", "'Full episode in the app' + chip 'Prechordal plate · Part 2'; backdrop = the last picture of SS5 (the lengthwise section) with its own day, size and scale bar", [], "Not to scale", ["N2", "N6"], "part: as S16"),
 ]
 
 NEEDS = {
@@ -118,7 +119,6 @@ KNOWN = {"general": ["primitive streak"], "short": []}   # primitive streak: S1E
 
 SPEC = 2
 CORE = ["E05.00.01", "E05.00.02"]
-_P0 = "E00.01.04"
 REVIEW = {"general": {"ectoderm": _P0, "mesoderm": _P0, "endoderm": _P0}, "short": {}}
 PRIMER = {"general": {"parts": [
     {"term": "ectoderm", "line": "G03", "card": _P0, "token": "ecto", "view": "day 17 slice, still"},

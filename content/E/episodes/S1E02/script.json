@@ -88,7 +88,8 @@
     "shot": "S02",
     "text": "The ectoderm: the top layer.",
     "facts": [
-     "E05.00.02#f1"
+     "E05.00.02#f1",
+     "E00.01.04#f2"
     ],
     "hold": 0.3,
     "kind": "primer",
@@ -101,6 +102,12 @@
       "mark": "✔",
       "section": "E05.01, E05.02",
       "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     },
+     {
+      "ref": "E00.01.04#f2",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R11 ch3 p71"
      }
     ]
    },
@@ -110,7 +117,8 @@
     "shot": "S03",
     "text": "The mesoderm: the middle layer.",
     "facts": [
-     "E05.00.02#f1"
+     "E05.00.02#f1",
+     "E00.01.04#f3"
     ],
     "hold": 0.3,
     "kind": "primer",
@@ -123,6 +131,12 @@
       "mark": "✔",
       "section": "E05.01, E05.02",
       "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     },
+     {
+      "ref": "E00.01.04#f3",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01 · R10 ch4 p66, R11 ch3 p78"
      }
     ]
    },
@@ -132,7 +146,8 @@
     "shot": "S04",
     "text": "And the endoderm: the bottom layer.",
     "facts": [
-     "E05.00.02#f1"
+     "E05.00.02#f1",
+     "E00.01.04#f4"
     ],
     "hold": 2.0,
     "kind": "primer",
@@ -145,6 +160,12 @@
       "mark": "✔",
       "section": "E05.01, E05.02",
       "cite": "E05.01, E05.02 · R10 ch4 p58, R11 ch3 p78"
+     },
+     {
+      "ref": "E00.01.04#f4",
+      "mark": "✔",
+      "section": "E05.01",
+      "cite": "E05.01"
      }
     ]
    },
@@ -341,7 +362,7 @@
     "facts": [
      "E05.00.01#f1"
     ],
-    "hold": 1.0,
+    "hold": 2.5,
     "_start": 90.9,
     "_words": 25,
     "_dur": 10.5,
@@ -363,10 +384,10 @@
      "E05.00.01#f10",
      "E05.00.01#f11"
     ],
-    "hold": 1.0,
+    "hold": 0.8,
     "kind": "flag-pointer",
     "flex": "f10/f11 are the ⚑ pair; decision D-175",
-    "_start": 102.4,
+    "_start": 103.9,
     "_words": 21,
     "_dur": 8.8,
     "refs": [
@@ -394,7 +415,7 @@
      "E05.00.01#m2"
     ],
     "hold": 1.0,
-    "_start": 112.2,
+    "_start": 113.5,
     "_words": 23,
     "_dur": 9.7,
     "refs": [
@@ -425,7 +446,7 @@
      "notochord"
     ],
     "hold": 2.0,
-    "_start": 122.9,
+    "_start": 124.2,
     "_words": 18,
     "_dur": 7.6,
     "refs": [
@@ -459,7 +480,7 @@
      "forebrain"
     ],
     "hold": 2.0,
-    "_start": 132.4,
+    "_start": 133.7,
     "_words": 33,
     "_dur": 13.8,
     "refs": [
@@ -504,7 +525,7 @@
     "hold": 4.0,
     "kind": "check",
     "check": "own options, after card E05.00.02 q1 (refutes m1); chips 'Ectoderm' / 'Mesoderm' / 'Endoderm'",
-    "_start": 148.3,
+    "_start": 149.6,
     "_words": 14,
     "_dur": 5.9,
     "refs": []
@@ -519,7 +540,7 @@
     ],
     "hold": 2.0,
     "kind": "reveal",
-    "_start": 158.2,
+    "_start": 159.5,
     "_words": 7,
     "_dur": 2.9,
     "refs": [
@@ -540,7 +561,7 @@
     "hold": 4.0,
     "kind": "check",
     "check": "own options, after card E05.00.01 q3 (refutes m2); chips 'Notochord' / 'Prechordal plate' / 'Ectoderm'",
-    "_start": 163.1,
+    "_start": 164.4,
     "_words": 14,
     "_dur": 5.9,
     "refs": []
@@ -555,7 +576,7 @@
     ],
     "hold": 2.0,
     "kind": "reveal",
-    "_start": 173.0,
+    "_start": 174.3,
     "_words": 7,
     "_dur": 2.9,
     "refs": [
@@ -575,7 +596,7 @@
     "facts": [],
     "hold": 0.5,
     "kind": "frame",
-    "_start": 177.9,
+    "_start": 179.2,
     "_words": 10,
     "_dur": 4.2,
     "refs": []
@@ -588,7 +609,7 @@
     "facts": [],
     "hold": 1.0,
     "kind": "teaser",
-    "_start": 182.6,
+    "_start": 183.9,
     "_words": 12,
     "_dur": 5.0,
     "refs": []
@@ -802,7 +823,7 @@
   ]
  },
  "lengths_s": {
-  "general": 188.6,
+  "general": 189.9,
   "short": 52.6
  },
  "needs": {
@@ -852,8 +873,8 @@
     "title": "The helper",
     "next_q": "So what are the three spots?",
     "_start": 82.0,
-    "_dur": 50.4,
-    "_break": 132.1
+    "_dur": 51.7,
+    "_break": 133.4
    },
    {
     "id": "S1E02.G.i04",
@@ -862,7 +883,7 @@
     "objective": "Put the three spots in order from the head end.",
     "check_by": "E05.00.01",
     "title": "Three spots, named",
-    "_start": 132.4,
+    "_start": 133.7,
     "_dur": 56.2
    }
   ]

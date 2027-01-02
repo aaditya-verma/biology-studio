@@ -2,7 +2,7 @@
  "errors": [],
  "warnings": [],
  "lengths": {
-  "general": 188.6,
+  "general": 189.9,
   "short": 52.6
  },
  "words": {
@@ -11,7 +11,7 @@
  },
  "wpm_speech": 143,
  "wpm_overall": {
-  "general": 117.7,
+  "general": 116.9,
   "short": 120.9
  },
  "new_terms": {
@@ -30,11 +30,11 @@
    ],
    [
     "notochord",
-    122.9
+    124.2
    ],
    [
     "forebrain",
-    132.4
+    133.7
    ]
   ],
   "short": [
@@ -72,7 +72,7 @@
     "S1E02.G.i03",
     "G12",
     "G16",
-    50.4
+    51.7
    ],
    [
     "S1E02.G.i04",

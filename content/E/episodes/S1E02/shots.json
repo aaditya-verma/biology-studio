@@ -417,11 +417,11 @@
    "id": "SS7",
    "kind": "endcard",
    "scene": "end card",
-   "day": null,
+   "day": "17",
    "view": "—",
-   "what": "'Full episode in the app' + chip 'Prechordal plate · Part 2'; backdrop = the lengthwise section",
+   "what": "'Full episode in the app' + chip 'Prechordal plate · Part 2'; backdrop = the last picture of SS5 (the lengthwise section) with its own day, size and scale bar",
    "labels": [],
-   "tag": "Simplified",
+   "tag": "Not to scale",
    "needs": [
     "N2",
     "N6"
