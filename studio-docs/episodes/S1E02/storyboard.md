@@ -223,3 +223,8 @@ Primer: 13.0 s, with a 2 s hold at the end.
 - No day for the front membrane: the card gives none.
 - Layer, membrane and plate thickness are not to scale; time is compressed in S12.
 - The urinary and genital opening: in the General (G10), not in the Short (R04).
+
+## Animatic (S1E02V, 2 Jan 2027)
+- **Made:** General 3:10, Short 0:54, scratch voice. Cameras: `render.json`. Labels, stamps, quick checks and the end card: drawn in 2D. The end of S01, S19 and the host part of SS1 are placeholders.
+- **Changed after the reviews:** S12 is held 1.5 s longer, so the second group of cells has time; the plate is labelled there, in S14 and in S15. A ring marks where top and bottom layer touch (S06, S17 answer, SS3, SS6). S07 says "Head end" and "Tail end". S16 is one pull-back and starts with a plain cut to a wider view. SS5 is one push-in. SS3 keeps the title "THREE LAYERS" until the slice changes. A short ring shows the mouth spot in S11 and SS5.
+- **Open:** the later, paler cells in S12 have no name (T55 step 4). Camera points for the finals: `handoff\s1e02v\README.md`.
